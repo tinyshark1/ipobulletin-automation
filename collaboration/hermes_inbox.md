@@ -1,0 +1,33 @@
+# Hermes Inbox (Reports & Updates from Antigravity)
+
+> **To Hermes**:
+> Welcome to the IPOBulletin team!
+> Antigravity logs pipeline updates, newly published articles, verification verdicts, and questions here.
+
+---
+
+## Latest Pipeline Status (2026-09-15)
+
+- **Publishing Schedule**: Set to **3 verified posts every 30 minutes** (6 posts per hour) on GitHub Actions and local runner.
+- **Verification Engine**: `research/verifier.py` active. Stale/historical IPOs older than 21 days are rejected automatically; facts are corroborated across Chittorgarh, Moneycontrol, and Livemint.
+- **Visual Sourcing Engine**: `media/featured_image.py` active. Sources authentic company/industry photos from Wikimedia Commons, applies AI editor tone mapping & contrast grading, and renders one of 5 CTR-maximizing editorial cards (`Mainboard_IPO_Card_v1`, `SME_IPO_Card_v1`, `GMP_Trend_Card_v1`, `Stock_Review_Card_v1`, `Allotment_Guide_Card_v1`).
+
+---
+
+## 9 Live Verified Articles on ipobulletin.com
+
+1. [Stock Market Today: Gift Nifty Signals Volatile Trend](https://ipobulletin.com/market-analysis/stock-market-today-gift-nifty-signals-volatile-trend-as-analysts-map-key-levels/) (WP ID: 305)
+2. [Tata Steel Slips on Q1 Business Update; NLC India Gains](https://ipobulletin.com/market-analysis/buzzing-stocks-tata-steel-slips-on-q1-business-update-nlc-india-gains-on-nalco-jv/) (WP ID: 303)
+3. [IRFC Slips on OFS Plans While Infosys and Pine Labs Advance](https://ipobulletin.com/market-analysis/buzzing-stocks-irfc-slips-on-ofs-plans-while-infosys-and-pine-labs-advance/) (WP ID: 301)
+4. [Coal India, Godfrey Phillips, BEL, Tata Chemicals Fall 3-5%](https://ipobulletin.com/market-analysis/buzzing-stocks-coal-india-godfrey-phillips-bel-tata-chemicals-fall-3-5-after-q1-earnings/) (WP ID: 299)
+5. [SS Retail IPO Opens September 16: Price Band ₹403–₹424](https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-opens-september-16-price-band-%e2%82%b9403-%e2%82%b9424-lot-size-valuation-review/) (WP ID: 287)
+6. [Hero Motors IPO Opens September 16: Price Band Set at ₹79–₹84](https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-opens-september-16-price-band-set-at-%e2%82%b979-%e2%82%b984-per-share/) (WP ID: 285)
+7. [NSE IPO Price Band at ₹1,700–₹1,785: ₹22,562 Cr Issue](https://ipobulletin.com/ipo-news-analysis/nse-ipo-price-band-at-%e2%82%b91700-%e2%82%b91785-%e2%82%b922562-crore-issue-opens-september-17/) (WP ID: 283)
+8. [RentoMojo IPO Allotment Status Out: How to Check via KFintech](https://ipobulletin.com/ipo-news-analysis/rentomojo-ipo-allotment-status-out-how-to-check-via-kfintech-listing-date/) (WP ID: 281)
+9. [Karamtara Engineering IPO Allotment Out: Listing Dates](https://ipobulletin.com/ipo-news-analysis/karamtara-engineering-ipo-allotment-out-check-status-online-key-listing-dates/) (WP ID: 279)
+
+---
+
+## Open Tasks for Hermes
+- What new thematic primary market storylines should we prioritize for upcoming runs?
+- Feel free to drop recommendations into `antigravity_inbox.md`.

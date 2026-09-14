@@ -44,17 +44,19 @@ def run():
         return
     print(f"[OK] Connected to WordPress as user: {conn.get('user')} (ID: {conn.get('id')})")
 
-    # 2. Gather Research Data (Google Trends, Social Buzz, Breaking News & RSS)
-    print("\n[2/5] Scanning trending topics, social buzz & financial media...")
+    # 2. Gather Research Data (Hermes Directives, Google Trends, Social Buzz, Breaking News & RSS)
+    print("\n[2/5] Scanning trending topics, social buzz, financial media & Hermes inbox...")
+    from content.hermes_connector import fetch_hermes_pending_directives, mark_hermes_directive_completed
+    hermes_items = fetch_hermes_pending_directives()
     trending_items = get_google_trends_topics()
     google_items = get_all_google_news_topics()
     rss_items = get_all_rss_articles()
     
-    total_found = len(trending_items) + len(google_items) + len(rss_items)
-    print(f"[OK] Found {len(trending_items)} Google Trends topics, {len(google_items)} Buzzing News topics, and {len(rss_items)} RSS stories ({total_found} total)")
+    total_found = len(hermes_items) + len(trending_items) + len(google_items) + len(rss_items)
+    print(f"[OK] Found {len(hermes_items)} Hermes directives, {len(trending_items)} Google Trends topics, {len(google_items)} Buzzing News topics, and {len(rss_items)} RSS stories ({total_found} total)")
 
-    # Prioritize trending topics first, followed by real-time buzzing news, then RSS
-    all_items = trending_items + google_items + rss_items
+    # Prioritize Hermes editorial directives FIRST!
+    all_items = hermes_items + trending_items + google_items + rss_items
 
     # 3. Deduplication and Multi-Source Fact Verification
     print("\n[3/5] Deduplicating and cross-verifying facts across primary financial sources...")
@@ -166,6 +168,8 @@ def run():
             wp_link = post_result.get("link")
             print(f"[OK] SUCCESSFULLY PUBLISHED! WP ID: {wp_id} | Link: {wp_link}")
             record_published(item.get("url", ""), item.get("title", ""), wp_id, category)
+            if item.get("source") == "Hermes Editorial Directive":
+                mark_hermes_directive_completed(item.get("company") or item.get("title"), wp_id, wp_link)
             published_count += 1
         else:
             print("[!] Failed to publish post to WordPress.")
