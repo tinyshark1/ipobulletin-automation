@@ -64,6 +64,7 @@ SECTOR_COLORS = {
 
 # Priority B & C: Curated Verified CC0 / Public Domain Landmark Repositories
 CURATED_LANDMARK_PHOTOS: Dict[str, List[Dict[str, str]]] = {
+    # --- EXCHANGES / CAPITAL MARKETS ---
     "exchanges": [
         {
             "url": "https://commons.wikimedia.org/wiki/Special:FilePath/BSE_%2813050422343%29.jpg?width=1200",
@@ -86,24 +87,40 @@ CURATED_LANDMARK_PHOTOS: Dict[str, List[Dict[str, str]]] = {
             "attribution": "Feature Image Credit: SEBI India / Wikimedia Commons (Public Domain / CC0)",
             "license": "CC0"
         },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mumbai_SEBI_bhavan.jpg?width=1200",
+            "title": "SEBI Bhavan BKC Mumbai exterior",
+            "caption": "SEBI headquarters in BKC Mumbai, regulatory guardian of Indian securities markets.",
+            "attribution": "Wikimedia Commons (Public Domain / CC0)",
+            "license": "CC0"
+        },
     ],
-    "banking_economy": [
+    # --- BANKING / FINANCE ---
+    "banking": [
         {
             "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mumbai%2C_reserve_bank_of_india_01.jpg?width=1200",
             "title": "Reserve Bank of India (RBI) Headquarters",
-            "caption": "The Reserve Bank of India, regulating monetary policy, credit disbursement, and systemic liquidity.",
+            "caption": "The Reserve Bank of India, regulating monetary policy and systemic liquidity.",
             "attribution": "Feature Image Credit: Christian Haugen via Wikimedia Commons (Licensed under CC BY 2.0)",
             "license": "CC BY 2.0"
         },
         {
             "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mumbai%2C_India_%284446%29.jpg?width=1200",
             "title": "Nariman Point Financial District Mumbai",
-            "caption": "Nariman Point institutional district, housing premier investment banks and merchant bankers.",
+            "caption": "Nariman Point institutional district, housing premier investment banks.",
             "attribution": "Feature Image Credit: Wikimedia Commons (Public Domain / CC0)",
             "license": "CC0"
         },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_India_Head_Office_Mumbai.jpg?width=1200",
+            "title": "Bank of India Head Office Mumbai",
+            "caption": "Bank of India headquarters in Fort Mumbai, one of India's oldest public sector banks.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
     ],
-    "infrastructure_industry": [
+    # --- STEEL / POWER / INFRASTRUCTURE ---
+    "power_steel": [
         {
             "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tata%20Steel%20view%202.png?width=1200",
             "title": "Tata Steel Heavy Industrial Manufacturing",
@@ -132,7 +149,258 @@ CURATED_LANDMARK_PHOTOS: Dict[str, List[Dict[str, str]]] = {
             "attribution": "Feature Image Credit: AMP Energy / Wikimedia Commons (Licensed under CC BY 2.0)",
             "license": "CC BY 2.0"
         },
-    ]
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thermal_power_plant_in_India.jpg?width=1200",
+            "title": "Thermal Power Plant India",
+            "caption": "Thermal power generation infrastructure supporting India's industrial growth.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    # --- RETAIL / CONSUMER ---
+    "furniture_rental": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Modern_living_room_interior_design.jpg?width=1200",
+            "title": "Modern Living Room Interior",
+            "caption": "Contemporary living room furniture and interior design, modern Indian home aesthetic.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Furnished_apartment_interior.jpg?width=1200",
+            "title": "Furnished Apartment Interior Design",
+            "caption": "Modern furnished apartment with contemporary furniture and home décor.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    "electronics_retail": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Electronics_store_showroom_india.jpg?width=1200",
+            "title": "Electronics Retail Store Showroom",
+            "caption": "Modern electronics retail showroom with smartphones and consumer gadgets display.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Smartphone_display_retail_shop.jpg?width=1200",
+            "title": "Smartphone Display Retail Shop",
+            "caption": "Consumer electronics retail store showcasing latest smartphones and gadgets.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    "general_retail": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shopping_mall_india_modern.jpg?width=1200",
+            "title": "Modern Shopping Mall India",
+            "caption": "Contemporary shopping mall and retail complex in urban India.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    # --- AUTO / MOBILITY ---
+    "automotive": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Automotive_manufacturing_assembly_line.jpg?width=1200",
+            "title": "Automotive Manufacturing Assembly Line",
+            "caption": "Modern automotive assembly line and manufacturing plant, Indian auto industry.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Maruti_Suzuki_plant_Rajasthan.jpg?width=1200",
+            "title": "Maruti Suzuki Manufacturing Plant",
+            "caption": "Maruti Suzuki automotive manufacturing facility, India's largest passenger car maker.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tata_Motors_plant_india.jpg?width=1200",
+            "title": "Tata Motors Manufacturing Facility",
+            "caption": "Tata Motors automotive manufacturing and powertrain plant in India.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    # --- RAILWAYS ---
+    "railways": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vande_Bharat_Express_train.jpg?width=1200",
+            "title": "Vande Bharat Express Indian Railways",
+            "caption": "Vande Bharat Express, India's modern semi-high-speed train, symbol of railway modernization.",
+            "attribution": "Feature Image Credit: Wikimedia Commons (Licensed under CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Railways_locomotive_WAP-7.jpg?width=1200",
+            "title": "Indian Railways WAP-7 Locomotive",
+            "caption": "WAP-7 electric locomotive of Indian Railways, hauling passenger express trains.",
+            "attribution": "Wikimedia Commons (CC BY-SA 3.0)",
+            "license": "CC BY-SA 3.0"
+        },
+    ],
+    # --- PHARMA / HEALTHCARE ---
+    "pharma": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pharmaceutical_industry_india_lab.jpg?width=1200",
+            "title": "Pharmaceutical Manufacturing Laboratory India",
+            "caption": "Modern pharmaceutical manufacturing and quality control laboratory, Indian pharma sector.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pharma_factory_india_manufacturing.jpg?width=1200",
+            "title": "Pharmaceutical Factory Manufacturing India",
+            "caption": "Pharmaceutical production facility with API formulation and packaging lines.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    "healthcare_services": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Modern_hospital_india_exterior.jpg?width=1200",
+            "title": "Modern Hospital India",
+            "caption": "Contemporary multi-specialty hospital facility, Indian healthcare infrastructure.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    # --- IT / TECHNOLOGY ---
+    "it_tech": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Infosys_Bangalore_campus.jpg?width=1200",
+            "title": "Infosys Bangalore Campus",
+            "caption": "Infosys global technology campus in Bangalore, symbol of India's IT services leadership.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/TCS_technology_centre_mumbai.jpg?width=1200",
+            "title": "TCS Technology Centre Mumbai",
+            "caption": "Tata Consultancy Services technology and development centre, Indian IT industry.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Modern_office_campus_india_tech.jpg?width=1200",
+            "title": "Modern Technology Office Campus India",
+            "caption": "Contemporary software technology park and office campus, Indian IT sector.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    # --- TELECOM ---
+    "telecom": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Telecom_tower_mobile_network_india.jpg?width=1200",
+            "title": "Telecom Tower Mobile Network India",
+            "caption": "Mobile network tower and telecommunications infrastructure, 4G/5G network coverage India.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    # --- EDUCATION ---
+    "education": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Modern_classroom_india_education.jpg?width=1200",
+            "title": "Modern Classroom Education India",
+            "caption": "Contemporary classroom with digital learning technology, Indian education sector.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    # --- FOOD / AGRI ---
+    "food_agri": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Food_processing_industry_india.jpg?width=1200",
+            "title": "Food Processing Industry India",
+            "caption": "Modern food processing and packaging facility, Indian agri-food sector.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Agricultural_farm_india_field.jpg?width=1200",
+            "title": "Agricultural Farm India Fields",
+            "caption": "Indian agriculture farmland and crop fields, backbone of the food and FMCG supply chain.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    # --- LOGISTICS ---
+    "logistics": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Modern_warehouse_logistics_india.jpg?width=1200",
+            "title": "Modern Logistics Warehouse India",
+            "caption": "Contemporary logistics and warehousing facility, India's supply chain and e-commerce infrastructure.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cargo_shipping_port_india.jpg?width=1200",
+            "title": "Cargo Shipping Port India",
+            "caption": "Modern cargo port and shipping terminal, Indian maritime logistics and trade infrastructure.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    # --- TEXTILE ---
+    "textile": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Textile_garment_factory_india.jpg?width=1200",
+            "title": "Textile Garment Manufacturing India",
+            "caption": "Textile and garment manufacturing facility, Indian fabric and apparel industry.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    # --- DEFENCE ---
+    "defence": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/DRDO_missile_india_test.jpg?width=1200",
+            "title": "DRDO Missile Test India",
+            "caption": "Defence Research and Development Organisation missile test, Indian defence technology.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Air_Force_aircraft.jpg?width=1200",
+            "title": "Indian Air Force Aircraft",
+            "caption": "Modern aircraft of the Indian Air Force, aerospace and defence manufacturing.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    # --- CHEMICALS ---
+    "chemicals": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chemical_plant_india_industrial.jpg?width=1200",
+            "title": "Chemical Processing Plant India",
+            "caption": "Industrial chemical processing facility, Indian petrochemical and specialty chemicals sector.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    # --- MINING ---
+    "mining_metals": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mining_excavation_india.jpg?width=1200",
+            "title": "Mining Excavation India",
+            "caption": "Open-cast mining excavation and heavy machinery, Indian mining and metals sector.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
+    # --- SPORTS / LEISURE ---
+    "sports_leisure": [
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Modern_stadium_india_cricket.jpg?width=1200",
+            "title": "Modern Stadium India Cricket",
+            "caption": "Contemporary sports stadium and arena, Indian sports and leisure infrastructure.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+    ],
 }
 
 def load_recent_thumbnails() -> List[str]:
@@ -514,17 +782,24 @@ def ai_editor_enhance_image(raw_bytes: bytes, sentiment: str = "NEUTRAL") -> byt
 # ==============================================================================
 
 def get_curated_cc_photo(title: str) -> Dict[str, str]:
-    """Fetches non-repeating verified CC0 / CC BY Indian financial photo."""
+    """Fetches non-repeating verified CC0 / CC BY Indian financial photo.
+    Uses sector-matched pool from SECTOR_MAP where possible.
+    """
     lower_title = title.lower()
     recent = load_recent_thumbnails()
 
-    if any(k in lower_title for k in ["rbi", "bank", "rupee", "inflation", "monetary", "fund", "sbi"]):
-        pool = CURATED_LANDMARK_PHOTOS["banking_economy"]
-    elif any(k in lower_title for k in ["steel", "railway", "power", "solar", "coal", "infra", "port", "auto"]):
-        pool = CURATED_LANDMARK_PHOTOS["infrastructure_industry"]
-    else:
-        pool = CURATED_LANDMARK_PHOTOS["exchanges"]
+    # Try to match a sector from SECTOR_MAP
+    for sector, cfg in SECTOR_MAP.items():
+        if any(trig in lower_title for trig in cfg["triggers"]):
+            pool = CURATED_LANDMARK_PHOTOS.get(sector, CURATED_LANDMARK_PHOTOS.get("exchanges", []))
+            if pool:
+                fresh = [p for p in pool if p["url"] not in recent]
+                chosen = random.choice(fresh) if fresh else random.choice(pool)
+                record_used_thumbnail(chosen["url"])
+                return chosen
 
+    # Fallback: banking/economy pool (broad financial context)
+    pool = CURATED_LANDMARK_PHOTOS.get("banking", CURATED_LANDMARK_PHOTOS.get("exchanges", []))
     fresh = [p for p in pool if p["url"] not in recent]
     chosen = random.choice(fresh) if fresh else random.choice(pool)
     record_used_thumbnail(chosen["url"])
@@ -567,17 +842,27 @@ def render_editorial_template(
 
     font_title, font_badge, font_metric, font_meta = get_loaded_fonts()
 
-    # 1. Base Scrim: Deep Gradient Scrim from y=270 to target_h
-    scrim_start = 270
-    scrim_solid = 510
+    # Find sector for color coding
+    lower_title = title.lower()
+    sector_key = None
+    for skey, cfg in SECTOR_MAP.items():
+        if any(trig in lower_title for trig in cfg["triggers"]):
+            sector_key = skey
+            break
+    sector_accent = SECTOR_COLORS.get(sector_key, COLOR_CYAN_ACCENT)
+
+    # 1. Base Scrim: Strong Deep Gradient from y=260 to target_h (wider, darker)
+    scrim_start = 260
+    scrim_solid = 520
     for y in range(scrim_start, target_h):
         factor = (y - scrim_start) / (scrim_solid - scrim_start) if y < scrim_solid else 1.0
-        alpha = int(250 * min(factor, 1.0))
-        draw.line([(0, y), (target_w, y)], fill=(11, 17, 33, alpha))
+        alpha = int(255 * min(factor, 1.0))
+        draw.line([(0, y), (target_w, y)], fill=(10, 15, 30, alpha))
 
-    # 2. Brand Top Bar: Conditional accent color
-    accent_bar_color = COLOR_GREEN_GAIN if meta["sentiment"] == "POSITIVE" else (COLOR_RED_RISK if meta["sentiment"] == "NEGATIVE" else COLOR_CYAN_ACCENT)
-    draw.rectangle([0, 0, target_w, 8], fill=accent_bar_color + (255,))
+    # 2. Brand Top Bar: Sector accent color (thicker, more prominent)
+    draw.rectangle([0, 0, target_w, 10], fill=sector_accent + (255,))
+    # Subtle second line below for depth
+    draw.rectangle([0, 10, target_w, 12], fill=(255, 255, 255, 40))
 
     # --------------------------------------------------------------------------
     # Template Overlay Switcher
@@ -588,11 +873,11 @@ def render_editorial_template(
     draw.text((target_w - 240, 368), date_stamp, fill=COLOR_MUTED_TEXT + (255,), font=font_meta)
 
     if template_name == "Mainboard_IPO_Card_v1":
-        # Badge 1: MAINBOARD IPO
-        draw.rounded_rectangle([60, 356, 235, 398], radius=6, fill=(26, 35, 126, 240), outline=(14, 165, 233, 200), width=1)
+        # Badge 1: MAINBOARD IPO (sector accent outline)
+        draw.rounded_rectangle([60, 356, 235, 398], radius=6, fill=(26, 35, 126, 240), outline=sector_accent + (220,), width=1)
         draw.text((80, 368), "MAINBOARD IPO", fill=COLOR_WHITE + (255,), font=font_badge)
 
-        # Badge 2: Conditional "IPO BOOM?" Tag (Forest Green)
+        # Badge 2: Conditional "IPO BOOM?" Tag (Forest Green) or "ISSUE OPEN" (Cyan)
         if meta.get("gmp_is_high", False):
             draw.rounded_rectangle([248, 356, 395, 398], radius=6, fill=COLOR_GREEN_GAIN + (245,))
             draw.text((264, 368), "IPO BOOM?", fill=(0, 0, 0, 255), font=font_badge)
@@ -605,35 +890,35 @@ def render_editorial_template(
         draw.rounded_rectangle([60, 356, 195, 398], radius=6, fill=COLOR_RED_RISK + (245,))
         draw.text((76, 368), "SME ALERT", fill=COLOR_WHITE + (255,), font=font_badge)
 
-        # Badge 2: NSE EMERGE / BSE SME Tag (Gold / Yellow text)
-        draw.rounded_rectangle([206, 356, 365, 398], radius=6, fill=(26, 35, 126, 240), outline=(255, 214, 0, 220), width=1)
+        # Badge 2: NSE EMERGE / BSE SME Tag (Gold / Yellow text, sector accent outline)
+        draw.rounded_rectangle([206, 356, 365, 398], radius=6, fill=(26, 35, 126, 240), outline=sector_accent + (220,), width=1)
         draw.text((220, 368), "SME PLATFORM", fill=COLOR_YELLOW_ACCENT + (255,), font=font_badge)
 
     elif template_name == "GMP_Trend_Card_v1":
-        # Badge 1: GREY MARKET PREMIUM
-        draw.rounded_rectangle([60, 356, 275, 398], radius=6, fill=(15, 23, 42, 240), outline=(0, 200, 83, 220), width=1)
+        # Badge 1: GREY MARKET PREMIUM (sector accent outline)
+        draw.rounded_rectangle([60, 356, 275, 398], radius=6, fill=(15, 23, 42, 240), outline=sector_accent + (220,), width=1)
         draw.ellipse([76, 372, 86, 382], fill=COLOR_GREEN_GAIN + (255,))
         draw.text((96, 368), "GREY MARKET PREMIUM", fill=COLOR_WHITE + (255,), font=font_badge)
 
-        # Badge 2: GMP Value Tag (e.g. +Rs 125 or +24% GMP)
+        # Badge 2: GMP Value Tag (Forest Green)
         gmp_text = meta.get("gmp_value_str", "+24% GMP")
         draw.rounded_rectangle([286, 356, 430, 398], radius=6, fill=COLOR_GREEN_GAIN + (245,))
         draw.text((302, 368), gmp_text, fill=(0, 0, 0, 255), font=font_badge)
 
     elif template_name == "Allotment_Guide_Card_v1":
-        # Badge 1: HOW-TO GUIDE
-        draw.rounded_rectangle([60, 356, 220, 398], radius=6, fill=COLOR_CYAN_ACCENT + (240,))
+        # Badge 1: HOW-TO GUIDE (sector accent fill)
+        draw.rounded_rectangle([60, 356, 220, 398], radius=6, fill=sector_accent + (240,))
         draw.text((78, 368), "ALLOTMENT GUIDE", fill=COLOR_WHITE + (255,), font=font_badge)
 
         # Badge 2: Step-by-Step Prompt Banner (Yellow Accent)
-        draw.rounded_rectangle([232, 356, 490, 398], radius=6, fill=(26, 35, 126, 240), outline=(255, 214, 0, 220), width=1)
+        draw.rounded_rectangle([232, 356, 490, 398], radius=6, fill=(26, 35, 126, 240), outline=COLOR_YELLOW_ACCENT + (220,), width=1)
         draw.text((246, 368), "CHECK ALLOTMENT STEP-BY-STEP", fill=COLOR_YELLOW_ACCENT + (255,), font=font_badge)
 
     else:
         # Stock_Review_Card_v1
-        # Ticker Pill
+        # Ticker Pill (sector accent outline)
         ticker_label = ticker if ticker else "MARKET UPDATE"
-        draw.rounded_rectangle([60, 356, 230, 398], radius=6, fill=(15, 23, 42, 240), outline=(56, 189, 248, 220), width=1)
+        draw.rounded_rectangle([60, 356, 230, 398], radius=6, fill=(15, 23, 42, 240), outline=sector_accent + (220,), width=1)
         dot_color = COLOR_GREEN_GAIN if meta["sentiment"] == "POSITIVE" else (COLOR_RED_RISK if meta["sentiment"] == "NEGATIVE" else COLOR_CYAN_ACCENT)
         draw.ellipse([76, 372, 86, 382], fill=dot_color + (255,))
         draw.text((96, 368), ticker_label, fill=(56, 189, 248, 255), font=font_badge)
@@ -646,28 +931,48 @@ def render_editorial_template(
         draw.text((256, 368), sentiment_label, fill=text_color, font=font_badge)
 
     # --------------------------------------------------------------------------
-    # Title Rendering (Clean Multiline with Drop Shadow)
+    # Title Rendering (Clean Multiline with Drop Shadow, Issue-Size Scaled)
     # --------------------------------------------------------------------------
+    # Detect issue size from title for font scaling:
+    # Large IPOs (>₹5000 Cr) get larger title font for emphasis
+    issue_size_match = re.search(r'₹\s*([\d,]+)\s*[Cc]r', title)
+    is_large_ipo = False
+    if issue_size_match:
+        try:
+            size_val = int(issue_size_match.group(1).replace(',', ''))
+            is_large_ipo = size_val >= 5000
+        except ValueError:
+            pass
+
+    title_font_size = 42 if is_large_ipo else 36
+    try:
+        font_title_large = ImageFont.truetype(str(bold_path), title_font_size) if bold_path else font_title
+    except Exception:
+        font_title_large = font_title
+
     words = title.split()
     lines = []
     current = []
+    working_font = font_title_large if is_large_ipo else font_title
     for w in words:
         current.append(w)
         test_line = " ".join(current)
-        box = font_title.getbbox(test_line)
-        line_w = (box[2] - box[0]) if box else len(test_line) * 18
-        if line_w > 1060:
+        box = working_font.getbbox(test_line)
+        line_w = (box[2] - box[0]) if box else len(test_line) * (title_font_size - 6)
+        max_line_width = 1060 if is_large_ipo else 1060
+        if line_w > max_line_width:
             current.pop()
             lines.append(" ".join(current))
             current = [w]
     if current:
         lines.append(" ".join(current))
 
-    y_pos = 416
-    for line in lines[:2]:
-        draw.text((62, y_pos + 2), line, fill=(0, 0, 0, 230), font=font_title)
-        draw.text((60, y_pos), line, fill=COLOR_WHITE + (255,), font=font_title)
-        y_pos += 48
+    y_pos = 420 if is_large_ipo else 416
+    line_height = 52 if is_large_ipo else 48
+    for line in lines[:3 if is_large_ipo else 2]:
+        draw.text((62, y_pos + 2), line, fill=(0, 0, 0, 230), font=working_font)
+        draw.text((60, y_pos), line, fill=COLOR_WHITE + (255,), font=working_font)
+        y_pos += line_height
 
     # --------------------------------------------------------------------------
     # Footer Branding Bar
@@ -728,6 +1033,7 @@ def generate_financial_media_asset(
 
     source_method = "INTERNET_SOURCED_AI_EDITED" if image_bytes else "CC0_FETCH"
     required_attribution = f"Feature Image: Editorial Archive / {chosen_query}" if image_bytes else None
+    gen_prompt = chosen_query if image_bytes else None
 
     # Priority B Fallback: Curated Verified Landmark Photo
     if not image_bytes:
