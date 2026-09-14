@@ -44,6 +44,7 @@ jobs:
           MAX_POSTS_PER_RUN: '3'
           PYTHONUNBUFFERED: '1'
         run: |
+          python hermes/editorial_agent.py
           python run_pipeline.py
 
       - name: Commit and Push Publication Tracker State

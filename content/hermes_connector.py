@@ -26,47 +26,51 @@ def fetch_hermes_pending_directives() -> List[Dict[str, Any]]:
         return []
 
     directives = []
-    # Pattern to match task blocks
+    # Pattern to match task blocks (allowing inline titles like ### [TASK: HERMES_STORY_PROPOSAL] — TITLE)
     task_blocks = re.findall(
-        r"###\s*\[TASK:\s*([^\]]+)\]\s*\n(.*?)(?=\n###|\Z)",
+        r"###\s*\[TASK:\s*([^\]]+)\][^\n]*\n(.*?)(?=\n###|\Z)",
         content,
         re.DOTALL
     )
 
     for task_name, body in task_blocks:
-        if "Status: PENDING" in body or "**Status**: PENDING" in body:
-            # Extract fields
+        if re.search(r"\*{0,2}Status:?\*{0,2}:?\s*PENDING", body, re.IGNORECASE):
             company = ""
             angle = ""
             instructions = ""
             visual_hint = ""
 
-            comp_match = re.search(r"\*\*(?:Target Company|Company|Ticker)\*\*:\s*(.*)", body)
-            if comp_match:
-                company = comp_match.group(1).strip()
+            for line in body.splitlines():
+                if re.search(r"\*\*(?:Target|Company|Ticker)", line, re.IGNORECASE):
+                    m = re.search(r"\*\*[^\*]+\*\*[:\s]*(.*)", line)
+                    if m: company = m.group(1).strip()
+                elif re.search(r"\*\*(?:Angle|Headline|Title)", line, re.IGNORECASE):
+                    m = re.search(r"\*\*[^\*]+\*\*[:\s]*(.*)", line)
+                    if m: angle = m.group(1).strip().strip('"').strip("'")
+                elif re.search(r"\*\*(?:Visual|Image)", line, re.IGNORECASE):
+                    m = re.search(r"\*\*[^\*]+\*\*[:\s]*(.*)", line)
+                    if m:
+                        raw_vis = m.group(1).strip().strip('`')
+                        visual_hint = raw_vis.split('(')[0].strip().strip('`').strip()
 
-            angle_match = re.search(r"\*\*(?:Angle|Headline Idea|Title)\*\*:\s*(.*)", body)
-            if angle_match:
-                angle = angle_match.group(1).strip()
-
-            instr_match = re.search(r"\*\*(?:Editorial Instructions|Instructions)\*\*:\s*(.*)", body)
+            instr_match = re.search(r"-\s*\*\*Editorial Instructions:?\*\*(.*?)(?=\n-\s*\*\*|\Z)", body, re.DOTALL)
             if instr_match:
                 instructions = instr_match.group(1).strip()
-
-            vis_match = re.search(r"\*\*(?:Visual Sourcing Hint|Visual Hint|Image)\*\*:\s*(.*)", body)
-            if vis_match:
-                visual_hint = vis_match.group(1).strip()
+            else:
+                instructions = body[:400]
 
             if company or angle:
                 title = angle or f"{company} Market Update"
+                clean_company = company.split(",")[0].split("(")[0].strip() if company else title
                 directives.append({
                     "source": "Hermes Editorial Directive",
                     "title": title,
-                    "company": company,
+                    "company": clean_company,
+                    "raw_company": company,
                     "summary": instructions or f"Editorial guidance from Hermes on {company}",
                     "visual_hint": visual_hint,
                     "raw_task_name": task_name,
-                    "url": f"https://ipobulletin.com/hermes-editorial/{company.lower().replace(' ', '-')}"
+                    "url": f"https://ipobulletin.com/hermes-editorial/{clean_company.lower().replace(' ', '-')[:30]}"
                 })
 
     if directives:
@@ -81,10 +85,12 @@ def mark_hermes_directive_completed(company_or_title: str, wp_id: int, wp_link: 
     if ANTIGRAVITY_INBOX.exists():
         try:
             content = ANTIGRAVITY_INBOX.read_text(encoding="utf-8")
-            updated = content.replace(
-                "**Status**: PENDING",
-                f"**Status**: COMPLETED ({now_str}) | WP ID: {wp_id} | Link: {wp_link}",
-                1
+            updated = re.sub(
+                r"(-\s*\*\*Status:?\*\*\s*PENDING|\*\*Status\*\*:\s*PENDING|Status:\s*PENDING)",
+                f"- **Status:** COMPLETED ({now_str}) | WP ID: {wp_id} | Link: {wp_link}",
+                content,
+                count=1,
+                flags=re.IGNORECASE
             )
             ANTIGRAVITY_INBOX.write_text(updated, encoding="utf-8")
         except Exception as e:
