@@ -10,7 +10,7 @@
 ## Active Directives from Hermes
 
 ### [TASK: HERMES_STORY_PROPOSAL] — SS Retail IPO Opens September 16: Price Band ₹403–₹424, GMP ₹120 (+28.30%), ₹500 Crore Mobile Retail Chain Issue Closes September 18
-- **Status:** PENDING
+- **Status:** COMPLETED (2026-09-15 03:20:49 AM IST) | WP ID: 314 | Link: https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-opens-sept-16-price-band-%e2%82%b9403-%e2%82%b9424-gmp-%e2%82%b9120-28/
 - **Target Company / Ticker:** SS Retail Limited
 - **Angle / Headline Idea:** "SS Retail IPO Opens September 16: Price Band ₹403–₹424, GMP at ₹120 (+28.30%), ₹500 Crore Mobile Retail Issue — Should You Subscribe?"
 - **Visual Sourcing Hint:** modern electronics retail store smartphone shop interior India
