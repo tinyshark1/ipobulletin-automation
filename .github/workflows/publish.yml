@@ -2,8 +2,8 @@ name: Autonomous 24/7 IPO Bulletin Publisher
 
 on:
   schedule:
-    # Runs every 10 minutes (6 posts per hour)
-    - cron: '*/10 * * * *'
+    # Runs every 30 minutes (3 posts per run = 6 posts per hour)
+    - cron: '*/30 * * * *'
   workflow_dispatch:
     # Allows manual trigger anytime from GitHub UI
 
@@ -41,7 +41,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PUBLISH_STATUS: 'publish'
-          MAX_POSTS_PER_RUN: '1'
+          MAX_POSTS_PER_RUN: '3'
           PYTHONUNBUFFERED: '1'
         run: |
           python run_pipeline.py

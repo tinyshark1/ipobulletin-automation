@@ -1,7 +1,7 @@
 """
-Continuous 10-Minute Publishing Daemon for IPO Bulletin.
-Runs 1 verified post per cycle, rests for 5 minutes, then resumes thorough multi-source research.
-Produces 6 verified posts per hour.
+Continuous 30-Minute Publishing Daemon for IPO Bulletin.
+Runs 3 verified posts per cycle, rests for 25 minutes, then resumes thorough multi-source research.
+Produces exactly 6 verified posts per hour (144 posts per day).
 """
 
 import sys
@@ -20,13 +20,13 @@ if hasattr(sys.stderr, "reconfigure"):
 
 from run_pipeline import run
 
-REST_MINUTES = 5
+REST_MINUTES = 25
 REST_SECONDS = REST_MINUTES * 60
 
 def start_daemon():
     print("=" * 70)
-    print("  IPO BULLETIN AUTONOMOUS 10-MIN DAEMON (6 POSTS / HOUR)")
-    print("  - Mode: 1 Verified Post -> 5 Min Rest -> Thorough Re-research")
+    print("  IPO BULLETIN AUTONOMOUS 30-MIN DAEMON (3 POSTS / 30 MIN = 6 POSTS / HOUR)")
+    print("  - Mode: 3 Verified Posts -> 25 Min Rest -> Thorough Re-research")
     print("=" * 70)
 
     cycle = 1
