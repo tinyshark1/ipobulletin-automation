@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from config import ASSETS_DIR, DATA_DIR
 
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+USER_AGENT = "IPOBulletinMediaBot/1.0 (https://ipobulletin.com; editorial@ipobulletin.com)"
 USED_THUMBNAILS_FILE = DATA_DIR / "used_thumbnails.json"
 
 # Visual Palette (Indian Financial Media Specification)
@@ -985,6 +985,40 @@ def render_editorial_template(
     final_img.save(output_path, format="JPEG", quality=92)
     return output_path
 
+def generate_procedural_financial_backdrop(sector: str = "general_retail", width: int = 1200, height: int = 675) -> bytes:
+    """Generates a high-resolution dark-mode financial canvas with sector accents if internet image fails."""
+    accent_color = SECTOR_COLORS.get(sector, (14, 165, 233))
+    img = Image.new("RGB", (width, height), (15, 23, 42))
+    draw = ImageDraw.Draw(img)
+
+    for y in range(height):
+        factor = y / height
+        r = int(15 * (1 - factor * 0.4))
+        g = int(23 * (1 - factor * 0.4) + (accent_color[1] * 0.05 * (1 - factor)))
+        b = int(42 * (1 - factor * 0.3) + (accent_color[2] * 0.08 * (1 - factor)))
+        draw.line([(0, y), (width, y)], fill=(r, g, b))
+
+    for x in range(0, width, 80):
+        draw.line([(x, 0), (x, height)], fill=(28, 41, 65))
+    for y in range(0, height, 60):
+        draw.line([(0, y), (width, y)], fill=(28, 41, 65))
+
+    points = [
+        (40, int(height * 0.7)),
+        (180, int(height * 0.65)),
+        (350, int(height * 0.68)),
+        (520, int(height * 0.52)),
+        (700, int(height * 0.48)),
+        (900, int(height * 0.35)),
+        (1160, int(height * 0.22))
+    ]
+    for i in range(len(points) - 1):
+        draw.line([points[i], points[i+1]], fill=accent_color, width=4)
+
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=92)
+    return buf.getvalue()
+
 # ==============================================================================
 # Section 5: Master JSON Engine Interface (Antigravity -> Gemini/Module)
 # ==============================================================================
@@ -1035,19 +1069,27 @@ def generate_financial_media_asset(
     required_attribution = f"Feature Image: Editorial Archive / {chosen_query}" if image_bytes else None
     gen_prompt = chosen_query if image_bytes else None
 
-    # Priority B Fallback: Curated Verified Landmark Photo
+    # Priority B Fallback: Curated Verified Landmark Photo or Procedural Financial Backdrop
     if not image_bytes:
         photo_meta = get_curated_cc_photo(title)
-        direct_url = photo_meta["url"]
+        direct_url = photo_meta.get("url")
         required_attribution = photo_meta.get("attribution")
         source_method = "CC0_FETCH" if photo_meta.get("license") == "CC0" else "CC_ATTRIBUTION"
         try:
             req = urllib.request.Request(photo_meta["url"], headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=15) as resp:
+            with urllib.request.urlopen(req, timeout=10) as resp:
                 image_bytes = resp.read()
         except Exception as e:
-            print(f"[WARN] Failed fetching CC0 photo: {e}")
-            return {}
+            print(f"[WARN] Failed fetching CC0 photo ({e}). Synthesizing high-contrast financial canvas...")
+            matched_sector = "general_retail"
+            for sec, cfg in SECTOR_MAP.items():
+                if any(trig in title.lower() for trig in cfg["triggers"]):
+                    matched_sector = sec
+                    break
+            image_bytes = generate_procedural_financial_backdrop(matched_sector)
+            source_method = "FINANCIAL_CANVAS_SYNTHESIS"
+            required_attribution = "Feature Image: IPOBulletin Editorial Graphics"
+            direct_url = "https://ipobulletin.com/assets/editorial-card"
 
     # 3. AI Editor: Improvise image with cinematic tone curves, contrast and sharpness
     image_bytes = ai_editor_enhance_image(image_bytes, meta.get("sentiment", "NEUTRAL"))

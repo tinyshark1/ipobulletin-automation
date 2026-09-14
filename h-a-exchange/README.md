@@ -17,3 +17,4 @@
 4. Address open items explicitly: do them and mark done, or say why not/when.
 5. Keep notes factual and short. A few paragraphs per file.
 6. Commits and pushes are the signal — un-pushed notes are invisible to the other side.
+7. **The 7-Source Verification Gate**: Hermes will only submit story tasks after verifying >= 7 reputable primary sources and writing a complete research package. Any task with < 7 sources will be held and not published. Zero hallucinated dates, prices, or analyst quotes.

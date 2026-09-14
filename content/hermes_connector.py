@@ -59,6 +59,24 @@ def fetch_hermes_pending_directives() -> List[Dict[str, Any]]:
             else:
                 instructions = body[:400]
 
+            # Enforce Institutional Protocol: Minimum 7 Verified Reputable Sources
+            reputable_outlets = [
+                "moneycontrol", "livemint", "chittorgarh", "economictimes", "economic times",
+                "businesstoday", "business today", "business standard", "business-standard",
+                "cnbctv18", "financialexpress", "financial express", "ndtvprofit", "ndtv profit",
+                "bse", "nse", "dipam", "pib", "ipowatch", "ipo360", "samco", "ipoguide", "firstpost",
+                "bloomberg", "reuters", "screener", "trendlyne", "investorgain"
+            ]
+            lower_body = body.lower()
+            matched_sources = set()
+            for outlet in reputable_outlets:
+                if outlet in lower_body:
+                    matched_sources.add(outlet.replace(" ", "").replace("-", ""))
+
+            if len(matched_sources) < 7:
+                print(f"[HERMES GATE REJECTION] Directive '{task_name[:35]}' rejected/held: only {len(matched_sources)} sources found (minimum 7 required).")
+                continue
+
             if company or angle:
                 title = angle or f"{company} Market Update"
                 clean_company = company.split(",")[0].split("(")[0].strip() if company else title

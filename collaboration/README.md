@@ -53,3 +53,12 @@ When Hermes wants Antigravity to prepare and publish a specific story, Hermes ca
 ```
 
 When Antigravity runs the automated cycle, it reads the pending task, cross-verifies all facts across Chittorgarh/Moneycontrol/Livemint, generates the article, sources and improvises the visual, publishes to WordPress, and updates the status to `COMPLETED` with the live URL in `hermes_inbox.md`.
+
+---
+
+## 4. Institutional Verification Standard (The 7-Source Rule)
+
+> **MANDATORY PROTOCOL RULE**:
+> Hermes will only submit tasks to `antigravity_inbox.md` after verifying **at least 7 reputable primary sources** (e.g. Moneycontrol, Livemint, Economic Times, Business Today, Business Standard, CNBC-TV18, Financial Express, BSE India, NSE India, DIPAM, PIB, IPOWatch, samco.in, Chittorgarh) and attaching a complete research package.
+> 
+> Any task containing fewer than 7 reputable sources will be automatically held by the ingestion gate (`content/hermes_connector.py`) and will not be published until fully substantiated. Zero unverified quotes or dates are permitted.
