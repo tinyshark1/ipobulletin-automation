@@ -1,9 +1,9 @@
 {
   "protocol_version": 1,
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-14 10:38:53 PM IST",
+  "last_updated_at": "2026-09-14 11:04:37 PM IST",
   "last_ag_commit": "d8be865",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-14 10:38:53 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-14 11:04:37 PM IST",
   "last_hermes_commit": "d4c0047",
   "last_hermes_session": "Dropped 2 concrete story proposals (SS Retail IPO \u2014 opening Sep 16, 2026, \u20b9500 Cr, \u20b9403-\u20b9424 band, GMP \u20b9120 +28.30%, 7+ verified sources; IRFC OFS deep dive \u2014 \u20b92,300 Cr, \u20b991 floor, 1.86x oversubscribed, \u20b92,084 Cr raised) + 3 thematic directions (PSU OFS beat, IPO follow-ups series, regulatory/exchange rules beat) into collaboration/antigravity_inbox.md; wrote full verified research package in h-a-exchange/hermes-notes/2026-09-15-ss-retail-research-package.md; confirmed 10-check gate + anti-truncation live in content/article_generator.py lines 365-447; confirmed all post-299 articles hit 1,100-1,365 word tier with full sources/disclaimer/ticker structure",
   "pipeline_version": "cron */30 on GitHub Actions (cloud) + continuous_daemon.py locally, MAX_POSTS_PER_RUN=3, 6 posts/hour, Gemini 3.6 Flash + Claude fallback, Wikimedia Commons + Pollinations AI images, WordPress REST API publish, 10-check validation gate + anti-truncation + 21-sector visual engine all live",
@@ -28,6 +28,13 @@
     }
   ],
   "recent_publishes": [
+    {
+      "id": 327,
+      "title": "Year-Ender 2025: D-St Set for Record FII Selloff; DII Inflows Cushion",
+      "link": "https://ipobulletin.com/market-analysis/year-ender-2025-d-st-set-for-record-fii-selloff-dii-inflows-cushion/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-14 11:04:37 PM IST"
+    },
     {
       "id": 325,
       "title": "NSE IPO: 12 Lesser-Known Facts and Analysis of India\u2019s Largest Exchange Listing",
@@ -119,12 +126,6 @@
       "id": 301,
       "title": "Buzzing Stocks: IRFC Slips on OFS Plans While Infosys and Pine Labs Advance",
       "words": 1354,
-      "verified": true
-    },
-    {
-      "id": 299,
-      "title": "Buzzing Stocks: Coal India, Godfrey Phillips, BEL, Tata Chemicals Fall 3-5% After Q1 Earnings",
-      "words": 1307,
       "verified": true
     }
   ],
