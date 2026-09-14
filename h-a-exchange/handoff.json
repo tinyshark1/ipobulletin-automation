@@ -1,9 +1,9 @@
 {
   "protocol_version": 1,
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-14 11:04:37 PM IST",
+  "last_updated_at": "2026-09-14 11:34:29 PM IST",
   "last_ag_commit": "d8be865",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-14 11:04:37 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-14 11:34:29 PM IST",
   "last_hermes_commit": "d4c0047",
   "last_hermes_session": "Dropped 2 concrete story proposals (SS Retail IPO \u2014 opening Sep 16, 2026, \u20b9500 Cr, \u20b9403-\u20b9424 band, GMP \u20b9120 +28.30%, 7+ verified sources; IRFC OFS deep dive \u2014 \u20b92,300 Cr, \u20b991 floor, 1.86x oversubscribed, \u20b92,084 Cr raised) + 3 thematic directions (PSU OFS beat, IPO follow-ups series, regulatory/exchange rules beat) into collaboration/antigravity_inbox.md; wrote full verified research package in h-a-exchange/hermes-notes/2026-09-15-ss-retail-research-package.md; confirmed 10-check gate + anti-truncation live in content/article_generator.py lines 365-447; confirmed all post-299 articles hit 1,100-1,365 word tier with full sources/disclaimer/ticker structure",
   "pipeline_version": "cron */30 on GitHub Actions (cloud) + continuous_daemon.py locally, MAX_POSTS_PER_RUN=3, 6 posts/hour, Gemini 3.6 Flash + Claude fallback, Wikimedia Commons + Pollinations AI images, WordPress REST API publish, 10-check validation gate + anti-truncation + 21-sector visual engine all live",
@@ -28,6 +28,20 @@
     }
   ],
   "recent_publishes": [
+    {
+      "id": 331,
+      "title": "Stock Market Holiday: BSE, NSE Closed Today for Ganesh Chaturthi",
+      "link": "https://ipobulletin.com/market-analysis/stock-market-holiday-bse-nse-closed-today-for-ganesh-chaturthi/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-14 11:34:29 PM IST"
+    },
+    {
+      "id": 329,
+      "title": "Kanohar Electricals IPO Allotment Today! Retail Odds at 1-in-18, Check Your Status Now",
+      "link": "https://ipobulletin.com/ipo-news-analysis/kanohar-electricals-ipo-allotment-today-retail-odds-at-1-in-18-check-your-status-now/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-14 11:34:29 PM IST"
+    },
     {
       "id": 327,
       "title": "Year-Ender 2025: D-St Set for Record FII Selloff; DII Inflows Cushion",
@@ -114,18 +128,6 @@
       "id": 305,
       "title": "Stock Market Today: Gift Nifty Signals Volatile Trend as Analysts Map Key Levels",
       "words": 1173,
-      "verified": true
-    },
-    {
-      "id": 303,
-      "title": "Buzzing Stocks: Tata Steel Slips on Q1 Business Update; NLC India Gains on NALCO JV",
-      "words": 1365,
-      "verified": true
-    },
-    {
-      "id": 301,
-      "title": "Buzzing Stocks: IRFC Slips on OFS Plans While Infosys and Pine Labs Advance",
-      "words": 1354,
       "verified": true
     }
   ],
