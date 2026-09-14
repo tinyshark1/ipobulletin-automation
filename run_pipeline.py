@@ -19,8 +19,9 @@ from config import MAX_POSTS_PER_RUN, PUBLISH_STATUS
 from research.rss_fetcher import get_all_rss_articles
 from research.google_news import get_all_google_news_topics
 from research.trending_scraper import get_google_trends_topics
+from research.verifier import verify_and_ground_topic
 from content.dedup import is_duplicate, record_published
-from content.article_generator import generate_article, sanitize_html_for_dark_mode
+from content.article_generator import generate_article, sanitize_html_for_dark_mode, validate_article_facts
 from media.featured_image import get_or_generate_image, get_inline_reference_html
 from research.market_data import detect_ticker, fetch_live_quote, generate_live_ticker_card_html
 from publisher.wp_client import test_connection, upload_featured_image, publish_post
@@ -55,19 +56,31 @@ def run():
     # Prioritize trending topics first, followed by real-time buzzing news, then RSS
     all_items = trending_items + google_items + rss_items
 
-    # 3. Deduplication and Selection
-    print("\n[3/5] Filtering out previously published stories...")
+    # 3. Deduplication and Multi-Source Fact Verification
+    print("\n[3/5] Deduplicating and cross-verifying facts across primary financial sources...")
     fresh_items = []
     for item in all_items:
-        if not is_duplicate(item.get("url", ""), item.get("title", "")):
-            fresh_items.append(item)
+        url = item.get("url", "")
+        title = item.get("title", "")
+        if is_duplicate(url, title):
+            continue
+
+        # Ground truth verification across primary sources
+        is_verified, reason, dossier = verify_and_ground_topic(item)
+        if not is_verified:
+            print(f"[REJECTED] {title[:60]}... -> {reason}")
+            continue
+
+        print(f"[VERIFIED] '{dossier.get('entity')}' corroborated across primary sources")
+        item["verified_dossier"] = dossier
+        fresh_items.append(item)
         if len(fresh_items) >= MAX_POSTS_PER_RUN:
             break
 
-    print(f"[OK] Selected {len(fresh_items)} fresh topics to process (Cap: {MAX_POSTS_PER_RUN})")
+    print(f"[OK] Selected {len(fresh_items)} verified topics to process (Cap: {MAX_POSTS_PER_RUN})")
 
     if not fresh_items:
-        print("[i] No new topics to publish right now. All caught up!")
+        print("[i] No new verified topics to publish right now. All caught up!")
         return
 
     # 4. Generate and Publish
@@ -78,10 +91,17 @@ def run():
         print(f"\n--- Processing Story {idx}/{len(fresh_items)} ---")
         print(f"Source: {item.get('source')} | Title: {item.get('title')[:60]}...")
 
-        # A. AI Content Generation
-        article_data = generate_article(item)
+        # A. AI Content Generation Grounded in Verified Dossier
+        dossier = item.get("verified_dossier")
+        article_data = generate_article(item, dossier=dossier)
         if not article_data:
             print("[!] Skipping: AI generation returned empty result.")
+            continue
+
+        # Pre-publish fact & format validation
+        is_valid, val_msg = validate_article_facts(article_data, dossier)
+        if not is_valid:
+            print(f"[!] Validation failed for {item.get('title')[:50]}: {val_msg}. Skipping publication.")
             continue
 
         title = article_data.get("title", item.get("title"))

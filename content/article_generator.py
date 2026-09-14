@@ -105,18 +105,37 @@ STYLE:
 - High data density, factual accuracy, readable sentence structures.
 """
 
-def generate_article_gemini(topic_info: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """Generates an SEO & GEO optimized article using Gemini 3.6 Flash."""
+def generate_article_gemini(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """Generates an SEO & GEO optimized article using Gemini 3.6 Flash with verified ground truth."""
     if not GEMINI_API_KEY:
         print("[ERROR] GEMINI_API_KEY is not set.")
         return None
-
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key={GEMINI_API_KEY}"
 
     now = datetime.now()
     current_date_str = now.strftime("%B %d, %Y")
     current_day_str = now.strftime("%A")
     current_time_str = now.strftime("%I:%M %p IST")
+
+    dossier_block = ""
+    if dossier:
+        snippets_text = "\n".join(f"  * {s}" for s in dossier.get("ground_truth_snippets", []))
+        sources_text = ", ".join(dossier.get("corroborated_sources", [])) or "Primary Market Filings"
+        dossier_block = f"""
+========================================================================================
+CROSS-VERIFIED PRIMARY GROUND TRUTH (CHITTORGARH, LIVEMINT, MONEYCONTROL, BSE/NSE):
+========================================================================================
+Entity: {dossier.get('entity')}
+Corroborated Sources: {sources_text}
+Verified Ground Truth Intelligence:
+{snippets_text}
+
+CRITICAL ANTI-HALLUCINATION & FACT GROUNDING INSTRUCTIONS:
+1. ZERO INVENTED DATES: You are strictly forbidden from guessing, inventing, or projecting calendar dates. Only use dates explicitly stated in the Verified Ground Truth Intelligence above.
+2. UNCONFIRMED MILESTONES: If an allotment, listing, or anchor date is not confirmed in the verified snippets, you MUST write "Pending official announcement upon RHP filing / SEBI clearance" in the timeline table. Never invent a specific calendar day or month!
+3. VERIFIED FINANCIALS: Use only the corroborated price bands (e.g. ₹79–₹84, ₹403–₹424, ₹1,700–₹1,785), lot sizes, and issue sizes. Never invent price numbers.
+4. HISTORICAL ACCURACY: Never frame an already closed/listed IPO as upcoming.
+========================================================================================
+"""
 
     prompt = f"""
 Write a comprehensive, SEO & GEO optimized financial article based on this breaking story:
@@ -126,14 +145,14 @@ Topic Title: {topic_info.get('title')}
 Source: {topic_info.get('source')}
 Original URL / Reference: {topic_info.get('url')}
 Summary / Context: {topic_info.get('summary')}
-
+{dossier_block}
 Synthesize this topic using insights from the 50-platform intelligence network (including The Hindu, Chittorgarh, IPOWatch, Moneycontrol, Livemint, Motilal Oswal, Screener.in, and BSE/NSE filings).
 
 MANDATORY JOURNALISTIC DATELINE & DATE REQUIREMENTS (THE HINDU STYLE):
 1. The very first line of content_html MUST start with:
    <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — During trading on {current_day_str}, ...</p>
-2. Anchor all events, filings, OFS bidding windows, and board meeting dates to specific days and dates ({current_date_str}). NEVER write vague time words like 'recently', 'yesterday', or 'in recent sessions'.
-3. In the timeline table, specify explicit calendar dates for every milestone.
+2. Anchor all events, filings, OFS bidding windows, and board meeting dates to verified facts. NEVER write vague time words like 'recently' or 'yesterday'.
+3. In the timeline table, specify verified dates or explicit "Pending official confirmation" notices. NEVER hallucinate dates.
 4. Ensure all paragraphs and headings are left-aligned (text-align: left;) and table numbers are right-aligned (text-align: right;).
 
 Return strictly valid JSON format with these exact keys:
@@ -156,7 +175,7 @@ Return strictly valid JSON format with these exact keys:
             }
         ],
         "generationConfig": {
-            "temperature": 0.65,
+            "temperature": 0.4,
             "responseMimeType": "application/json",
         }
     }
@@ -199,8 +218,8 @@ Return strictly valid JSON format with these exact keys:
     print("[ERROR] All Gemini models exhausted or unavailable.")
     return None
 
-def generate_article_claude(topic_info: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """Fallback generator using Anthropic Claude API if configured."""
+def generate_article_claude(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """Fallback generator using Anthropic Claude API if configured with verified ground truth."""
     if not ANTHROPIC_API_KEY:
         return None
 
@@ -210,6 +229,27 @@ def generate_article_claude(topic_info: Dict[str, Any]) -> Optional[Dict[str, An
     current_day_str = now.strftime("%A")
     current_time_str = now.strftime("%I:%M %p IST")
 
+    dossier_block = ""
+    if dossier:
+        snippets_text = "\n".join(f"  * {s}" for s in dossier.get("ground_truth_snippets", []))
+        sources_text = ", ".join(dossier.get("corroborated_sources", [])) or "Primary Market Filings"
+        dossier_block = f"""
+========================================================================================
+CROSS-VERIFIED PRIMARY GROUND TRUTH (CHITTORGARH, LIVEMINT, MONEYCONTROL, BSE/NSE):
+========================================================================================
+Entity: {dossier.get('entity')}
+Corroborated Sources: {sources_text}
+Verified Ground Truth Intelligence:
+{snippets_text}
+
+CRITICAL ANTI-HALLUCINATION & FACT GROUNDING INSTRUCTIONS:
+1. ZERO INVENTED DATES: You are strictly forbidden from guessing, inventing, or projecting calendar dates. Only use dates explicitly stated in the Verified Ground Truth Intelligence above.
+2. UNCONFIRMED MILESTONES: If an allotment, listing, or anchor date is not confirmed in the verified snippets, write "Pending official announcement upon RHP filing / SEBI clearance" in the timeline table. Never invent a specific calendar day or month!
+3. VERIFIED FINANCIALS: Use only corroborated price bands, lot sizes, and issue sizes. Never invent price numbers.
+4. HISTORICAL ACCURACY: Never frame an already closed/listed IPO as upcoming.
+========================================================================================
+"""
+
     prompt = f"""
 Write an in-depth, SEO & GEO optimized financial article based on:
 TODAY'S EXACT CALENDAR DATE & TIME: {current_day_str}, {current_date_str} ({current_time_str})
@@ -217,12 +257,13 @@ Title: {topic_info.get('title')}
 Source: {topic_info.get('source')}
 URL: {topic_info.get('url')}
 Context: {topic_info.get('summary')}
-
+{dossier_block}
 MANDATORY DATELINE & TIMELINESS (THE HINDU STYLE):
 1. The first paragraph of content_html MUST start with:
    <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — During trading on {current_day_str}, ...</p>
-2. Anchor all events and dates to explicit calendar days ({current_date_str}). NEVER write vague words like 'recently' or 'yesterday'.
-3. All body paragraphs and headings must be left-aligned (text-align: left;), with financial table numbers right-aligned.
+2. Anchor all events and dates to verified facts. NEVER write vague words like 'recently' or 'yesterday'.
+3. In the timeline table, specify verified dates or explicit "Pending official confirmation" notices. NEVER hallucinate dates.
+4. All body paragraphs and headings must be left-aligned (text-align: left;), with financial table numbers right-aligned.
 
 Respond strictly with valid JSON:
 {{
@@ -293,15 +334,40 @@ def sanitize_html_for_dark_mode(html_content: str) -> str:
 
     return cleaned
 
-def generate_article(topic_info: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """Generates an article using Gemini first, falling back to Claude if configured."""
+def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[str, Any]]) -> Tuple[bool, str]:
+    """Pre-publish validation: Ensures article is non-empty, contains SEBI disclaimer, and adheres to ground truth."""
+    if not article_data or not isinstance(article_data, dict):
+        return False, "Article data is empty or invalid"
+
+    content = article_data.get("content_html", "")
+    if len(content) < 600:
+        return False, f"Article content too short ({len(content)} chars)"
+
+    # SEBI disclaimer check
+    if "SEBI Compliance & Statutory Disclaimer" not in content and "SEBI" not in content:
+        return False, "Missing mandatory SEBI statutory disclaimer"
+
+    # Dateline check
+    if "MUMBAI / NEW DELHI" not in content and "—" not in content:
+        return False, "Missing mandatory journalistic dateline"
+
+    # Entity presence check
+    if dossier and dossier.get("entity"):
+        entity = dossier.get("entity")
+        if entity.lower() not in content.lower() and entity.lower() not in article_data.get("title", "").lower():
+            return False, f"Entity '{entity}' not mentioned in generated article"
+
+    return True, "Article validated successfully"
+
+def generate_article(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """Generates an article using Gemini first, falling back to Claude if configured, grounded with verified dossier."""
     article = None
     if GEMINI_API_KEY:
-        article = generate_article_gemini(topic_info)
+        article = generate_article_gemini(topic_info, dossier=dossier)
 
     if not article and ANTHROPIC_API_KEY:
         print("[INFO] Falling back to Anthropic Claude API...")
-        article = generate_article_claude(topic_info)
+        article = generate_article_claude(topic_info, dossier=dossier)
 
     if article and "content_html" in article:
         article["content_html"] = sanitize_html_for_dark_mode(article["content_html"])

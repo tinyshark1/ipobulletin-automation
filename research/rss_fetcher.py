@@ -37,8 +37,14 @@ def fetch_rss_feed(source: Dict[str, str]) -> List[Dict[str, str]]:
             for entry in feed.entries[:15]:
                 title = entry.get("title", "").strip()
                 link = entry.get("link", "").strip()
-                summary = clean_html(entry.get("summary", entry.get("description", "")))
                 pub_date = entry.get("published", "")
+                summary = clean_html(entry.get("summary", entry.get("description", "")))
+                # Filter out stale items older than 5 days
+                if hasattr(entry, "published_parsed") and entry.published_parsed:
+                    import time
+                    entry_time = time.mktime(entry.published_parsed)
+                    if (time.time() - entry_time) > (5 * 86400):
+                        continue
 
                 if title and link:
                     articles.append({
