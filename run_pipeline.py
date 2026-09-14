@@ -35,6 +35,11 @@ def run():
     print("  IPO BULLETIN AI CONTENT ENGINE - AUTOMATION PIPELINE")
     print("=" * 60)
 
+    # 0. Synchronize with Cloud
+    print("\n[0/5] Synchronizing latest cloud state from GitHub...")
+    from content.cloud_local_sync import git_pull_latest, update_handoff_state, git_commit_and_push
+    git_pull_latest()
+
     # 1. Test WordPress Connection
     print("\n[1/5] Testing WordPress API connection...")
     conn = test_connection()
@@ -88,6 +93,7 @@ def run():
     # 4. Generate and Publish
     print("\n[4/5] Generating AI articles and publishing to ipobulletin.com...")
     published_count = 0
+    newly_published = []
 
     for idx, item in enumerate(fresh_items, 1):
         print(f"\n--- Processing Story {idx}/{len(fresh_items)} ---")
@@ -168,16 +174,24 @@ def run():
             wp_link = post_result.get("link")
             print(f"[OK] SUCCESSFULLY PUBLISHED! WP ID: {wp_id} | Link: {wp_link}")
             record_published(item.get("url", ""), item.get("title", ""), wp_id, category)
+            newly_published.append({"id": wp_id, "title": title, "link": wp_link})
             if item.get("source") == "Hermes Editorial Directive":
                 mark_hermes_directive_completed(item.get("company") or item.get("title"), wp_id, wp_link)
             published_count += 1
         else:
             print("[!] Failed to publish post to WordPress.")
 
-    # 5. Summary
+    # 5. Summary & State Sync
     print("\n" + "=" * 60)
     print(f"  PIPELINE COMPLETE: {published_count} articles published.")
     print("=" * 60)
+
+    if published_count > 0:
+        import os
+        env_label = "cloud (github-actions)" if os.getenv("GITHUB_ACTIONS") else "localhost (pc)"
+        print(f"\n[SYNC] Updating exchange handoff and synchronizing state to GitHub ({env_label})...")
+        update_handoff_state(env_label, new_publishes=newly_published)
+        git_commit_and_push(env_label)
 
 if __name__ == "__main__":
     run()
