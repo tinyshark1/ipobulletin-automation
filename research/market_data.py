@@ -1,0 +1,293 @@
+"""Live Indian stock ticker and market data retrieval engine."""
+
+import json
+import re
+import urllib.parse
+import urllib.request
+from typing import Optional, Dict, Any
+
+# Extensive map of common company names & keywords to their official NSE tickers
+COMMON_NSE_TICKERS: Dict[str, str] = {
+    # Public Sector & Railways
+    "irfc": "IRFC.NS",
+    "railway finance": "IRFC.NS",
+    "rvnl": "RVNL.NS",
+    "railtel": "RAILTEL.NS",
+    "irctc": "IRCTC.NS",
+    "ircon": "IRCON.NS",
+    "bel": "BEL.NS",
+    "bharat electronics": "BEL.NS",
+    "hal": "HAL.NS",
+    "hindustan aeronautics": "HAL.NS",
+    "mazagon": "MAZDOCK.NS",
+    "bhel": "BHEL.NS",
+    "coal india": "COALINDIA.NS",
+    "nlc india": "NLCINDIA.NS",
+    "nlc": "NLCINDIA.NS",
+    "ntpc": "NTPC.NS",
+    "ongc": "ONGC.NS",
+    "power grid": "POWERGRID.NS",
+    "gail": "GAIL.NS",
+    "ioc": "IOC.NS",
+    "bpcl": "BPCL.NS",
+    "hpcl": "HINDPETRO.NS",
+
+    # Banking & Financials
+    "sbi": "SBIN.NS",
+    "state bank": "SBIN.NS",
+    "hdfc bank": "HDFCBANK.NS",
+    "hdfc": "HDFCBANK.NS",
+    "icici bank": "ICICIBANK.NS",
+    "axis bank": "AXISBANK.NS",
+    "kotak": "KOTAKBANK.NS",
+    "pnb": "PNB.NS",
+    "bank of baroda": "BANKBARODA.NS",
+    "canara bank": "CANBK.NS",
+    "union bank": "UNIONBANK.NS",
+    "idfc first": "IDFCFIRSTB.NS",
+    "federal bank": "FEDERALBNK.NS",
+    "bajaj finance": "BAJFINANCE.NS",
+    "bajaj finserv": "BAJAJFINSV.NS",
+
+    # Steel & Metals & Mining
+    "tata steel": "TATASTEEL.NS",
+    "jsw steel": "JSWSTEEL.NS",
+    "jindal steel": "JINDALSTEL.NS",
+    "sail": "SAIL.NS",
+    "hindalco": "HINDALCO.NS",
+    "vedanta": "VEDL.NS",
+    "hindustan zinc": "HINDZINC.NS",
+    "hind zinc": "HINDZINC.NS",
+    "nalco": "NATIONALUM.NS",
+    "national aluminium": "NATIONALUM.NS",
+    "nmdc": "NMDC.NS",
+
+    # IT & Telecom
+    "tcs": "TCS.NS",
+    "tata consultancy": "TCS.NS",
+    "infy": "INFY.NS",
+    "infosys": "INFY.NS",
+    "wipro": "WIPRO.NS",
+    "hcl tech": "HCLTECH.NS",
+    "tech mahindra": "TECHM.NS",
+    "l&t technology": "LTTS.NS",
+    "persistent": "PERSISTENT.NS",
+    "coforge": "COFORGE.NS",
+    "mphasis": "MPHASIS.NS",
+    "bharti airtel": "BHARTIARTL.NS",
+    "airtel": "BHARTIARTL.NS",
+    "vodafone idea": "IDEA.NS",
+
+    # Auto & Ancillaries
+    "tata motors": "TATAMOTORS.NS",
+    "maruti": "MARUTI.NS",
+    "mahindra": "M&M.NS",
+    "m&m": "M&M.NS",
+    "hero motocorp": "HEROMOTOCO.NS",
+    "bajaj auto": "BAJAJ-AUTO.NS",
+    "eicher": "EICHERMOT.NS",
+    "tvs motor": "TVSMOTOR.NS",
+    "force motors": "FORCEMOT.NS",
+    "samvardhana": "MOTHERSON.NS",
+    "motherson": "MOTHERSON.NS",
+    "balkrishna": "BALKRISIND.NS",
+    "mrf": "MRF.NS",
+    "apollo tyres": "APOLLOTYRE.NS",
+
+    # Pharma & Chemicals
+    "sun pharma": "SUNPHARMA.NS",
+    "dr reddy": "DRREDDY.NS",
+    "cipla": "CIPLA.NS",
+    "divi": "DIVISLAB.NS",
+    "lupin": "LUPIN.NS",
+    "aurobindo": "AUROPHARMA.NS",
+    "wanbury": "WANBURY.NS",
+    "rallis": "RALLIS.NS",
+    "tata chemicals": "TATACHEM.NS",
+    "deepak nitrite": "DEEPAKNTR.NS",
+    "pidilite": "PIDILITIND.NS",
+    "upl": "UPL.NS",
+    "srf": "SRF.NS",
+
+    # Midcaps, Smallcaps & Infrastructure
+    "ems": "EMSLIMITED.NS",
+    "ems limited": "EMSLIMITED.NS",
+    "godfrey phillips": "GODFRYPHLP.NS",
+    "rashi peripherals": "RPTECH.NS",
+    "solar industries": "SOLARINDS.NS",
+    "l&t": "LT.NS",
+    "larsent": "LT.NS",
+    "reliance": "RELIANCE.NS",
+    "itc": "ITC.NS",
+    "titan": "TITAN.NS",
+    "asian paints": "ASIANPAINT.NS",
+    "zomato": "ZOMATO.NS",
+    "swiggy": "SWIGGY.NS",
+    "ola electric": "OLAELEC.NS",
+    "paytm": "PAYTM.NS",
+    "bse": "BSE.NS",
+    "tata power": "TATAPOWER.NS",
+    "adani enterprises": "ADANIENT.NS",
+    "adani ports": "ADANIPORTS.NS",
+    "adani green": "ADANIGREEN.NS",
+
+    # Sectoral Indices
+    "bank nifty": "^NSEBANK",
+    "nifty bank": "^NSEBANK",
+    "nifty it": "^CNXIT",
+    "nifty auto": "^CNXAUTO",
+    "nifty metal": "^CNXMETAL",
+    "nifty pharma": "^CNXPHARMA",
+    "nifty fmcg": "^CNXFMCG",
+    "nifty energy": "^CNXENERGY",
+    "nifty media": "^CNXMEDIA",
+    "nifty infra": "^CNXINFRA",
+    "nifty midcap": "NIFTY_MIDCAP_100.NS",
+    "nifty smallcap": "NIFTY_SMLCAP_100.NS",
+    "nifty": "^NSEI",
+    "sensex": "^BSESN",
+}
+
+def search_indian_ticker(query: str) -> Optional[str]:
+    """Dynamically queries Yahoo Finance search for Indian stock tickers (Mainboard or SME)."""
+    clean_q = re.sub(r"[^\w\s]", " ", query).strip()
+    # Remove generic noise words
+    clean_q = re.sub(r"\b(ltd|limited|shares|stock|share|update|falls|rallies|buzzing|news|q1|q2|q3|q4|fy\d+)\b", "", clean_q, flags=re.I).strip()
+    if not clean_q or len(clean_q) < 3:
+        return None
+
+    url = f"https://query2.finance.yahoo.com/v1/finance/search?q={urllib.parse.quote(clean_q)}&quotesCount=8&newsCount=0"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            for q in data.get("quotes", []):
+                sym = q.get("symbol", "")
+                if sym.endswith(".NS") or sym.endswith(".BO"):
+                    return sym
+    except Exception as e:
+        print(f"[INFO] Dynamic ticker search skipped for '{query}': {e}")
+    return None
+
+def detect_ticker(title: str, summary: str = "") -> str:
+    """Detects the PRIMARY stock ticker from the title, prioritizing the lead subject."""
+    clean_title = re.sub(r"^buzzing\s*stocks?\s*:\s*", "", title, flags=re.I).strip()
+    clean_lower = clean_title.lower()
+
+    # 1. Match against static Indian ticker dictionary, picking earliest occurrence in title
+    best_ticker = None
+    earliest_pos = 9999
+    for keyword, ticker in COMMON_NSE_TICKERS.items():
+        match = re.search(rf"\b{re.escape(keyword)}\b", clean_lower)
+        if match and match.start() < earliest_pos:
+            earliest_pos = match.start()
+            best_ticker = ticker
+
+    if best_ticker:
+        return best_ticker
+
+    # 2. Extract prominent capitalized tokens from headline for dynamic search
+    tokens = re.findall(r"\b[A-Z][a-zA-Z0-9]{2,}\b", clean_title)
+    # Ignore common headline words
+    noise = {"Stocks", "Shares", "Surge", "Slips", "Jumps", "Falls", "Hits", "Rally", "Rallies", "Today", "Buzzing", "Update", "After", "Before", "Orders", "Order", "Price", "Target"}
+    candidate_names = [t for t in tokens if t not in noise]
+
+    for name in candidate_names[:3]:
+        dynamic_sym = search_indian_ticker(name)
+        if dynamic_sym:
+            return dynamic_sym
+
+    # 3. Sectoral keywords check
+    full_text = f"{title} {summary}".lower()
+    if any(k in full_text for k in ["banking", "bank stocks", "psu banks"]):
+        return "^NSEBANK"
+    elif any(k in full_text for k in ["tech stocks", "it stocks", "it sector"]):
+        return "^CNXIT"
+    elif any(k in full_text for k in ["auto stocks", "automobile", "two wheeler"]):
+        return "^CNXAUTO"
+    elif any(k in full_text for k in ["metal stocks", "steel industry", "iron"]):
+        return "^CNXMETAL"
+    elif any(k in full_text for k in ["pharma stocks", "usfda", "drug"]):
+        return "^CNXPHARMA"
+
+    # Default to Nifty 50 benchmark
+    return "^NSEI"
+
+def fetch_live_quote(symbol: str) -> Optional[Dict[str, Any]]:
+    """Fetches real-time market quote data for an Indian stock ticker."""
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=1d"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            meta = data.get("chart", {}).get("result", [{}])[0].get("meta", {})
+            ltp = meta.get("regularMarketPrice")
+            if ltp is None:
+                return None
+
+            prev_close = meta.get("previousClose") or meta.get("chartPreviousClose") or ltp
+            change = ltp - prev_close
+            pct_change = (change / prev_close) * 100 if prev_close else 0
+
+            return {
+                "symbol": symbol.replace(".NS", "").replace("^", ""),
+                "full_symbol": symbol,
+                "ltp": round(float(ltp), 2),
+                "prev_close": round(float(prev_close), 2),
+                "change": round(float(change), 2),
+                "pct_change": round(float(pct_change), 2),
+                "high": round(float(meta.get("regularMarketDayHigh", ltp)), 2),
+                "low": round(float(meta.get("regularMarketDayLow", ltp)), 2),
+                "h52": round(float(meta.get("fiftyTwoWeekHigh", ltp)), 2),
+                "l52": round(float(meta.get("fiftyTwoWeekLow", ltp)), 2),
+                "currency": meta.get("currency", "INR"),
+            }
+    except Exception as e:
+        print(f"[INFO] Live quote lookup for {symbol} skipped: {e}")
+        return None
+
+def generate_live_ticker_card_html(quote: Dict[str, Any], company_display: str = "") -> str:
+    """Renders a sleek, compact, integrated live market data strip that blends naturally into articles."""
+    is_positive = quote["change"] >= 0
+    color = "#10b981" if is_positive else "#ef4444"  # Emerald green or Coral red
+    bg_pill = "rgba(16, 185, 129, 0.12)" if is_positive else "rgba(239, 68, 68, 0.12)"
+    sign = "+" if is_positive else ""
+    icon = "▲" if is_positive else "▼"
+
+    symbol_raw = quote["symbol"]
+    if symbol_raw == "NSEI":
+        display_name = "NIFTY 50"
+        ticker_label = "INDEX"
+    elif symbol_raw == "BSESN":
+        display_name = "SENSEX"
+        ticker_label = "INDEX"
+    else:
+        display_name = company_display or symbol_raw
+        ticker_label = f"NSE: {symbol_raw}"
+
+    return f"""
+<div class="ipo-live-market-strip" style="margin: 16px 0 22px 0; padding: 10px 16px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; backdrop-filter: blur(4px);">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background-color: #10b981;"></span>
+      <strong style="font-size: 0.95rem; font-weight: 700; color: #f8fafc; letter-spacing: -0.01em;">{display_name}</strong>
+      <span style="font-size: 0.74rem; font-weight: 600; color: #94a3b8; background: rgba(148, 163, 184, 0.12); padding: 2px 6px; border-radius: 4px;">{ticker_label}</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span style="font-size: 1.15rem; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">₹{quote['ltp']:,.2f}</span>
+      <span style="padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 0.8rem; color: {color}; background-color: {bg_pill}; border: 1px solid {color}33;">
+        {icon} {sign}₹{abs(quote['change']):,.2f} ({sign}{quote['pct_change']:.2f}%)
+      </span>
+    </div>
+  </div>
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 7px; font-size: 0.76rem; color: #94a3b8;">
+    <span>Prev Close: <strong style="color: #e2e8f0; font-weight: 600;">₹{quote['prev_close']:,.2f}</strong></span>
+    <span>Day Range: <strong style="color: #e2e8f0; font-weight: 600;">₹{quote['low']:,.2f} – ₹{quote['high']:,.2f}</strong></span>
+    <span>52W Range: <strong style="color: #e2e8f0; font-weight: 600;">₹{quote['l52']:,.2f} – ₹{quote['h52']:,.2f}</strong></span>
+    <span style="color: #38bdf8; font-weight: 600;">● Real-Time Feed</span>
+  </div>
+</div>
+"""

@@ -1,0 +1,23 @@
+# Environment & Secrets (NEVER COMMIT)
+.env
+backup env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Generated Assets (Keep fonts, ignore ephemeral downloads)
+assets/*.jpg
+assets/*.png
+assets/*.webp
+!assets/fonts/
+
+# Logs
+logs/
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db

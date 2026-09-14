@@ -1,0 +1,159 @@
+"""Master Pipeline Runner for IPO Bulletin AI Content Engine."""
+
+import sys
+import os
+import re
+from pathlib import Path
+
+# Add project root to path
+BASE_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE_DIR))
+
+# Ensure UTF-8 output encoding on Windows consoles
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+from config import MAX_POSTS_PER_RUN, PUBLISH_STATUS
+from research.rss_fetcher import get_all_rss_articles
+from research.google_news import get_all_google_news_topics
+from research.trending_scraper import get_google_trends_topics
+from content.dedup import is_duplicate, record_published
+from content.article_generator import generate_article, sanitize_html_for_dark_mode
+from media.featured_image import get_or_generate_image, get_inline_reference_html
+from research.market_data import detect_ticker, fetch_live_quote, generate_live_ticker_card_html
+from publisher.wp_client import test_connection, upload_featured_image, publish_post
+
+def slugify(text: str) -> str:
+    cleaned = re.sub(r"[^\w\s-]", "", text.lower())
+    return re.sub(r"[-\s]+", "-", cleaned).strip("-")
+
+def run():
+    print("=" * 60)
+    print("  IPO BULLETIN AI CONTENT ENGINE - AUTOMATION PIPELINE")
+    print("=" * 60)
+
+    # 1. Test WordPress Connection
+    print("\n[1/5] Testing WordPress API connection...")
+    conn = test_connection()
+    if not conn.get("success"):
+        print(f"[!] WordPress connection failed: {conn.get('error')}")
+        print("[!] Please verify your .env file credentials using 'python setup_credentials.py'")
+        return
+    print(f"[OK] Connected to WordPress as user: {conn.get('user')} (ID: {conn.get('id')})")
+
+    # 2. Gather Research Data (Google Trends, Social Buzz, Breaking News & RSS)
+    print("\n[2/5] Scanning trending topics, social buzz & financial media...")
+    trending_items = get_google_trends_topics()
+    google_items = get_all_google_news_topics()
+    rss_items = get_all_rss_articles()
+    
+    total_found = len(trending_items) + len(google_items) + len(rss_items)
+    print(f"[OK] Found {len(trending_items)} Google Trends topics, {len(google_items)} Buzzing News topics, and {len(rss_items)} RSS stories ({total_found} total)")
+
+    # Prioritize trending topics first, followed by real-time buzzing news, then RSS
+    all_items = trending_items + google_items + rss_items
+
+    # 3. Deduplication and Selection
+    print("\n[3/5] Filtering out previously published stories...")
+    fresh_items = []
+    for item in all_items:
+        if not is_duplicate(item.get("url", ""), item.get("title", "")):
+            fresh_items.append(item)
+        if len(fresh_items) >= MAX_POSTS_PER_RUN:
+            break
+
+    print(f"[OK] Selected {len(fresh_items)} fresh topics to process (Cap: {MAX_POSTS_PER_RUN})")
+
+    if not fresh_items:
+        print("[i] No new topics to publish right now. All caught up!")
+        return
+
+    # 4. Generate and Publish
+    print("\n[4/5] Generating AI articles and publishing to ipobulletin.com...")
+    published_count = 0
+
+    for idx, item in enumerate(fresh_items, 1):
+        print(f"\n--- Processing Story {idx}/{len(fresh_items)} ---")
+        print(f"Source: {item.get('source')} | Title: {item.get('title')[:60]}...")
+
+        # A. AI Content Generation
+        article_data = generate_article(item)
+        if not article_data:
+            print("[!] Skipping: AI generation returned empty result.")
+            continue
+
+        title = article_data.get("title", item.get("title"))
+        category = article_data.get("category", "IPO News & Analysis")
+        tags = article_data.get("tags", ["IPO", "Stock Market", "Investment"])
+        excerpt = article_data.get("excerpt", "")
+        content_html = article_data.get("content_html", "")
+        image_query = article_data.get("image_query", title)
+
+        # 1. Detect stock ticker and inject real-time LTP snapshot card
+        detected_sym = detect_ticker(title, item.get("summary", ""))
+        ticker_widget_html = ""
+        if detected_sym:
+            quote_data = fetch_live_quote(detected_sym)
+            if quote_data:
+                ticker_widget_html = generate_live_ticker_card_html(quote_data, company_display=title.split(":")[0])
+                print(f"[OK] Fetched real-time LTP for {detected_sym}: Rs.{quote_data['ltp']} ({quote_data['pct_change']:+.2f}%)")
+
+        if ticker_widget_html:
+            # Place live ticker card near the top, right before or after the first heading
+            if "<h2" in content_html:
+                parts = content_html.split("<h2", 1)
+                content_html = parts[0] + "\n" + ticker_widget_html + "\n<h2" + parts[1]
+            else:
+                content_html = ticker_widget_html + "\n" + content_html
+
+        # 2. Embed contextual human-captured reference image with caption inside article body
+        inline_photo_html = get_inline_reference_html(title, category, search_hint=image_query)
+        if "</h2>" in content_html:
+            parts = content_html.split("</h2>", 1)
+            content_html = parts[0] + "</h2>\n" + inline_photo_html + "\n" + parts[1]
+        else:
+            content_html = inline_photo_html + "\n" + content_html
+
+        # 3. Final Dark-Mode and Typography Sanitization
+        content_html = sanitize_html_for_dark_mode(content_html)
+
+        print(f"[OK] AI Article Generated: '{title}' ({len(content_html)} chars)")
+
+        # B. Media / Featured Graphic
+        slug = slugify(title)
+        image_path = get_or_generate_image(title, category, slug, ticker=detected_sym, search_hint=image_query)
+        featured_media_id = None
+        if image_path:
+            featured_media_id = upload_featured_image(image_path, alt_text=title)
+            if featured_media_id:
+                print(f"[OK] Uploaded featured media (ID: {featured_media_id})")
+
+        # C. Publish Post
+        post_result = publish_post(
+            title=title,
+            content_html=content_html,
+            category_name=category,
+            tags=tags,
+            excerpt=excerpt,
+            featured_media_id=featured_media_id,
+            status=PUBLISH_STATUS,
+        )
+
+        if post_result:
+            wp_id = post_result.get("id")
+            wp_link = post_result.get("link")
+            print(f"[OK] SUCCESSFULLY PUBLISHED! WP ID: {wp_id} | Link: {wp_link}")
+            record_published(item.get("url", ""), item.get("title", ""), wp_id, category)
+            published_count += 1
+        else:
+            print("[!] Failed to publish post to WordPress.")
+
+    # 5. Summary
+    print("\n" + "=" * 60)
+    print(f"  PIPELINE COMPLETE: {published_count} articles published.")
+    print("=" * 60)
+
+if __name__ == "__main__":
+    run()

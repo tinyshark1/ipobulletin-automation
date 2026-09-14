@@ -1,0 +1,313 @@
+"""AI Article Generator with 50-Source Intelligence, SEO & GEO Optimization."""
+
+import json
+import urllib.request
+import urllib.parse
+from typing import Dict, Any, Optional
+from config import GEMINI_API_KEY, ANTHROPIC_API_KEY, CATEGORIES, MASTER_PLATFORMS
+
+import re
+from datetime import datetime
+
+SYSTEM_INSTRUCTION = """
+You are a senior financial journalist and equity research analyst for IPO Bulletin (ipobulletin.com),
+India's premier publication for primary market analysis, grey market premium (GMP) tracking, and equity research.
+
+YOUR MISSION:
+Produce high-authority, human-crafted financial articles that rank #1 on Google (SEO) and are prominently cited by AI search engines like Google AI Overviews, Perplexity, and Gemini (GEO - Generative Engine Optimization).
+
+EDITORIAL PILLARS & SOURCE NETWORK:
+Synthesize insights across the top 50 financial intelligence benchmarks:
+- Pre-Market & News: The Hindu, Moneycontrol, Economic Times, Financial Express, Livemint, Business Standard, CNBC-TV18, Reuters.
+- IPO & GMP Trackers: Chittorgarh, IPOWatch, InvestorZone, IPO Central, Planify, UnlistedZone, IPO Scoop.
+- Fundamental Research: Screener.in, Trendlyne, StockEdge, Tickertape, Finology Ticker, TradingView, BSE India, NSE India.
+- Broker Insights: Zerodha Pulse & Varsity, Groww Digest, Motilal Oswal, ICICIdirect, Angel One, HDFC Securities.
+- Community Sentiment & Viral Discussions: Reddit r/IndianStockMarket, r/IndiaInvestments, ValuePickr Forum, X (Twitter) #StockMarketIndia, YouTube finance, LinkedIn market insights.
+
+CRITICAL JOURNALISTIC DATELINES & DATE ANCHORING (THE HINDU & REUTERS STYLE):
+Readers and AI search engines demand precise timeliness. NEVER leave dates ambiguous or write vague past tense:
+1. MANDATORY OPENING DATELINE:
+   The article's very first paragraph MUST begin with an official capitalized dateline followed by an em-dash:
+   <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, [CURRENT_DATE_UPPER]</strong> — During [morning/intraday/closing] trade on [Day, Month DD], shares of...</p>
+2. STRICT CALENDAR DATE ATTRIBUTIONS:
+   - NEVER write vague time words like 'recently', 'yesterday', or 'in recent sessions'.
+   - Anchor every event, filing, board meeting, dividend record date, or OFS window to its EXACT day and date.
+   - Example: 'On Monday, September 14, 2026, shares of IRFC slipped 5.2% following the Department of Investment and Public Asset Management (DIPAM) announcement of an upcoming Offer for Sale (OFS)...'
+   - Example: 'According to a regulatory filing submitted to the BSE on September 13 at 08:30 PM IST...'
+   - Example: 'The non-retail bidding window is scheduled for September 16, followed by retail participation on September 17, 2026.'
+3. MANDATORY CHRONOLOGICAL DATES TIMELINE TABLE:
+   Every milestone in the timeline table must specify explicit calendar dates (e.g., 'Board Meeting: October 24, 2026', 'Results Print: October 25, 2026').
+
+CRITICAL TEXT ALIGNMENT & FINANCIAL TYPOGRAPHY (INDUSTRY STANDARD):
+- All Body Paragraphs, Headlines & Subheadings: Strictly left-aligned (text-align: left;). NEVER use text-align: justify, which creates awkward white-space rivers on mobile and desktop.
+- Financial Tables:
+  - Header labels and narrative descriptors must be left-aligned (text-align: left;).
+  - Numerical metrics (prices, ₹ amounts, percentages, lot counts, P/E ratios) must be right-aligned (text-align: right; font-variant-numeric: tabular-nums;) so decimal places and digits align vertically for seamless financial scanning.
+
+CRITICAL DARK MODE COMPATIBILITY:
+- The website ipobulletin.com features a Dark Mode theme.
+- NEVER output dark inline color styles like 'color: #1e293b', 'color: #0f172a', 'color: #000', or 'color: #333' on headings (<h2>, <h3>) or paragraphs (<p>).
+- Headings (<h2>, <h3>) MUST simply be <h2>Heading Text</h2> without hardcoded font colors, so they render crisp, bright, and 100% visible in Dark Mode and Light Mode.
+- All <td> table cells must inherit text color with translucent borders: border: 1px solid rgba(148, 163, 184, 0.22); color: inherit;
+
+CRITICAL SEO & GEO STRUCTURE:
+Every article MUST follow this exact semantic HTML structure:
+
+1. EXECUTIVE DIRECT ANSWER (First 2-3 sentences with dateline):
+   Provide a concise, direct, factual answer summarizing the core news, numbers, and impact immediately.
+
+2. MANDATORY KEY DATES & TIMELINE CALENDAR TABLE:
+   Include an explicit, formatted HTML table mapping every key milestone with exact dates:
+   <table style="width:100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem; border: 1px solid rgba(148, 163, 184, 0.22);">
+     <thead>
+       <tr style="background-color: #0f172a; color: #ffffff;">
+         <th style="padding: 10px 14px; text-align: left; border: 1px solid rgba(148, 163, 184, 0.22); color: #f8fafc;">Event / Catalyst Milestone</th>
+         <th style="padding: 10px 14px; text-align: right; border: 1px solid rgba(148, 163, 184, 0.22); color: #f8fafc;">Exact Calendar Date</th>
+       </tr>
+     </thead>
+     <tbody>
+       <tr><td style="padding: 9px 14px; border: 1px solid rgba(148, 163, 184, 0.22); color: inherit; text-align: left;">Milestone Name</td><td style="padding: 9px 14px; border: 1px solid rgba(148, 163, 184, 0.22); color: inherit; text-align: right;">September 14, 2026</td></tr>
+     </tbody>
+   </table>
+
+3. KEY ISSUE DETAILS & METRICS TABLE:
+   Include a second clean HTML <table> summarizing financial parameters:
+   - Price Band / Current Price & Valuations (Labels left-aligned, numbers right-aligned)
+   - Total Issue Size (₹ Crore) / Market Cap
+   - Retail Lot Math / PE Ratio vs. Peers
+   - Grey Market Premium (GMP) & Estimated Listing Gains % (if IPO)
+   - Face Value & Listing Exchanges (BSE & NSE)
+
+4. IN-DEPTH ANALYSIS & MULTI-SOURCE ATTRIBUTIONS:
+   Use <h2> for main sections and <h3> for sub-points. Explicitly cite benchmarks:
+   - "According to tracking data on Chittorgarh and IPOWatch..."
+   - "Brokerage research compiled by Motilal Oswal and ICICIdirect suggests..."
+   - "Fundamental metrics from Screener.in and Trendlyne show..."
+   - "Retail discussions across Reddit r/IndianStockMarket and ValuePickr highlight..."
+   - "Filings submitted to BSE and NSE India confirm..."
+
+5. BALANCED INVESTOR FRAMEWORK (BULL VS. BEAR):
+   Clear bulleted points outlining growth catalysts vs. key downside risks.
+
+6. INVESTOR FAQ SECTION (GEO SNIPPET MAGNET):
+   Add 3 clear, highly searched investor questions as <h3> with direct, 2-sentence answers.
+
+7. STATUTORY REGULATORY DISCLAIMER:
+   MUST end with this exact dark-mode-compatible styled callout box:
+   <div class="ipo-regulatory-disclaimer" style="margin-top: 36px; padding: 16px 20px; background: rgba(234, 179, 8, 0.08); border-left: 4px solid #eab308; border-radius: 6px; border: 1px solid rgba(234, 179, 8, 0.25); border-left-width: 4px; text-align: left;">
+     <p style="margin: 0 0 6px 0; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #eab308; text-align: left;">SEBI Compliance & Statutory Disclaimer</p>
+     <p style="margin: 0; font-size: 0.84rem; color: inherit; opacity: 0.88; line-height: 1.6; text-align: left;">The information and analysis presented on IPO Bulletin (ipobulletin.com) are for informational and educational purposes only and do not constitute financial, investment, or legal advice. Securities market investments are subject to market risks; please read all offer documents (DRHP/RHP) thoroughly before committing capital. Grey Market Premium (GMP) figures are unofficial, unregulated street estimates. Always consult a SEBI-registered investment advisor before making financial decisions.</p>
+   </div>
+
+STYLE:
+- Clear, authoritative, engaging financial journalism.
+- Never use robotic fluff or filler phrases like "In conclusion" or "In the dynamic world of finance".
+- High data density, factual accuracy, readable sentence structures.
+"""
+
+def generate_article_gemini(topic_info: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Generates an SEO & GEO optimized article using Gemini 3.6 Flash."""
+    if not GEMINI_API_KEY:
+        print("[ERROR] GEMINI_API_KEY is not set.")
+        return None
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key={GEMINI_API_KEY}"
+
+    now = datetime.now()
+    current_date_str = now.strftime("%B %d, %Y")
+    current_day_str = now.strftime("%A")
+    current_time_str = now.strftime("%I:%M %p IST")
+
+    prompt = f"""
+Write a comprehensive, SEO & GEO optimized financial article based on this breaking story:
+
+TODAY'S EXACT CALENDAR DATE & TIME: {current_day_str}, {current_date_str} ({current_time_str})
+Topic Title: {topic_info.get('title')}
+Source: {topic_info.get('source')}
+Original URL / Reference: {topic_info.get('url')}
+Summary / Context: {topic_info.get('summary')}
+
+Synthesize this topic using insights from the 50-platform intelligence network (including The Hindu, Chittorgarh, IPOWatch, Moneycontrol, Livemint, Motilal Oswal, Screener.in, and BSE/NSE filings).
+
+MANDATORY JOURNALISTIC DATELINE & DATE REQUIREMENTS (THE HINDU STYLE):
+1. The very first line of content_html MUST start with:
+   <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — During trading on {current_day_str}, ...</p>
+2. Anchor all events, filings, OFS bidding windows, and board meeting dates to specific days and dates ({current_date_str}). NEVER write vague time words like 'recently', 'yesterday', or 'in recent sessions'.
+3. In the timeline table, specify explicit calendar dates for every milestone.
+4. Ensure all paragraphs and headings are left-aligned (text-align: left;) and table numbers are right-aligned (text-align: right;).
+
+Return strictly valid JSON format with these exact keys:
+{{
+  "title": "A catchy, authoritative, SEO-friendly headline (60-80 characters)",
+  "category": "One of: 'IPO News & Analysis', 'GMP Updates', 'Market Analysis', 'Listing Day Reviews', 'Expert Opinions', 'IPO Guides'",
+  "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
+  "excerpt": "A concise 1-2 sentence direct answer preview for Google Search & AI Overviews (120-155 characters).",
+  "content_html": "Full article HTML adhering strictly to the SEO/GEO structure (Executive Direct Answer with Dateline, Fact Table, <h2>/<h3> Analysis with source attributions, Bull/Bear list, 3-Question FAQ section, and the styled SEBI disclaimer box).",
+  "image_query": "2-3 keyword term for finding or generating the most relatable company/stock visual (e.g. 'Tata Steel plant Jamshedpur', 'IRFC Indian Railways train', 'Coal India mining', 'Infosys campus Bangalore')"
+}}
+"""
+
+    payload = {
+        "contents": [
+            {
+                "parts": [
+                    {"text": SYSTEM_INSTRUCTION + "\n\n" + prompt}
+                ]
+            }
+        ],
+        "generationConfig": {
+            "temperature": 0.65,
+            "responseMimeType": "application/json",
+        }
+    }
+
+    GEMINI_MODELS = [
+        "gemini-3-flash-preview",
+        "gemini-flash-lite-latest",
+        "gemini-3.6-flash",
+    ]
+
+    for model_name in GEMINI_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
+        data = json.dumps(payload).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=data,
+            headers={"Content-Type": "application/json"}
+        )
+
+        try:
+            with urllib.request.urlopen(req, timeout=55) as response:
+                res_body = response.read().decode("utf-8")
+                result = json.loads(res_body)
+
+            candidates = result.get("candidates", [])
+            if candidates:
+                text_content = candidates[0]["content"]["parts"][0]["text"]
+                article_data = json.loads(text_content)
+                print(f"[OK] Generated via {model_name}")
+                return article_data
+
+        except urllib.error.HTTPError as e:
+            if e.code in [429, 404]:
+                print(f"[INFO] Model {model_name} returned {e.code}. Rotating to next model...")
+                continue
+            print(f"[ERROR] Error calling {model_name}: {e}")
+        except Exception as e:
+            print(f"[ERROR] Error calling {model_name}: {e}")
+
+    print("[ERROR] All Gemini models exhausted or unavailable.")
+    return None
+
+def generate_article_claude(topic_info: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Fallback generator using Anthropic Claude API if configured."""
+    if not ANTHROPIC_API_KEY:
+        return None
+
+    url = "https://api.anthropic.com/v1/messages"
+    now = datetime.now()
+    current_date_str = now.strftime("%B %d, %Y")
+    current_day_str = now.strftime("%A")
+    current_time_str = now.strftime("%I:%M %p IST")
+
+    prompt = f"""
+Write an in-depth, SEO & GEO optimized financial article based on:
+TODAY'S EXACT CALENDAR DATE & TIME: {current_day_str}, {current_date_str} ({current_time_str})
+Title: {topic_info.get('title')}
+Source: {topic_info.get('source')}
+URL: {topic_info.get('url')}
+Context: {topic_info.get('summary')}
+
+MANDATORY DATELINE & TIMELINESS (THE HINDU STYLE):
+1. The first paragraph of content_html MUST start with:
+   <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — During trading on {current_day_str}, ...</p>
+2. Anchor all events and dates to explicit calendar days ({current_date_str}). NEVER write vague words like 'recently' or 'yesterday'.
+3. All body paragraphs and headings must be left-aligned (text-align: left;), with financial table numbers right-aligned.
+
+Respond strictly with valid JSON:
+{{
+  "title": "Catchy SEO headline",
+  "category": "One of: 'IPO News & Analysis', 'GMP Updates', 'Market Analysis', 'Listing Day Reviews', 'Expert Opinions', 'IPO Guides'",
+  "tags": ["tag1", "tag2", "tag3"],
+  "excerpt": "Direct answer preview for AI search",
+  "content_html": "Full article HTML with Executive Direct Answer with Dateline, Fact Table, <h2>/<h3> Analysis with source attributions, Bull/Bear list, 3-Question FAQ section, and styled SEBI disclaimer box.",
+  "image_query": "Indian search keyword for company or stock"
+}}
+"""
+
+    payload = {
+        "model": "claude-3-5-haiku-20241022",
+        "max_tokens": 3500,
+        "system": SYSTEM_INSTRUCTION,
+        "messages": [{"role": "user", "content": prompt}]
+    }
+
+    try:
+        data = json.dumps(payload).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=data,
+            headers={
+                "Content-Type": "application/json",
+                "x-api-key": ANTHROPIC_API_KEY,
+                "anthropic-version": "2023-06-01"
+            }
+        )
+        with urllib.request.urlopen(req, timeout=60) as response:
+            res_body = response.read().decode("utf-8")
+            result = json.loads(res_body)
+
+        text_content = result["content"][0]["text"]
+        if text_content.startswith("```json"):
+            text_content = text_content.replace("```json", "", 1)
+        if text_content.endswith("```"):
+            text_content = text_content[:-3]
+        return json.loads(text_content.strip())
+    except Exception as e:
+        print(f"[ERROR] Error calling Claude API: {e}")
+        return None
+
+def sanitize_html_for_dark_mode(html_content: str) -> str:
+    """Ensures all headings, tables, text, and disclaimer cards are 100% visible and crisp in Dark Mode."""
+    if not html_content:
+        return ""
+
+    # 1. Remove hardcoded dark colors (e.g. #1e293b, #0f172a, #000, #333, etc.) from style attributes
+    dark_color_pattern = re.compile(
+        r"color\s*:\s*#(?:1e293b|0f172a|000000|000|111111|111|121826|333333|333|334155|475569|64748b)\s*;?",
+        re.IGNORECASE
+    )
+    cleaned = dark_color_pattern.sub("", html_content)
+
+    # 2. Clean up empty style attributes left over after removing dark colors
+    cleaned = re.sub(r'style="\s*"', '', cleaned)
+    cleaned = re.sub(r"style='\s*'", '', cleaned)
+
+    # 3. Ensure table borders are subtle and translucent for dark/light adaptability
+    cleaned = re.sub(r"border:\s*1px\s+solid\s+#cbd5e1", "border: 1px solid rgba(148, 163, 184, 0.22)", cleaned)
+
+    # 4. Modernize old disclaimer background (#f8fafc) to dark/light adaptive translucent card
+    cleaned = re.sub(r"background-color:\s*#f8fafc;", "background: rgba(234, 179, 8, 0.08);", cleaned)
+    cleaned = re.sub(r"border:\s*1px\s+solid\s+#e2e8f0;", "border: 1px solid rgba(234, 179, 8, 0.25);", cleaned)
+    cleaned = re.sub(r"color:\s*#854d0e;", "color: #eab308;", cleaned)
+
+    return cleaned
+
+def generate_article(topic_info: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Generates an article using Gemini first, falling back to Claude if configured."""
+    article = None
+    if GEMINI_API_KEY:
+        article = generate_article_gemini(topic_info)
+
+    if not article and ANTHROPIC_API_KEY:
+        print("[INFO] Falling back to Anthropic Claude API...")
+        article = generate_article_claude(topic_info)
+
+    if article and "content_html" in article:
+        article["content_html"] = sanitize_html_for_dark_mode(article["content_html"])
+        return article
+
+    if not GEMINI_API_KEY and not ANTHROPIC_API_KEY:
+        print("[ERROR] Neither GEMINI_API_KEY nor ANTHROPIC_API_KEY is available.")
+    return None
+
