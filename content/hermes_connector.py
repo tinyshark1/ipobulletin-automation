@@ -99,3 +99,24 @@ def mark_hermes_directive_completed(company_or_title: str, wp_id: int, wp_link: 
             print(f"[HERMES] Logged completed directive to hermes_inbox.md")
         except Exception as e:
             print(f"[WARN] Failed appending to hermes_inbox.md: {e}")
+
+    # 3. Also update h-a-exchange/handoff.json if present
+    handoff_path = BASE_DIR / "h-a-exchange" / "handoff.json"
+    if handoff_path.exists():
+        try:
+            import json
+            h_data = json.loads(handoff_path.read_text(encoding="utf-8"))
+            h_data["last_updated_by"] = "antigravity"
+            h_data["last_updated_at"] = now_str
+            if "recent_publishes" not in h_data:
+                h_data["recent_publishes"] = []
+            h_data["recent_publishes"].insert(0, {
+                "id": wp_id,
+                "title": company_or_title,
+                "link": wp_link,
+                "time": now_str
+            })
+            h_data["recent_publishes"] = h_data["recent_publishes"][:10]
+            handoff_path.write_text(json.dumps(h_data, indent=2), encoding="utf-8")
+        except Exception as e:
+            print(f"[WARN] Failed updating handoff.json: {e}")

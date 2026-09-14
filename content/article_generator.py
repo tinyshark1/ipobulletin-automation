@@ -436,6 +436,14 @@ def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[
         if "investment verdict" not in content.lower():
             return False, "IPO article missing Investment Verdict box"
 
+    # Anti-truncation check (detect mid-sentence cutoffs)
+    stripped_text = re.sub(r"<[^>]+>", " ", content).strip()
+    if stripped_text:
+        last_char = stripped_text[-1]
+        valid_endings = ('.', '!', '?', '"', "'", '”', '’', ')', ']', '}')
+        if last_char not in valid_endings:
+            return False, f"Article content appears truncated mid-sentence (ends with '{last_char}')"
+
     return True, "Article validated successfully"
 
 def generate_article(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
