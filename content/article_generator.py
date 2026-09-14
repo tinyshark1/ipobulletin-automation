@@ -3,7 +3,7 @@
 import json
 import urllib.request
 import urllib.parse
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, Tuple
 from config import GEMINI_API_KEY, ANTHROPIC_API_KEY, CATEGORIES, MASTER_PLATFORMS
 
 import re
@@ -98,6 +98,34 @@ Every article MUST follow this exact semantic HTML structure:
      <p style="margin: 0 0 6px 0; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #eab308; text-align: left;">SEBI Compliance & Statutory Disclaimer</p>
      <p style="margin: 0; font-size: 0.84rem; color: inherit; opacity: 0.88; line-height: 1.6; text-align: left;">The information and analysis presented on IPO Bulletin (ipobulletin.com) are for informational and educational purposes only and do not constitute financial, investment, or legal advice. Securities market investments are subject to market risks; please read all offer documents (DRHP/RHP) thoroughly before committing capital. Grey Market Premium (GMP) figures are unofficial, unregulated street estimates. Always consult a SEBI-registered investment advisor before making financial decisions.</p>
    </div>
+
+8. PEER COMPARISON TABLE (Valuation Context):
+   When covering an IPO or listed company, include a compact peer comparison table that answers "expensive or cheap vs peers?":
+   - Columns: Company / Peer Name | P/E Ratio (or P/S if P/E unavailable) | Market Cap / Issue Size | Key Note
+   - Always include at least 2 real peers from the same sector (e.g. for SS Retail use Infiniti Retail and Vijay Sales; for NSE use BSE, MCX, CDSL)
+   - Include a row for "This IPO / This Company" so readers see the comparison at a glance
+   - Source attribution line beneath the table: "Peer valuation data sourced from Screener.in and Trendlyne"
+   - If peer data cannot be verified from the dossier, write "Peer comparison data pending verification" in the table — NEVER invent peer P/E or valuation numbers
+
+9. GMP TRACKING SECTION (IPOs Only):
+   For IPO coverage, include a dedicated GMP section placed immediately after the Key Issue Details table:
+   - Current Grey Market Premium stated in rupees and as a percentage premium to the upper price band
+   - GMP trend direction (rising / stable / falling) based on the most recent tracked data
+   - One-line interpretation: what the GMP level implies about grey-market demand and probable listing sentiment
+   - Explicit source attribution: "GMP tracking data sourced from Chittorgarh and IPOWatch"
+   - If GMP data is unavailable or unverified in the dossier, write "GMP data not yet available from tracked sources" — NEVER invent GMP figures or prices
+
+10. INVESTMENT VERDICT BOX:
+   After the Bull vs Bear section, add a clearly labelled "Investment Verdict" callout box styled distinctly from the SEBI disclaimer (neutral slate / analytical style, NOT amber):
+   - Suitable For: Retail / HNI / Both / Wait — one line only
+   - Risk Level: Low / Medium / High — one line with a one-sentence justification
+   - Key Watch Point: The single most important thing to verify before applying — one line only
+   - NEVER phrase as "subscribe" or "avoid" — this is analytical assessment, not a SEBI-regulated recommendation
+
+11. SOURCES FOOTER:
+   At the very end of the article (after the SEBI disclaimer), append a small "Sources" footer paragraph in muted small text listing the actual sources cross-checked for this article:
+   - Format: "Sources cross-checked for this article: Chittorgarh, Moneycontrol, Livemint, BSE India filings, Screener.in" (list only the sources genuinely used — never pad with sources not referenced)
+   - This transparency is what differentiates IPO Bulletin from unverified AI-generated financial content
 
 STYLE:
 - Clear, authoritative, engaging financial journalism.
@@ -340,8 +368,21 @@ def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[
         return False, "Article data is empty or invalid"
 
     content = article_data.get("content_html", "")
+    title = article_data.get("title", "")
+
+    # Minimum length check (chars + word count)
     if len(content) < 600:
         return False, f"Article content too short ({len(content)} chars)"
+    word_count = len(content.split())
+    if word_count < 280:
+        return False, f"Article too short: {word_count} words (minimum 280)"
+
+    # Count substantive paragraphs (strip HTML, count non-trivial text blocks)
+    text_only = re.sub(r"<[^>]+>", " ", content)
+    text_only = re.sub(r"\s+", " ", text_only).strip()
+    paragraphs = [p.strip() for p in text_only.split(". ") if len(p.strip()) > 40]
+    if len(paragraphs) < 5:
+        return False, f"Only {len(paragraphs)} substantive paragraphs — need at least 5"
 
     # SEBI disclaimer check
     if "SEBI Compliance & Statutory Disclaimer" not in content and "SEBI" not in content:
@@ -351,11 +392,49 @@ def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[
     if "MUMBAI / NEW DELHI" not in content and "—" not in content:
         return False, "Missing mandatory journalistic dateline"
 
+    # Sources footer check (at least 2 named sources attributed)
+    source_patterns = re.findall(r"(?:According to| sourced from| data from| filings| tracking data| research| noted by| highlights| reveal| confirm| show)[^<]+", content, re.IGNORECASE)
+    if len(source_patterns) < 2:
+        return False, f"Only {len(source_patterns)} source attributions — need at least 2 named sources cited in body"
+
+    # Prohibited content checks
+    prohibited = [
+        (r"In conclusion", "contains 'In conclusion'"),
+        (r"In the dynamic world of", "contains filler phrase"),
+        (r"In today's fast-paced", "contains filler phrase"),
+        (r"Lorem ipsum", "contains placeholder text"),
+        (r"insert (?:data|figure|number|price|date|company) here", "contains placeholder instruction"),
+        (r"tbd|to be determined|asdf|xxx", "contains placeholder text"),
+        (r"expected to list at\s+₹[\d,]+", "contains unverified listing price prediction"),
+        (r"will likely cross\s+₹[\d,]+", "contains unverified price prediction"),
+    ]
+    for pattern, reason in prohibited:
+        if re.search(pattern, content, re.IGNORECASE):
+            return False, f"Rejected: {reason}"
+
     # Entity presence check
     if dossier and dossier.get("entity"):
         entity = dossier.get("entity")
-        if entity.lower() not in content.lower() and entity.lower() not in article_data.get("title", "").lower():
+        if entity.lower() not in content.lower() and entity.lower() not in title.lower():
             return False, f"Entity '{entity}' not mentioned in generated article"
+
+    # IPO-specific section checks (only for IPO articles)
+    title_lower = title.lower()
+    is_ipo = any(k in title_lower for k in ["ipo opens", "ipo listing", "ipo subscription", "mainboard", "sme ipo", "ipo allotment", "gmp"])
+    if is_ipo:
+        # GMP section or explicit "not available" notice required
+        has_gmp = any(k in content.lower() for k in ["grey market premium", "gmp", "grey market"])
+        has_gmp_na = "gmp data not yet available" in content.lower() or "not yet available from tracked sources" in content.lower()
+        if not has_gmp and not has_gmp_na:
+            return False, "IPO article missing GMP section or GMP-not-available notice"
+
+        # Peer comparison table required for IPOs
+        if "peer comparison" not in content.lower() and "peer valuation" not in content.lower():
+            return False, "IPO article missing peer comparison table"
+
+        # Verdict box required for IPOs
+        if "investment verdict" not in content.lower():
+            return False, "IPO article missing Investment Verdict box"
 
     return True, "Article validated successfully"
 

@@ -23,7 +23,7 @@ WP_URL = os.getenv("WORDPRESS_URL", "https://ipobulletin.com").rstrip("/")
 WP_USER = os.getenv("WORDPRESS_USERNAME", "Project2")
 WP_APP_PASSWORD = os.getenv("WORDPRESS_APP_PASSWORD", "")
 PUBLISH_STATUS = os.getenv("PUBLISH_STATUS", "publish")
-MAX_POSTS_PER_RUN = int(os.getenv("MAX_POSTS_PER_RUN", "5"))
+MAX_POSTS_PER_RUN = int(os.getenv("MAX_POSTS_PER_RUN", "1"))
 
 # AI Keys
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")

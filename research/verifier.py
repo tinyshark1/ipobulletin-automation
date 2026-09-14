@@ -27,6 +27,8 @@ TRUSTED_DOMAINS = [
 def extract_entity_name(title: str) -> str:
     """Extracts clean company/stock entity name from headline."""
     cleaned = title
+    # Strip prefix labels like 'Buzzing Stocks:', 'Stocks to watch:', 'IPO Update:'
+    cleaned = re.sub(r"^(?:Buzzing Stocks?|Stocks? in the news|Stocks? to watch|Market news|IPO Alert|Breaking News|Hot Stocks?)\s*[:\-–|—]\s*", "", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"[:\-–|—].*$", "", cleaned)
     cleaned = re.sub(r"\b(?:Opens|Closes|Bidding|Allotment|Listing|Lists|Debuts)\b.*$", "", cleaned, flags=re.IGNORECASE)
     
