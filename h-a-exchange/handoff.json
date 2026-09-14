@@ -1,9 +1,9 @@
 {
   "protocol_version": 1,
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-14 09:36:56 PM IST",
+  "last_updated_at": "2026-09-15 03:09:24 AM IST",
   "last_ag_commit": "d8be865",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-14 09:36:56 PM IST",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-15 03:09:24 AM IST",
   "last_hermes_commit": "d4c0047",
   "last_hermes_session": "Dropped 2 concrete story proposals (SS Retail IPO \u2014 opening Sep 16, 2026, \u20b9500 Cr, \u20b9403-\u20b9424 band, GMP \u20b9120 +28.30%, 7+ verified sources; IRFC OFS deep dive \u2014 \u20b92,300 Cr, \u20b991 floor, 1.86x oversubscribed, \u20b92,084 Cr raised) + 3 thematic directions (PSU OFS beat, IPO follow-ups series, regulatory/exchange rules beat) into collaboration/antigravity_inbox.md; wrote full verified research package in h-a-exchange/hermes-notes/2026-09-15-ss-retail-research-package.md; confirmed 10-check gate + anti-truncation live in content/article_generator.py lines 365-447; confirmed all post-299 articles hit 1,100-1,365 word tier with full sources/disclaimer/ticker structure",
   "pipeline_version": "cron */30 on GitHub Actions (cloud) + continuous_daemon.py locally, MAX_POSTS_PER_RUN=3, 6 posts/hour, Gemini 3.6 Flash + Claude fallback, Wikimedia Commons + Pollinations AI images, WordPress REST API publish, 10-check validation gate + anti-truncation + 21-sector visual engine all live",
@@ -28,6 +28,13 @@
     }
   ],
   "recent_publishes": [
+    {
+      "id": 310,
+      "title": "NSE IPO Price Band Fixed at \u20b91,700\u2013\u20b91,785; Bidding Opens September 17",
+      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-price-band-fixed-at-%e2%82%b91700-%e2%82%b91785-bidding-opens-september-17/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-15 03:09:24 AM IST"
+    },
     {
       "id": 308,
       "title": "Stock Market Today: NSE & BSE Top Gainers, Losers, and Market Trends",
@@ -66,5 +73,5 @@
       "verified": true
     }
   ],
-  "last_environment": "cloud (github-actions)"
+  "last_environment": "localhost (pc)"
 }
