@@ -15,6 +15,7 @@ from datetime import datetime
 
 # Setup project root and unbuffered utf-8 output
 BASE_DIR = Path(__file__).resolve().parent
+os.chdir(BASE_DIR)
 sys.path.insert(0, str(BASE_DIR))
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -27,7 +28,7 @@ from publisher.wp_client import test_connection, publish_post, upload_featured_i
 from content.dedup import record_published
 from content.article_generator import generate_article, validate_article_facts, sanitize_html_for_dark_mode
 from media.featured_image import get_or_generate_image, get_inline_reference_html
-from research.verifier import verify_and_enrich_article
+from research.verifier import verify_and_ground_topic
 from research.market_data import detect_ticker, fetch_live_quote, generate_live_ticker_card_html
 from content.hermes_connector import fetch_hermes_pending_directives, mark_hermes_directive_completed
 from content.cloud_local_sync import update_handoff_state, git_commit_and_push
@@ -59,10 +60,10 @@ def publish_single(target_topic: str = None):
             "summary": f"In-depth analysis, valuation, and market outlook for {target_topic}.",
             "url": f"https://ipobulletin.com/on-demand/{slugify(target_topic)}",
         }
-        verified, dossier = verify_and_enrich_article(item)
+        verified, rej_reason, dossier = verify_and_ground_topic(item)
         if not verified:
             print(f"[!] Topic '{target_topic}' could not be verified across primary financial sources.")
-            print(f"[!] Reason: {dossier.get('rejected_reason') if dossier else 'Insufficient data'}")
+            print(f"[!] Reason: {rej_reason}")
             return False
         item["verified_dossier"] = dossier
         selected_item = item
@@ -73,11 +74,12 @@ def publish_single(target_topic: str = None):
             print(f"[HERMES] Found {len(hermes_items)} pending directive(s). Taking top directive!")
             selected_item = hermes_items[0]
             # Cross-verify Hermes directive
-            verified, dossier = verify_and_enrich_article(selected_item)
+            verified, rej_reason, dossier = verify_and_ground_topic(selected_item)
             if verified:
                 selected_item["verified_dossier"] = dossier
             else:
-                print(f"[WARN] Hermes directive verification note: {dossier.get('rejected_reason') if dossier else 'Unverified'}")
+                print(f"[WARN] Hermes directive verification note: {rej_reason}")
+                selected_item["verified_dossier"] = dossier
         else:
             from research.trending_scraper import get_google_trends_topics
             from research.google_news import get_all_google_news_topics
@@ -90,7 +92,7 @@ def publish_single(target_topic: str = None):
             all_found = trending + buzzing + rss
 
             for cand in all_found:
-                v, dos = verify_and_enrich_article(cand)
+                v, rej_reason, dos = verify_and_ground_topic(cand)
                 if v:
                     cand["verified_dossier"] = dos
                     selected_item = cand
