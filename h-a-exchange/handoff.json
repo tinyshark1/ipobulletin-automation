@@ -1,9 +1,9 @@
 {
   "protocol_version": 1,
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-15 06:43:57 AM IST",
+  "last_updated_at": "2026-09-15 07:07:05 AM IST",
   "last_ag_commit": "d8be865",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-15 06:43:57 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-15 07:07:05 AM IST",
   "last_hermes_commit": "d4c0047",
   "last_hermes_session": "Dropped 2 concrete story proposals (SS Retail IPO \u2014 opening Sep 16, 2026, \u20b9500 Cr, \u20b9403-\u20b9424 band, GMP \u20b9120 +28.30%, 7+ verified sources; IRFC OFS deep dive \u2014 \u20b92,300 Cr, \u20b991 floor, 1.86x oversubscribed, \u20b92,084 Cr raised) + 3 thematic directions (PSU OFS beat, IPO follow-ups series, regulatory/exchange rules beat) into collaboration/antigravity_inbox.md; wrote full verified research package in h-a-exchange/hermes-notes/2026-09-15-ss-retail-research-package.md; confirmed 10-check gate + anti-truncation live in content/article_generator.py lines 365-447; confirmed all post-299 articles hit 1,100-1,365 word tier with full sources/disclaimer/ticker structure",
   "pipeline_version": "cron */30 on GitHub Actions (cloud) + continuous_daemon.py locally, MAX_POSTS_PER_RUN=3, 6 posts/hour, Gemini 3.6 Flash + Claude fallback, Wikimedia Commons + Pollinations AI images, WordPress REST API publish, 10-check validation gate + anti-truncation + 21-sector visual engine all live",
@@ -28,6 +28,27 @@
     }
   ],
   "recent_publishes": [
+    {
+      "id": 351,
+      "title": "LCC Projects IPO Allotment Status: Check Online via Kfin Tech, BSE, NSE",
+      "link": "https://ipobulletin.com/ipo-news-analysis/lcc-projects-ipo-allotment-status-check-online-via-kfin-tech-bse-nse/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-15 07:07:05 AM IST"
+    },
+    {
+      "id": 349,
+      "title": "Vinod Texworld IPO Allotment Status Online: Check Kfintech, GMP, and Listing Details",
+      "link": "https://ipobulletin.com/ipo-news-analysis/vinod-texworld-ipo-allotment-status-online-check-kfintech-gmp-and-listing-details/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-15 07:07:05 AM IST"
+    },
+    {
+      "id": 347,
+      "title": "Infrax Renewable IPO Allotment Status: Check Online via Bigshare and BSE",
+      "link": "https://ipobulletin.com/ipo-news-analysis/infrax-renewable-ipo-allotment-status-check-online-via-bigshare-and-bse/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-15 07:07:05 AM IST"
+    },
     {
       "id": 345,
       "title": "Amtech Esters IPO Allotment Status Online: Check Basis of Allotment, GMP & Listing Date",
@@ -111,27 +132,6 @@
       "link": "https://ipobulletin.com/market-analysis/ahead-of-market-10-key-catalysts-driving-stock-market-action-on-tuesday/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-14 10:38:53 PM IST"
-    },
-    {
-      "id": 321,
-      "title": "SEBI New Rules 2026: Securities Transmission Limit Doubled to \u20b930 Lakh for Legal Heirs",
-      "link": "https://ipobulletin.com/market-analysis/sebi-new-rules-2026-securities-transmission-limit-doubled-to-%e2%82%b930-lakh-for-legal-heirs/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-14 10:15:50 PM IST"
-    },
-    {
-      "id": 319,
-      "title": "PC Jeweller Share Price: Multibagger Stock Jumps 36% in 1 Week",
-      "link": "https://ipobulletin.com/market-analysis/pc-jeweller-share-price-multibagger-stock-jumps-36-in-1-week/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-15 03:35:50 AM IST"
-    },
-    {
-      "id": 314,
-      "title": "SS Retail IPO Opens Sept 16: Price Band \u20b9403\u2013\u20b9424, GMP \u20b9120 (+28%)",
-      "link": "https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-opens-sept-16-price-band-%e2%82%b9403-%e2%82%b9424-gmp-%e2%82%b9120-28/",
-      "environment": "localhost (on-demand)",
-      "time": "2026-09-15 03:20:49 AM IST"
     }
   ],
   "last_environment": "cloud (github-actions)"
