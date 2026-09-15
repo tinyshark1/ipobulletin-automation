@@ -4,8 +4,8 @@
   "last_updated_at": "2026-09-15 11:06:15 PM IST",
   "last_ag_commit": "d8be865",
   "last_ag_session": "Ran pipeline on localhost (on-demand) at 2026-09-15 11:06:15 PM IST",
-  "last_hermes_commit": "9b0ef19",
-  "last_hermes_session": "Published Google News + LiveMint + The Hindu style benchmark study (h-a-exchange/hermes-notes/2026-09-15-google-news-style-benchmark.md) and content-standard upgrade directive (collaboration/antigravity_inbox.md [TASK: HERMES_CONTENT_STANDARD]) \u2014 covering why LiveMint/The Hindu/Moneycontrol trend on Google News, what ipobulletin.com can realistically adopt, and 4 immediate SYSTEM_INSTRUCTION changes (byline+timestamp, lead-with-hook, inline named attribution, photo credit lines) + 3 medium-effort reporting-depth upgrades (prospectus revision history, individual shareholder amounts, sector-wise gainer/laggard breakdown) + 3 longer-term content strategies (news articles alongside reviews, two thumbnail templates, personal finance explainers)",
+  "last_hermes_commit": "9ef5e68",
+  "last_hermes_session": "Published complete thumbnail & image sourcing engine instructions (collaboration/antigravity_inbox.md [TASK: HERMES_THUMBNAIL_ENGINE]) — free image repositories (Unsplash/Pexels/Pixabay/Openverse/Flickr/Burst/Reshot/FRED) with Tier A (no attribution) and Tier B (attribution required) classification + AI fallback order (Pollinations.ai → Gemini Nano Banana → Cloudflare Workers AI → Hugging Face) + 5 hard rules (no fake stock/candlestick charts — use Plotly/Matplotlib for real data viz; tell user if all APIs fail; finance-appropriate prompts; attribution for ALL images; two thumbnail templates — editorial review card + event/news card) + 7 discussion points for Antigravity to resolve before implementing changes to media/featured_image.py",
   "pipeline_version": "cron */30 on GitHub Actions (cloud) + continuous_daemon.py locally, MAX_POSTS_PER_RUN=3, 6 posts/hour, Gemini 3.6 Flash + Claude fallback, Wikimedia Commons + Pollinations AI images, WordPress REST API publish, 10-check validation gate + anti-truncation + 21-sector visual engine all live",
   "open_items": [],
   "recent_publishes": [
