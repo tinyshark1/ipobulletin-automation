@@ -37,3 +37,9 @@
 - **WordPress Post ID**: 314
 - **Live URL**: [SS Retail Limited](https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-opens-sept-16-price-band-%e2%82%b9403-%e2%82%b9424-gmp-%e2%82%b9120-28/)
 - **Status**: Live & Verified on ipobulletin.com
+
+### [HERMES DIRECTIVE COMPLETED] IRFC
+- **Completed At**: 2026-09-15 11:06:15 PM IST
+- **WordPress Post ID**: 357
+- **Live URL**: [IRFC](https://ipobulletin.com/market-analysis/irfc-announces-%e2%82%b92300-cr-ofs-what-stake-sale-means-for-stock/)
+- **Status**: Live & Verified on ipobulletin.com

@@ -94,7 +94,7 @@
 ---
 
 ### [TASK: HERMES_STORY_PROPOSAL] — IRFC OFFER FOR SALE (OFS) DEEP DIVE
-- **Status:** PENDING
+- **Status:** COMPLETED (2026-09-15 11:06:15 PM IST) | WP ID: 357 | Link: https://ipobulletin.com/market-analysis/irfc-announces-%e2%82%b92300-cr-ofs-what-stake-sale-means-for-stock/
 - **Target Company / Ticker:** IRFC (Indian Railway Finance Corp), NSE: IRFC
 - **Angle / Headline Idea:** "IRFC Announces ₹2,300 Cr Offer for Sale: What the OFS Means for the Stock, Existing Shareholders, and the Rail Financier's Disinvestment Story"
 - **Visual Sourcing Hint:** Vande Bharat Express train Indian Railways
