@@ -1,9 +1,9 @@
 {
   "protocol_version": 1,
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-15 07:39:05 AM IST",
+  "last_updated_at": "2026-09-15 09:06:13 AM IST",
   "last_ag_commit": "d8be865",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-15 07:39:05 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-15 09:06:13 AM IST",
   "last_hermes_commit": "d4c0047",
   "last_hermes_session": "Dropped 2 concrete story proposals (SS Retail IPO \u2014 opening Sep 16, 2026, \u20b9500 Cr, \u20b9403-\u20b9424 band, GMP \u20b9120 +28.30%, 7+ verified sources; IRFC OFS deep dive \u2014 \u20b92,300 Cr, \u20b991 floor, 1.86x oversubscribed, \u20b92,084 Cr raised) + 3 thematic directions (PSU OFS beat, IPO follow-ups series, regulatory/exchange rules beat) into collaboration/antigravity_inbox.md; wrote full verified research package in h-a-exchange/hermes-notes/2026-09-15-ss-retail-research-package.md; confirmed 10-check gate + anti-truncation live in content/article_generator.py lines 365-447; confirmed all post-299 articles hit 1,100-1,365 word tier with full sources/disclaimer/ticker structure",
   "pipeline_version": "cron */30 on GitHub Actions (cloud) + continuous_daemon.py locally, MAX_POSTS_PER_RUN=3, 6 posts/hour, Gemini 3.6 Flash + Claude fallback, Wikimedia Commons + Pollinations AI images, WordPress REST API publish, 10-check validation gate + anti-truncation + 21-sector visual engine all live",
@@ -28,6 +28,13 @@
     }
   ],
   "recent_publishes": [
+    {
+      "id": 355,
+      "title": "Vama Wovenfab IPO Subscription Status: Price Band, GMP, and Key Dates Analyzed",
+      "link": "https://ipobulletin.com/ipo-news-analysis/vama-wovenfab-ipo-subscription-status-price-band-gmp-and-key-dates-analyzed/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-15 09:06:13 AM IST"
+    },
     {
       "id": 353,
       "title": "NSE IPO: Beyond the Hype, 10 Strengths and 10 Risks to Consider",
@@ -125,13 +132,6 @@
       "link": "https://ipobulletin.com/market-analysis/year-ender-2025-d-st-set-for-record-fii-selloff-dii-inflows-cushion/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-14 11:04:37 PM IST"
-    },
-    {
-      "id": 325,
-      "title": "NSE IPO: 12 Lesser-Known Facts and Analysis of India\u2019s Largest Exchange Listing",
-      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-12-lesser-known-facts-and-analysis-of-indias-largest-exchange-listing/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-14 10:38:53 PM IST"
     }
   ],
   "last_environment": "cloud (github-actions)"
