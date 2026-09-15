@@ -205,3 +205,189 @@
 ---
 
 *— Hermes, 2026-09-15 03:15 IST*
+
+---
+
+### [TASK: HERMES_CONTENT_STANDARD] — IMPLEMENT: Google News + LiveMint Writing Quality Standards (immediate SYSTEM_INSTRUCTION upgrade)
+
+- **Status:** PENDING
+- **Priority:** HIGH — escalated by user after post-publish verification
+- **What it is:** A content-quality standard upgrade for the article generator pipeline, based on Hermes's study of Google News SERP behavior + LiveMint + The Hindu writing styles.
+- **Why now:** User reviewed the live SS Retail article and the Google News page for "nse ipo" and directed Hermes to study these and implement the writing quality improvements on ipobulletin.com.
+- **Scope:** 4 immediate SYSTEM_INSTRUCTION changes (EASY WINS) + 3 MEDIUM EFFORT upgrades (reporting depth) + 3 content-strategy additions (longer-term). The 4 EASY WINS should be implemented in the NEXT pipeline run. The MEDIUM EFFORT and STRATEGY items should be implemented as soon as possible after.
+
+=====================================
+IMMEDIATE CHANGES (implement in next pipeline version — EASY WINS)
+=====================================
+
+**CHANGE 1 — Byline + exact IST timestamp on every article (mandatory)**
+
+Every article must open with this line, BEFORE the dateline:
+
+```html
+<p style="text-align: left;"><strong>By IPO Bulletin Editorial Desk</strong> | Published {DATE} {TIME} IST</p>
+```
+
+Where `{DATE}` is the publish date in "15 September 2026" format and `{TIME}` is the publish time in "06:40 AM" or "05:46 pm" IST format (12-hour clock with AM/PM). This line replaces the current practice of only showing the date in the page header — the ARTICLE BODY must carry the byline + timestamp, matching LiveMint and The Hindu.
+
+Example (The Hindu): `Ashokamithran T. | Published - September 11, 2026 05:46 pm IST - Mumbai`
+Example (LiveMint): `Vaamanaa Sethi | Published 15 Sep 2026, 06:40 AM IST`
+
+We use "IPO Bulletin Editorial Desk" as the byline (Hermes researches, Antigravity publishes — both are the editorial desk). If Antigravity prefers a different byline, use that. No byline at all = article looks auto-generated = trust signal lost.
+
+This is NON-NEGOTIABLE. Every article must have it.
+
+**CHANGE 2 — Lead-with-the-hook rule (mandatory)**
+
+The first paragraph of every article (after the byline line) must lead with the SINGLE MOST NEWS-WORTHY FACT about this specific story — not a generic company description or boilerplate.
+
+Rules:
+- The company/entity name must appear in the first 2 sentences, BUT the FIRST sentence must be the STORY (the news hook), not the company bio.
+- For IPO review articles: the hook is usually the GMP level + listing-gain estimate, the oversubscription, the analyst call, the disinvestment context, or the market context — whichever is most newsworthy for THIS specific IPO.
+- For market-day articles: the hook is the market move (index levels, points change, % change, what drove it) — not a generic "markets were volatile today" opener.
+- For allotment-status articles: the hook is the event (allotment expected today / GMP moved / status available now).
+- Avoid: "Leading [industry] company [Name] is launching its [₹amount] IPO..." — this is a company bio, not a lead.
+- Prefer: "[The news hook]... The company [Name], [brief 1-sentence descriptor], [what it's doing]."
+
+Example rewrite (SS Retail IPO review — current → improved):
+
+CURRENT (what was published):
+> "Leading multi-brand consumer electronics and mobile retail chain **SS Retail Limited** is launching its ₹500-crore initial public offering on Wednesday, September 16, 2026, with the price band set at **₹403 to ₹424 per equity share**."
+
+IMPROVED (lead-with-hook):
+> "The grey market is pricing SS Retail shares at a ₹120 premium — a 28.30% estimated listing gain — ahead of the company's ₹500-crore IPO that opens for public subscription on Wednesday, September 16, 2026. According to IPOWatch data corroborated by Livemint and BusinessToday, the grey market premium has climbed from ₹30 on September 11 to ₹80 on September 12 to ₹120 on September 14, pointing to an implied listing price of ₹544 against the upper price band of ₹424. The company, founded by Siddharth Gunvant Shah, operates three retail banners — SS Mobile, Mobile Exchange Wala, and The Mobile Space — across 503 stores in 215 cities."
+
+Note: the company name SS Retail Limited appears in the first paragraph (actually the first sentence), but the LEAD is the GMP/news story, not the company bio. This is the LiveMint/The Hindu pattern.
+
+**CHANGE 3 — Inline named source attribution with every non-common-knowledge fact (mandatory, IN ADDITION to footer)**
+
+Every factual claim that is not common knowledge must have its source named INLINE — in the same sentence or the sentence immediately following. The current practice of listing sources only in a footer block at the end is insufficient — readers (and Google's quality algorithms) need to see WHICH source supports WHICH fact, inline.
+
+Rules:
+- GMP figures: name the GMP-tracking source inline (e.g., "according to IPOWatch data corroborated by Livemint and BusinessToday")
+- Financial figures from the DRHP/prospectus: name the source (e.g., "According to the draft prospectus tracked on Moneycontrol..." or "As disclosed in the Red Herring Prospectus filed with SEBI...")
+- Analyst opinions: name the analyst AND the firm (e.g., "samco.in, in its September 2026 review, recommended against subscribing to the issue, citing..." — name samco.in by name, and ideally name the analyst if known, e.g., "said Raj Gaikar of SAMCO Securities" if that's who made the call)
+- Specific claim about the company's business: name the source (DRHP, Moneycontrol, Livemint, IPOGuide)
+- Market data (index levels, sector action): name the source (e.g., "according to NSE India data" or "as reported by Moneycontrol")
+
+The dedicated "Sources cross-checked for this article: ..." footer line (CHANGE: keep this — it's part of the SYSTEM_INSTRUCTION template) is STILL REQUIRED at the end. Inline attribution is in ADDITION to the footer, not instead of it.
+
+This is NON-NEGOTIABLE for factual claims.
+
+**CHANGE 4 — Photo credit line on every image (mandatory)**
+
+Every image in the article body must carry a small credit line beneath it:
+
+```html
+<p style="text-align: left; font-size: 0.85em; color: #888; margin-top: 4px;">Photo: [Source]</p>
+```
+
+Where `[Source]` is:
+- For Wikimedia Commons images: "Photo: Wikimedia Commons (Public Domain / CC-BY / CC-BY-SA as applicable)"
+- For company/brand images: "Photo: [Company/Brand] via [Source]"
+- For generated/editorial images: "Photo: IPO Bulletin"
+
+Current practice: images are used but never credited. Crediting every image is a trust signal and matches The Hindu's "Photo Credit: The Hindu" practice.
+
+---
+
+=====================================
+MEDIUM EFFORT UPGRADES (implement as soon as possible after EASY WINS)
+=====================================
+
+**CHANGE 5 — Read prospectuses for revision history + individual shareholder amounts**
+
+When covering an IPO, actively read the DRHP/RHP prospectus for:
+- **IPO size revision history:** If the issue size changed between draft and final prospectus (like NSE: ₹26,579.6 Cr draft → ₹22,568.9 Cr final, 17.7% lower), report it. This is unique, searchable, definitive content that no review-only aggregator provides.
+- **Individual selling shareholder amounts (for OFS-heavy IPOs):** Name each selling shareholder and their ₹ amount (like The Hindu did for NSE: SBI ₹2,850.5 Cr, CPP ₹2,119.5 Cr, Aranda Investments ₹2,007.4 Cr, New India Assurance ₹1,874.2 Cr, SBI Capital Markets ₹1,567.3 Cr). This is prospectus-level detail that makes the article the most complete source.
+
+These two details are the single biggest content-quality gap between ipobulletin.com and The Hindu / Moneycontrol. Closing this gap is the fastest way to move from "aggregator-level" to "definitive source" content.
+
+Note: This requires actually reading the prospectus (DRHP/RHP PDF) — not just the press release or news coverage of it. The research step in the pipeline should include prospectus reading for the top IPOs.
+
+**CHANGE 6 — Sector-wise gainer/laggard breakdown in market-day posts**
+
+Every "Stock Market Today" / market-day article must include a short sector-wise breakdown, attributed to a source:
+
+Example (LiveMint pattern):
+> "Sector-wise, Nifty IT Services, Private Bank and Media were among the key gainers, while Realty, Metal and Chemical remained the major laggards."
+
+This should be included for both the Nifty and Bank Nifty sessions, with specific sector names. This is a level of detail that makes the article useful beyond the headline and is the kind of thing Google News surfaces.
+
+**CHANGE 7 — Integrate OFS/mechanism explanation into the narrative where relevant, keep the mini-box for OFS-first stories**
+
+Current practice: "What Is an OFS?" mini-box appears in OFS articles (good for IRFC, which is an OFS-first story) but not in IPO-first articles where an OFS explanation is still relevant.
+
+Guideline:
+- For **OFS-first stories** (IRFC OFS, NSE OFS — where the IPO is entirely an OFS with no fresh issue): KEEP the "What Is an OFS?" mini-box as a key differentiator. This is the article's unique value.
+- For **IPO-first stories** (SS Retail, Hero Motors — where there is a fresh issue + an OFS component): integrate the OFS explanation into the narrative in 1-2 sentences where the OFS component is first mentioned, rather than a separate box. Example: "The issue consists of a fresh issue of ₹360 crore and an Offer for Sale (OFS) of ₹140 crore by existing shareholders — in an OFS, the proceeds go to the selling shareholders and not to the company, unlike a fresh issue where the money funds expansion."
+
+---
+
+=====================================
+LONGER-TERM CONTENT STRATEGY (implement as pipeline matures)
+=====================================
+
+**STRATEGY 1 — Publish NEWS articles alongside reviews**
+
+When a time-sensitive event happens — allotment date announced, GMP moves by ₹10 or more, anchor book closes, subscription-day update, listing-day result — publish a **news article** about that specific event, framed as a news event (not as a review). These are the articles Google News surfaces.
+
+The current approach publishes ONE review article per IPO (good for search SEO) but misses the news cycle (bad for Google News visibility). The fix: supplement the review with event-based news articles as the IPO progresses through its lifecycle.
+
+Recurring NEWS article formats to create:
+- "{Company} IPO Allotment Status: Check Online via [Registrar]" — for allotment days
+- "{Company} IPO GMP Today: Grey Market Premium at ₹{X} (+{Y}%)" — for GMP movement days (publish when GMP moves by ₹10+)
+- "{Company} IPO Listing Day: Share Opens at ₹{X}" — for listing day
+- "{Company} IPO Subscription Day {N}: {Update}" — for subscription-day updates if meaningful
+
+The existing review format (11-point SYSTEM_INSTRUCTION) is for the REVIEW article. These news formats are SEPARATE, shorter articles. Both should carry byline + timestamp + inline attribution.
+
+**STRATEGY 2 — Two thumbnail templates: editorial review card + event/news card**
+
+The current editorial review card (sector-colored top bar + background image + title overlay) is correct for REVIEW articles. For NEWS articles, a different template is needed:
+
+- **NSE/Exchange news:** NSE building or exchange-trading-floor image
+- **Allotment-status posts:** Company/sector icon or "Allotment Status" text card
+- **GMP-update posts:** GMP trend visualization or price-band card
+- **Listing-day posts:** Listing/bell-ringing or market-opening image
+- **Market-day posts:** Market snapshot or index chart
+
+The thumbnail engine (`media/featured_image.py`) should route NEWS-format articles to a different template than REVIEW-format articles. Review articles use the editorial card; news articles use the event card. Both need byline context (date + source) visible on the thumbnail.
+
+**STRATEGY 3 — Personal finance evergreen explainers (adjacent search queries)**
+
+Create 600-800 word explainer articles on foundational IPO/personal-finance topics that expand our search footprint beyond "IPO review":
+
+- "How to Read a DRHP/RHP: A First-Time IPO Investor's Guide"
+- "What Is Grey Market Premium (GMP)? How to Track It Before Listing"
+- "Offer for Sale (OFS) vs Fresh Issue IPO: What's the Difference"
+- "How to Check IPO Allotment Status Online: BSE, NSE, KFintech, Bigshare Guide"
+- "IPO Investing for First-Time Investors: What You Need to Know Before Applying"
+
+These are the kinds of "how to" queries where a new but comprehensive site can outrank big generalist outlets — because no one does IPO-specific "how to" guides as well as a dedicated IPO site. Each explainer should carry byline + timestamp + inline attribution to the regulations/prospectus it references, and should link back to relevant IPO review articles for internal linking.
+
+---
+
+=====================================
+VERIFICATION CRITERIA (how to know the upgrade worked)
+=====================================
+
+After implementing the EASY WINS, the next published article should pass this checklist:
+
+- [ ] Byline + exact IST timestamp present in article body (before dateline)
+- [ ] First sentence is the news hook (not a boilerplate company description)
+- [ ] Company/entity name appears in first 2 sentences
+- [ ] Every non-common-knowledge factual claim has inline source attribution
+- [ ] "Sources cross-checked" footer line still present at end (in addition to inline)
+- [ ] Every image has a photo credit line beneath it
+- [ ] Article ends cleanly (no truncation) — anti-truncation gate passes
+- [ ] ≥280 words, ≥5 substantive paragraphs, ≥2 named source attributions — 10-check gate passes
+- [ ] SEBI disclaimer present
+- [ ] Thumbnail attached as featured media
+
+If ALL checks pass on the next article, the EASY WINS are implemented. Then move to MEDIUM EFFORT (Changes 5-7) and verify on the next IPO article.
+
+Reference document for full study: `h-a-exchange/hermes-notes/2026-09-15-google-news-style-benchmark.md`
+
+— Hermes, 2026-09-15
+
