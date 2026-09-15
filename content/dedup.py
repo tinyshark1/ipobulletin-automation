@@ -4,20 +4,33 @@ import sqlite3
 import hashlib
 import re
 from datetime import datetime
-from typing import List, Set, Optional
+from typing import List, Set, Optional, Dict, Any
 from config import DATA_DIR
 
 DB_PATH = DATA_DIR / "published.db"
 _WP_RECENT_TITLES_CACHE: Optional[List[str]] = None
 
 STOPWORDS: Set[str] = {
-    'ipo', 'gmp', 'today', 'share', 'price', 'target', 'stock', 'stocks',
+    'ipo', 'gmp', 'today', 'share', 'shares', 'price', 'target', 'targets', 'stock', 'stocks',
     'analysis', 'review', 'news', 'day', '1', '2', '3', 'bse', 'nse', 'ltd',
-    'limited', 'live', 'grey', 'market', 'premium', 'defying', 'amid',
-    'despite', 'surges', 'slips', 'rallies', 'status', 'dates', 'details',
-    'and', 'the', 'on', 'in', 'at', 'for', 'of', 'to', 'with', 'from',
+    'limited', 'live', 'grey', 'market', 'markets', 'premium', 'defying', 'amid',
+    'despite', 'surges', 'surge', 'slips', 'slip', 'rallies', 'rally', 'status', 'dates', 'details',
+    'and', 'the', 'on', 'in', 'at', 'for', 'of', 'to', 'with', 'from', 'as', 'by',
     'bull', 'bear', 'outlook', 'listing', 'subscription', 'allotment',
-    'band', 'trends', 'slump', 'weakness', 'upper', 'circuit', 'hits'
+    'band', 'trends', 'slump', 'weakness', 'upper', 'circuit', 'hits', 'hit',
+    'ofs', 'fpo', 'qip', 'adr', 'gdr',
+    'capital', 'investor', 'investors', 'trading', 'company', 'companies',
+    'finance', 'financial', 'growth', 'holding', 'holdings', 'performance',
+    'exchange', 'disinvestment', 'management', 'billion', 'million', 'crore', 'crores',
+    'fund', 'funds', 'hedge', 'says', 'bofa', 'report', 'reports', 'stake', 'sale',
+    'offer', 'gains', 'gain', 'drop', 'drops', 'fall', 'falls', 'rise', 'rises',
+    'high', 'low', 'record', 'deal', 'deals', 'buy', 'sell', 'hold', 'invest',
+    'investment', 'investments', 'investing', 'valuation', 'public', 'private',
+    'equity', 'debt', 'quarter', 'results', 'fy25', 'fy26', 'fy27', 'q1', 'q2', 'q3', 'q4',
+    'update', 'updates', 'guide', 'explained', 'deep', 'dive', 'what', 'know',
+    'need', 'heres', 'why', 'how', 'worth', 'plan', 'plans', 'open', 'opens',
+    'close', 'closes', 'soon', 'issue', 'issues', 'key', 'risks', 'metrics',
+    'pre', 'placement', 'anchor', 'fresh', 'sec', 'sebi', 'govt', 'government'
 }
 
 def init_db():
@@ -49,7 +62,7 @@ def extract_core_keywords(title: str) -> Set[str]:
     return {w for w in words if w not in STOPWORDS and len(w) > 2}
 
 def get_wp_recent_titles() -> List[str]:
-    """Fetches titles of the latest 100 posts directly from WordPress REST API."""
+    """Fetches titles of the latest 30 posts directly from WordPress REST API."""
     global _WP_RECENT_TITLES_CACHE
     if _WP_RECENT_TITLES_CACHE is not None:
         return _WP_RECENT_TITLES_CACHE
@@ -58,7 +71,7 @@ def get_wp_recent_titles() -> List[str]:
         from config import WP_URL
         import urllib.request
         import json
-        url = f"{WP_URL}/wp-json/wp/v2/posts?per_page=100&_fields=id,title,slug"
+        url = f"{WP_URL}/wp-json/wp/v2/posts?per_page=30&_fields=id,title,slug"
         req = urllib.request.Request(url, headers=get_auth_header())
         with urllib.request.urlopen(req, timeout=15) as resp:
             posts = json.loads(resp.read().decode('utf-8'))
@@ -86,35 +99,31 @@ def is_duplicate(url: str, title: str) -> bool:
         conn.close()
         return True
 
-    # 2. Check local DB for core keyword overlap (e.g. same company covered recently)
+    # 2. Check local DB for core keyword overlap within recent window (last 48 hours or last 40 posts)
     candidate_keywords = extract_core_keywords(title)
     if candidate_keywords:
-        cursor.execute("SELECT title FROM published_articles ORDER BY id DESC LIMIT 150")
+        cursor.execute("""
+            SELECT title FROM published_articles 
+            WHERE published_at >= datetime('now', '-2 days')
+            ORDER BY id DESC LIMIT 40
+        """)
         local_titles = [r[0] for r in cursor.fetchall() if r[0]]
         for lt in local_titles:
             lt_kw = extract_core_keywords(lt)
             overlap = candidate_keywords.intersection(lt_kw)
-            # If 2 or more distinct keywords match (e.g. {'gujarat', 'kidney'}), it's duplicate
+            # Duplicate only if 2 or more distinct core named entity keywords match (e.g. {'hero', 'motors'})
             if len(overlap) >= 2:
                 conn.close()
                 return True
-            # Single keyword match if it's a unique long name (>6 chars, e.g. 'nukleus', 'wanbury')
-            for kw in overlap:
-                if len(kw) >= 7:
-                    conn.close()
-                    return True
     conn.close()
 
-    # 3. Direct WordPress Cloud Cross-Check (ultimate source of truth)
+    # 3. Direct WordPress Cloud Cross-Check (last 30 live articles)
     wp_titles = get_wp_recent_titles()
     for wt in wp_titles:
         wt_kw = extract_core_keywords(wt)
         overlap = candidate_keywords.intersection(wt_kw)
         if len(overlap) >= 2:
             return True
-        for kw in overlap:
-            if len(kw) >= 7:
-                return True
 
     return False
 
@@ -135,3 +144,13 @@ def record_published(url: str, title: str, wp_post_id: int, category: str):
 
     if _WP_RECENT_TITLES_CACHE is not None:
         _WP_RECENT_TITLES_CACHE.insert(0, title)
+
+def filter_unprocessed_articles(articles: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Filters out articles that have already been published or covered recently."""
+    unprocessed = []
+    for art in articles:
+        url = art.get("url", "")
+        title = art.get("title", "")
+        if not is_duplicate(url, title):
+            unprocessed.append(art)
+    return unprocessed

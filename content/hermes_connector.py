@@ -65,7 +65,9 @@ def fetch_hermes_pending_directives() -> List[Dict[str, Any]]:
                 "businesstoday", "business today", "business standard", "business-standard",
                 "cnbctv18", "financialexpress", "financial express", "ndtvprofit", "ndtv profit",
                 "bse", "nse", "dipam", "pib", "ipowatch", "ipo360", "samco", "ipoguide", "firstpost",
-                "bloomberg", "reuters", "screener", "trendlyne", "investorgain"
+                "bloomberg", "reuters", "screener", "trendlyne", "investorgain",
+                "rediff", "hindubusinessline", "businessline", "thehindubusinessline", "the hindu businessline",
+                "tribune", "thetribune", "the tribune", "pti", "ani", "zeebiz", "zee business"
             ]
             lower_body = body.lower()
             matched_sources = set()
