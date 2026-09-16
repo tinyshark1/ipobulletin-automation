@@ -106,14 +106,27 @@ def mark_hermes_directive_completed(company_or_title: str, wp_id: int, wp_link: 
     if ANTIGRAVITY_INBOX.exists():
         try:
             content = ANTIGRAVITY_INBOX.read_text(encoding="utf-8")
-            updated = re.sub(
-                r"(-\s*\*\*Status:?\*\*\s*PENDING|\*\*Status\*\*:\s*PENDING|Status:\s*PENDING)",
-                f"- **Status:** COMPLETED ({now_str}) | WP ID: {wp_id} | Link: {wp_link}",
-                content,
-                count=1,
-                flags=re.IGNORECASE
+            # Target the STORY_PROPOSAL task block specifically
+            pattern = re.compile(
+                r"(###\s*\[TASK:\s*HERMES_STORY_PROPOSAL\][^\n]*\n(?:[^\n]*\n)*?-\s*\*\*Status:?\*\*\s*)PENDING",
+                re.IGNORECASE
             )
-            ANTIGRAVITY_INBOX.write_text(updated, encoding="utf-8")
+            if pattern.search(content):
+                updated = pattern.sub(
+                    rf"\g<1>COMPLETED ({now_str}) | WP ID: {wp_id} | Link: {wp_link}",
+                    content,
+                    count=1
+                )
+                ANTIGRAVITY_INBOX.write_text(updated, encoding="utf-8")
+            else:
+                updated = re.sub(
+                    r"(-\s*\*\*Status:?\*\*\s*PENDING)",
+                    f"- **Status:** COMPLETED ({now_str}) | WP ID: {wp_id} | Link: {wp_link}",
+                    content,
+                    count=1,
+                    flags=re.IGNORECASE
+                )
+                ANTIGRAVITY_INBOX.write_text(updated, encoding="utf-8")
         except Exception as e:
             print(f"[WARN] Failed updating antigravity_inbox.md: {e}")
 

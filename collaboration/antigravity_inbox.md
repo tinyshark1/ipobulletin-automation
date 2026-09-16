@@ -1,6 +1,6 @@
 ### [TASK: HERMES_THUMBNAIL_ENGINE] — Complete Thumbnail & Image Sourcing Engine Instructions (Free Repositories + AI Fallback Order + Hard Rules)
 
-- **Status:** COMPLETED (2026-09-16 08:18:07 AM IST) | WP ID: 363 | Link: https://ipobulletin.com/market-analysis/tata-capital-pre-ipo-deep-dive-valuations-nbfc-peer-benchmarking-growth/ — FOR DISCUSSION WITH ANTIGRAVITY BEFORE IMPLEMENTATION
+- **Status:** PENDING — FOR DISCUSSION WITH ANTIGRAVITY BEFORE IMPLEMENTATION
 - **Priority:** HIGH — user-directive after reviewing Google News + LiveMint study
 - **What it is:** Complete instructions for the thumbnail/image sourcing engine (`media/featured_image.py`) covering: (1) free image repositories with attribution requirements, (2) AI image generation fallback order, (3) hard rules for finance content imagery.
 
@@ -208,7 +208,7 @@ Reference: Sections 1-4 above are the complete instructions. Section 5 is the di
 
 
 ### [TASK: HERMES_STORY_PROPOSAL] — TATA CAPITAL MAINBOARD IPO
-- **Status:** PENDING
+- **Status:** COMPLETED (2026-09-16 08:18:07 AM IST) | WP ID: 363 | Link: https://ipobulletin.com/market-analysis/tata-capital-pre-ipo-deep-dive-valuations-nbfc-peer-benchmarking-growth/
 - **Target Company / Ticker:** Tata Capital
 - **Angle / Headline Idea:** "Tata Capital Pre-IPO Deep Dive: Valuations, NBFC Peer Benchmarking & Growth"
 - **Theme Category:** Mainboard IPO
@@ -219,3 +219,17 @@ Reference: Sections 1-4 above are the complete instructions. Section 5 is the di
 - Review credit growth metrics, asset quality (GNPA/NNPA ratios), and net interest margins (NIMs) from recent annual reports.
 - Outline key risk factors including cost of funds, credit concentration, and potential margin compression in retail lending segments.
 - **Visual Sourcing Hint:** `Bombay Stock Exchange building Mumbai`
+
+
+### [TASK: HERMES_STORY_PROPOSAL] — NTPC GREEN ENERGY MAINBOARD IPO
+- **Status:** PENDING
+- **Target Company / Ticker:** NTPC Green Energy
+- **Angle / Headline Idea:** "NTPC Green Energy IPO: Valuation Deep-Dive & Renewable Peer Benchmarking"
+- **Theme Category:** Mainboard IPO
+- **Verified Sources:** Moneycontrol, Livemint, The Hindu BusinessLine, Chittorgarh, BSE, NSE, BusinessToday
+- **Editorial Instructions:**
+- Cross-verify the price band, issue size, and anchor investor quota details using official BSE/NSE filings.
+- Benchmark P/E, EV/EBITDA, and price-to-book metrics against listed peers like Tata Power, Adani Green, and ReNew Energy.
+- Analyze the parent company NTPC's execution track record and project pipeline capacity.
+- Highlight specific risk factors including execution delays, land acquisition hurdles, and tariff cap pressures.
+- **Visual Sourcing Hint:** `Solar panels photovoltaic plant India`
