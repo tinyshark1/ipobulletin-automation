@@ -26,24 +26,51 @@ TRUSTED_DOMAINS = [
 
 def extract_entity_name(title: str) -> str:
     """Extracts clean company/stock entity name from headline."""
-    cleaned = title
-    # Strip prefix labels like 'Buzzing Stocks:', 'Stocks to watch:', 'IPO Update:'
-    cleaned = re.sub(r"^(?:Buzzing Stocks?|Stocks? in the news|Stocks? to watch|Market news|IPO Alert|Breaking News|Hot Stocks?)\s*[:\-–|—]\s*", "", cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r"[:\-–|—].*$", "", cleaned)
-    cleaned = re.sub(r"\b(?:Opens|Closes|Bidding|Allotment|Listing|Lists|Debuts)\b.*$", "", cleaned, flags=re.IGNORECASE)
+    cleaned = title.strip()
+    # Strip prefix labels like 'Buzzing Stocks:', 'Stocks to watch:', 'IPO Alert:'
+    cleaned = re.sub(r"^(?:Buzzing Stocks?|Stocks? in the news|Stocks? to watch|Market news|IPO Alert|Breaking News|Hot Stocks?|Trending on Dalal Street)\s*[:\-–|—]\s*", "", cleaned, flags=re.IGNORECASE)
     
-    noise_patterns = [
-        r"IPO\s+GMP\s+Today", r"IPO\s+GMP", r"Grey\s+Market\s+Premium", r"Subscription\s+Status",
-        r"Price\s+Band", r"Allotment\s+Status", r"Issue\s+Details", r"Key\s+Dates",
-        r"GMP\s+Day\s*\d+", r"Day\s*\d+", r"Review", r"Analysis", r"\bIPO\b", r"\bSME\b",
-        r"\bLtd\.?\b", r"\bLimited\b"
-    ]
-    for noise in noise_patterns:
-        cleaned = re.sub(noise, "", cleaned, flags=re.IGNORECASE)
+    # Pattern A: Company before 'IPO', 'OFS', 'FPO', 'Offer for Sale'
+    m_ipo = re.search(r"^(.*?)\s+(?:IPO|OFS|FPO|Offer\s+for\s+Sale)\b", cleaned, flags=re.IGNORECASE)
+    if m_ipo:
+        entity = m_ipo.group(1)
+    else:
+        # Pattern B: Company before 'shares/stock surges/slips/gains/etc.'
+        m_stock = re.search(r"^(.*?)\s+(?:shares?|stock|stocks)\s+(?:surge|slip|rise|fall|gain|drop|jump|hit|rally|tumble|soar|slump|decline)", cleaned, flags=re.IGNORECASE)
+        if m_stock:
+            entity = m_stock.group(1)
+        else:
+            # Pattern C: Strip sub-clauses after colon/dash
+            entity = re.split(r"[:\-–|—]", cleaned)[0]
+
+    # Remove announcement verbs, legal suffixes & noise
+    entity = re.sub(r"\b(?:Announces|Declares|Files|Sets|Plans|Reports|Eyes|Targets|To\s+Raise|Raises|Inks|Wins)\b.*$", "", entity, flags=re.IGNORECASE)
+    entity = re.sub(r"\b(?:Ltd|Limited|Pvt|Private|Inc|Corp|Corporation)\.?\b", "", entity, flags=re.IGNORECASE)
+    entity = re.sub(r"\b(?:Opens|Closes|Bidding|Allotment|Listing|Lists|Debuts|Review|Analysis|GMP|Today)\b", "", entity, flags=re.IGNORECASE)
     
-    cleaned = re.sub(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b", "", cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r"\b\d+\b", "", cleaned)
-    return " ".join(cleaned.strip().split())
+    # Strip non-alphanumeric at boundaries
+    entity = re.sub(r"^[^\w]+|[^\w]+$", "", entity).strip()
+    
+    # Strict validation filters:
+    # 1. Must contain alphabetic characters
+    if not any(c.isalpha() for c in entity):
+        return ""
+    # 2. No currency symbols
+    if any(curr in entity for curr in ["₹", "$", "€", "£"]):
+        return ""
+    # 3. Disallowed generic words / sites
+    disallowed = {
+        "watch", "ipo watch", "date", "price", "gmp", "review", "analysis", "details", "platform",
+        "multibagger", "penny stock", "small caps", "large caps", "mid caps", "market", "markets",
+        "stocks", "shares", "india", "investors", "sensex", "nifty", "allotment status"
+    }
+    if entity.lower() in disallowed:
+        return ""
+    # 4. Length constraints: between 2 and 40 chars, max 5 words
+    if len(entity) < 2 or len(entity) > 40 or len(entity.split()) > 5:
+        return ""
+        
+    return " ".join(entity.split())
 
 def fetch_google_news_intelligence(query: str, max_items: int = 8) -> List[Dict[str, Any]]:
     """Fetches Google News RSS items with parsed publication dates."""

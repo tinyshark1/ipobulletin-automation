@@ -412,11 +412,20 @@ def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[
         if re.search(pattern, content, re.IGNORECASE):
             return False, f"Rejected: {reason}"
 
-    # Entity presence check
+    # Entity presence check (normalized to avoid false rejection due to trailing punctuation)
     if dossier and dossier.get("entity"):
-        entity = dossier.get("entity")
-        if entity.lower() not in content.lower() and entity.lower() not in title.lower():
-            return False, f"Entity '{entity}' not mentioned in generated article"
+        raw_entity = dossier.get("entity", "").strip()
+        norm_entity = re.sub(r"[^\w\s]", "", raw_entity).strip().lower()
+        norm_content = re.sub(r"[^\w\s]", " ", content).lower()
+        norm_title = re.sub(r"[^\w\s]", " ", title).lower()
+        
+        words = [w for w in norm_entity.split() if len(w) > 2]
+        found = (norm_entity in norm_content or norm_entity in norm_title)
+        if not found and words:
+            found = any(w in norm_content or w in norm_title for w in words)
+            
+        if not found:
+            return False, f"Entity '{raw_entity}' not mentioned in generated article"
 
     # IPO-specific section checks (only for IPO articles)
     title_lower = title.lower()

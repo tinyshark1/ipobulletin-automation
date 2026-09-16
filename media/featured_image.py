@@ -1144,3 +1144,182 @@ def get_inline_reference_html(title: str, category: str, search_hint: str = "") 
   </figcaption>
 </figure>
 """
+
+# ==============================================================================
+# Section 6: Event / News Card Template (Claude — Priority 1, 2026-09-16)
+# ==============================================================================
+# Bolder, punchier template for event-driven news (allotment results, GMP
+# spikes/drops, OFS announcements, listing day) as distinct from the evergreen
+# Editorial Card above. Reuses the same 1200x630 crop/resize and footer
+# conventions as render_editorial_template() for site-wide visual consistency,
+# but leads with a giant focal metric instead of a small badge pair, per the
+# Tri-Agent Protocol's Priority 1 brief.
+#
+# NOTE for Antigravity: this is purely additive — nothing above this line was
+# touched. Please review + test before wiring a call site into run_pipeline.py.
+# ==============================================================================
+
+EVENT_TYPE_STYLES: Dict[str, Dict[str, Any]] = {
+    "ALLOTMENT_OUT":       {"badge": "ALLOTMENT STATUS OUT",  "color": COLOR_CYAN_ACCENT},
+    "GMP_SPIKE":           {"badge": "GMP SPIKE",             "color": COLOR_GREEN_GAIN},
+    "GMP_DROP":            {"badge": "GMP DROP",              "color": COLOR_RED_RISK},
+    "OFS_ANNOUNCEMENT":    {"badge": "OFS ANNOUNCEMENT",      "color": COLOR_YELLOW_ACCENT},
+    "LISTING_DAY":         {"badge": "LISTING DAY",           "color": COLOR_CYAN_ACCENT},
+    "SUBSCRIPTION_UPDATE": {"badge": "SUBSCRIPTION STATUS",   "color": COLOR_CYAN_ACCENT},
+}
+
+
+def load_font_at_size(size: int, bold: bool = True) -> Any:
+    """Loads a bundled TrueType font at an arbitrary size (for the oversized
+    focal metric, which none of get_loaded_fonts()'s 4 fixed sizes cover).
+    Mirrors the exact candidate search in get_loaded_fonts() so Event Cards
+    stay on the same bundled Segoe UI / Arial family used everywhere else.
+    """
+    fonts_dir = ASSETS_DIR / "fonts"
+    candidates = (
+        [fonts_dir / "segoeuib.ttf", fonts_dir / "arialbd.ttf",
+         Path("C:/Windows/Fonts/segoeuib.ttf"), Path("C:/Windows/Fonts/arialbd.ttf")]
+        if bold else
+        [fonts_dir / "segoeui.ttf", fonts_dir / "arial.ttf",
+         Path("C:/Windows/Fonts/segoeui.ttf"), Path("C:/Windows/Fonts/arial.ttf")]
+    )
+    path = next((p for p in candidates if p.exists()), None)
+    try:
+        if path:
+            return ImageFont.truetype(str(path), size)
+    except Exception:
+        pass
+    return ImageFont.load_default()
+
+
+def render_event_card(
+    base_image_bytes: bytes,
+    title: str,
+    event_type: str,
+    focal_metric: str,
+    focal_metric_label: str = "",
+    ticker: str = "",
+    sentiment: str = "NEUTRAL",
+    output_path: Path = None,
+) -> Path:
+    """
+    Renders the bolder Event Card for breaking, event-driven news — allotment
+    results, GMP spikes/drops, OFS announcements, listing day — as opposed to
+    the evergreen Editorial Card in render_editorial_template().
+
+    Args:
+        base_image_bytes: source photo/backdrop bytes — same sourcing pipeline
+            as the Editorial Card (internet photo, curated CC0, or procedural
+            backdrop from generate_procedural_financial_backdrop()).
+        title: the article headline, used for the smaller supporting line.
+        event_type: one of EVENT_TYPE_STYLES's keys, e.g. "ALLOTMENT_OUT",
+            "GMP_SPIKE". An unrecognized value falls back to a neutral cyan
+            "MARKET UPDATE" badge rather than raising, so a caller passing an
+            unexpected string never breaks the pipeline run.
+        focal_metric: the giant number this template exists for, e.g.
+            "\u20b9120 (+28.3%)" or "1.86x SUBSCRIBED". Pass the verified figure
+            straight from the research dossier — never a value re-parsed out
+            of the headline string (that's how stale/rounded numbers leak in).
+        focal_metric_label: small caption above the focal metric, e.g.
+            "LATEST GMP" or "OVERALL SUBSCRIPTION".
+        ticker: optional "NSE: XXXX" / "BSE: XXXX" label for the ticker pill.
+        sentiment: "POSITIVE" | "NEGATIVE" | "NEUTRAL" — colors the metric.
+        output_path: where to save the rendered JPG.
+
+    Returns:
+        output_path, written as a 1200x630 JPEG.
+    """
+    im = Image.open(io.BytesIO(base_image_bytes)).convert("RGB")
+    target_w, target_h = 1200, 630
+    target_ratio = target_w / target_h
+    orig_w, orig_h = im.size
+
+    if orig_w / orig_h > target_ratio:
+        new_w = int(orig_h * target_ratio)
+        left = (orig_w - new_w) // 2
+        im_cropped = im.crop((left, 0, left + new_w, orig_h))
+    else:
+        new_h = int(orig_w / target_ratio)
+        top = (orig_h - new_h) // 2
+        im_cropped = im.crop((0, top, orig_w, top + new_h))
+
+    im_resized = im_cropped.resize((target_w, target_h), Image.Resampling.LANCZOS)
+    overlay = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+
+    style = EVENT_TYPE_STYLES.get(event_type, {"badge": "MARKET UPDATE", "color": COLOR_CYAN_ACCENT})
+    event_color = style["color"]
+
+    # 1. Heavier scrim than the Editorial Card — Event Cards need the focal
+    #    metric to read instantly even shrunk to a small social-share thumbnail.
+    scrim_start = 200
+    for y in range(scrim_start, target_h):
+        factor = min((y - scrim_start) / (480 - scrim_start), 1.0) if y < 480 else 1.0
+        alpha = int(235 * factor)
+        draw.line([(0, y), (target_w, y)], fill=(8, 11, 22, alpha))
+    # Fully opaque base for the bottom third so the giant metric always has contrast
+    draw.rectangle([0, 480, target_w, target_h], fill=(8, 11, 22, 235))
+
+    # 2. Top accent bar in the event's own color (not sector color — the event
+    #    type is the more urgent signal for a news card).
+    draw.rectangle([0, 0, target_w, 12], fill=event_color + (255,))
+
+    font_badge = load_font_at_size(17, bold=True)
+    font_label = load_font_at_size(16, bold=False)
+    font_headline = load_font_at_size(30, bold=True)
+    font_metric = load_font_at_size(76, bold=True)
+
+    # 3. Event pill badge, top-left
+    badge_text = style["badge"]
+    badge_bbox = draw.textbbox((0, 0), badge_text, font=font_badge)
+    badge_w = (badge_bbox[2] - badge_bbox[0]) + 40
+    draw.rounded_rectangle([48, 40, 48 + badge_w, 78], radius=6, fill=event_color + (255,))
+    badge_text_color = (0, 0, 0, 255) if event_color in (COLOR_GREEN_GAIN, COLOR_YELLOW_ACCENT) else COLOR_WHITE + (255,)
+    draw.text((68, 50), badge_text, fill=badge_text_color, font=font_badge)
+
+    # 4. Optional ticker pill next to the event badge
+    if ticker:
+        tx = 48 + badge_w + 14
+        draw.rounded_rectangle([tx, 40, tx + 160, 78], radius=6, fill=(15, 23, 42, 230), outline=event_color + (200,), width=1)
+        draw.text((tx + 16, 50), ticker, fill=(56, 189, 248, 255), font=font_badge)
+
+    # 5. The giant focal metric — the whole reason this template exists
+    metric_color = COLOR_GREEN_GAIN if sentiment == "POSITIVE" else (COLOR_RED_RISK if sentiment == "NEGATIVE" else COLOR_WHITE)
+    metric_y = 500
+    if focal_metric_label:
+        draw.text((52, metric_y - 38), focal_metric_label.upper(), fill=COLOR_MUTED_TEXT + (255,), font=font_label)
+    draw.text((54, metric_y + 2), focal_metric, fill=(0, 0, 0, 200), font=font_metric)
+    draw.text((50, metric_y), focal_metric, fill=metric_color + (255,), font=font_metric)
+
+    # 6. Supporting headline, smaller, above the metric block
+    words = title.split()
+    lines, current = [], []
+    for w in words:
+        current.append(w)
+        test_line = " ".join(current)
+        box = font_headline.getbbox(test_line)
+        line_w = (box[2] - box[0]) if box else len(test_line) * 16
+        if line_w > 1100:
+            current.pop()
+            lines.append(" ".join(current))
+            current = [w]
+    if current:
+        lines.append(" ".join(current))
+
+    y_pos = 108
+    for line in lines[:2]:
+        draw.text((52, y_pos + 2), line, fill=(0, 0, 0, 200), font=font_headline)
+        draw.text((50, y_pos), line, fill=COLOR_WHITE + (255,), font=font_headline)
+        y_pos += 40
+
+    # 7. Footer branding — identical copy/position language to the Editorial
+    #    Card so the two templates read as one publication, not two.
+    draw.line([(50, target_h - 40), (target_w - 50, target_h - 40)], fill=(255, 255, 255, 45))
+    draw.text((50, target_h - 30), "IPO BULLETIN  |  BREAKING MARKET NEWS", fill=(203, 213, 225, 220), font=font_label)
+    date_stamp = datetime.now().strftime("%d %b %Y, %I:%M %p").upper()
+    date_bbox = draw.textbbox((0, 0), date_stamp, font=font_label)
+    draw.text((target_w - 50 - (date_bbox[2] - date_bbox[0]), target_h - 30), date_stamp, fill=(148, 163, 184, 200), font=font_label)
+
+    final_img = Image.alpha_composite(im_resized.convert("RGBA"), overlay).convert("RGB")
+    final_img.save(output_path, format="JPEG", quality=92)
+    return output_path

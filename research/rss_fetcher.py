@@ -46,6 +46,11 @@ def fetch_rss_feed(source: Dict[str, str]) -> List[Dict[str, str]]:
                     if (time.time() - entry_time) > (5 * 86400):
                         continue
 
+                # Skip generic website landing pages or slogan banners
+                t_lower = title.lower()
+                if any(bad in t_lower for bad in ["upcoming ipo platform", "trusted upcoming ipo", "allotment status online - check", "check ipo bid"]):
+                    continue
+
                 if title and link:
                     articles.append({
                         "source": name,

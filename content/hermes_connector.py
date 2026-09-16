@@ -34,7 +34,8 @@ def fetch_hermes_pending_directives() -> List[Dict[str, Any]]:
     )
 
     for task_name, body in task_blocks:
-        if re.search(r"\*{0,2}Status:?\*{0,2}:?\s*PENDING", body, re.IGNORECASE):
+        # Only process editorial story proposals for publishing (ignore engineering/discussion tasks)
+        if "STORY_PROPOSAL" in task_name.upper() and re.search(r"\*{0,2}Status:?\*{0,2}:?\s*PENDING", body, re.IGNORECASE):
             company = ""
             angle = ""
             instructions = ""
