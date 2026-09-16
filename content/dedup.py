@@ -3,16 +3,19 @@
 import sqlite3
 import hashlib
 import re
+import time
 from datetime import datetime
 from typing import List, Set, Optional, Dict, Any
 from config import DATA_DIR
 
 DB_PATH = DATA_DIR / "published.db"
 _WP_RECENT_TITLES_CACHE: Optional[List[str]] = None
+_WP_CACHE_TIMESTAMP: float = 0.0
+_WP_CACHE_TTL: float = 60.0  # 60 seconds TTL
 
 STOPWORDS: Set[str] = {
     'ipo', 'gmp', 'today', 'share', 'shares', 'price', 'target', 'targets', 'stock', 'stocks',
-    'analysis', 'review', 'news', 'day', '1', '2', '3', 'bse', 'nse', 'ltd',
+    'analysis', 'review', 'news', 'day', '1', '2', '3', 'ltd',
     'limited', 'live', 'grey', 'market', 'markets', 'premium', 'defying', 'amid',
     'despite', 'surges', 'surge', 'slips', 'slip', 'rallies', 'rally', 'status', 'dates', 'details',
     'and', 'the', 'on', 'in', 'at', 'for', 'of', 'to', 'with', 'from', 'as', 'by',
@@ -34,7 +37,7 @@ STOPWORDS: Set[str] = {
 }
 
 def init_db():
-    """Initializes the published articles database table."""
+    """Initializes the published articles database table and ensures schema migrations."""
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute("""
@@ -45,9 +48,14 @@ def init_db():
             title TEXT,
             wp_post_id INTEGER,
             category TEXT,
+            entity TEXT,
             published_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    try:
+        cursor.execute("ALTER TABLE published_articles ADD COLUMN entity TEXT")
+    except sqlite3.OperationalError:
+        pass
     conn.commit()
     conn.close()
 
@@ -58,31 +66,76 @@ def compute_hash(text: str) -> str:
 
 def extract_core_keywords(title: str) -> Set[str]:
     """Extracts distinctive named entity words from a title."""
+    if not title:
+        return set()
     words = re.findall(r'[a-zA-Z0-9]+', title.lower())
-    return {w for w in words if w not in STOPWORDS and len(w) > 2}
+    title_lower = title.lower()
+    is_exchange_entity = any(k in title_lower for k in ["nse ipo", "bse ipo", "nse valuation", "bse valuation", "nse share", "bse share"])
+    
+    result = set()
+    for w in words:
+        if len(w) < 2:
+            continue
+        if w in ('nse', 'bse'):
+            if is_exchange_entity:
+                result.add(w)
+        elif w not in STOPWORDS:
+            result.add(w)
+    return result
 
-def get_wp_recent_titles() -> List[str]:
-    """Fetches titles of the latest 30 posts directly from WordPress REST API."""
-    global _WP_RECENT_TITLES_CACHE
-    if _WP_RECENT_TITLES_CACHE is not None:
+def get_wp_recent_titles(force_refresh: bool = False) -> List[str]:
+    """Fetches titles of the latest 40 posts directly from WordPress REST API."""
+    global _WP_RECENT_TITLES_CACHE, _WP_CACHE_TIMESTAMP
+    now = time.time()
+    if not force_refresh and _WP_RECENT_TITLES_CACHE is not None and (now - _WP_CACHE_TIMESTAMP < _WP_CACHE_TTL):
         return _WP_RECENT_TITLES_CACHE
     try:
         from publisher.wp_client import get_auth_header
         from config import WP_URL
         import urllib.request
         import json
-        url = f"{WP_URL}/wp-json/wp/v2/posts?per_page=30&_fields=id,title,slug"
+        import html
+        url = f"{WP_URL}/wp-json/wp/v2/posts?per_page=40&_fields=id,title,slug&status=publish"
         req = urllib.request.Request(url, headers=get_auth_header())
         with urllib.request.urlopen(req, timeout=15) as resp:
             posts = json.loads(resp.read().decode('utf-8'))
-            _WP_RECENT_TITLES_CACHE = [p.get('title', {}).get('rendered', '') for p in posts]
+            _WP_RECENT_TITLES_CACHE = [html.unescape(p.get('title', {}).get('rendered', '')) for p in posts]
+            _WP_CACHE_TIMESTAMP = now
             return _WP_RECENT_TITLES_CACHE
     except Exception as e:
         print(f"[INFO] Could not fetch remote WP posts for dedup ({e}), relying on local DB.")
-        _WP_RECENT_TITLES_CACHE = []
+        if _WP_RECENT_TITLES_CACHE is None:
+            _WP_RECENT_TITLES_CACHE = []
         return _WP_RECENT_TITLES_CACHE
 
-def is_duplicate(url: str, title: str) -> bool:
+def extract_entity_from_title(title: str) -> str:
+    """Infers the primary company or ticker name from a headline."""
+    if not title:
+        return ""
+    clean = re.sub(r'^(?:Why\s+|Inside\s+|Stocks in News Today:\s*)', '', title, flags=re.IGNORECASE)
+    parts = re.split(r'[:–—\-|]|(?:\s+(?:IPO|Debuts|Shares|OFS|Opens|Closes))', clean, flags=re.IGNORECASE)
+    res = parts[0].strip() if parts else ""
+    if res.lower() in ('september', 'october', 'november', 'december', 'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'ipo', 'gmp', 'stocks in news'):
+        return ""
+    return res
+
+def is_entity_match(entity_a: str, entity_b: str) -> bool:
+    """Checks if two entity names refer to the same company."""
+    if not entity_a or not entity_b:
+        return False
+    a = re.sub(r'[^\w\s]', '', entity_a.lower()).strip()
+    b = re.sub(r'[^\w\s]', '', entity_b.lower()).strip()
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    if len(a) >= 3 and len(b) >= 3 and (a in b or b in a):
+        return True
+    words_a = set(w for w in a.split() if w not in STOPWORDS and len(w) >= 2)
+    words_b = set(w for w in b.split() if w not in STOPWORDS and len(w) >= 2)
+    return bool(words_a and words_b and words_a.intersection(words_b))
+
+def is_duplicate(url: str, title: str, entity: Optional[str] = None) -> bool:
     """Checks whether the URL, title, or company subject has already been published."""
     init_db()
     conn = sqlite3.connect(DB_PATH)
@@ -99,35 +152,52 @@ def is_duplicate(url: str, title: str) -> bool:
         conn.close()
         return True
 
-    # 2. Check local DB for core keyword overlap within recent window (last 48 hours or last 40 posts)
+    target_entity = (entity or extract_entity_from_title(title)).strip()
     candidate_keywords = extract_core_keywords(title)
-    if candidate_keywords:
-        cursor.execute("""
-            SELECT title FROM published_articles 
-            WHERE published_at >= datetime('now', '-2 days')
-            ORDER BY id DESC LIMIT 40
-        """)
-        local_titles = [r[0] for r in cursor.fetchall() if r[0]]
-        for lt in local_titles:
-            lt_kw = extract_core_keywords(lt)
+    cand_entity_words = set(w for w in re.findall(r'[a-zA-Z0-9]+', target_entity.lower()) if w not in STOPWORDS and len(w) >= 2)
+
+    # 2. Check local DB within recent window (last 48 hours or last 50 posts)
+    cursor.execute("""
+        SELECT entity, title FROM published_articles 
+        WHERE published_at >= datetime('now', '-2 days')
+        ORDER BY id DESC LIMIT 50
+    """)
+    for db_entity, db_title in cursor.fetchall():
+        row_entity = (db_entity or extract_entity_from_title(db_title or "")).strip()
+        if target_entity and row_entity and is_entity_match(target_entity, row_entity):
+            conn.close()
+            return True
+        if db_title:
+            lt_kw = extract_core_keywords(db_title)
             overlap = candidate_keywords.intersection(lt_kw)
-            # Duplicate only if 2 or more distinct core named entity keywords match (e.g. {'hero', 'motors'})
             if len(overlap) >= 2:
                 conn.close()
                 return True
+            if len(overlap) == 1 and cand_entity_words:
+                matched = next(iter(overlap))
+                if matched in cand_entity_words:
+                    conn.close()
+                    return True
     conn.close()
 
-    # 3. Direct WordPress Cloud Cross-Check (last 30 live articles)
+    # 3. Direct WordPress Cloud Cross-Check (last 40 live articles)
     wp_titles = get_wp_recent_titles()
     for wt in wp_titles:
+        wt_entity = extract_entity_from_title(wt)
+        if target_entity and wt_entity and is_entity_match(target_entity, wt_entity):
+            return True
         wt_kw = extract_core_keywords(wt)
         overlap = candidate_keywords.intersection(wt_kw)
         if len(overlap) >= 2:
             return True
+        if len(overlap) == 1 and cand_entity_words:
+            matched = next(iter(overlap))
+            if matched in cand_entity_words:
+                return True
 
     return False
 
-def record_published(url: str, title: str, wp_post_id: int, category: str):
+def record_published(url: str, title: str, wp_post_id: int, category: str, entity: Optional[str] = None):
     """Records a newly published post in the database and updates cache."""
     global _WP_RECENT_TITLES_CACHE
     init_db()
@@ -136,9 +206,9 @@ def record_published(url: str, title: str, wp_post_id: int, category: str):
     t_hash = compute_hash(title)
     
     cursor.execute("""
-        INSERT OR IGNORE INTO published_articles (source_url, title_hash, title, wp_post_id, category)
-        VALUES (?, ?, ?, ?, ?)
-    """, (url, t_hash, title, wp_post_id, category))
+        INSERT OR IGNORE INTO published_articles (source_url, title_hash, title, wp_post_id, category, entity)
+        VALUES (?, ?, ?, ?, ?, ?)
+    """, (url, t_hash, title, wp_post_id, category, entity or ""))
     conn.commit()
     conn.close()
 
@@ -146,11 +216,31 @@ def record_published(url: str, title: str, wp_post_id: int, category: str):
         _WP_RECENT_TITLES_CACHE.insert(0, title)
 
 def filter_unprocessed_articles(articles: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Filters out articles that have already been published or covered recently."""
+    """Filters out articles that have already been published or covered recently, including intra-batch dupes."""
     unprocessed = []
+    batch_keywords: List[Set[str]] = []
+    batch_entities: Set[str] = set()
+
     for art in articles:
         url = art.get("url", "")
         title = art.get("title", "")
-        if not is_duplicate(url, title):
-            unprocessed.append(art)
+        entity = art.get("entity", "")
+        if is_duplicate(url, title, entity=entity):
+            continue
+
+        cand_kw = extract_core_keywords(title)
+        # Check against items already accepted in this batch
+        if any(len(cand_kw.intersection(b_kw)) >= 2 for b_kw in batch_keywords):
+            continue
+        if any(len(cand_kw.intersection(b_kw)) == 1 and len(next(iter(cand_kw.intersection(b_kw)))) >= 5 for b_kw in batch_keywords):
+            continue
+        if entity and any(is_entity_match(entity, be) for be in batch_entities):
+            continue
+
+        if cand_kw:
+            batch_keywords.append(cand_kw)
+        if entity:
+            batch_entities.add(entity.lower())
+        unprocessed.append(art)
+
     return unprocessed
