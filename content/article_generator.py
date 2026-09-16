@@ -366,6 +366,45 @@ def sanitize_html_for_dark_mode(html_content: str) -> str:
     cleaned = re.sub(r"border:\s*1px\s+solid\s+#e2e8f0;", "border: 1px solid rgba(234, 179, 8, 0.25);", cleaned)
     cleaned = re.sub(r"color:\s*#854d0e;", "color: #eab308;", cleaned)
 
+    # 5. Mobile Device Viewport & Reading Protection: Wrap tables in a responsive scroll container
+    def wrap_table_responsive(match):
+        tbl = match.group(0)
+        clean_tbl = re.sub(r'border:\s*1px\s+solid\s+rgba\(148,\s*163,\s*184,\s*0\.22\);?', '', tbl)
+        return f'<div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:20px 0; border-radius:8px; border:1px solid rgba(148,163,184,0.22);">{clean_tbl}</div>'
+
+    if "table-responsive-wrapper" not in cleaned:
+        cleaned = re.sub(r'<table[\s\S]*?</table>', wrap_table_responsive, cleaned)
+
+    # 6. Prepend Mobile Screen Fit & Typography Optimization Stylesheet
+    responsive_styles = """<style>
+/* IPO Bulletin Responsive Reading & Viewport Protection */
+html, body { overflow-x: hidden !important; max-width: 100vw !important; width: 100% !important; }
+.ipob-post-page { max-width: 100vw !important; width: 100% !important; box-sizing: border-box !important; overflow-x: hidden !important; }
+@media (max-width: 900px) {
+  .ipob-post-page { grid-template-columns: 1fr !important; padding: 24px 16px 60px !important; gap: 24px !important; }
+}
+@media (max-width: 640px) {
+  .ipob-post-page { padding: 16px 12px 48px !important; }
+}
+.ipob-post-main { max-width: 100% !important; width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; overflow-x: hidden !important; }
+.ipob-post-article { max-width: 100% !important; width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; overflow-x: hidden !important; }
+.ipob-post-article h1 { font-size: clamp(22px, 5.5vw, 34px) !important; line-height: 1.25 !important; word-break: break-word !important; overflow-wrap: break-word !important; hyphens: auto !important; margin-bottom: 14px !important; max-width: 100% !important; }
+.ipob-post-article .lede { font-size: clamp(14px, 3.8vw, 16.5px) !important; line-height: 1.55 !important; word-break: break-word !important; overflow-wrap: break-word !important; max-width: 100% !important; margin-bottom: 18px !important; }
+.ipob-post-article > img, .ipob-post-article .wp-post-image { max-width: 100% !important; width: 100% !important; height: auto !important; border-radius: 8px !important; box-sizing: border-box !important; display: block !important; }
+.entry-content { max-width: 100% !important; width: 100% !important; min-width: 0 !important; overflow-wrap: break-word !important; word-wrap: break-word !important; word-break: break-word !important; box-sizing: border-box !important; font-size: 16px !important; line-height: 1.75 !important; }
+.entry-content * { max-width: 100% !important; box-sizing: border-box !important; }
+.entry-content p { word-break: break-word !important; overflow-wrap: break-word !important; max-width: 100% !important; }
+.entry-content h2 { font-size: clamp(18px, 4.5vw, 24px) !important; line-height: 1.3 !important; word-break: break-word !important; overflow-wrap: break-word !important; margin: 28px 0 12px !important; }
+.entry-content h3 { font-size: clamp(16px, 4vw, 20px) !important; line-height: 1.35 !important; word-break: break-word !important; overflow-wrap: break-word !important; margin: 20px 0 10px !important; }
+.table-responsive-wrapper { width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; margin: 20px 0 !important; border-radius: 8px !important; display: block !important; border: 1px solid rgba(148, 163, 184, 0.22) !important; }
+.table-responsive-wrapper table { width: 100% !important; min-width: 460px !important; border-collapse: collapse !important; margin: 0 !important; border: none !important; }
+.ipo-live-market-strip { max-width: 100% !important; box-sizing: border-box !important; overflow-x: hidden !important; }
+.ipo-regulatory-disclaimer { max-width: 100% !important; box-sizing: border-box !important; overflow-x: hidden !important; }
+</style>
+"""
+    if "/* IPO Bulletin Responsive Reading & Viewport Protection */" not in cleaned:
+        cleaned = responsive_styles.strip() + "\n" + cleaned
+
     return cleaned
 
 def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[str, Any]]) -> Tuple[bool, str]:
