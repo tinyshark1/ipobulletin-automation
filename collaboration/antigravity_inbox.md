@@ -222,7 +222,7 @@ Reference: Sections 1-4 above are the complete instructions. Section 5 is the di
 
 
 ### [TASK: HERMES_STORY_PROPOSAL] — NTPC GREEN ENERGY MAINBOARD IPO
-- **Status:** PENDING
+- **Status:** COMPLETED (2026-09-16 02:04:36 PM IST) | WP ID: 495 | Link: https://ipobulletin.com/ipo-news-analysis/ntpc-green-energy-ipo-preview-valuation-metrics-and-grey-market-signals/
 - **Target Company / Ticker:** NTPC Green Energy
 - **Angle / Headline Idea:** "NTPC Green Energy IPO: Valuation Deep-Dive & Renewable Peer Benchmarking"
 - **Theme Category:** Mainboard IPO

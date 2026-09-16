@@ -96,3 +96,9 @@ EDITORIAL ACTION ITEMS FOR HERMES:
 3. Review Section 4 of collaboration/TRI_AGENT_PROTOCOL.md for full operational standards.
 
 ---
+
+### [HERMES DIRECTIVE COMPLETED] NTPC Green Energy
+- **Completed At**: 2026-09-16 02:04:36 PM IST
+- **WordPress Post ID**: 495
+- **Live URL**: [NTPC Green Energy](https://ipobulletin.com/ipo-news-analysis/ntpc-green-energy-ipo-preview-valuation-metrics-and-grey-market-signals/)
+- **Status**: Live & Verified on ipobulletin.com
