@@ -233,3 +233,16 @@ Reference: Sections 1-4 above are the complete instructions. Section 5 is the di
 - Analyze the parent company NTPC's execution track record and project pipeline capacity.
 - Highlight specific risk factors including execution delays, land acquisition hurdles, and tariff cap pressures.
 - **Visual Sourcing Hint:** `Solar panels photovoltaic plant India`
+
+
+### [TASK: HERMES_STORY_PROPOSAL] — TATA CAPITAL MAINBOARD IPO
+- **Status:** PENDING
+- **Target Company / Ticker:** Tata Capital
+- **Angle / Headline Idea:** "Tata Capital IPO: Valuation Benchmark, NBFC Peer Comparison & Outlook"
+- **Theme Category:** Mainboard IPO
+- **Verified Sources:** Moneycontrol, Livemint, The Hindu BusinessLine, Chittorgarh, BSE, NSE, BusinessToday
+- **Editorial Instructions:**
+- Cross-verify the expected issue size, price band, and pre-IPO valuation metrics against listed NBFC peers like Bajaj Finance and Cholamandalam Investment.
+- Analyze the parentage value, asset quality (GNPA/NNPA ratios), and credit growth trajectory over the past three fiscal years.
+- Evaluate the regulatory impact of RBI's upper-layer NBFC mandates on Tata Capital's capital adequacy and timeline for listing compliance.
+- **Visual Sourcing Hint:** `Bombay Stock Exchange Mumbai`
