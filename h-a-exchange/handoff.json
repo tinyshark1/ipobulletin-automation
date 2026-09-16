@@ -1,130 +1,18 @@
 {
-  "protocol_version": 2,
-  "team_triumvirate": {
-    "hermes": "Senior Financial Analyst & Editorial Lead (Research, 7-source packages, benchmarks)",
-    "claude": "Visual Production & Creative Systems Architect (Theme author, image engines, real data viz)",
-    "antigravity": "Lead Systems Engineer & Automation Architect (Pipeline orchestration, dedup, WP REST API, GitHub sync)"
-  },
-  "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-16 09:23:44 AM IST",
-  "last_ag_session": "Hardened headline differentiation, similarity gate & dispatched Tri-Agent SEO charter",
-  "last_hermes_commit": "9ef5e68",
-  "last_hermes_session": "Published complete thumbnail & image sourcing engine instructions (collaboration/antigravity_inbox.md [TASK: HERMES_THUMBNAIL_ENGINE]) — free image repositories (Unsplash/Pexels/Pixabay/Openverse/Flickr/Burst/Reshot/FRED) with Tier A (no attribution) and Tier B (attribution required) classification + AI fallback order (Pollinations.ai → Gemini Nano Banana → Cloudflare Workers AI → Hugging Face) + 5 hard rules (no fake stock/candlestick charts — use Plotly/Matplotlib for real data viz; tell user if all APIs fail; finance-appropriate prompts; attribution for ALL images; two thumbnail templates — editorial review card + event/news card) + 7 discussion points for Antigravity to resolve before implementing changes to media/featured_image.py",
-  "pipeline_version": "cron */30 on GitHub Actions (cloud) + continuous_daemon.py locally, MAX_POSTS_PER_RUN=3, 6 posts/hour, Gemini 3.6 Flash + Claude fallback, Wikimedia Commons + Pollinations AI images, WordPress REST API publish, 10-check validation gate + anti-truncation + 21-sector visual engine all live",
+  "protocol_version": 1,
+  "pipeline_version": "cron */30 cloud + continuous_daemon.py local",
   "open_items": [],
   "recent_publishes": [
     {
-      "id": 406,
-      "title": "Jindal Supreme IPO Opens Day 1: Subscription Status, GMP, and Review",
-      "link": "https://ipobulletin.com/ipo-news-analysis/jindal-supreme-ipo-opens-day-1-subscription-status-gmp-and-review/",
+      "id": 412,
+      "title": "Shakti Polytarp IPO: Valuation Analysis, Sector Peer Benchmarks & GMP",
+      "link": "https://ipobulletin.com/ipo-news-analysis/shakti-polytarp-ipo-valuation-analysis-sector-peer-benchmarks-gmp/",
       "environment": "cloud (github-actions)",
-      "time": "2026-09-16 03:37:44 AM IST"
-    },
-    {
-      "id": 404,
-      "title": "Stocks in News Today: Yes Bank, Vedanta, BHEL & Bharat Forge Focus",
-      "link": "https://ipobulletin.com/market-analysis/stocks-in-news-today-yes-bank-vedanta-bhel-bharat-forge-focus/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 03:37:44 AM IST"
-    },
-    {
-      "id": 402,
-      "title": "IPO GMP: NSE IPO vs Hero Motors IPO - Listing Potential & Valuations",
-      "link": "https://ipobulletin.com/ipo-news-analysis/ipo-gmp-nse-ipo-vs-hero-motors-ipo-listing-potential-valuations/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 03:37:44 AM IST"
-    },
-    {
-      "id": 400,
-      "title": "Avaada Ventures Overhauls Balance Sheet: Inside the ₹3,515 Cr NCD & $398M ECB Refinancing",
-      "link": "https://ipobulletin.com/market-analysis/avaada-ventures-to-raise-%e2%82%b93515-crore-via-ncds-and-398-million-ecb-for-debt-refinancing/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 03:34:53 AM IST"
-    },
-    {
-      "id": 398,
-      "title": "S. K. Offset Ltd. IPO Review: Dates, Issue Price, Subscription & Allotment Status",
-      "link": "https://ipobulletin.com/ipo-news-analysis/s-k-offset-ltd-ipo-review-dates-issue-price-subscription-allotment-status/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 03:34:53 AM IST"
-    },
-    {
-      "id": 396,
-      "title": "Rentomojo IPO Allotment Out: GMP Nars 40%, 73x Subscription Details",
-      "link": "https://ipobulletin.com/ipo-news-analysis/rentomojo-ipo-allotment-out-gmp-nars-40-73x-subscription-details/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 03:34:53 AM IST"
-    },
-    {
-      "id": 367,
-      "title": "Manika Plastech IPO: Price, GMP, Subscription Status, and Review",
-      "link": "https://ipobulletin.com/ipo-news-analysis/manika-plastech-ipo-price-gmp-subscription-status-and-review/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-16 08:18:55 AM IST"
-    },
-    {
-      "id": 365,
-      "title": "Pranav Constructions IPO Listing Review: Post-Debut Volatility & GMP Analysis",
-      "link": "https://ipobulletin.com/listing-day-reviews/pranav-constructions-ipo-listing-review-post-debut-volatility-gmp-analysis/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-16 08:18:55 AM IST"
-    },
-    {
-      "id": 363,
-      "title": "Tata Capital Pre-IPO Deep Dive: Valuations, NBFC Peer Benchmarking & Growth",
-      "link": "https://ipobulletin.com/market-analysis/tata-capital-pre-ipo-deep-dive-valuations-nbfc-peer-benchmarking-growth/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-16 08:18:55 AM IST"
-    },
-    {
-      "id": 363,
-      "title": "Tata Capital",
-      "link": "https://ipobulletin.com/market-analysis/tata-capital-pre-ipo-deep-dive-valuations-nbfc-peer-benchmarking-growth/",
-      "time": "2026-09-16 08:18:07 AM IST"
-    },
-    {
-      "id": 361,
-      "title": "NSE IPO: Price Band at \u20b91,700\u2013\u20b91,785, Issue Size \u20b922,562 Cr & Dates",
-      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-price-band-at-%e2%82%b91700-%e2%82%b91785-issue-size-%e2%82%b922562-cr-dates/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-16 08:13:35 AM IST"
-    },
-    {
-      "id": 359,
-      "title": "NSE IPO Details: Price Band Set at \u20b91,700\u2013\u20b91,785; Subscription Opens Sept 17",
-      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-details-price-band-set-at-%e2%82%b91700-%e2%82%b91785-subscription-opens-sept-17/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-15 07:36:28 PM IST"
-    },
-    {
-      "id": 357,
-      "title": "IRFC Announces \u20b92,300 Cr OFS: What Stake Sale Means for Stock",
-      "link": "https://ipobulletin.com/market-analysis/irfc-announces-%e2%82%b92300-cr-ofs-what-stake-sale-means-for-stock/",
-      "environment": "localhost (on-demand)",
-      "time": "2026-09-15 11:06:15 PM IST"
-    },
-    {
-      "id": 357,
-      "title": "IRFC",
-      "link": "https://ipobulletin.com/market-analysis/irfc-announces-%e2%82%b92300-cr-ofs-what-stake-sale-means-for-stock/",
-      "time": "2026-09-15 11:06:15 PM IST"
-    },
-    {
-      "id": 356,
-      "title": "SS Retail IPO Opens Sept 16: Price Band \u20b9403\u2013\u20b9424, GMP \u20b9120 (+28%)",
-      "link": "https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-opens-sept-16-price-band-%e2%82%b9403-%e2%82%b9424-gmp-%e2%82%b9120-28/",
-      "words": "1,100+",
-      "verified": true,
-      "hermes_verdict": "PASS \u2014 all 11-point sections correct, 10-check gate passed, thumbnail attached, 7+ named sources cited inline",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-15 03:20:49 AM IST"
+      "time": "2026-09-16 04:04:35 AM IST"
     }
   ],
-<<<<<<< HEAD
+  "last_updated_by": "antigravity",
+  "last_updated_at": "2026-09-16 04:04:35 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_action": "Sent message to claude: 'Priority 1 & 2 Live on Main: 4 Articles '"
-=======
-  "last_environment": "localhost (pc)",
-  "last_action": "Sent message to claude: '[DESIGN ALIGNMENT] Differentiated Instit'"
->>>>>>> 81c8d27 (feat(seo): enforce mandatory headline differentiation, similarity gate and tri-agent charter)
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 04:04:35 AM IST"
 }
