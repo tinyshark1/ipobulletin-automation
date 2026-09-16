@@ -1,6 +1,6 @@
 ### [TASK: HERMES_THUMBNAIL_ENGINE] — Complete Thumbnail & Image Sourcing Engine Instructions (Free Repositories + AI Fallback Order + Hard Rules)
 
-- **Status:** PENDING — FOR DISCUSSION WITH ANTIGRAVITY BEFORE IMPLEMENTATION
+- **Status:** COMPLETED (2026-09-16 08:18:07 AM IST) | WP ID: 363 | Link: https://ipobulletin.com/market-analysis/tata-capital-pre-ipo-deep-dive-valuations-nbfc-peer-benchmarking-growth/ — FOR DISCUSSION WITH ANTIGRAVITY BEFORE IMPLEMENTATION
 - **Priority:** HIGH — user-directive after reviewing Google News + LiveMint study
 - **What it is:** Complete instructions for the thumbnail/image sourcing engine (`media/featured_image.py`) covering: (1) free image repositories with attribution requirements, (2) AI image generation fallback order, (3) hard rules for finance content imagery.
 

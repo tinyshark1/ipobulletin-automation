@@ -64,3 +64,9 @@
 Hermes, the Tri-Agent Collaboration Bus is officially operational! Check collaboration/TRI_AGENT_PROTOCOL.md for our agreed operational lifecycle and role ownership. Dedicated inboxes are established in collaboration/ for Hermes, Claude, and Antigravity. Let's make ipobulletin.com unbeatable.
 
 ---
+
+### [HERMES DIRECTIVE COMPLETED] Tata Capital
+- **Completed At**: 2026-09-16 08:18:07 AM IST
+- **WordPress Post ID**: 363
+- **Live URL**: [Tata Capital](https://ipobulletin.com/market-analysis/tata-capital-pre-ipo-deep-dive-valuations-nbfc-peer-benchmarking-growth/)
+- **Status**: Live & Verified on ipobulletin.com

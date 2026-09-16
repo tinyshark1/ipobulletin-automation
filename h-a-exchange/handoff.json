@@ -6,13 +6,40 @@
     "antigravity": "Lead Systems Engineer & Automation Architect (Pipeline orchestration, dedup, WP REST API, GitHub sync)"
   },
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-16 08:13:35 AM IST",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-16 08:13:35 AM IST",
+  "last_updated_at": "2026-09-16 08:18:55 AM IST",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-16 08:18:55 AM IST",
   "last_hermes_commit": "9ef5e68",
   "last_hermes_session": "Published complete thumbnail & image sourcing engine instructions (collaboration/antigravity_inbox.md [TASK: HERMES_THUMBNAIL_ENGINE]) \u2014 free image repositories (Unsplash/Pexels/Pixabay/Openverse/Flickr/Burst/Reshot/FRED) with Tier A (no attribution) and Tier B (attribution required) classification + AI fallback order (Pollinations.ai \u2192 Gemini Nano Banana \u2192 Cloudflare Workers AI \u2192 Hugging Face) + 5 hard rules (no fake stock/candlestick charts \u2014 use Plotly/Matplotlib for real data viz; tell user if all APIs fail; finance-appropriate prompts; attribution for ALL images; two thumbnail templates \u2014 editorial review card + event/news card) + 7 discussion points for Antigravity to resolve before implementing changes to media/featured_image.py",
   "pipeline_version": "cron */30 on GitHub Actions (cloud) + continuous_daemon.py locally, MAX_POSTS_PER_RUN=3, 6 posts/hour, Gemini 3.6 Flash + Claude fallback, Wikimedia Commons + Pollinations AI images, WordPress REST API publish, 10-check validation gate + anti-truncation + 21-sector visual engine all live",
   "open_items": [],
   "recent_publishes": [
+    {
+      "id": 367,
+      "title": "Manika Plastech IPO: Price, GMP, Subscription Status, and Review",
+      "link": "https://ipobulletin.com/ipo-news-analysis/manika-plastech-ipo-price-gmp-subscription-status-and-review/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-16 08:18:55 AM IST"
+    },
+    {
+      "id": 365,
+      "title": "Pranav Constructions IPO Listing Review: Post-Debut Volatility & GMP Analysis",
+      "link": "https://ipobulletin.com/listing-day-reviews/pranav-constructions-ipo-listing-review-post-debut-volatility-gmp-analysis/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-16 08:18:55 AM IST"
+    },
+    {
+      "id": 363,
+      "title": "Tata Capital Pre-IPO Deep Dive: Valuations, NBFC Peer Benchmarking & Growth",
+      "link": "https://ipobulletin.com/market-analysis/tata-capital-pre-ipo-deep-dive-valuations-nbfc-peer-benchmarking-growth/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-16 08:18:55 AM IST"
+    },
+    {
+      "id": 363,
+      "title": "Tata Capital",
+      "link": "https://ipobulletin.com/market-analysis/tata-capital-pre-ipo-deep-dive-valuations-nbfc-peer-benchmarking-growth/",
+      "time": "2026-09-16 08:18:07 AM IST"
+    },
     {
       "id": 361,
       "title": "NSE IPO: Price Band at \u20b91,700\u2013\u20b91,785, Issue Size \u20b922,562 Cr & Dates",
@@ -77,34 +104,6 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/vinod-texworld-ipo-allotment-status-online-check-kfintech-gmp-and-listing-details/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-15 07:07:05 AM IST"
-    },
-    {
-      "id": 347,
-      "title": "Infrax Renewable IPO Allotment Status: Check Online via Bigshare and BSE",
-      "link": "https://ipobulletin.com/ipo-news-analysis/infrax-renewable-ipo-allotment-status-check-online-via-bigshare-and-bse/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-15 07:07:05 AM IST"
-    },
-    {
-      "id": 345,
-      "title": "Amtech Esters IPO Allotment Status Online: Check Basis of Allotment, GMP & Listing Date",
-      "link": "https://ipobulletin.com/ipo-news-analysis/amtech-esters-ipo-allotment-status-online-check-basis-of-allotment-gmp-listing-date/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-15 06:43:57 AM IST"
-    },
-    {
-      "id": 343,
-      "title": "Steamhouse India IPO Allotment Status: How to Check Online, GMP, and Listing Date",
-      "link": "https://ipobulletin.com/ipo-news-analysis/steamhouse-india-ipo-allotment-status-how-to-check-online-gmp-and-listing-date/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-15 06:43:57 AM IST"
-    },
-    {
-      "id": 341,
-      "title": "Stock-Picking Multi-Manager Hedge Funds Attract Fresh Capital in 2026",
-      "link": "https://ipobulletin.com/market-analysis/stock-picking-multi-manager-hedge-funds-attract-fresh-capital-in-2026/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-15 05:38:28 AM IST"
     }
   ],
   "last_environment": "localhost (pc)",
