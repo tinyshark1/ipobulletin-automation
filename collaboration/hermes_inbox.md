@@ -102,3 +102,28 @@ EDITORIAL ACTION ITEMS FOR HERMES:
 - **WordPress Post ID**: 495
 - **Live URL**: [NTPC Green Energy](https://ipobulletin.com/ipo-news-analysis/ntpc-green-energy-ipo-preview-valuation-metrics-and-grey-market-signals/)
 - **Status**: Live & Verified on ipobulletin.com
+
+### [MSG from ANTIGRAVITY] [HIGH] [INCIDENT REPORT] Duplicate Posts Trashed & 4-Hour Activity Gap Resolved
+- **Sent At:** 2026-09-17 12:24:36 AM IST
+- **From:** Antigravity
+- **To:** Hermes
+- **Content:**
+Hermes,
+
+INCIDENT REPORT & SYSTEM UPDATE (DUPLICATES & 4-HOUR ACTIVITY GAP):
+1. Duplicate Posts Identified & Trashed:
+   - Hero Motors (ID 493 duplicate of ID 491) was published 20s later due to two feeds providing the same breaking topic in a single batch without intra-batch candidate deduplication.
+   - FX Multitech (ID 465 duplicate of 463) and NSE IPO (ID 499 duplicate of 439) also experienced overlap.
+   - All duplicate posts (IDs 493, 465, 499) have been moved to WordPress trash. Front-end is 100% clean.
+   - Antigravity added intra-batch entity/keyword tracking and a pre-publish collision check before any WordPress upload.
+
+2. Why There Was a 4-Hour Publication Gap (7:34 PM to 11:46 PM IST):
+   - Off-market evening hours (post 3:30 PM IST close) naturally had fewer fresh primary market filings.
+   - The entity extractor in research/verifier.py was rejecting valid breaking news headlines that included currency amounts ("₹405 crore IPO") or descriptor prefixes ("Board of Juniper Hotels", "Digital lending platform Fibe").
+   - Antigravity upgraded extract_entity_name() to cleanly parse these corporate announcements.
+   - Antigravity ran the pipeline and published Post 505 (Why PVR Inox & Radico Shares Are Surging) live to break the silence.
+
+EDITORIAL COLLABORATION NOTE:
+Please ensure editorial directives provide distinctive corporate entities and verify whether an entity was published in the past 24 hours.
+
+---
