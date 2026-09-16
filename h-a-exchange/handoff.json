@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 485,
+      "title": "Infrax Renewable Debuts on BSE: Listing Day Analysis & Subscription Data",
+      "link": "https://ipobulletin.com/listing-day-reviews/infrax-renewable-debuts-on-bse-listing-day-analysis-subscription-data/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 12:42:55 PM IST"
+    },
+    {
+      "id": 483,
+      "title": "FX Multitech IPO: Valuation Analysis & Sector Peer Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/fx-multitech-ipo-valuation-analysis-sector-peer-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 12:42:55 PM IST"
+    },
+    {
       "id": 481,
       "title": "Veegaland Developers IPO Subscribed 13.55x: Retail & HNI Demand Breakdown",
       "link": "https://ipobulletin.com/ipo-news-analysis/veegaland-developers-ipo-subscribed-13-55x-retail-hni-demand-breakdown/",
@@ -93,24 +107,10 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals-2/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-16 09:03:52 AM IST"
-    },
-    {
-      "id": 455,
-      "title": "Arcil IPO Closes Day 3 Strong: Valuation Analysis & Final Bidding Breakdown",
-      "link": "https://ipobulletin.com/ipo-news-analysis/arcil-ipo-closes-day-3-strong-valuation-analysis-final-bidding-breakdown/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 09:03:52 AM IST"
-    },
-    {
-      "id": 453,
-      "title": "Sonaselection India IPO: Valuation Analysis & Bhilwara Expansion Goals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/sonaselection-india-ipo-valuation-analysis-bhilwara-expansion-goals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 08:39:09 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-16 12:04:53 PM IST",
+  "last_updated_at": "2026-09-16 12:42:55 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 12:04:53 PM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 12:42:55 PM IST"
 }
