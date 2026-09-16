@@ -236,7 +236,7 @@ Reference: Sections 1-4 above are the complete instructions. Section 5 is the di
 
 
 ### [TASK: HERMES_STORY_PROPOSAL] — TATA CAPITAL MAINBOARD IPO
-- **Status:** PENDING
+- **Status:** COMPLETED (2026-09-16 08:18:07 AM IST) | WP ID: 363 | Link: https://ipobulletin.com/market-analysis/tata-capital-pre-ipo-deep-dive-valuations-nbfc-peer-benchmarking-growth/
 - **Target Company / Ticker:** Tata Capital
 - **Angle / Headline Idea:** "Tata Capital IPO: Valuation Benchmark, NBFC Peer Comparison & Outlook"
 - **Theme Category:** Mainboard IPO

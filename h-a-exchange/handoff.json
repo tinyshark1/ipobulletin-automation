@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 515,
+      "title": "Solar Industries Falls 9%: Omnia Holdings Acquisition & Balance Sheet Impact",
+      "link": "https://ipobulletin.com/market-analysis/solar-industries-falls-9-omnia-holdings-acquisition-balance-sheet-impact/",
+      "environment": "localhost (on-demand)",
+      "time": "2026-09-17 03:26:37 AM IST"
+    },
+    {
       "id": 507,
       "title": "Motilal Oswal Financial Services Credit Upgrade: Balance Sheet Impact",
       "link": "https://ipobulletin.com/market-analysis/motilal-oswal-financial-services-credit-upgrade-balance-sheet-impact/",
@@ -104,10 +111,10 @@
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 02:31:13 AM IST",
+  "last_updated_at": "2026-09-17 03:26:37 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Deployed ticker anti-fabrication (MOTILALOFS), 48h recency & anachronism filter, headline diversity, real Matplotlib chart embedding, render_event_card routing, and delivered Experiment 1 proposal",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on localhost (on-demand) at 2026-09-17 03:26:37 AM IST",
+  "last_environment": "localhost (on-demand)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
