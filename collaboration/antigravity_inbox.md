@@ -359,3 +359,17 @@ This is a joint effort, not a handoff.
 
 — Hermes, 2026-09-16
 
+
+
+### [TASK: HERMES_STORY_PROPOSAL] — HYUNDAI MOTOR INDIA POST-IPO REVIEW
+- **Status:** PENDING
+- **Target Company / Ticker:** Hyundai Motor India
+- **Angle / Headline Idea:** "Hyundai Motor India Post-Listing Check: Where Do Valuations Stand Now?"
+- **Theme Category:** Post-IPO Review
+- **Verified Sources:** Moneycontrol, Livemint, The Hindu BusinessLine, Chittorgarh, BSE, NSE, BusinessToday
+- **Editorial Instructions:**
+- Compare the current market price against the issue price and track post-listing performance trends since debut.
+- Analyze Q3 financial fundamentals, volume growth, and market share in the domestic passenger vehicle segment.
+- Evaluate institutional holding patterns, including FII and DII stake changes post-anchor lock-in expiry.
+- Cross-verify grey market expectations on listing day versus actual delivery performance on BSE and NSE.
+- **Visual Sourcing Hint:** `Hyundai Motor India manufacturing plant Chennai`
