@@ -4,6 +4,27 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 463,
+      "title": "FX Multitech IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/gmp-updates/fx-multitech-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 10:04:20 AM IST"
+    },
+    {
+      "id": 461,
+      "title": "SS Retail IPO Valuation Analysis, Peer Benchmarks & GMP Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-valuation-analysis-peer-benchmarks-gmp-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 10:04:20 AM IST"
+    },
+    {
+      "id": 459,
+      "title": "Why EMS Shares Are Surging: Order Win Catalyst & Financial Impact Analysis",
+      "link": "https://ipobulletin.com/market-analysis/why-ems-shares-are-surging-order-win-catalyst-financial-impact-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 10:04:20 AM IST"
+    },
+    {
       "id": 457,
       "title": "NSE IPO Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals-2/",
@@ -86,31 +107,10 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/om-galaxy-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-16 06:42:36 AM IST"
-    },
-    {
-      "id": 433,
-      "title": "SS Retail IPO: Valuation Analysis, Sector Peer Benchmarks & Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-valuation-analysis-sector-peer-benchmarks-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 06:04:48 AM IST"
-    },
-    {
-      "id": 431,
-      "title": "Century Business Media IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/century-business-media-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 06:04:48 AM IST"
-    },
-    {
-      "id": 429,
-      "title": "BofA Bullish on Nifty: 22 Key Indian Stocks & Target Analysis for 2026",
-      "link": "https://ipobulletin.com/market-analysis/bofa-bullish-on-nifty-22-key-indian-stocks-target-analysis-for-2026/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 06:04:48 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-16 09:03:52 AM IST",
+  "last_updated_at": "2026-09-16 10:04:20 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 09:03:52 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 10:04:20 AM IST"
 }
