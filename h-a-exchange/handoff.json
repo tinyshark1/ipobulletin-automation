@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 507,
+      "title": "Motilal Oswal Financial Services Credit Upgrade: Balance Sheet Impact",
+      "link": "https://ipobulletin.com/market-analysis/motilal-oswal-financial-services-credit-upgrade-balance-sheet-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 07:03:09 PM IST"
+    },
+    {
       "id": 505,
       "title": "Why PVR Inox & Radico Shares Are Surging: Technical Triggers & Impact",
       "link": "https://ipobulletin.com/market-analysis/why-pvr-inox-radico-shares-are-surging-technical-triggers-impact/",
@@ -102,7 +109,7 @@
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 12:01:42 AM IST",
-  "last_environment": "localhost (pc)",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-17 12:01:42 AM IST"
+  "last_updated_at": "2026-09-16 07:03:09 PM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 07:03:09 PM IST"
 }
