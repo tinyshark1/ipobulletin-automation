@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 481,
+      "title": "Veegaland Developers IPO Subscribed 13.55x: Retail & HNI Demand Breakdown",
+      "link": "https://ipobulletin.com/ipo-news-analysis/veegaland-developers-ipo-subscribed-13-55x-retail-hni-demand-breakdown/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 12:04:53 PM IST"
+    },
+    {
+      "id": 479,
+      "title": "SS Retail IPO: Valuation Analysis, Sector Peer Benchmarks & GMP Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-valuation-analysis-sector-peer-benchmarks-gmp-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 12:04:53 PM IST"
+    },
+    {
       "id": 477,
       "title": "September 2026 IPO Calendar: Manika Plastech & Glass Wall Systems Benchmarks",
       "link": "https://ipobulletin.com/ipo-news-analysis/september-2026-ipo-calendar-manika-plastech-glass-wall-systems-benchmarks/",
@@ -93,24 +107,10 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/sonaselection-india-ipo-valuation-analysis-bhilwara-expansion-goals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-16 08:39:09 AM IST"
-    },
-    {
-      "id": 451,
-      "title": "SS Retail IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 07:37:43 AM IST"
-    },
-    {
-      "id": 449,
-      "title": "SK Offset IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/sk-offset-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 07:37:43 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-16 11:37:54 AM IST",
+  "last_updated_at": "2026-09-16 12:04:53 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 11:37:54 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 12:04:53 PM IST"
 }
