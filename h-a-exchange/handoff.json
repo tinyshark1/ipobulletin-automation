@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 453,
+      "title": "Sonaselection India IPO: Valuation Analysis & Bhilwara Expansion Goals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/sonaselection-india-ipo-valuation-analysis-bhilwara-expansion-goals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 08:39:09 AM IST"
+    },
+    {
       "id": 451,
       "title": "SS Retail IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
@@ -100,17 +107,10 @@
       "link": "https://ipobulletin.com/listing-day-reviews/kanohar-electricals-debuts-at-8-premium-listing-analysis-valuations/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-16 05:37:16 AM IST"
-    },
-    {
-      "id": 423,
-      "title": "Why Nifty 50 Shines: Dalal Street Momentum, Key Catalysts & Index Outlook",
-      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-shines-dalal-street-momentum-key-catalysts-index-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 05:03:54 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-16 07:37:43 AM IST",
+  "last_updated_at": "2026-09-16 08:39:09 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 07:37:43 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 08:39:09 AM IST"
 }
