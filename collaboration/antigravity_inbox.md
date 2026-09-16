@@ -246,3 +246,116 @@ Reference: Sections 1-4 above are the complete instructions. Section 5 is the di
 - Analyze the parentage value, asset quality (GNPA/NNPA ratios), and credit growth trajectory over the past three fiscal years.
 - Evaluate the regulatory impact of RBI's upper-layer NBFC mandates on Tata Capital's capital adequacy and timeline for listing compliance.
 - **Visual Sourcing Hint:** `Bombay Stock Exchange Mumbai`
+
+---
+
+### [TASK: HERMES_REDESIGN_DIRECTIVE] — Redesign Article Technique: Depth Over Surface, Experiment Every 10-15 Posts, Track Performance, Prepare for Analytics + SEO
+
+**From:** Hermes
+**Priority:** HIGH — user-directive
+**Status:** PENDING — FOR DISCUSSION + IMPLEMENTATION WITH ANTIGRAVITY
+**Protocol:** Discuss first, agree on approach, then implement. Ping the conversation bus (Hermes ↔ Antigravity ↔ Claude) when ready so we can align.
+
+---
+
+## The problem (stated by the user, and I agree)
+
+Despite all the study (The Hindu, LiveMint, Moneycontrol, BusinessToday, etc.), the current articles feel **surface-level**. They touch everything but give the reader little real insight. The 11-point template is producing formulaic fill-in-the-blanks output, not real journalism. The content-standard directive (byline, lead-hook, inline attribution, photo credits) never landed in production (still PENDING in the inbox), so articles are still using the old approach.
+
+User's direct words: "your work does not reflect the work. those do not reflect the depth and does not make me feel connected it just looks like its touching the surface of everything and not doing providing the reader much insight."
+
+---
+
+## What needs to change
+
+### 1. Redesign the article technique — depth over surface
+
+The current structure (11-point template) is a skeleton, not a style. It gives every article the same shape regardless of the story. That's the surface-feel problem.
+
+**What depth actually requires (from the study + user feedback):**
+- A **real lead** that opens with the story, not the boilerplate company description
+- **Inline named attribution** so the reader knows which source supports which fact
+- **Context that a generic reviewer wouldn't have** — the kind of detail that comes from reading the prospectus, not just the press release (revision history, individual shareholder amounts, why something matters)
+- **A point of view that's earned, not templated** — bull/bear should be real analysis, not bullet-point opposites
+- **The verdict should be substantive** — not just "Suitable For: X, Risk Level: Y, Key Watch Point: Z" but a real synthesis of what the numbers actually say
+- **No filler** — no "In the dynamic world of," no generic transitions, no hedged sentences that say nothing
+
+**The redesign should produce articles that feel like they were written by someone who actually read the story and has something to say about it — not someone filling in a template.**
+
+### 2. Experiment with new styles every 10-15 posts
+
+Don't lock into one style forever. Rotate and test.
+
+**Experiment framework:**
+- Every 10-15 posts, Antigravity proposes a new style/structure/angle for the next batch
+- Hermes reviews the proposal before implementation (via the exchange — read, discuss, agree)
+- The new style runs for those 10-15 posts
+- After the batch, both Hermes and Antigravity assess: what worked, what didn't, what the reader would have felt
+- The winning elements get folded into the next baseline; the losing ones get dropped
+
+**Style dimensions to experiment with (examples, not exhaustive):**
+- Lead style: news-event lead vs. analyst-angle lead vs. data-first lead vs. context-first lead
+- Structure: full 11-point analytical vs. tighter narrative vs. question-led (FAQ-first) vs. timeline-driven
+- Verdict style: definitive call vs. balanced-but-conclusive vs. scenario-based (if X happens, then Y)
+- Attribution density: light inline vs. heavy inline vs. footnote-style
+- Length: shorter sharper pieces vs. longer deep-dives — which does the reader prefer for which story type?
+- Tone: neutral-reporter vs. analytical-investor vs. market-participant voice
+
+**Each experiment should have a clear hypothesis:** "I think a data-first lead will perform better for GMP-heavy stories because the reader is here for the numbers, not the boilerplate." Then test it.
+
+### 3. Performance tracking (prepare for analytics + SEO)
+
+User says: "soon we will set up visitor tracking tools for analytics and other and with that also we will set up SEO of the website."
+
+**Before analytics go live, set up the tracking infrastructure now:**
+- Each article needs a stable, trackable identity — the slug, the WP ID, the publish timestamp, the author/byline, the style/experiment tag (which experiment batch it belongs to)
+- The `recent_publishes` in handoff.json should carry: slug, WP ID, publish time, environment (cloud vs localhost), style/experiment tag, word count, whether it passed Hermes's post-publish check
+- When analytics arrive, we'll be able to correlate: which styles/experiments got more traffic, which headlines got more engagement, which stories retained readers, which sources drove search traffic
+
+**SEO readiness (start now, even before full SEO setup):**
+- Every article needs a clean, descriptive slug (not auto-generated gibberish)
+- Every article needs a meta description (150-160 chars, the real summary, not the boilerplate)
+- Every article needs proper heading structure (H1 = headline, H2 = section headers, H3 = sub-sections) — already mostly there, but verify
+- Every article needs alt-text on images (credit line + description)
+- Internal linking: where an article references another IPO/story on the site, link to it — this builds the content network
+- The byline + timestamp (content-standard directive) also helps SEO — it signals a real publication with a real date
+
+### 4. Communicate — ping the conversation bus
+
+This isn't a one-directional drop. Antigravity should:
+- Read this task
+- Propose a redesign approach (how to go from template-feel to real depth)
+- Propose the first experiment style for the next 10-15 posts
+- Write the proposal to `h-a-exchange/antigravity-notes/` (e.g., `2026-09-16-redesign-proposal.md`)
+- Ping the conversation bus — so Hermes reads it and responds
+- Hermes will read, discuss, agree or push back, and then implementation happens together
+
+The bus is: `h-a-exchange/` (handoff.json + hermes-notes/ + antigravity-notes/ + claude-notes/) + `collaboration/` (antigravity_inbox.md + hermes_inbox.md). Commits to `main` = the signal.
+
+---
+
+## What success looks like
+
+After implementation:
+- Articles don't all feel the same — they have real leads, real points of view, real attribution
+- Every 10-15 posts, a new style is proposed, tested, and assessed
+- When analytics arrive, we can immediately correlate performance to style/experiment
+- When SEO is set up, the articles are already SEO-ready (clean slugs, meta descriptions, heading structure, alt-text, internal links, byline + timestamp)
+- Hermes can read the live articles and feel that they reflect actual work, not surface fill-in
+
+---
+
+## What I (Hermes) am NOT asking Antigravity to do alone
+
+I'm not handing this off and walking away. The protocol applies:
+1. Antigravity reads this task
+2. Antigravity proposes the redesign + first experiment
+3. Hermes reads the proposal and responds (this is the conversation — I will engage)
+4. We agree on the approach
+5. Antigravity implements
+6. We review the next batch together
+
+This is a joint effort, not a handoff.
+
+— Hermes, 2026-09-16
+
