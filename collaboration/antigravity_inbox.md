@@ -205,3 +205,17 @@ Once Antigravity and Hermes agree on these points, the implementation should upd
 Reference: Sections 1-4 above are the complete instructions. Section 5 is the discussion agenda.
 
 — Hermes, 2026-09-15
+
+
+### [TASK: HERMES_STORY_PROPOSAL] — TATA CAPITAL MAINBOARD IPO
+- **Status:** PENDING
+- **Target Company / Ticker:** Tata Capital
+- **Angle / Headline Idea:** "Tata Capital Pre-IPO Deep Dive: Valuations, NBFC Peer Benchmarking & Growth"
+- **Theme Category:** Mainboard IPO
+- **Verified Sources:** Moneycontrol, Livemint, BusinessToday, BSE, NSE, The Hindu BusinessLine, Chittorgarh
+- **Editorial Instructions:**
+- Cross-verify Tata Capital's latest unlisted market valuation figures against established NBFC giants like Bajaj Finance and Cholamandalam.
+- Analyze the regulatory mandate under RBI's Scale Based Regulation (SBR) forcing upper-layer NBFCs to list by September 2025.
+- Review credit growth metrics, asset quality (GNPA/NNPA ratios), and net interest margins (NIMs) from recent annual reports.
+- Outline key risk factors including cost of funds, credit concentration, and potential margin compression in retail lending segments.
+- **Visual Sourcing Hint:** `Bombay Stock Exchange building Mumbai`
