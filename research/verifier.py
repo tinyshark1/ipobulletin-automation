@@ -50,21 +50,21 @@ def extract_entity_name(title: str) -> str:
             entity = m_ipo.group(1)
         else:
             # Pattern B: Company before 'shares/stock surges/slips/gains/etc.'
-            m_stock = re.search(r"^(.*?)\s+(?:shares?|stock|stocks)\s+(?:surge|slip|rise|fall|gain|drop|jump|hit|rally|tumble|soar|slump|decline)", cleaned, flags=re.IGNORECASE)
+            m_stock = re.search(r"^(.*?)\s+(?:shares?|stock|stocks)\s+(?:surge|slip|rise|fall|gain|drop|jump|hit|rally|tumble|soar|slump|decline|plunge|crash|tank|sink|slide|bleed|zoom|skyrocket)", cleaned, flags=re.IGNORECASE)
             if m_stock:
                 entity = m_stock.group(1)
             else:
                 # Pattern C: Company before action verbs
-                m_verb = re.search(r"^(.*?)\s+(?:allots|approves|receives|acquires|signs|launches|partners|declares|announces|reports|secures|posts)\b", cleaned, flags=re.IGNORECASE)
+                m_verb = re.search(r"^(.*?)\s+(?:allots|approves|receives|acquires|signs|launches|partners|declares|announces|reports|secures|posts|opens|closes|installs|expands|bags|wins|unveils)\b", cleaned, flags=re.IGNORECASE)
                 if m_verb:
                     entity = m_verb.group(1)
                 else:
                     entity = re.split(r"[:\-–|—]", cleaned)[0]
 
     # Remove announcement verbs, legal suffixes & noise
-    entity = re.sub(r"\b(?:Announces|Declares|Files|Sets|Plans|Reports|Eyes|Targets|To\s+Raise|Raises|Inks|Wins)\b.*$", "", entity, flags=re.IGNORECASE)
+    entity = re.sub(r"\b(?:Announces|Declares|Files|Sets|Plans|Reports|Eyes|Targets|To\s+Raise|Raises|Inks|Wins|Opens|Closes|Installs|Expands|Bags|Unveils)\b.*$", "", entity, flags=re.IGNORECASE)
     entity = re.sub(r"\b(?:Ltd|Limited|Pvt|Private|Inc|Corp|Corporation)\.?\b", "", entity, flags=re.IGNORECASE)
-    entity = re.sub(r"\b(?:Opens|Closes|Bidding|Allotment|Listing|Lists|Debuts|Review|Analysis|GMP|Today)\b", "", entity, flags=re.IGNORECASE)
+    entity = re.sub(r"\b(?:Bidding|Allotment|Listing|Lists|Debuts|Review|Analysis|GMP|Today)\b", "", entity, flags=re.IGNORECASE)
     
     # Strip non-alphanumeric at boundaries
     entity = re.sub(r"^[^\w]+|[^\w]+$", "", entity).strip()

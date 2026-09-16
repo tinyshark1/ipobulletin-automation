@@ -33,7 +33,12 @@ STOPWORDS: Set[str] = {
     'update', 'updates', 'guide', 'explained', 'deep', 'dive', 'what', 'know',
     'need', 'heres', 'why', 'how', 'worth', 'plan', 'plans', 'open', 'opens',
     'close', 'closes', 'soon', 'issue', 'issues', 'key', 'risks', 'metrics',
-    'pre', 'placement', 'anchor', 'fresh', 'sec', 'sebi', 'govt', 'government'
+    'pre', 'placement', 'anchor', 'fresh', 'sec', 'sebi', 'govt', 'government',
+    'balance', 'sheet', 'impact', 'credit', 'upgrade', 'downgrade', 'cuts', 'lifts', 'bolsters',
+    'overhauls', 'overhaul', 'refinancing', 'ncd', 'ecb', 'acquisition', 'merger', 'catalyst',
+    'catalysts', 'signals', 'signal', 'triggers', 'trigger', 'surge', 'plunge', 'slump', 'rally',
+    'tumble', 'crash', 'trade', 'trading', 'session', 'sessions', 'intraday', 'guidance',
+    'estimates', 'view', 'analyst', 'brokerage', 'reasons', 'reason', 'behind'
 }
 
 def init_db():
@@ -168,6 +173,9 @@ def is_duplicate(url: str, title: str, entity: Optional[str] = None) -> bool:
             conn.close()
             return True
         if db_title:
+            # If both entities are known and distinctly different, do not trigger false positive on generic keyword overlap
+            if target_entity and row_entity and not is_entity_match(target_entity, row_entity):
+                continue
             lt_kw = extract_core_keywords(db_title)
             overlap = candidate_keywords.intersection(lt_kw)
             if len(overlap) >= 2:
@@ -186,6 +194,9 @@ def is_duplicate(url: str, title: str, entity: Optional[str] = None) -> bool:
         wt_entity = extract_entity_from_title(wt)
         if target_entity and wt_entity and is_entity_match(target_entity, wt_entity):
             return True
+        # If both entities are known and distinctly different, do not trigger false positive on generic keyword overlap
+        if target_entity and wt_entity and not is_entity_match(target_entity, wt_entity):
+            continue
         wt_kw = extract_core_keywords(wt)
         overlap = candidate_keywords.intersection(wt_kw)
         if len(overlap) >= 2:

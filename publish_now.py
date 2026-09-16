@@ -56,8 +56,9 @@ def publish_single(target_topic: str = None):
         print(f"\n[2/4] Targeting on-demand topic: '{target_topic}'")
         item = {
             "source": "On-Demand Editorial Request",
-            "title": f"{target_topic} Comprehensive Market Review",
-            "summary": f"In-depth analysis, valuation, and market outlook for {target_topic}.",
+            "company": target_topic,
+            "title": f"{target_topic} Shares: Valuation Analysis & Key Catalysts",
+            "summary": f"In-depth analysis, valuation multiples, balance sheet health and market outlook for {target_topic}.",
             "url": f"https://ipobulletin.com/on-demand/{slugify(target_topic)}",
         }
         verified, rej_reason, dossier = verify_and_ground_topic(item)
