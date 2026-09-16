@@ -4,6 +4,27 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 469,
+      "title": "LCC Projects IPO Allotment: Valuation Metrics & 43% GMP Trend",
+      "link": "https://ipobulletin.com/ipo-news-analysis/lcc-projects-ipo-allotment-valuation-metrics-43-gmp-trend/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 10:37:44 AM IST"
+    },
+    {
+      "id": 467,
+      "title": "Rentomojo IPO Allotment: Valuation Metrics, 73x Bidding & Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/rentomojo-ipo-allotment-valuation-metrics-73x-bidding-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 10:37:44 AM IST"
+    },
+    {
+      "id": 465,
+      "title": "FX Multitech IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/fx-multitech-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals-2/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 10:37:44 AM IST"
+    },
+    {
       "id": 463,
       "title": "FX Multitech IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://ipobulletin.com/gmp-updates/fx-multitech-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
@@ -86,31 +107,10 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/rentomojo-ipo-allotment-72-88x-subscription-39-grey-market-premium/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-16 07:05:07 AM IST"
-    },
-    {
-      "id": 439,
-      "title": "NSE IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 06:42:36 AM IST"
-    },
-    {
-      "id": 437,
-      "title": "Raksan Transformers IPO: Valuation, Peer Benchmarks & Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/raksan-transformers-ipo-valuation-peer-benchmarks-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 06:42:36 AM IST"
-    },
-    {
-      "id": 435,
-      "title": "Om Galaxy IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/om-galaxy-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 06:42:36 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-16 10:04:20 AM IST",
+  "last_updated_at": "2026-09-16 10:37:44 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 10:04:20 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 10:37:44 AM IST"
 }
