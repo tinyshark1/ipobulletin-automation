@@ -4,6 +4,27 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 418,
+      "title": "Injecto Polymers IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/injecto-polymers-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 04:38:21 AM IST"
+    },
+    {
+      "id": 416,
+      "title": "Panchatv Bharat IPO: Valuation Analysis & Grey Market Trends",
+      "link": "https://ipobulletin.com/gmp-updates/panchatv-bharat-ipo-valuation-analysis-grey-market-trends/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 04:38:21 AM IST"
+    },
+    {
+      "id": 414,
+      "title": "NSE IPO Analysis: Inside the \u20b922,562 Cr Issue & \u20b94.42 Lakh Cr Valuation Benchmark",
+      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-analysis-inside-the-%e2%82%b922562-cr-issue-%e2%82%b94-42-lakh-cr-valuation-benchmark/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 04:38:21 AM IST"
+    },
+    {
       "id": 412,
       "title": "Shakti Polytarp IPO: Valuation Analysis, Sector Peer Benchmarks & GMP",
       "link": "https://ipobulletin.com/ipo-news-analysis/shakti-polytarp-ipo-valuation-analysis-sector-peer-benchmarks-gmp/",
@@ -12,7 +33,7 @@
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-16 04:04:35 AM IST",
+  "last_updated_at": "2026-09-16 04:38:21 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 04:04:35 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 04:38:21 AM IST"
 }
