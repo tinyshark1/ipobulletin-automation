@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 477,
+      "title": "September 2026 IPO Calendar: Manika Plastech & Glass Wall Systems Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/september-2026-ipo-calendar-manika-plastech-glass-wall-systems-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 11:37:54 AM IST"
+    },
+    {
       "id": 475,
       "title": "Steamhouse India Debuts Strong: Listing Day Lessons & Valuation Multiple",
       "link": "https://ipobulletin.com/listing-day-reviews/steamhouse-india-debuts-strong-listing-day-lessons-valuation-multiple/",
@@ -100,17 +107,10 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/sk-offset-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-16 07:37:43 AM IST"
-    },
-    {
-      "id": 447,
-      "title": "MV Electrosystems Debuts at 22% Premium: Listing Day Lessons & Valuation",
-      "link": "https://ipobulletin.com/listing-day-reviews/mv-electrosystems-debuts-at-22-premium-listing-day-lessons-valuation/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 07:37:43 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-16 11:04:12 AM IST",
+  "last_updated_at": "2026-09-16 11:37:54 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 11:04:12 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 11:37:54 AM IST"
 }
