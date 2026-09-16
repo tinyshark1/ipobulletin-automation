@@ -25,7 +25,7 @@ if hasattr(sys.stderr, "reconfigure"):
 
 from config import PUBLISH_STATUS
 from publisher.wp_client import test_connection, publish_post, upload_featured_image
-from content.dedup import record_published
+from content.dedup import is_duplicate, record_published
 from content.article_generator import generate_article, validate_article_facts, sanitize_html_for_dark_mode
 from media.featured_image import get_or_generate_image, get_inline_reference_html
 from research.verifier import verify_and_ground_topic
@@ -159,6 +159,11 @@ def publish_single(target_topic: str = None):
 
     # 4. Publish to WordPress
     print("\n[4/4] Publishing directly to ipobulletin.com...")
+    entity_name = dossier.get("entity") if dossier else ""
+    if is_duplicate(selected_item.get("url", ""), title, entity=entity_name):
+        print(f"[!] Aborting: '{title}' is already published on WordPress or local DB.")
+        return False
+
     post_result = publish_post(
         title=title,
         content_html=content_html,
@@ -178,7 +183,7 @@ def publish_single(target_topic: str = None):
         print(f"  Live URL : {wp_link}")
         print("=" * 65)
 
-        record_published(selected_item.get("url", ""), selected_item.get("title", ""), wp_id, category)
+        record_published(selected_item.get("url", ""), title, wp_id, category, entity=entity_name)
         if selected_item.get("source") == "Hermes Editorial Directive":
             mark_hermes_directive_completed(selected_item.get("company") or selected_item.get("title"), wp_id, wp_link)
 

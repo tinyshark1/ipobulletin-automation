@@ -28,20 +28,38 @@ def extract_entity_name(title: str) -> str:
     """Extracts clean company/stock entity name from headline."""
     cleaned = title.strip()
     # Strip prefix labels like 'Buzzing Stocks:', 'Stocks to watch:', 'IPO Alert:'
-    cleaned = re.sub(r"^(?:Buzzing Stocks?|Stocks? in the news|Stocks? to watch|Market news|IPO Alert|Breaking News|Hot Stocks?|Trending on Dalal Street)\s*[:\-–|—]\s*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(
+        r"^(?:Buzzing Stocks?|Stocks? in the news|Stocks? to watch|Market news|IPO Alert|Breaking News|Hot Stocks?|Trending on Dalal Street|Market Trading Guide|Ahead of Market)\s*[:\-–|—]\s*",
+        "", cleaned, flags=re.IGNORECASE
+    )
+    # Strip leading corporate descriptor fluff
+    cleaned = re.sub(
+        r"^(?:Board of\s+|Digital lending platform\s+|Fintech firm\s+|EV maker\s+|Renewable energy firm\s+|B2B platform\s+|SaaS startup\s+|Pharma major\s+|Retail giant\s+)",
+        "", cleaned, flags=re.IGNORECASE
+    )
+    # Strip currency amounts like ₹405 crore or $398 mn
+    cleaned = re.sub(r"[₹$€£]\s*[\d,.]+\s*(?:crore|cr|lakh|million|mn|billion|bn)?", "", cleaned, flags=re.IGNORECASE)
     
-    # Pattern A: Company before 'IPO', 'OFS', 'FPO', 'Offer for Sale'
-    m_ipo = re.search(r"^(.*?)\s+(?:IPO|OFS|FPO|Offer\s+for\s+Sale)\b", cleaned, flags=re.IGNORECASE)
-    if m_ipo:
-        entity = m_ipo.group(1)
+    # Pattern A: Company before 'set to launch / to launch / files for / gets Sebi nod to launch / IPO'
+    m_action_ipo = re.search(r"^(.*?)\s+(?:set\s+to\s+launch|to\s+launch|plans\s+to\s+launch|gets\s+sebi\s+nod\s+to\s+launch|files\s+for|eyes|mulls)\s+(?:.*?\s+)?(?:IPO|OFS|FPO)\b", cleaned, flags=re.IGNORECASE)
+    if m_action_ipo:
+        entity = m_action_ipo.group(1)
     else:
-        # Pattern B: Company before 'shares/stock surges/slips/gains/etc.'
-        m_stock = re.search(r"^(.*?)\s+(?:shares?|stock|stocks)\s+(?:surge|slip|rise|fall|gain|drop|jump|hit|rally|tumble|soar|slump|decline)", cleaned, flags=re.IGNORECASE)
-        if m_stock:
-            entity = m_stock.group(1)
+        m_ipo = re.search(r"^(.*?)\s+(?:IPO|OFS|FPO|Offer\s+for\s+Sale)\b", cleaned, flags=re.IGNORECASE)
+        if m_ipo:
+            entity = m_ipo.group(1)
         else:
-            # Pattern C: Strip sub-clauses after colon/dash
-            entity = re.split(r"[:\-–|—]", cleaned)[0]
+            # Pattern B: Company before 'shares/stock surges/slips/gains/etc.'
+            m_stock = re.search(r"^(.*?)\s+(?:shares?|stock|stocks)\s+(?:surge|slip|rise|fall|gain|drop|jump|hit|rally|tumble|soar|slump|decline)", cleaned, flags=re.IGNORECASE)
+            if m_stock:
+                entity = m_stock.group(1)
+            else:
+                # Pattern C: Company before action verbs
+                m_verb = re.search(r"^(.*?)\s+(?:allots|approves|receives|acquires|signs|launches|partners|declares|announces|reports|secures|posts)\b", cleaned, flags=re.IGNORECASE)
+                if m_verb:
+                    entity = m_verb.group(1)
+                else:
+                    entity = re.split(r"[:\-–|—]", cleaned)[0]
 
     # Remove announcement verbs, legal suffixes & noise
     entity = re.sub(r"\b(?:Announces|Declares|Files|Sets|Plans|Reports|Eyes|Targets|To\s+Raise|Raises|Inks|Wins)\b.*$", "", entity, flags=re.IGNORECASE)
@@ -66,8 +84,8 @@ def extract_entity_name(title: str) -> str:
     }
     if entity.lower() in disallowed:
         return ""
-    # 4. Length constraints: between 2 and 40 chars, max 5 words
-    if len(entity) < 2 or len(entity) > 40 or len(entity.split()) > 5:
+    # 4. Length constraints: between 2 and 45 chars, max 6 words
+    if len(entity) < 2 or len(entity) > 45 or len(entity.split()) > 6:
         return ""
         
     return " ".join(entity.split())

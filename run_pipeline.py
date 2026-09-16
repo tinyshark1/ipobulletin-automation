@@ -20,7 +20,7 @@ from research.rss_fetcher import get_all_rss_articles
 from research.google_news import get_all_google_news_topics
 from research.trending_scraper import get_google_trends_topics
 from research.verifier import verify_and_ground_topic
-from content.dedup import is_duplicate, record_published
+from content.dedup import is_duplicate, record_published, extract_core_keywords, is_entity_match, get_wp_recent_titles
 from content.article_generator import generate_article, sanitize_html_for_dark_mode, validate_article_facts
 from media.featured_image import get_or_generate_image, get_inline_reference_html
 from research.market_data import detect_ticker, fetch_live_quote, generate_live_ticker_card_html
@@ -66,10 +66,22 @@ def run():
     # 3. Deduplication and Multi-Source Fact Verification
     print("\n[3/5] Deduplicating and cross-verifying facts across primary financial sources...")
     fresh_items = []
+    batch_entities: Set[str] = set()
+    batch_keyword_sets: List[Set[str]] = []
+
+    # Refresh live WordPress remote titles cache at start of run
+    get_wp_recent_titles(force_refresh=True)
+
     for item in all_items:
         url = item.get("url", "")
         title = item.get("title", "")
         if is_duplicate(url, title):
+            continue
+
+        cand_kw = extract_core_keywords(title)
+        # Check intra-batch keyword collision
+        if any(len(cand_kw.intersection(b_kw)) >= 2 for b_kw in batch_keyword_sets):
+            print(f"[SKIP BATCH DUPE] '{title[:50]}' overlaps with an item already selected in this run.")
             continue
 
         # Ground truth verification across primary sources
@@ -78,8 +90,23 @@ def run():
             print(f"[REJECTED] {title[:60]}... -> {reason}")
             continue
 
+        entity = (dossier.get('entity') or '').strip()
+        # Check intra-batch entity collision
+        if entity and any(is_entity_match(entity, be) for be in batch_entities):
+            print(f"[SKIP BATCH DUPE] Entity '{entity}' already selected in this run.")
+            continue
+
+        # Check if entity was already published recently
+        if entity and is_duplicate(url, title, entity=entity):
+            print(f"[SKIP RECENT DUPE] Entity '{entity}' was already covered recently.")
+            continue
+
         print(f"[VERIFIED] '{dossier.get('entity')}' corroborated across primary sources")
         item["verified_dossier"] = dossier
+        if entity:
+            batch_entities.add(entity)
+        if cand_kw:
+            batch_keyword_sets.append(cand_kw)
         fresh_items.append(item)
         if len(fresh_items) >= MAX_POSTS_PER_RUN:
             break
@@ -118,6 +145,12 @@ def run():
         excerpt = article_data.get("excerpt", "")
         content_html = article_data.get("content_html", "")
         image_query = article_data.get("image_query", title)
+        entity_name = dossier.get("entity") if dossier else ""
+
+        # Pre-publish collision check: Ensure title or entity was not published by a concurrent process
+        if is_duplicate(item.get("url", ""), title, entity=entity_name):
+            print(f"[BLOCKED COLLISION] Title '{title[:50]}' was already published. Skipping duplicate upload.")
+            continue
 
         # 1. Detect stock ticker and inject real-time LTP snapshot card
         detected_sym = detect_ticker(title, item.get("summary", ""))
@@ -173,7 +206,7 @@ def run():
             wp_id = post_result.get("id")
             wp_link = post_result.get("link")
             print(f"[OK] SUCCESSFULLY PUBLISHED! WP ID: {wp_id} | Link: {wp_link}")
-            record_published(item.get("url", ""), item.get("title", ""), wp_id, category)
+            record_published(item.get("url", ""), title, wp_id, category, entity=entity_name)
             newly_published.append({"id": wp_id, "title": title, "link": wp_link})
             if item.get("source") == "Hermes Editorial Directive":
                 mark_hermes_directive_completed(item.get("company") or item.get("title"), wp_id, wp_link)
