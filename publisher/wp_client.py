@@ -30,17 +30,18 @@ def test_connection() -> Dict[str, Any]:
     except Exception as e:
         return {"success": False, "error": str(e)}
 
-def upload_featured_image(image_path: Path, alt_text: str = "") -> Optional[int]:
-    """Uploads an image to the WordPress Media Library and returns the attachment ID."""
+def upload_media_asset(image_path: Path, alt_text: str = "") -> Optional[Dict[str, Any]]:
+    """Uploads an image (PNG or JPG) to WordPress Media Library and returns metadata with source URL."""
     if not image_path or not image_path.exists():
         return None
 
     filename = image_path.name
     url = f"{WP_URL}/wp-json/wp/v2/media"
+    content_type = "image/png" if filename.lower().endswith(".png") else "image/jpeg"
     headers = get_auth_header()
     headers.update({
         "Content-Disposition": f'attachment; filename="{filename}"',
-        "Content-Type": "image/jpeg",
+        "Content-Type": content_type,
     })
 
     try:
@@ -50,10 +51,19 @@ def upload_featured_image(image_path: Path, alt_text: str = "") -> Optional[int]
         req = urllib.request.Request(url, data=image_data, headers=headers, method="POST")
         with urllib.request.urlopen(req, timeout=30) as response:
             media_obj = json.loads(response.read().decode("utf-8"))
-            return media_obj.get("id")
+            return {
+                "id": media_obj.get("id"),
+                "url": media_obj.get("source_url"),
+                "title": media_obj.get("title", {}).get("rendered", "")
+            }
     except Exception as e:
-        print(f"[WARN] Failed to upload featured image: {e}")
+        print(f"[WARN] Failed to upload media asset ({filename}): {e}")
         return None
+
+def upload_featured_image(image_path: Path, alt_text: str = "") -> Optional[int]:
+    """Uploads an image to the WordPress Media Library and returns the attachment ID."""
+    res = upload_media_asset(image_path, alt_text=alt_text)
+    return res.get("id") if res else None
 
 import html
 

@@ -80,9 +80,10 @@ def extract_entity_name(title: str) -> str:
     disallowed = {
         "watch", "ipo watch", "date", "price", "gmp", "review", "analysis", "details", "platform",
         "multibagger", "penny stock", "small caps", "large caps", "mid caps", "market", "markets",
-        "stocks", "shares", "india", "investors", "sensex", "nifty", "allotment status"
+        "stocks", "shares", "india", "investors", "sensex", "nifty", "allotment status",
+        "stock market holiday", "market holiday", "holiday", "trading holiday"
     }
-    if entity.lower() in disallowed:
+    if entity.lower() in disallowed or "holiday" in entity.lower():
         return ""
     # 4. Length constraints: between 2 and 45 chars, max 6 words
     if len(entity) < 2 or len(entity) > 45 or len(entity.split()) > 6:
@@ -163,6 +164,20 @@ def verify_and_ground_topic(item: Dict[str, Any], current_date: Optional[datetim
         current_date = datetime.now()
         
     raw_title = item.get("title", "")
+    summary = item.get("summary", "")
+    combined_check = f"{raw_title} {summary}".lower()
+
+    # Rule: Reject retrospective past-year reviews (e.g. Year-Ender 2025 in 2026)
+    if any(k in combined_check for k in ["year-ender", "year ender", "flashback 202", "roundup 202", "in 2025", "year 2025 in review"]):
+        if "2025" in combined_check and current_date.year >= 2026:
+            return False, "ANACHRONISTIC: Past-year retrospective content rejected", {}
+
+    # Rule: Reject stale holiday posts (e.g. market closed today for holiday when published late)
+    if "closed today" in combined_check or "holiday today" in combined_check:
+        pub_dt = item.get("pub_datetime")
+        if pub_dt and pub_dt.date() != current_date.date():
+            return False, f"STALE_HOLIDAY: Market holiday date does not match today's date ({current_date.date()})", {}
+
     entity = item.get("company") or extract_entity_name(raw_title)
     if not entity or len(entity) < 2:
         return False, "Could not extract valid company entity from title", {}

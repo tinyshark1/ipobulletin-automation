@@ -23,8 +23,8 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
 
-from config import PUBLISH_STATUS
-from publisher.wp_client import test_connection, publish_post, upload_featured_image
+from config import PUBLISH_STATUS, DATA_DIR
+from publisher.wp_client import test_connection, publish_post, upload_featured_image, upload_media_asset
 from content.dedup import is_duplicate, record_published
 from content.article_generator import generate_article, validate_article_facts, sanitize_html_for_dark_mode
 from media.featured_image import get_or_generate_image, get_inline_reference_html
@@ -122,14 +122,40 @@ def publish_single(target_topic: str = None):
     content_html = article_data.get("content_html", "")
     image_query = article_data.get("image_query", title)
 
-    # LTP Snapshot Card
+    # LTP Snapshot Card & Real Price Chart
     detected_sym = detect_ticker(title, selected_item.get("summary", ""))
     ticker_widget_html = ""
+    inline_chart_html = ""
+
     if detected_sym:
         quote_data = fetch_live_quote(detected_sym)
         if quote_data:
-            ticker_widget_html = generate_live_ticker_card_html(quote_data, company_display=title.split(":")[0])
+            ticker_widget_html = generate_live_ticker_card_html(quote_data, company_display=title.split(":")[0].strip())
             print(f"[OK] Fetched live price for {detected_sym}: Rs.{quote_data['ltp']} ({quote_data['pct_change']:+.2f}%)")
+
+        # Generate real historical price trend chart via headless Matplotlib engine (Rule 1: Never fake charts)
+        try:
+            from media.chart_generator import generate_price_trend_chart
+            chart_slug = slugify(f"{title}-price-trend")[:45]
+            chart_path = DATA_DIR / f"{chart_slug}.png"
+            company_label = title.split(":")[0].strip()
+            chart_title = f"{company_label} — 1-Month Price Trend"
+            rendered_chart = generate_price_trend_chart(detected_sym, chart_title, chart_path, period="1mo")
+            if rendered_chart and rendered_chart.exists():
+                chart_asset = upload_media_asset(rendered_chart, alt_text=chart_title)
+                if chart_asset and chart_asset.get("url"):
+                    chart_url = chart_asset["url"]
+                    inline_chart_html = f"""
+<figure class="wp-block-image size-large" style="margin: 28px 0; text-align: left;">
+  <img src="{chart_url}" alt="{chart_title}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);" />
+  <figcaption style="font-size: 0.82rem; color: #94a3b8; margin-top: 8px; text-align: left;">
+    {chart_title} <span style="display: block; font-size: 0.74rem; color: #64748b; margin-top: 2px;">Data Source: NSE / BSE Historical Market Feeds (Matplotlib Engine)</span>
+  </figcaption>
+</figure>
+"""
+                    print(f"[OK] Uploaded and linked real-data price chart to article (URL: {chart_url})")
+        except Exception as ce:
+            print(f"[INFO] Price trend chart generation skipped: {ce}")
 
     if ticker_widget_html:
         if "<h2" in content_html:
@@ -145,6 +171,14 @@ def publish_single(target_topic: str = None):
         content_html = parts[0] + "</h2>\n" + inline_photo_html + "\n" + parts[1]
     else:
         content_html = inline_photo_html + "\n" + content_html
+
+    # Embed real historical price chart below the second heading if available
+    if inline_chart_html:
+        headings = content_html.split("</h2>")
+        if len(headings) >= 3:
+            content_html = headings[0] + "</h2>" + headings[1] + "</h2>\n" + inline_chart_html + "\n" + "</h2>".join(headings[2:])
+        else:
+            content_html = content_html + "\n" + inline_chart_html
 
     content_html = sanitize_html_for_dark_mode(content_html)
 

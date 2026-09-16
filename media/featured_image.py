@@ -1094,21 +1094,72 @@ def generate_financial_media_asset(
     # 3. AI Editor: Improvise image with cinematic tone curves, contrast and sharpness
     image_bytes = ai_editor_enhance_image(image_bytes, meta.get("sentiment", "NEUTRAL"))
 
-    # 4. Apply Editorial Visual Template (Signature Brand Graphic)
-    saved_path = render_editorial_template(
-        base_image_bytes=image_bytes,
-        title=title,
-        category=category,
-        ticker=clean_sym,
-        template_name=template_name,
-        meta=meta,
-        output_path=output_path
-    )
+    # 4. Routing Decision: Breaking Event Card vs. Evergreen Editorial Card
+    t_lower = title.lower()
+    event_type = None
+    focal_metric = ""
+    focal_metric_label = ""
+
+    # A. Allotment Status Out
+    if "allotment" in t_lower and any(k in t_lower for k in ["out", "status", "linkintime", "kfin", "check"]):
+        event_type = "ALLOTMENT_OUT"
+        focal_metric = "STATUS OUT"
+        focal_metric_label = "BASIS OF ALLOTMENT"
+    # B. Subscription Figures (e.g. Subscribed 13.55x)
+    elif "subscribed" in t_lower or "subscription" in t_lower:
+        m_sub = re.search(r"(\d+(?:\.\d+)?x)", title, re.IGNORECASE)
+        if m_sub:
+            event_type = "SUBSCRIPTION_UPDATE"
+            focal_metric = f"{m_sub.group(1).upper()} SUBSCRIBED"
+            focal_metric_label = "TOTAL SUBSCRIPTION DEMAND"
+    # C. GMP Spikes / Drops (e.g. GMP +28% or GMP ₹120)
+    elif "gmp" in t_lower or meta.get("is_gmp"):
+        m_gmp = re.search(r"(\+\d+(?:\.\d+)?%|₹\d+(?:\.\d+)?(?:\s*\(\+\d+%\))?)", title)
+        if m_gmp:
+            focal_metric = m_gmp.group(1)
+            focal_metric_label = "LATEST GREY MARKET PREMIUM"
+            event_type = "GMP_DROP" if "-" in focal_metric else "GMP_SPIKE"
+    # D. Listing Day Debuts (e.g. Debuts at 8% Premium)
+    elif any(k in t_lower for k in ["debuts at", "lists at", "listed at", "listing day"]):
+        m_prem = re.search(r"(\+?\d+(?:\.\d+)?%\s*(?:premium|discount)?)", title, re.IGNORECASE)
+        if m_prem:
+            event_type = "LISTING_DAY"
+            focal_metric = m_prem.group(1).upper()
+            focal_metric_label = "DAY-1 LISTING PERFORMANCE"
+    # E. OFS Announcement
+    elif "ofs" in t_lower and any(k in t_lower for k in ["explained", "announced", "opens", "window"]):
+        event_type = "OFS_ANNOUNCEMENT"
+        focal_metric = "OFS WINDOW"
+        focal_metric_label = "GOVERNMENT STAKE SALE"
+
+    if event_type and focal_metric:
+        saved_path = render_event_card(
+            base_image_bytes=image_bytes,
+            title=title,
+            event_type=event_type,
+            focal_metric=focal_metric,
+            focal_metric_label=focal_metric_label,
+            ticker=clean_sym,
+            sentiment=meta.get("sentiment", "NEUTRAL"),
+            output_path=output_path
+        )
+        template_name = f"Event_Card_{event_type}"
+    else:
+        # Apply Signature Brand Editorial Review Template
+        saved_path = render_editorial_template(
+            base_image_bytes=image_bytes,
+            title=title,
+            category=category,
+            ticker=clean_sym,
+            template_name=template_name,
+            meta=meta,
+            output_path=output_path
+        )
 
     with open(saved_path, "rb") as f:
         rendered_bytes = f.read()
 
-    # 4. Construct Section 5 JSON Specification Payload
+    # Construct Section 5 JSON Specification Payload
     payload = {
         "request_id": request_id,
         "post_type": post_type,
@@ -1133,14 +1184,14 @@ def get_or_generate_image(title: str, category: str, slug: str, ticker: str = ""
     return Path(local_path) if local_path else None
 
 def get_inline_reference_html(title: str, category: str, search_hint: str = "") -> str:
-    """Returns HTML for an in-body reference photo with journalistic caption and CC attribution."""
+    """Returns HTML for an in-body reference photo with journalistic caption and standardized attribution."""
     photo = get_curated_cc_photo(search_hint or title)
-    attribution_text = photo.get("attribution", "Wikimedia Commons (Public Domain)")
+    attribution_text = photo.get("attribution", "Wikimedia Commons — CC BY-SA")
     return f"""
 <figure class="wp-block-image size-large" style="margin: 28px 0; text-align: left;">
   <img src="{photo['url']}" alt="{photo['title']}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);" />
   <figcaption style="font-size: 0.84rem; color: #94a3b8; margin-top: 8px; font-style: italic; text-align: left;">
-    {photo['caption']} <em>({attribution_text})</em>
+    {photo['caption']} <span style="display: block; font-size: 0.76rem; color: #64748b; margin-top: 3px;">Photo: {attribution_text}</span>
   </figcaption>
 </figure>
 """

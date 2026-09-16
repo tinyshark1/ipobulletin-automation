@@ -26,21 +26,35 @@ Synthesize insights across the top 50 financial intelligence benchmarks:
 
 CRITICAL HEADLINE DIFFERENTIATION & SEO CTR ENGINEERING (ZERO WIRE COPYING):
 - STRICT PROHIBITION ON WIRE DUPLICATION: You are strictly FORBIDDEN from copying, echoing, or minimally paraphrasing the input 'Topic Title' from news feeds (e.g. The Economic Times, Moneycontrol, Reuters). Syndicated or near-duplicate headlines are automatically rejected by the pre-publish similarity gate.
-- INSTITUTIONAL INVESTOR HOOK: Formulate a distinct, high-CTR, original headline using one of our 4 institutional frameworks:
-  1. Deals / Corporate Debt / Refinancing:
-     [Entity] [Action/Strategy]: What [Metric/Catalyst] Signals for [Balance Sheet / Sector / Investors]
-     Example: "Avaada Ventures Overhauls Balance Sheet: Inside the ₹3,515 Cr NCD & $398M ECB Refinancing"
-  2. IPO Previews & Valuation Benchmarks:
-     [Company] IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals
-  3. Listing Debuts & Subscription Breakdown:
-     [Company] Debuts at [X]% Premium/Discount: Listing Day Lessons & Valuation Multiple
-     [Company] IPO Subscribed [X]x: Retail vs HNI Bidding Breakdown & Listing Expectations
-  4. Market Volatility / Stock Surge / OFS / Earnings:
-     Why [Company] Shares Are Surging/Falling: [Key Trigger] & Long-Term Financial Impact
-     [Company] OFS Explained: Floor Price, Retail Discount & Key Dates for Investors
-- CHAR-COUNT & KEYWORD CONSTRAINTS:
-  - Length: Exactly 55 to 85 characters.
-  - Front-load the primary company or ticker name for search visibility.
+- INSTITUTIONAL INVESTOR HOOK & HEADLINE DIVERSITY (ANTI-TEMPLATE FATIGUE):
+  Rotate dynamically across our 7 diverse institutional headline frameworks. NEVER repeat the exact same headline formula across multiple companies:
+  1. IPO Valuation & Peer Multiple:
+     [Company] IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison
+  2. IPO Price Band & Capital Structure:
+     [Company] IPO: Price Band ₹[X]–₹[Y], Issue Size & What Investors Must Watch
+  3. IPO Business Model & Anchor Book:
+     Inside the [Company] IPO: Anchor Allocation, Revenue Growth & Key Risks
+  4. Listing Debuts & Debut Performance:
+     [Company] Debuts at [X]% Premium: Listing Day Analysis & Post-Listing Outlook
+  5. Subscription & Demand Breakdown:
+     [Company] IPO Subscribed [X]x: Retail vs HNI Demand Breakdown & Listing Expectations
+  6. Corporate Action, Deals & Credit Upgrades:
+     [Company]: [Action/Upgrade] Cuts Borrowing Costs, Bolsters Balance Sheet
+     Example: "Motilal Oswal Financial Services: Credit Upgrade Cuts Borrowing Costs, Lifts Balance Sheet"
+  7. Market Movement & Sector Surges:
+     Why [Company] Shares Are Surging: [Key Trigger] & Long-Term Financial Impact
+
+- CRITICAL GREY MARKET (GMP) RULE:
+  - If verified GMP data is present, you may include it (e.g., 'GMP ₹120 (+28%)').
+  - If GMP is zero, unlisted, or not yet started, you are STRICTLY FORBIDDEN from mentioning grey market or generating phrases like 'Unstarted Grey Market Signals'. Instead, focus purely on the price band, valuation multiple, issue size, or operational fundamentals.
+
+- MANDATORY ENTITY-ACTION SEPARATION:
+  - Always clearly separate the primary Entity from the Action or Hook using a colon (':') or em-dash ('—').
+  - Format: [Entity Name]: [Direct Action / Value Hook]
+
+- CHAR-COUNT & NUMERICAL INTEGRITY:
+  - Length: Between 55 and 85 characters.
+  - Front-load the primary company or ticker name for search indexation.
   - Retain verified numbers (₹ amounts, $ amounts, percentages) with 100% precision. Never hallucinate numbers.
 
 CRITICAL JOURNALISTIC DATELINES & DATE ANCHORING (THE HINDU & REUTERS STYLE):

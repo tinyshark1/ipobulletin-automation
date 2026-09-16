@@ -1,6 +1,8 @@
 """Robust RSS feed fetcher for Indian financial publications and IPO trackers."""
 
 import re
+import time
+from datetime import datetime
 from typing import List, Dict
 from config import RSS_SOURCES
 
@@ -32,24 +34,40 @@ def fetch_rss_feed(source: Dict[str, str]) -> List[Dict[str, str]]:
     category_hint = source.get("category_hint", "ipo_news")
 
     try:
+        current_time = time.time()
+        current_year = datetime.now().year
+
         if HAS_FEEDPARSER:
             feed = feedparser.parse(url, request_headers=HEADERS)
-            for entry in feed.entries[:15]:
+            for entry in feed.entries[:20]:
                 title = entry.get("title", "").strip()
                 link = entry.get("link", "").strip()
                 pub_date = entry.get("published", "")
                 summary = clean_html(entry.get("summary", entry.get("description", "")))
-                # Filter out stale items older than 5 days
+
+                # 1. Filter out stale items older than 48 hours (2 days)
                 if hasattr(entry, "published_parsed") and entry.published_parsed:
-                    import time
                     entry_time = time.mktime(entry.published_parsed)
-                    if (time.time() - entry_time) > (5 * 86400):
+                    if (current_time - entry_time) > (48 * 3600):
                         continue
 
-                # Skip generic website landing pages or slogan banners
+                # 2. Skip generic website landing pages or slogan banners
                 t_lower = title.lower()
                 if any(bad in t_lower for bad in ["upcoming ipo platform", "trusted upcoming ipo", "allotment status online - check", "check ipo bid"]):
                     continue
+
+                # 3. Reject anachronistic past-year retrospectives (e.g. Year-Ender 2025 in 2026)
+                combined_text = f"{title} {summary}".lower()
+                if any(k in combined_text for k in ["year-ender", "year ender", "flashback 202", "roundup 202", "in 2025", "year 2025 in review"]):
+                    if "2025" in combined_text and current_year >= 2026:
+                        continue
+
+                # 4. Guard against stale 'market holiday / closed today' reports
+                if "closed today" in combined_text or "holiday today" in combined_text:
+                    if hasattr(entry, "published_parsed") and entry.published_parsed:
+                        entry_date = datetime.fromtimestamp(time.mktime(entry.published_parsed)).date()
+                        if entry_date != datetime.now().date():
+                            continue
 
                 if title and link:
                     articles.append({
@@ -63,17 +81,40 @@ def fetch_rss_feed(source: Dict[str, str]) -> List[Dict[str, str]]:
         else:
             import xml.etree.ElementTree as ET
             import urllib.request
+            from email.utils import parsedate_to_datetime
             req = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(req, timeout=10) as response:
                 xml_data = response.read()
 
             root = ET.fromstring(xml_data)
             items = root.findall(".//item")
-            for item in items[:15]:
+            for item in items[:20]:
                 title = item.findtext("title", "").strip()
                 link = item.findtext("link", "").strip()
                 description = clean_html(item.findtext("description", ""))
                 pub_date = item.findtext("pubDate", "").strip()
+
+                if pub_date:
+                    try:
+                        dt = parsedate_to_datetime(pub_date)
+                        if (current_time - dt.timestamp()) > (48 * 3600):
+                            continue
+                    except Exception:
+                        pass
+
+                combined_text = f"{title} {description}".lower()
+                if any(k in combined_text for k in ["year-ender", "year ender", "flashback 202", "roundup 202", "in 2025"]):
+                    if "2025" in combined_text and current_year >= 2026:
+                        continue
+
+                if "closed today" in combined_text or "holiday today" in combined_text:
+                    if pub_date:
+                        try:
+                            dt = parsedate_to_datetime(pub_date)
+                            if dt.date() != datetime.now().date():
+                                continue
+                        except Exception:
+                            continue
 
                 if title and link:
                     articles.append({

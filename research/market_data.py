@@ -48,6 +48,21 @@ COMMON_NSE_TICKERS: Dict[str, str] = {
     "federal bank": "FEDERALBNK.NS",
     "bajaj finance": "BAJFINANCE.NS",
     "bajaj finserv": "BAJAJFINSV.NS",
+    "motilal oswal": "MOTILALOFS.NS",
+    "motilal oswal financial": "MOTILALOFS.NS",
+    "motilal": "MOTILALOFS.NS",
+    "jio financial": "JIOFIN.NS",
+    "zomato": "ZOMATO.NS",
+    "swiggy": "SWIGGY.NS",
+    "paytm": "PAYTM.NS",
+    "one97": "PAYTM.NS",
+    "ola electric": "OLAELEC.NS",
+    "nykaa": "NYKAA.NS",
+    "delhivery": "DELHIVERY.NS",
+    "policybazaar": "POLICYBZR.NS",
+    "pb fintech": "POLICYBZR.NS",
+    "honasa": "HONASA.NS",
+    "mamaearth": "HONASA.NS",
 
     # Steel & Metals & Mining
     "tata steel": "TATASTEEL.NS",
@@ -149,9 +164,8 @@ COMMON_NSE_TICKERS: Dict[str, str] = {
 }
 
 def search_indian_ticker(query: str) -> Optional[str]:
-    """Dynamically queries Yahoo Finance search for Indian stock tickers (Mainboard or SME)."""
+    """Dynamically queries Yahoo Finance search for Indian stock tickers with confidence validation."""
     clean_q = re.sub(r"[^\w\s]", " ", query).strip()
-    # Remove generic noise words
     clean_q = re.sub(r"\b(ltd|limited|shares|stock|share|update|falls|rallies|buzzing|news|q1|q2|q3|q4|fy\d+)\b", "", clean_q, flags=re.I).strip()
     if not clean_q or len(clean_q) < 3:
         return None
@@ -163,16 +177,31 @@ def search_indian_ticker(query: str) -> Optional[str]:
             data = json.loads(resp.read().decode("utf-8"))
             for q in data.get("quotes", []):
                 sym = q.get("symbol", "")
+                quote_type = q.get("quoteType", "").upper()
+                short_name = (q.get("shortname") or "").lower()
+                long_name = (q.get("longname") or "").lower()
+
+                # Rule: Never return an ETF, mutual fund, or derivative when searching for equity stock
+                if quote_type in ("ETF", "MUTUALFUND", "CURRENCY", "FUTURE"):
+                    continue
+
                 if sym.endswith(".NS") or sym.endswith(".BO"):
-                    return sym
+                    # Confidence check: The candidate query must be represented in the returned stock name
+                    query_tokens = [t.lower() for t in clean_q.split() if len(t) >= 3]
+                    if any(tok in short_name or tok in long_name or tok in sym.lower() for tok in query_tokens):
+                        return sym
     except Exception as e:
         print(f"[INFO] Dynamic ticker search skipped for '{query}': {e}")
     return None
 
 def detect_ticker(title: str, summary: str = "") -> str:
-    """Detects the PRIMARY stock ticker from the title, prioritizing the lead subject."""
+    """Detects the PRIMARY stock ticker with confidence verification. Returns empty string if unlisted/unverified."""
     clean_title = re.sub(r"^buzzing\s*stocks?\s*:\s*", "", title, flags=re.I).strip()
     clean_lower = clean_title.lower()
+
+    # Rule: Unlisted IPOs (pre-listing) do not have active live exchange tickers
+    is_unlisted_ipo = any(k in clean_lower for k in ["ipo", "drhp", "rhp", "grey market", "gmp", "allotment", "bidding", "subscription"])
+    is_listing_day = any(k in clean_lower for k in ["listing day", "debuts at", "lists at", "listed at"])
 
     # 1. Match against static Indian ticker dictionary, picking earliest occurrence in title
     best_ticker = None
@@ -184,12 +213,20 @@ def detect_ticker(title: str, summary: str = "") -> str:
             best_ticker = ticker
 
     if best_ticker:
-        return best_ticker
+        # If it's an unlisted IPO coverage of a company that is not yet listed, do not attach ticker unless it's a listed peer or listing day
+        if is_unlisted_ipo and not is_listing_day and not any(k in clean_lower for k in ["peer", "subsidiary", "parent", "credit upgrade", "shares"]):
+            # For pure IPO analysis of unlisted entities, avoid attaching ticker unless explicitly listed parent/peer
+            pass
+        else:
+            return best_ticker
 
-    # 2. Extract prominent capitalized tokens from headline for dynamic search
+    # If it's an unlisted IPO topic, do not guess dynamic exchange tickers
+    if is_unlisted_ipo and not is_listing_day:
+        return ""
+
+    # 2. Extract prominent capitalized company tokens from headline for validated dynamic search
     tokens = re.findall(r"\b[A-Z][a-zA-Z0-9]{2,}\b", clean_title)
-    # Ignore common headline words
-    noise = {"Stocks", "Shares", "Surge", "Slips", "Jumps", "Falls", "Hits", "Rally", "Rallies", "Today", "Buzzing", "Update", "After", "Before", "Orders", "Order", "Price", "Target"}
+    noise = {"Stocks", "Shares", "Surge", "Slips", "Jumps", "Falls", "Hits", "Rally", "Rallies", "Today", "Buzzing", "Update", "After", "Before", "Orders", "Order", "Price", "Target", "Market", "High", "Record", "Gain", "Gains", "Deal", "Deals", "Balance", "Sheet", "Credit", "Upgrade"}
     candidate_names = [t for t in tokens if t not in noise]
 
     for name in candidate_names[:3]:
@@ -197,21 +234,25 @@ def detect_ticker(title: str, summary: str = "") -> str:
         if dynamic_sym:
             return dynamic_sym
 
-    # 3. Sectoral keywords check
+    # 3. Explicit index or sectoral commentary
     full_text = f"{title} {summary}".lower()
-    if any(k in full_text for k in ["banking", "bank stocks", "psu banks"]):
+    if any(k in clean_lower for k in ["bank nifty", "nifty bank"]):
         return "^NSEBANK"
-    elif any(k in full_text for k in ["tech stocks", "it stocks", "it sector"]):
+    elif any(k in clean_lower for k in ["nifty it", "it index"]):
         return "^CNXIT"
-    elif any(k in full_text for k in ["auto stocks", "automobile", "two wheeler"]):
+    elif any(k in clean_lower for k in ["nifty auto", "auto index"]):
         return "^CNXAUTO"
-    elif any(k in full_text for k in ["metal stocks", "steel industry", "iron"]):
+    elif any(k in clean_lower for k in ["nifty metal", "metal index"]):
         return "^CNXMETAL"
-    elif any(k in full_text for k in ["pharma stocks", "usfda", "drug"]):
+    elif any(k in clean_lower for k in ["nifty pharma", "pharma index"]):
         return "^CNXPHARMA"
+    elif any(k in clean_lower for k in ["nifty 50", "nifty closes", "nifty ends", "nifty hits", "market wrap", "closing bell"]):
+        return "^NSEI"
+    elif any(k in clean_lower for k in ["sensex closes", "sensex ends", "sensex drops", "sensex rallies"]):
+        return "^BSESN"
 
-    # Default to Nifty 50 benchmark
-    return "^NSEI"
+    # Default to empty string: NEVER fabricate or force-attach a ticker to an unverified company!
+    return ""
 
 def fetch_live_quote(symbol: str) -> Optional[Dict[str, Any]]:
     """Fetches real-time market quote data for an Indian stock ticker."""
