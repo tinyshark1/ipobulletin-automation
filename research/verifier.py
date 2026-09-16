@@ -6,6 +6,12 @@ Enforces zero date hallucination and rejects stale/closed IPOs.
 
 import sys
 import re
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET

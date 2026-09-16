@@ -130,6 +130,12 @@ COMMON_NSE_TICKERS: Dict[str, str] = {
     "godfrey phillips": "GODFRYPHLP.NS",
     "rashi peripherals": "RPTECH.NS",
     "solar industries": "SOLARINDS.NS",
+    "pc jeweller": "PCJEWELLER.NS",
+    "pc jewellers": "PCJEWELLER.NS",
+    "raymond": "RAYMOND.NS",
+    "raymond lifestyle": "RAYMONDLSL.NS",
+    "kalyan jewellers": "KALYANKJIL.NS",
+    "kalyan jeweller": "KALYANKJIL.NS",
     "l&t": "LT.NS",
     "larsent": "LT.NS",
     "reliance": "RELIANCE.NS",
@@ -142,6 +148,11 @@ COMMON_NSE_TICKERS: Dict[str, str] = {
     "paytm": "PAYTM.NS",
     "bse": "BSE.NS",
     "tata power": "TATAPOWER.NS",
+    "tata communications": "TATACOMM.NS",
+    "tata elxsi": "TATAELXSI.NS",
+    "tata consumer": "TATACONSUM.NS",
+    "tata technologies": "TATATECH.NS",
+    "tata investment": "TATAINVEST.NS",
     "adani enterprises": "ADANIENT.NS",
     "adani ports": "ADANIPORTS.NS",
     "adani green": "ADANIGREEN.NS",
@@ -163,11 +174,26 @@ COMMON_NSE_TICKERS: Dict[str, str] = {
     "sensex": "^BSESN",
 }
 
+import time
+
+BANNED_DYNAMIC_TOKENS = {
+    "tata", "birla", "adani", "reliance", "bajaj", "godrej", "hindustan", "indian", "national",
+    "state", "bharat", "ventures", "capital", "holdings", "enterprise", "enterprises",
+    "industries", "jeweller", "jewellers", "retail", "global", "international", "finance",
+    "financial", "services", "energy", "power", "tech", "technologies", "systems", "solutions",
+    "corp", "corporation", "ltd", "limited", "group", "infra", "infrastructure", "pharma",
+    "bank", "banking", "green", "auto", "motors", "steel", "metals", "engineering", "investments"
+}
+
 def search_indian_ticker(query: str) -> Optional[str]:
     """Dynamically queries Yahoo Finance search for Indian stock tickers with confidence validation."""
     clean_q = re.sub(r"[^\w\s]", " ", query).strip()
     clean_q = re.sub(r"\b(ltd|limited|shares|stock|share|update|falls|rallies|buzzing|news|q1|q2|q3|q4|fy\d+)\b", "", clean_q, flags=re.I).strip()
     if not clean_q or len(clean_q) < 3:
+        return None
+
+    # Ban standalone conglomerate or generic sector keywords
+    if clean_q.lower() in BANNED_DYNAMIC_TOKENS:
         return None
 
     url = f"https://query2.finance.yahoo.com/v1/finance/search?q={urllib.parse.quote(clean_q)}&quotesCount=8&newsCount=0"
@@ -186,10 +212,21 @@ def search_indian_ticker(query: str) -> Optional[str]:
                     continue
 
                 if sym.endswith(".NS") or sym.endswith(".BO"):
-                    # Confidence check: The candidate query must be represented in the returned stock name
                     query_tokens = [t.lower() for t in clean_q.split() if len(t) >= 3]
-                    if any(tok in short_name or tok in long_name or tok in sym.lower() for tok in query_tokens):
-                        return sym
+                    if not query_tokens:
+                        continue
+                    
+                    # Multi-word: ALL tokens must be present in company name/symbol (e.g. 'Tata' and 'Power')
+                    if len(query_tokens) >= 2:
+                        combined_name = f"{short_name} {long_name} {sym.lower()}"
+                        if all(tok in combined_name for tok in query_tokens):
+                            return sym
+                    else:
+                        # Single-word: Must be an exact ticker root or distinct word
+                        tok = query_tokens[0]
+                        sym_root = sym.lower().split('.')[0]
+                        if sym_root == tok or tok in short_name.split():
+                            return sym
     except Exception as e:
         print(f"[INFO] Dynamic ticker search skipped for '{query}': {e}")
     return None
@@ -199,42 +236,32 @@ def detect_ticker(title: str, summary: str = "") -> str:
     clean_title = re.sub(r"^buzzing\s*stocks?\s*:\s*", "", title, flags=re.I).strip()
     clean_lower = clean_title.lower()
 
-    # Rule: Unlisted IPOs (pre-listing) do not have active live exchange tickers
-    is_unlisted_ipo = any(k in clean_lower for k in ["ipo", "drhp", "rhp", "grey market", "gmp", "allotment", "bidding", "subscription"])
+    # Rule 1: Unlisted IPOs (pre-listing) NEVER have active exchange tickers!
+    is_unlisted_ipo = any(k in clean_lower for k in ["ipo", "pre-ipo", "drhp", "rhp", "grey market", "gmp", "allotment", "bidding", "subscription"])
     is_listing_day = any(k in clean_lower for k in ["listing day", "debuts at", "lists at", "listed at"])
-
-    # 1. Match against static Indian ticker dictionary, picking earliest occurrence in title
-    best_ticker = None
-    earliest_pos = 9999
-    for keyword, ticker in COMMON_NSE_TICKERS.items():
-        match = re.search(rf"\b{re.escape(keyword)}\b", clean_lower)
-        if match and match.start() < earliest_pos:
-            earliest_pos = match.start()
-            best_ticker = ticker
-
-    if best_ticker:
-        # If it's an unlisted IPO coverage of a company that is not yet listed, do not attach ticker unless it's a listed peer or listing day
-        if is_unlisted_ipo and not is_listing_day and not any(k in clean_lower for k in ["peer", "subsidiary", "parent", "credit upgrade", "shares"]):
-            # For pure IPO analysis of unlisted entities, avoid attaching ticker unless explicitly listed parent/peer
-            pass
-        else:
-            return best_ticker
-
-    # If it's an unlisted IPO topic, do not guess dynamic exchange tickers
     if is_unlisted_ipo and not is_listing_day:
         return ""
 
-    # 2. Extract prominent capitalized company tokens from headline for validated dynamic search
-    tokens = re.findall(r"\b[A-Z][a-zA-Z0-9]{2,}\b", clean_title)
-    noise = {"Stocks", "Shares", "Surge", "Slips", "Jumps", "Falls", "Hits", "Rally", "Rallies", "Today", "Buzzing", "Update", "After", "Before", "Orders", "Order", "Price", "Target", "Market", "High", "Record", "Gain", "Gains", "Deal", "Deals", "Balance", "Sheet", "Credit", "Upgrade"}
-    candidate_names = [t for t in tokens if t not in noise]
+    # Rule 2: Market holidays and general retrospective wraps never attach stock tickers
+    if any(k in clean_lower for k in ["market holiday", "closed today", "trading holiday", "holiday:", "year-ender", "year ender", "roundup"]):
+        return ""
 
-    for name in candidate_names[:3]:
-        dynamic_sym = search_indian_ticker(name)
-        if dynamic_sym:
-            return dynamic_sym
+    # Rule 3: Match against static Indian ticker dictionary, prioritizing LONGEST match first (e.g. 'tata power' before 'tata')
+    sorted_keywords = sorted(COMMON_NSE_TICKERS.keys(), key=len, reverse=True)
+    for keyword in sorted_keywords:
+        match = re.search(rf"\b{re.escape(keyword)}\b", clean_lower)
+        if match:
+            return COMMON_NSE_TICKERS[keyword]
 
-    # 3. Explicit index or sectoral commentary
+    # Rule 4: Dynamic search with multi-word candidate entity
+    from research.verifier import extract_entity_name
+    candidate_entity = extract_entity_name(clean_title)
+    if candidate_entity and len(candidate_entity.split()) >= 2:
+        dyn = search_indian_ticker(candidate_entity)
+        if dyn:
+            return dyn
+
+    # Rule 5: Explicit index or sectoral commentary
     full_text = f"{title} {summary}".lower()
     if any(k in clean_lower for k in ["bank nifty", "nifty bank"]):
         return "^NSEBANK"
@@ -251,12 +278,13 @@ def detect_ticker(title: str, summary: str = "") -> str:
     elif any(k in clean_lower for k in ["sensex closes", "sensex ends", "sensex drops", "sensex rallies"]):
         return "^BSESN"
 
-    # Default to empty string: NEVER fabricate or force-attach a ticker to an unverified company!
+    # Default to empty string: ZERO ticker fabrication
     return ""
 
 def fetch_live_quote(symbol: str) -> Optional[Dict[str, Any]]:
     """Fetches real-time market quote data for an Indian stock ticker."""
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=1d"
+    ts = int(time.time())
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=1d&_={ts}"
     req = urllib.request.Request(
         url,
         headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}

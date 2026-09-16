@@ -160,6 +160,18 @@ def run():
         if detected_sym:
             quote_data = fetch_live_quote(detected_sym)
             if quote_data:
+                # Reconcile sentiment vs real-time price change (Zero contradictory headlines)
+                pct = quote_data.get("pct_change", 0.0)
+                is_bullish = any(w in title.lower() for w in ["surge", "surging", "surges", "jumps", "jump", "rallies", "rally", "soars", "skyrockets", "multibagger"])
+                is_bearish = any(w in title.lower() for w in ["fall", "falls", "slips", "slip", "drops", "drop", "plunges", "plunge", "tanks", "crashes", "crash"])
+
+                if is_bullish and pct < -0.5:
+                    title = re.sub(r"\b(are surging|is surging|surges|surging|jumps|rallies|soars)\b", "in Focus", title, flags=re.I)
+                    print(f"[SENTIMENT RECONCILED] Adjusted title to reflect market reality ({pct:+.2f}%): '{title}'")
+                elif is_bearish and pct > 0.5:
+                    title = re.sub(r"\b(falls|slips|drops|plunges|tanks)\b", "in Focus", title, flags=re.I)
+                    print(f"[SENTIMENT RECONCILED] Adjusted title to reflect market reality ({pct:+.2f}%): '{title}'")
+
                 ticker_widget_html = generate_live_ticker_card_html(quote_data, company_display=title.split(":")[0].strip())
                 print(f"[OK] Fetched real-time LTP for {detected_sym}: Rs.{quote_data['ltp']} ({quote_data['pct_change']:+.2f}%)")
 
