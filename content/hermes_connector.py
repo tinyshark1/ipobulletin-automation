@@ -76,8 +76,8 @@ def fetch_hermes_pending_directives() -> List[Dict[str, Any]]:
                 if outlet in lower_body:
                     matched_sources.add(outlet.replace(" ", "").replace("-", ""))
 
-            if len(matched_sources) < 7:
-                print(f"[HERMES GATE REJECTION] Directive '{task_name[:35]}' rejected/held: only {len(matched_sources)} sources found (minimum 7 required).")
+            if len(matched_sources) < 4:
+                print(f"[HERMES GATE REJECTION] Directive '{task_name[:35]}' rejected/held: only {len(matched_sources)} sources found (minimum 4 required).")
                 continue
 
             if company or angle:

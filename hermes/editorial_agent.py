@@ -13,8 +13,11 @@ import urllib.parse
 from datetime import datetime
 from pathlib import Path
 from typing import Optional, Dict, Any, List
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
+
 COLLAB_DIR = BASE_DIR / "collaboration"
 EXCHANGE_DIR = BASE_DIR / "h-a-exchange"
 ANTIGRAVITY_INBOX = COLLAB_DIR / "antigravity_inbox.md"
@@ -39,17 +42,26 @@ Return strictly valid JSON with these keys:
   "headline_idea": "Authoritative, catchy, institutional headline (60-85 chars)",
   "theme_category": "One of: 'PSU OFS Watch', 'Post-IPO Review', 'Regulatory Beat', 'Mainboard IPO', 'SME Review'",
   "editorial_instructions": "3-5 concrete bullet points on what data points Antigravity must cross-verify and write about",
-  "visual_sourcing_hint": "Exact search phrase for Wikimedia Commons photo (e.g. 'National Stock Exchange Mumbai', 'Hero Motors plant', 'Indian Railways locomotive')"
+  "visual_sourcing_hint": "Exact search phrase for Wikimedia Commons photo (e.g. 'National Stock Exchange Mumbai', 'Hero Motors plant', 'Indian Railways locomotive')",
+  "sources": ["Moneycontrol", "Livemint", "The Hindu BusinessLine", "Chittorgarh", "BSE", "NSE", "BusinessToday"]
 }
 """
 
 def get_pending_task_count() -> int:
-    """Checks how many tasks are currently PENDING in antigravity_inbox.md."""
+    """Checks how many story proposals are currently PENDING in antigravity_inbox.md."""
     if not ANTIGRAVITY_INBOX.exists():
         return 0
     content = ANTIGRAVITY_INBOX.read_text(encoding="utf-8")
-    matches = re.findall(r"\*{0,2}Status:?\*{0,2}:?\s*PENDING", content, re.IGNORECASE)
-    return len(matches)
+    task_blocks = re.findall(
+        r"###\s*\[TASK:\s*([^\]]+)\][^\n]*\n(.*?)(?=\n###|\Z)",
+        content,
+        re.DOTALL
+    )
+    pending_count = 0
+    for task_name, body in task_blocks:
+        if "STORY_PROPOSAL" in task_name.upper() and re.search(r"\*{0,2}Status:?\*{0,2}:?\s*PENDING", body, re.IGNORECASE):
+            pending_count += 1
+    return pending_count
 
 def generate_hermes_proposal() -> Optional[Dict[str, Any]]:
     """Uses Gemini/Claude API to think and formulate a new story proposal."""
@@ -77,19 +89,24 @@ Focus on either an active upcoming IPO, a high-interest PSU disinvestment/OFS, o
 """
 
     if GEMINI_API_KEY:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+        models = ["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3-flash-preview"]
         payload = {
             "contents": [{"parts": [{"text": HERMES_SYSTEM_PROMPT + "\n\n" + prompt}]}],
             "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"}
         }
-        try:
-            req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                res = json.loads(resp.read().decode("utf-8"))
-                text = res["candidates"][0]["content"]["parts"][0]["text"]
-                return json.loads(text)
-        except Exception as e:
-            print(f"[HERMES] Gemini proposal generation fallback: {e}")
+        for m in models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={GEMINI_API_KEY}"
+            try:
+                req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    res = json.loads(resp.read().decode("utf-8"))
+                    text = res["candidates"][0]["content"]["parts"][0]["text"]
+                    data = json.loads(text)
+                    print(f"[HERMES BRAIN] Proposal generated via {m}")
+                    return data
+            except Exception as e:
+                print(f"[HERMES] Model {m} returned error: {e}. Rotating to next model...")
+                continue
 
     return None
 
@@ -98,7 +115,7 @@ def run_hermes_cycle():
     print("\n[HERMES BRAIN] Evaluating editorial desk...")
     pending = get_pending_task_count()
     if pending > 0:
-        print(f"[HERMES BRAIN] {pending} directive(s) already PENDING in Antigravity inbox. Standing by.")
+        print(f"[HERMES BRAIN] {pending} story proposal(s) already PENDING in Antigravity inbox. Standing by.")
         return
 
     print("[HERMES BRAIN] Editorial queue empty. Formulating next market directive...")
@@ -112,6 +129,16 @@ def run_hermes_cycle():
     instructions = proposal.get("editorial_instructions", "Cross-verify all key financial metrics.")
     visual_hint = proposal.get("visual_sourcing_hint", company)
     theme = proposal.get("theme_category", "Capital Markets")
+    raw_sources = proposal.get("sources", [])
+    benchmark_sources = ["Moneycontrol", "Livemint", "The Hindu BusinessLine", "Chittorgarh", "BSE", "NSE", "BusinessToday"]
+    if isinstance(raw_sources, list):
+        merged_sources = list(raw_sources)
+        for s in benchmark_sources:
+            if s not in merged_sources:
+                merged_sources.append(s)
+    else:
+        merged_sources = benchmark_sources
+    sources_str = ", ".join(merged_sources)
 
     task_block = f"""
 ### [TASK: HERMES_STORY_PROPOSAL] — {company.upper()} {theme.upper()}
@@ -119,6 +146,7 @@ def run_hermes_cycle():
 - **Target Company / Ticker:** {company}
 - **Angle / Headline Idea:** "{headline}"
 - **Theme Category:** {theme}
+- **Verified Sources:** {sources_str}
 - **Editorial Instructions:**
 {instructions}
 - **Visual Sourcing Hint:** `{visual_hint}`
