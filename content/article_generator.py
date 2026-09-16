@@ -24,6 +24,25 @@ Synthesize insights across the top 50 financial intelligence benchmarks:
 - Broker Insights: Zerodha Pulse & Varsity, Groww Digest, Motilal Oswal, ICICIdirect, Angel One, HDFC Securities.
 - Community Sentiment & Viral Discussions: Reddit r/IndianStockMarket, r/IndiaInvestments, ValuePickr Forum, X (Twitter) #StockMarketIndia, YouTube finance, LinkedIn market insights.
 
+CRITICAL HEADLINE DIFFERENTIATION & SEO CTR ENGINEERING (ZERO WIRE COPYING):
+- STRICT PROHIBITION ON WIRE DUPLICATION: You are strictly FORBIDDEN from copying, echoing, or minimally paraphrasing the input 'Topic Title' from news feeds (e.g. The Economic Times, Moneycontrol, Reuters). Syndicated or near-duplicate headlines are automatically rejected by the pre-publish similarity gate.
+- INSTITUTIONAL INVESTOR HOOK: Formulate a distinct, high-CTR, original headline using one of our 4 institutional frameworks:
+  1. Deals / Corporate Debt / Refinancing:
+     [Entity] [Action/Strategy]: What [Metric/Catalyst] Signals for [Balance Sheet / Sector / Investors]
+     Example: "Avaada Ventures Overhauls Balance Sheet: Inside the ₹3,515 Cr NCD & $398M ECB Refinancing"
+  2. IPO Previews & Valuation Benchmarks:
+     [Company] IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals
+  3. Listing Debuts & Subscription Breakdown:
+     [Company] Debuts at [X]% Premium/Discount: Listing Day Lessons & Valuation Multiple
+     [Company] IPO Subscribed [X]x: Retail vs HNI Bidding Breakdown & Listing Expectations
+  4. Market Volatility / Stock Surge / OFS / Earnings:
+     Why [Company] Shares Are Surging/Falling: [Key Trigger] & Long-Term Financial Impact
+     [Company] OFS Explained: Floor Price, Retail Discount & Key Dates for Investors
+- CHAR-COUNT & KEYWORD CONSTRAINTS:
+  - Length: Exactly 55 to 85 characters.
+  - Front-load the primary company or ticker name for search visibility.
+  - Retain verified numbers (₹ amounts, $ amounts, percentages) with 100% precision. Never hallucinate numbers.
+
 CRITICAL JOURNALISTIC DATELINES & DATE ANCHORING (THE HINDU & REUTERS STYLE):
 Readers and AI search engines demand precise timeliness. NEVER leave dates ambiguous or write vague past tense:
 1. MANDATORY OPENING DATELINE:
@@ -176,6 +195,15 @@ Summary / Context: {topic_info.get('summary')}
 {dossier_block}
 Synthesize this topic using insights from the 50-platform intelligence network (including The Hindu, Chittorgarh, IPOWatch, Moneycontrol, Livemint, Motilal Oswal, Screener.in, and BSE/NSE filings).
 
+MANDATORY HEADLINE DIFFERENTIATION (ZERO-COPY SYNDICATION RULE):
+1. NEVER COPY OR REFORMAT THE WIRE HEADLINE: The Topic Title above is a raw news wire headline (e.g. from Economic Times, Moneycontrol, Mint, Reuters). DO NOT repeat it, echo its sentence structure, or merely swap 'Rs' for '₹'.
+2. FORMULATE AN ORIGINAL, HIGH-CTR INSTITUTIONAL HEADLINE using one of our 4 frameworks:
+   - Deals/Finance: [Entity] [Action/Strategy]: What [Metric/Catalyst] Signals for [Balance Sheet / Sector / Investors]
+   - IPO Previews: [Company] IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals
+   - Listing Debuts: [Company] Debuts at [X]% Premium/Discount: Listing Day Lessons & Valuation Multiple
+   - Surges/Falls: Why [Company] Shares Are Surging/Falling: [Key Trigger] & Long-Term Financial Impact
+3. CONSTRAINTS: 55 to 85 characters. Retain verified figures (₹ amounts, $ amounts, percentages) accurately while creating an analytical investor hook.
+
 MANDATORY JOURNALISTIC DATELINE & DATE REQUIREMENTS (THE HINDU STYLE):
 1. The very first line of content_html MUST start with:
    <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — During trading on {current_day_str}, ...</p>
@@ -185,7 +213,7 @@ MANDATORY JOURNALISTIC DATELINE & DATE REQUIREMENTS (THE HINDU STYLE):
 
 Return strictly valid JSON format with these exact keys:
 {{
-  "title": "A catchy, authoritative, SEO-friendly headline (60-80 characters)",
+  "title": "An ORIGINAL, analytical, high-CTR headline (55-85 chars). NEVER copy or mirror the Topic Title!",
   "category": "One of: 'IPO News & Analysis', 'GMP Updates', 'Market Analysis', 'Listing Day Reviews', 'Expert Opinions', 'IPO Guides'",
   "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
   "excerpt": "A concise 1-2 sentence direct answer preview for Google Search & AI Overviews (120-155 characters).",
@@ -292,6 +320,12 @@ Source: {topic_info.get('source')}
 URL: {topic_info.get('url')}
 Context: {topic_info.get('summary')}
 {dossier_block}
+
+MANDATORY HEADLINE DIFFERENTIATION (ZERO-COPY SYNDICATION RULE):
+1. NEVER COPY THE RAW TITLE: The Title above is a raw news wire headline. Formulate an ORIGINAL, distinctive headline.
+2. USE INSTITUTIONAL FRAMEWORKS: E.g., '[Entity] [Action]: What [Catalyst] Means for [Investors]', '[Company] IPO: Valuation & Peer Benchmarks', etc.
+3. CONSTRAINTS: 55-85 characters, analytical investor hook, strictly accurate verified figures.
+
 MANDATORY DATELINE & TIMELINESS (THE HINDU STYLE):
 1. The first paragraph of content_html MUST start with:
    <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — During trading on {current_day_str}, ...</p>
@@ -301,7 +335,7 @@ MANDATORY DATELINE & TIMELINESS (THE HINDU STYLE):
 
 Respond strictly with valid JSON:
 {{
-  "title": "Catchy SEO headline",
+  "title": "ORIGINAL, analytical, high-CTR headline (55-85 chars). NEVER mirror the source wire headline!",
   "category": "One of: 'IPO News & Analysis', 'GMP Updates', 'Market Analysis', 'Listing Day Reviews', 'Expert Opinions', 'IPO Guides'",
   "tags": ["tag1", "tag2", "tag3"],
   "excerpt": "Direct answer preview for AI search",
@@ -407,13 +441,124 @@ html, body { overflow-x: hidden !important; max-width: 100vw !important; width: 
 
     return cleaned
 
-def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[str, Any]]) -> Tuple[bool, str]:
-    """Pre-publish validation: Ensures article is non-empty, contains SEBI disclaimer, and adheres to ground truth."""
+def calculate_headline_similarity(title_a: str, title_b: str) -> Tuple[float, int]:
+    """
+    Computes token Jaccard similarity and maximum consecutive word sequence match
+    between two headlines, ignoring common financial/grammatical stopwords.
+    Returns (jaccard_score, max_consecutive_words).
+    """
+    if not title_a or not title_b:
+        return 0.0, 0
+
+    stopwords = {
+        "to", "a", "an", "the", "in", "on", "at", "by", "for", "with", "about",
+        "against", "between", "into", "through", "during", "before", "after",
+        "above", "below", "from", "up", "down", "over", "under", "again", "further",
+        "then", "once", "here", "there", "when", "where", "why", "how", "all",
+        "any", "both", "each", "few", "more", "most", "other", "some", "such",
+        "no", "nor", "not", "only", "own", "same", "so", "than", "too", "very",
+        "can", "will", "just", "should", "now", "and", "or", "via", "is", "are",
+        "was", "were", "be", "been", "being", "have", "has", "had", "rs", "crore",
+        "cr", "mn", "bn", "of", "as", "its", "it", "this", "that"
+    }
+
+    tokens_a = [re.sub(r"[^\w$₹]", "", w.lower()) for w in title_a.split()]
+    tokens_b = [re.sub(r"[^\w$₹]", "", w.lower()) for w in title_b.split()]
+    tokens_a = [w for w in tokens_a if w and w not in stopwords]
+    tokens_b = [w for w in tokens_b if w and w not in stopwords]
+
+    set_a = set(tokens_a)
+    set_b = set(tokens_b)
+
+    jaccard = (len(set_a.intersection(set_b)) / len(set_a.union(set_b))) if (set_a and set_b) else 0.0
+
+    raw_words_a = [re.sub(r"[^\w]", "", w.lower()) for w in title_a.split() if re.sub(r"[^\w]", "", w.lower())]
+    raw_words_b = [re.sub(r"[^\w]", "", w.lower()) for w in title_b.split() if re.sub(r"[^\w]", "", w.lower())]
+
+    max_consecutive = 0
+    for i in range(len(raw_words_a)):
+        for j in range(len(raw_words_b)):
+            match_len = 0
+            while (i + match_len < len(raw_words_a) and 
+                   j + match_len < len(raw_words_b) and 
+                   raw_words_a[i + match_len] == raw_words_b[j + match_len]):
+                match_len += 1
+            if match_len > max_consecutive:
+                max_consecutive = match_len
+
+    return jaccard, max_consecutive
+
+def differentiate_headline(raw_title: str, source_title: str, entity: str = "", category: str = "") -> str:
+    """
+    Transforms a headline if it is too similar to the wire news source title.
+    Uses Gemini (with Flash Lite) to produce an institutional, differentiated headline.
+    """
+    if not GEMINI_API_KEY:
+        return raw_title
+
+    prompt = f"""You are an executive financial editor for IPO Bulletin (ipobulletin.com).
+The candidate headline below is TOO CLOSE to the source news wire headline (e.g. Economic Times / Moneycontrol / Reuters).
+We cannot publish duplicated wire titles due to Google SEO originality penalties.
+
+Source Wire Headline: {source_title}
+Candidate Headline: {raw_title}
+Primary Entity: {entity}
+Category: {category}
+
+TASK:
+Formulate an ORIGINAL, distinctive, high-CTR headline adhering to one of our institutional frameworks:
+1. Deals/Debt/Refinancing: [Entity] [Action]: What [Key Metric] Means for [Balance Sheet / Sector]
+2. IPO Preview: [Company] IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals
+3. Debut/Listing: [Company] Debuts at [X]% Premium/Discount: Listing Day Lessons & Valuation Multiple
+4. Stock Surge/Fall: Why [Company] Shares Are Surging/Falling: [Key Trigger] & Long-Term Financial Impact
+
+RULES:
+- Length: 55 to 85 characters.
+- Must be lexically distinct from the Source Wire Headline (do not repeat wire phrase structures).
+- Retain verified figures (₹ amounts, $ amounts, percentages) accurately.
+- Respond ONLY with valid JSON: {{"title": "Differentiated Institutional Headline"}}
+"""
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.5, "responseMimeType": "application/json"}
+    }
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key={GEMINI_API_KEY}"
+    try:
+        req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            text = data["candidates"][0]["content"]["parts"][0]["text"]
+            res = json.loads(text)
+            new_title = res.get("title", "").strip()
+            if new_title and len(new_title) >= 30:
+                print(f"[SEO HEADLINE] Differentiated title: '{new_title}'")
+                return new_title
+    except Exception as e:
+        print(f"[WARN] Differentiate headline call failed: {e}")
+
+    return raw_title
+
+def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[str, Any]] = None, source_item: Optional[Dict[str, Any]] = None) -> Tuple[bool, str]:
+    """Pre-publish validation: Ensures article is non-empty, contains SEBI disclaimer, adheres to ground truth, and is differentiated from source wire."""
     if not article_data or not isinstance(article_data, dict):
         return False, "Article data is empty or invalid"
 
     content = article_data.get("content_html", "")
     title = article_data.get("title", "")
+
+    # Headline Differentiation Gate (Prevent Syndication & Wire Copying)
+    source_title = ""
+    if source_item and source_item.get("title"):
+        source_title = source_item.get("title", "")
+    elif article_data.get("_source_title"):
+        source_title = article_data.get("_source_title", "")
+    elif dossier and dossier.get("topic_title"):
+        source_title = dossier.get("topic_title", "")
+
+    if source_title and title:
+        jaccard, max_consec = calculate_headline_similarity(title, source_title)
+        if jaccard > 0.65 or max_consec >= 5:
+            return False, f"Headline similarity too high vs wire source (Jaccard: {jaccard:.2f}, Consecutive match: {max_consec} words). Must be differentiated."
 
     # Minimum length check (chars + word count)
     if len(content) < 600:
@@ -553,6 +698,27 @@ def generate_article(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any
         article = generate_article_claude(topic_info, dossier=dossier)
 
     if article:
+        article["_source_title"] = topic_info.get("title", "")
+        raw_title = article.get("title", "")
+        source_title = topic_info.get("title", "")
+        entity_name = (dossier.get("entity") if dossier else "") or topic_info.get("entity", "")
+
+        # Check title similarity immediately and auto-differentiate if too close to news feed
+        if raw_title and source_title:
+            jaccard, max_consec = calculate_headline_similarity(raw_title, source_title)
+            if jaccard > 0.55 or max_consec >= 5:
+                print(f"[WARN] Generated headline too close to wire source (Jaccard: {jaccard:.2f}, Consec: {max_consec}). Auto-differentiating...")
+                differentiated = differentiate_headline(
+                    raw_title, source_title, entity=entity_name, category=article.get("category", "")
+                )
+                diff_jaccard, diff_consec = calculate_headline_similarity(differentiated, source_title)
+                if diff_jaccard <= 0.65 and diff_consec < 5:
+                    article["title"] = differentiated
+                    print(f"[OK] Adopted differentiated headline: '{differentiated}'")
+                else:
+                    print(f"[WARN] Differentiated headline similarity still elevated (Jaccard: {diff_jaccard:.2f}). Retaining rewrite.")
+                    article["title"] = differentiated
+
         html_val = article.get("content_html") or article.get("content") or article.get("html") or article.get("article_html") or article.get("body")
         if html_val:
             article["content_html"] = sanitize_html_for_dark_mode(html_val)

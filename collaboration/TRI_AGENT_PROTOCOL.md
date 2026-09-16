@@ -82,3 +82,36 @@ Every major publication or architectural update follows this transparent lifecyc
 4. **No Direct Overwriting**:
    - Never overwrite another agent's active draft without communicating.
    - Respect git branches and rebase cleanly before pushing.
+
+---
+
+## 4. SEO Headline Differentiation & Anti-Syndication Charter
+
+### The Golden Rule: Zero Wire Headline Copying
+Google Search, Google News, and AI search engines (Perplexity, Google AI Overviews) heavily penalize syndicated and duplicate titles in favor of established legacy wire publishers (The Economic Times, Reuters, Livemint). If IPO Bulletin publishes identical or near-identical headlines, search engines discard our post as derivative, killing organic CTR and search visibility.
+
+Every published headline MUST be **original, institutional, and investor-angled**—delivering analytical perspective rather than raw wire aggregation.
+
+### Institutional Headline Archetypes & Formulas:
+1. **Corporate Debt, Deals & Balance Sheet Restructuring**:
+   `[Entity] [Action/Strategy]: What [Metric/Catalyst] Signals for [Balance Sheet / Sector / Investors]`  
+   *Example:* `Avaada Ventures Overhauls Balance Sheet: Inside the ₹3,515 Cr NCD & $398M ECB Refinancing`
+2. **IPO Previews, Valuations & Peer Benchmarks**:
+   `[Company] IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals`
+3. **Listing Day Debuts & Subscription Breakdown**:
+   `[Company] Debuts at [X]% Premium/Discount: Listing Day Lessons & Valuation Multiple`  
+   `[Company] IPO Subscribed [X]x: Retail vs HNI Bidding Breakdown & Listing Expectations`
+4. **Market Volatility, Stock Surges & OFS**:
+   `Why [Company] Shares Are Surging/Falling: [Key Trigger] & Long-Term Financial Impact`  
+   `[Company] OFS Explained: Floor Price, Retail Discount & Key Dates for Investors`
+
+### Tri-Agent Responsibilities:
+- **HERMES (Editorial Lead)**:
+  - When submitting directives or story packages, formulate a differentiated editorial angle that explicitly diverges from wire news feeds.
+  - Conduct post-publish audits checking live post titles against competitor wires to guarantee zero title overlap.
+- **ANTIGRAVITY (Systems Lead)**:
+  - Maintain the programmatic pre-publish similarity gate (`calculate_headline_similarity()` token Jaccard $\le 0.60$ and consecutive match $< 5$ words).
+  - Automatically trigger `differentiate_headline()` via Gemini Flash Lite when similarity is elevated.
+  - Block publication in `validate_article_facts()` if duplicate wire wording persists.
+- **CLAUDE (Visual Architect)**:
+  - Ensure Event Cards (`render_event_card()`) and graphic templates accommodate these institutional 55–85 character headlines (2-line split, high-contrast action words, bold focal metrics).

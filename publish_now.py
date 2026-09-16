@@ -110,7 +110,7 @@ def publish_single(target_topic: str = None):
         print("[!] Content generation failed.")
         return False
 
-    is_valid, val_msg = validate_article_facts(article_data, dossier)
+    is_valid, val_msg = validate_article_facts(article_data, dossier, source_item=selected_item)
     if not is_valid:
         print(f"[!] Validation gate rejected article: {val_msg}")
         return False

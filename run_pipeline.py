@@ -107,7 +107,7 @@ def run():
             continue
 
         # Pre-publish fact & format validation
-        is_valid, val_msg = validate_article_facts(article_data, dossier)
+        is_valid, val_msg = validate_article_facts(article_data, dossier, source_item=item)
         if not is_valid:
             print(f"[!] Validation failed for {item.get('title')[:50]}: {val_msg}. Skipping publication.")
             continue
