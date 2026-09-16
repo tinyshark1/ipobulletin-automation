@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 493,
+      "title": "Hero Motors IPO Opens: Valuation Analysis & 23% Day-1 Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-opens-valuation-analysis-23-day-1-grey-market-signals-2/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 01:38:43 PM IST"
+    },
+    {
+      "id": 491,
+      "title": "Hero Motors IPO Opens: Valuation Analysis & 23% Day-1 Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-opens-valuation-analysis-23-day-1-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 01:38:43 PM IST"
+    },
+    {
       "id": 489,
       "title": "Vinod Texworld Debuts: Listing Day Lessons & Valuation Multiple",
       "link": "https://ipobulletin.com/listing-day-reviews/vinod-texworld-debuts-listing-day-lessons-valuation-multiple/",
@@ -93,24 +107,10 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/fx-multitech-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals-2/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-16 10:37:44 AM IST"
-    },
-    {
-      "id": 463,
-      "title": "FX Multitech IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/gmp-updates/fx-multitech-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 10:04:20 AM IST"
-    },
-    {
-      "id": 461,
-      "title": "SS Retail IPO Valuation Analysis, Peer Benchmarks & GMP Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-valuation-analysis-peer-benchmarks-gmp-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 10:04:20 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-16 01:07:19 PM IST",
+  "last_updated_at": "2026-09-16 01:38:43 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 01:07:19 PM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 01:38:43 PM IST"
 }
