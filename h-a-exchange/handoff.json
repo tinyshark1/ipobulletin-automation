@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 457,
+      "title": "NSE IPO Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals-2/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 09:03:52 AM IST"
+    },
+    {
+      "id": 455,
+      "title": "Arcil IPO Closes Day 3 Strong: Valuation Analysis & Final Bidding Breakdown",
+      "link": "https://ipobulletin.com/ipo-news-analysis/arcil-ipo-closes-day-3-strong-valuation-analysis-final-bidding-breakdown/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-16 09:03:52 AM IST"
+    },
+    {
       "id": 453,
       "title": "Sonaselection India IPO: Valuation Analysis & Bhilwara Expansion Goals",
       "link": "https://ipobulletin.com/ipo-news-analysis/sonaselection-india-ipo-valuation-analysis-bhilwara-expansion-goals/",
@@ -93,24 +107,10 @@
       "link": "https://ipobulletin.com/market-analysis/bofa-bullish-on-nifty-22-key-indian-stocks-target-analysis-for-2026/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-16 06:04:48 AM IST"
-    },
-    {
-      "id": 427,
-      "title": "Why Paytm Shares Are Surging: New UPI Charges & Brokerage Upgrades",
-      "link": "https://ipobulletin.com/market-analysis/why-paytm-shares-are-surging-new-upi-charges-brokerage-upgrades/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 05:37:16 AM IST"
-    },
-    {
-      "id": 425,
-      "title": "Kanohar Electricals Debuts at 8% Premium: Listing Analysis & Valuations",
-      "link": "https://ipobulletin.com/listing-day-reviews/kanohar-electricals-debuts-at-8-premium-listing-analysis-valuations/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 05:37:16 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-16 08:39:09 AM IST",
+  "last_updated_at": "2026-09-16 09:03:52 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 08:39:09 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-16 09:03:52 AM IST"
 }
