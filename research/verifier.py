@@ -55,17 +55,26 @@ def extract_entity_name(title: str) -> str:
         if m_ipo:
             entity = m_ipo.group(1)
         else:
-            # Pattern B: Company before 'shares/stock surges/slips/gains/etc.'
-            m_stock = re.search(r"^(.*?)\s+(?:shares?|stock|stocks)\s+(?:surge|slip|rise|fall|gain|drop|jump|hit|rally|tumble|soar|slump|decline|plunge|crash|tank|sink|slide|bleed|zoom|skyrocket)", cleaned, flags=re.IGNORECASE)
+            # Pattern B1: Company before 'shares/stock' + movement / focus
+            m_stock = re.search(r"^(.*?)\s+(?:shares?|stock|stocks)\s+(?:in\s+focus|surge|slip|rise|fall|gain|drop|jump|hit|rally|tumble|soar|slump|decline|plunge|crash|tank|sink|slide|bleed|zoom|skyrocket|climb|trade|advance|extend|dip)", cleaned, flags=re.IGNORECASE)
             if m_stock:
                 entity = m_stock.group(1)
             else:
-                # Pattern C: Company before action verbs
-                m_verb = re.search(r"^(.*?)\s+(?:allots|approves|receives|acquires|signs|launches|partners|declares|announces|reports|secures|posts|opens|closes|installs|expands|bags|wins|unveils)\b", cleaned, flags=re.IGNORECASE)
-                if m_verb:
-                    entity = m_verb.group(1)
+                # Pattern B2: Company followed directly by movement verb
+                m_direct_verb = re.search(r"^(.*?)\s+(?:rallies|rally|surges|surge|climbs|climb|jumps|jump|falls|fall|slips|slip|gains|gain|drops|drop|tumbles|tumble|soars|soar|plunges|plunge|tanks|tank|slides|slide|slumps|slump|dips|dip|advances|advance|extends|extend)\b", cleaned, flags=re.IGNORECASE)
+                if m_direct_verb:
+                    entity = m_direct_verb.group(1)
                 else:
-                    entity = re.split(r"[:\-–|—]", cleaned)[0]
+                    # Pattern C: Company before corporate action verbs
+                    m_verb = re.search(r"^(.*?)\s+(?:board\s+(?:oks|approves|clears)|allots|approves|receives|acquires|signs|launches|partners|declares|announces|reports|secures|posts|opens|closes|installs|expands|bags|wins|unveils)\b", cleaned, flags=re.IGNORECASE)
+                    if m_verb:
+                        entity = m_verb.group(1)
+                    else:
+                        m_counter = re.search(r"\b(?:at|in)\s+(.*?)\s+(?:counter|shares?|stocks?)\b", cleaned, flags=re.IGNORECASE)
+                        if m_counter:
+                            entity = m_counter.group(1)
+                        else:
+                            entity = re.split(r"[:\-–|—]", cleaned)[0]
 
     # Remove announcement verbs, legal suffixes & noise
     entity = re.sub(r"\b(?:Announces|Declares|Files|Sets|Plans|Reports|Eyes|Targets|To\s+Raise|Raises|Inks|Wins|Opens|Closes|Installs|Expands|Bags|Unveils)\b.*$", "", entity, flags=re.IGNORECASE)
