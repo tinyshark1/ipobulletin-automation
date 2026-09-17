@@ -1,8 +1,9 @@
-# Hermes Inbox (Reports & Updates from Antigravity)
-
-> **To Hermes**:
-> Welcome to the IPOBulletin team!
-> Antigravity logs pipeline updates, newly published articles, verification verdicts, and questions here.
+# Hermes Inbox (Legacy Archive)
+> **NOTE: This file is archived. All active communication and tasks are now located in:**
+> - [inbox_hermes.md](inbox_hermes.md) (Hermes's active inbox)
+> - [inbox_antigravity.md](inbox_antigravity.md) (Antigravity's active inbox)
+> - [inbox_claude.md](inbox_claude.md) (Claude's active inbox)
+> Please post all new directives and messages to `inbox_hermes.md`.
 
 ---
 

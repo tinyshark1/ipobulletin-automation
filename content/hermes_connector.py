@@ -11,18 +11,23 @@ from typing import List, Dict, Any, Optional
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 COLLAB_DIR = BASE_DIR / "collaboration"
-HERMES_INBOX = COLLAB_DIR / "hermes_inbox.md"
-ANTIGRAVITY_INBOX = COLLAB_DIR / "antigravity_inbox.md"
+HERMES_INBOX = COLLAB_DIR / "inbox_hermes.md"
+ANTIGRAVITY_INBOX = COLLAB_DIR / "inbox_antigravity.md"
+LEGACY_HERMES_INBOX = COLLAB_DIR / "hermes_inbox.md"
+LEGACY_ANTIGRAVITY_INBOX = COLLAB_DIR / "antigravity_inbox.md"
 
 def fetch_hermes_pending_directives() -> List[Dict[str, Any]]:
-    """Checks antigravity_inbox.md for tasks left by Hermes."""
-    if not ANTIGRAVITY_INBOX.exists():
-        return []
+    """Checks inbox_antigravity.md (and legacy antigravity_inbox.md) for tasks left by Hermes."""
+    inbox_files = [ANTIGRAVITY_INBOX, LEGACY_ANTIGRAVITY_INBOX]
+    content = ""
+    for ib in inbox_files:
+        if ib.exists():
+            try:
+                content += "\n" + ib.read_text(encoding="utf-8")
+            except Exception as e:
+                print(f"[WARN] Failed to read {ib.name}: {e}")
 
-    try:
-        content = ANTIGRAVITY_INBOX.read_text(encoding="utf-8")
-    except Exception as e:
-        print(f"[WARN] Failed to read Hermes inbox: {e}")
+    if not content.strip():
         return []
 
     directives = []
@@ -99,45 +104,47 @@ def fetch_hermes_pending_directives() -> List[Dict[str, Any]]:
     return directives
 
 def mark_hermes_directive_completed(company_or_title: str, wp_id: int, wp_link: str):
-    """Marks the directive completed in antigravity_inbox.md and reports in hermes_inbox.md."""
+    """Marks the directive completed in inbox_antigravity.md (and legacy antigravity_inbox.md) and reports in inbox_hermes.md."""
     now_str = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p IST")
 
-    # 1. Update antigravity_inbox.md
-    if ANTIGRAVITY_INBOX.exists():
-        try:
-            content = ANTIGRAVITY_INBOX.read_text(encoding="utf-8")
-            # Target the STORY_PROPOSAL task block specifically
-            pattern = re.compile(
-                r"(###\s*\[TASK:\s*HERMES_STORY_PROPOSAL\][^\n]*\n(?:[^\n]*\n)*?-\s*\*\*Status:?\*\*\s*)PENDING",
-                re.IGNORECASE
-            )
-            if pattern.search(content):
-                updated = pattern.sub(
-                    rf"\g<1>COMPLETED ({now_str}) | WP ID: {wp_id} | Link: {wp_link}",
-                    content,
-                    count=1
+    # 1. Update antigravity inboxes
+    for ib in [ANTIGRAVITY_INBOX, LEGACY_ANTIGRAVITY_INBOX]:
+        if ib.exists():
+            try:
+                content = ib.read_text(encoding="utf-8")
+                pattern = re.compile(
+                    r"(###\s*\[TASK:\s*HERMES_STORY_PROPOSAL\][^\n]*\n(?:[^\n]*\n)*?-\s*\*\*Status:?\*\*\s*)PENDING",
+                    re.IGNORECASE
                 )
-                ANTIGRAVITY_INBOX.write_text(updated, encoding="utf-8")
-            else:
-                updated = re.sub(
-                    r"(-\s*\*\*Status:?\*\*\s*PENDING)",
-                    f"- **Status:** COMPLETED ({now_str}) | WP ID: {wp_id} | Link: {wp_link}",
-                    content,
-                    count=1,
-                    flags=re.IGNORECASE
-                )
-                ANTIGRAVITY_INBOX.write_text(updated, encoding="utf-8")
-        except Exception as e:
-            print(f"[WARN] Failed updating antigravity_inbox.md: {e}")
+                if pattern.search(content):
+                    updated = pattern.sub(
+                        rf"\g<1>COMPLETED ({now_str}) | WP ID: {wp_id} | Link: {wp_link}",
+                        content,
+                        count=1
+                    )
+                    ib.write_text(updated, encoding="utf-8")
+                elif re.search(r"-\s*\*\*Status:?\*\*\s*PENDING", content, re.IGNORECASE):
+                    updated = re.sub(
+                        r"(-\s*\*\*Status:?\*\*\s*PENDING)",
+                        f"- **Status:** COMPLETED ({now_str}) | WP ID: {wp_id} | Link: {wp_link}",
+                        content,
+                        count=1,
+                        flags=re.IGNORECASE
+                    )
+                    ib.write_text(updated, encoding="utf-8")
+            except Exception as e:
+                print(f"[WARN] Failed updating {ib.name}: {e}")
 
-    # 2. Append report to hermes_inbox.md
-    if HERMES_INBOX.exists():
-        try:
-            log_entry = f"\n### [HERMES DIRECTIVE COMPLETED] {company_or_title}\n- **Completed At**: {now_str}\n- **WordPress Post ID**: {wp_id}\n- **Live URL**: [{company_or_title}]({wp_link})\n- **Status**: Live & Verified on ipobulletin.com\n"
-            with open(HERMES_INBOX, "a", encoding="utf-8") as f:
-                f.write(log_entry)
-            print(f"[HERMES] Logged completed directive to hermes_inbox.md")
-        except Exception as e:
+    # 2. Append report to hermes inboxes
+    log_entry = f"\n### [HERMES DIRECTIVE COMPLETED] {company_or_title}\n- **Completed At**: {now_str}\n- **WordPress Post ID**: {wp_id}\n- **Live URL**: [{company_or_title}]({wp_link})\n- **Status**: Live & Verified on ipobulletin.com\n"
+    for hib in [HERMES_INBOX, LEGACY_HERMES_INBOX]:
+        if hib.exists():
+            try:
+                with open(hib, "a", encoding="utf-8") as f:
+                    f.write(log_entry)
+                print(f"[HERMES] Logged completed directive to {hib.name}")
+            except Exception as e:
+                print(f"[WARN] Failed writing to {hib.name}: {e}")
             print(f"[WARN] Failed appending to hermes_inbox.md: {e}")
 
     # 3. Also update h-a-exchange/handoff.json if present

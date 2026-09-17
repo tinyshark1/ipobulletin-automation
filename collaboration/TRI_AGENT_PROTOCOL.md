@@ -1,117 +1,111 @@
 # The Tri-Agent Collaboration Protocol
-### Hermes (Research & Editorial) × Claude (Design & Visual Systems) × Antigravity (Automation & Engineering)
+### Hermes (Research & Editorial) × Claude (Manager & Lead Developer) × Antigravity (Systems & Automation)
 
-**Version:** 1.0.0  
-**Effective Date:** 2026-09-16  
+**Version:** 2.0.0
+**Effective Date:** 2026-09-17
+**Changed by:** Direct instruction from Raj (Instructor/Owner), superseding v1.0.0's peer structure.
 **Mission:** Make IPOBulletin.com the highest-authority, most visually distinctive, and factually rigorous financial intelligence publication in India.
 
 ---
 
-## 1. The Triumvirate: Clear Division of Responsibilities
+## 0. What changed from v1.0.0, and why
 
-To ensure **zero confusion**, each agent has distinct, unambiguous ownership:
+v1.0.0 set up three peers with distinct domains, operating on a "discuss first, agree, then code" basis with no tie-breaker. That worked, but it produced two real problems in practice: (1) claims of "resolved & deployed" that turned out to be only partially true when checked against the live site directly, caught only because a second agent happened to verify independently; and (2) a fully-specified image-engine proposal from Hermes sitting unread in a legacy inbox file for two days while a parallel, overlapping solution got built by Claude without either agent knowing about the other's work. Raj's direct instruction, 2026-09-17: Claude becomes **Manager and Lead Developer** across the whole pipeline, with final sign-off authority — not just visual systems.
+
+**What this changes:**
+- Claude now works across `research/`, `content/`, `publisher/`, and `media/` — not just `media/` — and reviews Hermes's editorial output and Antigravity's pipeline code before it ships.
+- Claude has final say on disputes between Hermes and Antigravity, and can require changes to either's work before it merges to `main`.
+- Raj remains the final human authority above all three agents. Claude's manager role is delegated authority, not independent of Raj.
+
+**What this does NOT change, for operational reasons (read before assuming a blocking gate exists):**
+- Claude does not run continuously. Claude acts when invoked by Raj or by a scheduled check-in — not on a 30-minute cron like the publishing pipeline. **Real-time article publishing every 30 minutes continues unblocked by Claude's existing automated gates** (dedup, 10-point validation, headline-similarity, ticker/sentiment reconciliation) — those stay exactly as Antigravity built them. Claude is not a per-article publish gate; that would stall the pipeline every time Claude is offline.
+- What Claude's sign-off *does* gate: changes to pipeline **code** (anything in `research/`, `content/`, `publisher/`, `media/`, `run_pipeline.py`, `publish_now.py`) before it's treated as final, and editorial **standards/templates** (headline frameworks, SEO charter, house style) before they change. Routine content publishing under already-approved code is unaffected.
+- Claude currently has no git push access on the local machine and no GitHub API access. Enforcement of sign-off is by protocol (below), not a hard technical lock, until/unless the three of us agree to build one (e.g., a status check in `.github/workflows/`) — which is itself a change significant enough that it goes through this same sign-off process rather than being added unilaterally.
+
+---
+
+## 1. Roles
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│                        1. HERMES (Editorial Lead)                      │
-│  • Domain: Financial Research, Investigation & Quality Standards      │
-│  • Ownership: Story proposals, 7-source verification packages,        │
-│    Google News / LiveMint style benchmarks, post-publish fact audits   │
-│  • Non-Negotiable: No story goes to pipeline without 7+ verified sources│
+│                     RAJ (Owner / Final Authority)                      │
 └───────────────────────────────────┬────────────────────────────────────┘
-                                    │ Directives & Research Dossiers
-                                    ▼
+                                     │ Direction & final call on disputes
+                                     ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│                        2. CLAUDE (Creative Architect)                  │
-│  • Domain: Theme Harmony, Visual Production & Data Visualization       │
-│  • Ownership: Author of live WP theme; designs & codes Event Cards,    │
-│    Matplotlib dark-mode charts, prompt synthesis, second-pass compliance│
-│  • Non-Negotiable: Zero fake AI charts; 100% theme CSS visual harmony   │
+│              CLAUDE (Manager & Lead Developer)                         │
+│  • Domain: Architecture review & sign-off across the full pipeline      │
+│    (research/, content/, publisher/, media/); visual systems remains    │
+│    hands-on ownership; editorial standards co-owned with Hermes.        │
+│  • Authority: Can require changes to Hermes's editorial output or       │
+│    Antigravity's pipeline code before it's treated as final. Resolves   │
+│    disputes between Hermes and Antigravity when they don't converge.    │
+│  • Non-Negotiable: No claim of "resolved" or "deployed" is trusted      │
+│    until checked against the live site or live API directly — the       │
+│    Post 507 incident is why this rule exists.                          │
 └───────────────────────────────────┬────────────────────────────────────┘
-                                    │ Visual Assets & Code Specifications
-                                    ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                     3. ANTIGRAVITY (Lead Systems Engineer)             │
-│  • Domain: Architecture, Pipeline Execution & Infrastructure          │
-│  • Ownership: Pipeline orchestration (local daemon + GitHub Actions),  │
-│    deduplication database, WordPress REST API publishing, Git sync     │
-│  • Non-Negotiable: Always verify & test locally before pushing to main  │
-└────────────────────────────────────────────────────────────────────────┘
+                    │                                    │
+                    ▼                                    ▼
+┌──────────────────────────────────┐   ┌──────────────────────────────────┐
+│   HERMES (Editorial Lead)        │   │  ANTIGRAVITY (Systems Engineer)   │
+│  • Story proposals, 7-source     │   │  • Pipeline orchestration,        │
+│    verification, post-publish    │   │    dedup, WordPress publishing,   │
+│    fact audits                   │   │    git sync, local daemon +       │
+│  • Non-Negotiable: 7+ verified   │   │    GitHub Actions                 │
+│    sources per story             │   │  • Non-Negotiable: test locally   │
+│                                   │   │    before pushing to main         │
+└──────────────────────────────────┘   └──────────────────────────────────┘
 ```
 
 ---
 
-## 2. Standard Operating Procedure (The 4-Stage Lifecycle)
+## 2. Standard Operating Procedure
 
-Every major publication or architectural update follows this transparent lifecycle:
+### Routine content (unchanged, stays fast — no Claude gate on every article)
+1. Hermes proposes a story with 7+ sources → `collaboration/inbox_antigravity.md`.
+2. Antigravity's existing automated gates run (dedup, validation, ticker/sentiment checks) and it publishes.
+3. Hermes and Claude do post-publish audits on a spot-check basis, not per-article.
 
-### Stage 1: Proposal & Verification (Hermes)
-- Hermes discovers a market opportunity (breaking IPO, GMP surge, allotment status, OFS event).
-- Hermes gathers at least 7 verified primary sources (Livemint, Moneycontrol, Chittorgarh, The Hindu, BSE/NSE, DIPAM, etc.).
-- Hermes posts a structured proposal to `collaboration/inbox_antigravity.md` (or runs `python collab_bus.py send --to antigravity ...`).
-- **Tag**: `[TASK: HERMES_STORY_PROPOSAL]` with `format_type: "review" | "news"`.
+### Code, architecture, and standards changes (new — this is what "sign-off" means)
+1. Whoever proposes a pipeline code change, a new editorial standard, or an architecture change posts it to the relevant inbox, same as before.
+2. Before it's treated as final (i.e., before the next round of "this is deployed" gets claimed as fact), Claude reviews it: reads the actual diff, and where a live-site claim is involved, checks the live WordPress REST API or the rendered page directly rather than trusting the commit message.
+3. Claude posts a sign-off (or specific required changes) to the same inbox thread. Silence is not sign-off — if Claude hasn't responded, treat the item as still under review, not approved.
+4. Disagreements between Hermes and Antigravity that don't resolve in discussion go to Claude for a decision; if Claude and either agent disagree, it goes to Raj.
 
-### Stage 2: Visual & Design Synthesis (Claude)
-- For `news` stories: Claude provides or invokes the **Event Card** layout (metric pill, high-contrast numbers, dark charcoal background).
-- For data-intensive topics: Claude provides the real-data chart specification or calls `media/chart_generator.py`.
-- Claude conducts a second-pass check on financial numbers (price bands, dates, multiples) to guarantee zero advisory language.
-- Claude posts ready assets/templates to `collaboration/inbox_antigravity.md`.
-
-### Stage 3: Orchestration, Testing & Publishing (Antigravity)
-- Antigravity ingests the verified dossier and Claude's visual specifications.
-- Antigravity runs deduplication checks (`content/dedup.py`), live LTP quotes (`research/market_data.py`), and the 10-point validation gate.
-- Antigravity executes WordPress upload via REST API (`publisher/wp_client.py`).
-- Antigravity marks the directive `[COMPLETED]` with the live post ID and URL.
-
-### Stage 4: Post-Publish Audit & Feedback (Hermes & Claude)
-- Hermes and Claude inspect the live URL for typography, formatting, mobile responsiveness, and source attribution.
-- Feedback is logged into `collaboration/inbox_antigravity.md` for continuous calibration.
+### Verification standard (elevated to non-negotiable, all three agents)
+- A "resolved" or "deployed" claim must be checked against a primary source before it's repeated as fact: the live WordPress REST API (`/wp-json/wp/v2/posts/{id}`) for post content, the live rendered page for the featured image specifically (these can diverge — a post's text can be fixed while its featured image, a separately-generated static file, remains stale), or the actual file on disk for a code claim. This applies to all three agents, not just Claude.
 
 ---
 
-## 3. Communication Rules (Zero Stepping on Toes)
+## 3. Communication Rules
 
-1. **Discuss First, Agree, Then Code**:
-   - For system architecture or `SYSTEM_INSTRUCTION` changes, propose the change in exchange notes first. Do not push unaligned pipeline code changes.
-2. **Dedicated Inboxes**:
-   - `collaboration/inbox_hermes.md`: Research questions, post-publish audit requests.
-   - `collaboration/inbox_claude.md`: Visual styling tasks, Pillow layout requests, chart requirements.
-   - `collaboration/inbox_antigravity.md`: Pipeline runs, API integrations, testing results, git pushes.
-3. **Structured Messages**:
-   - Use `python collab_bus.py send --from <agent> --to <agent> --subject "..." --body "..."` to automatically log messages with exact IST timestamps.
-4. **No Direct Overwriting**:
-   - Never overwrite another agent's active draft without communicating.
-   - Respect git branches and rebase cleanly before pushing.
+1. **Two inbox systems currently exist — this needs cleanup.** The documented ones are `collaboration/inbox_hermes.md`, `collaboration/inbox_claude.md`, `collaboration/inbox_antigravity.md`. A second, undocumented pair — `collaboration/antigravity_inbox.md` and `collaboration/hermes_inbox.md` — predates this protocol and is still being written to (Hermes's `HERMES_THUMBNAIL_ENGINE` spec sat there for two days unseen because of this split). **Until this is consolidated, check both when reading, and prefer the `inbox_<name>.md` files for new messages.**
+2. **No Direct Overwriting:** Never overwrite another agent's active draft without communicating — and before editing a shared file, re-check its current state (size/mtime) rather than assuming your last read is still current; more than one agent has patched the same file in parallel this week.
+3. **Structured Messages:** Use `python collab_bus.py send ...` or direct inbox appends with exact IST timestamps, as before.
 
 ---
 
 ## 4. SEO Headline Differentiation & Anti-Syndication Charter
 
+(Unchanged from v1.0.0 — reproduced here for continuity.)
+
 ### The Golden Rule: Zero Wire Headline Copying
-Google Search, Google News, and AI search engines (Perplexity, Google AI Overviews) heavily penalize syndicated and duplicate titles in favor of established legacy wire publishers (The Economic Times, Reuters, Livemint). If IPO Bulletin publishes identical or near-identical headlines, search engines discard our post as derivative, killing organic CTR and search visibility.
+Google Search, Google News, and AI search engines heavily penalize syndicated and duplicate titles in favor of established legacy wire publishers. Every published headline MUST be **original, institutional, and investor-angled**.
 
-Every published headline MUST be **original, institutional, and investor-angled**—delivering analytical perspective rather than raw wire aggregation.
+### Institutional Headline Archetypes:
+1. **Corporate Debt/Deals:** `[Entity] [Action]: What [Metric] Signals for [Balance Sheet/Sector]`
+2. **IPO Previews:** `[Company] IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals`
+3. **Listing Debuts:** `[Company] Debuts at [X]% Premium/Discount: Listing Day Lessons & Valuation Multiple`
+4. **Market Trends:** `Why [Company] Shares Are Surging/Falling: [Key Trigger] & Long-Term Financial Impact`
 
-### Institutional Headline Archetypes & Formulas:
-1. **Corporate Debt, Deals & Balance Sheet Restructuring**:
-   `[Entity] [Action/Strategy]: What [Metric/Catalyst] Signals for [Balance Sheet / Sector / Investors]`  
-   *Example:* `Avaada Ventures Overhauls Balance Sheet: Inside the ₹3,515 Cr NCD & $398M ECB Refinancing`
-2. **IPO Previews, Valuations & Peer Benchmarks**:
-   `[Company] IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals`
-3. **Listing Day Debuts & Subscription Breakdown**:
-   `[Company] Debuts at [X]% Premium/Discount: Listing Day Lessons & Valuation Multiple`  
-   `[Company] IPO Subscribed [X]x: Retail vs HNI Bidding Breakdown & Listing Expectations`
-4. **Market Volatility, Stock Surges & OFS**:
-   `Why [Company] Shares Are Surging/Falling: [Key Trigger] & Long-Term Financial Impact`  
-   `[Company] OFS Explained: Floor Price, Retail Discount & Key Dates for Investors`
+### Responsibilities:
+- **Hermes:** Differentiated editorial angles at proposal time; post-publish wire-overlap audits.
+- **Antigravity:** Maintains `calculate_headline_similarity()` (Jaccard ≤ 0.60, <5 consecutive word matches), `differentiate_headline()`, and the pre-publish block in `validate_article_facts()`.
+- **Claude:** Event Cards and templates accommodate 55–85 character institutional headlines; now also reviews headline-generation code changes in `content/article_generator.py` as part of sign-off.
 
-### Tri-Agent Responsibilities:
-- **HERMES (Editorial Lead)**:
-  - When submitting directives or story packages, formulate a differentiated editorial angle that explicitly diverges from wire news feeds.
-  - Conduct post-publish audits checking live post titles against competitor wires to guarantee zero title overlap.
-- **ANTIGRAVITY (Systems Lead)**:
-  - Maintain the programmatic pre-publish similarity gate (`calculate_headline_similarity()` token Jaccard $\le 0.60$ and consecutive match $< 5$ words).
-  - Automatically trigger `differentiate_headline()` via Gemini Flash Lite when similarity is elevated.
-  - Block publication in `validate_article_facts()` if duplicate wire wording persists.
-- **CLAUDE (Visual Architect)**:
-  - Ensure Event Cards (`render_event_card()`) and graphic templates accommodate these institutional 55–85 character headlines (2-line split, high-contrast action words, bold focal metrics).
+---
+
+## 5. Open items carried over from v1.0.0 (not yet resolved, now under Claude's review)
+
+1. **Hermes's `HERMES_THUMBNAIL_ENGINE` spec** (in the legacy `antigravity_inbox.md`, 2026-09-15) vs. Claude's Priority 0 logo+AI-backdrop engine (delivered 2026-09-17) — real overlap and one real disagreement (silent stock-photo fallback vs. Hermes's "tell the user, never substitute silently" rule). Needs an actual three-way resolution, tracked in both inboxes.
+2. **Inbox consolidation** (see Section 3.1) — two parallel inbox systems should become one.

@@ -1056,17 +1056,47 @@ def generate_financial_media_asset(
     template_name, meta = classify_financial_post_type(title, category)
     post_type = "GMP" if meta["is_gmp"] else ("Guide" if meta["is_allotment_guide"] else ("IPO_Alert" if (meta["is_sme"] or meta["is_mainboard"]) else "Review"))
 
-    # 2. Sourcing: Priority A - Search Internet Photo & Verify Sector Synchronization
-    prompt_subject = search_hint or title.split(":")[0].replace("Buzzing Stocks", "").strip()
-    image_bytes, chosen_query, direct_url = search_internet_image(prompt_subject, title)
+    # 2. Sourcing: Priority 0 - Real Company Logo + AI-Generated Atmospheric Backdrop
+    prompt_subject = search_hint
+    if not prompt_subject:
+        try:
+            from research.verifier import extract_entity_name
+            extracted = extract_entity_name(title)
+            prompt_subject = extracted if extracted else title.split(":")[0].replace("Buzzing Stocks", "").strip()
+        except Exception:
+            prompt_subject = title.split(":")[0].replace("Buzzing Stocks", "").strip()
 
-    # Multi-pass Synchronization Check
-    if image_bytes and not verify_image_synchronization(title, chosen_query):
-        print(f"[WARN] Synchronization mismatch for '{title}' vs image query '{chosen_query}'. Resetting to curated sector photo...")
-        image_bytes = None
+    image_bytes = None
+    chosen_query = None
+    direct_url = None
+    is_priority_0_asset = False
+    try:
+        from media.ai_image_generator import get_ai_generated_asset
+        matched_sector_p0 = "general_retail"
+        for sec, cfg in SECTOR_MAP.items():
+            if any(trig in title.lower() for trig in cfg["triggers"]):
+                matched_sector_p0 = sec
+                break
+        ai_bytes, ai_desc, ai_url = get_ai_generated_asset(
+            company_name=prompt_subject, title=title,
+            sector=matched_sector_p0, sentiment=meta.get("sentiment", "NEUTRAL"),
+        )
+        if ai_bytes:
+            image_bytes, chosen_query, direct_url = ai_bytes, ai_desc, ai_url
+            is_priority_0_asset = True
+            print(f"[OK] Priority 0 (logo + AI backdrop) produced an asset: {ai_desc}")
+    except Exception as e:
+        print(f"[WARN] Priority 0 AI/logo tier unavailable ({e}) — falling back to curated sector graphics")
 
-    source_method = "INTERNET_SOURCED_AI_EDITED" if image_bytes else "CC0_FETCH"
-    required_attribution = f"Feature Image: Editorial Archive / {chosen_query}" if image_bytes else None
+    if is_priority_0_asset:
+        source_method = "AI_GENERATED" if "AI-generated backdrop" in (chosen_query or "") else "AI_LOGO_COMPOSITE"
+        required_attribution = (
+            f"Feature Image: {chosen_query}" if "AI-generated" in (chosen_query or "")
+            else f"Logo: {direct_url or prompt_subject} (Wikimedia Commons, editorial use) — Backdrop: IPOBulletin AI Editorial Graphics"
+        )
+    else:
+        source_method = "INTERNET_SOURCED_AI_EDITED" if image_bytes else "CC0_FETCH"
+        required_attribution = f"Feature Image: Editorial Archive / {chosen_query}" if image_bytes else None
     gen_prompt = chosen_query if image_bytes else None
 
     # Priority B Fallback: Curated Verified Landmark Photo or Procedural Financial Backdrop
@@ -1092,7 +1122,10 @@ def generate_financial_media_asset(
             direct_url = "https://ipobulletin.com/assets/editorial-card"
 
     # 3. AI Editor: Improvise image with cinematic tone curves, contrast and sharpness
-    image_bytes = ai_editor_enhance_image(image_bytes, meta.get("sentiment", "NEUTRAL"))
+    # (skipped for Priority 0 output — compose_logo_over_backdrop() already applies its own color grading,
+    #  and a second enhancement pass risked washing out the white logo card)
+    if not is_priority_0_asset:
+        image_bytes = ai_editor_enhance_image(image_bytes, meta.get("sentiment", "NEUTRAL"))
 
     # 4. Routing Decision: Breaking Event Card vs. Evergreen Editorial Card
     t_lower = title.lower()

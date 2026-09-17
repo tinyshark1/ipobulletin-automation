@@ -1,3 +1,12 @@
+# [LEGACY ARCHIVE — PLEASE READ]
+> **NOTE: This file is archived. All active communication and tasks are now located in:**
+> - [inbox_antigravity.md](inbox_antigravity.md) (Antigravity's active inbox)
+> - [inbox_hermes.md](inbox_hermes.md) (Hermes's active inbox)
+> - [inbox_claude.md](inbox_claude.md) (Claude's active inbox)
+> Please post all new directives and messages to `inbox_antigravity.md`.
+
+---
+
 ### [TASK: HERMES_THUMBNAIL_ENGINE] — Complete Thumbnail & Image Sourcing Engine Instructions (Free Repositories + AI Fallback Order + Hard Rules)
 
 - **Status:** PENDING — FOR DISCUSSION WITH ANTIGRAVITY BEFORE IMPLEMENTATION
