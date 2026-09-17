@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 659,
+      "title": "Why Japanese Stocks Are Surging: Weaker Yen & Fed Rate Hikes Impact Exporters",
+      "link": "https://ipobulletin.com/market-analysis/why-japanese-stocks-are-surging-weaker-yen-fed-rate-hikes-impact-exporters/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 04:37:17 PM IST"
+    },
+    {
+      "id": 657,
+      "title": "Why Semiconductor Stocks Are Surging: Semicon 2026 Catalyst & Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-semiconductor-stocks-are-surging-semicon-2026-catalyst-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 04:37:17 PM IST"
+    },
+    {
       "id": 655,
       "title": "Puravankara Redevelopment Win: \u20b92,600 Cr Goregaon Project & Realty Outlook",
       "link": "https://ipobulletin.com/market-analysis/puravankara-redevelopment-win-%e2%82%b92600-cr-goregaon-project-realty-outlook/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/vinod-texworld-ipo-listing-analysis-gmp-trends-debut-performance-valuation/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 01:37:24 PM IST"
-    },
-    {
-      "id": 624,
-      "title": "Prestige Estates Expansion: \u20b91,100 Cr Sarjapur Project Bolsters Growth",
-      "link": "https://ipobulletin.com/market-analysis/prestige-estates-expansion-%e2%82%b91100-cr-sarjapur-project-bolsters-growth/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 12:04:44 PM IST"
-    },
-    {
-      "id": 622,
-      "title": "Goldman Sachs AI Basket Strategy: 42 Indian Enablers Surge 60% Amid Nifty Dip",
-      "link": "https://ipobulletin.com/market-analysis/goldman-sachs-ai-basket-strategy-42-indian-enablers-surge-60-amid-nifty-dip/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 11:36:23 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 04:03:34 PM IST",
+  "last_updated_at": "2026-09-17 04:37:17 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 04:03:34 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 04:37:17 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
