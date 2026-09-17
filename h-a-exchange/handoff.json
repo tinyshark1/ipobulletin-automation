@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 642,
+      "title": "Hero Motors IPO Subscribed 3.36x: Retail Demand & GMP Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-subscribed-3-36x-retail-demand-gmp-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 02:38:06 PM IST"
+    },
+    {
+      "id": 640,
+      "title": "NSE IPO Subscribed 42% on Day 1: NIIs Lead Demand in \u20b922,569 Cr Issue",
+      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-subscribed-42-on-day-1-niis-lead-demand-in-%e2%82%b922569-cr-issue/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 02:38:06 PM IST"
+    },
+    {
       "id": 638,
       "title": "Coal India Board Appointment: Northern Coalfields Leadership Shift & Outlook",
       "link": "https://ipobulletin.com/market-analysis/coal-india-board-appointment-northern-coalfields-leadership-shift-outlook/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/listing-day-reviews/panchatv-bharat-debuts-listing-day-analysis-sme-issue-review/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 10:04:49 AM IST"
-    },
-    {
-      "id": 608,
-      "title": "Om Galaxy Debuts on BSE SME: QIB Demand vs Retail Apathy Analysis",
-      "link": "https://ipobulletin.com/listing-day-reviews/om-galaxy-debuts-on-bse-sme-qib-demand-vs-retail-apathy-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 10:04:49 AM IST"
-    },
-    {
-      "id": 605,
-      "title": "Maharaja & Speedex India Debuts at 16% Premium: Listing Analysis",
-      "link": "https://ipobulletin.com/listing-day-reviews/maharaja-speedex-india-debuts-at-16-premium-listing-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 10:04:49 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 02:04:17 PM IST",
+  "last_updated_at": "2026-09-17 02:38:06 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 02:04:17 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 02:38:06 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
