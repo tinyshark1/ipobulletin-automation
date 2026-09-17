@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 539,
+      "title": "SpectraA Technology IPO: Price Band \u20b9112\u2013\u20b9118, Issue Size & Valuation",
+      "link": "https://ipobulletin.com/ipo-news-analysis/spectraa-technology-ipo-price-band-%e2%82%b9112-%e2%82%b9118-issue-size-valuation/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 02:37:08 AM IST"
+    },
+    {
+      "id": 537,
+      "title": "Kheria Autocomp IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/kheria-autocomp-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 02:37:08 AM IST"
+    },
+    {
       "id": 535,
       "title": "Varmora Granito IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
       "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-opens-valuation-analysis-23-day-1-grey-market-signals-2/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-16 01:38:43 PM IST"
-    },
-    {
-      "id": 489,
-      "title": "Vinod Texworld Debuts: Listing Day Lessons & Valuation Multiple",
-      "link": "https://ipobulletin.com/listing-day-reviews/vinod-texworld-debuts-listing-day-lessons-valuation-multiple/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 01:07:19 PM IST"
-    },
-    {
-      "id": 487,
-      "title": "Kanohar Electricals Debuts at 8% Premium: Listing Day Analysis",
-      "link": "https://ipobulletin.com/listing-day-reviews/kanohar-electricals-debuts-at-8-premium-listing-day-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 01:07:19 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 01:36:06 AM IST",
+  "last_updated_at": "2026-09-17 02:37:08 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 01:36:06 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 02:37:08 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
