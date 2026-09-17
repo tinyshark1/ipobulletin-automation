@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 664,
+      "title": "Mutual Fund Allocation Strategy: AMC Behavior & Manager Style Checklist",
+      "link": "https://ipobulletin.com/market-analysis/mutual-fund-allocation-strategy-amc-behavior-manager-style-checklist/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 06:04:50 PM IST"
+    },
+    {
       "id": 661,
       "title": "Varmora Granito IPO: Price Band Set at \u20b9140\u2013\u20b9148, Issue Size & Valuation Analysis",
       "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-price-band-set-at-%e2%82%b9140-%e2%82%b9148-issue-size-valuation-analysis/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/liqvd-digital-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 01:37:24 PM IST"
-    },
-    {
-      "id": 629,
-      "title": "Why Voltas and BSE 200 Stocks Are Sliding: 52-Week Low Triggers Anal",
-      "link": "https://ipobulletin.com/market-analysis/why-voltas-and-bse-200-stocks-are-sliding-52-week-low-triggers-anal/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 01:37:24 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 05:03:12 PM IST",
+  "last_updated_at": "2026-09-17 06:04:50 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 05:03:12 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 06:04:50 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
