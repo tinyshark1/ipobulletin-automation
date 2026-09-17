@@ -1,6 +1,8 @@
 # Environment & Secrets (NEVER COMMIT)
 .env
 backup env/
+*service_account*.json
+data/*service_account*.json
 
 # Python Cache
 __pycache__/

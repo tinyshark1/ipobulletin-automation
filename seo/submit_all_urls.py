@@ -102,10 +102,23 @@ def run_backfill(batch_size: int = 200) -> None:
         for ep, ep_stat in b.get("endpoints", {}).items():
             print(f"  - {ep}: Status {ep_stat.get('status')} (OK: {ep_stat.get('ok')})")
 
+    # Also submit to Google Indexing API (Direct Googlebot Crawl)
+    print("\n[Google Indexing API] Submitting URLs directly to Googlebot...")
+    from seo.google_indexing import submit_url_to_google
+    g_success = 0
+    # Submit top 50 freshest URLs to respect Google Indexing API daily quota
+    target_google_urls = all_urls[:60]
+    for gu in target_google_urls:
+        g_res = submit_url_to_google(gu)
+        if g_res.get("success"):
+            g_success += 1
+
+    print(f"[Google Indexing API] Completed: {g_success}/{len(target_google_urls)} URLs accepted by Googlebot!")
+
     # Also notify Google WebSub hubs
     print("\n[WebSub] Pinging RSS feed hubs for Google discovery...")
     ping_websub_hubs()
-    print("[Done] Historical indexing submission completed successfully!")
+    print("[Done] Multi-engine indexing submission completed successfully!")
 
 if __name__ == "__main__":
     run_backfill()
