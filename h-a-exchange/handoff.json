@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 646,
+      "title": "Jindal Supreme IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/jindal-supreme-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 03:04:47 PM IST"
+    },
+    {
+      "id": 644,
+      "title": "OpenAI Funding Round: $1.2T Valuation Target & IPO Timeline Shift",
+      "link": "https://ipobulletin.com/ipo-news-analysis/openai-funding-round-1-2t-valuation-target-ipo-timeline-shift/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 03:04:47 PM IST"
+    },
+    {
       "id": 642,
       "title": "Hero Motors IPO Subscribed 3.36x: Retail Demand & GMP Outlook",
       "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-subscribed-3-36x-retail-demand-gmp-outlook/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/cas-chaos-on-dalal-street-why-closing-auction-swings-impacting-sensex/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 10:37:15 AM IST"
-    },
-    {
-      "id": 612,
-      "title": "Emami Share Buyback: \u20b9282 Crore Repurchase Plan at \u20b9475 Offers 29% Premium",
-      "link": "https://ipobulletin.com/market-analysis/emami-share-buyback-%e2%82%b9282-crore-repurchase-plan-at-%e2%82%b9475-offers-29-premium/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 10:37:15 AM IST"
-    },
-    {
-      "id": 610,
-      "title": "Panchatv Bharat Debuts: Listing Day Analysis & SME Issue Review",
-      "link": "https://ipobulletin.com/listing-day-reviews/panchatv-bharat-debuts-listing-day-analysis-sme-issue-review/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 10:04:49 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 02:38:06 PM IST",
+  "last_updated_at": "2026-09-17 03:04:47 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 02:38:06 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 03:04:47 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
