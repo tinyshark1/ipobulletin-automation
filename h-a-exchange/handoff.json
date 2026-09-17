@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 535,
+      "title": "Varmora Granito IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 01:36:06 AM IST"
+    },
+    {
       "id": 533,
       "title": "Why Indian Equities Are Surging: Market Resurgence & Key Stock Catalysts",
       "link": "https://ipobulletin.com/market-analysis/why-indian-equities-are-surging-market-resurgence-key-stock-catalysts/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/listing-day-reviews/kanohar-electricals-debuts-at-8-premium-listing-day-analysis/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-16 01:07:19 PM IST"
-    },
-    {
-      "id": 485,
-      "title": "Infrax Renewable Debuts on BSE: Listing Day Analysis & Subscription Data",
-      "link": "https://ipobulletin.com/listing-day-reviews/infrax-renewable-debuts-on-bse-listing-day-analysis-subscription-data/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 12:42:55 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 01:04:28 AM IST",
+  "last_updated_at": "2026-09-17 01:36:06 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 01:04:28 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 01:36:06 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
