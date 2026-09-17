@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 610,
+      "title": "Panchatv Bharat Debuts: Listing Day Analysis & SME Issue Review",
+      "link": "https://ipobulletin.com/listing-day-reviews/panchatv-bharat-debuts-listing-day-analysis-sme-issue-review/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 10:04:49 AM IST"
+    },
+    {
+      "id": 608,
+      "title": "Om Galaxy Debuts on BSE SME: QIB Demand vs Retail Apathy Analysis",
+      "link": "https://ipobulletin.com/listing-day-reviews/om-galaxy-debuts-on-bse-sme-qib-demand-vs-retail-apathy-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 10:04:49 AM IST"
+    },
+    {
+      "id": 605,
+      "title": "Maharaja & Speedex India Debuts at 16% Premium: Listing Analysis",
+      "link": "https://ipobulletin.com/listing-day-reviews/maharaja-speedex-india-debuts-at-16-premium-listing-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 10:04:49 AM IST"
+    },
+    {
       "id": 603,
       "title": "Axis Bank ESOP Allotment: Capital Expansion & What It Means for Shareholders",
       "link": "https://ipobulletin.com/market-analysis/axis-bank-esop-allotment-capital-expansion-what-it-means-for-shareholders/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/himalaya-nutravedics-ipo-price-band-%e2%82%b9100-%e2%82%b9106-issue-size-analysis/",
       "environment": "localhost (pc)",
       "time": "2026-09-17 12:14:11 PM IST"
-    },
-    {
-      "id": 579,
-      "title": "GMR Airports Strategy: JM Financial Target Signals 24% Upside Potential",
-      "link": "https://ipobulletin.com/market-analysis/gmr-airports-strategy-jm-financial-target-signals-24-upside-potential/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-17 12:14:11 PM IST"
-    },
-    {
-      "id": 577,
-      "title": "Juniper Hotels Strategic Expansion: \u20b9248 Crore Novotel Imagicaa Deal Analysis",
-      "link": "https://ipobulletin.com/market-analysis/juniper-hotels-strategic-expansion-%e2%82%b9248-crore-novotel-imagicaa-deal-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 06:42:36 AM IST"
-    },
-    {
-      "id": 575,
-      "title": "ISSPL IPO: DRHP Filed for BSE SME Debut, Greenfield Expansion & Testing Labs",
-      "link": "https://ipobulletin.com/ipo-news-analysis/isspl-ipo-drhp-filed-for-bse-sme-debut-greenfield-expansion-testing-labs/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 06:42:36 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 09:04:43 AM IST",
+  "last_updated_at": "2026-09-17 10:04:49 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 09:04:43 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 10:04:49 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
