@@ -108,6 +108,9 @@ COMMON_NSE_TICKERS: Dict[str, str] = {
     "balkrishna": "BALKRISIND.NS",
     "mrf": "MRF.NS",
     "apollo tyres": "APOLLOTYRE.NS",
+    "hyundai motor india": "HYUNDAI.NS",
+    "hyundai motor": "HYUNDAI.NS",
+    "hyundai": "HYUNDAI.NS",
 
     # Pharma & Chemicals
     "sun pharma": "SUNPHARMA.NS",

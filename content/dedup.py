@@ -38,7 +38,18 @@ STOPWORDS: Set[str] = {
     'overhauls', 'overhaul', 'refinancing', 'ncd', 'ecb', 'acquisition', 'merger', 'catalyst',
     'catalysts', 'signals', 'signal', 'triggers', 'trigger', 'surge', 'plunge', 'slump', 'rally',
     'tumble', 'crash', 'trade', 'trading', 'session', 'sessions', 'intraday', 'guidance',
-    'estimates', 'view', 'analyst', 'brokerage', 'reasons', 'reason', 'behind'
+    'estimates', 'view', 'analyst', 'brokerage', 'reasons', 'reason', 'behind',
+    'where', 'stand', 'stands', 'now', 'do', 'does', 'post', 'check', 'checks', 'look', 'looks',
+    'ahead', 'review', 'reviews', 'preview', 'previews', 'road', 'path', 'focus', 'active',
+    'inside', 'soars', 'soar', 'jumps', 'jump', 'falls', 'fall', 'slips', 'slip'
+}
+
+GENERIC_COMPANY_WORDS: Set[str] = {
+    'india', 'bharat', 'limited', 'ltd', 'pvt', 'private', 'public', 'corp', 'corporation',
+    'co', 'company', 'companies', 'holdings', 'holding', 'group', 'industries', 'industry',
+    'enterprises', 'enterprise', 'services', 'solutions', 'systems', 'technologies', 'tech',
+    'international', 'global', 'ventures', 'capital', 'finance', 'financial', 'motors',
+    'energy', 'power', 'green', 'infra', 'infrastructure', 'logistics', 'properties', 'realty'
 }
 
 def init_db():
@@ -125,7 +136,7 @@ def extract_entity_from_title(title: str) -> str:
     return res
 
 def is_entity_match(entity_a: str, entity_b: str) -> bool:
-    """Checks if two entity names refer to the same company."""
+    """Checks if two entity names refer to the same company without false positives on generic company terms."""
     if not entity_a or not entity_b:
         return False
     a = re.sub(r'[^\w\s]', '', entity_a.lower()).strip()
@@ -134,11 +145,15 @@ def is_entity_match(entity_a: str, entity_b: str) -> bool:
         return False
     if a == b:
         return True
-    if len(a) >= 3 and len(b) >= 3 and (a in b or b in a):
-        return True
-    words_a = set(w for w in a.split() if w not in STOPWORDS and len(w) >= 2)
-    words_b = set(w for w in b.split() if w not in STOPWORDS and len(w) >= 2)
-    return bool(words_a and words_b and words_a.intersection(words_b))
+
+    # Extract distinct brand tokens (excluding stopwords and generic corporate suffixes)
+    distinct_a = set(w for w in a.split() if w not in STOPWORDS and w not in GENERIC_COMPANY_WORDS and len(w) >= 3)
+    distinct_b = set(w for w in b.split() if w not in STOPWORDS and w not in GENERIC_COMPANY_WORDS and len(w) >= 3)
+
+    if distinct_a and distinct_b:
+        return bool(distinct_a.intersection(distinct_b))
+
+    return False
 
 def is_duplicate(url: str, title: str, entity: Optional[str] = None) -> bool:
     """Checks whether the URL, title, or company subject has already been published."""

@@ -203,13 +203,21 @@ def verify_and_ground_topic(item: Dict[str, Any], current_date: Optional[datetim
         }
         return True, "Verified via Hermes 7+ Source Institutional Package", dossier
 
-    print(f"[VERIFY] Investigating entity: '{entity}' from '{raw_title[:60]}'...")
+    # Determine story domain: IPO vs Listed Equity / Market Analysis
+    is_ipo = any(k in combined_check for k in ["ipo", "drhp", "rhp", "grey market", "gmp", "allotment", "bidding", "subscription", "price band", "public issue", "sme ipo", "mainboard ipo"])
+    story_type = "IPO" if is_ipo else "Market Equity"
+    print(f"[VERIFY] Investigating entity: '{entity}' (Type: {story_type}) from '{raw_title[:60]}'...")
 
     # 1. Google News RSS for recency and primary media coverage
-    news_query = f'"{entity}" IPO dates price band Livemint OR Chittorgarh OR Moneycontrol'
+    if is_ipo:
+        news_query = f'"{entity}" IPO Livemint OR Chittorgarh OR Moneycontrol OR "Economic Times"'
+        fallback_query = f'"{entity}" IPO Chittorgarh'
+    else:
+        news_query = f'"{entity}" shares OR stock Livemint OR Moneycontrol OR "Economic Times" OR BusinessToday'
+        fallback_query = f'"{entity}" share price Moneycontrol'
+
     news_items = fetch_google_news_intelligence(news_query, max_items=8)
     if not news_items:
-        fallback_query = f'"{entity}" IPO Chittorgarh'
         news_items = fetch_google_news_intelligence(fallback_query, max_items=8)
 
     if not news_items:
@@ -220,11 +228,15 @@ def verify_and_ground_topic(item: Dict[str, Any], current_date: Optional[datetim
     if valid_dates:
         latest_date = max(valid_dates)
         age_days = (current_date.date() - latest_date.date()).days
-        if age_days > 21:
-            return False, f"STALE/HISTORICAL: Latest coverage was {age_days} days ago ({latest_date.strftime('%b %d, %Y')}). Already listed or closed. Refusing fake upcoming generation.", {}
+        max_allowed_age = 21 if is_ipo else 7
+        if age_days > max_allowed_age:
+            return False, f"STALE/HISTORICAL: Latest coverage was {age_days} days ago ({latest_date.strftime('%b %d, %Y')}).", {}
 
-    # 3. DuckDuckGo Search for detailed parameters (price band, lot size, dates, registrar)
-    ddg_query = f'"{entity}" IPO price band Chittorgarh dates lot size'
+    # 3. DuckDuckGo Search for detailed parameters
+    if is_ipo:
+        ddg_query = f'"{entity}" IPO price band Chittorgarh dates lot size'
+    else:
+        ddg_query = f'"{entity}" shares business order results financial analysis Livemint Moneycontrol'
     ddg_snippets = fetch_ddg_intelligence(ddg_query, max_items=5)
 
     # 4. Synthesize verified dossier
