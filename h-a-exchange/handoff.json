@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 619,
+      "title": "Veegaland Developers IPO: Subscription Analysis, Anchor Book & Key Risks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/veegaland-developers-ipo-subscription-analysis-anchor-book-key-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 11:03:55 AM IST"
+    },
+    {
+      "id": 617,
+      "title": "SS Retail IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals-2/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 11:03:55 AM IST"
+    },
+    {
       "id": 615,
       "title": "CAS Chaos on Dalal Street: Why Closing Auction Swings Impacting Sensex",
       "link": "https://ipobulletin.com/market-analysis/cas-chaos-on-dalal-street-why-closing-auction-swings-impacting-sensex/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/listing-day-reviews/pranav-constructions-debuts-at-33-premium-listing-analysis-circuit/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 08:05:08 AM IST"
-    },
-    {
-      "id": 587,
-      "title": "Mukul Agrawal Portfolio: Top Holdings Review & Net Worth Metrics",
-      "link": "https://ipobulletin.com/market-analysis/mukul-agrawal-portfolio-top-holdings-review-net-worth-metrics/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 07:37:46 AM IST"
-    },
-    {
-      "id": 585,
-      "title": "ETMarkets Smart Talk: Amar K Ambani on Midcap Risks & US Rate Shocks",
-      "link": "https://ipobulletin.com/market-analysis/etmarkets-smart-talk-amar-k-ambani-on-midcap-risks-us-rate-shocks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 07:37:46 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 10:37:15 AM IST",
+  "last_updated_at": "2026-09-17 11:03:55 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 10:37:15 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 11:03:55 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
