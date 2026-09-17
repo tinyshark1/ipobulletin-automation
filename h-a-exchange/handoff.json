@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 631,
+      "title": "Liqvd Digital IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/liqvd-digital-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 01:37:24 PM IST"
+    },
+    {
+      "id": 629,
+      "title": "Why Voltas and BSE 200 Stocks Are Sliding: 52-Week Low Triggers Anal",
+      "link": "https://ipobulletin.com/market-analysis/why-voltas-and-bse-200-stocks-are-sliding-52-week-low-triggers-anal/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 01:37:24 PM IST"
+    },
+    {
+      "id": 626,
+      "title": "Vinod Texworld IPO Listing Analysis: GMP Trends, Debut Performance & Valuation",
+      "link": "https://ipobulletin.com/ipo-news-analysis/vinod-texworld-ipo-listing-analysis-gmp-trends-debut-performance-valuation/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 01:37:24 PM IST"
+    },
+    {
       "id": 624,
       "title": "Prestige Estates Expansion: \u20b91,100 Cr Sarjapur Project Bolsters Growth",
       "link": "https://ipobulletin.com/market-analysis/prestige-estates-expansion-%e2%82%b91100-cr-sarjapur-project-bolsters-growth/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/sonaselection-india-ipo-valuation-analysis-sector-peer-benchmarks/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 09:04:43 AM IST"
-    },
-    {
-      "id": 597,
-      "title": "Century Business Media IPO: Valuation Analysis & Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/century-business-media-ipo-valuation-analysis-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 08:37:38 AM IST"
-    },
-    {
-      "id": 595,
-      "title": "Injecto Polymers IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/injecto-polymers-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals-2/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 08:37:38 AM IST"
-    },
-    {
-      "id": 593,
-      "title": "Why HCL Technologies Is Launching HCLTech Pulse: Financial Impact & Strategy",
-      "link": "https://ipobulletin.com/market-analysis/why-hcl-technologies-is-launching-hcltech-pulse-financial-impact-strategy/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 08:05:08 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 12:04:44 PM IST",
+  "last_updated_at": "2026-09-17 01:37:24 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 12:04:44 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 01:37:24 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
