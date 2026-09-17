@@ -41,9 +41,10 @@ import os
 import re
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import Optional, Tuple
 
-from PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageOps
 
 from media.featured_image import SECTOR_MAP, USER_AGENT
 
@@ -298,56 +299,187 @@ def generate_ai_atmospheric_backdrop(sector: str, sentiment: str = "NEUTRAL") ->
 
 
 # ==============================================================================
-# Compositing: logo over AI backdrop (or over the existing procedural canvas)
+# Topic Detection & Brand Card Typography Engine
 # ==============================================================================
 
-def compose_logo_over_backdrop(logo_bytes: bytes, backdrop_bytes: bytes) -> bytes:
+def detect_topic_identity(title: str, company_name: str, sector: str) -> Tuple[str, str, str, Tuple[int, int, int]]:
     """
-    Places a real company logo, centered and legibly sized, over a blurred/
-    darkened backdrop — a look closer to what Groww and Moneycontrol actually
-    ship (brand mark as the dominant, unambiguous identity signal) than a
-    random stock photo can ever be, because the logo is either correct or
-    it's absent — there's no in-between "plausible but wrong."
+    Extracts the core financial entity or topic, category pill, analytical subtitle,
+    and sector accent color (RGB) for clean institutional card rendering.
     """
-    backdrop = Image.open(io.BytesIO(backdrop_bytes)).convert("RGB")
-    backdrop = ImageOps.fit(backdrop, (TARGET_W, TARGET_H), Image.LANCZOS)
-    backdrop = backdrop.filter(ImageFilter.GaussianBlur(radius=6))
-    backdrop = ImageEnhance.Brightness(backdrop).enhance(0.55)
-    backdrop = ImageEnhance.Contrast(backdrop).enhance(1.05)
+    t_lower = title.lower()
 
-    # Soft dark scrim so the logo reads cleanly regardless of backdrop tone.
-    scrim = Image.new("RGBA", (TARGET_W, TARGET_H), (10, 14, 26, 90))
-    backdrop = Image.alpha_composite(backdrop.convert("RGBA"), scrim)
+    # 1. Mutual Funds & Wealth Strategy
+    if any(k in t_lower for k in ["mutual fund", "amc", "sip", "nav", "portfolio allocation", "etf", "wealth management"]):
+        return ("MUTUAL FUNDS", "MARKET ANALYSIS", "RESEARCH & ASSET ALLOCATION", (16, 185, 129))
 
-    logo = Image.open(io.BytesIO(logo_bytes)).convert("RGBA")
-    max_logo_w, max_logo_h = int(TARGET_W * 0.40), int(TARGET_H * 0.28)
-    ratio = min(max_logo_w / logo.width, max_logo_h / logo.height, 3.0)
-    logo = logo.resize((max(1, int(logo.width * ratio)), max(1, int(logo.height * ratio))), Image.LANCZOS)
+    # 2. Global Markets, Currencies & Forex
+    if any(k in t_lower for k in ["japanese stocks", "nikkei", "wall street", "dow jones", "nasdaq", "yen", "dollar", "fed rate", "global market"]):
+        return ("GLOBAL MARKETS", "MACRO ANALYSIS", "CURRENCY & MONETARY POLICY", (56, 189, 248))
 
-    # White backing card behind the logo — most brand marks assume a light
-    # ground and will look muddy or invisible directly on a dark photo.
-    pad = 28
-    card_w, card_h = logo.width + pad * 2, logo.height + pad * 2
-    card = Image.new("RGBA", (card_w, card_h), (255, 255, 255, 245))
+    # 3. Dalal Street & Major Indices
+    if any(k in t_lower for k in ["nifty", "sensex", "bank nifty", "dalal street", "gift nifty", "closing bell", "market today"]):
+        return ("DALAL STREET", "INDIAN INDICES", "BENCHMARKS & INSTITUTIONAL FLOWS", (14, 165, 233))
+
+    # 4. Commodities, Bullion & Energy
+    if any(k in t_lower for k in ["gold", "silver", "crude oil", "brent", "commodity", "bullion"]):
+        return ("COMMODITIES", "COMMODITY WATCH", "CRUDE & PRECIOUS METALS", (234, 179, 8))
+
+    # 5. Corporate Entity / IPO Wordmark
+    c_clean = company_name.strip()
+    if not c_clean or len(c_clean) < 3 or c_clean.lower() in ["stock market", "ipo news", "market analysis", "buzzing stocks"]:
+        c_clean = title.split(":")[0].strip()
+        c_clean = re.sub(
+            r"\b(ipo|ofs|fpo|ltd|limited|shares?|stock|review|preview|analysis|update|demerger|merger|debut)\b",
+            "", c_clean, flags=re.I
+        ).strip()
+
+    is_sme = "sme" in t_lower or "emerge" in t_lower
+    is_ipo = "ipo" in t_lower or "ofs" in t_lower or "issue" in t_lower
+    pill = "SME PLATFORM" if is_sme else ("MAINBOARD IPO" if is_ipo else "EQUITY RESEARCH")
+    sub = "VALUATIONS & FINANCIAL METRICS" if is_ipo else "BALANCE SHEET & PERFORMANCE"
+    accent = (244, 63, 94) if is_sme else ((245, 158, 11) if is_ipo else (99, 102, 241))
+    return (c_clean.upper()[:26], pill, sub, accent)
+
+
+# ==============================================================================
+# Compositing: Brand Identity Card (Logo / Wordmark) over Atmospheric Backdrop
+# ==============================================================================
+
+def compose_identity_card(
+    title: str,
+    company_name: str,
+    sector: str,
+    logo_bytes: Optional[bytes] = None,
+    backdrop_bytes: Optional[bytes] = None,
+    sentiment: str = "NEUTRAL",
+) -> bytes:
+    """
+    Renders a finished, high-contrast institutional Brand Identity Card
+    (Groww/Moneycontrol standard). Places either the official company logo
+    or a sharp typography wordmark on a crisp rounded white card with drop shadow
+    over a blurred, darkened financial backdrop.
+    """
+    main_title, pill_text, sub_text, accent_color = detect_topic_identity(title, company_name, sector)
+
+    # 1. Base Dark Luxury Gradient or Blurred AI Backdrop
+    if backdrop_bytes:
+        try:
+            im = Image.open(io.BytesIO(backdrop_bytes)).convert("RGB")
+            im = ImageOps.fit(im, (TARGET_W, TARGET_H), Image.LANCZOS)
+            im = im.filter(ImageFilter.GaussianBlur(radius=8))
+            im = ImageEnhance.Brightness(im).enhance(0.40)
+            im = ImageEnhance.Contrast(im).enhance(1.10)
+        except Exception:
+            im = Image.new("RGB", (TARGET_W, TARGET_H), (10, 15, 29))
+    else:
+        im = Image.new("RGB", (TARGET_W, TARGET_H), (10, 15, 29))
+
+    # Add subtle radial depth glow
+    draw = ImageDraw.Draw(im)
+    center_x, center_y = TARGET_W // 2, TARGET_H // 2
+    for r in range(450, 0, -5):
+        alpha = int(24 * (1 - r / 450))
+        glow_color = (int(accent_color[0] * 0.12), int(accent_color[1] * 0.20), int(accent_color[2] * 0.30))
+        draw.ellipse([center_x - r * 1.6, center_y - r, center_x + r * 1.6, center_y + r], fill=glow_color)
+
+    # 2. Rounded White Card
+    card_w = 660
+    card_h = 300
+    card_x = (TARGET_W - card_w) // 2
+    card_y = (TARGET_H - card_h) // 2 - 10
+
+    # Card Soft Shadow
+    shadow = Image.new("RGBA", (TARGET_W, TARGET_H), (0, 0, 0, 0))
+    sdraw = ImageDraw.Draw(shadow)
+    for i in range(14, 0, -1):
+        salpha = int(14 * (1 - i / 14))
+        sdraw.rounded_rectangle([card_x - i * 2, card_y - i + 12, card_x + card_w + i * 2, card_y + card_h + i * 2 + 12], radius=26, fill=(0, 0, 0, salpha))
+    im = Image.alpha_composite(im.convert("RGBA"), shadow).convert("RGB")
+
+    card = Image.new("RGBA", (card_w, card_h), (255, 255, 255, 252))
     card_mask = Image.new("L", (card_w, card_h), 0)
-    ImageDraw.Draw(card_mask).rounded_rectangle([0, 0, card_w, card_h], radius=16, fill=255)
+    ImageDraw.Draw(card_mask).rounded_rectangle([0, 0, card_w, card_h], radius=24, fill=255)
     card.putalpha(card_mask)
 
-    card_x = (TARGET_W - card_w) // 2
-    # Upper-half positioning: center card cleanly in the 0..330 region
-    # leaving the 340..630 region clear for editorial badges, datelines, and headlines
-    card_y = max(28, (330 - card_h) // 2)
-    backdrop.alpha_composite(card, (card_x, card_y))
-    backdrop.alpha_composite(logo, (card_x + pad, card_y + pad))
+    cdraw = ImageDraw.Draw(card)
+    # Accent top border on card
+    cdraw.rounded_rectangle([0, 0, card_w, 6], radius=3, fill=accent_color + (255,))
+
+    # Fonts
+    from media.featured_image import ASSETS_DIR
+    fonts_dir = ASSETS_DIR / "fonts"
+    def _font(size: int, bold: bool = True):
+        cands = (
+            [fonts_dir / "segoeuib.ttf", fonts_dir / "arialbd.ttf", Path("C:/Windows/Fonts/segoeuib.ttf"), Path("C:/Windows/Fonts/arialbd.ttf")]
+            if bold else
+            [fonts_dir / "segoeui.ttf", fonts_dir / "arial.ttf", Path("C:/Windows/Fonts/segoeui.ttf"), Path("C:/Windows/Fonts/arial.ttf")]
+        )
+        for p in cands:
+            if p.exists():
+                try:
+                    return ImageFont.truetype(str(p), size)
+                except Exception:
+                    pass
+        return ImageFont.load_default()
+
+    font_main = _font(38, bold=True)
+    font_sub = _font(17, bold=False)
+    font_pill = _font(14, bold=True)
+    font_wm = _font(15, bold=True)
+
+    has_valid_logo = False
+    if logo_bytes:
+        try:
+            logo_img = Image.open(io.BytesIO(logo_bytes)).convert("RGBA")
+            max_lw, max_lh = int(card_w * 0.75), int(card_h * 0.70)
+            ratio = min(max_lw / logo_img.width, max_lh / logo_img.height, 2.5)
+            lw, lh = max(1, int(logo_img.width * ratio)), max(1, int(logo_img.height * ratio))
+            resized_logo = logo_img.resize((lw, lh), Image.LANCZOS)
+            card.alpha_composite(resized_logo, ((card_w - lw) // 2, (card_h - lh) // 2))
+            has_valid_logo = True
+        except Exception as e:
+            print(f"[AI_IMAGE] Failed placing logo on card: {e}")
+            has_valid_logo = False
+
+    if not has_valid_logo:
+        # Category Pill
+        pill_w = len(pill_text) * 11 + 36
+        px1 = (card_w - pill_w) // 2
+        cdraw.rounded_rectangle([px1, 44, px1 + pill_w, 76], radius=16, fill=(241, 245, 249, 255))
+        cdraw.text((card_w // 2, 60), pill_text, fill=(71, 85, 105), font=font_pill, anchor="mm")
+
+        # Main Title (auto-scale if long)
+        if len(main_title) > 18:
+            font_main = _font(30, bold=True)
+        cdraw.text((card_w // 2, 148), main_title, fill=(15, 23, 42), font=font_main, anchor="mm")
+
+        # Subtitle rule & text
+        cdraw.line([(card_w // 2 - 50, 206), (card_w // 2 + 50, 206)], fill=accent_color + (255,), width=3)
+        cdraw.text((card_w // 2, 238), sub_text, fill=(100, 116, 139), font=font_sub, anchor="mm")
+
+    # Composite card onto canvas
+    im_rgba = im.convert("RGBA")
+    im_rgba.alpha_composite(card, (card_x, card_y))
+
+    # Top Brand Stripe
+    idraw = ImageDraw.Draw(im_rgba)
+    idraw.rectangle([0, 0, TARGET_W, 6], fill=accent_color + (255,))
+
+    # Watermark at bottom
+    idraw.text((TARGET_W // 2, TARGET_H - 35), "I P O B U L L E T I N . C O M", fill=(148, 163, 184, 190), font=font_wm, anchor="mm")
 
     buf = io.BytesIO()
-    backdrop.convert("RGB").save(buf, format="JPEG", quality=95)
+    im_rgba.convert("RGB").save(buf, format="JPEG", quality=95)
     return buf.getvalue()
 
 
+# Backward compatibility alias
+compose_logo_over_backdrop = compose_identity_card
+
+
 # ==============================================================================
-# Main entry point — mirrors search_internet_image()'s return shape so it's a
-# drop-in first tier in generate_financial_media_asset().
+# Main entry point — returns complete finished identity asset
 # ==============================================================================
 
 def get_ai_generated_asset(
@@ -357,37 +489,33 @@ def get_ai_generated_asset(
     sentiment: str = "NEUTRAL",
 ) -> Tuple[Optional[bytes], str, Optional[str]]:
     """
-    Returns (image_bytes, description, source_url_or_label) — same shape as
-    `search_internet_image()` — or (None, "", None) if every tier failed,
-    in which case the caller should fall through to the existing
-    Wikimedia-photo-search / curated-CC0 / procedural chain unchanged.
+    Returns (image_bytes, description, source_url_or_label).
+    Always delivers a complete, finished Brand Identity Card (Logo or Wordmark)
+    over an atmospheric fintech backdrop.
     """
     logo_result = fetch_company_logo(company_name)
     backdrop_bytes, backdrop_source = generate_ai_atmospheric_backdrop(sector, sentiment)
 
-    if logo_result and backdrop_bytes:
-        logo_bytes, logo_url = logo_result
-        try:
-            composed = compose_logo_over_backdrop(logo_bytes, backdrop_bytes)
-            return composed, f"Logo: {company_name} (Wikimedia Commons) on AI backdrop", logo_url
-        except Exception as e:
-            print(f"[AI_IMAGE] Compositing failed, falling back to backdrop only: {e}")
+    logo_bytes = logo_result[0] if logo_result else None
+    logo_url = logo_result[1] if logo_result else None
+
+    try:
+        composed = compose_identity_card(
+            title=title,
+            company_name=company_name,
+            sector=sector,
+            logo_bytes=logo_bytes,
+            backdrop_bytes=backdrop_bytes,
+            sentiment=sentiment,
+        )
+        if logo_bytes:
+            desc = f"Logo: {company_name} (Wikimedia Commons) on AI backdrop"
+        else:
+            desc = f"Brand Identity Card: {title[:40]} ({backdrop_source})"
+        return composed, desc, logo_url
+    except Exception as e:
+        print(f"[AI_IMAGE] Identity card rendering failed: {e}")
+        if backdrop_bytes:
             return backdrop_bytes, f"AI-generated backdrop ({backdrop_source})", None
+        return None, "", None
 
-    if logo_result:
-        # Logo but no AI backdrop available — composite over a flat brand-navy
-        # card instead of leaving the logo un-set-off on nothing.
-        logo_bytes, logo_url = logo_result
-        flat = Image.new("RGB", (TARGET_W, TARGET_H), (15, 23, 42))
-        buf = io.BytesIO()
-        flat.save(buf, format="JPEG", quality=95)
-        try:
-            composed = compose_logo_over_backdrop(logo_bytes, buf.getvalue())
-            return composed, f"Logo: {company_name} (Wikimedia Commons)", logo_url
-        except Exception as e:
-            print(f"[AI_IMAGE] Compositing failed: {e}")
-
-    if backdrop_bytes:
-        return backdrop_bytes, f"AI-generated backdrop ({backdrop_source})", None
-
-    return None, "", None

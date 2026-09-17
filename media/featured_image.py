@@ -1165,7 +1165,16 @@ def generate_financial_media_asset(
         focal_metric = "OFS WINDOW"
         focal_metric_label = "GOVERNMENT STAKE SALE"
 
-    if event_type and focal_metric:
+    if is_priority_0_asset:
+        # Priority 0 produces the complete, high-impact brand identity asset (Groww/Moneycontrol standard).
+        # We do NOT slap a redundant, clipped headline across the image because the WordPress theme
+        # already displays the article title, category, and date right beside the thumbnail.
+        out_file = output_path or (ASSETS_DIR / f"{slug}.jpg")
+        with open(out_file, "wb") as f:
+            f.write(image_bytes)
+        saved_path = out_file
+        template_name = "Brand_Identity_Card_v2"
+    elif event_type and focal_metric:
         saved_path = render_event_card(
             base_image_bytes=image_bytes,
             title=title,
