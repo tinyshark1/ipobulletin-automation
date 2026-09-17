@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 581,
+      "title": "Himalaya Nutravedics IPO: Price Band \u20b9100\u2013\u20b9106, Issue Size & Analysis",
+      "link": "https://ipobulletin.com/ipo-news-analysis/himalaya-nutravedics-ipo-price-band-%e2%82%b9100-%e2%82%b9106-issue-size-analysis/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-17 12:14:11 PM IST"
+    },
+    {
+      "id": 579,
+      "title": "GMR Airports Strategy: JM Financial Target Signals 24% Upside Potential",
+      "link": "https://ipobulletin.com/market-analysis/gmr-airports-strategy-jm-financial-target-signals-24-upside-potential/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-17 12:14:11 PM IST"
+    },
+    {
       "id": 577,
       "title": "Juniper Hotels Strategic Expansion: \u20b9248 Crore Novotel Imagicaa Deal Analysis",
       "link": "https://ipobulletin.com/market-analysis/juniper-hotels-strategic-expansion-%e2%82%b9248-crore-novotel-imagicaa-deal-analysis/",
@@ -101,26 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/hyundai-motor-india-ipo-valuation-analysis-peer-benchmarks-reviewed/",
       "environment": "localhost (pc)",
       "time": "2026-09-17 09:17:33 AM IST"
-    },
-    {
-      "id": 541,
-      "title": "Hyundai Motor India",
-      "link": "https://ipobulletin.com/market-analysis/hyundai-motor-india-ipo-valuation-analysis-peer-benchmarks-reviewed/",
-      "time": "2026-09-17 09:16:49 AM IST"
-    },
-    {
-      "id": 539,
-      "title": "SpectraA Technology IPO: Price Band \u20b9112\u2013\u20b9118, Issue Size & Valuation",
-      "link": "https://ipobulletin.com/ipo-news-analysis/spectraa-technology-ipo-price-band-%e2%82%b9112-%e2%82%b9118-issue-size-valuation/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 02:37:08 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 06:42:36 AM IST",
+  "last_updated_at": "2026-09-17 12:14:11 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 06:42:36 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-17 12:14:11 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
