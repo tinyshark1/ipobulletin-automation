@@ -54,10 +54,12 @@ def publish_single(target_topic: str = None):
     selected_item = None
     if target_topic:
         print(f"\n[2/4] Targeting on-demand topic: '{target_topic}'")
+        is_ipo_req = "ipo" in target_topic.lower()
+        clean_company = re.sub(r"\bIPO\b", "", target_topic, flags=re.IGNORECASE).strip()
         item = {
             "source": "On-Demand Editorial Request",
-            "company": target_topic,
-            "title": f"{target_topic} Shares: Valuation Analysis & Key Catalysts",
+            "company": clean_company or target_topic,
+            "title": f"{target_topic}: Valuation Analysis, GMP & Listing Metrics" if is_ipo_req else f"{target_topic} Shares: Valuation Analysis & Key Catalysts",
             "summary": f"In-depth analysis, valuation multiples, balance sheet health and market outlook for {target_topic}.",
             "url": f"https://ipobulletin.com/on-demand/{slugify(target_topic)}",
         }

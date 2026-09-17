@@ -122,8 +122,14 @@ Every article MUST follow this exact semantic HTML structure:
 5. BALANCED INVESTOR FRAMEWORK (BULL VS. BEAR):
    Clear bulleted points outlining growth catalysts vs. key downside risks.
 
-6. INVESTOR FAQ SECTION (GEO SNIPPET MAGNET):
-   Add 3 clear, highly searched investor questions as <h3> with direct, 2-sentence answers.
+6. INVESTOR FAQ SECTION (GEO & AI ENGINE SNIPPET MAGNET — CHATGPT, PERPLEXITY & GEMINI):
+   Under <h2 style="text-align: left;">Frequently Asked Questions</h2>, provide 3 clear, high-intent financial questions as <h3> with direct, 2-to-3 sentence authoritative answers.
+   Target high-CPC commercial queries that investors and AI engines search:
+   - Question 1 (Valuation / Application): "Should investors apply for [Company] IPO / shares based on valuations?"
+   - Question 2 (Grey Market / Listing): "What is the Grey Market Premium (GMP) and expected listing sentiment for [Company]?"
+   - Question 3 (Fundamentals / Risks): "What are the primary balance sheet strengths and risk factors for [Company]?"
+   These structured Q&As are ingested by Generative AI engines (ChatGPT Search, Perplexity, Gemini, Claude) for direct citation snippets.
+
 
 7. STATUTORY REGULATORY DISCLAIMER:
    MUST end with this exact dark-mode-compatible styled callout box:
@@ -735,8 +741,24 @@ def generate_article(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any
 
         html_val = article.get("content_html") or article.get("content") or article.get("html") or article.get("article_html") or article.get("body")
         if html_val:
-            article["content_html"] = sanitize_html_for_dark_mode(html_val)
+            cleaned_html = sanitize_html_for_dark_mode(html_val)
+            # Inject Schema.org JSON-LD (NewsArticle, FAQPage, BreadcrumbList, FinancialProduct)
+            try:
+                from seo.ai_schema_builder import inject_schema_into_html
+                cleaned_html = inject_schema_into_html(
+                    content_html=cleaned_html,
+                    title=article.get("title", ""),
+                    url="https://ipobulletin.com",
+                    excerpt=article.get("excerpt", ""),
+                    category=article.get("category", "IPO News & Analysis"),
+                    entity=entity_name,
+                )
+            except Exception as sch_err:
+                print(f"[WARN] Could not inject AI Schema JSON-LD: {sch_err}")
+
+            article["content_html"] = cleaned_html
             return article
+
 
     if not GEMINI_API_KEY and not ANTHROPIC_API_KEY:
         print("[ERROR] Neither GEMINI_API_KEY nor ANTHROPIC_API_KEY is available.")

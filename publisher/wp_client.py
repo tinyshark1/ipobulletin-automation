@@ -136,12 +136,30 @@ def publish_post(
         req = urllib.request.Request(url, data=data, headers=headers, method="POST")
         with urllib.request.urlopen(req, timeout=30) as response:
             result = json.loads(response.read().decode("utf-8"))
+            post_link = result.get("link")
+            post_id = result.get("id")
+
+            # Instant Search Engine Notification (IndexNow & WebSub)
+            if post_link and status == "publish":
+                try:
+                    from seo.indexnow_client import submit_post_url
+                    submit_post_url(post_link)
+                except Exception as in_err:
+                    print(f"[WARN] Failed IndexNow submission for {post_link}: {in_err}")
+
+                try:
+                    from seo.search_engine_pinger import ping_websub_hubs
+                    ping_websub_hubs()
+                except Exception as ws_err:
+                    print(f"[WARN] Failed WebSub hub ping: {ws_err}")
+
             return {
-                "id": result.get("id"),
-                "link": result.get("link"),
+                "id": post_id,
+                "link": post_link,
                 "status": result.get("status"),
                 "title": result.get("title", {}).get("rendered"),
             }
     except Exception as e:
         print(f"[ERROR] Failed to publish post: {e}")
         return None
+

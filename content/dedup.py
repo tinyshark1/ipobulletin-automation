@@ -41,7 +41,9 @@ STOPWORDS: Set[str] = {
     'estimates', 'view', 'analyst', 'brokerage', 'reasons', 'reason', 'behind',
     'where', 'stand', 'stands', 'now', 'do', 'does', 'post', 'check', 'checks', 'look', 'looks',
     'ahead', 'review', 'reviews', 'preview', 'previews', 'road', 'path', 'focus', 'active',
-    'inside', 'soars', 'soar', 'jumps', 'jump', 'falls', 'fall', 'slips', 'slip'
+    'inside', 'soars', 'soar', 'jumps', 'jump', 'falls', 'fall', 'slips', 'slip',
+    'sector', 'sectors', 'peer', 'peers', 'benchmark', 'benchmarks', 'comparison',
+    'multiple', 'multiples', 'ratio', 'ratios', 'pe', 'pb', 'listing'
 }
 
 GENERIC_COMPANY_WORDS: Set[str] = {
@@ -129,7 +131,7 @@ def extract_entity_from_title(title: str) -> str:
     if not title:
         return ""
     clean = re.sub(r'^(?:Why\s+|Inside\s+|Stocks in News Today:\s*)', '', title, flags=re.IGNORECASE)
-    parts = re.split(r'[:–—\-|]|(?:\s+(?:IPO|Debuts|Shares|OFS|Opens|Closes))', clean, flags=re.IGNORECASE)
+    parts = re.split(r'[:–—|]|(?:\s+(?:IPO|Debuts|Shares|OFS|Opens|Closes))', clean, flags=re.IGNORECASE)
     res = parts[0].strip() if parts else ""
     if res.lower() in ('september', 'october', 'november', 'december', 'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'ipo', 'gmp', 'stocks in news'):
         return ""
