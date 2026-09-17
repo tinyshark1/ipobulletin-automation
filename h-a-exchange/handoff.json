@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 615,
+      "title": "CAS Chaos on Dalal Street: Why Closing Auction Swings Impacting Sensex",
+      "link": "https://ipobulletin.com/market-analysis/cas-chaos-on-dalal-street-why-closing-auction-swings-impacting-sensex/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 10:37:15 AM IST"
+    },
+    {
+      "id": 612,
+      "title": "Emami Share Buyback: \u20b9282 Crore Repurchase Plan at \u20b9475 Offers 29% Premium",
+      "link": "https://ipobulletin.com/market-analysis/emami-share-buyback-%e2%82%b9282-crore-repurchase-plan-at-%e2%82%b9475-offers-29-premium/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 10:37:15 AM IST"
+    },
+    {
       "id": 610,
       "title": "Panchatv Bharat Debuts: Listing Day Analysis & SME Issue Review",
       "link": "https://ipobulletin.com/listing-day-reviews/panchatv-bharat-debuts-listing-day-analysis-sme-issue-review/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/etmarkets-smart-talk-amar-k-ambani-on-midcap-risks-us-rate-shocks/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 07:37:46 AM IST"
-    },
-    {
-      "id": 583,
-      "title": "ArMee Infotech IPO: \u20b9300 Crore Fresh Issue, Key Dates & Sector Peer Benchmarks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/armee-infotech-ipo-%e2%82%b9300-crore-fresh-issue-key-dates-sector-peer-benchmarks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 07:06:44 AM IST"
-    },
-    {
-      "id": 581,
-      "title": "Himalaya Nutravedics IPO: Price Band \u20b9100\u2013\u20b9106, Issue Size & Analysis",
-      "link": "https://ipobulletin.com/ipo-news-analysis/himalaya-nutravedics-ipo-price-band-%e2%82%b9100-%e2%82%b9106-issue-size-analysis/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-17 12:14:11 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 10:04:49 AM IST",
+  "last_updated_at": "2026-09-17 10:37:15 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 10:04:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 10:37:15 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
