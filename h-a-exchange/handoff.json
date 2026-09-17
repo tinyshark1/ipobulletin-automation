@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 587,
+      "title": "Mukul Agrawal Portfolio: Top Holdings Review & Net Worth Metrics",
+      "link": "https://ipobulletin.com/market-analysis/mukul-agrawal-portfolio-top-holdings-review-net-worth-metrics/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 07:37:46 AM IST"
+    },
+    {
+      "id": 585,
+      "title": "ETMarkets Smart Talk: Amar K Ambani on Midcap Risks & US Rate Shocks",
+      "link": "https://ipobulletin.com/market-analysis/etmarkets-smart-talk-amar-k-ambani-on-midcap-risks-us-rate-shocks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 07:37:46 AM IST"
+    },
+    {
       "id": 583,
       "title": "ArMee Infotech IPO: \u20b9300 Crore Fresh Issue, Key Dates & Sector Peer Benchmarks",
       "link": "https://ipobulletin.com/ipo-news-analysis/armee-infotech-ipo-%e2%82%b9300-crore-fresh-issue-key-dates-sector-peer-benchmarks/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/stock-market-trends-why-benchmark-indices-are-floundering-near-key-supports/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 09:35:34 AM IST"
-    },
-    {
-      "id": 545,
-      "title": "Fibe IPO: Valuation, \u20b9750 Cr Fresh Issue & TPG-Backed Fintech's Growth",
-      "link": "https://ipobulletin.com/ipo-news-analysis/fibe-ipo-valuation-%e2%82%b9750-cr-fresh-issue-tpg-backed-fintechs-growth/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-17 09:17:33 AM IST"
-    },
-    {
-      "id": 543,
-      "title": "A-One Steels India IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/a-one-steels-india-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-17 09:17:33 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 07:06:44 AM IST",
+  "last_updated_at": "2026-09-17 07:37:46 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 07:06:44 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 07:37:46 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
