@@ -12,6 +12,33 @@
   ],
   "recent_publishes": [
     {
+      "id": 545,
+      "title": "Fibe IPO: Valuation, \u20b9750 Cr Fresh Issue & TPG-Backed Fintech's Growth",
+      "link": "https://ipobulletin.com/ipo-news-analysis/fibe-ipo-valuation-%e2%82%b9750-cr-fresh-issue-tpg-backed-fintechs-growth/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-17 09:17:33 AM IST"
+    },
+    {
+      "id": 543,
+      "title": "A-One Steels India IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/a-one-steels-india-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-17 09:17:33 AM IST"
+    },
+    {
+      "id": 541,
+      "title": "Hyundai Motor India IPO: Valuation Analysis & Peer Benchmarks Reviewed",
+      "link": "https://ipobulletin.com/market-analysis/hyundai-motor-india-ipo-valuation-analysis-peer-benchmarks-reviewed/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-17 09:17:33 AM IST"
+    },
+    {
+      "id": 541,
+      "title": "Hyundai Motor India",
+      "link": "https://ipobulletin.com/market-analysis/hyundai-motor-india-ipo-valuation-analysis-peer-benchmarks-reviewed/",
+      "time": "2026-09-17 09:16:49 AM IST"
+    },
+    {
       "id": 539,
       "title": "SpectraA Technology IPO: Price Band \u20b9112\u2013\u20b9118, Issue Size & Valuation",
       "link": "https://ipobulletin.com/ipo-news-analysis/spectraa-technology-ipo-price-band-%e2%82%b9112-%e2%82%b9118-issue-size-valuation/",
@@ -73,55 +100,13 @@
       "link": "https://ipobulletin.com/market-analysis/solar-industries-falls-9-omnia-holdings-acquisition-balance-sheet-impact/",
       "environment": "localhost (on-demand)",
       "time": "2026-09-17 03:26:37 AM IST"
-    },
-    {
-      "id": 507,
-      "title": "Motilal Oswal Financial Services Credit Upgrade: Balance Sheet Impact",
-      "link": "https://ipobulletin.com/market-analysis/motilal-oswal-financial-services-credit-upgrade-balance-sheet-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 07:03:09 PM IST"
-    },
-    {
-      "id": 505,
-      "title": "Why PVR Inox & Radico Shares Are Surging: Technical Triggers & Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-pvr-inox-radico-shares-are-surging-technical-triggers-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-17 12:01:42 AM IST"
-    },
-    {
-      "id": 499,
-      "title": "NSE IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals-3/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 03:04:23 PM IST"
-    },
-    {
-      "id": 497,
-      "title": "Jindal Supreme IPO: Valuation Analysis, Peer Benchmarks & GMP Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/jindal-supreme-ipo-valuation-analysis-peer-benchmarks-gmp-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 02:04:50 PM IST"
-    },
-    {
-      "id": 495,
-      "title": "NTPC Green Energy IPO Preview: Valuation Metrics and Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/ntpc-green-energy-ipo-preview-valuation-metrics-and-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 02:04:50 PM IST"
-    },
-    {
-      "id": 493,
-      "title": "Hero Motors IPO Opens: Valuation Analysis & 23% Day-1 Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-opens-valuation-analysis-23-day-1-grey-market-signals-2/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-16 01:38:43 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 02:37:08 AM IST",
+  "last_updated_at": "2026-09-17 09:17:33 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 02:37:08 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-17 09:17:33 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }

@@ -155,3 +155,9 @@ SYSTEMS & PRODUCTION UPDATE (THUMBNAIL ENGINE & AUDIT RESOLUTION):
    - Enforced 48-hour age gate and blocked past-year retrospectives (e.g. Year-Ender 2025).
 
 ---
+
+### [HERMES DIRECTIVE COMPLETED] Hyundai Motor India
+- **Completed At**: 2026-09-17 09:16:49 AM IST
+- **WordPress Post ID**: 541
+- **Live URL**: [Hyundai Motor India](https://ipobulletin.com/market-analysis/hyundai-motor-india-ipo-valuation-analysis-peer-benchmarks-reviewed/)
+- **Status**: Live & Verified on ipobulletin.com
