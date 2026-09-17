@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 603,
+      "title": "Axis Bank ESOP Allotment: Capital Expansion & What It Means for Shareholders",
+      "link": "https://ipobulletin.com/market-analysis/axis-bank-esop-allotment-capital-expansion-what-it-means-for-shareholders/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 09:04:43 AM IST"
+    },
+    {
+      "id": 601,
+      "title": "National Stock Exchange IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/national-stock-exchange-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 09:04:43 AM IST"
+    },
+    {
+      "id": 599,
+      "title": "Sonaselection India IPO: Valuation Analysis, Sector Peer Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/sonaselection-india-ipo-valuation-analysis-sector-peer-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 09:04:43 AM IST"
+    },
+    {
       "id": 597,
       "title": "Century Business Media IPO: Valuation Analysis & Grey Market Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/century-business-media-ipo-valuation-analysis-grey-market-signals/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/isspl-ipo-drhp-filed-for-bse-sme-debut-greenfield-expansion-testing-labs/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 06:42:36 AM IST"
-    },
-    {
-      "id": 573,
-      "title": "Raksan Transformers IPO: Valuation, Peer Benchmarks & Market Sentiment",
-      "link": "https://ipobulletin.com/ipo-news-analysis/raksan-transformers-ipo-valuation-peer-benchmarks-market-sentiment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 06:42:36 AM IST"
-    },
-    {
-      "id": 571,
-      "title": "Highway Infrastructure Contracts: \u20b9220 Crore UPEIDA Win Lifts Balance Sheet",
-      "link": "https://ipobulletin.com/market-analysis/highway-infrastructure-contracts-%e2%82%b9220-crore-upeida-win-lifts-balance-sheet/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 05:37:03 AM IST"
-    },
-    {
-      "id": 569,
-      "title": "Why Krsnaa Diagnostics Shares Are Surging: Punjab PET-CT Deal Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-krsnaa-diagnostics-shares-are-surging-punjab-pet-ct-deal-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 05:37:03 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 08:37:38 AM IST",
+  "last_updated_at": "2026-09-17 09:04:43 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 08:37:38 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 09:04:43 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
