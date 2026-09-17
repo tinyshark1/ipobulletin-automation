@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 593,
+      "title": "Why HCL Technologies Is Launching HCLTech Pulse: Financial Impact & Strategy",
+      "link": "https://ipobulletin.com/market-analysis/why-hcl-technologies-is-launching-hcltech-pulse-financial-impact-strategy/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 08:05:08 AM IST"
+    },
+    {
+      "id": 591,
+      "title": "Pooja Logistics IPO: Valuation Analysis, SME Issue Structure & GMP Status",
+      "link": "https://ipobulletin.com/ipo-news-analysis/pooja-logistics-ipo-valuation-analysis-sme-issue-structure-gmp-status/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 08:05:08 AM IST"
+    },
+    {
+      "id": 589,
+      "title": "Pranav Constructions Debuts at 33% Premium: Listing Analysis & Circuit",
+      "link": "https://ipobulletin.com/listing-day-reviews/pranav-constructions-debuts-at-33-premium-listing-analysis-circuit/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 08:05:08 AM IST"
+    },
+    {
       "id": 587,
       "title": "Mukul Agrawal Portfolio: Top Holdings Review & Net Worth Metrics",
       "link": "https://ipobulletin.com/market-analysis/mukul-agrawal-portfolio-top-holdings-review-net-worth-metrics/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/eicher-motors-royal-enfield-flying-flea-c6-european-launch-financial-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 05:04:02 AM IST"
-    },
-    {
-      "id": 561,
-      "title": "Why GR Infraprojects Shares Are Falling: NTPC Contract Termination & Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-gr-infraprojects-shares-are-falling-ntpc-contract-termination-financial-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 05:04:02 AM IST"
-    },
-    {
-      "id": 554,
-      "title": "Tata Sons IPO Preview: Valuation Metrics & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/tata-sons-ipo-preview-valuation-metrics-what-grey-market-signals/",
-      "environment": "localhost (on-demand)",
-      "time": "2026-09-17 10:03:57 AM IST"
-    },
-    {
-      "id": 549,
-      "title": "Stock Market Trends: Why Benchmark Indices Are Floundering Near Key Supports",
-      "link": "https://ipobulletin.com/market-analysis/stock-market-trends-why-benchmark-indices-are-floundering-near-key-supports/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 09:35:34 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 07:37:46 AM IST",
+  "last_updated_at": "2026-09-17 08:05:08 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 07:37:46 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 08:05:08 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
