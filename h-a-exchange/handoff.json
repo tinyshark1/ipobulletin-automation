@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 622,
+      "title": "Goldman Sachs AI Basket Strategy: 42 Indian Enablers Surge 60% Amid Nifty Dip",
+      "link": "https://ipobulletin.com/market-analysis/goldman-sachs-ai-basket-strategy-42-indian-enablers-surge-60-amid-nifty-dip/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 11:36:23 AM IST"
+    },
+    {
       "id": 619,
       "title": "Veegaland Developers IPO: Subscription Analysis, Anchor Book & Key Risks",
       "link": "https://ipobulletin.com/ipo-news-analysis/veegaland-developers-ipo-subscription-analysis-anchor-book-key-risks/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/pooja-logistics-ipo-valuation-analysis-sme-issue-structure-gmp-status/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 08:05:08 AM IST"
-    },
-    {
-      "id": 589,
-      "title": "Pranav Constructions Debuts at 33% Premium: Listing Analysis & Circuit",
-      "link": "https://ipobulletin.com/listing-day-reviews/pranav-constructions-debuts-at-33-premium-listing-analysis-circuit/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 08:05:08 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 11:03:55 AM IST",
+  "last_updated_at": "2026-09-17 11:36:23 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 11:03:55 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 11:36:23 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
