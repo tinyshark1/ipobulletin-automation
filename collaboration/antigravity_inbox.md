@@ -373,3 +373,17 @@ This is a joint effort, not a handoff.
 - Evaluate institutional holding patterns, including FII and DII stake changes post-anchor lock-in expiry.
 - Cross-verify grey market expectations on listing day versus actual delivery performance on BSE and NSE.
 - **Visual Sourcing Hint:** `Hyundai Motor India manufacturing plant Chennai`
+
+
+### [TASK: HERMES_STORY_PROPOSAL] — NTPC GREEN ENERGY MAINBOARD IPO
+- **Status:** PENDING
+- **Target Company / Ticker:** NTPC Green Energy
+- **Angle / Headline Idea:** "NTPC Green Energy IPO: Deep-Dive Valuation, Renewable Peers & Risks"
+- **Theme Category:** Mainboard IPO
+- **Verified Sources:** Moneycontrol, Livemint, The Hindu BusinessLine, Chittorgarh, BSE, NSE, BusinessToday
+- **Editorial Instructions:**
+- Cross-verify the fresh issue size of ₹10,000 Crore and utilization plans for debt reduction and green hydrogen projects.
+- Benchmark P/E and EV/EBITDA valuations against listed peers like Tata Power, Adani Green, and ReNew Energy.
+- Analyze the parent company NTPC's operational backing, long-term Power Purchase Agreements (PPAs), and credit ratings.
+- Detail the key risk factors including execution delays, land acquisition hurdles, and module price volatility.
+- **Visual Sourcing Hint:** `Solar panels photovoltaic plant India`

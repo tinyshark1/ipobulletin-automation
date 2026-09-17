@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 549,
+      "title": "Stock Market Trends: Why Benchmark Indices Are Floundering Near Key Supports",
+      "link": "https://ipobulletin.com/market-analysis/stock-market-trends-why-benchmark-indices-are-floundering-near-key-supports/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-17 04:05:34 AM IST"
+    },
+    {
       "id": 545,
       "title": "Fibe IPO: Valuation, \u20b9750 Cr Fresh Issue & TPG-Backed Fintech's Growth",
       "link": "https://ipobulletin.com/ipo-news-analysis/fibe-ipo-valuation-%e2%82%b9750-cr-fresh-issue-tpg-backed-fintechs-growth/",
@@ -103,10 +110,10 @@
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 09:17:33 AM IST",
+  "last_updated_at": "2026-09-17 04:05:34 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-17 09:17:33 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 04:05:34 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
