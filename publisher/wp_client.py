@@ -139,14 +139,23 @@ def publish_post(
             post_link = result.get("link")
             post_id = result.get("id")
 
-            # Instant Search Engine Notification (IndexNow & WebSub)
+            # Instant Search Engine Notification (Google, IndexNow & WebSub)
             if post_link and status == "publish":
+                # 1. Google Indexing API (Direct Googlebot dispatch)
+                try:
+                    from seo.google_indexing import submit_url_to_google
+                    submit_url_to_google(post_link)
+                except Exception as g_err:
+                    print(f"[WARN] Google Indexing API note: {g_err}")
+
+                # 2. IndexNow Network (Bing, Yahoo, DuckDuckGo, Yandex, Naver, Seznam)
                 try:
                     from seo.indexnow_client import submit_post_url
                     submit_post_url(post_link)
                 except Exception as in_err:
                     print(f"[WARN] Failed IndexNow submission for {post_link}: {in_err}")
 
+                # 3. Google WebSub Hubs (Real-time RSS push to Google)
                 try:
                     from seo.search_engine_pinger import ping_websub_hubs
                     ping_websub_hubs()
