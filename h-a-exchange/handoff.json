@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 981,
+      "title": "Why IREDA Shares Are Surging: Green Loan Growth & Sovereign Borrowing Moat",
+      "link": "https://ipobulletin.com/market-analysis/why-ireda-shares-are-surging-green-loan-growth-sovereign-borrowing-moat/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 07:34:23 PM IST"
+    },
+    {
+      "id": 979,
+      "title": "Jio Financial Services: What a \u20b91.3 Lakh Cr Net Worth & BlackRock JV Signal for Investors",
+      "link": "https://ipobulletin.com/market-analysis/jio-financial-services-what-a-%e2%82%b91-3-lakh-cr-net-worth-blackrock-jv-signal-for-investors/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 07:34:23 PM IST"
+    },
+    {
+      "id": 976,
+      "title": "Why Zomato Shares Are Surging: Blinkit Unit Economics & FY26 Outlook",
+      "link": "https://ipobulletin.com/market-analysis/why-zomato-shares-are-surging-blinkit-unit-economics-fy26-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 07:34:23 PM IST"
+    },
+    {
       "id": 967,
       "title": "Akums Drugs CDMO Scale: Margin Catalysts & Peer Valuation Benchmarks",
       "link": "https://ipobulletin.com/market-analysis/akums-drugs-cdmo-scale-margin-catalysts-peer-valuation-benchmarks/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/reserve-bank-of-india-policy-shift-bond-yields-post-fifth-consecutive-weekly-loss/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 05:33:54 PM IST"
-    },
-    {
-      "id": 936,
-      "title": "Saraswati Saree Depot IPO: Valuation Analysis & Working Capital Dynamics",
-      "link": "https://ipobulletin.com/ipo-news-analysis/saraswati-saree-depot-ipo-valuation-analysis-working-capital-dynamics/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 10:54:36 PM IST"
-    },
-    {
-      "id": 934,
-      "title": "Vama Wovenfab IPO: Valuation Analysis, Peer Benchmarks & GMP Trends",
-      "link": "https://ipobulletin.com/gmp-updates/vama-wovenfab-ipo-valuation-analysis-peer-benchmarks-gmp-trends/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 10:54:36 PM IST"
-    },
-    {
-      "id": 932,
-      "title": "Elevate Campuses IPO: Valuation Analysis & Key Issue Details",
-      "link": "https://ipobulletin.com/ipo-news-analysis/elevate-campuses-ipo-valuation-analysis-key-issue-details/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 10:54:36 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 07:05:10 PM IST",
+  "last_updated_at": "2026-09-18 07:34:23 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 07:05:10 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 07:34:23 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
