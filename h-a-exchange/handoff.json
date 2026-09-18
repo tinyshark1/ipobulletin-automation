@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 916,
+      "title": "Why Railway PSU Stocks Are Surging: Balance Sheet Health & CapEx Triggers",
+      "link": "https://ipobulletin.com/market-analysis/why-railway-psu-stocks-are-surging-balance-sheet-health-capex-triggers/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 04:36:34 PM IST"
+    },
+    {
+      "id": 914,
+      "title": "Raksan Transformers IPO: Grey Market Trends, Valuation & Listing Sentiment",
+      "link": "https://ipobulletin.com/gmp-updates/raksan-transformers-ipo-grey-market-trends-valuation-listing-sentiment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 04:36:34 PM IST"
+    },
+    {
+      "id": 912,
+      "title": "Global Markets: French Bond Spreads & Default Insurance Risks Explained",
+      "link": "https://ipobulletin.com/market-analysis/global-markets-french-bond-spreads-default-insurance-risks-explained/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 04:36:34 PM IST"
+    },
+    {
       "id": 910,
       "title": "Arkade Developers IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
       "link": "https://ipobulletin.com/ipo-news-analysis/arkade-developers-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/century-business-media-ipo-issue-details-sme-focus-tracking-insights/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 03:36:52 PM IST"
-    },
-    {
-      "id": 886,
-      "title": "Avanse Financial Services IPO: Valuation Analysis & Education Loan Growth",
-      "link": "https://ipobulletin.com/ipo-news-analysis/avanse-financial-services-ipo-valuation-analysis-education-loan-growth/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 08:54:40 PM IST"
-    },
-    {
-      "id": 884,
-      "title": "Tata Capital IPO: Valuation, NBFC Mandate & Peer Benchmarks vs Bajaj",
-      "link": "https://ipobulletin.com/ipo-news-analysis/tata-capital-ipo-valuation-nbfc-mandate-peer-benchmarks-vs-bajaj/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 08:54:40 PM IST"
-    },
-    {
-      "id": 882,
-      "title": "Lenskart Block Deal: Platinum Jasmine Stake Sale & What It Signals for Investors",
-      "link": "https://ipobulletin.com/market-analysis/lenskart-block-deal-platinum-jasmine-stake-sale-what-it-signals-for-investors/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 08:54:40 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 09:54:28 PM IST",
+  "last_updated_at": "2026-09-18 04:36:34 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 09:54:28 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 04:36:34 PM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
