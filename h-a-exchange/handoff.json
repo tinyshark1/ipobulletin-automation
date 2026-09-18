@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 777,
+      "title": "Why CoreWeave Shares Are Falling: $3B Capital Raise & Long-Term Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-coreweave-shares-are-falling-3b-capital-raise-long-term-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 12:54:39 PM IST"
+    },
+    {
+      "id": 775,
+      "title": "Why Tata Group Shares Are Falling: Governance Clash & Long-Term Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-tata-group-shares-are-falling-governance-clash-long-term-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 12:54:39 PM IST"
+    },
+    {
+      "id": 773,
+      "title": "Highway Infrastructure Bags \u20b9220-Cr UPEIDA Toll Contract: Order Book Impact",
+      "link": "https://ipobulletin.com/market-analysis/highway-infrastructure-bags-%e2%82%b9220-cr-upeida-toll-contract-order-book-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 12:54:39 PM IST"
+    },
+    {
       "id": 770,
       "title": "A-One Steels India IPO: Valuation Analysis, Sector Peer Benchmarks & Price Band \u20b9385\u2013\u20b9405",
       "link": "https://ipobulletin.com/ipo-news-analysis/a-one-steels-india-ipo-valuation-analysis-sector-peer-benchmarks-price-band-%e2%82%b9385-%e2%82%b9405/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/listing-day-reviews/veegaland-developers-debuts-at-10-premium-listing-analysis-valuation/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 06:04:30 AM IST"
-    },
-    {
-      "id": 746,
-      "title": "GPT Infraprojects Shares Surge: \u20b9484 Crore Railway Order and Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/gpt-infraprojects-shares-surge-%e2%82%b9484-crore-railway-order-and-financial-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 06:04:30 AM IST"
-    },
-    {
-      "id": 743,
-      "title": "Arcil Debuts Flat at \u20b9139: Listing Analysis & Valuation Outlook",
-      "link": "https://ipobulletin.com/listing-day-reviews/arcil-debuts-flat-at-%e2%82%b9139-listing-analysis-valuation-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 06:04:30 AM IST"
-    },
-    {
-      "id": 741,
-      "title": "Bombay Burmah Trading Corporation: Volume Spurt & Market Cap Milestone",
-      "link": "https://ipobulletin.com/market-analysis/bombay-burmah-trading-corporation-volume-spurt-market-cap-milestone/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 11:24:33 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 07:05:15 AM IST",
+  "last_updated_at": "2026-09-18 12:54:39 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 07:05:15 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 12:54:39 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
