@@ -1028,7 +1028,8 @@ def generate_financial_media_asset(
     category: str = "Market Analysis",
     slug: str = "",
     ticker: str = "",
-    search_hint: str = ""
+    search_hint: str = "",
+    is_ndtv_style: bool = False,
 ) -> Dict[str, Any]:
     """
     Executes the Lead Visual Strategist Directive:
@@ -1056,7 +1057,7 @@ def generate_financial_media_asset(
     template_name, meta = classify_financial_post_type(title, category)
     post_type = "GMP" if meta["is_gmp"] else ("Guide" if meta["is_allotment_guide"] else ("IPO_Alert" if (meta["is_sme"] or meta["is_mainboard"]) else "Review"))
 
-    # 2. Sourcing: Priority 0 - Real Company Logo + AI-Generated Atmospheric Backdrop
+    # 2. Sourcing: Priority 0 - Real Company Logo + AI-Generated Atmospheric / NDTV-Style Backdrop
     prompt_subject = search_hint
     if not prompt_subject:
         try:
@@ -1070,23 +1071,44 @@ def generate_financial_media_asset(
     chosen_query = None
     direct_url = None
     is_priority_0_asset = False
-    try:
-        from media.ai_image_generator import get_ai_generated_asset
-        matched_sector_p0 = "general_retail"
-        for sec, cfg in SECTOR_MAP.items():
-            if any(trig in title.lower() for trig in cfg["triggers"]):
-                matched_sector_p0 = sec
-                break
-        ai_bytes, ai_desc, ai_url = get_ai_generated_asset(
-            company_name=prompt_subject, title=title,
-            sector=matched_sector_p0, sentiment=meta.get("sentiment", "NEUTRAL"),
-        )
-        if ai_bytes:
-            image_bytes, chosen_query, direct_url = ai_bytes, ai_desc, ai_url
-            is_priority_0_asset = True
-            print(f"[OK] Priority 0 (logo + AI backdrop) produced an asset: {ai_desc}")
-    except Exception as e:
-        print(f"[WARN] Priority 0 AI/logo tier unavailable ({e}) — falling back to curated sector graphics")
+
+    matched_sector_p0 = "general_retail"
+    for sec, cfg in SECTOR_MAP.items():
+        if any(trig in title.lower() for trig in cfg["triggers"]):
+            matched_sector_p0 = sec
+            break
+
+    # Branch: NDTV-Style 3D Sector Plinth (exclusively for every third post)
+    if is_ndtv_style:
+        try:
+            from media.ndtv_plinth_engine import generate_ndtv_plinth_composite
+            ndtv_bytes, ndtv_desc, ndtv_url = generate_ndtv_plinth_composite(
+                company_name=prompt_subject,
+                title=title,
+                sector=matched_sector_p0,
+                sentiment=meta.get("sentiment", "NEUTRAL"),
+            )
+            if ndtv_bytes:
+                image_bytes, chosen_query, direct_url = ndtv_bytes, ndtv_desc, ndtv_url
+                is_priority_0_asset = True
+                print(f"[OK] Every-Third-Post Trigger: Generated NDTV-Style 3D Sector Plinth ({ndtv_desc})")
+        except Exception as ne:
+            print(f"[WARN] NDTV-style generation failed ({ne}), falling back to standard Brand Identity Card")
+
+    # Standard Brand Identity Card (for 1st and 2nd posts in cycle, or fallback)
+    if not image_bytes:
+        try:
+            from media.ai_image_generator import get_ai_generated_asset
+            ai_bytes, ai_desc, ai_url = get_ai_generated_asset(
+                company_name=prompt_subject, title=title,
+                sector=matched_sector_p0, sentiment=meta.get("sentiment", "NEUTRAL"),
+            )
+            if ai_bytes:
+                image_bytes, chosen_query, direct_url = ai_bytes, ai_desc, ai_url
+                is_priority_0_asset = True
+                print(f"[OK] Priority 0 (logo + AI backdrop) produced an asset: {ai_desc}")
+        except Exception as e:
+            print(f"[WARN] Priority 0 AI/logo tier unavailable ({e}) — falling back to curated sector graphics")
 
     if is_priority_0_asset:
         source_method = "AI_GENERATED" if "AI-generated backdrop" in (chosen_query or "") else "AI_LOGO_COMPOSITE"
@@ -1219,9 +1241,9 @@ def generate_financial_media_asset(
 
     return payload
 
-def get_or_generate_image(title: str, category: str, slug: str, ticker: str = "", search_hint: str = "") -> Optional[Path]:
+def get_or_generate_image(title: str, category: str, slug: str, ticker: str = "", search_hint: str = "", is_ndtv_style: bool = False) -> Optional[Path]:
     """Seamless drop-in bridge for run_pipeline.py utilizing the new Lead Visual Strategist Asset Engine."""
-    asset_result = generate_financial_media_asset(title, category, slug, ticker, search_hint)
+    asset_result = generate_financial_media_asset(title, category, slug, ticker, search_hint, is_ndtv_style=is_ndtv_style)
     local_path = asset_result.get("output_image", {}).get("saved_local_path")
     return Path(local_path) if local_path else None
 

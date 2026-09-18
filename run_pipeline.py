@@ -282,9 +282,17 @@ def run():
 
         print(f"[OK] AI Article Generated: '{title}' ({len(content_html)} chars)")
 
-        # B. Media / Featured Graphic
+        # B. Media / Featured Graphic (NDTV-style 3D plinth exclusively for every third post)
         slug = slugify(title)
-        image_path = get_or_generate_image(title, category, slug, ticker=detected_sym, search_hint=image_query)
+        is_ndtv_style = (idx % 3 == 0)
+        if is_ndtv_style:
+            print(f"[IMAGE CADENCE] Story #{idx} (Every-Third-Post Trigger): Using NDTV-Style 3D Sector Plinth Engine.")
+        else:
+            print(f"[IMAGE CADENCE] Story #{idx}: Using standard Brand Identity Card.")
+
+        image_path = get_or_generate_image(
+            title, category, slug, ticker=detected_sym, search_hint=image_query, is_ndtv_style=is_ndtv_style
+        )
         featured_media_id = None
         if image_path:
             featured_media_id = upload_featured_image(image_path, alt_text=title)
