@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 701,
+      "title": "Six Market Debuts on Dalal Street: Listing Day Analysis & Sector Sentiment",
+      "link": "https://ipobulletin.com/listing-day-reviews/six-market-debuts-on-dalal-street-listing-day-analysis-sector-sentiment/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 08:54:27 AM IST"
+    },
+    {
+      "id": 699,
+      "title": "Indian Rupee Volatility: U.S. Fed Rate Hike & Oil Tariffs Impact",
+      "link": "https://ipobulletin.com/market-analysis/indian-rupee-volatility-u-s-fed-rate-hike-oil-tariffs-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 08:54:27 AM IST"
+    },
+    {
+      "id": 697,
+      "title": "GIFT Nifty Tepid Open: Brent Near $104 & US Fed Policy Impact on D-St",
+      "link": "https://ipobulletin.com/market-analysis/gift-nifty-tepid-open-brent-near-104-us-fed-policy-impact-on-d-st/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 08:54:27 AM IST"
+    },
+    {
       "id": 694,
       "title": "Why Crude Oil Is Falling: West Asia Supply Hopes & Impact on Indian Markets",
       "link": "https://ipobulletin.com/market-analysis/why-crude-oil-is-falling-west-asia-supply-hopes-impact-on-indian-markets/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/mutual-fund-allocation-strategy-amc-behavior-manager-style-checklist/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 06:04:50 PM IST"
-    },
-    {
-      "id": 661,
-      "title": "Varmora Granito IPO: Price Band Set at \u20b9140\u2013\u20b9148, Issue Size & Valuation Analysis",
-      "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-price-band-set-at-%e2%82%b9140-%e2%82%b9148-issue-size-valuation-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 05:03:12 PM IST"
-    },
-    {
-      "id": 659,
-      "title": "Why Japanese Stocks Are Surging: Weaker Yen & Fed Rate Hikes Impact Exporters",
-      "link": "https://ipobulletin.com/market-analysis/why-japanese-stocks-are-surging-weaker-yen-fed-rate-hikes-impact-exporters/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 04:37:17 PM IST"
-    },
-    {
-      "id": 657,
-      "title": "Why Semiconductor Stocks Are Surging: Semicon 2026 Catalyst & Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-semiconductor-stocks-are-surging-semicon-2026-catalyst-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 04:37:17 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 08:40:08 AM IST",
+  "last_updated_at": "2026-09-18 08:54:27 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 08:40:08 AM IST",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 08:54:27 AM IST",
   "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
