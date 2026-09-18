@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 798,
+      "title": "Bajaj Housing Finance: NIM Trajectory, Asset Quality & Valuation Analysis",
+      "link": "https://ipobulletin.com/market-analysis/bajaj-housing-finance-nim-trajectory-asset-quality-valuation-analysis/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 01:54:33 PM IST"
+    },
+    {
+      "id": 795,
+      "title": "ACME Solar Holdings IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/acme-solar-holdings-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 01:54:33 PM IST"
+    },
+    {
+      "id": 793,
+      "title": "ArMee Infotech IPO: Valuation Analysis, Sector Peer Benchmarks & GMP",
+      "link": "https://ipobulletin.com/ipo-news-analysis/armee-infotech-ipo-valuation-analysis-sector-peer-benchmarks-gmp/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 01:54:33 PM IST"
+    },
+    {
       "id": 791,
       "title": "US Market SEC Tokenized Stock Rules: Five-Year Exemption & Sector Impact",
       "link": "https://ipobulletin.com/market-analysis/us-market-sec-tokenized-stock-rules-five-year-exemption-sector-impact/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/listing-day-reviews/rentomojo-debuts-at-19-premium-listing-day-analysis-post-listing-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 07:05:15 AM IST"
-    },
-    {
-      "id": 766,
-      "title": "Century Business Media IPO: Valuation Analysis, Sector Peer Benchmarks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/century-business-media-ipo-valuation-analysis-sector-peer-benchmarks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 07:05:15 AM IST"
-    },
-    {
-      "id": 764,
-      "title": "NSE IPO Anchor Allocation: Raising \u20b96,746 Cr and Institutional Strategy",
-      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-anchor-allocation-raising-%e2%82%b96746-cr-and-institutional-strategy/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 12:24:18 PM IST"
-    },
-    {
-      "id": 762,
-      "title": "National Stock Exchange Self-Listing: SEBI Chief Clarifies Platform Trading Status",
-      "link": "https://ipobulletin.com/market-analysis/national-stock-exchange-self-listing-sebi-chief-clarifies-platform-trading-status/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 12:24:18 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 08:03:51 AM IST",
+  "last_updated_at": "2026-09-18 01:54:33 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 08:03:51 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 01:54:33 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
