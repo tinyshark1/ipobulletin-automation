@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 880,
+      "title": "Smartworks Coworking IPO: Valuation Analysis & Sector Peer Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/smartworks-coworking-ipo-valuation-analysis-sector-peer-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 03:07:17 PM IST"
+    },
+    {
+      "id": 878,
+      "title": "One Mobikwik Systems IPO: Valuation Analysis & Fresh Issue Breakdown",
+      "link": "https://ipobulletin.com/ipo-news-analysis/one-mobikwik-systems-ipo-valuation-analysis-fresh-issue-breakdown/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 03:07:17 PM IST"
+    },
+    {
+      "id": 876,
+      "title": "Asirvad Microfinance IPO: Valuation, Manappuram Parentage & Key Risks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/asirvad-microfinance-ipo-valuation-manappuram-parentage-key-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 03:07:17 PM IST"
+    },
+    {
       "id": 874,
       "title": "Hyundai Motor India IPO: Valuation Analysis, Peer Benchmarks & $3B Raise",
       "link": "https://ipobulletin.com/ipo-news-analysis/hyundai-motor-india-ipo-valuation-analysis-peer-benchmarks-3b-raise/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/us-stock-market-surge-nasdaq-futures-oil-retreat-ease-inflation-fears/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 01:36:46 PM IST"
-    },
-    {
-      "id": 849,
-      "title": "Hi-Tech Flow Solutions IPO: Valuation Analysis, Sector Peer Benchmarks & What Investors Must Watch",
-      "link": "https://ipobulletin.com/ipo-news-analysis/hi-tech-flow-solutions-ipo-valuation-analysis-sector-peer-benchmarks-what-investors-must-watch/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 06:54:10 PM IST"
-    },
-    {
-      "id": 847,
-      "title": "SS Retail IPO Subscribed 103.30x: Retail vs HNI Demand Breakdown",
-      "link": "https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-subscribed-103-30x-retail-vs-hni-demand-breakdown/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 06:54:10 PM IST"
-    },
-    {
-      "id": 845,
-      "title": "Jindal Supreme IPO: Valuation Analysis, Sector Peer Benchmarks & GMP",
-      "link": "https://ipobulletin.com/ipo-news-analysis/jindal-supreme-ipo-valuation-analysis-sector-peer-benchmarks-gmp/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 01:04:13 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 08:24:33 PM IST",
+  "last_updated_at": "2026-09-18 03:07:17 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 08:24:33 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 03:07:17 PM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
