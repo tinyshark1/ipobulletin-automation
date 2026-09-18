@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 682,
+      "title": "Artemis Medicare Services: Expansion Plans & QIP Strategy Drive Stock Momentum",
+      "link": "https://ipobulletin.com/market-analysis/artemis-medicare-services-expansion-plans-qip-strategy-drive-stock-momentum/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 02:37:14 AM IST"
+    },
+    {
       "id": 679,
       "title": "Tata Group & Wipro Lead Market Watch: Key Catalysts Shaping Friday Trade",
       "link": "https://ipobulletin.com/market-analysis/tata-group-wipro-lead-market-watch-key-catalysts-shaping-friday-trade/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-subscribed-3-36x-retail-demand-gmp-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 02:38:06 PM IST"
-    },
-    {
-      "id": 640,
-      "title": "NSE IPO Subscribed 42% on Day 1: NIIs Lead Demand in \u20b922,569 Cr Issue",
-      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-subscribed-42-on-day-1-niis-lead-demand-in-%e2%82%b922569-cr-issue/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 02:38:06 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 01:04:00 AM IST",
+  "last_updated_at": "2026-09-18 02:37:14 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 01:04:00 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 02:37:14 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
