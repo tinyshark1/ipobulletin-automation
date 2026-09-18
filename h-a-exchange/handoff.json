@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 770,
+      "title": "A-One Steels India IPO: Valuation Analysis, Sector Peer Benchmarks & Price Band \u20b9385\u2013\u20b9405",
+      "link": "https://ipobulletin.com/ipo-news-analysis/a-one-steels-india-ipo-valuation-analysis-sector-peer-benchmarks-price-band-%e2%82%b9385-%e2%82%b9405/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 07:05:15 AM IST"
+    },
+    {
+      "id": 768,
+      "title": "Rentomojo Debuts at 19% Premium: Listing Day Analysis & Post-Listing Outlook",
+      "link": "https://ipobulletin.com/listing-day-reviews/rentomojo-debuts-at-19-premium-listing-day-analysis-post-listing-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 07:05:15 AM IST"
+    },
+    {
+      "id": 766,
+      "title": "Century Business Media IPO: Valuation Analysis, Sector Peer Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/century-business-media-ipo-valuation-analysis-sector-peer-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 07:05:15 AM IST"
+    },
+    {
       "id": 764,
       "title": "NSE IPO Anchor Allocation: Raising \u20b96,746 Cr and Institutional Strategy",
       "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-anchor-allocation-raising-%e2%82%b96746-cr-and-institutional-strategy/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/bombay-burmah-trading-corporation-volume-spurt-market-cap-milestone/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 11:24:33 AM IST"
-    },
-    {
-      "id": 738,
-      "title": "Swastika Infra IPO: Price Band Set at \u20b9175\u2013\u20b9185, Opening September 23",
-      "link": "https://ipobulletin.com/ipo-news-analysis/swastika-infra-ipo-price-band-set-at-%e2%82%b9175-%e2%82%b9185-opening-september-23/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 11:24:33 AM IST"
-    },
-    {
-      "id": 736,
-      "title": "SS Retail IPO Day 3: Subscription Surpasses 6x & Grey Market Signals 19% Gain",
-      "link": "https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-day-3-subscription-surpasses-6x-grey-market-signals-19-gain/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 11:24:33 AM IST"
-    },
-    {
-      "id": 734,
-      "title": "Global Market Volatility: J.P. Morgan Anticipates BoE Rate Hikes",
-      "link": "https://ipobulletin.com/market-analysis/global-market-volatility-j-p-morgan-anticipates-boe-rate-hikes/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 05:35:43 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 12:24:18 PM IST",
+  "last_updated_at": "2026-09-18 07:05:15 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 12:24:18 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 07:05:15 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
