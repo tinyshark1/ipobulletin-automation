@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 694,
+      "title": "Why Crude Oil Is Falling: West Asia Supply Hopes & Impact on Indian Markets",
+      "link": "https://ipobulletin.com/market-analysis/why-crude-oil-is-falling-west-asia-supply-hopes-impact-on-indian-markets/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 08:40:08 AM IST"
+    },
+    {
+      "id": 692,
+      "title": "Manipal Payment Debuts at 2.7% Discount: Listing Analysis & Key Valuations",
+      "link": "https://ipobulletin.com/listing-day-reviews/manipal-payment-debuts-at-2-7-discount-listing-analysis-key-valuations/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 08:40:08 AM IST"
+    },
+    {
+      "id": 690,
+      "title": "Trade Setup September 18: 15 Market Triggers & Financial Impact Analysis",
+      "link": "https://ipobulletin.com/market-analysis/trade-setup-september-18-15-market-triggers-financial-impact-analysis/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 08:40:08 AM IST"
+    },
+    {
       "id": 688,
       "title": "Asian Markets Surge: Oil Price Drop & Wall Street Tech Rally Fuel Optimism",
       "link": "https://ipobulletin.com/market-analysis/asian-markets-surge-oil-price-drop-wall-street-tech-rally-fuel-optimism/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-semiconductor-stocks-are-surging-semicon-2026-catalyst-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 04:37:17 PM IST"
-    },
-    {
-      "id": 655,
-      "title": "Puravankara Redevelopment Win: \u20b92,600 Cr Goregaon Project & Realty Outlook",
-      "link": "https://ipobulletin.com/market-analysis/puravankara-redevelopment-win-%e2%82%b92600-cr-goregaon-project-realty-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 04:03:34 PM IST"
-    },
-    {
-      "id": 653,
-      "title": "Insurance Stocks Surge: Why Distributor Commission Caps Lift Profit Margins",
-      "link": "https://ipobulletin.com/market-analysis/insurance-stocks-surge-why-distributor-commission-caps-lift-profit-margins/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 03:36:29 PM IST"
-    },
-    {
-      "id": 651,
-      "title": "Manika Plastech IPO: Subscription Analysis, Anchor Allocation & Final GMP",
-      "link": "https://ipobulletin.com/ipo-news-analysis/manika-plastech-ipo-subscription-analysis-anchor-allocation-final-gmp/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 03:36:29 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 03:04:35 AM IST",
+  "last_updated_at": "2026-09-18 08:40:08 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 03:04:35 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 08:40:08 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
