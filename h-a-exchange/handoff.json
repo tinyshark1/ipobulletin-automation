@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 708,
+      "title": "BEL Order Influx: \u20b9648 Crore Win Bolsters Public Sector Defence Outlook",
+      "link": "https://ipobulletin.com/market-analysis/bel-order-influx-%e2%82%b9648-crore-win-bolsters-public-sector-defence-outlook/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 09:24:54 AM IST"
+    },
+    {
+      "id": 705,
+      "title": "Orissa Minerals Development Company Q1 Results: Net Profit Touches \u20b93.45 Crore on 47.91% Revenue Surge",
+      "link": "https://ipobulletin.com/market-analysis/orissa-minerals-development-company-q1-results-net-profit-touches-%e2%82%b93-45-crore-on-47-91-revenue-surge/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 09:24:54 AM IST"
+    },
+    {
+      "id": 703,
+      "title": "Stock Market Alert: Railway PSU Surges 5% on Prasar Bharti Order Win",
+      "link": "https://ipobulletin.com/market-analysis/stock-market-alert-railway-psu-surges-5-on-prasar-bharti-order-win/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 09:24:54 AM IST"
+    },
+    {
       "id": 701,
       "title": "Six Market Debuts on Dalal Street: Listing Day Analysis & Sector Sentiment",
       "link": "https://ipobulletin.com/listing-day-reviews/six-market-debuts-on-dalal-street-listing-day-analysis-sector-sentiment/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/axiom-gas-engineering-ipo-valuation-analysis-sector-peer-benchmarks/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 01:04:00 AM IST"
-    },
-    {
-      "id": 674,
-      "title": "Stock Market Outlook: Sensex, Nifty Cues & Asian Indices on September 18, 2026",
-      "link": "https://ipobulletin.com/market-analysis/stock-market-outlook-sensex-nifty-cues-asian-indices-on-september-18-2026/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 12:40:48 AM IST"
-    },
-    {
-      "id": 671,
-      "title": "Elevate Campuses IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/elevate-campuses-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 09:34:15 PM IST"
-    },
-    {
-      "id": 664,
-      "title": "Mutual Fund Allocation Strategy: AMC Behavior & Manager Style Checklist",
-      "link": "https://ipobulletin.com/market-analysis/mutual-fund-allocation-strategy-amc-behavior-manager-style-checklist/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 06:04:50 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 08:54:27 AM IST",
+  "last_updated_at": "2026-09-18 09:24:54 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 08:54:27 AM IST",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 09:24:54 AM IST",
   "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
