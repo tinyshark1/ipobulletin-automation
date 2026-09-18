@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 936,
+      "title": "Saraswati Saree Depot IPO: Valuation Analysis & Working Capital Dynamics",
+      "link": "https://ipobulletin.com/ipo-news-analysis/saraswati-saree-depot-ipo-valuation-analysis-working-capital-dynamics/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 10:54:36 PM IST"
+    },
+    {
+      "id": 934,
+      "title": "Vama Wovenfab IPO: Valuation Analysis, Peer Benchmarks & GMP Trends",
+      "link": "https://ipobulletin.com/gmp-updates/vama-wovenfab-ipo-valuation-analysis-peer-benchmarks-gmp-trends/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 10:54:36 PM IST"
+    },
+    {
+      "id": 932,
+      "title": "Elevate Campuses IPO: Valuation Analysis & Key Issue Details",
+      "link": "https://ipobulletin.com/ipo-news-analysis/elevate-campuses-ipo-valuation-analysis-key-issue-details/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 10:54:36 PM IST"
+    },
+    {
       "id": 930,
       "title": "Orient Technologies IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
       "link": "https://ipobulletin.com/ipo-news-analysis/orient-technologies-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 09:54:28 PM IST"
-    },
-    {
-      "id": 904,
-      "title": "Northern Arc Capital IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/northern-arc-capital-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 04:04:16 PM IST"
-    },
-    {
-      "id": 902,
-      "title": "Manba Finance IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/manba-finance-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 04:04:16 PM IST"
-    },
-    {
-      "id": 900,
-      "title": "Why US Stocks Are Falling: Treasury Yields, AI Fears & Fed Outlook",
-      "link": "https://ipobulletin.com/market-analysis/why-us-stocks-are-falling-treasury-yields-ai-fears-fed-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 04:04:16 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 05:07:46 PM IST",
+  "last_updated_at": "2026-09-18 10:54:36 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 05:07:46 PM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 10:54:36 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
