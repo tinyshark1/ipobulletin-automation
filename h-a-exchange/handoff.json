@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 837,
+      "title": "Chinese Stocks Rally: US-China Trade Talks & AI Chip Access Drive Sentiment",
+      "link": "https://ipobulletin.com/market-analysis/chinese-stocks-rally-us-china-trade-talks-ai-chip-access-drive-sentiment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 11:38:24 AM IST"
+    },
+    {
       "id": 835,
       "title": "Rossell Techsys Preferential Allotment: Capital Structure & Impact Analysis",
       "link": "https://ipobulletin.com/market-analysis/rossell-techsys-preferential-allotment-capital-structure-impact-analysis/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/psu-defense-sector-valuations-multi-year-order-books-p-e-multiples/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 08:38:27 AM IST"
-    },
-    {
-      "id": 804,
-      "title": "Western Carriers: 10% Margins & Debt Reduction Bolster Multi-Modal Logistics",
-      "link": "https://ipobulletin.com/market-analysis/western-carriers-10-margins-debt-reduction-bolster-multi-modal-logistics/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 08:38:27 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 04:23:31 PM IST",
+  "last_updated_at": "2026-09-18 11:38:24 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 04:23:31 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 11:38:24 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
