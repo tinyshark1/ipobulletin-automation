@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 679,
+      "title": "Tata Group & Wipro Lead Market Watch: Key Catalysts Shaping Friday Trade",
+      "link": "https://ipobulletin.com/market-analysis/tata-group-wipro-lead-market-watch-key-catalysts-shaping-friday-trade/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 01:04:00 AM IST"
+    },
+    {
+      "id": 676,
+      "title": "Axiom Gas Engineering IPO: Valuation Analysis & Sector Peer Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/axiom-gas-engineering-ipo-valuation-analysis-sector-peer-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 01:04:00 AM IST"
+    },
+    {
       "id": 674,
       "title": "Stock Market Outlook: Sensex, Nifty Cues & Asian Indices on September 18, 2026",
       "link": "https://ipobulletin.com/market-analysis/stock-market-outlook-sensex-nifty-cues-asian-indices-on-september-18-2026/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-subscribed-42-on-day-1-niis-lead-demand-in-%e2%82%b922569-cr-issue/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 02:38:06 PM IST"
-    },
-    {
-      "id": 638,
-      "title": "Coal India Board Appointment: Northern Coalfields Leadership Shift & Outlook",
-      "link": "https://ipobulletin.com/market-analysis/coal-india-board-appointment-northern-coalfields-leadership-shift-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 02:04:17 PM IST"
-    },
-    {
-      "id": 635,
-      "title": "Sai Urja IPO Preview: Valuation Analysis, Peer Metrics & GMP Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/sai-urja-ipo-preview-valuation-analysis-peer-metrics-gmp-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 02:04:17 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 12:40:48 AM IST",
+  "last_updated_at": "2026-09-18 01:04:00 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 12:40:48 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 01:04:00 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
