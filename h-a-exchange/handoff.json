@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 892,
+      "title": "HDB Financial Services IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hdb-financial-services-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 03:36:52 PM IST"
+    },
+    {
+      "id": 890,
+      "title": "Vishal Mega Mart IPO: Valuation Analysis, Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/vishal-mega-mart-ipo-valuation-analysis-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 03:36:52 PM IST"
+    },
+    {
+      "id": 888,
+      "title": "Century Business Media IPO: Issue Details, SME Focus & Tracking Insights",
+      "link": "https://ipobulletin.com/ipo-news-analysis/century-business-media-ipo-issue-details-sme-focus-tracking-insights/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 03:36:52 PM IST"
+    },
+    {
       "id": 886,
       "title": "Avanse Financial Services IPO: Valuation Analysis & Education Loan Growth",
       "link": "https://ipobulletin.com/ipo-news-analysis/avanse-financial-services-ipo-valuation-analysis-education-loan-growth/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/quanto-agroworld-ipo-subscription-metrics-key-dates-market-sentiment/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 07:54:15 PM IST"
-    },
-    {
-      "id": 862,
-      "title": "Maharaja & Speedex India Debuts at 34% Premium: Listing Analysis",
-      "link": "https://ipobulletin.com/listing-day-reviews/maharaja-speedex-india-debuts-at-34-premium-listing-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 02:04:48 PM IST"
-    },
-    {
-      "id": 860,
-      "title": "Why the Japanese Yen Is Falling After BOJ's Pivot: Long-Term Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-the-japanese-yen-is-falling-after-bojs-pivot-long-term-financial-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 02:04:48 PM IST"
-    },
-    {
-      "id": 858,
-      "title": "RateGain Travel Technologies: Fastest Growing SaaS Title Bolsters Valuation",
-      "link": "https://ipobulletin.com/market-analysis/rategain-travel-technologies-fastest-growing-saas-title-bolsters-valuation/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 07:24:11 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 08:54:40 PM IST",
+  "last_updated_at": "2026-09-18 03:36:52 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 08:54:40 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 03:36:52 PM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
