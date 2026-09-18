@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 898,
+      "title": "Diffusion Engineers IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/diffusion-engineers-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 09:25:58 PM IST"
+    },
+    {
+      "id": 896,
+      "title": "Hexaware Technologies IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hexaware-technologies-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 09:25:58 PM IST"
+    },
+    {
+      "id": 894,
+      "title": "SIFs: How This New Asset Class Bridges Mutual Funds & Alternative Investments",
+      "link": "https://ipobulletin.com/expert-opinions/sifs-how-this-new-asset-class-bridges-mutual-funds-alternative-investments/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 09:25:58 PM IST"
+    },
+    {
       "id": 892,
       "title": "HDB Financial Services IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
       "link": "https://ipobulletin.com/ipo-news-analysis/hdb-financial-services-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals-3/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 08:24:33 PM IST"
-    },
-    {
-      "id": 868,
-      "title": "Crypto Asset Allocation: Bitcoin Outperforms Ethereum & Solana Across Five Years",
-      "link": "https://ipobulletin.com/market-analysis/crypto-asset-allocation-bitcoin-outperforms-ethereum-solana-across-five-years/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 02:36:28 PM IST"
-    },
-    {
-      "id": 866,
-      "title": "Shakti Polytarp IPO: Valuation, SME Issue Size & Grey Market Tracking",
-      "link": "https://ipobulletin.com/gmp-updates/shakti-polytarp-ipo-valuation-sme-issue-size-grey-market-tracking/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 07:54:15 PM IST"
-    },
-    {
-      "id": 864,
-      "title": "Quanto Agroworld IPO: Subscription Metrics, Key Dates & Market Sentiment",
-      "link": "https://ipobulletin.com/ipo-news-analysis/quanto-agroworld-ipo-subscription-metrics-key-dates-market-sentiment/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 07:54:15 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 03:36:52 PM IST",
+  "last_updated_at": "2026-09-18 09:25:58 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 03:36:52 PM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 09:25:58 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
