@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 910,
+      "title": "Arkade Developers IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/arkade-developers-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 09:54:28 PM IST"
+    },
+    {
+      "id": 908,
+      "title": "ArMee Infotech IPO: Price Band \u20b9350\u2013\u20b9375, Issue Size & Valuation Analysis",
+      "link": "https://ipobulletin.com/ipo-news-analysis/armee-infotech-ipo-price-band-%e2%82%b9350-%e2%82%b9375-issue-size-valuation-analysis/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 09:54:28 PM IST"
+    },
+    {
+      "id": 906,
+      "title": "Varmora Granito IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 09:54:28 PM IST"
+    },
+    {
       "id": 904,
       "title": "Northern Arc Capital IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
       "link": "https://ipobulletin.com/ipo-news-analysis/northern-arc-capital-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/lenskart-block-deal-platinum-jasmine-stake-sale-what-it-signals-for-investors/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 08:54:40 PM IST"
-    },
-    {
-      "id": 880,
-      "title": "Smartworks Coworking IPO: Valuation Analysis & Sector Peer Benchmarks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/smartworks-coworking-ipo-valuation-analysis-sector-peer-benchmarks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 03:07:17 PM IST"
-    },
-    {
-      "id": 878,
-      "title": "One Mobikwik Systems IPO: Valuation Analysis & Fresh Issue Breakdown",
-      "link": "https://ipobulletin.com/ipo-news-analysis/one-mobikwik-systems-ipo-valuation-analysis-fresh-issue-breakdown/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 03:07:17 PM IST"
-    },
-    {
-      "id": 876,
-      "title": "Asirvad Microfinance IPO: Valuation, Manappuram Parentage & Key Risks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/asirvad-microfinance-ipo-valuation-manappuram-parentage-key-risks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 03:07:17 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 04:04:16 PM IST",
+  "last_updated_at": "2026-09-18 09:54:28 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 04:04:16 PM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 09:54:28 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
