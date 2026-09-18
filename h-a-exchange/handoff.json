@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 923,
+      "title": "Kross Limited IPO: Valuation Analysis & OEM Supply Footprint",
+      "link": "https://ipobulletin.com/ipo-news-analysis/kross-limited-ipo-valuation-analysis-oem-supply-footprint/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 10:24:28 PM IST"
+    },
+    {
+      "id": 921,
+      "title": "Indian Rupee Holds at 95.89 vs USD: Crude Correction & Fed Rates Cushion Fall",
+      "link": "https://ipobulletin.com/market-analysis/indian-rupee-holds-at-95-89-vs-usd-crude-correction-fed-rates-cushion-fall/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 10:24:28 PM IST"
+    },
+    {
+      "id": 919,
+      "title": "Nifty 50 Market Analysis: Elevated Bond Yields and PE Valuation Pressures",
+      "link": "https://ipobulletin.com/market-analysis/nifty-50-market-analysis-elevated-bond-yields-and-pe-valuation-pressures/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 10:24:28 PM IST"
+    },
+    {
       "id": 916,
       "title": "Why Railway PSU Stocks Are Surging: Balance Sheet Health & CapEx Triggers",
       "link": "https://ipobulletin.com/market-analysis/why-railway-psu-stocks-are-surging-balance-sheet-health-capex-triggers/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/expert-opinions/sifs-how-this-new-asset-class-bridges-mutual-funds-alternative-investments/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 09:25:58 PM IST"
-    },
-    {
-      "id": 892,
-      "title": "HDB Financial Services IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/hdb-financial-services-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 03:36:52 PM IST"
-    },
-    {
-      "id": 890,
-      "title": "Vishal Mega Mart IPO: Valuation Analysis, Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/vishal-mega-mart-ipo-valuation-analysis-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 03:36:52 PM IST"
-    },
-    {
-      "id": 888,
-      "title": "Century Business Media IPO: Issue Details, SME Focus & Tracking Insights",
-      "link": "https://ipobulletin.com/ipo-news-analysis/century-business-media-ipo-issue-details-sme-focus-tracking-insights/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 03:36:52 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 04:36:34 PM IST",
+  "last_updated_at": "2026-09-18 10:24:28 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 04:36:34 PM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 10:24:28 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
