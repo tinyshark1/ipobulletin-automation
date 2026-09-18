@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 674,
+      "title": "Stock Market Outlook: Sensex, Nifty Cues & Asian Indices on September 18, 2026",
+      "link": "https://ipobulletin.com/market-analysis/stock-market-outlook-sensex-nifty-cues-asian-indices-on-september-18-2026/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 12:40:48 AM IST"
+    },
+    {
       "id": 671,
       "title": "Elevate Campuses IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/elevate-campuses-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/sai-urja-ipo-preview-valuation-analysis-peer-metrics-gmp-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 02:04:17 PM IST"
-    },
-    {
-      "id": 633,
-      "title": "Robokidz Eduventures IPO: Valuation Analysis & Key Issue Details",
-      "link": "https://ipobulletin.com/ipo-news-analysis/robokidz-eduventures-ipo-valuation-analysis-key-issue-details/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 02:04:17 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-17 09:34:15 PM IST",
+  "last_updated_at": "2026-09-18 12:40:48 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-17 09:34:15 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 12:40:48 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
