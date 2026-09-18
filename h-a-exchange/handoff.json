@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 758,
+      "title": "Adroit Industries IPO: Price Band \u20b9126\u2013\u20b9134, Issue Size & Valuation Analysis",
+      "link": "https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-price-band-%e2%82%b9126-%e2%82%b9134-issue-size-valuation-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 06:40:54 AM IST"
+    },
+    {
+      "id": 756,
+      "title": "RBI Liquidity Drain: \u20b950,000 Cr OMO Sale and Yield Impacts",
+      "link": "https://ipobulletin.com/market-analysis/rbi-liquidity-drain-%e2%82%b950000-cr-omo-sale-and-yield-impacts/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 06:40:54 AM IST"
+    },
+    {
+      "id": 754,
+      "title": "Bank of Baroda Report: Large IPO Pipeline to Boost Corporate Capex",
+      "link": "https://ipobulletin.com/market-analysis/bank-of-baroda-report-large-ipo-pipeline-to-boost-corporate-capex/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 06:40:54 AM IST"
+    },
+    {
       "id": 752,
       "title": "Ather Energy IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/ather-energy-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/yatharth-hospitals-surge-advents-%e2%82%b93150-crore-buyout-strategic-impact/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 10:55:12 AM IST"
-    },
-    {
-      "id": 726,
-      "title": "Why Skyways Air Services Shares Are Surging: Q1 Profit & Dividend Trigger",
-      "link": "https://ipobulletin.com/market-analysis/why-skyways-air-services-shares-are-surging-q1-profit-dividend-trigger/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 10:55:12 AM IST"
-    },
-    {
-      "id": 724,
-      "title": "Why South Korean Shares Are Surging: Chip Rally & Treasury Yields",
-      "link": "https://ipobulletin.com/market-analysis/why-south-korean-shares-are-surging-chip-rally-treasury-yields/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 05:03:09 AM IST"
-    },
-    {
-      "id": 722,
-      "title": "National Stock Exchange IPO: Valuation Analysis & Broker Recommendations",
-      "link": "https://ipobulletin.com/ipo-news-analysis/national-stock-exchange-ipo-valuation-analysis-broker-recommendations/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 05:03:09 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 11:54:31 AM IST",
+  "last_updated_at": "2026-09-18 06:40:54 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 11:54:31 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 06:40:54 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
