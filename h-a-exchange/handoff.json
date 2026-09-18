@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 712,
+      "title": "Swiggy IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/swiggy-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 04:04:17 AM IST"
+    },
+    {
+      "id": 710,
+      "title": "Why IndiGo Shares Are in Focus: Ancillary Price Hikes & Balance Sheet Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-indigo-shares-are-in-focus-ancillary-price-hikes-balance-sheet-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 04:04:17 AM IST"
+    },
+    {
       "id": 708,
       "title": "BEL Order Influx: \u20b9648 Crore Win Bolsters Public Sector Defence Outlook",
       "link": "https://ipobulletin.com/market-analysis/bel-order-influx-%e2%82%b9648-crore-win-bolsters-public-sector-defence-outlook/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/artemis-medicare-services-expansion-plans-qip-strategy-drive-stock-momentum/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 02:37:14 AM IST"
-    },
-    {
-      "id": 679,
-      "title": "Tata Group & Wipro Lead Market Watch: Key Catalysts Shaping Friday Trade",
-      "link": "https://ipobulletin.com/market-analysis/tata-group-wipro-lead-market-watch-key-catalysts-shaping-friday-trade/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 01:04:00 AM IST"
-    },
-    {
-      "id": 676,
-      "title": "Axiom Gas Engineering IPO: Valuation Analysis & Sector Peer Benchmarks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/axiom-gas-engineering-ipo-valuation-analysis-sector-peer-benchmarks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 01:04:00 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 09:24:54 AM IST",
+  "last_updated_at": "2026-09-18 04:04:17 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 09:24:54 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 04:04:17 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
