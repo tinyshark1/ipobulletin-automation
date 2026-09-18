@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 866,
+      "title": "Shakti Polytarp IPO: Valuation, SME Issue Size & Grey Market Tracking",
+      "link": "https://ipobulletin.com/gmp-updates/shakti-polytarp-ipo-valuation-sme-issue-size-grey-market-tracking/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 07:54:15 PM IST"
+    },
+    {
+      "id": 864,
+      "title": "Quanto Agroworld IPO: Subscription Metrics, Key Dates & Market Sentiment",
+      "link": "https://ipobulletin.com/ipo-news-analysis/quanto-agroworld-ipo-subscription-metrics-key-dates-market-sentiment/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 07:54:15 PM IST"
+    },
+    {
       "id": 862,
       "title": "Maharaja & Speedex India Debuts at 34% Premium: Listing Analysis",
       "link": "https://ipobulletin.com/listing-day-reviews/maharaja-speedex-india-debuts-at-34-premium-listing-analysis/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/chinese-stocks-rally-us-china-trade-talks-ai-chip-access-drive-sentiment/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 11:38:24 AM IST"
-    },
-    {
-      "id": 835,
-      "title": "Rossell Techsys Preferential Allotment: Capital Structure & Impact Analysis",
-      "link": "https://ipobulletin.com/market-analysis/rossell-techsys-preferential-allotment-capital-structure-impact-analysis/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 04:23:31 PM IST"
-    },
-    {
-      "id": 833,
-      "title": "Premier Energies Debuts at 120% Premium: Listing Analysis & Growth Outlook",
-      "link": "https://ipobulletin.com/listing-day-reviews/premier-energies-debuts-at-120-premium-listing-analysis-growth-outlook/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 03:23:40 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 02:04:48 PM IST",
+  "last_updated_at": "2026-09-18 07:54:15 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 02:04:48 PM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 07:54:15 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
