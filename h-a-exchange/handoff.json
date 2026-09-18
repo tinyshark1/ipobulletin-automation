@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 959,
+      "title": "Ola Electric: Consolidation Phase as 35% Market Share Meets Service Network Scaling",
+      "link": "https://ipobulletin.com/market-analysis/ola-electric-consolidation-phase-as-35-market-share-meets-service-network-scaling/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 06:38:44 PM IST"
+    },
+    {
+      "id": 956,
+      "title": "Warren Buffett Succession: Howard Buffett Takes Berkshire Chair",
+      "link": "https://ipobulletin.com/expert-opinions/warren-buffett-succession-howard-buffett-takes-berkshire-chair/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 06:38:44 PM IST"
+    },
+    {
+      "id": 954,
+      "title": "Jindal Supreme IPO Subscribed 181x: Retail & HNI Bidding Breakdown",
+      "link": "https://ipobulletin.com/ipo-news-analysis/jindal-supreme-ipo-subscribed-181x-retail-hni-bidding-breakdown/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 06:38:44 PM IST"
+    },
+    {
       "id": 952,
       "title": "Hero Fincorp IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
       "link": "https://ipobulletin.com/ipo-news-analysis/hero-fincorp-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/tolins-tyres-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 05:07:46 PM IST"
-    },
-    {
-      "id": 923,
-      "title": "Kross Limited IPO: Valuation Analysis & OEM Supply Footprint",
-      "link": "https://ipobulletin.com/ipo-news-analysis/kross-limited-ipo-valuation-analysis-oem-supply-footprint/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 10:24:28 PM IST"
-    },
-    {
-      "id": 921,
-      "title": "Indian Rupee Holds at 95.89 vs USD: Crude Correction & Fed Rates Cushion Fall",
-      "link": "https://ipobulletin.com/market-analysis/indian-rupee-holds-at-95-89-vs-usd-crude-correction-fed-rates-cushion-fall/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 10:24:28 PM IST"
-    },
-    {
-      "id": 919,
-      "title": "Nifty 50 Market Analysis: Elevated Bond Yields and PE Valuation Pressures",
-      "link": "https://ipobulletin.com/market-analysis/nifty-50-market-analysis-elevated-bond-yields-and-pe-valuation-pressures/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 10:24:28 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 06:04:31 PM IST",
+  "last_updated_at": "2026-09-18 06:38:44 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 06:04:31 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 06:38:44 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
