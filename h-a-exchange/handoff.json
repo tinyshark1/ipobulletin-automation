@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 967,
+      "title": "Akums Drugs CDMO Scale: Margin Catalysts & Peer Valuation Benchmarks",
+      "link": "https://ipobulletin.com/market-analysis/akums-drugs-cdmo-scale-margin-catalysts-peer-valuation-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 07:05:10 PM IST"
+    },
+    {
+      "id": 965,
+      "title": "Ceigall India Debuts: Listing Day Lessons & Valuation Multiple Analysis",
+      "link": "https://ipobulletin.com/market-analysis/ceigall-india-debuts-listing-day-lessons-valuation-multiple-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 07:05:10 PM IST"
+    },
+    {
+      "id": 962,
+      "title": "Hi-Tech Flow Solutions IPO: \u20b9300 Cr Fresh Issue & Infrastructure Growth",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hi-tech-flow-solutions-ipo-%e2%82%b9300-cr-fresh-issue-infrastructure-growth/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 07:05:10 PM IST"
+    },
+    {
       "id": 959,
       "title": "Ola Electric: Consolidation Phase as 35% Market Share Meets Service Network Scaling",
       "link": "https://ipobulletin.com/market-analysis/ola-electric-consolidation-phase-as-35-market-share-meets-service-network-scaling/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/elevate-campuses-ipo-valuation-analysis-key-issue-details/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 10:54:36 PM IST"
-    },
-    {
-      "id": 930,
-      "title": "Orient Technologies IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/orient-technologies-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 05:07:46 PM IST"
-    },
-    {
-      "id": 928,
-      "title": "Gala Precision Engineering Debuts at Stellar Premium: Listing Day Analysis",
-      "link": "https://ipobulletin.com/listing-day-reviews/gala-precision-engineering-debuts-at-stellar-premium-listing-day-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 05:07:46 PM IST"
-    },
-    {
-      "id": 925,
-      "title": "Tolins Tyres IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/tolins-tyres-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 05:07:46 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 06:38:44 PM IST",
+  "last_updated_at": "2026-09-18 07:05:10 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 06:38:44 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 07:05:10 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
