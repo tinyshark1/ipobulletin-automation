@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 791,
+      "title": "US Market SEC Tokenized Stock Rules: Five-Year Exemption & Sector Impact",
+      "link": "https://ipobulletin.com/market-analysis/us-market-sec-tokenized-stock-rules-five-year-exemption-sector-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 08:03:51 AM IST"
+    },
+    {
+      "id": 789,
+      "title": "Orion180 IPO Prices at $12: Raising $240M Below Target Range on Nasdaq",
+      "link": "https://ipobulletin.com/ipo-news-analysis/orion180-ipo-prices-at-12-raising-240m-below-target-range-on-nasdaq/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 08:03:51 AM IST"
+    },
+    {
+      "id": 787,
+      "title": "US Market Pressures: Nike Valuation Concerns and Blue-Chip Index Risks",
+      "link": "https://ipobulletin.com/market-analysis/us-market-pressures-nike-valuation-concerns-and-blue-chip-index-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 08:03:51 AM IST"
+    },
+    {
       "id": 785,
       "title": "Vama Wovenfab IPO Allotment: Maashitla & BSE Status Check, 2.67x Demand",
       "link": "https://ipobulletin.com/ipo-news-analysis/vama-wovenfab-ipo-allotment-maashitla-bse-status-check-2-67x-demand/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/national-stock-exchange-self-listing-sebi-chief-clarifies-platform-trading-status/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 12:24:18 PM IST"
-    },
-    {
-      "id": 760,
-      "title": "National Stock Exchange Anchor Allocation: $703 Million Secured in Mega IPO",
-      "link": "https://ipobulletin.com/ipo-news-analysis/national-stock-exchange-anchor-allocation-703-million-secured-in-mega-ipo/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 12:24:18 PM IST"
-    },
-    {
-      "id": 758,
-      "title": "Adroit Industries IPO: Price Band \u20b9126\u2013\u20b9134, Issue Size & Valuation Analysis",
-      "link": "https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-price-band-%e2%82%b9126-%e2%82%b9134-issue-size-valuation-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 06:40:54 AM IST"
-    },
-    {
-      "id": 756,
-      "title": "RBI Liquidity Drain: \u20b950,000 Cr OMO Sale and Yield Impacts",
-      "link": "https://ipobulletin.com/market-analysis/rbi-liquidity-drain-%e2%82%b950000-cr-omo-sale-and-yield-impacts/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 06:40:54 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 01:24:38 PM IST",
+  "last_updated_at": "2026-09-18 08:03:51 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 01:24:38 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 08:03:51 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
