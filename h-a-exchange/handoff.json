@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 730,
+      "title": "ESDS Software Solutions Falls 15%: Cooling Rally & What Investors Must Know",
+      "link": "https://ipobulletin.com/ipo-news-analysis/esds-software-solutions-falls-15-cooling-rally-what-investors-must-know/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 10:55:12 AM IST"
+    },
+    {
+      "id": 728,
+      "title": "Yatharth Hospitals Surge: Advent's \u20b93,150-Crore Buyout & Strategic Impact",
+      "link": "https://ipobulletin.com/market-analysis/yatharth-hospitals-surge-advents-%e2%82%b93150-crore-buyout-strategic-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 10:55:12 AM IST"
+    },
+    {
+      "id": 726,
+      "title": "Why Skyways Air Services Shares Are Surging: Q1 Profit & Dividend Trigger",
+      "link": "https://ipobulletin.com/market-analysis/why-skyways-air-services-shares-are-surging-q1-profit-dividend-trigger/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 10:55:12 AM IST"
+    },
+    {
       "id": 724,
       "title": "Why South Korean Shares Are Surging: Chip Rally & Treasury Yields",
       "link": "https://ipobulletin.com/market-analysis/why-south-korean-shares-are-surging-chip-rally-treasury-yields/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/listing-day-reviews/six-market-debuts-on-dalal-street-listing-day-analysis-sector-sentiment/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 08:54:27 AM IST"
-    },
-    {
-      "id": 699,
-      "title": "Indian Rupee Volatility: U.S. Fed Rate Hike & Oil Tariffs Impact",
-      "link": "https://ipobulletin.com/market-analysis/indian-rupee-volatility-u-s-fed-rate-hike-oil-tariffs-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 08:54:27 AM IST"
-    },
-    {
-      "id": 697,
-      "title": "GIFT Nifty Tepid Open: Brent Near $104 & US Fed Policy Impact on D-St",
-      "link": "https://ipobulletin.com/market-analysis/gift-nifty-tepid-open-brent-near-104-us-fed-policy-impact-on-d-st/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 08:54:27 AM IST"
-    },
-    {
-      "id": 694,
-      "title": "Why Crude Oil Is Falling: West Asia Supply Hopes & Impact on Indian Markets",
-      "link": "https://ipobulletin.com/market-analysis/why-crude-oil-is-falling-west-asia-supply-hopes-impact-on-indian-markets/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 08:40:08 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 05:03:09 AM IST",
+  "last_updated_at": "2026-09-18 10:55:12 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 05:03:09 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 10:55:12 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
