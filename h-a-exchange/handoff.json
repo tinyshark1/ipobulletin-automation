@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 845,
+      "title": "Jindal Supreme IPO: Valuation Analysis, Sector Peer Benchmarks & GMP",
+      "link": "https://ipobulletin.com/ipo-news-analysis/jindal-supreme-ipo-valuation-analysis-sector-peer-benchmarks-gmp/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 01:04:13 PM IST"
+    },
+    {
       "id": 843,
       "title": "Hero Motors IPO Subscribed 6.66x: Demand Breakdown & Listing Outlook",
       "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-subscribed-6-66x-demand-breakdown-listing-outlook/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/elevate-campuses-ipo-valuation-analysis-peer-benchmarks-issue-size/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 09:04:00 AM IST"
-    },
-    {
-      "id": 813,
-      "title": "Axiom Gas Engineering IPO: Price Band \u20b950\u2013\u20b953, Issue Size & Key Metrics",
-      "link": "https://ipobulletin.com/ipo-news-analysis/axiom-gas-engineering-ipo-price-band-%e2%82%b950-%e2%82%b953-issue-size-key-metrics/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 02:25:07 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 12:42:19 PM IST",
+  "last_updated_at": "2026-09-18 01:04:13 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 12:42:19 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 01:04:13 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
