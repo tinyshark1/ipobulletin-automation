@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 752,
+      "title": "Ather Energy IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/ather-energy-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 11:54:31 AM IST"
+    },
+    {
+      "id": 750,
+      "title": "NTPC Green Energy IPO Preview: Peer Valuations & Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/ntpc-green-energy-ipo-preview-peer-valuations-grey-market-signals/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 11:54:31 AM IST"
+    },
+    {
       "id": 748,
       "title": "Veegaland Developers Debuts at 10% Premium: Listing Analysis & Valuation",
       "link": "https://ipobulletin.com/listing-day-reviews/veegaland-developers-debuts-at-10-premium-listing-analysis-valuation/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/national-stock-exchange-ipo-valuation-analysis-broker-recommendations/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 05:03:09 AM IST"
-    },
-    {
-      "id": 720,
-      "title": "Waaree Energies IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/waaree-energies-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 04:37:10 AM IST"
-    },
-    {
-      "id": 718,
-      "title": "Afcons Infrastructure IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/afcons-infrastructure-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 04:37:10 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 06:04:30 AM IST",
+  "last_updated_at": "2026-09-18 11:54:31 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 06:04:30 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 11:54:31 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
