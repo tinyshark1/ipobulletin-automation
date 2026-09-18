@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 720,
+      "title": "Waaree Energies IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/waaree-energies-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 04:37:10 AM IST"
+    },
+    {
+      "id": 718,
+      "title": "Afcons Infrastructure IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/afcons-infrastructure-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 04:37:10 AM IST"
+    },
+    {
       "id": 716,
       "title": "DEE Development Engineers Strategy: Clean Energy Shifts and Growth Focus",
       "link": "https://ipobulletin.com/market-analysis/dee-development-engineers-strategy-clean-energy-shifts-and-growth-focus/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/trade-setup-september-18-15-market-triggers-financial-impact-analysis/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 08:40:08 AM IST"
-    },
-    {
-      "id": 688,
-      "title": "Asian Markets Surge: Oil Price Drop & Wall Street Tech Rally Fuel Optimism",
-      "link": "https://ipobulletin.com/market-analysis/asian-markets-surge-oil-price-drop-wall-street-tech-rally-fuel-optimism/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 03:04:35 AM IST"
-    },
-    {
-      "id": 686,
-      "title": "Government Infrastructure Funding: Long-Term Liability Strategy & Impact",
-      "link": "https://ipobulletin.com/market-analysis/government-infrastructure-funding-long-term-liability-strategy-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 03:04:35 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 09:54:04 AM IST",
+  "last_updated_at": "2026-09-18 04:37:10 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 09:54:04 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 04:37:10 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
