@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 930,
+      "title": "Orient Technologies IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/orient-technologies-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 05:07:46 PM IST"
+    },
+    {
+      "id": 928,
+      "title": "Gala Precision Engineering Debuts at Stellar Premium: Listing Day Analysis",
+      "link": "https://ipobulletin.com/listing-day-reviews/gala-precision-engineering-debuts-at-stellar-premium-listing-day-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 05:07:46 PM IST"
+    },
+    {
+      "id": 925,
+      "title": "Tolins Tyres IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/tolins-tyres-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 05:07:46 PM IST"
+    },
+    {
       "id": 923,
       "title": "Kross Limited IPO: Valuation Analysis & OEM Supply Footprint",
       "link": "https://ipobulletin.com/ipo-news-analysis/kross-limited-ipo-valuation-analysis-oem-supply-footprint/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-us-stocks-are-falling-treasury-yields-ai-fears-fed-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 04:04:16 PM IST"
-    },
-    {
-      "id": 898,
-      "title": "Diffusion Engineers IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/diffusion-engineers-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 09:25:58 PM IST"
-    },
-    {
-      "id": 896,
-      "title": "Hexaware Technologies IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/hexaware-technologies-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 09:25:58 PM IST"
-    },
-    {
-      "id": 894,
-      "title": "SIFs: How This New Asset Class Bridges Mutual Funds & Alternative Investments",
-      "link": "https://ipobulletin.com/expert-opinions/sifs-how-this-new-asset-class-bridges-mutual-funds-alternative-investments/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 09:25:58 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 10:24:28 PM IST",
+  "last_updated_at": "2026-09-18 05:07:46 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 10:24:28 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 05:07:46 PM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
