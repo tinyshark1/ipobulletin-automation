@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 813,
+      "title": "Axiom Gas Engineering IPO: Price Band \u20b950\u2013\u20b953, Issue Size & Key Metrics",
+      "link": "https://ipobulletin.com/ipo-news-analysis/axiom-gas-engineering-ipo-price-band-%e2%82%b950-%e2%82%b953-issue-size-key-metrics/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 02:25:07 PM IST"
+    },
+    {
+      "id": 811,
+      "title": "Why Nifty 50 Shares Are Surging: Moody's GDP Upgrade & Crude Pullback",
+      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-shares-are-surging-moodys-gdp-upgrade-crude-pullback/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 02:25:07 PM IST"
+    },
+    {
+      "id": 808,
+      "title": "Pernia's Pop-Up Shop INR 680 Cr IPO: Legal Titans CAM, Khaitan & A&O Lead",
+      "link": "https://ipobulletin.com/ipo-news-analysis/pernias-pop-up-shop-inr-680-cr-ipo-legal-titans-cam-khaitan-ao-lead/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 02:25:07 PM IST"
+    },
+    {
       "id": 806,
       "title": "PSU Defense Sector Valuations: Multi-Year Order Books & P/E Multiples",
       "link": "https://ipobulletin.com/market-analysis/psu-defense-sector-valuations-multi-year-order-books-p-e-multiples/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/listing-day-reviews/raksan-transformers-debuts-at-flat-listing-listing-day-analysis-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 07:37:05 AM IST"
-    },
-    {
-      "id": 779,
-      "title": "Smallcap Mutual Fund Alpha: 5 High-Conviction Stocks Driving 23% Returns",
-      "link": "https://ipobulletin.com/market-analysis/smallcap-mutual-fund-alpha-5-high-conviction-stocks-driving-23-returns/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 07:37:05 AM IST"
-    },
-    {
-      "id": 777,
-      "title": "Why CoreWeave Shares Are Falling: $3B Capital Raise & Long-Term Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-coreweave-shares-are-falling-3b-capital-raise-long-term-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 12:54:39 PM IST"
-    },
-    {
-      "id": 775,
-      "title": "Why Tata Group Shares Are Falling: Governance Clash & Long-Term Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-tata-group-shares-are-falling-governance-clash-long-term-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 12:54:39 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 08:38:27 AM IST",
+  "last_updated_at": "2026-09-18 02:25:07 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 08:38:27 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 02:25:07 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
