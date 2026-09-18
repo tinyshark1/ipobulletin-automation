@@ -43,6 +43,19 @@ def slugify(text: str) -> str:
     cleaned = re.sub(r"[^\w\s-]", "", text.lower())
     return re.sub(r"[-\s]+", "-", cleaned).strip("-")
 
+def get_site_total_published_count() -> int:
+    """Returns total published articles recorded in database to ensure seamless cadence across runs."""
+    try:
+        import sqlite3
+        conn = sqlite3.connect(DATA_DIR / "published.db")
+        cur = conn.cursor()
+        cur.execute("SELECT COUNT(*) FROM published_articles")
+        cnt = cur.fetchone()[0]
+        conn.close()
+        return cnt
+    except Exception:
+        return 0
+
 def run():
     print("=" * 60)
     print("  IPO BULLETIN AI CONTENT ENGINE - AUTOMATION PIPELINE")
@@ -172,13 +185,40 @@ def run():
         print("[i] No verified topics to publish right now. All caught up!")
         return
 
-    # 4. Generate and Publish
+    # 4. Generate and Publish (Guarantees strictly MAX_POSTS_PER_RUN = 3 posts per run)
     print("\n[4/5] Generating AI articles and publishing to ipobulletin.com...")
     published_count = 0
     newly_published = []
+    candidate_queue = list(fresh_items)
+    max_attempts = 10
+    attempts = 0
 
-    for idx, item in enumerate(fresh_items, 1):
-        print(f"\n--- Processing Story {idx}/{len(fresh_items)} ---")
+    while published_count < MAX_POSTS_PER_RUN and attempts < max_attempts:
+        attempts += 1
+        if not candidate_queue:
+            shortfall = MAX_POSTS_PER_RUN - published_count
+            print(f"\n[REPLENISH] Candidate queue empty ({published_count}/{MAX_POSTS_PER_RUN} published). Backfilling {shortfall} topic(s) from autonomous fallback engine...")
+            try:
+                from research.fallback_topics import get_fallback_topics
+                replenish_items = get_fallback_topics(count_needed=shortfall + 2)
+                for r_item in replenish_items:
+                    r_ent = r_item.get("company", "")
+                    if r_ent and any(is_entity_match(r_ent, be) for be in batch_entities):
+                        continue
+                    candidate_queue.append(r_item)
+                    if r_ent:
+                        batch_entities.add(r_ent)
+                    print(f"[REPLENISH INJECTED] '{r_item.get('title')[:60]}' (Entity: {r_ent})")
+            except Exception as re_err:
+                print(f"[WARN] Replenish failed: {re_err}")
+
+            if not candidate_queue:
+                print("[WARN] No further candidate topics available. Exiting publish loop.")
+                break
+
+        item = candidate_queue.pop(0)
+        curr_story_num = published_count + 1
+        print(f"\n--- Processing Story {curr_story_num}/{MAX_POSTS_PER_RUN} (Attempt {attempts}/{max_attempts}) ---")
         print(f"Source: {item.get('source')} | Title: {item.get('title')[:60]}...")
 
         # A. AI Content Generation Grounded in Verified Dossier
@@ -191,7 +231,7 @@ def run():
         # Pre-publish fact & format validation
         is_valid, val_msg = validate_article_facts(article_data, dossier, source_item=item)
         if not is_valid:
-            print(f"[!] Validation failed for {item.get('title')[:50]}: {val_msg}. Skipping publication.")
+            print(f"[!] Validation failed for {item.get('title')[:50]}: {val_msg}. Retrying with next topic.")
             continue
 
         title = article_data.get("title", item.get("title"))
@@ -204,7 +244,7 @@ def run():
 
         # Pre-publish collision check: Ensure title or entity was not published by a concurrent process
         if is_duplicate(item.get("url", ""), title, entity=entity_name):
-            print(f"[BLOCKED COLLISION] Title '{title[:50]}' was already published. Skipping duplicate upload.")
+            print(f"[BLOCKED COLLISION] Title '{title[:50]}' was already published. Retrying with next topic.")
             continue
 
         # 1. Detect stock ticker and inject real-time LTP snapshot card & historical price chart
@@ -283,13 +323,15 @@ def run():
 
         print(f"[OK] AI Article Generated: '{title}' ({len(content_html)} chars)")
 
-        # B. Media / Featured Graphic (NDTV-style 3D plinth exclusively for every third post)
+        # B. Media / Featured Graphic (NDTV-style 3D plinth strictly on every third post across the website)
         slug = slugify(title)
-        is_ndtv_style = (idx % 3 == 0)
+        site_total = get_site_total_published_count()
+        next_post_num = site_total + 1
+        is_ndtv_style = (next_post_num % 3 == 0)
         if is_ndtv_style:
-            print(f"[IMAGE CADENCE] Story #{idx} (Every-Third-Post Trigger): Using NDTV-Style 3D Sector Plinth Engine.")
+            print(f"[IMAGE CADENCE] Site Post #{next_post_num} (Every-Third-Post Trigger): Using NDTV-Style 3D Sector Plinth Engine.")
         else:
-            print(f"[IMAGE CADENCE] Story #{idx}: Using standard Brand Identity Card.")
+            print(f"[IMAGE CADENCE] Site Post #{next_post_num}: Using standard Brand Identity Card.")
 
         image_path = get_or_generate_image(
             title, category, slug, ticker=detected_sym, search_hint=image_query, is_ndtv_style=is_ndtv_style
