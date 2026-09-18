@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 826,
+      "title": "Mastering the SEBI T+3 IPO Cycle: New Allotment and Refund Rules Explained",
+      "link": "https://ipobulletin.com/ipo-guides/mastering-the-sebi-t3-ipo-cycle-new-allotment-and-refund-rules-explained/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 02:56:09 PM IST"
+    },
+    {
+      "id": 824,
+      "title": "Why Adani Energy Shares Are Surging 4%: Jefferies' Smart Meter Bull Case",
+      "link": "https://ipobulletin.com/market-analysis/why-adani-energy-shares-are-surging-4-jefferies-smart-meter-bull-case/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 02:56:09 PM IST"
+    },
+    {
+      "id": 822,
+      "title": "Unitec Fibres IPO: Price Band \u20b983\u2013\u20b988, Lot Size & Fundamental Insights",
+      "link": "https://ipobulletin.com/ipo-news-analysis/unitec-fibres-ipo-price-band-%e2%82%b983-%e2%82%b988-lot-size-fundamental-insights/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 02:56:09 PM IST"
+    },
+    {
       "id": 820,
       "title": "Vivekanand Cotspin IPO: Valuation Analysis & BSE SME Peer Benchmarks",
       "link": "https://ipobulletin.com/ipo-news-analysis/vivekanand-cotspin-ipo-valuation-analysis-bse-sme-peer-benchmarks/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/armee-infotech-ipo-valuation-analysis-sector-peer-benchmarks-gmp/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 01:54:33 PM IST"
-    },
-    {
-      "id": 791,
-      "title": "US Market SEC Tokenized Stock Rules: Five-Year Exemption & Sector Impact",
-      "link": "https://ipobulletin.com/market-analysis/us-market-sec-tokenized-stock-rules-five-year-exemption-sector-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 08:03:51 AM IST"
-    },
-    {
-      "id": 789,
-      "title": "Orion180 IPO Prices at $12: Raising $240M Below Target Range on Nasdaq",
-      "link": "https://ipobulletin.com/ipo-news-analysis/orion180-ipo-prices-at-12-raising-240m-below-target-range-on-nasdaq/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 08:03:51 AM IST"
-    },
-    {
-      "id": 787,
-      "title": "US Market Pressures: Nike Valuation Concerns and Blue-Chip Index Risks",
-      "link": "https://ipobulletin.com/market-analysis/us-market-pressures-nike-valuation-concerns-and-blue-chip-index-risks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 08:03:51 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 09:04:00 AM IST",
+  "last_updated_at": "2026-09-18 02:56:09 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 09:04:00 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 02:56:09 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
