@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 886,
+      "title": "Avanse Financial Services IPO: Valuation Analysis & Education Loan Growth",
+      "link": "https://ipobulletin.com/ipo-news-analysis/avanse-financial-services-ipo-valuation-analysis-education-loan-growth/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 08:54:40 PM IST"
+    },
+    {
+      "id": 884,
+      "title": "Tata Capital IPO: Valuation, NBFC Mandate & Peer Benchmarks vs Bajaj",
+      "link": "https://ipobulletin.com/ipo-news-analysis/tata-capital-ipo-valuation-nbfc-mandate-peer-benchmarks-vs-bajaj/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 08:54:40 PM IST"
+    },
+    {
+      "id": 882,
+      "title": "Lenskart Block Deal: Platinum Jasmine Stake Sale & What It Signals for Investors",
+      "link": "https://ipobulletin.com/market-analysis/lenskart-block-deal-platinum-jasmine-stake-sale-what-it-signals-for-investors/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 08:54:40 PM IST"
+    },
+    {
       "id": 880,
       "title": "Smartworks Coworking IPO: Valuation Analysis & Sector Peer Benchmarks",
       "link": "https://ipobulletin.com/ipo-news-analysis/smartworks-coworking-ipo-valuation-analysis-sector-peer-benchmarks/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/rategain-travel-technologies-fastest-growing-saas-title-bolsters-valuation/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 07:24:11 PM IST"
-    },
-    {
-      "id": 855,
-      "title": "India Pesticides Global Strategy: UK and Argentina Approvals Bolster Export Growth",
-      "link": "https://ipobulletin.com/market-analysis/india-pesticides-global-strategy-uk-and-argentina-approvals-bolster-export-growth/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 07:24:11 PM IST"
-    },
-    {
-      "id": 853,
-      "title": "Global Bond Yields Easing: Eurozone Outlook & What US Treasury Stability Signals",
-      "link": "https://ipobulletin.com/market-analysis/global-bond-yields-easing-eurozone-outlook-what-us-treasury-stability-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 01:36:46 PM IST"
-    },
-    {
-      "id": 851,
-      "title": "US Stock Market Surge: Nasdaq Futures & Oil Retreat Ease Inflation Fears",
-      "link": "https://ipobulletin.com/market-analysis/us-stock-market-surge-nasdaq-futures-oil-retreat-ease-inflation-fears/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 01:36:46 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 03:07:17 PM IST",
+  "last_updated_at": "2026-09-18 08:54:40 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 03:07:17 PM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 08:54:40 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
