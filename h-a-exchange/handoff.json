@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 820,
+      "title": "Vivekanand Cotspin IPO: Valuation Analysis & BSE SME Peer Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/vivekanand-cotspin-ipo-valuation-analysis-bse-sme-peer-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 09:04:00 AM IST"
+    },
+    {
+      "id": 818,
+      "title": "Nestle India Fall: FSSAI Legal Action Over Baby Formula Shakes Investor Sentiment",
+      "link": "https://ipobulletin.com/market-analysis/nestle-india-fall-fssai-legal-action-over-baby-formula-shakes-investor-sentiment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 09:04:00 AM IST"
+    },
+    {
+      "id": 815,
+      "title": "Elevate Campuses IPO: Valuation Analysis, Peer Benchmarks & Issue Size",
+      "link": "https://ipobulletin.com/ipo-news-analysis/elevate-campuses-ipo-valuation-analysis-peer-benchmarks-issue-size/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 09:04:00 AM IST"
+    },
+    {
       "id": 813,
       "title": "Axiom Gas Engineering IPO: Price Band \u20b950\u2013\u20b953, Issue Size & Key Metrics",
       "link": "https://ipobulletin.com/ipo-news-analysis/axiom-gas-engineering-ipo-price-band-%e2%82%b950-%e2%82%b953-issue-size-key-metrics/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/us-market-pressures-nike-valuation-concerns-and-blue-chip-index-risks/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 08:03:51 AM IST"
-    },
-    {
-      "id": 785,
-      "title": "Vama Wovenfab IPO Allotment: Maashitla & BSE Status Check, 2.67x Demand",
-      "link": "https://ipobulletin.com/ipo-news-analysis/vama-wovenfab-ipo-allotment-maashitla-bse-status-check-2-67x-demand/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 01:24:38 PM IST"
-    },
-    {
-      "id": 783,
-      "title": "Varmora Granito IPO: Price Band \u20b9140\u2013\u20b9148, Issue Size & Valuation Analysis",
-      "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-price-band-%e2%82%b9140-%e2%82%b9148-issue-size-valuation-analysis/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 01:24:38 PM IST"
-    },
-    {
-      "id": 781,
-      "title": "Raksan Transformers Debuts at Flat Listing: Listing Day Analysis & Outlook",
-      "link": "https://ipobulletin.com/listing-day-reviews/raksan-transformers-debuts-at-flat-listing-listing-day-analysis-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 07:37:05 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 02:25:07 PM IST",
+  "last_updated_at": "2026-09-18 09:04:00 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 02:25:07 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 09:04:00 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
