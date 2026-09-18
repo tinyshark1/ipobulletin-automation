@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 785,
+      "title": "Vama Wovenfab IPO Allotment: Maashitla & BSE Status Check, 2.67x Demand",
+      "link": "https://ipobulletin.com/ipo-news-analysis/vama-wovenfab-ipo-allotment-maashitla-bse-status-check-2-67x-demand/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 01:24:38 PM IST"
+    },
+    {
+      "id": 783,
+      "title": "Varmora Granito IPO: Price Band \u20b9140\u2013\u20b9148, Issue Size & Valuation Analysis",
+      "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-price-band-%e2%82%b9140-%e2%82%b9148-issue-size-valuation-analysis/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 01:24:38 PM IST"
+    },
+    {
       "id": 781,
       "title": "Raksan Transformers Debuts at Flat Listing: Listing Day Analysis & Outlook",
       "link": "https://ipobulletin.com/listing-day-reviews/raksan-transformers-debuts-at-flat-listing-listing-day-analysis-outlook/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/rbi-liquidity-drain-%e2%82%b950000-cr-omo-sale-and-yield-impacts/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 06:40:54 AM IST"
-    },
-    {
-      "id": 754,
-      "title": "Bank of Baroda Report: Large IPO Pipeline to Boost Corporate Capex",
-      "link": "https://ipobulletin.com/market-analysis/bank-of-baroda-report-large-ipo-pipeline-to-boost-corporate-capex/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 06:40:54 AM IST"
-    },
-    {
-      "id": 752,
-      "title": "Ather Energy IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/ather-energy-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 11:54:31 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 07:37:05 AM IST",
+  "last_updated_at": "2026-09-18 01:24:38 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 07:37:05 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 01:24:38 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
