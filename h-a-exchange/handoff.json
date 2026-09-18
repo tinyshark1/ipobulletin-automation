@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 843,
+      "title": "Hero Motors IPO Subscribed 6.66x: Demand Breakdown & Listing Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-subscribed-6-66x-demand-breakdown-listing-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 12:42:19 PM IST"
+    },
+    {
       "id": 841,
       "title": "Warren Buffett Succession: Berkshire Hathaway Shift & Investment Mantras",
       "link": "https://ipobulletin.com/expert-opinions/warren-buffett-succession-berkshire-hathaway-shift-investment-mantras/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/axiom-gas-engineering-ipo-price-band-%e2%82%b950-%e2%82%b953-issue-size-key-metrics/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 02:25:07 PM IST"
-    },
-    {
-      "id": 811,
-      "title": "Why Nifty 50 Shares Are Surging: Moody's GDP Upgrade & Crude Pullback",
-      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-shares-are-surging-moodys-gdp-upgrade-crude-pullback/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 02:25:07 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 05:53:51 PM IST",
+  "last_updated_at": "2026-09-18 12:42:19 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 05:53:51 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 12:42:19 PM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
