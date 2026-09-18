@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 874,
+      "title": "Hyundai Motor India IPO: Valuation Analysis, Peer Benchmarks & $3B Raise",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hyundai-motor-india-ipo-valuation-analysis-peer-benchmarks-3b-raise/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 08:24:33 PM IST"
+    },
+    {
+      "id": 872,
+      "title": "National Stock Exchange IPO: Valuation Analysis, Peer Multiples & Demand",
+      "link": "https://ipobulletin.com/ipo-news-analysis/national-stock-exchange-ipo-valuation-analysis-peer-multiples-demand/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 08:24:33 PM IST"
+    },
+    {
+      "id": 870,
+      "title": "NSE IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals-3/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 08:24:33 PM IST"
+    },
+    {
       "id": 868,
       "title": "Crypto Asset Allocation: Bitcoin Outperforms Ethereum & Solana Across Five Years",
       "link": "https://ipobulletin.com/market-analysis/crypto-asset-allocation-bitcoin-outperforms-ethereum-solana-across-five-years/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/jindal-supreme-ipo-valuation-analysis-sector-peer-benchmarks-gmp/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 01:04:13 PM IST"
-    },
-    {
-      "id": 843,
-      "title": "Hero Motors IPO Subscribed 6.66x: Demand Breakdown & Listing Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-subscribed-6-66x-demand-breakdown-listing-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 12:42:19 PM IST"
-    },
-    {
-      "id": 841,
-      "title": "Warren Buffett Succession: Berkshire Hathaway Shift & Investment Mantras",
-      "link": "https://ipobulletin.com/expert-opinions/warren-buffett-succession-berkshire-hathaway-shift-investment-mantras/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 05:53:51 PM IST"
-    },
-    {
-      "id": 839,
-      "title": "Global Markets & Fed Policy: Trump Policy Shifts, Rate Hikes and Capital Flows",
-      "link": "https://ipobulletin.com/market-analysis/global-markets-fed-policy-trump-policy-shifts-rate-hikes-and-capital-flows/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 05:23:44 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 02:36:28 PM IST",
+  "last_updated_at": "2026-09-18 08:24:33 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 02:36:28 PM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 08:24:33 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
