@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 781,
+      "title": "Raksan Transformers Debuts at Flat Listing: Listing Day Analysis & Outlook",
+      "link": "https://ipobulletin.com/listing-day-reviews/raksan-transformers-debuts-at-flat-listing-listing-day-analysis-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 07:37:05 AM IST"
+    },
+    {
+      "id": 779,
+      "title": "Smallcap Mutual Fund Alpha: 5 High-Conviction Stocks Driving 23% Returns",
+      "link": "https://ipobulletin.com/market-analysis/smallcap-mutual-fund-alpha-5-high-conviction-stocks-driving-23-returns/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 07:37:05 AM IST"
+    },
+    {
       "id": 777,
       "title": "Why CoreWeave Shares Are Falling: $3B Capital Raise & Long-Term Impact",
       "link": "https://ipobulletin.com/market-analysis/why-coreweave-shares-are-falling-3b-capital-raise-long-term-impact/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/ather-energy-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 11:54:31 AM IST"
-    },
-    {
-      "id": 750,
-      "title": "NTPC Green Energy IPO Preview: Peer Valuations & Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/ntpc-green-energy-ipo-preview-peer-valuations-grey-market-signals/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 11:54:31 AM IST"
-    },
-    {
-      "id": 748,
-      "title": "Veegaland Developers Debuts at 10% Premium: Listing Analysis & Valuation",
-      "link": "https://ipobulletin.com/listing-day-reviews/veegaland-developers-debuts-at-10-premium-listing-analysis-valuation/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 06:04:30 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 12:54:39 PM IST",
+  "last_updated_at": "2026-09-18 07:37:05 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 12:54:39 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 07:37:05 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
