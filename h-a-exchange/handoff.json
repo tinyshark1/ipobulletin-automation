@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 839,
+      "title": "Global Markets & Fed Policy: Trump Policy Shifts, Rate Hikes and Capital Flows",
+      "link": "https://ipobulletin.com/market-analysis/global-markets-fed-policy-trump-policy-shifts-rate-hikes-and-capital-flows/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 05:23:44 PM IST"
+    },
+    {
       "id": 837,
       "title": "Chinese Stocks Rally: US-China Trade Talks & AI Chip Access Drive Sentiment",
       "link": "https://ipobulletin.com/market-analysis/chinese-stocks-rally-us-china-trade-talks-ai-chip-access-drive-sentiment/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/pernias-pop-up-shop-inr-680-cr-ipo-legal-titans-cam-khaitan-ao-lead/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 02:25:07 PM IST"
-    },
-    {
-      "id": 806,
-      "title": "PSU Defense Sector Valuations: Multi-Year Order Books & P/E Multiples",
-      "link": "https://ipobulletin.com/market-analysis/psu-defense-sector-valuations-multi-year-order-books-p-e-multiples/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 08:38:27 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 11:38:24 AM IST",
+  "last_updated_at": "2026-09-18 05:23:44 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 11:38:24 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 05:23:44 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
