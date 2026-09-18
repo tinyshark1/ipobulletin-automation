@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 724,
+      "title": "Why South Korean Shares Are Surging: Chip Rally & Treasury Yields",
+      "link": "https://ipobulletin.com/market-analysis/why-south-korean-shares-are-surging-chip-rally-treasury-yields/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 05:03:09 AM IST"
+    },
+    {
+      "id": 722,
+      "title": "National Stock Exchange IPO: Valuation Analysis & Broker Recommendations",
+      "link": "https://ipobulletin.com/ipo-news-analysis/national-stock-exchange-ipo-valuation-analysis-broker-recommendations/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 05:03:09 AM IST"
+    },
+    {
       "id": 720,
       "title": "Waaree Energies IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
       "link": "https://ipobulletin.com/ipo-news-analysis/waaree-energies-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-crude-oil-is-falling-west-asia-supply-hopes-impact-on-indian-markets/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 08:40:08 AM IST"
-    },
-    {
-      "id": 692,
-      "title": "Manipal Payment Debuts at 2.7% Discount: Listing Analysis & Key Valuations",
-      "link": "https://ipobulletin.com/listing-day-reviews/manipal-payment-debuts-at-2-7-discount-listing-analysis-key-valuations/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 08:40:08 AM IST"
-    },
-    {
-      "id": 690,
-      "title": "Trade Setup September 18: 15 Market Triggers & Financial Impact Analysis",
-      "link": "https://ipobulletin.com/market-analysis/trade-setup-september-18-15-market-triggers-financial-impact-analysis/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 08:40:08 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 04:37:10 AM IST",
+  "last_updated_at": "2026-09-18 05:03:09 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 04:37:10 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 05:03:09 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
