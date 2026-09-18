@@ -74,10 +74,10 @@ CURATED_LANDMARK_PHOTOS: Dict[str, List[Dict[str, str]]] = {
             "license": "CC BY 2.0"
         },
         {
-            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%27BULL_OF_DALAL_STREET%27_at_Kala_Ghoda_Festival..JPG?width=1200",
-            "title": "Bull of Dalal Street Mumbai",
-            "caption": "The Bull of Dalal Street sculpture, symbolizing the momentum and resilience of Indian equities.",
-            "attribution": "Feature Image Credit: Utkarshsingh.1992 via Wikimedia Commons (Licensed under CC BY-SA 4.0)",
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/National_Stock_Exchange_of_India_building.jpg?width=1200",
+            "title": "National Stock Exchange Headquarters BKC",
+            "caption": "National Stock Exchange (NSE) headquarters in Bandra Kurla Complex, Mumbai.",
+            "attribution": "Feature Image Credit: Wikimedia Commons (Licensed under CC BY-SA 4.0)",
             "license": "CC BY-SA 4.0"
         },
         {
@@ -93,6 +93,20 @@ CURATED_LANDMARK_PHOTOS: Dict[str, List[Dict[str, str]]] = {
             "caption": "SEBI headquarters in BKC Mumbai, regulatory guardian of Indian securities markets.",
             "attribution": "Wikimedia Commons (Public Domain / CC0)",
             "license": "CC0"
+        },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/GIFT_City_Gujarat.jpg?width=1200",
+            "title": "GIFT City International Financial Services Centre",
+            "caption": "GIFT City IFSC towers in Gandhinagar, India's international financial technology gateway.",
+            "attribution": "Wikimedia Commons (CC BY-SA 4.0)",
+            "license": "CC BY-SA 4.0"
+        },
+        {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/World_Trade_Centre_Mumbai.jpg?width=1200",
+            "title": "World Trade Centre Mumbai Cuffe Parade",
+            "caption": "World Trade Centre Mumbai, premier institutional commercial center.",
+            "attribution": "Wikimedia Commons (CC BY-SA 3.0)",
+            "license": "CC BY-SA 3.0"
         },
     ],
     # --- BANKING / FINANCE ---
@@ -418,7 +432,7 @@ def record_used_thumbnail(identifier: str):
     try:
         history = load_recent_thumbnails()
         history.append(identifier)
-        history = history[-40:]  # Keep last 40
+        history = history[-150:]  # Keep last 150 to prevent repeats across runs
         with open(USED_THUMBNAILS_FILE, "w", encoding="utf-8") as f:
             json.dump(history, f)
     except Exception as e:
@@ -781,29 +795,49 @@ def ai_editor_enhance_image(raw_bytes: bytes, sentiment: str = "NEUTRAL") -> byt
 # Section 3: Priority B & C - Direct CC0 / CC BY Fetch
 # ==============================================================================
 
-def get_curated_cc_photo(title: str) -> Dict[str, str]:
+def get_curated_cc_photo(title: str, allow_reuse: bool = False) -> Optional[Dict[str, str]]:
     """Fetches non-repeating verified CC0 / CC BY Indian financial photo.
-    Uses sector-matched pool from SECTOR_MAP where possible.
+    Guarantees that recently used photos are NEVER selected consecutively.
     """
     lower_title = title.lower()
-    recent = load_recent_thumbnails()
+    recent = set(load_recent_thumbnails())
 
-    # Try to match a sector from SECTOR_MAP
+    # 1. Try to match from sector-specific pool first
+    matched_pool = []
     for sector, cfg in SECTOR_MAP.items():
         if any(trig in lower_title for trig in cfg["triggers"]):
-            pool = CURATED_LANDMARK_PHOTOS.get(sector, CURATED_LANDMARK_PHOTOS.get("exchanges", []))
-            if pool:
-                fresh = [p for p in pool if p["url"] not in recent]
-                chosen = random.choice(fresh) if fresh else random.choice(pool)
-                record_used_thumbnail(chosen["url"])
-                return chosen
+            matched_pool = CURATED_LANDMARK_PHOTOS.get(sector, [])
+            break
 
-    # Fallback: banking/economy pool (broad financial context)
-    pool = CURATED_LANDMARK_PHOTOS.get("banking", CURATED_LANDMARK_PHOTOS.get("exchanges", []))
-    fresh = [p for p in pool if p["url"] not in recent]
-    chosen = random.choice(fresh) if fresh else random.choice(pool)
-    record_used_thumbnail(chosen["url"])
-    return chosen
+    if matched_pool:
+        fresh = [p for p in matched_pool if p["url"] not in recent]
+        if fresh:
+            chosen = random.choice(fresh)
+            record_used_thumbnail(chosen["url"])
+            return chosen
+
+    # 2. Search across ALL curated pools for any fresh photo not used recently
+    all_curated = []
+    for s_pool in CURATED_LANDMARK_PHOTOS.values():
+        all_curated.extend(s_pool)
+
+    all_fresh = [p for p in all_curated if p["url"] not in recent]
+    if all_fresh:
+        chosen = random.choice(all_fresh)
+        record_used_thumbnail(chosen["url"])
+        return chosen
+
+    # 3. If allow_reuse is False, return None rather than repeating an image
+    if not allow_reuse:
+        return None
+
+    # Fallback only if reuse explicitly permitted
+    if all_curated:
+        chosen = random.choice(all_curated)
+        record_used_thumbnail(chosen["url"])
+        return chosen
+
+    return None
 
 # ==============================================================================
 # Section 4: Template Overlay Rendering Engine (CTR-Maximizing PIL)
@@ -1123,16 +1157,20 @@ def generate_financial_media_asset(
 
     # Priority B Fallback: Curated Verified Landmark Photo or Procedural Financial Backdrop
     if not image_bytes:
-        photo_meta = get_curated_cc_photo(title)
-        direct_url = photo_meta.get("url")
-        required_attribution = photo_meta.get("attribution")
-        source_method = "CC0_FETCH" if photo_meta.get("license") == "CC0" else "CC_ATTRIBUTION"
-        try:
-            req = urllib.request.Request(photo_meta["url"], headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                image_bytes = resp.read()
-        except Exception as e:
-            print(f"[WARN] Failed fetching CC0 photo ({e}). Synthesizing high-contrast financial canvas...")
+        photo_meta = get_curated_cc_photo(title, allow_reuse=False)
+        if photo_meta and photo_meta.get("url"):
+            direct_url = photo_meta.get("url")
+            required_attribution = photo_meta.get("attribution")
+            source_method = "CC0_FETCH" if photo_meta.get("license") == "CC0" else "CC_ATTRIBUTION"
+            try:
+                req = urllib.request.Request(photo_meta["url"], headers={"User-Agent": USER_AGENT})
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    image_bytes = resp.read()
+            except Exception as e:
+                print(f"[WARN] Failed fetching CC0 photo ({e}). Synthesizing high-contrast financial canvas...")
+                image_bytes = None
+
+        if not image_bytes:
             matched_sector = "general_retail"
             for sec, cfg in SECTOR_MAP.items():
                 if any(trig in title.lower() for trig in cfg["triggers"]):
@@ -1248,14 +1286,18 @@ def get_or_generate_image(title: str, category: str, slug: str, ticker: str = ""
     return Path(local_path) if local_path else None
 
 def get_inline_reference_html(title: str, category: str, search_hint: str = "") -> str:
-    """Returns HTML for an in-body reference photo with journalistic caption and standardized attribution."""
-    photo = get_curated_cc_photo(search_hint or title)
+    """Returns HTML for an in-body reference photo with journalistic caption and standardized attribution.
+    Guarantees non-repetition: if no fresh photo is available, returns empty string so no duplicate image is shown.
+    """
+    photo = get_curated_cc_photo(search_hint or title, allow_reuse=False)
+    if not photo or not photo.get("url"):
+        return ""
     attribution_text = photo.get("attribution", "Wikimedia Commons — CC BY-SA")
     return f"""
 <figure class="wp-block-image size-large" style="margin: 28px 0; text-align: left;">
-  <img src="{photo['url']}" alt="{photo['title']}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);" />
+  <img src="{photo['url']}" alt="{photo.get('title', 'Reference Photo')}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);" />
   <figcaption style="font-size: 0.84rem; color: #94a3b8; margin-top: 8px; font-style: italic; text-align: left;">
-    {photo['caption']} <span style="display: block; font-size: 0.76rem; color: #64748b; margin-top: 3px;">Photo: {attribution_text}</span>
+    {photo.get('caption', '')} <span style="display: block; font-size: 0.76rem; color: #64748b; margin-top: 3px;">Photo: {attribution_text}</span>
   </figcaption>
 </figure>
 """

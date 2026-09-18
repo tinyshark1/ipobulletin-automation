@@ -263,11 +263,12 @@ def run():
 
         # 2. Embed contextual human-captured reference image with caption inside article body
         inline_photo_html = get_inline_reference_html(title, category, search_hint=image_query)
-        if "</h2>" in content_html:
-            parts = content_html.split("</h2>", 1)
-            content_html = parts[0] + "</h2>\n" + inline_photo_html + "\n" + parts[1]
-        else:
-            content_html = inline_photo_html + "\n" + content_html
+        if inline_photo_html:
+            if "</h2>" in content_html:
+                parts = content_html.split("</h2>", 1)
+                content_html = parts[0] + "</h2>\n" + inline_photo_html + "\n" + parts[1]
+            else:
+                content_html = inline_photo_html + "\n" + content_html
 
         # 3. Embed real historical price chart below the second heading if available
         if inline_chart_html:
