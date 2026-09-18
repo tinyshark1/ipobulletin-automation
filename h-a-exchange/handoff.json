@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 688,
+      "title": "Asian Markets Surge: Oil Price Drop & Wall Street Tech Rally Fuel Optimism",
+      "link": "https://ipobulletin.com/market-analysis/asian-markets-surge-oil-price-drop-wall-street-tech-rally-fuel-optimism/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 03:04:35 AM IST"
+    },
+    {
+      "id": 686,
+      "title": "Government Infrastructure Funding: Long-Term Liability Strategy & Impact",
+      "link": "https://ipobulletin.com/market-analysis/government-infrastructure-funding-long-term-liability-strategy-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 03:04:35 AM IST"
+    },
+    {
+      "id": 684,
+      "title": "Why Semiconductor Shares Are Surging: Intel Jumps 10% & Nvidia Triggers",
+      "link": "https://ipobulletin.com/market-analysis/why-semiconductor-shares-are-surging-intel-jumps-10-nvidia-triggers/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 03:04:35 AM IST"
+    },
+    {
       "id": 682,
       "title": "Artemis Medicare Services: Expansion Plans & QIP Strategy Drive Stock Momentum",
       "link": "https://ipobulletin.com/market-analysis/artemis-medicare-services-expansion-plans-qip-strategy-drive-stock-momentum/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/manika-plastech-ipo-subscription-analysis-anchor-allocation-final-gmp/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-17 03:36:29 PM IST"
-    },
-    {
-      "id": 646,
-      "title": "Jindal Supreme IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/jindal-supreme-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 03:04:47 PM IST"
-    },
-    {
-      "id": 644,
-      "title": "OpenAI Funding Round: $1.2T Valuation Target & IPO Timeline Shift",
-      "link": "https://ipobulletin.com/ipo-news-analysis/openai-funding-round-1-2t-valuation-target-ipo-timeline-shift/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 03:04:47 PM IST"
-    },
-    {
-      "id": 642,
-      "title": "Hero Motors IPO Subscribed 3.36x: Retail Demand & GMP Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-subscribed-3-36x-retail-demand-gmp-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-17 02:38:06 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 02:37:14 AM IST",
+  "last_updated_at": "2026-09-18 03:04:35 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 02:37:14 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 03:04:35 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
