@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 833,
+      "title": "Premier Energies Debuts at 120% Premium: Listing Analysis & Growth Outlook",
+      "link": "https://ipobulletin.com/listing-day-reviews/premier-energies-debuts-at-120-premium-listing-analysis-growth-outlook/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-18 03:23:40 PM IST"
+    },
+    {
       "id": 830,
       "title": "Unpacking Grey Market Risks: Kostak, Subject to Sauda & Investor Impact",
       "link": "https://ipobulletin.com/ipo-guides/unpacking-grey-market-risks-kostak-subject-to-sauda-investor-impact/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/krn-heat-exchanger-debuts-listing-day-lessons-valuation-multiple/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 08:38:27 AM IST"
-    },
-    {
-      "id": 798,
-      "title": "Bajaj Housing Finance: NIM Trajectory, Asset Quality & Valuation Analysis",
-      "link": "https://ipobulletin.com/market-analysis/bajaj-housing-finance-nim-trajectory-asset-quality-valuation-analysis/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-18 01:54:33 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 09:36:35 AM IST",
+  "last_updated_at": "2026-09-18 03:23:40 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 09:36:35 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-18 03:23:40 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
