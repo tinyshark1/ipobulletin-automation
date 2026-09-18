@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 952,
+      "title": "Hero Fincorp IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hero-fincorp-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 06:04:31 PM IST"
+    },
+    {
+      "id": 950,
+      "title": "Brainbees Solutions Debuts at 40% Premium: Omnichannel Growth & UAE Strategy",
+      "link": "https://ipobulletin.com/listing-day-reviews/brainbees-solutions-debuts-at-40-premium-omnichannel-growth-uae-strategy/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 06:04:31 PM IST"
+    },
+    {
+      "id": 947,
+      "title": "SpectraA Technology IPO: GMP Analysis, SME Issue Size & Key Valuation Metrics",
+      "link": "https://ipobulletin.com/gmp-updates/spectraa-technology-ipo-gmp-analysis-sme-issue-size-key-valuation-metrics/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-18 06:04:31 PM IST"
+    },
+    {
       "id": 942,
       "title": "Unicommerce Debuts at 118% Premium: Listing Day Analysis & SaaS Multiple",
       "link": "https://ipobulletin.com/listing-day-reviews/unicommerce-debuts-at-118-premium-listing-day-analysis-saas-multiple/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/nifty-50-market-analysis-elevated-bond-yields-and-pe-valuation-pressures/",
       "environment": "localhost (pc)",
       "time": "2026-09-18 10:24:28 PM IST"
-    },
-    {
-      "id": 916,
-      "title": "Why Railway PSU Stocks Are Surging: Balance Sheet Health & CapEx Triggers",
-      "link": "https://ipobulletin.com/market-analysis/why-railway-psu-stocks-are-surging-balance-sheet-health-capex-triggers/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 04:36:34 PM IST"
-    },
-    {
-      "id": 914,
-      "title": "Raksan Transformers IPO: Grey Market Trends, Valuation & Listing Sentiment",
-      "link": "https://ipobulletin.com/gmp-updates/raksan-transformers-ipo-grey-market-trends-valuation-listing-sentiment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 04:36:34 PM IST"
-    },
-    {
-      "id": 912,
-      "title": "Global Markets: French Bond Spreads & Default Insurance Risks Explained",
-      "link": "https://ipobulletin.com/market-analysis/global-markets-french-bond-spreads-default-insurance-risks-explained/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 04:36:34 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 05:33:54 PM IST",
+  "last_updated_at": "2026-09-18 06:04:31 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 05:33:54 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 06:04:31 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
