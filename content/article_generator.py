@@ -107,9 +107,22 @@ Every article MUST follow this exact semantic HTML structure:
    Include a second clean HTML <table> summarizing financial parameters:
    - Price Band / Current Price & Valuations (Labels left-aligned, numbers right-aligned)
    - Total Issue Size (₹ Crore) / Market Cap
-   - Retail Lot Math / PE Ratio vs. Peers
+   - PE Ratio vs. Peers
    - Grey Market Premium (GMP) & Estimated Listing Gains % (if IPO)
    - Face Value & Listing Exchanges (BSE & NSE)
+
+   FOR IPO ARTICLES, THE FOLLOWING RETAIL/HNI LOT ECONOMICS ARE MANDATORY (never omit,
+   never invent -- use only figures present in the Verified Ground Truth Intelligence
+   below; if the dossier does not confirm a figure, write "Pending RHP confirmation"):
+   - Lot Size: exact number of shares per lot
+   - Price Per Share: at both the lower and upper end of the price band
+   - Minimum Retail Investment: lot size x upper price band (1 lot, the minimum retail bid)
+   - Minimum HNI / sNII Investment: the exact lot count and ₹ amount marking the small-HNI
+     (sNII) threshold (typically the smallest bid size above the retail cap, commonly
+     13-14 lots / just above ₹2 lakh -- but only state the number confirmed in the dossier)
+   - Maximum Retail Investment: the largest lot count still within the retail category
+   This is not optional formatting -- a reader deciding whether to apply needs these
+   numbers to know what applying actually costs them at their investor category.
 
 4. IN-DEPTH ANALYSIS & MULTI-SOURCE ATTRIBUTIONS:
    Use <h2> for main sections and <h3> for sub-points. Explicitly cite benchmarks:
@@ -558,6 +571,48 @@ RULES:
 
     return raw_title
 
+def check_content_originality(content_html: str, source_item: Optional[Dict[str, Any]] = None, dossier: Optional[Dict[str, Any]] = None, min_run: int = 14) -> Tuple[bool, str]:
+    """
+    Lightweight non-plagiarism safeguard (Raj: "the post must be unique... non-plagiarized").
+    Rejects an article if a long run of consecutive words (>= min_run) from the raw input
+    topic summary/title or a verified ground-truth snippet appears verbatim in the generated
+    body -- catching lazy copy-paste rather than genuine synthesis.
+
+    This is deliberately NOT a full plagiarism scan against the open web -- that would mean a
+    new network call (search + fetch + compare) per candidate article, which would eat
+    directly back into the exact throughput budget just fixed (see
+    h-a-exchange/claude-notes/2026-09-18-throughput-fix-3-posts-per-30min.md). Instead this is
+    a fast, local, zero-network check against the only text we can guarantee the model saw
+    verbatim: the input summary/title it was given and the verified dossier snippets. It
+    catches the most common real failure mode (the model echoing the input almost unchanged)
+    without adding any wall-clock cost to the pipeline.
+    """
+    if not content_html:
+        return True, ""
+    text_only = re.sub(r"<[^>]+>", " ", content_html).lower()
+    text_only = re.sub(r"\s+", " ", text_only)
+
+    candidate_texts = []
+    if source_item:
+        if source_item.get("summary"):
+            candidate_texts.append(source_item["summary"])
+        if source_item.get("title"):
+            candidate_texts.append(source_item["title"])
+    if dossier:
+        for s in dossier.get("ground_truth_snippets", []):
+            candidate_texts.append(s)
+
+    for src in candidate_texts:
+        if not src or len(src) < 80:
+            continue
+        src_words = re.sub(r"[^\w\s₹$%.]", " ", src.lower()).split()
+        for i in range(0, max(0, len(src_words) - min_run + 1)):
+            run = " ".join(src_words[i:i + min_run])
+            if len(run) > 25 and run in text_only:
+                return False, f"Article contains a {min_run}+ word run copied near-verbatim from the source input: \"{run[:90]}...\""
+
+    return True, ""
+
 def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[str, Any]] = None, source_item: Optional[Dict[str, Any]] = None) -> Tuple[bool, str]:
     """Pre-publish validation: Ensures article is non-empty, contains SEBI disclaimer, adheres to ground truth, and is differentiated from source wire."""
     if not article_data or not isinstance(article_data, dict):
@@ -579,6 +634,12 @@ def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[
         jaccard, max_consec = calculate_headline_similarity(title, source_title)
         if jaccard > 0.65 or max_consec >= 5:
             return False, f"Headline similarity too high vs wire source (Jaccard: {jaccard:.2f}, Consecutive match: {max_consec} words). Must be differentiated."
+
+    # Non-plagiarism / uniqueness safeguard (zero-network, checked before the more expensive
+    # checks below so a copy-paste article is rejected fast)
+    is_original, orig_msg = check_content_originality(content, source_item=source_item, dossier=dossier)
+    if not is_original:
+        return False, orig_msg
 
     # Minimum length check (chars + word count)
     if len(content) < 600:
@@ -686,6 +747,17 @@ def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[
         # Verdict box required for IPOs
         if "investment verdict" not in content.lower():
             return False, "IPO article missing Investment Verdict box"
+
+        # Lot economics required for IPOs -- Raj's explicit standing instruction: an IPO
+        # article must tell a reader what it actually costs them (lot size, price per share,
+        # retail minimum, HNI/sNII minimum). Accept either the real figures or the dossier's
+        # honest "pending confirmation" placeholder -- never silently omit the section.
+        content_lower_ipo = content.lower()
+        has_lot_size = bool(re.search(r"lot\s*size", content_lower_ipo)) or "pending rhp confirmation" in content_lower_ipo
+        has_retail_min = any(k in content_lower_ipo for k in ["minimum retail investment", "retail investment", "minimum investment"])
+        has_hni_min = any(k in content_lower_ipo for k in ["hni investment", "hni minimum", "snii", "non-institutional investor", "nii investment"])
+        if not (has_lot_size and (has_retail_min or has_hni_min)):
+            return False, "IPO article missing mandatory lot-size / retail / HNI investment economics"
 
     # Anti-truncation check (detect mid-sentence cutoffs)
     content_stripped = content.strip()

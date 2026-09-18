@@ -3,7 +3,19 @@
 import sys
 import os
 import re
+import time
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+
+# Soft time budget for the research + verification phase, in seconds. The whole run has a
+# hard 25-minute ceiling on GitHub Actions (see .github/workflows/publish.yml). If finding
+# verified candidates alone is allowed to run unbounded, a batch with a low verification
+# pass-rate (many stale/duplicate/unverifiable candidates in a row) can consume the entire
+# budget searching for a 3rd story and leave nothing to generate or publish -- worse, a run
+# can end with ZERO posts published even though 1 or 2 perfectly good verified stories were
+# found early on. Once this budget is spent, stop looking for MORE candidates and generate +
+# publish whatever was already verified, rather than gambling the whole run on finding all 3.
+VERIFICATION_TIME_BUDGET_SECONDS = 12 * 60
 
 # Add project root to path
 BASE_DIR = Path(__file__).resolve().parent
@@ -19,12 +31,13 @@ from config import MAX_POSTS_PER_RUN, PUBLISH_STATUS, DATA_DIR
 from research.rss_fetcher import get_all_rss_articles
 from research.google_news import get_all_google_news_topics
 from research.trending_scraper import get_google_trends_topics
+from research.social_pulse import get_social_trending_topics
 from research.verifier import verify_and_ground_topic
 from content.dedup import is_duplicate, record_published, extract_core_keywords, is_entity_match, get_wp_recent_titles
 from content.article_generator import generate_article, sanitize_html_for_dark_mode, validate_article_facts
 from media.featured_image import get_or_generate_image, get_inline_reference_html
 from research.market_data import detect_ticker, fetch_live_quote, generate_live_ticker_card_html
-from publisher.wp_client import test_connection, upload_featured_image, upload_media_asset, publish_post
+from publisher.wp_client import test_connection, upload_featured_image, upload_media_asset, publish_post, wait_for_pending_notifications
 
 def slugify(text: str) -> str:
     cleaned = re.sub(r"[^\w\s-]", "", text.lower())
@@ -52,16 +65,27 @@ def run():
     # 2. Gather Research Data (Hermes Directives, Google Trends, Social Buzz, Breaking News & RSS)
     print("\n[2/5] Scanning trending topics, social buzz, financial media & Hermes inbox...")
     from content.hermes_connector import fetch_hermes_pending_directives, mark_hermes_directive_completed
+    # Hermes directives are a local file read (fast); Trends/Google News/RSS/Social Pulse are
+    # four independent network fetches that were previously run one after another. Each
+    # already parallelizes its own sub-fetches internally (see google_news.py / rss_fetcher.py
+    # / social_pulse.py), so running these four concurrently too is a further, compounding
+    # win rather than redundant with those internal changes.
     hermes_items = fetch_hermes_pending_directives()
-    trending_items = get_google_trends_topics()
-    google_items = get_all_google_news_topics()
-    rss_items = get_all_rss_articles()
-    
-    total_found = len(hermes_items) + len(trending_items) + len(google_items) + len(rss_items)
-    print(f"[OK] Found {len(hermes_items)} Hermes directives, {len(trending_items)} Google Trends topics, {len(google_items)} Buzzing News topics, and {len(rss_items)} RSS stories ({total_found} total)")
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        trending_future = pool.submit(get_google_trends_topics)
+        google_future = pool.submit(get_all_google_news_topics)
+        rss_future = pool.submit(get_all_rss_articles)
+        social_future = pool.submit(get_social_trending_topics)
+        trending_items = trending_future.result()
+        google_items = google_future.result()
+        rss_items = rss_future.result()
+        social_items = social_future.result()
+
+    total_found = len(hermes_items) + len(trending_items) + len(google_items) + len(rss_items) + len(social_items)
+    print(f"[OK] Found {len(hermes_items)} Hermes directives, {len(trending_items)} Google Trends topics, {len(google_items)} Buzzing News topics, {len(rss_items)} RSS stories, and {len(social_items)} social pulse items ({total_found} total)")
 
     # Prioritize Hermes editorial directives FIRST!
-    all_items = hermes_items + trending_items + google_items + rss_items
+    all_items = hermes_items + trending_items + google_items + rss_items + social_items
 
     # 3. Deduplication and Multi-Source Fact Verification
     print("\n[3/5] Deduplicating and cross-verifying facts across primary financial sources...")
@@ -72,7 +96,17 @@ def run():
     # Refresh live WordPress remote titles cache at start of run
     get_wp_recent_titles(force_refresh=True)
 
+    verification_deadline = time.monotonic() + VERIFICATION_TIME_BUDGET_SECONDS
+    budget_exhausted = False
+
     for item in all_items:
+        if time.monotonic() > verification_deadline:
+            budget_exhausted = True
+            print(f"[TIME BUDGET] Verification phase hit its {VERIFICATION_TIME_BUDGET_SECONDS}s budget "
+                  f"with {len(fresh_items)} verified so far -- moving on to generate & publish those "
+                  f"rather than risk the run ending with nothing published.")
+            break
+
         url = item.get("url", "")
         title = item.get("title", "")
         if is_duplicate(url, title):
@@ -111,10 +145,31 @@ def run():
         if len(fresh_items) >= MAX_POSTS_PER_RUN:
             break
 
-    print(f"[OK] Selected {len(fresh_items)} verified topics to process (Cap: {MAX_POSTS_PER_RUN})")
+    # 3.5 Backfill with high-conviction fallback topics if quota not reached
+    if len(fresh_items) < MAX_POSTS_PER_RUN:
+        shortfall = MAX_POSTS_PER_RUN - len(fresh_items)
+        print(f"\n[FALLBACK QUEUE] News wire yielded {len(fresh_items)}/{MAX_POSTS_PER_RUN} topics. Backfilling {shortfall} topic(s) from autonomous high-conviction queue...")
+        try:
+            from research.fallback_topics import get_fallback_topics
+            fallback_items = get_fallback_topics(count_needed=shortfall + 2)
+            for fb_item in fallback_items:
+                fb_ent = fb_item.get("company", "")
+                if fb_ent and any(is_entity_match(fb_ent, be) for be in batch_entities):
+                    continue
+                fresh_items.append(fb_item)
+                if fb_ent:
+                    batch_entities.add(fb_ent)
+                print(f"[FALLBACK QUEUE INJECTED] '{fb_item.get('title')[:60]}' (Entity: {fb_ent})")
+                if len(fresh_items) >= MAX_POSTS_PER_RUN:
+                    break
+        except Exception as fbe:
+            print(f"[WARN] Fallback queue retrieval failed: {fbe}")
+
+    budget_note = " (stopped early: verification time budget reached)" if budget_exhausted else ""
+    print(f"[OK] Final queue: {len(fresh_items)} verified topics to process (Target: {MAX_POSTS_PER_RUN}){budget_note}")
 
     if not fresh_items:
-        print("[i] No new verified topics to publish right now. All caught up!")
+        print("[i] No verified topics to publish right now. All caught up!")
         return
 
     # 4. Generate and Publish
@@ -263,6 +318,12 @@ def run():
     print("\n" + "=" * 60)
     print(f"  PIPELINE COMPLETE: {published_count} articles published.")
     print("=" * 60)
+
+    # Give background SEO-ping threads (see publisher/wp_client.py) one bounded grace period
+    # to finish before this process exits -- they were intentionally not awaited per-post so
+    # they never eat into the per-post publish budget, but leaving them zero chance to finish
+    # would silently drop the instant-indexing side effect on every single post.
+    wait_for_pending_notifications(timeout=20.0)
 
     if published_count > 0:
         import os

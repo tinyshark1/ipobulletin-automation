@@ -24,7 +24,7 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
 
 from config import PUBLISH_STATUS, DATA_DIR
-from publisher.wp_client import test_connection, publish_post, upload_featured_image, upload_media_asset
+from publisher.wp_client import test_connection, publish_post, upload_featured_image, upload_media_asset, wait_for_pending_notifications
 from content.dedup import is_duplicate, record_published
 from content.article_generator import generate_article, validate_article_facts, sanitize_html_for_dark_mode
 from media.featured_image import get_or_generate_image, get_inline_reference_html
@@ -87,12 +87,14 @@ def publish_single(target_topic: str = None):
             from research.trending_scraper import get_google_trends_topics
             from research.google_news import get_all_google_news_topics
             from research.rss_fetcher import get_all_rss_articles
+            from research.social_pulse import get_social_trending_topics
             from content.dedup import filter_unprocessed_articles
 
             trending = get_google_trends_topics()
             buzzing = get_all_google_news_topics()
             rss = get_all_rss_articles()
-            all_found = trending + buzzing + rss
+            social = get_social_trending_topics()
+            all_found = trending + buzzing + rss + social
 
             for cand in all_found:
                 v, rej_reason, dos = verify_and_ground_topic(cand)
@@ -240,6 +242,7 @@ def publish_single(target_topic: str = None):
         env_label = "localhost (on-demand)"
         update_handoff_state(env_label, new_publishes=[{"id": wp_id, "title": title, "link": wp_link}])
         git_commit_and_push(env_label)
+        wait_for_pending_notifications(timeout=20.0)
         return True
     else:
         print("[!] Publication failed.")

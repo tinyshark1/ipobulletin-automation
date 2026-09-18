@@ -60,6 +60,8 @@ CATEGORIES = {
 # 50-Source Intelligence Master Network
 MASTER_PLATFORMS = [
     # 1. Financial News & Pre-Market Briefings
+    {"name": "The Hindu / The Hindu BusinessLine", "domain": "thehindu.com", "category": "news", "role": "Legacy institutional authority, regulatory depth & precise prospectus-level reporting (Hermes benchmark standard)"},
+    {"name": "Forbes India", "domain": "forbesindia.com", "category": "news", "role": "Long-form business analysis & editorial perspective"},
     {"name": "Moneycontrol", "domain": "moneycontrol.com", "category": "news", "role": "Market benchmark & pre-market setup"},
     {"name": "The Economic Times / ET Markets", "domain": "economictimes.indiatimes.com", "category": "news", "role": "Morning market briefing & FII/DII tracking"},
     {"name": "Financial Express", "domain": "financialexpress.com", "category": "news", "role": "Brokerage tips & sectoral analysis"},
@@ -155,14 +157,24 @@ RSS_SOURCES = [
         "category_hint": "market_analysis",
     },
     {
-        "name": "CNBC-TV18 Markets",
-        "url": "https://www.cnbctv18.com/commonfeeds/v1/cme/rss/market.xml",
+        "name": "Financial Express Markets",
+        "url": "https://www.financialexpress.com/market/feed/",
         "category_hint": "market_analysis",
     },
     {
-        "name": "Groww Blog Digest",
-        "url": "https://groww.in/blog/category/ipo/feed",
-        "category_hint": "ipo_guides",
+        "name": "Financial Express IPO",
+        "url": "https://www.financialexpress.com/market/ipo-news/feed/",
+        "category_hint": "ipo_news",
+    },
+    {
+        "name": "Economic Times Markets Feed",
+        "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+        "category_hint": "market_analysis",
+    },
+    {
+        "name": "The Hindu Business & Markets",
+        "url": "https://www.thehindu.com/business/markets/feeder/default.rss",
+        "category_hint": "market_analysis",
     },
 ]
 
@@ -170,6 +182,8 @@ RSS_SOURCES = [
 GOOGLE_NEWS_QUERIES = [
     "buzzing stocks today NSE BSE Moneycontrol",
     "trending stocks Dalal street today Livemint",
+    "GIFT Nifty live morning cues Dalal Street",
+    "Nifty Sensex pre-market setup today Moneycontrol",
     "IPO GMP today Chittorgarh IPOWatch",
     "site:chittorgarh.com IPO GMP",
     "site:ipowatch.in IPO Grey Market Premium",
@@ -180,7 +194,11 @@ GOOGLE_NEWS_QUERIES = [
     "multibagger stock news today Livemint",
     "SEBI circular breaking news regulation",
     "FII DII flow today Dalal street",
+    "site:thehindu.com stock market IPO business",
+    "site:reuters.com India stock market IPO",
+    "site:forbesindia.com IPO stock market analysis",
 ]
 
 GOOGLE_TRENDS_RSS_URL = "https://trends.google.com/trending/rss?geo=IN"
+
 

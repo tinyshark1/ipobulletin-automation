@@ -32,35 +32,46 @@ def start_daemon():
     print("=" * 70)
 
     cycle = 1
+    TARGET_CYCLE_SECONDS = 30 * 60  # Exactly 30 minutes per cycle = 6 posts/hour
+
     while True:
-        now_str = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p IST")
+        cycle_start = datetime.now()
+        now_str = cycle_start.strftime("%Y-%m-%d %I:%M:%S %p IST")
         print(f"\n[{now_str}] >>> STARTING CYCLE #{cycle} <<<")
 
         # 1. Pull latest cloud state & display status
         print("[SYNC] Checking latest cloud status from GitHub...")
-        git_pull_latest()
-        state = get_handoff_state()
-        if state:
-            last_by = state.get("last_updated_by", "unknown")
-            last_at = state.get("last_updated_at", "unknown")
-            last_env = state.get("last_environment", "unknown")
-            print(f"[SYNC] Handoff Status: Last run by {last_by} at {last_at} on {last_env}")
+        try:
+            git_pull_latest()
+            state = get_handoff_state()
+            if state:
+                last_by = state.get("last_updated_by", "unknown")
+                last_at = state.get("last_updated_at", "unknown")
+                last_env = state.get("last_environment", "unknown")
+                print(f"[SYNC] Handoff Status: Last run by {last_by} at {last_at} on {last_env}")
+        except Exception as se:
+            print(f"[WARN] Cloud sync error: {se}")
         
         try:
             run()
         except Exception as e:
             print(f"[ERROR] Pipeline encountered an exception in cycle #{cycle}: {e}")
 
-        print(f"\n[REST] Cycle #{cycle} completed at {datetime.now().strftime('%I:%M:%S %p IST')}.")
-        print(f"[REST] Resting setup for {REST_MINUTES} minutes before next multi-source research cycle...")
+        # Compute dynamic rest duration to achieve exact 30-minute clock cadence
+        cycle_elapsed = (datetime.now() - cycle_start).total_seconds()
+        rest_seconds = max(60, int(TARGET_CYCLE_SECONDS - cycle_elapsed))
+        rest_mins = rest_seconds // 60
+
+        print(f"\n[REST] Cycle #{cycle} completed in {int(cycle_elapsed)}s at {datetime.now().strftime('%I:%M:%S %p IST')}.")
+        print(f"[REST] Resting for {rest_mins}m {rest_seconds % 60}s to maintain exact 30-minute publishing cadence...")
         
         try:
-            for remaining in range(REST_SECONDS, 0, -30):
+            for remaining in range(rest_seconds, 0, -30):
                 mins = remaining // 60
                 secs = remaining % 60
-                print(f"[RESTING] Resuming research in {mins}m {secs}s...", end="\r", flush=True)
+                print(f"[RESTING] Next 3-post cycle in {mins}m {secs:02d}s...", end="\r", flush=True)
                 time.sleep(min(30, remaining))
-            print("\n[WAKEUP] Rest period concluded. Initiating primary market intelligence sweep...")
+            print("\n[WAKEUP] Rest period concluded. Initiating next 30-minute publishing cycle...")
         except KeyboardInterrupt:
             print("\n[EXIT] Daemon stopped by user.")
             break

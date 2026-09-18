@@ -2,11 +2,41 @@
 
 import base64
 import json
+import threading
+import time
 import urllib.request
 import urllib.parse
 from pathlib import Path
 from typing import Dict, Any, Optional, List
 from config import WP_URL, WP_USER, WP_APP_PASSWORD, PUBLISH_STATUS
+
+# Per-process cache: category name -> WordPress category ID. Every publish_post() call was
+# re-resolving the category via a live WordPress search (and potentially a create) even when
+# the same category (e.g. "Market Analysis") was just resolved for the previous post in this
+# same run -- pure wasted round-trips on the hot path to hitting 3 posts/30min.
+_CATEGORY_ID_CACHE: Dict[str, int] = {}
+
+# Background SEO-ping threads spawned by publish_post() (see below). Daemon threads are
+# killed abruptly when the process exits, so if the run finishes and exits right after the
+# last publish_post() call, a still-in-flight ping could be cut off before it completes.
+# wait_for_pending_notifications() gives them one bounded grace period at the very end of a
+# run to finish, without blocking anything on the per-post critical path.
+_PENDING_NOTIFICATION_THREADS: List[threading.Thread] = []
+
+def wait_for_pending_notifications(timeout: float = 20.0) -> None:
+    """Waits up to `timeout` seconds total for any background SEO-ping threads to finish.
+
+    Call this once, after all posts in a run have been published, right before the process
+    would otherwise exit -- not between posts (that would defeat the point of backgrounding
+    them). Never raises; a ping that doesn't finish in time is simply left to be killed with
+    the process, same as before this existed, just far less often.
+    """
+    deadline = time.monotonic() + max(0.0, timeout)
+    for t in list(_PENDING_NOTIFICATION_THREADS):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            break
+        t.join(timeout=remaining)
 
 def get_auth_header() -> Dict[str, str]:
     """Generates the HTTP Basic Authentication header."""
@@ -68,7 +98,14 @@ def upload_featured_image(image_path: Path, alt_text: str = "") -> Optional[int]
 import html
 
 def get_or_create_category(name: str) -> Optional[int]:
-    """Finds an existing category or creates a new one in WordPress."""
+    """Finds an existing category or creates a new one in WordPress.
+
+    Cached per-process for the run's lifetime -- see _CATEGORY_ID_CACHE above.
+    """
+    cache_key = name.strip().lower()
+    if cache_key in _CATEGORY_ID_CACHE:
+        return _CATEGORY_ID_CACHE[cache_key]
+
     headers = get_auth_header()
     # Search existing
     encoded_name = urllib.parse.quote(name)
@@ -80,7 +117,10 @@ def get_or_create_category(name: str) -> Optional[int]:
             for cat in cats:
                 cat_name = html.unescape(cat.get("name", "")).strip().lower()
                 if cat_name == name.strip().lower():
-                    return cat.get("id")
+                    cat_id = cat.get("id")
+                    if cat_id:
+                        _CATEGORY_ID_CACHE[cache_key] = cat_id
+                    return cat_id
 
         # Create if not found
         create_url = f"{WP_URL}/wp-json/wp/v2/categories"
@@ -90,11 +130,17 @@ def get_or_create_category(name: str) -> Optional[int]:
         try:
             with urllib.request.urlopen(req, timeout=15) as response:
                 new_cat = json.loads(response.read().decode("utf-8"))
-                return new_cat.get("id")
+                cat_id = new_cat.get("id")
+                if cat_id:
+                    _CATEGORY_ID_CACHE[cache_key] = cat_id
+                return cat_id
         except urllib.error.HTTPError as he:
             err_data = json.loads(he.read().decode("utf-8"))
             if err_data.get("code") == "term_exists":
-                return err_data.get("data", {}).get("term_id")
+                cat_id = err_data.get("data", {}).get("term_id")
+                if cat_id:
+                    _CATEGORY_ID_CACHE[cache_key] = cat_id
+                return cat_id
             raise he
     except Exception as e:
         print(f"[WARN] Error in get_or_create_category for '{name}': {e}")
@@ -140,27 +186,39 @@ def publish_post(
             post_id = result.get("id")
 
             # Instant Search Engine Notification (Google, IndexNow & WebSub)
+            #
+            # These three pings can take up to ~70-90s combined in the worst case (2 IndexNow
+            # endpoints + 2 WebSub hubs + Google Indexing OAuth, each with its own timeout),
+            # and none of them affect whether the post is actually live on WordPress -- they
+            # only affect how fast search engines find out. Blocking publish_post()'s return
+            # on them was spending part of the 3-posts/30-min budget on a pure side effect.
+            # Fire them in a background daemon thread instead: the post is already live by
+            # the time this function returns, and a slow or failing ping here no longer
+            # delays or risks the next post in the run.
             if post_link and status == "publish":
-                # 1. Google Indexing API (Direct Googlebot dispatch)
-                try:
-                    from seo.google_indexing import submit_url_to_google
-                    submit_url_to_google(post_link)
-                except Exception as g_err:
-                    print(f"[WARN] Google Indexing API note: {g_err}")
+                def _notify_search_engines(url: str):
+                    try:
+                        from seo.google_indexing import submit_url_to_google
+                        submit_url_to_google(url)
+                    except Exception as g_err:
+                        print(f"[WARN] Google Indexing API note: {g_err}")
+                    try:
+                        from seo.indexnow_client import submit_post_url
+                        submit_post_url(url)
+                    except Exception as in_err:
+                        print(f"[WARN] Failed IndexNow submission for {url}: {in_err}")
+                    try:
+                        from seo.search_engine_pinger import ping_websub_hubs
+                        ping_websub_hubs()
+                    except Exception as ws_err:
+                        print(f"[WARN] Failed WebSub hub ping: {ws_err}")
 
-                # 2. IndexNow Network (Bing, Yahoo, DuckDuckGo, Yandex, Naver, Seznam)
-                try:
-                    from seo.indexnow_client import submit_post_url
-                    submit_post_url(post_link)
-                except Exception as in_err:
-                    print(f"[WARN] Failed IndexNow submission for {post_link}: {in_err}")
-
-                # 3. Google WebSub Hubs (Real-time RSS push to Google)
-                try:
-                    from seo.search_engine_pinger import ping_websub_hubs
-                    ping_websub_hubs()
-                except Exception as ws_err:
-                    print(f"[WARN] Failed WebSub hub ping: {ws_err}")
+                _t = threading.Thread(
+                    target=_notify_search_engines, args=(post_link,),
+                    daemon=True, name=f"seo-ping-{post_id}"
+                )
+                _t.start()
+                _PENDING_NOTIFICATION_THREADS.append(_t)
 
             return {
                 "id": post_id,

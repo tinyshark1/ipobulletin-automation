@@ -8,7 +8,10 @@ import time
 from datetime import datetime
 from email.utils import parsedate_to_datetime
 from typing import List, Dict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from config import GOOGLE_NEWS_QUERIES
+
+MAX_WORKERS = 6
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -95,9 +98,20 @@ def search_google_news(query: str, max_results: int = 10) -> List[Dict[str, str]
     return articles
 
 def get_all_google_news_topics() -> List[Dict[str, str]]:
-    """Scans all configured Google News queries."""
+    """Scans all configured Google News queries concurrently.
+
+    12 queries against the same public RSS endpoint, run one after another, meant that a
+    single research pass could take up to 12x a single query's latency before the pipeline
+    even started dedup/verification. Bounded concurrency (max 6 in flight at once) keeps
+    load on the endpoint modest while cutting wall-clock time roughly in half or better.
+    """
     all_results = []
-    for query in GOOGLE_NEWS_QUERIES:
-        results = search_google_news(query, max_results=5)
-        all_results.extend(results)
+    with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, len(GOOGLE_NEWS_QUERIES) or 1)) as pool:
+        futures = {pool.submit(search_google_news, query, 5): query for query in GOOGLE_NEWS_QUERIES}
+        for future in as_completed(futures):
+            query = futures[future]
+            try:
+                all_results.extend(future.result())
+            except Exception as e:
+                print(f"[WARN] Failed fetching Google News for query '{query}': {e}")
     return all_results

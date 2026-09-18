@@ -17,6 +17,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from typing import Dict, Any, List, Optional, Tuple
+from concurrent.futures import ThreadPoolExecutor
 from bs4 import BeautifulSoup
 
 HEADERS = {
@@ -27,15 +28,20 @@ TRUSTED_DOMAINS = [
     "chittorgarh.com", "moneycontrol.com", "livemint.com", "economictimes.indiatimes.com",
     "business-standard.com", "cnbctv18.com", "financialexpress.com", "ndtvprofit.com",
     "businesstoday.in", "hdfcsky.com", "groww.in", "indmoney.com", "ipowatch.in",
-    "bseindia.com", "nseindia.com", "investorgain.com"
+    "bseindia.com", "nseindia.com", "investorgain.com",
+    # Added so corroboration-matching actually reflects the sources article_generator.py's
+    # SYSTEM_INSTRUCTION already claims to synthesize from (The Hindu, Reuters) and that Raj
+    # named explicitly (Forbes) -- these were missing here even though they were referenced
+    # in the prompt text, so a Hindu/Reuters/Forbes hit was never being counted as corroboration.
+    "thehindu.com", "reuters.com", "forbesindia.com", "forbes.com"
 ]
 
 def extract_entity_name(title: str) -> str:
-    """Extracts clean company/stock entity name from headline."""
+    """Extracts clean company/stock/market entity name from headline."""
     cleaned = title.strip()
-    # Strip prefix labels like 'Buzzing Stocks:', 'Stocks to watch:', 'IPO Alert:'
+    # Strip prefix labels and headlines fluff
     cleaned = re.sub(
-        r"^(?:Buzzing Stocks?|Stocks? in the news|Stocks? to watch|Market news|IPO Alert|Breaking News|Hot Stocks?|Trending on Dalal Street|Market Trading Guide|Ahead of Market)\s*[:\-–|—]\s*",
+        r"^(?:Buzzing Stocks?|Stocks? in the news|Stocks? to watch|Market news|IPO Alert|Breaking News|Hot Stocks?|Trending on Dalal Street|Market Trading Guide|Ahead of Market|Stock Market Outlook|Market wrap|Quick Wrap|Barometers trade sideways|Closing Bell|Opening Bell|Morning Briefing|D-St set for a cautious opening as|Multibagger small cap stocks?|Multibagger stocks?|Small cap stocks?|Mid cap stocks?|Large cap stocks?|Penny stocks? in focus|Penny stocks?)\s*[:\-–|—]?\s*",
         "", cleaned, flags=re.IGNORECASE
     )
     # Strip leading corporate descriptor fluff
@@ -46,7 +52,43 @@ def extract_entity_name(title: str) -> str:
     # Strip currency amounts like ₹405 crore or $398 mn
     cleaned = re.sub(r"[₹$€£]\s*[\d,.]+\s*(?:crore|cr|lakh|million|mn|billion|bn)?", "", cleaned, flags=re.IGNORECASE)
     
-    # Pattern A: Company before 'set to launch / to launch / files for / gets Sebi nod to launch / IPO'
+    # 1. Direct recognized market indices, regulatory institutions & macro triggers
+    clow = cleaned.lower()
+    if "gift nifty" in clow:
+        return "GIFT Nifty"
+    if "bank nifty" in clow:
+        return "Bank Nifty"
+    if "nifty" in clow:
+        return "Nifty 50"
+    if "sensex" in clow:
+        return "Sensex"
+    if re.search(r"\bsebi\b", clow):
+        return "SEBI"
+    if re.search(r"\brbi\b", clow):
+        return "RBI"
+    if "crude" in clow or "brent" in clow:
+        return "Crude Oil"
+    if "gold" in clow:
+        return "Gold"
+    if "inr" in clow or "rupee" in clow:
+        return "Indian Rupee"
+    if "fii" in clow or "dii" in clow:
+        return "FII & DII Flows"
+    if "asian market" in clow or "asian stocks" in clow:
+        return "Asian Markets"
+    if "stock market today" in clow or "things that will decide stock" in clow or "ahead of market" in clow:
+        return "Stock Market Today"
+    if re.search(r"\b(?:companies debut|ipos take the stage|ipos debut|debut on bourses)\b", clow):
+        return "Primary Market Debuts"
+
+    # 2. Stake / Preferential issue / Block deals (e.g. 'to get Venus Pipes shares')
+    m_stake = re.search(r"\bto get\s+(.*?)\s+(?:shares?|stock)", cleaned, flags=re.IGNORECASE)
+    if m_stake:
+        cand = m_stake.group(1).strip()
+        if len(cand) >= 2:
+            return cand
+
+    # 3. Pattern A: Company before 'set to launch / to launch / files for / gets Sebi nod to launch / IPO'
     m_action_ipo = re.search(r"^(.*?)\s+(?:set\s+to\s+launch|to\s+launch|plans\s+to\s+launch|gets\s+sebi\s+nod\s+to\s+launch|files\s+for|eyes|mulls)\s+(?:.*?\s+)?(?:IPO|OFS|FPO)\b", cleaned, flags=re.IGNORECASE)
     if m_action_ipo:
         entity = m_action_ipo.group(1)
@@ -55,13 +97,13 @@ def extract_entity_name(title: str) -> str:
         if m_ipo:
             entity = m_ipo.group(1)
         else:
-            # Pattern B1: Company before 'shares/stock' + movement / focus
-            m_stock = re.search(r"^(.*?)\s+(?:shares?|stock|stocks)\s+(?:in\s+focus|surge|slip|rise|fall|gain|drop|jump|hit|rally|tumble|soar|slump|decline|plunge|crash|tank|sink|slide|bleed|zoom|skyrocket|climb|trade|advance|extend|dip)", cleaned, flags=re.IGNORECASE)
+            # Pattern B1: Company before 'shares/stock' + movement / action / listing
+            m_stock = re.search(r"^(.*?)\s+(?:shares?|stock|stocks)\s+(?:in\s+focus|make|makes|debut|debuts|list|lists|surge|slip|rise|fall|gain|drop|jump|hit|rally|tumble|soar|slump|decline|plunge|crash|tank|sink|slide|bleed|zoom|skyrocket|climb|trade|advance|extend|dip|end|close|open|shed|sheds|see|sees|snap|snaps)", cleaned, flags=re.IGNORECASE)
             if m_stock:
                 entity = m_stock.group(1)
             else:
-                # Pattern B2: Company followed directly by movement verb
-                m_direct_verb = re.search(r"^(.*?)\s+(?:rallies|rally|surges|surge|climbs|climb|jumps|jump|falls|fall|slips|slip|gains|gain|drops|drop|tumbles|tumble|soars|soar|plunges|plunge|tanks|tank|slides|slide|slumps|slump|dips|dip|advances|advance|extends|extend)\b", cleaned, flags=re.IGNORECASE)
+                # Pattern B2: Company followed directly by movement / debut verb
+                m_direct_verb = re.search(r"^(.*?)\s+(?:rallies|rally|surges|surge|climbs|climb|jumps|jump|falls|fall|slips|slip|gains|gain|drops|drop|tumbles|tumble|soars|soar|plunges|plunge|tanks|tank|slides|slide|slumps|slump|dips|dip|advances|advance|extends|extend|debuts|lists)\b", cleaned, flags=re.IGNORECASE)
                 if m_direct_verb:
                     entity = m_direct_verb.group(1)
                 else:
@@ -91,11 +133,11 @@ def extract_entity_name(title: str) -> str:
     # 2. No currency symbols
     if any(curr in entity for curr in ["₹", "$", "€", "£"]):
         return ""
-    # 3. Disallowed generic words / sites
+    # 3. Disallowed generic noise words (Nifty and Sensex are now allowed as indices)
     disallowed = {
         "watch", "ipo watch", "date", "price", "gmp", "review", "analysis", "details", "platform",
-        "multibagger", "penny stock", "small caps", "large caps", "mid caps", "market", "markets",
-        "stocks", "shares", "india", "investors", "sensex", "nifty", "allotment status",
+        "multibagger", "penny stock", "small caps", "large caps", "mid caps",
+        "stocks", "shares", "india", "investors", "allotment status",
         "stock market holiday", "market holiday", "holiday", "trading holiday"
     }
     if entity.lower() in disallowed or "holiday" in entity.lower():
@@ -212,27 +254,39 @@ def verify_and_ground_topic(item: Dict[str, Any], current_date: Optional[datetim
         }
         return True, "Verified via Hermes 7+ Source Institutional Package", dossier
 
-    # Determine story domain: IPO vs Listed Equity / Market Analysis
+    # Determine story domain: IPO vs Market Analysis / Macro vs Listed Equity
     is_ipo = any(k in combined_check for k in ["ipo", "drhp", "rhp", "grey market", "gmp", "allotment", "bidding", "subscription", "price band", "public issue", "sme ipo", "mainboard ipo"])
-    story_type = "IPO" if is_ipo else "Market Equity"
-    print(f"[VERIFY] Investigating entity: '{entity}' (Type: {story_type}) from '{raw_title[:60]}'...")
+    is_macro = any(k in entity.lower() for k in ["nifty", "sensex", "gift", "sebi", "rbi", "rupee", "crude", "gold", "fii", "asian market", "primary market", "stock market today"])
 
-    # 1. Google News RSS for recency and primary media coverage
     if is_ipo:
+        story_type = "IPO"
         news_query = f'"{entity}" IPO Livemint OR Chittorgarh OR Moneycontrol OR "Economic Times"'
         fallback_query = f'"{entity}" IPO Chittorgarh'
+        ddg_query = f'"{entity}" IPO price band Chittorgarh dates lot size'
+    elif is_macro:
+        story_type = "Regulatory" if entity in ["SEBI", "RBI"] else "Market Analysis"
+        news_query = f'"{entity}" Livemint OR Moneycontrol OR "Economic Times"'
+        fallback_query = f'{entity} market India Moneycontrol'
+        ddg_query = f'{entity} stock market analysis today Livemint Moneycontrol'
     else:
+        story_type = "Market Equity"
         news_query = f'"{entity}" shares OR stock Livemint OR Moneycontrol OR "Economic Times" OR BusinessToday'
         fallback_query = f'"{entity}" share price Moneycontrol'
+        ddg_query = f'"{entity}" shares business order results financial analysis Livemint Moneycontrol'
 
-    news_items = fetch_google_news_intelligence(news_query, max_items=8)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        news_future = pool.submit(fetch_google_news_intelligence, news_query, 8)
+        ddg_future = pool.submit(fetch_ddg_intelligence, ddg_query, 5)
+        news_items = news_future.result()
+        ddg_snippets = ddg_future.result()
+
     if not news_items:
         news_items = fetch_google_news_intelligence(fallback_query, max_items=8)
 
     if not news_items:
         return False, f"Zero primary financial sources found for '{entity}'", {}
 
-    # 2. Check publication recency (Detect Stale / Past Issues)
+    # 3. Check publication recency (Detect Stale / Past Issues)
     valid_dates = [it["pub_datetime"] for it in news_items if it.get("pub_datetime")]
     if valid_dates:
         latest_date = max(valid_dates)
@@ -240,13 +294,6 @@ def verify_and_ground_topic(item: Dict[str, Any], current_date: Optional[datetim
         max_allowed_age = 21 if is_ipo else 7
         if age_days > max_allowed_age:
             return False, f"STALE/HISTORICAL: Latest coverage was {age_days} days ago ({latest_date.strftime('%b %d, %Y')}).", {}
-
-    # 3. DuckDuckGo Search for detailed parameters
-    if is_ipo:
-        ddg_query = f'"{entity}" IPO price band Chittorgarh dates lot size'
-    else:
-        ddg_query = f'"{entity}" shares business order results financial analysis Livemint Moneycontrol'
-    ddg_snippets = fetch_ddg_intelligence(ddg_query, max_items=5)
 
     # 4. Synthesize verified dossier
     corroborated_sources = []
