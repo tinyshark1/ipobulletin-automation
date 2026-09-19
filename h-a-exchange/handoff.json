@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 1040,
+      "title": "Why Tata Motors Shares Are Falling: Margin Pressures & Sector Multiples",
+      "link": "https://ipobulletin.com/market-analysis/why-tata-motors-shares-are-falling-margin-pressures-sector-multiples/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 12:40:31 AM IST"
+    },
+    {
+      "id": 1038,
+      "title": "Oil and Natural Gas Corp Valuation: Forward P/E & Operating Margins Audit",
+      "link": "https://ipobulletin.com/market-analysis/oil-and-natural-gas-corp-valuation-forward-p-e-operating-margins-audit/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 12:40:31 AM IST"
+    },
+    {
       "id": 1032,
       "title": "Why Polycab India Shares Are Surging: Margin Triggers & Long-Term Outlook",
       "link": "https://ipobulletin.com/market-analysis/why-polycab-india-shares-are-surging-margin-triggers-long-term-outlook/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/akums-drugs-cdmo-scale-margin-catalysts-peer-valuation-benchmarks/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 07:05:10 PM IST"
-    },
-    {
-      "id": 965,
-      "title": "Ceigall India Debuts: Listing Day Lessons & Valuation Multiple Analysis",
-      "link": "https://ipobulletin.com/market-analysis/ceigall-india-debuts-listing-day-lessons-valuation-multiple-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 07:05:10 PM IST"
-    },
-    {
-      "id": 962,
-      "title": "Hi-Tech Flow Solutions IPO: \u20b9300 Cr Fresh Issue & Infrastructure Growth",
-      "link": "https://ipobulletin.com/ipo-news-analysis/hi-tech-flow-solutions-ipo-%e2%82%b9300-cr-fresh-issue-infrastructure-growth/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 07:05:10 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-18 09:03:47 PM IST",
+  "last_updated_at": "2026-09-19 12:40:31 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-18 09:03:47 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 12:40:31 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
