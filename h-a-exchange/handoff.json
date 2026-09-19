@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1152,
+      "title": "Why Cipla Shares Are Surging: Operating Margins & Sector Impact Analyzed",
+      "link": "https://ipobulletin.com/market-analysis/why-cipla-shares-are-surging-operating-margins-sector-impact-analyzed/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 12:39:50 PM IST"
+    },
+    {
+      "id": 1149,
+      "title": "Reliance Industries Capital Allocation: Return on Invested Capital & Valuation",
+      "link": "https://ipobulletin.com/market-analysis/reliance-industries-capital-allocation-return-on-invested-capital-valuation/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 12:39:50 PM IST"
+    },
+    {
+      "id": 1146,
+      "title": "Himalaya Nutravedics IPO: Valuation Analysis & Key Investment Risks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/himalaya-nutravedics-ipo-valuation-analysis-key-investment-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 12:39:50 PM IST"
+    },
+    {
       "id": 1137,
       "title": "Mazagon Dock Strategic Expansion: Greenfield MoU & Long-Term Outlook",
       "link": "https://ipobulletin.com/market-analysis/mazagon-dock-strategic-expansion-greenfield-mou-long-term-outlook/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-polycab-india-shares-are-surging-margin-triggers-long-term-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 09:03:47 PM IST"
-    },
-    {
-      "id": 1030,
-      "title": "Titan Company: Margin Resilience, Capital Discipline & Sector P/E Multiples",
-      "link": "https://ipobulletin.com/market-analysis/titan-company-margin-resilience-capital-discipline-sector-p-e-multiples/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 09:03:47 PM IST"
-    },
-    {
-      "id": 1027,
-      "title": "NTPC Financial Audit: Margins, CapEx Roadmap & Forward Valuation Multiples",
-      "link": "https://ipobulletin.com/market-analysis/ntpc-financial-audit-margins-capex-roadmap-forward-valuation-multiples/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 09:03:47 PM IST"
-    },
-    {
-      "id": 1011,
-      "title": "National Securities Depository Limited IPO: Valuation, Peer Benchmarks & Offer Structure",
-      "link": "https://ipobulletin.com/ipo-news-analysis/national-securities-depository-limited-ipo-valuation-peer-benchmarks-offer-structure/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 08:36:54 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-19 12:03:56 PM IST",
+  "last_updated_at": "2026-09-19 12:39:50 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 12:03:56 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 12:39:50 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
