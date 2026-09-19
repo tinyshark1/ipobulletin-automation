@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1128,
+      "title": "Why Trent Shares Are Surging: Zudio Expansion & Long-Term Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-trent-shares-are-surging-zudio-expansion-long-term-financial-impact-2/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 11:35:03 AM IST"
+    },
+    {
+      "id": 1126,
+      "title": "Dixon Technologies Growth Strategy: PLI Execution & Margin Expansion",
+      "link": "https://ipobulletin.com/market-analysis/dixon-technologies-growth-strategy-pli-execution-margin-expansion/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 11:35:03 AM IST"
+    },
+    {
+      "id": 1124,
+      "title": "FX Multitech IPO: Valuation Analysis, SME Peer Benchmarks & Investor Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/fx-multitech-ipo-valuation-analysis-sme-peer-benchmarks-investor-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 11:35:03 AM IST"
+    },
+    {
       "id": 1114,
       "title": "Europe's STOXX600 Falls: Auto & Telecom Sector Sell-Off and Impact",
       "link": "https://ipobulletin.com/market-analysis/europes-stoxx600-falls-auto-telecom-sector-sell-off-and-impact/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/sebi-regulatory-update-examining-upi-mdr-concerns-market-oversight/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 08:36:54 PM IST"
-    },
-    {
-      "id": 1007,
-      "title": "NSE IPO Subscription Status: Day 2 Bidding Analysis, GMP & Peer Valuations",
-      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-subscription-status-day-2-bidding-analysis-gmp-peer-valuations/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 08:36:54 PM IST"
-    },
-    {
-      "id": 997,
-      "title": "Sun Pharmaceutical Industries: Valuation Audit, Operating Margins & Peer Metrics",
-      "link": "https://ipobulletin.com/market-analysis/sun-pharmaceutical-industries-valuation-audit-operating-margins-peer-metrics/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 08:03:46 PM IST"
-    },
-    {
-      "id": 994,
-      "title": "Bharti Airtel Forward Valuation: Margin Resilience & Sector Benchmarks",
-      "link": "https://ipobulletin.com/market-analysis/bharti-airtel-forward-valuation-margin-resilience-sector-benchmarks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 08:03:46 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-19 05:34:55 AM IST",
+  "last_updated_at": "2026-09-19 11:35:03 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 05:34:55 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 11:35:03 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
