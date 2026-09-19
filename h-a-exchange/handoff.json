@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 1212,
+      "title": "Smallcap Stocks Rally: Why 10 Counters Defied Market Weakness",
+      "link": "https://ipobulletin.com/market-analysis/smallcap-stocks-rally-why-10-counters-defied-market-weakness/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 04:04:21 PM IST"
+    },
+    {
       "id": 1208,
       "title": "Why Dollar Advanced vs Yen: BOJ Dissent and US Fed Impact on Currency Markets",
       "link": "https://ipobulletin.com/market-analysis/why-dollar-advanced-vs-yen-boj-dissent-and-us-fed-impact-on-currency-markets/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/mazagon-dock-strategic-expansion-greenfield-mou-long-term-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-19 12:03:56 PM IST"
-    },
-    {
-      "id": 1128,
-      "title": "Why Trent Shares Are Surging: Zudio Expansion & Long-Term Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-trent-shares-are-surging-zudio-expansion-long-term-financial-impact-2/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-19 11:35:03 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-19 03:34:47 PM IST",
+  "last_updated_at": "2026-09-19 04:04:21 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 03:34:47 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 04:04:21 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
