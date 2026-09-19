@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 1224,
+      "title": "Rossell Techsys Capital Infusion: \u20b9300 Crore Private Placement to Fortify Balance Sheet",
+      "link": "https://ipobulletin.com/market-analysis/rossell-techsys-capital-infusion-%e2%82%b9300-crore-private-placement-to-fortify-balance-sheet/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 05:33:19 PM IST"
+    },
+    {
       "id": 1218,
       "title": "Why Ashish Kacholia Portfolio Stocks Are Surging: CY26 Multibaggers & Q1 Bet",
       "link": "https://ipobulletin.com/market-analysis/why-ashish-kacholia-portfolio-stocks-are-surging-cy26-multibaggers-q1-bet/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-cipla-shares-are-surging-operating-margins-sector-impact-analyzed/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-19 12:39:50 PM IST"
-    },
-    {
-      "id": 1149,
-      "title": "Reliance Industries Capital Allocation: Return on Invested Capital & Valuation",
-      "link": "https://ipobulletin.com/market-analysis/reliance-industries-capital-allocation-return-on-invested-capital-valuation/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-19 12:39:50 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-19 05:03:21 PM IST",
+  "last_updated_at": "2026-09-19 05:33:19 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 05:03:21 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 05:33:19 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
