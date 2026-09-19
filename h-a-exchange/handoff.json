@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 1243,
+      "title": "Nibe Group-Naval Group MoU: Strategic Partnership & Defence Growth Catalyst",
+      "link": "https://ipobulletin.com/market-analysis/nibe-group-naval-group-mou-strategic-partnership-defence-growth-catalyst/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 07:03:07 PM IST"
+    },
+    {
       "id": 1237,
       "title": "Coreintegra Consulting IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://ipobulletin.com/gmp-updates/coreintegra-consulting-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/bharat-electronics-financial-audit-margins-valuations-peer-multiples/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-19 01:04:51 PM IST"
-    },
-    {
-      "id": 1164,
-      "title": "Mahindra & Mahindra Strategy: Margin Resilience, ROIC & Peer Valuations",
-      "link": "https://ipobulletin.com/market-analysis/mahindra-mahindra-strategy-margin-resilience-roic-peer-valuations/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-19 01:04:51 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-19 06:37:12 PM IST",
+  "last_updated_at": "2026-09-19 07:03:07 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 06:37:12 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 07:03:07 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
