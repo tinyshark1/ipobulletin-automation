@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1167,
+      "title": "Bharat Electronics Financial Audit: Margins, Valuations & Peer Multiples",
+      "link": "https://ipobulletin.com/market-analysis/bharat-electronics-financial-audit-margins-valuations-peer-multiples/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 01:04:51 PM IST"
+    },
+    {
+      "id": 1164,
+      "title": "Mahindra & Mahindra Strategy: Margin Resilience, ROIC & Peer Valuations",
+      "link": "https://ipobulletin.com/market-analysis/mahindra-mahindra-strategy-margin-resilience-roic-peer-valuations/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 01:04:51 PM IST"
+    },
+    {
+      "id": 1161,
+      "title": "UltraTech Cement Strategy: What Margin Resilience Signals for Balance Sheet",
+      "link": "https://ipobulletin.com/market-analysis/ultratech-cement-strategy-what-margin-resilience-signals-for-balance-sheet/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 01:04:51 PM IST"
+    },
+    {
       "id": 1152,
       "title": "Why Cipla Shares Are Surging: Operating Margins & Sector Impact Analyzed",
       "link": "https://ipobulletin.com/market-analysis/why-cipla-shares-are-surging-operating-margins-sector-impact-analyzed/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/wall-street-week-ahead-fed-rate-hike-sparks-ai-scrutiny-and-yield-pressures/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-19 04:36:08 AM IST"
-    },
-    {
-      "id": 1040,
-      "title": "Why Tata Motors Shares Are Falling: Margin Pressures & Sector Multiples",
-      "link": "https://ipobulletin.com/market-analysis/why-tata-motors-shares-are-falling-margin-pressures-sector-multiples/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-19 12:40:31 AM IST"
-    },
-    {
-      "id": 1038,
-      "title": "Oil and Natural Gas Corp Valuation: Forward P/E & Operating Margins Audit",
-      "link": "https://ipobulletin.com/market-analysis/oil-and-natural-gas-corp-valuation-forward-p-e-operating-margins-audit/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-19 12:40:31 AM IST"
-    },
-    {
-      "id": 1032,
-      "title": "Why Polycab India Shares Are Surging: Margin Triggers & Long-Term Outlook",
-      "link": "https://ipobulletin.com/market-analysis/why-polycab-india-shares-are-surging-margin-triggers-long-term-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 09:03:47 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-19 12:39:50 PM IST",
+  "last_updated_at": "2026-09-19 01:04:51 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 12:39:50 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 01:04:51 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
