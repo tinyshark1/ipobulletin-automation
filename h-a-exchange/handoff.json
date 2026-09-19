@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 1208,
+      "title": "Why Dollar Advanced vs Yen: BOJ Dissent and US Fed Impact on Currency Markets",
+      "link": "https://ipobulletin.com/market-analysis/why-dollar-advanced-vs-yen-boj-dissent-and-us-fed-impact-on-currency-markets/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 03:34:47 PM IST"
+    },
+    {
       "id": 1204,
       "title": "Why Nifty 50 and Sensex Surged on September 18: Crude Oil Drop & Key Triggers",
       "link": "https://ipobulletin.com/market-analysis/why-nifty-50-and-sensex-surged-on-september-18-crude-oil-drop-key-triggers/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-trent-shares-are-surging-zudio-expansion-long-term-financial-impact-2/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-19 11:35:03 AM IST"
-    },
-    {
-      "id": 1126,
-      "title": "Dixon Technologies Growth Strategy: PLI Execution & Margin Expansion",
-      "link": "https://ipobulletin.com/market-analysis/dixon-technologies-growth-strategy-pli-execution-margin-expansion/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-19 11:35:03 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-19 03:03:28 PM IST",
+  "last_updated_at": "2026-09-19 03:34:47 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 03:03:28 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 03:34:47 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
