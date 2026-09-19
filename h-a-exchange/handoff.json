@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 1114,
+      "title": "Europe's STOXX600 Falls: Auto & Telecom Sector Sell-Off and Impact",
+      "link": "https://ipobulletin.com/market-analysis/europes-stoxx600-falls-auto-telecom-sector-sell-off-and-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 05:34:55 AM IST"
+    },
+    {
+      "id": 1112,
+      "title": "ETMarkets Smart Talk: Managing P/E Expansion and Rising US Yield Risks",
+      "link": "https://ipobulletin.com/market-analysis/etmarkets-smart-talk-managing-p-e-expansion-and-rising-us-yield-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-19 05:34:55 AM IST"
+    },
+    {
       "id": 1108,
       "title": "US Treasury Yields Hit Multi-Year Highs: Rate Hike Pressures Impact Global Markets",
       "link": "https://ipobulletin.com/market-analysis/us-treasury-yields-hit-multi-year-highs-rate-hike-pressures-impact-global-markets/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/bharti-airtel-forward-valuation-margin-resilience-sector-benchmarks/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-18 08:03:46 PM IST"
-    },
-    {
-      "id": 991,
-      "title": "Why Larsen & Toubro Shares Are Surging: Margin Triggers & Valuation Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-larsen-toubro-shares-are-surging-margin-triggers-valuation-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 08:03:46 PM IST"
-    },
-    {
-      "id": 981,
-      "title": "Why IREDA Shares Are Surging: Green Loan Growth & Sovereign Borrowing Moat",
-      "link": "https://ipobulletin.com/market-analysis/why-ireda-shares-are-surging-green-loan-growth-sovereign-borrowing-moat/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-18 07:34:23 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-19 05:03:21 AM IST",
+  "last_updated_at": "2026-09-19 05:34:55 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 05:03:21 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 05:34:55 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
