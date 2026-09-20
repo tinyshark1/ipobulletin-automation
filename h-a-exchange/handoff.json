@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1346,
+      "title": "Why Bharat Electronics Shares in Focus: Order Execution & Capex Triggers",
+      "link": "https://ipobulletin.com/market-analysis/why-bharat-electronics-shares-in-focus-order-execution-capex-triggers/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 06:37:18 PM IST"
+    },
+    {
+      "id": 1343,
+      "title": "Why Mahindra & Mahindra Shares in Focus: Capex and Growth Triggers",
+      "link": "https://ipobulletin.com/market-analysis/why-mahindra-mahindra-shares-in-focus-capex-and-growth-triggers/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 06:37:18 PM IST"
+    },
+    {
+      "id": 1340,
+      "title": "UltraTech Cement Growth Strategy: Capex Execution & Market Share Analysis",
+      "link": "https://ipobulletin.com/market-analysis/ultratech-cement-growth-strategy-capex-execution-market-share-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 06:37:18 PM IST"
+    },
+    {
       "id": 1338,
       "title": "Why Cipla Shares Are Surging: Execution Milestones & Financial Impact",
       "link": "https://ipobulletin.com/market-analysis/why-cipla-shares-are-surging-execution-milestones-financial-impact/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-tata-motors-shares-are-surging-capex-timeline-long-term-financial-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-20 11:35:04 AM IST"
-    },
-    {
-      "id": 1311,
-      "title": "Stock Market Action: Key Macro Triggers & Nifty Trends for Monday Trade",
-      "link": "https://ipobulletin.com/market-analysis/stock-market-action-key-macro-triggers-nifty-trends-for-monday-trade/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 11:35:04 AM IST"
-    },
-    {
-      "id": 1308,
-      "title": "Real Estate Trends: Homebuyer Preferences Across BHK Configurations & Budgets",
-      "link": "https://ipobulletin.com/market-analysis/real-estate-trends-homebuyer-preferences-across-bhk-configurations-budgets/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 11:35:04 AM IST"
-    },
-    {
-      "id": 1306,
-      "title": "Why Polycab India Shares Are Surging: Capex Timeline & Growth Blueprint",
-      "link": "https://ipobulletin.com/market-analysis/why-polycab-india-shares-are-surging-capex-timeline-growth-blueprint/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 11:03:22 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-20 06:04:19 PM IST",
+  "last_updated_at": "2026-09-20 06:37:18 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 06:04:19 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 06:37:18 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
