@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 1294,
+      "title": "Why Sun Pharmaceutical Shares Are Surging: Capex Triggers & Growth Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-sun-pharmaceutical-shares-are-surging-capex-triggers-growth-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 09:35:30 AM IST"
+    },
+    {
+      "id": 1292,
+      "title": "Adroit Industries IPO: Price Band \u20b9126\u2013\u20b9134, Issue Size & Valuation Review",
+      "link": "https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-price-band-%e2%82%b9126-%e2%82%b9134-issue-size-valuation-review/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 09:35:30 AM IST"
+    },
+    {
       "id": 1290,
       "title": "Bharti Airtel Growth Strategy: Capex Deployment, ARPU Targets & Balance Sheet",
       "link": "https://ipobulletin.com/market-analysis/bharti-airtel-growth-strategy-capex-deployment-arpu-targets-balance-sheet/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/anand-seamless-ipo-price-band-%e2%82%b972-issue-size-%e2%82%b925-52-crore-sme-analysis/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-19 07:33:34 PM IST"
-    },
-    {
-      "id": 1243,
-      "title": "Nibe Group-Naval Group MoU: Strategic Partnership & Defence Growth Catalyst",
-      "link": "https://ipobulletin.com/market-analysis/nibe-group-naval-group-mou-strategic-partnership-defence-growth-catalyst/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-19 07:03:07 PM IST"
-    },
-    {
-      "id": 1237,
-      "title": "Coreintegra Consulting IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/gmp-updates/coreintegra-consulting-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-19 06:37:12 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-20 09:04:11 AM IST",
+  "last_updated_at": "2026-09-20 09:35:30 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 09:04:11 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 09:35:30 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
