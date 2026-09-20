@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1338,
+      "title": "Why Cipla Shares Are Surging: Execution Milestones & Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-cipla-shares-are-surging-execution-milestones-financial-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 06:04:19 PM IST"
+    },
+    {
+      "id": 1335,
+      "title": "Why Reliance Industries Shares in Focus: Capex Triggers & Growth Outlook",
+      "link": "https://ipobulletin.com/market-analysis/why-reliance-industries-shares-in-focus-capex-triggers-growth-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 06:04:19 PM IST"
+    },
+    {
+      "id": 1332,
+      "title": "Curefoods IPO: \u20b9800 Crore Issue Reassessed Amid Market Volatility",
+      "link": "https://ipobulletin.com/ipo-news-analysis/curefoods-ipo-%e2%82%b9800-crore-issue-reassessed-amid-market-volatility/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 06:04:19 PM IST"
+    },
+    {
       "id": 1330,
       "title": "Why Mazagon Dock Shares Are Surging: Submarine Backlog & Financial Impact",
       "link": "https://ipobulletin.com/market-analysis/why-mazagon-dock-shares-are-surging-submarine-backlog-financial-impact/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-polycab-india-shares-are-surging-capex-timeline-growth-blueprint/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-20 11:03:22 AM IST"
-    },
-    {
-      "id": 1304,
-      "title": "Why Titan Company Shares in Focus: Capex Timeline & Growth Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-titan-company-shares-in-focus-capex-timeline-growth-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 10:36:41 AM IST"
-    },
-    {
-      "id": 1301,
-      "title": "NTPC Limited Strategy: Capex Execution, Order Book & Growth Outlook",
-      "link": "https://ipobulletin.com/market-analysis/ntpc-limited-strategy-capex-execution-order-book-growth-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 10:36:41 AM IST"
-    },
-    {
-      "id": 1298,
-      "title": "NSE IPO GMP & Valuation Analysis: Grey Market Signals & Listing Outlook",
-      "link": "https://ipobulletin.com/gmp-updates/nse-ipo-gmp-valuation-analysis-grey-market-signals-listing-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 10:36:41 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-20 04:35:47 PM IST",
+  "last_updated_at": "2026-09-20 06:04:19 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 04:35:47 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 06:04:19 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
