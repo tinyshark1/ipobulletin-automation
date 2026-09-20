@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 1281,
+      "title": "Indian Rupee: RBI Support and Softening Oil Prices Anchor Foreign Exchange",
+      "link": "https://ipobulletin.com/market-analysis/indian-rupee-rbi-support-and-softening-oil-prices-anchor-foreign-exchange/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 07:04:01 AM IST"
+    },
+    {
       "id": 1277,
       "title": "Why These Nine Penny Stocks Are Falling: 67% Slump & Market Impact",
       "link": "https://ipobulletin.com/market-analysis/why-these-nine-penny-stocks-are-falling-67-slump-market-impact/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-adani-shares-are-surging-jefferies-53-upside-target-financial-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-19 04:35:30 PM IST"
-    },
-    {
-      "id": 1212,
-      "title": "Smallcap Stocks Rally: Why 10 Counters Defied Market Weakness",
-      "link": "https://ipobulletin.com/market-analysis/smallcap-stocks-rally-why-10-counters-defied-market-weakness/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-19 04:04:21 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-20 06:39:56 AM IST",
+  "last_updated_at": "2026-09-20 07:04:01 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 06:39:56 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 07:04:01 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
