@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 1330,
+      "title": "Why Mazagon Dock Shares Are Surging: Submarine Backlog & Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-mazagon-dock-shares-are-surging-submarine-backlog-financial-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 04:35:47 PM IST"
+    },
+    {
+      "id": 1327,
+      "title": "Top Stocks Under \u20b9100: Sumeet Bagadia's Breakout Picks & Targets",
+      "link": "https://ipobulletin.com/market-analysis/top-stocks-under-%e2%82%b9100-sumeet-bagadias-breakout-picks-targets/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 04:35:47 PM IST"
+    },
+    {
       "id": 1325,
       "title": "Moneyview IPO: Valuation Analysis, Peer Benchmarks & \u20b9750 Cr Fresh Issue",
       "link": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-valuation-analysis-peer-benchmarks-%e2%82%b9750-cr-fresh-issue/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/gmp-updates/nse-ipo-gmp-valuation-analysis-grey-market-signals-listing-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-20 10:36:41 AM IST"
-    },
-    {
-      "id": 1296,
-      "title": "Sonaselection India IPO: Valuation Analysis, Peer Benchmarks & GMP Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/sonaselection-india-ipo-valuation-analysis-peer-benchmarks-gmp-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 10:03:38 AM IST"
-    },
-    {
-      "id": 1294,
-      "title": "Why Sun Pharmaceutical Shares Are Surging: Capex Triggers & Growth Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-sun-pharmaceutical-shares-are-surging-capex-triggers-growth-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 09:35:30 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-20 04:03:29 PM IST",
+  "last_updated_at": "2026-09-20 04:35:47 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 04:03:29 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 04:35:47 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
