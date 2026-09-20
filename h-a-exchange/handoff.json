@@ -12,6 +12,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 1317,
+      "title": "Crude Oil and West Asia Tensions: Key Triggers for Indian Markets This Week",
+      "link": "https://ipobulletin.com/market-analysis/crude-oil-and-west-asia-tensions-key-triggers-for-indian-markets-this-week/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 12:05:31 PM IST"
+    },
+    {
+      "id": 1315,
+      "title": "Liqvd Digital India IPO: Price Band \u20b951\u2013\u20b954, \u20b939-Crore Issue & Key Analysis",
+      "link": "https://ipobulletin.com/ipo-news-analysis/liqvd-digital-india-ipo-price-band-%e2%82%b951-%e2%82%b954-%e2%82%b939-crore-issue-key-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 12:05:31 PM IST"
+    },
+    {
       "id": 1313,
       "title": "Why Tata Motors Shares Are Surging: Capex Timeline & Long-Term Financial Impact",
       "link": "https://ipobulletin.com/market-analysis/why-tata-motors-shares-are-surging-capex-timeline-long-term-financial-impact/",
@@ -101,27 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/a-one-steels-ipo-valuation-analysis-sector-peer-benchmarks-gmp-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-20 09:04:11 AM IST"
-    },
-    {
-      "id": 1283,
-      "title": "Liqvd Digital IPO: Valuation Analysis, Peer Benchmarks & Grey Market Status",
-      "link": "https://ipobulletin.com/ipo-news-analysis/liqvd-digital-ipo-valuation-analysis-peer-benchmarks-grey-market-status/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 08:36:29 AM IST"
-    },
-    {
-      "id": 1281,
-      "title": "Indian Rupee: RBI Support and Softening Oil Prices Anchor Foreign Exchange",
-      "link": "https://ipobulletin.com/market-analysis/indian-rupee-rbi-support-and-softening-oil-prices-anchor-foreign-exchange/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 07:04:01 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-20 11:35:04 AM IST",
+  "last_updated_at": "2026-09-20 12:05:31 PM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 11:35:04 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 12:05:31 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
