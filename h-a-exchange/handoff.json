@@ -12,6 +12,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 1254,
+      "title": "Unitec Fibres IPO: Valuation Analysis, Peer Benchmarks & Issue Details",
+      "link": "https://ipobulletin.com/ipo-news-analysis/unitec-fibres-ipo-valuation-analysis-peer-benchmarks-issue-details/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 02:03:46 AM IST"
+    },
+    {
       "id": 1250,
       "title": "Robokidz Eduventures IPO: Valuation Analysis & Key Issue Metrics",
       "link": "https://ipobulletin.com/ipo-news-analysis/robokidz-eduventures-ipo-valuation-analysis-key-issue-metrics/",
@@ -108,20 +115,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-valuation-benchmarks-nasdaq-listing-safety-catalysts/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-19 02:04:12 PM IST"
-    },
-    {
-      "id": 1180,
-      "title": "Why Coal India Shares in Focus: Operating Margins & Valuation Catalysts",
-      "link": "https://ipobulletin.com/market-analysis/why-coal-india-shares-in-focus-operating-margins-valuation-catalysts/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-19 01:34:52 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-19 08:03:42 PM IST",
+  "last_updated_at": "2026-09-20 02:03:46 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-19 08:03:42 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 02:03:46 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
