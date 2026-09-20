@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1304,
+      "title": "Why Titan Company Shares in Focus: Capex Timeline & Growth Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-titan-company-shares-in-focus-capex-timeline-growth-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 10:36:41 AM IST"
+    },
+    {
+      "id": 1301,
+      "title": "NTPC Limited Strategy: Capex Execution, Order Book & Growth Outlook",
+      "link": "https://ipobulletin.com/market-analysis/ntpc-limited-strategy-capex-execution-order-book-growth-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 10:36:41 AM IST"
+    },
+    {
+      "id": 1298,
+      "title": "NSE IPO GMP & Valuation Analysis: Grey Market Signals & Listing Outlook",
+      "link": "https://ipobulletin.com/gmp-updates/nse-ipo-gmp-valuation-analysis-grey-market-signals-listing-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-20 10:36:41 AM IST"
+    },
+    {
       "id": 1296,
       "title": "Sonaselection India IPO: Valuation Analysis, Peer Benchmarks & GMP Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/sonaselection-india-ipo-valuation-analysis-peer-benchmarks-gmp-signals/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/market-analysis/irctc-and-beml-corporate-actions-record-dates-dividends-stock-splits-2/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-20 05:03:57 AM IST"
-    },
-    {
-      "id": 1256,
-      "title": "Bench Mark Infotech IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/bench-mark-infotech-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 02:36:04 AM IST"
-    },
-    {
-      "id": 1254,
-      "title": "Unitec Fibres IPO: Valuation Analysis, Peer Benchmarks & Issue Details",
-      "link": "https://ipobulletin.com/ipo-news-analysis/unitec-fibres-ipo-valuation-analysis-peer-benchmarks-issue-details/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 02:03:46 AM IST"
-    },
-    {
-      "id": 1250,
-      "title": "Robokidz Eduventures IPO: Valuation Analysis & Key Issue Metrics",
-      "link": "https://ipobulletin.com/ipo-news-analysis/robokidz-eduventures-ipo-valuation-analysis-key-issue-metrics/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-19 08:03:42 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-20 10:03:38 AM IST",
+  "last_updated_at": "2026-09-20 10:36:41 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 10:03:38 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 10:36:41 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
