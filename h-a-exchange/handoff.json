@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1646,
+      "title": "Moneyview IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 01:38:04 PM IST"
+    },
+    {
+      "id": 1644,
+      "title": "NSE IPO: $10 Billion Demand Signals Institutional Strength & Valuation Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-10-billion-demand-signals-institutional-strength-valuation-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 01:38:04 PM IST"
+    },
+    {
+      "id": 1642,
+      "title": "Why Nifty 50 Shares Are Surging: Rally Above 23,400 & Long-Term Outlook",
+      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-shares-are-surging-rally-above-23400-long-term-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 01:38:04 PM IST"
+    },
+    {
       "id": 1639,
       "title": "Sonaselection India IPO Subscribed 2.01x: Final Day Demand & Grey Market Trend",
       "link": "https://ipobulletin.com/ipo-news-analysis/sonaselection-india-ipo-subscribed-2-01x-final-day-demand-grey-market-trend/",
@@ -101,34 +122,13 @@
       "link": "https://ipobulletin.com/gmp-updates/unitec-fibres-ipo-valuation-analysis-peer-benchmarks-grey-market-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-21 11:03:46 AM IST"
-    },
-    {
-      "id": 1612,
-      "title": "Adroit Industries IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 11:03:46 AM IST"
-    },
-    {
-      "id": 1610,
-      "title": "India REIT Market: Valuation Surges 62% to $17.7B, Overtaking Hong Kong",
-      "link": "https://ipobulletin.com/market-analysis/india-reit-market-valuation-surges-62-to-17-7b-overtaking-hong-kong/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 04:24:53 PM IST"
-    },
-    {
-      "id": 1608,
-      "title": "Indian Rupee: RBI Interventions & Oil Price Slump Stabilize Currency",
-      "link": "https://ipobulletin.com/market-analysis/indian-rupee-rbi-interventions-oil-price-slump-stabilize-currency/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 04:24:53 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 06:54:55 PM IST",
+  "last_updated_at": "2026-09-21 01:38:04 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 06:54:55 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 01:38:04 PM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
