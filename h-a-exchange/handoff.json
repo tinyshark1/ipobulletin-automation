@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1525,
+      "title": "Why Nifty 50 and Sensex Are Advancing: FMCG Catalyst & Key Triggers",
+      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-and-sensex-are-advancing-fmcg-catalyst-key-triggers/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 06:44:01 AM IST"
+    },
+    {
+      "id": 1522,
+      "title": "Hero Motors IPO Subscribed 6.66x: Retail Demand & Allotment Focus",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-subscribed-6-66x-retail-demand-allotment-focus/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 06:44:01 AM IST"
+    },
+    {
+      "id": 1520,
+      "title": "Bench Mark Infotech IPO: Valuation, Price Band \u20b9104\u2013\u20b9110 & Key Analysis",
+      "link": "https://ipobulletin.com/ipo-news-analysis/bench-mark-infotech-ipo-valuation-price-band-%e2%82%b9104-%e2%82%b9110-key-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 06:44:01 AM IST"
+    },
+    {
       "id": 1518,
       "title": "Why Indus Towers Shares Are Falling: Telecom Volatility & Long-Term Outlook",
       "link": "https://ipobulletin.com/market-analysis/why-indus-towers-shares-are-falling-telecom-volatility-long-term-outlook/",
@@ -101,34 +122,13 @@
       "link": "https://ipobulletin.com/market-analysis/tega-industries-subsidiary-order-win-lifts-shares-boosting-balance-sheet/",
       "environment": "localhost (pc)",
       "time": "2026-09-21 10:54:15 AM IST"
-    },
-    {
-      "id": 1489,
-      "title": "Why Gold Dropped \u20b9881 on MCX: Global Price Shifts & Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-gold-dropped-%e2%82%b9881-on-mcx-global-price-shifts-financial-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 10:54:15 AM IST"
-    },
-    {
-      "id": 1487,
-      "title": "Sensex Surges 357 Pts: Easing Crude and Pharma Demand Drive Rally",
-      "link": "https://ipobulletin.com/market-analysis/sensex-surges-357-pts-easing-crude-and-pharma-demand-drive-rally/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 10:54:15 AM IST"
-    },
-    {
-      "id": 1484,
-      "title": "Why Polycab India Shares Are Surging: Institutional Inflows & Long-Term Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-polycab-india-shares-are-surging-institutional-inflows-long-term-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 05:05:09 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 11:54:32 AM IST",
+  "last_updated_at": "2026-09-21 06:44:01 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 11:54:32 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 06:44:01 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
