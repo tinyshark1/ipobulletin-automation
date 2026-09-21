@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1610,
+      "title": "India REIT Market: Valuation Surges 62% to $17.7B, Overtaking Hong Kong",
+      "link": "https://ipobulletin.com/market-analysis/india-reit-market-valuation-surges-62-to-17-7b-overtaking-hong-kong/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 04:24:53 PM IST"
+    },
+    {
+      "id": 1608,
+      "title": "Indian Rupee: RBI Interventions & Oil Price Slump Stabilize Currency",
+      "link": "https://ipobulletin.com/market-analysis/indian-rupee-rbi-interventions-oil-price-slump-stabilize-currency/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 04:24:53 PM IST"
+    },
+    {
+      "id": 1606,
+      "title": "Moneyview IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 04:24:53 PM IST"
+    },
+    {
       "id": 1604,
       "title": "China Robot IPOs Face Strict Scrutiny: Valuation Realities & Sector Impact",
       "link": "https://ipobulletin.com/market-analysis/china-robot-ipos-face-strict-scrutiny-valuation-realities-sector-impact/",
@@ -101,34 +122,13 @@
       "link": "https://ipobulletin.com/market-analysis/global-markets-european-shares-surge-on-oil-slide-tech-gains-risk-appetite/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-21 09:38:05 AM IST"
-    },
-    {
-      "id": 1577,
-      "title": "Gold Price Rally: Inflation & Rate Concerns Drive Bullion as Oil Slips",
-      "link": "https://ipobulletin.com/market-analysis/gold-price-rally-inflation-rate-concerns-drive-bullion-as-oil-slips/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 09:38:05 AM IST"
-    },
-    {
-      "id": 1575,
-      "title": "ESDS Software Shares Surge 5%: Key Triggers & Post-Listing Outlook",
-      "link": "https://ipobulletin.com/market-analysis/esds-software-shares-surge-5-key-triggers-post-listing-outlook/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 02:54:27 PM IST"
-    },
-    {
-      "id": 1572,
-      "title": "RVNL Order Win: East Coast Railway Contract Bolsters Order Book & Margins",
-      "link": "https://ipobulletin.com/market-analysis/rvnl-order-win-east-coast-railway-contract-bolsters-order-book-margins/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 09:05:11 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 10:36:22 AM IST",
+  "last_updated_at": "2026-09-21 04:24:53 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 10:36:22 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 04:24:53 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
