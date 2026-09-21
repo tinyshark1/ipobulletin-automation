@@ -19,6 +19,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 1575,
+      "title": "ESDS Software Shares Surge 5%: Key Triggers & Post-Listing Outlook",
+      "link": "https://ipobulletin.com/market-analysis/esds-software-shares-surge-5-key-triggers-post-listing-outlook/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 02:54:27 PM IST"
+    },
+    {
       "id": 1572,
       "title": "RVNL Order Win: East Coast Railway Contract Bolsters Order Book & Margins",
       "link": "https://ipobulletin.com/market-analysis/rvnl-order-win-east-coast-railway-contract-bolsters-order-book-margins/",
@@ -115,20 +122,13 @@
       "link": "https://ipobulletin.com/market-analysis/nmdc-net-zero-strategy-why-green-transition-catalyst-lifts-psu-stock/",
       "environment": "localhost (pc)",
       "time": "2026-09-21 12:54:19 PM IST"
-    },
-    {
-      "id": 1538,
-      "title": "Micron Earnings Test: AI Memory Demand & HBM Shipments Under Global Scrutiny",
-      "link": "https://ipobulletin.com/market-analysis/micron-earnings-test-ai-memory-demand-hbm-shipments-under-global-scrutiny/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 07:06:01 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 09:05:11 AM IST",
+  "last_updated_at": "2026-09-21 02:54:27 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 09:05:11 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 02:54:27 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
