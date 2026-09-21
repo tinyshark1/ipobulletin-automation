@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1458,
+      "title": "Why NTPC Limited Shares Are Surging: Institutional Inflows & Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-ntpc-limited-shares-are-surging-institutional-inflows-financial-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 04:10:51 AM IST"
+    },
+    {
+      "id": 1455,
+      "title": "Coal India Institutional Flow Analysis: Mutual Fund Weight Shifts & FII Positioning",
+      "link": "https://ipobulletin.com/market-analysis/coal-india-institutional-flow-analysis-mutual-fund-weight-shifts-fii-positioning/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 04:10:51 AM IST"
+    },
+    {
+      "id": 1452,
+      "title": "Why Hindustan Aeronautics Shares Are Surging: Institutional Flow & Key Triggers",
+      "link": "https://ipobulletin.com/market-analysis/why-hindustan-aeronautics-shares-are-surging-institutional-flow-key-triggers/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 04:10:51 AM IST"
+    },
+    {
       "id": 1449,
       "title": "Why Tata Power Shares in Focus: Margin Resilience & Long-Term Outlook",
       "link": "https://ipobulletin.com/market-analysis/why-tata-power-shares-in-focus-margin-resilience-long-term-outlook/",
@@ -101,34 +122,13 @@
       "link": "https://ipobulletin.com/market-analysis/exclusive-media-deals-market-impact-analyzing-strategic-growth-vectors/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-21 03:03:52 AM IST"
-    },
-    {
-      "id": 1420,
-      "title": "Why State Bank of India Shares Are Surging: Capex Triggers & Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-state-bank-of-india-shares-are-surging-capex-triggers-financial-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 08:24:52 AM IST"
-    },
-    {
-      "id": 1417,
-      "title": "Nifty 50 Index: Why 23,000 Support Level Dictates Near-Term Market Trend",
-      "link": "https://ipobulletin.com/market-analysis/nifty-50-index-why-23000-support-level-dictates-near-term-market-trend/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 08:24:52 AM IST"
-    },
-    {
-      "id": 1414,
-      "title": "Primary Market Rush: 20 Issues to Mobilize Over \u20b94,152 Crore This Week",
-      "link": "https://ipobulletin.com/ipo-news-analysis/primary-market-rush-20-issues-to-mobilize-over-%e2%82%b94152-crore-this-week/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 08:24:52 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 09:24:54 AM IST",
+  "last_updated_at": "2026-09-21 04:10:51 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 09:24:54 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 04:10:51 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
