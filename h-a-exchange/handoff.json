@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1513,
+      "title": "ICICI Bank Valuation Audit: Forward Margins & Peer Multiples Analyzed",
+      "link": "https://ipobulletin.com/market-analysis/icici-bank-valuation-audit-forward-margins-peer-multiples-analyzed/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 06:05:11 AM IST"
+    },
+    {
+      "id": 1510,
+      "title": "US Higher-Rate Era: Market Impacts of Persistent Inflation and AI",
+      "link": "https://ipobulletin.com/market-analysis/us-higher-rate-era-market-impacts-of-persistent-inflation-and-ai/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 06:05:11 AM IST"
+    },
+    {
+      "id": 1507,
+      "title": "Welspun Corp: Aramco Pipe Contract Lifts Shares to 52-Week Highs",
+      "link": "https://ipobulletin.com/market-analysis/welspun-corp-aramco-pipe-contract-lifts-shares-to-52-week-highs/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 06:05:11 AM IST"
+    },
+    {
       "id": 1505,
       "title": "NSE IPO Reaches 1.47x Subscription: Institutional Demand Outpaces Retail",
       "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-reaches-1-47x-subscription-institutional-demand-outpaces-retail/",
@@ -101,34 +122,13 @@
       "link": "https://ipobulletin.com/market-analysis/titan-company-institutional-accumulation-near-200-dma-bolsters-bull-case/",
       "environment": "localhost (pc)",
       "time": "2026-09-21 10:24:52 AM IST"
-    },
-    {
-      "id": 1476,
-      "title": "US Market Outlook: Fed Rate Shifts & AI Volatility Drive Wall Street Trends",
-      "link": "https://ipobulletin.com/market-analysis/us-market-outlook-fed-rate-shifts-ai-volatility-drive-wall-street-trends/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 10:24:52 AM IST"
-    },
-    {
-      "id": 1474,
-      "title": "Lenskart Block Deal: Platinum Jasmine Offloads Stake & Stock Drops 3%",
-      "link": "https://ipobulletin.com/market-analysis/lenskart-block-deal-platinum-jasmine-offloads-stake-stock-drops-3/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 10:24:52 AM IST"
-    },
-    {
-      "id": 1472,
-      "title": "State Bank of India FII Shifts: What Institutional Flows Signal for Yields",
-      "link": "https://ipobulletin.com/market-analysis/state-bank-of-india-fii-shifts-what-institutional-flows-signal-for-yields/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 04:39:11 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 11:24:18 AM IST",
+  "last_updated_at": "2026-09-21 06:05:11 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 11:24:18 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 06:05:11 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
