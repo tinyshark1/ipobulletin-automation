@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1479,
+      "title": "Titan Company: Institutional Accumulation Near 200-DMA Bolsters Bull Case",
+      "link": "https://ipobulletin.com/market-analysis/titan-company-institutional-accumulation-near-200-dma-bolsters-bull-case/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 10:24:52 AM IST"
+    },
+    {
+      "id": 1476,
+      "title": "US Market Outlook: Fed Rate Shifts & AI Volatility Drive Wall Street Trends",
+      "link": "https://ipobulletin.com/market-analysis/us-market-outlook-fed-rate-shifts-ai-volatility-drive-wall-street-trends/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 10:24:52 AM IST"
+    },
+    {
+      "id": 1474,
+      "title": "Lenskart Block Deal: Platinum Jasmine Offloads Stake & Stock Drops 3%",
+      "link": "https://ipobulletin.com/market-analysis/lenskart-block-deal-platinum-jasmine-offloads-stake-stock-drops-3/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 10:24:52 AM IST"
+    },
+    {
       "id": 1472,
       "title": "State Bank of India FII Shifts: What Institutional Flows Signal for Yields",
       "link": "https://ipobulletin.com/market-analysis/state-bank-of-india-fii-shifts-what-institutional-flows-signal-for-yields/",
@@ -101,34 +122,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-crude-oil-prices-are-falling-global-demand-shifts-market-impact/",
       "environment": "localhost (pc)",
       "time": "2026-09-21 09:24:54 AM IST"
-    },
-    {
-      "id": 1442,
-      "title": "Bharat Electronics: Institutional Flows, FII Shifts & Key Moving Averages",
-      "link": "https://ipobulletin.com/market-analysis/bharat-electronics-institutional-flows-fii-shifts-key-moving-averages/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 03:39:09 AM IST"
-    },
-    {
-      "id": 1439,
-      "title": "NSE F&O Ban: Bandhan Bank & SAIL Restricted; September 21 Trade Impact",
-      "link": "https://ipobulletin.com/market-analysis/nse-f-september-21-trade-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 03:39:09 AM IST"
-    },
-    {
-      "id": 1436,
-      "title": "India's Forex Reserves Fall $4.92B: RBI Data & Macro Impact",
-      "link": "https://ipobulletin.com/market-analysis/indias-forex-reserves-fall-4-92b-rbi-data-macro-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 03:39:09 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 04:39:11 AM IST",
+  "last_updated_at": "2026-09-21 10:24:52 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 04:39:11 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 10:24:52 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
