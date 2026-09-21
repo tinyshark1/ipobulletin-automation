@@ -60,6 +60,69 @@ def test_connection() -> Dict[str, Any]:
     except Exception as e:
         return {"success": False, "error": str(e)}
 
+def _post_user_update(fields: Dict[str, Any]) -> None:
+    payload = json.dumps(fields).encode("utf-8")
+    headers = dict(get_auth_header())
+    headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/users/me", data=payload, headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        json.loads(resp.read().decode("utf-8"))
+
+def sync_author_profile(display_name: str, description: str, slug: Optional[str] = None) -> Dict[str, Any]:
+    """
+    Idempotently keeps the authenticated WordPress user's public profile (the /author/...
+    archive page) in sync with the honest, named editorial identity (Raj's 2026-09-21
+    directive: "the author page should have a real bio... right now it's empty").
+
+    Reads the current profile first and only PATCHes when something actually differs, so
+    this is safe to call on every pipeline cycle (see run_pipeline.py) without spamming
+    WordPress with redundant writes. Never raises -- a failure here should never block
+    publishing, since it's cosmetic/trust-signal work, not core pipeline functionality.
+
+    Note: WordPress's REST API reliably accepts `description`, `first_name`, `last_name`,
+    and `nickname` for the authenticated user's own profile. `slug` (the URL segment under
+    /author/...) is less consistently editable across WP/theme versions for a self-update --
+    the schema builder and article byline already reference a specific /author/<slug>/ URL
+    (see AUTHOR_NAME's usage in seo/ai_schema_builder.py), so this tries to set it too, but
+    falls back to updating everything else if the slug change alone is rejected, rather than
+    letting one uncertain field block the reliable ones. If the slug still doesn't take after
+    this runs, it needs a one-time manual rename in WP Admin -> Users -> Profile.
+    """
+    try:
+        get_req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/users/me", headers=get_auth_header())
+        with urllib.request.urlopen(get_req, timeout=15) as resp:
+            current = json.loads(resp.read().decode("utf-8"))
+    except Exception as e:
+        return {"success": False, "error": f"Could not read current profile: {e}"}
+
+    first_name, _, last_name = display_name.partition(" ")
+    desired = {
+        "description": description,
+        "first_name": first_name,
+        "last_name": last_name or "",
+        "nickname": display_name,
+    }
+    if slug:
+        desired["slug"] = slug
+    needs_update = any(str(current.get(k, "")) != str(v) for k, v in desired.items())
+    if not needs_update:
+        return {"success": True, "changed": False}
+
+    try:
+        _post_user_update(desired)
+        return {"success": True, "changed": True}
+    except Exception as e:
+        if "slug" in desired:
+            # The slug field is the uncertain one across WP versions -- don't let it block
+            # the reliable fields (bio, name) if the server rejected the combined request.
+            retry_fields = {k: v for k, v in desired.items() if k != "slug"}
+            try:
+                _post_user_update(retry_fields)
+                return {"success": True, "changed": True, "slug_skipped": True, "slug_error": str(e)}
+            except Exception as e2:
+                return {"success": False, "error": f"Profile update failed: {e2}"}
+        return {"success": False, "error": f"Profile update failed: {e}"}
+
 def upload_media_asset(image_path: Path, alt_text: str = "") -> Optional[Dict[str, Any]]:
     """Uploads an image (PNG or JPG) to WordPress Media Library and returns metadata with source URL."""
     if not image_path or not image_path.exists():
@@ -212,6 +275,11 @@ def publish_post(
                         ping_websub_hubs()
                     except Exception as ws_err:
                         print(f"[WARN] Failed WebSub hub ping: {ws_err}")
+                    try:
+                        from publisher.subscriber_notifier import dispatch_post_notification
+                        dispatch_post_notification(post_id, title, url, excerpt)
+                    except Exception as sn_err:
+                        print(f"[WARN] Failed subscriber notification: {sn_err}")
 
                 _t = threading.Thread(
                     target=_notify_search_engines, args=(post_link,),
