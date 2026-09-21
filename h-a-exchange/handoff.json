@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1538,
+      "title": "Micron Earnings Test: AI Memory Demand & HBM Shipments Under Global Scrutiny",
+      "link": "https://ipobulletin.com/market-analysis/micron-earnings-test-ai-memory-demand-hbm-shipments-under-global-scrutiny/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 07:06:01 AM IST"
+    },
+    {
+      "id": 1536,
+      "title": "Global Markets: US-China Talks & Treasury Yields Shape Weekly Outlook",
+      "link": "https://ipobulletin.com/market-analysis/global-markets-us-china-talks-treasury-yields-shape-weekly-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 07:06:01 AM IST"
+    },
+    {
+      "id": 1534,
+      "title": "Why OFSS Shares Are Falling: Oracle Debt Pressures & H-1B Visa Fees",
+      "link": "https://ipobulletin.com/market-analysis/why-ofss-shares-are-falling-oracle-debt-pressures-h-1b-visa-fees/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 07:06:01 AM IST"
+    },
+    {
       "id": 1532,
       "title": "Gold Prices Surge \u20b91,600: Inflation Woes, Rate Hike Fears & RBI Outlook",
       "link": "https://ipobulletin.com/market-analysis/gold-prices-surge-%e2%82%b91600-inflation-woes-rate-hike-fears-rbi-outlook/",
@@ -101,34 +122,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-reaches-1-47x-subscription-institutional-demand-outpaces-retail/",
       "environment": "localhost (pc)",
       "time": "2026-09-21 11:24:18 AM IST"
-    },
-    {
-      "id": 1503,
-      "title": "Why Shyam Metalics Shares Are Surging: Volume Spike & Long-Term Outlook",
-      "link": "https://ipobulletin.com/market-analysis/why-shyam-metalics-shares-are-surging-volume-spike-long-term-outlook/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 11:24:18 AM IST"
-    },
-    {
-      "id": 1501,
-      "title": "Why DLF and HPCL Shares in Focus: Technical Triggers & Key Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-dlf-and-hpcl-shares-in-focus-technical-triggers-key-financial-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 11:24:18 AM IST"
-    },
-    {
-      "id": 1498,
-      "title": "HEG Shares Surge 5%: Replus Engitech Wins \u20b9217.56 Crore Indus Towers Order",
-      "link": "https://ipobulletin.com/market-analysis/heg-shares-surge-5-replus-engitech-wins-%e2%82%b9217-56-crore-indus-towers-order/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 05:36:47 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 12:24:14 PM IST",
+  "last_updated_at": "2026-09-21 07:06:01 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 12:24:14 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 07:06:01 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
