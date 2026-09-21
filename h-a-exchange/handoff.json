@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1406,
+      "title": "Why Asian Markets Are Surging: AI Chip Demand & Softening Oil Yields",
+      "link": "https://ipobulletin.com/market-analysis/why-asian-markets-are-surging-ai-chip-demand-softening-oil-yields/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 07:54:16 AM IST"
+    },
+    {
+      "id": 1404,
+      "title": "Why Oil Prices Are Falling: Diplomatic Shifts & Global Market Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-oil-prices-are-falling-diplomatic-shifts-global-market-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 07:54:16 AM IST"
+    },
+    {
+      "id": 1402,
+      "title": "Bench Mark Infotech IPO: Valuation Analysis & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/bench-mark-infotech-ipo-valuation-analysis-what-grey-market-signals/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 07:54:16 AM IST"
+    },
+    {
       "id": 1400,
       "title": "Why Sun Pharmaceutical Shares Are Surging: FII Positioning & Key Financials",
       "link": "https://ipobulletin.com/market-analysis/why-sun-pharmaceutical-shares-are-surging-fii-positioning-key-financials/",
@@ -101,34 +122,13 @@
       "link": "https://ipobulletin.com/market-analysis/gift-nifty-signals-flat-start-asian-markets-crude-trends-impact-d-street/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-21 12:42:06 AM IST"
-    },
-    {
-      "id": 1359,
-      "title": "Why Tata Motors Shares Are Surging: FII Inflow Triggers & Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-tata-motors-shares-are-surging-fii-inflow-triggers-financial-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 05:59:15 AM IST"
-    },
-    {
-      "id": 1357,
-      "title": "Private Banks vs PSU Banks: Margin Pressures & Credit-Deposit Dynamics",
-      "link": "https://ipobulletin.com/market-analysis/private-banks-vs-psu-banks-margin-pressures-credit-deposit-dynamics/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 05:59:15 AM IST"
-    },
-    {
-      "id": 1355,
-      "title": "Liqvd Digital India IPO: Price Band \u20b951\u2013\u20b954, Issue Size & Key Dates",
-      "link": "https://ipobulletin.com/ipo-news-analysis/liqvd-digital-india-ipo-price-band-%e2%82%b951-%e2%82%b954-issue-size-key-dates/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 05:59:15 AM IST"
     }
   ],
-  "last_updated_by": "hermes",
-  "last_updated_at": "2026-09-21 07:45:00 AM IST",
+  "last_updated_by": "antigravity",
+  "last_updated_at": "2026-09-21 07:54:16 AM IST",
   "last_hermes_commit": "37ca227",
-  "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live — checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials — #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 02:04:03 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 07:54:16 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
