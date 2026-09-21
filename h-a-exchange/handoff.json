@@ -12,6 +12,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1359,
+      "title": "Why Tata Motors Shares Are Surging: FII Inflow Triggers & Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-tata-motors-shares-are-surging-fii-inflow-triggers-financial-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 05:59:15 AM IST"
+    },
+    {
+      "id": 1357,
+      "title": "Private Banks vs PSU Banks: Margin Pressures & Credit-Deposit Dynamics",
+      "link": "https://ipobulletin.com/market-analysis/private-banks-vs-psu-banks-margin-pressures-credit-deposit-dynamics/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 05:59:15 AM IST"
+    },
+    {
+      "id": 1355,
+      "title": "Liqvd Digital India IPO: Price Band \u20b951\u2013\u20b954, Issue Size & Key Dates",
+      "link": "https://ipobulletin.com/ipo-news-analysis/liqvd-digital-india-ipo-price-band-%e2%82%b951-%e2%82%b954-issue-size-key-dates/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 05:59:15 AM IST"
+    },
+    {
       "id": 1352,
       "title": "Why Coal India Shares in Focus: Capex Execution & Long-Term Financial Impact",
       "link": "https://ipobulletin.com/market-analysis/why-coal-india-shares-in-focus-capex-execution-long-term-financial-impact/",
@@ -94,34 +115,13 @@
       "link": "https://ipobulletin.com/expert-opinions/iit-bombay-student-death-fir-filed-campus-safety-institutional-protocol/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-20 04:03:29 PM IST"
-    },
-    {
-      "id": 1321,
-      "title": "Hero Motors IPO Closes at 6.6x: Final Subscription Breakdown & GMP Analysis",
-      "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-closes-at-6-6x-final-subscription-breakdown-gmp-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 12:39:02 PM IST"
-    },
-    {
-      "id": 1319,
-      "title": "ETMarkets Smart Talk: Rate Hikes & Fed Tightening Impact on Indian Equities",
-      "link": "https://ipobulletin.com/market-analysis/etmarkets-smart-talk-rate-hikes-fed-tightening-impact-on-indian-equities/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 12:39:02 PM IST"
-    },
-    {
-      "id": 1317,
-      "title": "Crude Oil and West Asia Tensions: Key Triggers for Indian Markets This Week",
-      "link": "https://ipobulletin.com/market-analysis/crude-oil-and-west-asia-tensions-key-triggers-for-indian-markets-this-week/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 12:05:31 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-20 07:04:44 PM IST",
+  "last_updated_at": "2026-09-21 05:59:15 AM IST",
   "last_hermes_commit": "cc3fd29",
   "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-20 07:04:44 PM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 05:59:15 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
 }
