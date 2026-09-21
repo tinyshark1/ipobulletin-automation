@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 1722,
+      "title": "Axis Bank Institutional Flows: Mutual Fund Weight Shifts & FII Allocation",
+      "link": "https://ipobulletin.com/market-analysis/axis-bank-institutional-flows-mutual-fund-weight-shifts-fii-allocation/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 09:03:31 PM IST"
+    },
+    {
+      "id": 1719,
+      "title": "Acevector IPO: Fresh Issue of \u20b9287 Crore, Price Band & Valuation Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/acevector-ipo-fresh-issue-of-%e2%82%b9287-crore-price-band-valuation-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 09:03:31 PM IST"
+    },
+    {
       "id": 1715,
       "title": "Crude Oil Price Slump: Easing Strains & What It Signals for Equities",
       "link": "https://ipobulletin.com/market-analysis/crude-oil-price-slump-easing-strains-what-it-signals-for-equities/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/decoding-global-capital-flows-at-et-alpha-summit-2-0-portfolio-strategies/",
       "environment": "localhost (pc)",
       "time": "2026-09-21 10:54:47 PM IST"
-    },
-    {
-      "id": 1673,
-      "title": "Pine Labs Block Deal: Mastercard's 4.3% Stake Sale & Its Sector Implications",
-      "link": "https://ipobulletin.com/market-analysis/pine-labs-block-deal-mastercards-4-3-stake-sale-its-sector-implications/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 10:54:47 PM IST"
-    },
-    {
-      "id": 1671,
-      "title": "Axis Bank Strategy & Growth Blueprint: Execution Pace & Market Positioning",
-      "link": "https://ipobulletin.com/market-analysis/axis-bank-strategy-growth-blueprint-execution-pace-market-positioning/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 05:03:52 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 08:35:13 PM IST",
+  "last_updated_at": "2026-09-21 09:03:31 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 08:35:13 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 09:03:31 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
