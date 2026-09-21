@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1420,
+      "title": "Why State Bank of India Shares Are Surging: Capex Triggers & Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-state-bank-of-india-shares-are-surging-capex-triggers-financial-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 08:24:52 AM IST"
+    },
+    {
+      "id": 1417,
+      "title": "Nifty 50 Index: Why 23,000 Support Level Dictates Near-Term Market Trend",
+      "link": "https://ipobulletin.com/market-analysis/nifty-50-index-why-23000-support-level-dictates-near-term-market-trend/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 08:24:52 AM IST"
+    },
+    {
+      "id": 1414,
+      "title": "Primary Market Rush: 20 Issues to Mobilize Over \u20b94,152 Crore This Week",
+      "link": "https://ipobulletin.com/ipo-news-analysis/primary-market-rush-20-issues-to-mobilize-over-%e2%82%b94152-crore-this-week/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 08:24:52 AM IST"
+    },
+    {
       "id": 1412,
       "title": "EM Local Bonds Strategy: What Shifting Capital Flows Signal for Debt Markets",
       "link": "https://ipobulletin.com/market-analysis/em-local-bonds-strategy-what-shifting-capital-flows-signal-for-debt-markets/",
@@ -101,34 +122,13 @@
       "link": "https://ipobulletin.com/market-analysis/rvnl-and-mazagon-dock-in-focus-key-triggers-driving-monday-equities/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-21 01:37:16 AM IST"
-    },
-    {
-      "id": 1378,
-      "title": "Bharti Airtel Institutional Flows: Mutual Fund Shifts & FII Allocation",
-      "link": "https://ipobulletin.com/market-analysis/bharti-airtel-institutional-flows-mutual-fund-shifts-fii-allocation/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 01:05:11 AM IST"
-    },
-    {
-      "id": 1375,
-      "title": "NaBFID Overseas Bond Strategy: $500M Debut & $1.5L Cr Fundraise Plan",
-      "link": "https://ipobulletin.com/market-analysis/nabfid-overseas-bond-strategy-500m-debut-1-5l-cr-fundraise-plan/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 01:05:11 AM IST"
-    },
-    {
-      "id": 1373,
-      "title": "A-One Steels India IPO: \u20b9405 Crore Issue Details & Debt Reduction Strategy",
-      "link": "https://ipobulletin.com/ipo-news-analysis/a-one-steels-india-ipo-%e2%82%b9405-crore-issue-details-debt-reduction-strategy/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 01:05:11 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 02:37:02 AM IST",
+  "last_updated_at": "2026-09-21 08:24:52 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 02:37:02 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 08:24:52 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
