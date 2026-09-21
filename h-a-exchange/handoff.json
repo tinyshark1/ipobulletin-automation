@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1400,
+      "title": "Why Sun Pharmaceutical Shares Are Surging: FII Positioning & Key Financials",
+      "link": "https://ipobulletin.com/market-analysis/why-sun-pharmaceutical-shares-are-surging-fii-positioning-key-financials/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 02:04:03 AM IST"
+    },
+    {
+      "id": 1398,
+      "title": "Provident Housing Project Expansion: Balance Sheet Impact & Real Estate Strategy",
+      "link": "https://ipobulletin.com/market-analysis/provident-housing-project-expansion-balance-sheet-impact-real-estate-strategy/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 02:04:03 AM IST"
+    },
+    {
+      "id": 1396,
+      "title": "Peshwa Wheat IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/peshwa-wheat-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 02:04:03 AM IST"
+    },
+    {
       "id": 1393,
       "title": "Reliance Industries: Institutional Inflows, FII Positioning & Moving Averages",
       "link": "https://ipobulletin.com/market-analysis/reliance-industries-institutional-inflows-fii-positioning-moving-averages/",
@@ -101,35 +122,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/liqvd-digital-india-ipo-price-band-%e2%82%b951-%e2%82%b954-issue-size-key-dates/",
       "environment": "localhost (pc)",
       "time": "2026-09-21 05:59:15 AM IST"
-    },
-    {
-      "id": 1352,
-      "title": "Why Coal India Shares in Focus: Capex Execution & Long-Term Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-coal-india-shares-in-focus-capex-execution-long-term-financial-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 07:04:44 PM IST"
-    },
-    {
-      "id": 1349,
-      "title": "Hindustan Aeronautics: How Order Book Execution & Capex Ramp-up Impact Valuations",
-      "link": "https://ipobulletin.com/market-analysis/hindustan-aeronautics-how-order-book-execution-capex-ramp-up-impact-valuations/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 07:04:44 PM IST"
-    },
-    {
-      "id": 1346,
-      "title": "Why Bharat Electronics Shares in Focus: Order Execution & Capex Triggers",
-      "link": "https://ipobulletin.com/market-analysis/why-bharat-electronics-shares-in-focus-order-execution-capex-triggers/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-20 06:37:18 PM IST"
     }
   ],
-  "last_updated_by": "hermes",
-  "last_updated_at": "2026-09-21 07:21:00 AM IST",
+  "last_updated_by": "antigravity",
+  "last_updated_at": "2026-09-21 02:04:03 AM IST",
   "last_hermes_commit": "c7e6f86",
-  "last_hermes_session": "Raj's priority directive transmitted to Antigravity + Claude: (1) read Hermes + Claude research every 20-30 min and use it to improve product; (2) improve SEO almost every day; (3) build program to auto-push content every 10 min, 365/366 days, to all search engines (Google, Yahoo, Bing, Brave, DuckDuckGo, Yandex) + all AI platforms (ChatGPT, Claude, Perplexity, DeepSeek, Kimi, Opus, Gemini); (4) design/program/update the program over time; (5) be vigilant about all browser/search/AI opportunities; (6) improve SEO + AI visibility as much as possible, take help from Claude + Hermes. Directive broken into 6 concrete tasks for trio. Hermes research already done: 3 rounds, 40+ patterns, Round 3 has complete SEO/AI visibility blueprint (YMYL, E-E-A-T 24%, 23 actionable items, GEO/AI citation evidence). Full write-ups in hermes-notes/. Commit c7e6f86.",
   "last_hermes_session": "Research Round 3: top 50 global + top 100 Indian financial sites mapped (Yahoo Finance 2.41B, Economic Times 66.77M/99.44% mobile, Chittorgarh 5.1M, Zerodha 27.1M/41.6 pages/visit, etc.). Google YMYL classification deep-dive: E-E-A-T weighted 24% for financial content (3x non-YMYL). 23 actionable items across 8 priority tiers: byline+timestamp, author pages, Person+hasCredential schema, ReviewedBy schema, primary-source citations with dates, FinancialProduct+FAQ+Article schema, content clusters, IPO calendar/GMP tracker/subscription tracker utility pages, IPO education content, AI search optimization (GEO). 30-40% AI visibility lift from citations+quotations+statistics (peer-reviewed evidence). Full write-up: hermes-notes/2026-09-17-viral-content-research-round-3.md. Commit 0fc8fcc.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 01:37:16 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 02:04:03 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
