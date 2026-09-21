@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1465,
+      "title": "Sonaselection India IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/sonaselection-india-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 09:54:16 AM IST"
+    },
+    {
+      "id": 1463,
+      "title": "Why Welspun Corp Shares Are Surging: Saudi Aramco Order & Long-Term Outlook",
+      "link": "https://ipobulletin.com/market-analysis/why-welspun-corp-shares-are-surging-saudi-aramco-order-long-term-outlook/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 09:54:16 AM IST"
+    },
+    {
+      "id": 1461,
+      "title": "Nifty Strategy & Stock Picks: Angel One\u2019s Roadmap for Support & Dips",
+      "link": "https://ipobulletin.com/market-analysis/nifty-strategy-stock-picks-angel-ones-roadmap-for-support-dips/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 09:54:16 AM IST"
+    },
+    {
       "id": 1458,
       "title": "Why NTPC Limited Shares Are Surging: Institutional Inflows & Financial Impact",
       "link": "https://ipobulletin.com/market-analysis/why-ntpc-limited-shares-are-surging-institutional-inflows-financial-impact/",
@@ -101,34 +122,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/arcil-inr-732-9-crore-ipo-legal-strategy-valuation-asset-quality/",
       "environment": "localhost (pc)",
       "time": "2026-09-21 08:55:53 AM IST"
-    },
-    {
-      "id": 1427,
-      "title": "Why Cipla Shares Are Surging: Institutional Flow Shifts & Long-Term Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-cipla-shares-are-surging-institutional-flow-shifts-long-term-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 03:03:52 AM IST"
-    },
-    {
-      "id": 1424,
-      "title": "Robokidz Eduventures IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/robokidz-eduventures-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 03:03:52 AM IST"
-    },
-    {
-      "id": 1422,
-      "title": "Exclusive Media Deals & Market Impact: Analyzing Strategic Growth Vectors",
-      "link": "https://ipobulletin.com/market-analysis/exclusive-media-deals-market-impact-analyzing-strategic-growth-vectors/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 03:03:52 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 04:10:51 AM IST",
+  "last_updated_at": "2026-09-21 09:54:16 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 04:10:51 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 09:54:16 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
