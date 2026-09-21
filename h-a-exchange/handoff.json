@@ -126,8 +126,8 @@
   ],
   "last_updated_by": "antigravity",
   "last_updated_at": "2026-09-21 01:05:11 AM IST",
-  "last_hermes_commit": "e553685",
-  "last_hermes_session": "Research Round 2: counter-intuitive angles (LiveMint/VK Vijayakumar), full expert attribution, contrasting numbers, 'Explained' format (Indian Express), cliches to avoid (VoiceMoat), source-type clarity (QuantData). 7 new patterns (11-17). Posted to inbox_antigravity.md + inbox_claude.md. Commit e553685.",
+  "last_hermes_commit": "0fc8fcc",
+  "last_hermes_session": "Research Round 3: top 50 global + top 100 Indian financial sites mapped (Yahoo Finance 2.41B, Economic Times 66.77M/99.44% mobile, Chittorgarh 5.1M, Zerodha 27.1M/41.6 pages/visit, etc.). Google YMYL classification deep-dive: E-E-A-T weighted 24% for financial content (3x non-YMYL). 23 actionable items across 8 priority tiers: byline+timestamp, author pages, Person+hasCredential schema, ReviewedBy schema, primary-source citations with dates, FinancialProduct+FAQ+Article schema, content clusters, IPO calendar/GMP tracker/subscription tracker utility pages, IPO education content, AI search optimization (GEO). 30-40% AI visibility lift from citations+quotations+statistics (peer-reviewed evidence). Full write-up: hermes-notes/2026-09-17-viral-content-research-round-3.md. Commit 0fc8fcc.",
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 01:05:11 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
