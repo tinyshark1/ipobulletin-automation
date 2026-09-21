@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1442,
+      "title": "Bharat Electronics: Institutional Flows, FII Shifts & Key Moving Averages",
+      "link": "https://ipobulletin.com/market-analysis/bharat-electronics-institutional-flows-fii-shifts-key-moving-averages/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 03:39:09 AM IST"
+    },
+    {
+      "id": 1439,
+      "title": "NSE F&O Ban: Bandhan Bank & SAIL Restricted; September 21 Trade Impact",
+      "link": "https://ipobulletin.com/market-analysis/nse-f-september-21-trade-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 03:39:09 AM IST"
+    },
+    {
+      "id": 1436,
+      "title": "India's Forex Reserves Fall $4.92B: RBI Data & Macro Impact",
+      "link": "https://ipobulletin.com/market-analysis/indias-forex-reserves-fall-4-92b-rbi-data-macro-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 03:39:09 AM IST"
+    },
+    {
       "id": 1434,
       "title": "Why Mahindra & Mahindra Shares in Focus: Institutional Flows & Financial Impact",
       "link": "https://ipobulletin.com/market-analysis/why-mahindra-mahindra-shares-in-focus-institutional-flows-financial-impact/",
@@ -101,34 +122,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-midcap-stocks-are-surging-200-dma-breakouts-long-term-financial-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-21 02:37:02 AM IST"
-    },
-    {
-      "id": 1406,
-      "title": "Why Asian Markets Are Surging: AI Chip Demand & Softening Oil Yields",
-      "link": "https://ipobulletin.com/market-analysis/why-asian-markets-are-surging-ai-chip-demand-softening-oil-yields/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 07:54:16 AM IST"
-    },
-    {
-      "id": 1404,
-      "title": "Why Oil Prices Are Falling: Diplomatic Shifts & Global Market Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-oil-prices-are-falling-diplomatic-shifts-global-market-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 07:54:16 AM IST"
-    },
-    {
-      "id": 1402,
-      "title": "Bench Mark Infotech IPO: Valuation Analysis & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/bench-mark-infotech-ipo-valuation-analysis-what-grey-market-signals/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 07:54:16 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 08:55:53 AM IST",
+  "last_updated_at": "2026-09-21 03:39:09 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 08:55:53 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 03:39:09 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
