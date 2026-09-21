@@ -19,6 +19,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 1518,
+      "title": "Why Indus Towers Shares Are Falling: Telecom Volatility & Long-Term Outlook",
+      "link": "https://ipobulletin.com/market-analysis/why-indus-towers-shares-are-falling-telecom-volatility-long-term-outlook/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 11:54:32 AM IST"
+    },
+    {
+      "id": 1516,
+      "title": "Pine Labs Shares Surge: Motilal Oswal Initiates Buy with \u20b9250 Target",
+      "link": "https://ipobulletin.com/expert-opinions/pine-labs-shares-surge-motilal-oswal-initiates-buy-with-%e2%82%b9250-target/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 11:54:32 AM IST"
+    },
+    {
       "id": 1513,
       "title": "ICICI Bank Valuation Audit: Forward Margins & Peer Multiples Analyzed",
       "link": "https://ipobulletin.com/market-analysis/icici-bank-valuation-audit-forward-margins-peer-multiples-analyzed/",
@@ -108,27 +122,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-polycab-india-shares-are-surging-institutional-inflows-long-term-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-21 05:05:09 AM IST"
-    },
-    {
-      "id": 1482,
-      "title": "JSW Cement Upgrade: Motilal Oswal Catalyst Shift & Volume Outlook",
-      "link": "https://ipobulletin.com/market-analysis/jsw-cement-upgrade-motilal-oswal-catalyst-shift-volume-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 05:05:09 AM IST"
-    },
-    {
-      "id": 1479,
-      "title": "Titan Company: Institutional Accumulation Near 200-DMA Bolsters Bull Case",
-      "link": "https://ipobulletin.com/market-analysis/titan-company-institutional-accumulation-near-200-dma-bolsters-bull-case/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 10:24:52 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 06:05:11 AM IST",
+  "last_updated_at": "2026-09-21 11:54:32 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 06:05:11 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 11:54:32 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
