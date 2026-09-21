@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1626,
+      "title": "ONGC Strategic Blueprint: How Capex Ramps & Order Execution Impact Market Share",
+      "link": "https://ipobulletin.com/market-analysis/ongc-strategic-blueprint-how-capex-ramps-order-execution-impact-market-share/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 11:38:41 AM IST"
+    },
+    {
+      "id": 1623,
+      "title": "Varmora Granito IPO: Valuation Analysis & Pre-IPO Pricing",
+      "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-valuation-analysis-pre-ipo-pricing/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 11:38:41 AM IST"
+    },
+    {
+      "id": 1621,
+      "title": "Elevate Campuses IPO: Valuation Analysis, Peer Benchmarks & GMP Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/elevate-campuses-ipo-valuation-analysis-peer-benchmarks-gmp-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 11:38:41 AM IST"
+    },
+    {
       "id": 1619,
       "title": "Swastika Infra IPO: Price Band \u20b9175\u2013\u20b9185, Dates & Grey Market Insights",
       "link": "https://ipobulletin.com/ipo-news-analysis/swastika-infra-ipo-price-band-%e2%82%b9175-%e2%82%b9185-dates-grey-market-insights/",
@@ -101,34 +122,13 @@
       "link": "https://ipobulletin.com/market-analysis/us-market-selloff-deepens-why-equity-outflows-and-rate-hikes-spell-trouble/",
       "environment": "localhost (pc)",
       "time": "2026-09-21 03:55:12 PM IST"
-    },
-    {
-      "id": 1592,
-      "title": "SoftBank $10B Bond Issuance: Funding OpenAI Strategy & Balance Sheet Impact",
-      "link": "https://ipobulletin.com/market-analysis/softbank-10b-bond-issuance-funding-openai-strategy-balance-sheet-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 10:04:13 AM IST"
-    },
-    {
-      "id": 1590,
-      "title": "Crude Oil Imports Surge 48%: Fiscal Impact on India's Trade Balance",
-      "link": "https://ipobulletin.com/market-analysis/crude-oil-imports-surge-48-fiscal-impact-on-indias-trade-balance/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 10:04:13 AM IST"
-    },
-    {
-      "id": 1588,
-      "title": "Sonaselection India IPO Day 3: Valuation Analysis & Final Grey Market Trends",
-      "link": "https://ipobulletin.com/ipo-news-analysis/sonaselection-india-ipo-day-3-valuation-analysis-final-grey-market-trends/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 10:04:13 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 04:53:57 PM IST",
+  "last_updated_at": "2026-09-21 11:38:41 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 04:53:57 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 11:38:41 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
