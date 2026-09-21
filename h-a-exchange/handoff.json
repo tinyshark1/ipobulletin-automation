@@ -19,6 +19,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1617,
+      "title": "Why Tata Power Shares in Focus: FII Positioning & Long-Term Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-tata-power-shares-in-focus-fii-positioning-long-term-financial-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 11:03:46 AM IST"
+    },
+    {
+      "id": 1614,
+      "title": "Unitec Fibres IPO: Valuation Analysis, Peer Benchmarks & Grey Market Signals",
+      "link": "https://ipobulletin.com/gmp-updates/unitec-fibres-ipo-valuation-analysis-peer-benchmarks-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 11:03:46 AM IST"
+    },
+    {
+      "id": 1612,
+      "title": "Adroit Industries IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 11:03:46 AM IST"
+    },
+    {
       "id": 1610,
       "title": "India REIT Market: Valuation Surges 62% to $17.7B, Overtaking Hong Kong",
       "link": "https://ipobulletin.com/market-analysis/india-reit-market-valuation-surges-62-to-17-7b-overtaking-hong-kong/",
@@ -101,34 +122,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-anupam-rasayan-shares-are-surging-volume-spike-long-term-outlook/",
       "environment": "localhost (pc)",
       "time": "2026-09-21 03:24:49 PM IST"
-    },
-    {
-      "id": 1584,
-      "title": "NSE IPO: Retail Demand Hits 100% as Muted 3% GMP Signals Cautious Listing",
-      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-retail-demand-hits-100-as-muted-3-gmp-signals-cautious-listing/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 03:24:49 PM IST"
-    },
-    {
-      "id": 1582,
-      "title": "Tata Power Growth Strategy: Order Book Execution, Capex & Long-Term Outlook",
-      "link": "https://ipobulletin.com/market-analysis/tata-power-growth-strategy-order-book-execution-capex-long-term-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 09:38:05 AM IST"
-    },
-    {
-      "id": 1579,
-      "title": "Global Markets: European Shares Surge on Oil Slide, Tech Gains & Risk Appetite",
-      "link": "https://ipobulletin.com/market-analysis/global-markets-european-shares-surge-on-oil-slide-tech-gains-risk-appetite/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 09:38:05 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 04:24:53 PM IST",
+  "last_updated_at": "2026-09-21 11:03:46 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 04:24:53 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 11:03:46 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
