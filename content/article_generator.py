@@ -675,7 +675,7 @@ def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[
         (r"In today's fast-paced", "contains filler phrase"),
         (r"Lorem ipsum", "contains placeholder text"),
         (r"insert (?:data|figure|number|price|date|company) here", "contains placeholder instruction"),
-        (r"tbd|to be determined|asdf|xxx", "contains placeholder text"),
+        (r"\b(?:tbd|to be determined|asdf|xxx)\b", "contains placeholder text"),
         (r"expected to list at\s+₹[\d,]+", "contains unverified listing price prediction"),
         (r"will likely cross\s+₹[\d,]+", "contains unverified price prediction"),
     ]
@@ -683,17 +683,28 @@ def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[
         if re.search(pattern, content, re.IGNORECASE):
             return False, f"Rejected: {reason}"
 
-    # Entity presence check (normalized to avoid false rejection due to trailing punctuation)
+    # Entity presence check (normalized to avoid false rejection due to trailing punctuation, possessives, and spacing)
     if dossier and dossier.get("entity"):
         raw_entity = dossier.get("entity", "").strip()
-        norm_entity = re.sub(r"[^\w\s]", "", raw_entity).strip().lower()
-        norm_content = re.sub(r"[^\w\s]", " ", content).lower()
-        norm_title = re.sub(r"[^\w\s]", " ", title).lower()
+        # Strip possessive 's (e.g. "NSE's" -> "NSE") and web domain suffixes
+        clean_entity = re.sub(r"['’]s\b", "", raw_entity, flags=re.IGNORECASE).strip()
         
-        words = [w for w in norm_entity.split() if len(w) > 2]
-        found = (norm_entity in norm_content or norm_entity in norm_title)
-        if not found and words:
-            found = any(w in norm_content or w in norm_title for w in words)
+        # 1. Direct case-insensitive substring match
+        found = (clean_entity.lower() in content.lower() or clean_entity.lower() in title.lower())
+        
+        # 2. Fully compressed check (stripping all punctuation and whitespace from both)
+        if not found:
+            comp_entity = re.sub(r"[^\w]", "", clean_entity).lower()
+            comp_content = re.sub(r"[^\w]", "", content).lower()
+            comp_title = re.sub(r"[^\w]", "", title).lower()
+            if comp_entity and (comp_entity in comp_content or comp_entity in comp_title):
+                found = True
+                
+        # 3. Check distinctive alphanumeric tokens (ignoring generic corporate tokens)
+        if not found:
+            tokens = [t for t in re.findall(r'[a-zA-Z0-9]+', clean_entity.lower()) if t not in ('com', 'in', 'ltd', 'limited', 'pvt', 'co', 'corp', 'inc', 'and', 'the') and len(t) >= 2]
+            if tokens:
+                found = any(t in content.lower() or t in title.lower() for t in tokens)
             
         if not found:
             return False, f"Entity '{raw_entity}' not mentioned in generated article"

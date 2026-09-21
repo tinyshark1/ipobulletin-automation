@@ -178,11 +178,11 @@ def is_duplicate(url: str, title: str, entity: Optional[str] = None) -> bool:
     candidate_keywords = extract_core_keywords(title)
     cand_entity_words = set(w for w in re.findall(r'[a-zA-Z0-9]+', target_entity.lower()) if w not in STOPWORDS and len(w) >= 2)
 
-    # 2. Check local DB within recent window (last 48 hours or last 50 posts)
+    # 2. Check local DB within recent window (last 6 hours or last 15 posts)
     cursor.execute("""
         SELECT entity, title FROM published_articles 
-        WHERE published_at >= datetime('now', '-2 days')
-        ORDER BY id DESC LIMIT 50
+        WHERE published_at >= datetime('now', '-6 hours')
+        ORDER BY id DESC LIMIT 15
     """)
     for db_entity, db_title in cursor.fetchall():
         row_entity = (db_entity or extract_entity_from_title(db_title or "")).strip()
@@ -205,8 +205,8 @@ def is_duplicate(url: str, title: str, entity: Optional[str] = None) -> bool:
                     return True
     conn.close()
 
-    # 3. Direct WordPress Cloud Cross-Check (last 40 live articles)
-    wp_titles = get_wp_recent_titles()
+    # 3. Direct WordPress Cloud Cross-Check (last 15 live articles)
+    wp_titles = get_wp_recent_titles()[:15]
     for wt in wp_titles:
         wt_entity = extract_entity_from_title(wt)
         if target_entity and wt_entity and is_entity_match(target_entity, wt_entity):
