@@ -19,6 +19,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 1681,
+      "title": "Moneyview IPO: Price Band \u20b932\u2013\u20b934, \u20b91,092 Cr Issue & Peer Valuation",
+      "link": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-price-band-%e2%82%b932-%e2%82%b934-%e2%82%b91092-cr-issue-peer-valuation/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-21 11:24:14 PM IST"
+    },
+    {
       "id": 1679,
       "title": "US Stock Market Rally: Oil Price Slide & Bitcoin Surge Spark Global Optimism",
       "link": "https://ipobulletin.com/market-analysis/us-stock-market-rally-oil-price-slide-bitcoin-surge-spark-global-optimism/",
@@ -115,20 +122,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/acevector-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
       "environment": "localhost (pc)",
       "time": "2026-09-21 07:54:10 PM IST"
-    },
-    {
-      "id": 1650,
-      "title": "Why Indian Shares Are Surging: Bargain Buying & Volatility Triggers",
-      "link": "https://ipobulletin.com/market-analysis/why-indian-shares-are-surging-bargain-buying-volatility-triggers/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 07:24:14 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 05:35:48 PM IST",
+  "last_updated_at": "2026-09-21 11:24:14 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 05:35:48 PM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 11:24:14 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
