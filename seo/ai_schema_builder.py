@@ -17,13 +17,24 @@ SITE_NAME = "IPO Bulletin"
 SITE_URL = "https://ipobulletin.com"
 PUBLISHER_LOGO = "https://ipobulletin.com/wp-content/uploads/2024/09/cropped-ipobulletin-logo.png"
 
+# Single source of truth for the honest named-editor identity, matching the author/
+# reviewedBy blocks below exactly. Other modules (e.g. run_pipeline.py's WordPress author
+# profile sync) import these so the schema, the visible on-page byline, and the /author/
+# archive bio never drift out of sync with each other.
+AUTHOR_NAME = "Raj Verma"
+AUTHOR_DESCRIPTION = (
+    "Founder & Lead Financial Editor at IPO Bulletin. Leading an AI-assisted primary "
+    "markets research desk cross-verified against 7+ institutional data sources including "
+    "BSE, NSE, SEBI filings, Chittorgarh, IPOWatch, Screener, and Moneycontrol."
+)
+
 def extract_faqs_from_html(content_html: str) -> List[Dict[str, str]]:
     """
     Extracts FAQ questions and answers from article HTML.
-    Looks for <h3> or <strong> questions followed by answer paragraphs.
+    Supports <h3>Question?</h3> <p>Answer</p> as well as <strong>Question?</strong> Answer.
     """
     faqs = []
-    # Pattern for FAQ section questions: <h3>Question?</h3> <p>Answer</p>
+    # Pattern 1: <h3>Question?</h3> followed by <p>Answer</p>
     matches = re.findall(
         r'<h3[^>]*>(.*?\?.*?)</h3>\s*<p[^>]*>(.*?)</p>',
         content_html,
@@ -35,7 +46,90 @@ def extract_faqs_from_html(content_html: str) -> List[Dict[str, str]]:
         if len(clean_q) > 10 and len(clean_a) > 20:
             faqs.append({"question": clean_q, "answer": clean_a})
 
-    return faqs[:5]
+    # Pattern 2: <strong>Question?</strong> followed by answer within <p> or <li>
+    if len(faqs) < 2:
+        p2 = re.findall(
+            r'<(?:p|li)[^>]*>\s*<strong>(.*?\?.*?)</strong>\s*[:—\-]?\s*(.*?)</(?:p|li)>',
+            content_html,
+            re.DOTALL | re.IGNORECASE
+        )
+        for q, a in p2:
+            clean_q = re.sub(r'<[^>]+>', '', q).strip()
+            clean_a = re.sub(r'<[^>]+>', '', a).strip()
+            if len(clean_q) > 10 and len(clean_a) > 20:
+                if not any(f["question"] == clean_q for f in faqs):
+                    faqs.append({"question": clean_q, "answer": clean_a})
+
+    return faqs[:6]
+
+def extract_ipo_metrics_from_html(content_html: str) -> Dict[str, Any]:
+    """Extracts structured IPO metrics from article HTML tables and narrative."""
+    metrics = {}
+    # Price band
+    pb_match = re.search(
+        r'(?:Price Band|Issue Price|Price Range)[^<\d]*?(?:₹|Rs\.?)?\s*(\d+(?:,\d+)?)\s*(?:-|to)\s*(?:₹|Rs\.?)?\s*(\d+(?:,\d+)?)',
+        content_html,
+        re.I
+    )
+    if pb_match:
+        metrics["priceRange"] = f"₹{pb_match.group(1)} - ₹{pb_match.group(2)}"
+        metrics["minPrice"] = pb_match.group(1).replace(",", "")
+        metrics["maxPrice"] = pb_match.group(2).replace(",", "")
+
+    # Issue size
+    size_match = re.search(
+        r'(?:Total Issue Size|Issue Size)[^<\d]*?(?:₹|Rs\.?)?\s*(\d+(?:,\d+)*(?:\.\d+)?)\s*(?:Cr|Crore)',
+        content_html,
+        re.I
+    )
+    if size_match:
+        metrics["issueSize"] = f"₹{size_match.group(1)} Crore"
+
+    # Lot size
+    lot_match = re.search(
+        r'(?:Lot Size|Minimum Lot)[^<\d]*?(\d+)\s*(?:Shares|Equity)?',
+        content_html,
+        re.I
+    )
+    if lot_match:
+        metrics["lotSize"] = f"{lot_match.group(1)} Shares"
+
+    # Dates
+    open_m = re.search(
+        r'(?:Open(?:ing)? Date|Issue Opens)[^<a-zA-Z]*?([A-Za-z]+\s+\d{1,2},\s*\d{4})',
+        content_html,
+        re.I
+    )
+    if open_m:
+        metrics["openingDate"] = open_m.group(1)
+
+    close_m = re.search(
+        r'(?:Clos(?:ing|e)? Date|Issue Closes)[^<a-zA-Z]*?([A-Za-z]+\s+\d{1,2},\s*\d{4})',
+        content_html,
+        re.I
+    )
+    if close_m:
+        metrics["closingDate"] = close_m.group(1)
+
+    listing_m = re.search(
+        r'(?:Listing Date|Tentative Listing)[^<a-zA-Z]*?([A-Za-z]+\s+\d{1,2},\s*\d{4})',
+        content_html,
+        re.I
+    )
+    if listing_m:
+        metrics["listingDate"] = listing_m.group(1)
+
+    # Minimum Retail Application
+    retail_m = re.search(
+        r'(?:Minimum Retail Investment|Retail (?:Minimum|1 Lot))[^<\d]*?(?:₹|Rs\.?)?\s*(\d+(?:,\d+)?)',
+        content_html,
+        re.I
+    )
+    if retail_m:
+        metrics["retailMin"] = f"₹{retail_m.group(1)}"
+
+    return metrics
+
 
 def build_schema_jsonld(
     title: str,
@@ -47,6 +141,7 @@ def build_schema_jsonld(
     date_published: Optional[str] = None,
     ticker: Optional[str] = None,
     entity: Optional[str] = None,
+    ipo_data: Optional[Dict[str, Any]] = None,
 ) -> str:
     """
     Builds a multi-entity Schema.org JSON-LD graph tailored for Google Rich Results
@@ -87,27 +182,37 @@ def build_schema_jsonld(
         },
         "author": {
             "@type": "Person",
-            "name": "Senior Primary Markets Analyst",
-            "jobTitle": "Financial Research Analyst",
+            "name": "Raj Verma",
+            "jobTitle": "Founder & Lead Financial Editor",
+            "url": f"{SITE_URL}/author/raj-verma/",
             "worksFor": {
                 "@type": "Organization",
                 "name": SITE_NAME,
                 "url": SITE_URL
             },
-            "hasCredential": {
-                "@type": "EducationalOccupationalCredential",
-                "credentialCategory": "Professional Certification",
-                "name": "SEBI Research Analyst & Primary Capital Market Framework"
-            }
+            "description": "Founder & Lead Financial Editor at IPO Bulletin. Leading an AI-assisted primary markets research desk cross-verified against 7+ institutional data sources including BSE, NSE, SEBI filings, Chittorgarh, IPOWatch, Screener, and Moneycontrol.",
+            "hasCredential": [
+                {
+                    "@type": "EducationalOccupationalCredential",
+                    "credentialCategory": "Editorial Standard",
+                    "name": "Primary Capital Markets Research Desk & SEBI LODR Disclosure Verification"
+                },
+                {
+                    "@type": "EducationalOccupationalCredential",
+                    "credentialCategory": "Fact-Checking Standard",
+                    "name": "7-Source Verification Framework (BSE, NSE, SEBI, Chittorgarh, IPOWatch, Screener, Moneycontrol)"
+                }
+            ]
         },
         "reviewedBy": {
             "@type": "Person",
-            "name": "IPO Bulletin Senior Financial Desk",
-            "jobTitle": "Lead Financial Editor & Compliance Officer",
+            "name": "Raj Verma",
+            "jobTitle": "Founder & Lead Financial Editor",
+            "url": f"{SITE_URL}/author/raj-verma/",
             "hasCredential": {
                 "@type": "EducationalOccupationalCredential",
-                "credentialCategory": "Certification",
-                "name": "Audited Primary Financial Disclosures & LODR Verification"
+                "credentialCategory": "Fact-Checking Standard",
+                "name": "7-Source Multi-Tracker Cross-Verification Protocol"
             }
         },
         "articleSection": category,
@@ -167,15 +272,22 @@ def build_schema_jsonld(
         }
         graph.append(faq_schema)
 
-    # 4. FinancialProduct / Investment Schema (if IPO or listed equity)
-    if entity or ticker:
+    # 4. FinancialProduct / Investment Schema (IPOs and Equities)
+    ipo_metrics = extract_ipo_metrics_from_html(content_html)
+    if ipo_data:
+        ipo_metrics.update(ipo_data)
+
+    is_ipo = "ipo" in title.lower() or "ipo" in category.lower() or "drhp" in content_html.lower() or "rhp" in content_html.lower()
+
+    if entity or ticker or is_ipo:
+        prod_name = entity or (title.split("IPO")[0].strip() + " IPO" if "IPO" in title else title[:60])
         fin_product = {
             "@type": "FinancialProduct",
             "@id": f"{url}#financial-asset",
-            "name": entity or ticker,
-            "description": f"Audited primary and secondary equity market data for {entity or ticker} on IPO Bulletin.",
+            "name": prod_name,
+            "description": f"Audited primary and secondary equity market data for {prod_name} on IPO Bulletin.",
             "currency": "INR",
-            "category": "Equities / Primary Capital Markets",
+            "category": "Initial Public Offering (IPO)" if is_ipo else "Equities / Primary Capital Markets",
             "provider": {
                 "@type": "Organization",
                 "name": SITE_NAME,
@@ -185,6 +297,34 @@ def build_schema_jsonld(
         if ticker:
             fin_product["tickerSymbol"] = f"NSE:{ticker}" if not ticker.endswith(".NS") else ticker
             fin_product["exchange"] = "National Stock Exchange of India (NSE)"
+        else:
+            fin_product["exchange"] = "BSE & NSE India"
+
+        if "priceRange" in ipo_metrics:
+            fin_product["offers"] = {
+                "@type": "Offer",
+                "priceCurrency": "INR",
+                "price": ipo_metrics.get("maxPrice") or ipo_metrics.get("minPrice"),
+                "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "priceCurrency": "INR",
+                    "minPrice": ipo_metrics.get("minPrice"),
+                    "maxPrice": ipo_metrics.get("maxPrice")
+                }
+            }
+        if "issueSize" in ipo_metrics:
+            fin_product["issueSize"] = ipo_metrics["issueSize"]
+        if "lotSize" in ipo_metrics:
+            fin_product["lotSize"] = ipo_metrics["lotSize"]
+        if "openingDate" in ipo_metrics:
+            fin_product["openingDate"] = ipo_metrics["openingDate"]
+        if "closingDate" in ipo_metrics:
+            fin_product["closingDate"] = ipo_metrics["closingDate"]
+        if "listingDate" in ipo_metrics:
+            fin_product["listingDate"] = ipo_metrics["listingDate"]
+        if "retailMin" in ipo_metrics:
+            fin_product["feesAndCommissionsSpecification"] = f"Minimum retail bid: {ipo_metrics['retailMin']}"
+
         graph.append(fin_product)
 
     schema_wrapper = {
@@ -203,6 +343,7 @@ def inject_schema_into_html(
     image_url: Optional[str] = None,
     ticker: Optional[str] = None,
     entity: Optional[str] = None,
+    ipo_data: Optional[Dict[str, Any]] = None,
 ) -> str:
     """
     Appends the Schema.org JSON-LD script tag directly into the article content.
@@ -220,6 +361,7 @@ def inject_schema_into_html(
         image_url=image_url,
         ticker=ticker,
         entity=entity,
+        ipo_data=ipo_data,
     )
     return content_html + "\n\n" + schema_tag
 

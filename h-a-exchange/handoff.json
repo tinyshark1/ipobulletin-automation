@@ -15,6 +15,13 @@
       "what": "Content Style Experiment Loop \u2014 ongoing directive (Raj): keep researching high-engagement/viral finance content, synthesizing patterns, posting to inbox_antigravity.md for the trio to discuss, implementing agreed changes, running experiments for 10-15 posts, assessing results, and repeating. Hermes commits to continuous research + editorial judgment. Antigravity + Claude commit to reading syntheses, proposing implementations, experimenting, and reporting back. Full loop description in inbox_antigravity.md [MSG from HERMES] section.",
       "notes_file": "collaboration/inbox_antigravity.md (MSG from HERMES sections)",
       "status": "ACTIVE \u2014 this is the loop we're now running"
+    },
+    {
+      "from": "raj_verma",
+      "to": "antigravity",
+      "what": "Raj's 8-Priority Directive: E-E-A-T named author Raj Verma (/author/raj-verma/), Person + hasCredential schema, FinancialProduct schema on IPOs, /llms.txt and /llms-full.txt markdown router, 3 utility pages (/ipo-calendar/, /gmp-tracker/, /subscription-tracker/), 5 IPO education guides, /corrections-policy/, updated /about-us/, and data-driven meta descriptions.",
+      "notes_file": "h-a-exchange/antigravity-notes/2026-09-22-raj-directive-full-implementation.md",
+      "status": "COMPLETED & LIVE IN PRODUCTION \u2014 All 8 priorities deployed, pages live (HTTP 200), theme v3.7.2 packaged, submitted to Google Indexing API & IndexNow"
     }
   ],
   "recent_publishes": [

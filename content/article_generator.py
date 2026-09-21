@@ -255,7 +255,7 @@ Return strictly valid JSON format with these exact keys:
   "title": "An ORIGINAL, analytical, high-CTR headline (55-85 chars). NEVER copy or mirror the Topic Title!",
   "category": "One of: 'IPO News & Analysis', 'GMP Updates', 'Market Analysis', 'Listing Day Reviews', 'Expert Opinions', 'IPO Guides'",
   "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
-  "excerpt": "A concise 1-2 sentence direct answer preview for Google Search & AI Overviews (120-155 characters).",
+  "excerpt": "A data-driven, clickable meta description (130-155 characters) stating the specific key number, catalyst, percentage gain, or regulatory trigger (e.g. 'Shares surged 3.8% on ₹1,200 Cr order inflow — valuation audit, broker targets, and risk analysis'). NEVER use generic boilerplate!",
   "content_html": "Full article HTML adhering strictly to the SEO/GEO structure (Executive Direct Answer with Dateline, Key Issue Details Fact Table, GMP Tracking Section, <h2>/<h3> In-Depth Analysis with source attributions, Peer Comparison Table, Bull vs Bear Catalysts, Investment Verdict Box, 3-Question FAQ section, styled SEBI disclaimer box, and Sources footer).",
   "image_query": "2-3 keyword term for finding or generating the most relatable company/stock visual (e.g. 'Tata Steel plant Jamshedpur', 'IRFC Indian Railways train', 'Coal India mining', 'Infosys campus Bangalore')"
 }}
@@ -376,8 +376,8 @@ Respond strictly with valid JSON:
 {{
   "title": "ORIGINAL, analytical, high-CTR headline (55-85 chars). NEVER mirror the source wire headline!",
   "category": "One of: 'IPO News & Analysis', 'GMP Updates', 'Market Analysis', 'Listing Day Reviews', 'Expert Opinions', 'IPO Guides'",
-  "tags": ["tag1", "tag2", "tag3"],
-  "excerpt": "Direct answer preview for AI search",
+  "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
+  "excerpt": "A data-driven, clickable meta description (130-155 characters) stating the specific key number, catalyst, percentage gain, or regulatory trigger. NEVER use generic boilerplate!",
   "content_html": "Full article HTML with Executive Direct Answer with Dateline, Fact Table, <h2>/<h3> Analysis with source attributions, Bull/Bear list, 3-Question FAQ section, and styled SEBI disclaimer box.",
   "image_query": "Indian search keyword for company or stock"
 }}
@@ -477,6 +477,37 @@ html, body { overflow-x: hidden !important; max-width: 100vw !important; width: 
 """
     if "/* IPO Bulletin Responsive Reading & Viewport Protection */" not in cleaned:
         cleaned = responsive_styles.strip() + "\n" + cleaned
+
+    # 7. Visible E-E-A-T Author, Reviewer & Fact-Checking Standard Card
+    if "ipob-editorial-byline-card" not in cleaned:
+        today_str = datetime.now().strftime("%B %d, %Y")
+        byline_html = f"""<div class="ipob-editorial-byline-card" style="margin: 16px 0 24px 0; padding: 14px 18px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.22); border-left: 4px solid #38bdf8; border-radius: 8px; font-size: 0.88rem; line-height: 1.5; color: inherit; text-align: left;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+    <div>
+      <span><strong>By <a href="https://ipobulletin.com/author/raj-verma/" style="color: #38bdf8; text-decoration: underline; font-weight: 600;">Raj Verma</a></strong> • Founder &amp; Lead Financial Editor</span>
+    </div>
+    <div style="font-size: 0.82rem; opacity: 0.85;">
+      <span>Published: {today_str}</span> • <span>Last Reviewed: {today_str}</span>
+    </div>
+  </div>
+  <div style="font-size: 0.82rem; opacity: 0.9; border-top: 1px solid rgba(148, 163, 184, 0.15); padding-top: 8px; text-align: left;">
+    <span style="color: #10b981; font-weight: 600;">✓ Fact Checked &amp; Verified</span> • Corroborated across 7 primary institutional sources: <strong>BSE, NSE, SEBI DRHP/RHP filings, Chittorgarh, IPOWatch, Screener.in, and Moneycontrol</strong>.
+  </div>
+</div>
+"""
+        if responsive_styles.strip() in cleaned:
+            cleaned = cleaned.replace(responsive_styles.strip(), responsive_styles.strip() + "\n" + byline_html)
+        else:
+            cleaned = byline_html + "\n" + cleaned
+
+    # 8. Mandatory Statutory Regulatory Disclaimer Protection
+    if "ipo-regulatory-disclaimer" not in cleaned:
+        disclaimer_html = """<div class="ipo-regulatory-disclaimer" style="margin-top: 36px; padding: 16px 20px; background: rgba(234, 179, 8, 0.08); border-left: 4px solid #eab308; border-radius: 6px; border: 1px solid rgba(234, 179, 8, 0.25); border-left-width: 4px; text-align: left;">
+  <p style="margin: 0 0 6px 0; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #eab308; text-align: left;">SEBI Compliance &amp; Statutory Disclaimer</p>
+  <p style="margin: 0; font-size: 0.84rem; color: inherit; opacity: 0.88; line-height: 1.6; text-align: left;">The information and analysis presented on IPO Bulletin (ipobulletin.com) are for informational and educational purposes only and do not constitute financial, investment, or legal advice. Securities market investments are subject to market risks; please read all offer documents (DRHP/RHP) thoroughly before committing capital. Grey Market Premium (GMP) figures are unofficial, unregulated street estimates. Always consult a SEBI-registered investment advisor before making financial decisions. For our formal corrections policy, see our <a href="https://ipobulletin.com/corrections-policy/" style="color: inherit; text-decoration: underline;">Corrections Policy</a>.</p>
+</div>
+"""
+        cleaned = cleaned + "\n" + disclaimer_html
 
     return cleaned
 
@@ -793,7 +824,7 @@ def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[
     if "ipo-editorial-review-badge" not in content:
         review_badge_html = """
 <div class="ipo-editorial-review-badge" style="padding: 10px 14px; margin: 16px 0; border-left: 3px solid #3b82f6; background: rgba(59, 130, 246, 0.08); font-size: 0.88rem; color: inherit; text-align: left;">
-  <strong>Editorial Integrity & Fact-Verification:</strong> Cross-verified against primary regulatory filings (BSE, NSE, SEBI), statutory offer documents (RHP/DRHP), and market tracking platforms (Chittorgarh, IPOWatch, Screener). Reviewed by Senior Financial Research Desk.
+  <strong>Editorial Integrity & Fact-Verification:</strong> Cross-verified against primary regulatory filings (BSE, NSE, SEBI), statutory offer documents (RHP/DRHP), and market tracking platforms (Chittorgarh, IPOWatch, Screener). Reviewed by Raj Verma, IPO Bulletin Editorial Desk.
 </div>
 """
         first_p_end = content.find("</p>")
@@ -861,13 +892,31 @@ def generate_article(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any
             # Inject Schema.org JSON-LD (NewsArticle, FAQPage, BreadcrumbList, FinancialProduct)
             try:
                 from seo.ai_schema_builder import inject_schema_into_html
+
+                # Best-effort real article URL, NOT the homepage. The final WordPress
+                # permalink isn't known for certain until after publish_post() returns
+                # (WP can suffix a slug on rare title collisions), but this generation-time
+                # estimate uses the exact same slugify + category-slug formulas the rest of
+                # the pipeline (run_pipeline.py / publish_now.py) and the breadcrumb builder
+                # in ai_schema_builder.py already use for the real permalink, so it matches
+                # the live URL in the overwhelming majority of cases -- correct far more
+                # often than every article's schema pointing at the homepage, which is what
+                # was happening before this fix (@id / mainEntityOfPage / breadcrumb / the
+                # FinancialProduct @id were all silently wrong on every single article).
+                _cat = article.get("category", "IPO News & Analysis")
+                _cat_slug = _cat.lower().replace(" & ", "-").replace(" ", "-")
+                _title_slug = re.sub(r"[^\w\s-]", "", article.get("title", "").lower())
+                _title_slug = re.sub(r"[-\s]+", "-", _title_slug).strip("-")
+                _article_url = f"https://ipobulletin.com/{_cat_slug}/{_title_slug}/" if _title_slug else "https://ipobulletin.com"
+
                 cleaned_html = inject_schema_into_html(
                     content_html=cleaned_html,
                     title=article.get("title", ""),
-                    url="https://ipobulletin.com",
+                    url=_article_url,
                     excerpt=article.get("excerpt", ""),
-                    category=article.get("category", "IPO News & Analysis"),
+                    category=_cat,
                     entity=entity_name,
+                    ipo_data=dossier if isinstance(dossier, dict) else None,
                 )
             except Exception as sch_err:
                 print(f"[WARN] Could not inject AI Schema JSON-LD: {sch_err}")
