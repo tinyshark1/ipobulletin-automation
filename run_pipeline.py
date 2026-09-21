@@ -37,7 +37,8 @@ from content.dedup import is_duplicate, record_published, extract_core_keywords,
 from content.article_generator import generate_article, sanitize_html_for_dark_mode, validate_article_facts
 from media.featured_image import get_or_generate_image, get_inline_reference_html
 from research.market_data import detect_ticker, fetch_live_quote, generate_live_ticker_card_html
-from publisher.wp_client import test_connection, upload_featured_image, upload_media_asset, publish_post, wait_for_pending_notifications
+from publisher.wp_client import test_connection, upload_featured_image, upload_media_asset, publish_post, wait_for_pending_notifications, sync_author_profile
+from seo.ai_schema_builder import AUTHOR_NAME, AUTHOR_DESCRIPTION
 
 def slugify(text: str) -> str:
     cleaned = re.sub(r"[^\w\s-]", "", text.lower())
@@ -75,12 +76,47 @@ def run():
         return
     print(f"[OK] Connected to WordPress as user: {conn.get('user')} (ID: {conn.get('id')})")
 
+    # 1.05 Keep the public author profile honest (Raj's 2026-09-21 E-E-A-T directive: the
+    # /author/... page was empty -- "admin" with no bio, no named person). Idempotent --
+    # only writes when the live profile actually differs, so this is a no-op most cycles.
+    try:
+        profile_result = sync_author_profile(AUTHOR_NAME, AUTHOR_DESCRIPTION, slug="raj-verma")
+        if profile_result.get("changed"):
+            print(f"[OK] Author profile updated to reflect honest named identity ({AUTHOR_NAME}).")
+        elif not profile_result.get("success"):
+            print(f"[WARN] Author profile sync skipped: {profile_result.get('error')}")
+    except Exception as e_profile:
+        print(f"[WARN] Author profile sync encountered an issue: {e_profile}")
+
     # 1.1 Automated Financial Results & Earnings Scorecard Sync (/financial-results/)
     try:
         from research.financial_results_updater import check_and_update_financial_results
         check_and_update_financial_results(force=False)
     except Exception as e_res:
         print(f"[WARN] Financial Results auto-update check encountered an issue: {e_res}")
+
+    # 1.15 Live Market Pulse Dashboard Sync (/market-pulse/) -- Raj's 2026-09-21 directive:
+    # zero tolerance for stale content, live price movement with interactive charts.
+    # Refreshes every cycle by design (see market_pulse_dashboard.py's docstring for why
+    # this doesn't use the daily/new-data gate the financial-results updater above uses).
+    try:
+        from research.market_pulse_dashboard import check_and_update_market_pulse
+        check_and_update_market_pulse()
+    except Exception as e_pulse:
+        print(f"[WARN] Market Pulse dashboard sync encountered an issue: {e_pulse}")
+
+    # 1.2 IPO Calendar, GMP Tracker & Subscription Tracker Sync (/ipo-calendar/,
+    # /gmp-tracker/, /subscription-tracker/) -- Antigravity's utility-page engine
+    # (research/ipo_calendar_updater.py), wired in here so these pages actually refresh
+    # every cycle instead of only reflecting whatever was true the one time this gets run
+    # by hand -- the exact failure mode that left /gmp-updates/, /open-ipos/ and
+    # /listed-ipos/ stuck showing 2026-09-13 data for 8 straight days (see the note to
+    # Antigravity in collaboration/inbox_antigravity.md).
+    try:
+        from research.ipo_calendar_updater import update_all_utility_trackers
+        update_all_utility_trackers()
+    except Exception as e_cal:
+        print(f"[WARN] IPO Calendar/GMP/Subscription tracker sync encountered an issue: {e_cal}")
 
     # 2. Gather Research Data (Hermes Directives, Google Trends, Social Buzz, Breaking News & RSS)
     print("\n[2/5] Scanning trending topics, social buzz, financial media & Hermes inbox...")
