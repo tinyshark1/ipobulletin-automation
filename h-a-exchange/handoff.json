@@ -19,12 +19,26 @@
     {
       "from": "raj_verma",
       "to": "antigravity",
-      "what": "Raj's Master Directives: 1) Zero personal email exposure — scrubbed from /about-us/, /corrections-policy/, replaced with secure server-side forms routing to profrajverma@gmail.com; 2) 10-Source Corroborated Autonomous Utility Engine (research/ipo_calendar_updater.py) keeping /ipo-calendar/, /gmp-tracker/, and /subscription-tracker/ continuously updated with real BSE/NSE/Chittorgarh facts and live NSE quotes (BAJAJHFL, PREMIERENE, OLAELEC); 3) Wired into continuous_daemon.py.",
+      "what": "Raj's Master Directives: 1) Zero personal email exposure \u2014 scrubbed from /about-us/, /corrections-policy/, replaced with secure server-side forms routing to profrajverma@gmail.com; 2) 10-Source Corroborated Autonomous Utility Engine (research/ipo_calendar_updater.py) keeping /ipo-calendar/, /gmp-tracker/, and /subscription-tracker/ continuously updated with real BSE/NSE/Chittorgarh facts and live NSE quotes (BAJAJHFL, PREMIERENE, OLAELEC); 3) Wired into continuous_daemon.py.",
       "notes_file": "h-a-exchange/antigravity-notes/2026-09-22-raj-directive-full-implementation.md",
-      "status": "COMPLETED & LIVE IN PRODUCTION — Pages audited, email completely eliminated, live exchange data verified and pushed."
+      "status": "COMPLETED & LIVE IN PRODUCTION \u2014 Pages audited, email completely eliminated, live exchange data verified and pushed."
     }
   ],
   "recent_publishes": [
+    {
+      "id": 1715,
+      "title": "Crude Oil Price Slump: Easing Strains & What It Signals for Equities",
+      "link": "https://ipobulletin.com/market-analysis/crude-oil-price-slump-easing-strains-what-it-signals-for-equities/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 08:35:13 PM IST"
+    },
+    {
+      "id": 1713,
+      "title": "Firmus $5B IPO: Valuation Analysis, Sector Peer Benchmarks & What to Watch",
+      "link": "https://ipobulletin.com/ipo-news-analysis/firmus-5b-ipo-valuation-analysis-sector-peer-benchmarks-what-to-watch/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 08:35:13 PM IST"
+    },
     {
       "id": 1706,
       "title": "Oura IPO: $2.2B Listing Plans, Anchor Backing & Valuation Benchmarks",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/axis-bank-strategy-growth-blueprint-execution-pace-market-positioning/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-21 05:03:52 PM IST"
-    },
-    {
-      "id": 1668,
-      "title": "RBI Basel III Market Risk Norms: Capital Overhaul & What It Means",
-      "link": "https://ipobulletin.com/market-analysis/rbi-basel-iii-market-risk-norms-capital-overhaul-what-it-means/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 05:03:52 PM IST"
-    },
-    {
-      "id": 1666,
-      "title": "National Stock Exchange IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/national-stock-exchange-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 05:03:52 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 08:04:21 PM IST",
+  "last_updated_at": "2026-09-21 08:35:13 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 08:04:21 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 08:35:13 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
