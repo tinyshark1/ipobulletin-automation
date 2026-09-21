@@ -20,63 +20,84 @@ if hasattr(sys.stderr, "reconfigure"):
 
 from run_pipeline import run
 from content.cloud_local_sync import git_pull_latest, get_handoff_state
+from collaboration.tri_agent_sync import sync_tri_agent_directives
+from seo.omni_syndicate_daemon import run_syndicate_cycle
+from seo.daily_seo_optimizer import run_daily_seo_audit
 
-REST_MINUTES = 25
-REST_SECONDS = REST_MINUTES * 60
+SEO_TICK_SECONDS = 10 * 60     # Every 10 minutes: Omni-Engine SEO & AI Syndicate Push
+PUB_CYCLE_SECONDS = 30 * 60    # Every 30 minutes: Content Generation & Tri-Agent Sync
 
 def start_daemon():
-    print("=" * 70)
-    print("  IPO BULLETIN AUTONOMOUS 30-MIN DAEMON (3 POSTS / 30 MIN = 6 POSTS / HOUR)")
-    print("  - Bidirectional Cloud <-> Localhost Synchronization Active")
-    print("  - Mode: 3 Verified Posts -> 25 Min Rest -> Thorough Re-research")
-    print("=" * 70)
+    print("=" * 75)
+    print("  IPO BULLETIN MULTI-CADENCE AUTONOMOUS INTELLIGENCE & SYNDICATE ENGINE")
+    print("  - Omni-Engine SEO & AI Push : Every 10 Minutes (Google, Bing, Yahoo, AI Engines)")
+    print("  - Tri-Agent Sync & Publish  : Every 20-30 Minutes (Hermes + Claude + Antigravity)")
+    print("  - Daily SEO Self-Diagnostic : End-of-Day (Indexability, Schema & E-E-A-T Audit)")
+    print("  - 365/366 Days Uninterrupted Operation")
+    print("=" * 75)
 
-    cycle = 1
-    TARGET_CYCLE_SECONDS = 30 * 60  # Exactly 30 minutes per cycle = 6 posts/hour
+    last_pub_time = 0
+    last_seo_time = 0
+    last_daily_audit_date = ""
+    cycle_count = 1
 
     while True:
-        cycle_start = datetime.now()
-        now_str = cycle_start.strftime("%Y-%m-%d %I:%M:%S %p IST")
-        print(f"\n[{now_str}] >>> STARTING CYCLE #{cycle} <<<")
+        now_ts = time.time()
+        now_dt = datetime.now()
+        now_date_str = now_dt.strftime("%Y-%m-%d")
+        now_str = now_dt.strftime("%Y-%m-%d %I:%M:%S %p IST")
 
-        # 1. Pull latest cloud state & display status
-        print("[SYNC] Checking latest cloud status from GitHub...")
-        try:
-            git_pull_latest()
-            state = get_handoff_state()
-            if state:
-                last_by = state.get("last_updated_by", "unknown")
-                last_at = state.get("last_updated_at", "unknown")
-                last_env = state.get("last_environment", "unknown")
-                print(f"[SYNC] Handoff Status: Last run by {last_by} at {last_at} on {last_env}")
-        except Exception as se:
-            print(f"[WARN] Cloud sync error: {se}")
-        
-        try:
-            run()
-        except Exception as e:
-            print(f"[ERROR] Pipeline encountered an exception in cycle #{cycle}: {e}")
+        # 1. 20-30 MINUTE CADENCE: Tri-Agent Sync & Content Publishing Loop
+        if now_ts - last_pub_time >= PUB_CYCLE_SECONDS:
+            print(f"\n[{now_str}] >>> INITIATING PUBLISHING & COLLABORATION CYCLE #{cycle_count} <<<")
 
-        # Compute dynamic rest duration to achieve exact 30-minute clock cadence
-        cycle_elapsed = (datetime.now() - cycle_start).total_seconds()
-        rest_seconds = max(60, int(TARGET_CYCLE_SECONDS - cycle_elapsed))
-        rest_mins = rest_seconds // 60
+            # A. Cloud Synchronization
+            print("[SYNC] Checking latest cloud status from GitHub...")
+            try:
+                git_pull_latest()
+                state = get_handoff_state()
+                if state:
+                    last_by = state.get("last_updated_by", "unknown")
+                    last_at = state.get("last_updated_at", "unknown")
+                    print(f"[SYNC] Handoff Status: Last run by {last_by} at {last_at}")
+            except Exception as se:
+                print(f"[WARN] Cloud sync notice: {se}")
 
-        print(f"\n[REST] Cycle #{cycle} completed in {int(cycle_elapsed)}s at {datetime.now().strftime('%I:%M:%S %p IST')}.")
-        print(f"[REST] Resting for {rest_mins}m {rest_seconds % 60}s to maintain exact 30-minute publishing cadence...")
-        
-        try:
-            for remaining in range(rest_seconds, 0, -30):
-                mins = remaining // 60
-                secs = remaining % 60
-                print(f"[RESTING] Next 3-post cycle in {mins}m {secs:02d}s...", end="\r", flush=True)
-                time.sleep(min(30, remaining))
-            print("\n[WAKEUP] Rest period concluded. Initiating next 30-minute publishing cycle...")
-        except KeyboardInterrupt:
-            print("\n[EXIT] Daemon stopped by user.")
-            break
+            # B. Tri-Agent Research & Directive Synchronization (Hermes & Claude)
+            try:
+                sync_tri_agent_directives()
+            except Exception as te:
+                print(f"[WARN] Tri-Agent sync error: {te}")
 
-        cycle += 1
+            # C. Execute 3-Post Research & Generation Pipeline
+            try:
+                run()
+            except Exception as pe:
+                print(f"[ERROR] Pipeline encountered an exception in cycle #{cycle_count}: {pe}")
+
+            last_pub_time = time.time()
+            cycle_count += 1
+
+        # 2. 10-MINUTE CADENCE: Omni-Engine SEO & AI Syndicate Push
+        if now_ts - last_seo_time >= SEO_TICK_SECONDS:
+            print(f"\n[{now_str}] >>> EXECUTING 10-MINUTE OMNI-ENGINE SEO & AI SYNDICATE TICK <<<")
+            try:
+                run_syndicate_cycle()
+            except Exception as se:
+                print(f"[WARN] SEO syndicate cycle error: {se}")
+            last_seo_time = time.time()
+
+        # 3. END-OF-DAY CADENCE: Daily Self-Improving SEO & AI Diagnostic
+        if now_dt.hour >= 23 and now_dt.minute >= 45 and last_daily_audit_date != now_date_str:
+            print(f"\n[{now_str}] >>> RUNNING END-OF-DAY COMPREHENSIVE SEO & AI DIAGNOSTIC <<<")
+            try:
+                run_daily_seo_audit()
+                last_daily_audit_date = now_date_str
+            except Exception as ae:
+                print(f"[WARN] Daily SEO audit notice: {ae}")
+
+        # Sleep in short intervals to remain responsive and maintain strict clock alignment
+        time.sleep(30)
 
 if __name__ == "__main__":
     start_daemon()

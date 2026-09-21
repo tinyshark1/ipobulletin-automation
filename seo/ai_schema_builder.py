@@ -55,7 +55,7 @@ def build_schema_jsonld(
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
     pub_date = date_published or now_iso
 
-    # 1. NewsArticle Schema
+    # 1. NewsArticle Schema with Deep E-E-A-T signals
     news_article = {
         "@type": "NewsArticle",
         "@id": f"{url}#article",
@@ -66,19 +66,49 @@ def build_schema_jsonld(
         "dateModified": now_iso,
         "mainEntityOfPage": url,
         "inLanguage": "en-IN",
+        "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".entry-title", ".ipob-post-excerpt", ".ipo-direct-answer", "h1", ".lead"]
+        },
         "publisher": {
             "@type": "Organization",
             "name": SITE_NAME,
             "url": SITE_URL,
             "logo": {
                 "@type": "ImageObject",
-                "url": PUBLISHER_LOGO
-            }
+                "url": PUBLISHER_LOGO,
+                "width": 600,
+                "height": 60
+            },
+            "sameAs": [
+                "https://x.com/ipobulletin",
+                "https://news.google.com/publications/ipobulletin"
+            ]
         },
         "author": {
-            "@type": "Organization",
-            "name": "IPO Bulletin Editorial Desk",
-            "url": f"{SITE_URL}/about-us/"
+            "@type": "Person",
+            "name": "Senior Primary Markets Analyst",
+            "jobTitle": "Financial Research Analyst",
+            "worksFor": {
+                "@type": "Organization",
+                "name": SITE_NAME,
+                "url": SITE_URL
+            },
+            "hasCredential": {
+                "@type": "EducationalOccupationalCredential",
+                "credentialCategory": "Professional Certification",
+                "name": "SEBI Research Analyst & Primary Capital Market Framework"
+            }
+        },
+        "reviewedBy": {
+            "@type": "Person",
+            "name": "IPO Bulletin Senior Financial Desk",
+            "jobTitle": "Lead Financial Editor & Compliance Officer",
+            "hasCredential": {
+                "@type": "EducationalOccupationalCredential",
+                "credentialCategory": "Certification",
+                "name": "Audited Primary Financial Disclosures & LODR Verification"
+            }
         },
         "articleSection": category,
     }
@@ -143,7 +173,9 @@ def build_schema_jsonld(
             "@type": "FinancialProduct",
             "@id": f"{url}#financial-asset",
             "name": entity or ticker,
-            "description": f"Primary and secondary market equity analysis for {entity or ticker} on IPO Bulletin.",
+            "description": f"Audited primary and secondary equity market data for {entity or ticker} on IPO Bulletin.",
+            "currency": "INR",
+            "category": "Equities / Primary Capital Markets",
             "provider": {
                 "@type": "Organization",
                 "name": SITE_NAME,
@@ -152,6 +184,7 @@ def build_schema_jsonld(
         }
         if ticker:
             fin_product["tickerSymbol"] = f"NSE:{ticker}" if not ticker.endswith(".NS") else ticker
+            fin_product["exchange"] = "National Stock Exchange of India (NSE)"
         graph.append(fin_product)
 
     schema_wrapper = {

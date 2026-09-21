@@ -23,10 +23,12 @@ DEFAULT_INDEXNOW_KEY = "8b214e03477da894176ae9ff4afc0556"
 DEFAULT_KEY_LOCATION = "https://ipobulletin.com/8b214e03477da894176ae9ff4afc0556"
 DEFAULT_HOST = "ipobulletin.com"
 
-# Primary IndexNow distribution gateways
+# Primary IndexNow distribution gateways across search networks
 INDEXNOW_ENDPOINTS = [
     "https://api.indexnow.org/indexnow",
     "https://www.bing.com/indexnow",
+    "https://yandex.com/indexnow",
+    "https://search.seznam.cz/indexnow",
 ]
 
 logger = logging.getLogger("IndexNowClient")
