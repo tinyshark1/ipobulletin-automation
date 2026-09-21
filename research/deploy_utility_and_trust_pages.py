@@ -108,10 +108,9 @@ about_us_html = """
 
   <h2 style="margin-top: 36px;">Contact the Editorial Desk</h2>
   <p>
-    Have a data correction, press release, or question about our research? Reach out to our editorial team directly:
-  </p>
-  <p>
-    • <strong>Editorial Inquiries &amp; Corrections</strong>: <a href="mailto:profrajverma@gmail.com" style="color: inherit; text-decoration: underline;">profrajverma@gmail.com</a><br>
+  [ipob_contact_form]
+  <p style="margin-top: 20px; font-size: 0.92rem; opacity: 0.88;">
+    • <strong>Dedicated Contact Portal</strong>: <a href="https://ipobulletin.com/contact-us/" style="color: inherit; text-decoration: underline;">ipobulletin.com/contact-us/</a><br>
     • <strong>Corrections Policy</strong>: <a href="https://ipobulletin.com/corrections-policy/" style="color: inherit; text-decoration: underline;">ipobulletin.com/corrections-policy/</a><br>
     • <strong>Office Desk</strong>: Mumbai / New Delhi, India
   </p>
@@ -169,7 +168,9 @@ corrections_html = """
     <li>The official reference source (e.g. link to BSE/NSE circular or SEBI filing)</li>
   </ul>
   <p>
-    Send reports directly to our editorial desk: <strong><a href="mailto:profrajverma@gmail.com" style="color: inherit; text-decoration: underline;">profrajverma@gmail.com</a></strong>. All reports are investigated within 2 to 4 hours during market hours.
+  [ipob_contact_form]
+  <p style="margin-top: 20px; font-size: 0.92rem; opacity: 0.88;">
+    All reports are investigated within 2 to 4 hours during Indian market trading hours.
   </p>
 
   <div class="ipo-regulatory-disclaimer" style="margin-top: 36px; padding: 16px 20px; background: rgba(234, 179, 8, 0.08); border-left: 4px solid #eab308; border-radius: 6px; border: 1px solid rgba(234, 179, 8, 0.25); border-left-width: 4px;">

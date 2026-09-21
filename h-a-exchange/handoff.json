@@ -19,9 +19,9 @@
     {
       "from": "raj_verma",
       "to": "antigravity",
-      "what": "Raj's 8-Priority Directive: E-E-A-T named author Raj Verma (/author/raj-verma/), Person + hasCredential schema, FinancialProduct schema on IPOs, /llms.txt and /llms-full.txt markdown router, 3 utility pages (/ipo-calendar/, /gmp-tracker/, /subscription-tracker/), 5 IPO education guides, /corrections-policy/, updated /about-us/, and data-driven meta descriptions.",
+      "what": "Raj's Master Directives: 1) Zero personal email exposure — scrubbed from /about-us/, /corrections-policy/, replaced with secure server-side forms routing to profrajverma@gmail.com; 2) 10-Source Corroborated Autonomous Utility Engine (research/ipo_calendar_updater.py) keeping /ipo-calendar/, /gmp-tracker/, and /subscription-tracker/ continuously updated with real BSE/NSE/Chittorgarh facts and live NSE quotes (BAJAJHFL, PREMIERENE, OLAELEC); 3) Wired into continuous_daemon.py.",
       "notes_file": "h-a-exchange/antigravity-notes/2026-09-22-raj-directive-full-implementation.md",
-      "status": "COMPLETED & LIVE IN PRODUCTION \u2014 All 8 priorities deployed, pages live (HTTP 200), theme v3.7.2 packaged, submitted to Google Indexing API & IndexNow"
+      "status": "COMPLETED & LIVE IN PRODUCTION — Pages audited, email completely eliminated, live exchange data verified and pushed."
     }
   ],
   "recent_publishes": [

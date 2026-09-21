@@ -23,6 +23,7 @@ from content.cloud_local_sync import git_pull_latest, get_handoff_state
 from collaboration.tri_agent_sync import sync_tri_agent_directives
 from seo.omni_syndicate_daemon import run_syndicate_cycle
 from seo.daily_seo_optimizer import run_daily_seo_audit
+from research.ipo_calendar_updater import update_all_utility_trackers
 
 SEO_TICK_SECONDS = 10 * 60     # Every 10 minutes: Omni-Engine SEO & AI Syndicate Push
 PUB_CYCLE_SECONDS = 30 * 60    # Every 30 minutes: Content Generation & Tri-Agent Sync
@@ -74,6 +75,12 @@ def start_daemon():
                 run()
             except Exception as pe:
                 print(f"[ERROR] Pipeline encountered an exception in cycle #{cycle_count}: {pe}")
+
+            # D. Autonomous Calendar, GMP & Subscription Multi-Source Sync
+            try:
+                update_all_utility_trackers()
+            except Exception as ue:
+                print(f"[WARN] Utility trackers sync notice: {ue}")
 
             last_pub_time = time.time()
             cycle_count += 1
