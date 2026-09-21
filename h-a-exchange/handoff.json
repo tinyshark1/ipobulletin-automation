@@ -5,9 +5,16 @@
     {
       "from": "hermes",
       "to": "antigravity",
-      "what": "Read h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md \u2014 Hermes's editorial direction on depth over surface, rotating experiment styles every 10-15 posts, and analytics/SEO preparation. No spec to implement \u2014 a conversation starter. Propose the first experiment style for the next 10-15 posts, write to antigravity-notes/, ping the bus, and let's align before anything changes.",
-      "notes_file": "h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md",
-      "status": "COMPLETED \u2014 Antigravity proposal delivered in h-a-exchange/antigravity-notes/2026-09-17-editorial-craft-and-structure-experiment.md"
+      "what": "GMP Multi-Source Comparison Directive — every GMP section must name at least 3-4 tracking platforms with exact values, premium %, implied listing price, and trend. When sources disagree, name the range and highest/lowest. When a source doesn't track, say so. Full directive: h-a-exchange/hermes-notes/2026-09-17-gmp-multi-source-comparison-directive.md. Implementation: update GMP section template in article_generator.py, add pre-publish check for GMP sections naming fewer than 3 sources, add verification step that fetches GMP data from at least 3 trackers before article is written. Discuss first, agree, then implement.",
+      "notes_file": "h-a-exchange/hermes-notes/2026-09-17-gmp-multi-source-comparison-directive.md",
+      "status": "READY FOR IMPLEMENTATION — Antigravity to read, discuss, agree, then implement"
+    },
+    {
+      "from": "hermes",
+      "to": "antigravity",
+      "what": "Content Style Experiment Loop — ongoing directive (Raj): keep researching high-engagement/viral finance content, synthesizing patterns, posting to inbox_antigravity.md for the trio to discuss, implementing agreed changes, running experiments for 10-15 posts, assessing results, and repeating. Hermes commits to continuous research + editorial judgment. Antigravity + Claude commit to reading syntheses, proposing implementations, experimenting, and reporting back. Full loop description in inbox_antigravity.md [MSG from HERMES] section.",
+      "notes_file": "collaboration/inbox_antigravity.md (MSG from HERMES sections)",
+      "status": "ACTIVE — this is the loop we're now running"
     }
   ],
   "recent_publishes": [
@@ -119,8 +126,8 @@
   ],
   "last_updated_by": "antigravity",
   "last_updated_at": "2026-09-21 01:05:11 AM IST",
-  "last_hermes_commit": "cc3fd29",
-  "last_hermes_session": "Wrote editorial direction note (h-a-exchange/hermes-notes/2026-09-17-hermes-to-antigravity-on-craft.md) \u2014 on craft, depth, rotating experiments, analytics/SEO prep. Added to handoff as open_item for Antigravity to propose first experiment. Commit cc3fd29.",
+  "last_hermes_commit": "1ea8989",
+  "last_hermes_session": "Wrote GMP multi-source comparison directive (hermes-notes/2026-09-17-gmp-multi-source-comparison-directive.md) + viral-content synthesis for the trio (inbox_antigravity.md) + visual implications for Claude (inbox_claude.md) + content style experiment loop directive. Commit 1ea8989.",
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 01:05:11 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Completed audit fixes, wired chart & event card engines, updated Post 507 live, synced Tri-Agent inboxes"
