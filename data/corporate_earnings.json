@@ -1,0 +1,137 @@
+{
+  "last_updated": "2026-09-21T06:40:58.214007",
+  "scorecard": [
+    {
+      "company": "Premier Energies",
+      "ticker": "PREMIERENE",
+      "board": "Newly Listed",
+      "period": "Q1 FY25",
+      "revenue": 1657.4,
+      "pat": 198.2,
+      "pat_growth": 210.5,
+      "margin": 21.8,
+      "driver": "Solar cell & module capacity expansion; strong export orderbook."
+    },
+    {
+      "company": "Bajaj Housing Finance",
+      "ticker": "BAJAJHFL",
+      "board": "Newly Listed",
+      "period": "Q1 FY25",
+      "revenue": 2208.7,
+      "pat": 483.0,
+      "pat_growth": 5.1,
+      "margin": 24.2,
+      "driver": "AUM expanded past ₹97,000 Cr; Gross NPA controlled at 0.28%."
+    },
+    {
+      "company": "Hindustan Aeronautics",
+      "ticker": "HAL",
+      "board": "Defence PSU",
+      "period": "Q1 FY25",
+      "revenue": 4347.5,
+      "pat": 1437.1,
+      "pat_growth": 76.5,
+      "margin": 33.1,
+      "driver": "Execution acceleration in fighter jet programs & high repair overhaul margins."
+    },
+    {
+      "company": "Bharat Electronics",
+      "ticker": "BEL",
+      "board": "Defence PSU",
+      "period": "Q1 FY25",
+      "revenue": 4243.6,
+      "pat": 776.1,
+      "pat_growth": 46.1,
+      "margin": 22.8,
+      "driver": "High order backlog conversion; ₹76,000+ Cr unexecuted order pipeline."
+    },
+    {
+      "company": "Tata Motors",
+      "ticker": "TATAMOTORS",
+      "board": "Nifty 50",
+      "period": "Q1 FY25",
+      "revenue": 108048.0,
+      "pat": 5566.0,
+      "pat_growth": 73.8,
+      "margin": 14.6,
+      "driver": "JLR wholesale rebound & commercial vehicle realizations."
+    },
+    {
+      "company": "Bharti Airtel",
+      "ticker": "BHARTIARTL",
+      "board": "Nifty 50",
+      "period": "Q1 FY25",
+      "revenue": 38506.0,
+      "pat": 4160.0,
+      "pat_growth": 158.0,
+      "margin": 52.4,
+      "driver": "ARPU improvement beyond ₹211; tapering 5G capital expenditures."
+    },
+    {
+      "company": "Coal India",
+      "ticker": "COALINDIA",
+      "board": "Nifty 50",
+      "period": "Q1 FY25",
+      "revenue": 38349.2,
+      "pat": 10943.6,
+      "pat_growth": 4.2,
+      "margin": 34.8,
+      "driver": "Record dispatch volumes to thermal utilities; stable e-auction premiums."
+    },
+    {
+      "company": "Reliance Industries",
+      "ticker": "RELIANCE",
+      "board": "Nifty 50",
+      "period": "Q1 FY25",
+      "revenue": 236217.0,
+      "pat": 15138.0,
+      "pat_growth": -5.5,
+      "margin": 16.4,
+      "driver": "O2C margin compression offset by Retail & Jio telecom subscribers."
+    },
+    {
+      "company": "Larsen & Toubro",
+      "ticker": "LT",
+      "board": "Nifty 50",
+      "period": "Q1 FY25",
+      "revenue": 55120.0,
+      "pat": 2786.0,
+      "pat_growth": 12.0,
+      "margin": 10.2,
+      "driver": "Consolidated order book crossing ₹4.9 lakh Cr led by domestic infra & Middle East."
+    },
+    {
+      "company": "Cipla",
+      "ticker": "CIPLA",
+      "board": "Pharma",
+      "period": "Q1 FY25",
+      "revenue": 6694.0,
+      "pat": 1178.0,
+      "pat_growth": 17.2,
+      "margin": 25.6,
+      "driver": "US respiratory formulation market share gains; steady domestic prescription sales."
+    },
+    {
+      "company": "Unicommerce eSolutions",
+      "ticker": "UNIECOM",
+      "board": "Newly Listed",
+      "period": "Q1 FY25",
+      "revenue": 31.2,
+      "pat": 3.7,
+      "pat_growth": 31.0,
+      "margin": 16.5,
+      "driver": "Enterprise SaaS expansion and high customer retention with zero long-term debt."
+    },
+    {
+      "company": "Mazagon Dock",
+      "ticker": "MAZDOCK",
+      "board": "Defence PSU",
+      "period": "Q1 FY25",
+      "revenue": 2357.0,
+      "pat": 696.1,
+      "pat_growth": 121.5,
+      "margin": 31.2,
+      "driver": "Submarine refit completions, missile destroyer milestones, and cash surplus yield."
+    }
+  ]
+}

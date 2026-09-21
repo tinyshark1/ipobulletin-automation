@@ -75,6 +75,13 @@ def run():
         return
     print(f"[OK] Connected to WordPress as user: {conn.get('user')} (ID: {conn.get('id')})")
 
+    # 1.1 Automated Financial Results & Earnings Scorecard Sync (/financial-results/)
+    try:
+        from research.financial_results_updater import check_and_update_financial_results
+        check_and_update_financial_results(force=False)
+    except Exception as e_res:
+        print(f"[WARN] Financial Results auto-update check encountered an issue: {e_res}")
+
     # 2. Gather Research Data (Hermes Directives, Google Trends, Social Buzz, Breaking News & RSS)
     print("\n[2/5] Scanning trending topics, social buzz, financial media & Hermes inbox...")
     from content.hermes_connector import fetch_hermes_pending_directives, mark_hermes_directive_completed
