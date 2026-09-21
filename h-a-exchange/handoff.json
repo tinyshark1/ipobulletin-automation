@@ -19,6 +19,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 1660,
+      "title": "Oura IPO Preview: Valuation Analysis, Sector Peer Benchmarks & Grey Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/oura-ipo-preview-valuation-analysis-sector-peer-benchmarks-grey-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 04:04:40 PM IST"
+    },
+    {
       "id": 1658,
       "title": "SS Retail IPO: Valuation Analysis, Peer Benchmarks & Grey Market Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-valuation-analysis-peer-benchmarks-grey-market-signals/",
@@ -115,20 +122,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/pooja-logistics-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
       "environment": "localhost (pc)",
       "time": "2026-09-21 06:25:04 PM IST"
-    },
-    {
-      "id": 1628,
-      "title": "SoftBank $11.9B OpenAI Funding Push: Debt Strategy & Portfolio Impact",
-      "link": "https://ipobulletin.com/market-analysis/softbank-11-9b-openai-funding-push-debt-strategy-portfolio-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 05:54:19 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 08:24:55 PM IST",
+  "last_updated_at": "2026-09-21 04:04:40 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-21 08:24:55 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 04:04:40 PM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
