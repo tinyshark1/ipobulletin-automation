@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 1706,
+      "title": "Oura IPO: $2.2B Listing Plans, Anchor Backing & Valuation Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/oura-ipo-2-2b-listing-plans-anchor-backing-valuation-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 08:04:21 PM IST"
+    },
+    {
+      "id": 1704,
+      "title": "Jindal Supreme IPO: Valuation Analysis & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/jindal-supreme-ipo-valuation-analysis-what-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-21 08:04:21 PM IST"
+    },
+    {
       "id": 1702,
       "title": "Indian Rupee Stability & RBI Backstop: What Forward Premiums Signal for Forex",
       "link": "https://ipobulletin.com/market-analysis/indian-rupee-stability-rbi-backstop-what-forward-premiums-signal-for-forex/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/national-stock-exchange-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-21 05:03:52 PM IST"
-    },
-    {
-      "id": 1664,
-      "title": "Rupee & Crude Dynamics: Easing Oil Prices Lift INR and Bullion Markets",
-      "link": "https://ipobulletin.com/market-analysis/rupee-crude-dynamics-easing-oil-prices-lift-inr-and-bullion-markets/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 04:37:21 PM IST"
-    },
-    {
-      "id": 1662,
-      "title": "Why Waaree Energies and GRSE Shares Are Surging: Key Triggers & Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-waaree-energies-and-grse-shares-are-surging-key-triggers-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 09:54:23 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-21 07:36:22 PM IST",
+  "last_updated_at": "2026-09-21 08:04:21 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 07:36:22 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-21 08:04:21 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
