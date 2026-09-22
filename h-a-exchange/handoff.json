@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 1745,
+      "title": "Why Nifty 50 Underperformed: 13 Laggards That Dragged Down Benchmark Returns",
+      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-underperformed-13-laggards-that-dragged-down-benchmark-returns/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-22 06:24:43 AM IST"
+    },
+    {
+      "id": 1742,
+      "title": "Moneyview IPO: Valuation Analysis, Sector Peer Benchmarks & Grey Market",
+      "link": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-valuation-analysis-sector-peer-benchmarks-grey-market/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-22 06:24:43 AM IST"
+    },
+    {
       "id": 1739,
       "title": "Top Stocks in Focus: GRSE, Welspun & IT Equities React to Fresh Market Triggers",
       "link": "https://ipobulletin.com/market-analysis/top-stocks-in-focus-grse-welspun-it-equities-react-to-fresh-market-triggers/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/fx-multitech-ipo-subscribed-price-band-%e2%82%b9110-%e2%82%b9116-issue-size-demand-breakdown/",
       "environment": "localhost (pc)",
       "time": "2026-09-22 12:24:02 AM IST"
-    },
-    {
-      "id": 1688,
-      "title": "Vivekanand Cotspin IPO: Valuation Analysis, Sector Peer Benchmarks & Grey Market",
-      "link": "https://ipobulletin.com/ipo-news-analysis/vivekanand-cotspin-ipo-valuation-analysis-sector-peer-benchmarks-grey-market/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 06:40:33 PM IST"
-    },
-    {
-      "id": 1686,
-      "title": "Why Nifty 50 and Sensex Surged Today: 4 Catalysts Driving Dalal Street",
-      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-and-sensex-surged-today-4-catalysts-driving-dalal-street/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 11:54:25 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-22 12:41:04 AM IST",
+  "last_updated_at": "2026-09-22 06:24:43 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 12:41:04 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-22 06:24:43 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
