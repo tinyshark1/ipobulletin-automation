@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1983,
+      "title": "Unitec Fibres IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/unitec-fibres-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 10:03:49 PM IST"
+    },
+    {
+      "id": 1981,
+      "title": "Why Nifty 50 Fell on Tuesday: Profit Booking & Sector Triggers Explained",
+      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-fell-on-tuesday-profit-booking-sector-triggers-explained/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 10:03:49 PM IST"
+    },
+    {
+      "id": 1978,
+      "title": "Green Asia Impex IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/green-asia-impex-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 10:03:49 PM IST"
+    },
+    {
       "id": 1976,
       "title": "Swastika Infra IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/swastika-infra-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/indian-rupee-appreciates-20-paise-oil-price-easing-us-iran-talks-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-22 08:36:41 PM IST"
-    },
-    {
-      "id": 1949,
-      "title": "Pace Digitek Shares Surge: \u20b9488 Cr BESS Order Catalyst & Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/pace-digitek-shares-surge-%e2%82%b9488-cr-bess-order-catalyst-financial-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 01:54:34 AM IST"
-    },
-    {
-      "id": 1946,
-      "title": "Why Raymond & Gokaldas Shares Are Surging: Tariff Rebound & Outlook",
-      "link": "https://ipobulletin.com/market-analysis/why-raymond-gokaldas-shares-are-surging-tariff-rebound-outlook/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 01:54:34 AM IST"
-    },
-    {
-      "id": 1942,
-      "title": "Stock Market Volatility: Sensex, Nifty Volatility and Key Catalysts Ahead",
-      "link": "https://ipobulletin.com/market-analysis/stock-market-volatility-sensex-nifty-volatility-and-key-catalysts-ahead/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 08:05:00 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 03:24:22 AM IST",
+  "last_updated_at": "2026-09-22 10:03:49 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 03:24:22 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 10:03:49 PM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
