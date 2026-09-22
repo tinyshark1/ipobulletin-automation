@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 1904,
+      "title": "Sunil Singhania's Abakkus IPO: Valuation Analysis, Peer Benchmarks & OFS",
+      "link": "https://ipobulletin.com/ipo-news-analysis/sunil-singhanias-abakkus-ipo-valuation-analysis-peer-benchmarks-ofs/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-22 11:55:06 PM IST"
+    },
+    {
+      "id": 1902,
+      "title": "NSE IPO Banker Fees: \u20b9186 Crore Payouts Spark Fee Transparency Debate",
+      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-banker-fees-%e2%82%b9186-crore-payouts-spark-fee-transparency-debate/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-22 11:55:06 PM IST"
+    },
+    {
       "id": 1898,
       "title": "Nifty 50 Outlook: Key Technical Levels & Global Cues for Wednesday Trade",
       "link": "https://ipobulletin.com/market-analysis/nifty-50-outlook-key-technical-levels-global-cues-for-wednesday-trade/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-meesho-shares-are-surging-ubs-target-upgrade-long-term-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-22 11:04:06 AM IST"
-    },
-    {
-      "id": 1868,
-      "title": "Why Indian Markets Are Surging: Easing Crude Oil Prices & Global Rally",
-      "link": "https://ipobulletin.com/market-analysis/why-indian-markets-are-surging-easing-crude-oil-prices-global-rally/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 11:04:06 AM IST"
-    },
-    {
-      "id": 1866,
-      "title": "Why Multibagger Stocks Are Surging: 225% Rally & Long-Term Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-multibagger-stocks-are-surging-225-rally-long-term-financial-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 11:04:06 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-22 05:05:37 PM IST",
+  "last_updated_at": "2026-09-22 11:55:06 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 05:05:37 PM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-22 11:55:06 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
