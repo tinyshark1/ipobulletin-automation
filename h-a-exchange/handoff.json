@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1859,
+      "title": "PC Jeweller Warrant Allotment: Debt Restructuring & Equity Shift Analysis",
+      "link": "https://ipobulletin.com/market-analysis/pc-jeweller-warrant-allotment-debt-restructuring-equity-shift-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 10:04:01 AM IST"
+    },
+    {
+      "id": 1857,
+      "title": "Why Infosys Shares Are Falling: Persistent IT Sector Pressure & Long-Term Outlook",
+      "link": "https://ipobulletin.com/market-analysis/why-infosys-shares-are-falling-persistent-it-sector-pressure-long-term-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 10:04:01 AM IST"
+    },
+    {
+      "id": 1854,
+      "title": "Why Nifty 50 Shares Are Falling: FMCG Sector Slump & Key Support Level Risks",
+      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-shares-are-falling-fmcg-sector-slump-key-support-level-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 10:04:01 AM IST"
+    },
+    {
       "id": 1850,
       "title": "Why RHI Magnesita India Shares Are Surging: Volume Spike & Long-Term Financial Impact",
       "link": "https://ipobulletin.com/market-analysis/why-rhi-magnesita-india-shares-are-surging-volume-spike-long-term-financial-impact/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-transrail-lighting-shares-are-surging-70-capacity-boost-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-22 07:37:04 AM IST"
-    },
-    {
-      "id": 1821,
-      "title": "Axis MF Strategy: Shreyash Devalkar Outlines Large-Cap & Financial Sector Outlook",
-      "link": "https://ipobulletin.com/expert-opinions/axis-mf-strategy-shreyash-devalkar-outlines-large-cap-financial-sector-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 07:37:04 AM IST"
-    },
-    {
-      "id": 1818,
-      "title": "HDFC Bank Strategy: Order Execution & Capex Roadmap Impact",
-      "link": "https://ipobulletin.com/market-analysis/hdfc-bank-strategy-order-execution-capex-roadmap-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 07:06:07 AM IST"
-    },
-    {
-      "id": 1815,
-      "title": "Crude Oil Market Dynamics: US-Iran Talks, Transit Cost Spikes & Impact",
-      "link": "https://ipobulletin.com/market-analysis/crude-oil-market-dynamics-us-iran-talks-transit-cost-spikes-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 07:06:07 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-22 09:36:13 AM IST",
+  "last_updated_at": "2026-09-22 10:04:01 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 09:36:13 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 10:04:01 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
