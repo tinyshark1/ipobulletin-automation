@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1766,
+      "title": "Subho Moulik on US Equities: Allocating Capital From SpaceX to Anthropic",
+      "link": "https://ipobulletin.com/expert-opinions/subho-moulik-on-us-equities-allocating-capital-from-spacex-to-anthropic/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 03:03:45 AM IST"
+    },
+    {
+      "id": 1764,
+      "title": "Crude Oil Rebounds to $101: US-Iran Talks Trigger Fresh Market Volatility",
+      "link": "https://ipobulletin.com/market-analysis/crude-oil-rebounds-to-101-us-iran-talks-trigger-fresh-market-volatility/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 03:03:45 AM IST"
+    },
+    {
+      "id": 1762,
+      "title": "Anand Seamless & Himalaya Nutravedics IPOs: Valuation, Sizes & Key Risks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/anand-seamless-himalaya-nutravedics-ipos-valuation-sizes-key-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 03:03:45 AM IST"
+    },
+    {
       "id": 1759,
       "title": "Gold Prices Steady: Treasury Yield Movements & Rate Outlook Impact",
       "link": "https://ipobulletin.com/market-analysis/gold-prices-steady-treasury-yield-movements-rate-outlook-impact/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-us-equities-are-surging-ai-rally-and-3-oil-drop-fuel-growth/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-21 10:36:25 PM IST"
-    },
-    {
-      "id": 1727,
-      "title": "Pine Labs Block Deal: Mastercard's \u20b9890 Cr Exit & What It Means for Fintech",
-      "link": "https://ipobulletin.com/market-analysis/pine-labs-block-deal-mastercards-%e2%82%b9890-cr-exit-what-it-means-for-fintech/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-22 03:54:05 AM IST"
-    },
-    {
-      "id": 1722,
-      "title": "Axis Bank Institutional Flows: Mutual Fund Weight Shifts & FII Allocation",
-      "link": "https://ipobulletin.com/market-analysis/axis-bank-institutional-flows-mutual-fund-weight-shifts-fii-allocation/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 09:03:31 PM IST"
-    },
-    {
-      "id": 1719,
-      "title": "Acevector IPO: Fresh Issue of \u20b9287 Crore, Price Band & Valuation Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/acevector-ipo-fresh-issue-of-%e2%82%b9287-crore-price-band-valuation-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 09:03:31 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-22 02:36:43 AM IST",
+  "last_updated_at": "2026-09-22 03:03:45 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 02:36:43 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 03:03:45 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
