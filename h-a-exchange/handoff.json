@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 1971,
+      "title": "Runwal Enterprises IPO: Valuation Analysis, Sector Peer Benchmarks & Price Band \u20b9290\u2013\u20b9305",
+      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-valuation-analysis-sector-peer-benchmarks-price-band-%e2%82%b9290-%e2%82%b9305/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 09:35:41 PM IST"
+    },
+    {
       "id": 1969,
       "title": "Why Indian Stock Markets Are Surging: Easing Crude Oil Prices & Global Rally",
       "link": "https://ipobulletin.com/market-analysis/why-indian-stock-markets-are-surging-easing-crude-oil-prices-global-rally/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/embassy-developments-%e2%82%b9711-cr-juhu-tower-deal-cuts-debt-lifts-balance-sheet/",
       "environment": "localhost (pc)",
       "time": "2026-09-23 01:24:52 AM IST"
-    },
-    {
-      "id": 1933,
-      "title": "HDFC Bank Shares Surge: RBI Consideration of Anup Bagchi Lifts Valuation Outlook",
-      "link": "https://ipobulletin.com/market-analysis/hdfc-bank-shares-surge-rbi-consideration-of-anup-bagchi-lifts-valuation-outlook/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 01:24:52 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 02:54:18 AM IST",
+  "last_updated_at": "2026-09-22 09:35:41 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 02:54:18 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 09:35:41 PM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
