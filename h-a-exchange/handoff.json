@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1810,
+      "title": "Why Pace Digitek Shares Are Surging: \u20b9488 Cr NTPC Order & Long-Term Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-pace-digitek-shares-are-surging-%e2%82%b9488-cr-ntpc-order-long-term-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 06:41:22 AM IST"
+    },
+    {
+      "id": 1807,
+      "title": "RBI FCNR(B) Inflows Revision: USD 133 Bn Surge & Forex Impact",
+      "link": "https://ipobulletin.com/market-analysis/rbi-fcnrb-inflows-revision-usd-133-bn-surge-forex-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 06:41:22 AM IST"
+    },
+    {
+      "id": 1805,
+      "title": "Government of India Debt Auction: \u20b934,000 Crore GS 2036 Sale & Yield Impact",
+      "link": "https://ipobulletin.com/market-analysis/government-of-india-debt-auction-%e2%82%b934000-crore-gs-2036-sale-yield-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 06:41:22 AM IST"
+    },
+    {
       "id": 1802,
       "title": "NSE IPO Subscribed 5.7x: Anchor Demand, Subscription Breakdown & Listing Outlook",
       "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-subscribed-5-7x-anchor-demand-subscription-breakdown-listing-outlook/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/pine-labs-block-deal-mastercard-stake-sale-motilal-oswal-buy-rating/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-22 03:37:42 AM IST"
-    },
-    {
-      "id": 1769,
-      "title": "Runwal Enterprises IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 03:37:42 AM IST"
-    },
-    {
-      "id": 1766,
-      "title": "Subho Moulik on US Equities: Allocating Capital From SpaceX to Anthropic",
-      "link": "https://ipobulletin.com/expert-opinions/subho-moulik-on-us-equities-allocating-capital-from-spacex-to-anthropic/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 03:03:45 AM IST"
-    },
-    {
-      "id": 1764,
-      "title": "Crude Oil Rebounds to $101: US-Iran Talks Trigger Fresh Market Volatility",
-      "link": "https://ipobulletin.com/market-analysis/crude-oil-rebounds-to-101-us-iran-talks-trigger-fresh-market-volatility/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 03:03:45 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-22 06:04:39 AM IST",
+  "last_updated_at": "2026-09-22 06:41:22 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 06:04:39 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 06:41:22 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
