@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1885,
+      "title": "RBI Liquidity Strategy: Bond Sales and FX Swaps Halve Cash Overhang",
+      "link": "https://ipobulletin.com/market-analysis/rbi-liquidity-strategy-bond-sales-and-fx-swaps-halve-cash-overhang/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 12:05:11 PM IST"
+    },
+    {
+      "id": 1883,
+      "title": "HCL Technologies: IT Transformation Deal Strengthens Enterprise Order Book",
+      "link": "https://ipobulletin.com/market-analysis/hcl-technologies-it-transformation-deal-strengthens-enterprise-order-book/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 12:05:11 PM IST"
+    },
+    {
+      "id": 1880,
+      "title": "Runwal Enterprises IPO: Price Band \u20b9290\u2013\u20b9305, Issue Size & Debt Strategy",
+      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-price-band-%e2%82%b9290-%e2%82%b9305-issue-size-debt-strategy/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 12:05:11 PM IST"
+    },
+    {
       "id": 1877,
       "title": "Why HDFC Bank Shares Are Surging: Institutional Inflows & Long-Term Impact",
       "link": "https://ipobulletin.com/market-analysis/why-hdfc-bank-shares-are-surging-institutional-inflows-long-term-impact/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-rhi-magnesita-india-shares-are-surging-volume-spike-long-term-financial-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-22 09:36:13 AM IST"
-    },
-    {
-      "id": 1848,
-      "title": "Sunil Singhania-Backed Abakkus IPO: Valuation Analysis & Equity PMS Growth",
-      "link": "https://ipobulletin.com/ipo-news-analysis/sunil-singhania-backed-abakkus-ipo-valuation-analysis-equity-pms-growth/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 09:36:13 AM IST"
-    },
-    {
-      "id": 1845,
-      "title": "Why Tesla Shares Are Surging: Roadster Reveal & Long-Term Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-tesla-shares-are-surging-roadster-reveal-long-term-financial-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 09:03:20 AM IST"
-    },
-    {
-      "id": 1843,
-      "title": "Why US Markets Are Surging: Nasdaq Climbs 2% on Tech Optimism and Oil Slump",
-      "link": "https://ipobulletin.com/market-analysis/why-us-markets-are-surging-nasdaq-climbs-2-on-tech-optimism-and-oil-slump/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 09:03:20 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-22 11:38:01 AM IST",
+  "last_updated_at": "2026-09-22 12:05:11 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 11:38:01 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 12:05:11 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
