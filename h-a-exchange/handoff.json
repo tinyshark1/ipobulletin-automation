@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 1850,
+      "title": "Why RHI Magnesita India Shares Are Surging: Volume Spike & Long-Term Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-rhi-magnesita-india-shares-are-surging-volume-spike-long-term-financial-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 09:36:13 AM IST"
+    },
+    {
+      "id": 1848,
+      "title": "Sunil Singhania-Backed Abakkus IPO: Valuation Analysis & Equity PMS Growth",
+      "link": "https://ipobulletin.com/ipo-news-analysis/sunil-singhania-backed-abakkus-ipo-valuation-analysis-equity-pms-growth/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 09:36:13 AM IST"
+    },
+    {
       "id": 1845,
       "title": "Why Tesla Shares Are Surging: Roadster Reveal & Long-Term Financial Impact",
       "link": "https://ipobulletin.com/market-analysis/why-tesla-shares-are-surging-roadster-reveal-long-term-financial-impact/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/crude-oil-market-dynamics-us-iran-talks-transit-cost-spikes-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-22 07:06:07 AM IST"
-    },
-    {
-      "id": 1813,
-      "title": "Varmora Granito IPO: Domestic MFs Secure 52.17% Anchor Allocation",
-      "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-domestic-mfs-secure-52-17-anchor-allocation/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 07:06:07 AM IST"
-    },
-    {
-      "id": 1810,
-      "title": "Why Pace Digitek Shares Are Surging: \u20b9488 Cr NTPC Order & Long-Term Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-pace-digitek-shares-are-surging-%e2%82%b9488-cr-ntpc-order-long-term-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 06:41:22 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-22 09:03:20 AM IST",
+  "last_updated_at": "2026-09-22 09:36:13 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 09:03:20 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 09:36:13 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
