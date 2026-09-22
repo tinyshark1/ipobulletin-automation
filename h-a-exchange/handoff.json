@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 1739,
+      "title": "Top Stocks in Focus: GRSE, Welspun & IT Equities React to Fresh Market Triggers",
+      "link": "https://ipobulletin.com/market-analysis/top-stocks-in-focus-grse-welspun-it-equities-react-to-fresh-market-triggers/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 12:41:04 AM IST"
+    },
+    {
       "id": 1737,
       "title": "Indian Primary Market Surge: 23 Firms Race to Complete \u20b940,775 Cr IPOs",
       "link": "https://ipobulletin.com/ipo-news-analysis/indian-primary-market-surge-23-firms-race-to-complete-%e2%82%b940775-cr-ipos/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-nifty-50-and-sensex-surged-today-4-catalysts-driving-dalal-street/",
       "environment": "localhost (pc)",
       "time": "2026-09-21 11:54:25 PM IST"
-    },
-    {
-      "id": 1683,
-      "title": "NSE IPO Subscribed 5.7x: Demand Breakdown & Grey Market Premium Analysis",
-      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-subscribed-5-7x-demand-breakdown-grey-market-premium-analysis/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-21 11:54:25 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-22 05:53:53 AM IST",
+  "last_updated_at": "2026-09-22 12:41:04 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-22 05:53:53 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 12:41:04 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
