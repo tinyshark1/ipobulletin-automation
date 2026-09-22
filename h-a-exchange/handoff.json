@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1818,
+      "title": "HDFC Bank Strategy: Order Execution & Capex Roadmap Impact",
+      "link": "https://ipobulletin.com/market-analysis/hdfc-bank-strategy-order-execution-capex-roadmap-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 07:06:07 AM IST"
+    },
+    {
+      "id": 1815,
+      "title": "Crude Oil Market Dynamics: US-Iran Talks, Transit Cost Spikes & Impact",
+      "link": "https://ipobulletin.com/market-analysis/crude-oil-market-dynamics-us-iran-talks-transit-cost-spikes-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 07:06:07 AM IST"
+    },
+    {
+      "id": 1813,
+      "title": "Varmora Granito IPO: Domestic MFs Secure 52.17% Anchor Allocation",
+      "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-domestic-mfs-secure-52-17-anchor-allocation/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 07:06:07 AM IST"
+    },
+    {
       "id": 1810,
       "title": "Why Pace Digitek Shares Are Surging: \u20b9488 Cr NTPC Order & Long-Term Impact",
       "link": "https://ipobulletin.com/market-analysis/why-pace-digitek-shares-are-surging-%e2%82%b9488-cr-ntpc-order-long-term-impact/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-sterling-and-wilson-shares-are-surging-%e2%82%b9985-cr-orders-financial-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-22 04:36:58 AM IST"
-    },
-    {
-      "id": 1779,
-      "title": "Stock Alert & F&O Ban: Bandhan Bank & SAIL Barred From Derivatives Trade",
-      "link": "https://ipobulletin.com/market-analysis/stock-alert-fo-ban-bandhan-bank-sail-barred-from-derivatives-trade/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 04:03:42 AM IST"
-    },
-    {
-      "id": 1775,
-      "title": "Why HDFC Bank Shares Are Surging: Margin Triggers & Long-Term Valuation Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-hdfc-bank-shares-are-surging-margin-triggers-long-term-valuation-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 03:37:42 AM IST"
-    },
-    {
-      "id": 1772,
-      "title": "Pine Labs Block Deal: Mastercard Stake Sale & Motilal Oswal Buy Rating",
-      "link": "https://ipobulletin.com/market-analysis/pine-labs-block-deal-mastercard-stake-sale-motilal-oswal-buy-rating/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 03:37:42 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-22 06:41:22 AM IST",
+  "last_updated_at": "2026-09-22 07:06:07 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 06:41:22 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 07:06:07 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
