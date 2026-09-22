@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1877,
+      "title": "Why HDFC Bank Shares Are Surging: Institutional Inflows & Long-Term Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-hdfc-bank-shares-are-surging-institutional-inflows-long-term-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 11:38:01 AM IST"
+    },
+    {
+      "id": 1874,
+      "title": "Strait of Hormuz Opening Reports: Impact on Indian Stocks & Gold Prices",
+      "link": "https://ipobulletin.com/market-analysis/strait-of-hormuz-opening-reports-impact-on-indian-stocks-gold-prices/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 11:38:01 AM IST"
+    },
+    {
+      "id": 1872,
+      "title": "Zetwerk & Ayr Energy Settle Legal Battle: Impact on IPO Timelines",
+      "link": "https://ipobulletin.com/ipo-news-analysis/zetwerk-ayr-energy-settle-legal-battle-impact-on-ipo-timelines/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 11:38:01 AM IST"
+    },
+    {
       "id": 1870,
       "title": "Why Meesho Shares Are Surging: UBS Target Upgrade & Long-Term Outlook",
       "link": "https://ipobulletin.com/market-analysis/why-meesho-shares-are-surging-ubs-target-upgrade-long-term-outlook/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-us-markets-are-surging-nasdaq-climbs-2-on-tech-optimism-and-oil-slump/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-22 09:03:20 AM IST"
-    },
-    {
-      "id": 1841,
-      "title": "Global Market Volatility: Crude Rebound Above $100 Drives Eurozone Bond Yields",
-      "link": "https://ipobulletin.com/market-analysis/global-market-volatility-crude-rebound-above-100-drives-eurozone-bond-yields/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 09:03:20 AM IST"
-    },
-    {
-      "id": 1838,
-      "title": "European Central Bank: Pontes Blockchain Launch Cuts Euro Settlement Friction",
-      "link": "https://ipobulletin.com/market-analysis/european-central-bank-pontes-blockchain-launch-cuts-euro-settlement-friction/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 08:38:26 AM IST"
-    },
-    {
-      "id": 1836,
-      "title": "Sonaselection India IPO: Subscription Closes at 2.01x Demand & Allotment Status",
-      "link": "https://ipobulletin.com/ipo-news-analysis/sonaselection-india-ipo-subscription-closes-at-2-01x-demand-allotment-status/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 08:38:26 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-22 11:04:06 AM IST",
+  "last_updated_at": "2026-09-22 11:38:01 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 11:04:06 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 11:38:01 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
