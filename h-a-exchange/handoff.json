@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 1936,
+      "title": "Embassy Developments: \u20b9711 Cr Juhu Tower Deal Cuts Debt, Lifts Balance Sheet",
+      "link": "https://ipobulletin.com/market-analysis/embassy-developments-%e2%82%b9711-cr-juhu-tower-deal-cuts-debt-lifts-balance-sheet/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 01:24:52 AM IST"
+    },
+    {
+      "id": 1933,
+      "title": "HDFC Bank Shares Surge: RBI Consideration of Anup Bagchi Lifts Valuation Outlook",
+      "link": "https://ipobulletin.com/market-analysis/hdfc-bank-shares-surge-rbi-consideration-of-anup-bagchi-lifts-valuation-outlook/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 01:24:52 AM IST"
+    },
+    {
+      "id": 1930,
+      "title": "Runwal Enterprises IPO: Price Band \u20b9290\u2013305, Issue Size & Valuation Review",
+      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-price-band-%e2%82%b9290-305-issue-size-valuation-review/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 01:24:52 AM IST"
+    },
+    {
       "id": 1927,
       "title": "Crypto Market Rebound: $3 Trillion Valuation & Bitcoin $100K Catalyst Analysis",
       "link": "https://ipobulletin.com/market-analysis/crypto-market-rebound-3-trillion-valuation-bitcoin-100k-catalyst-analysis/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-banker-fees-%e2%82%b9186-crore-payouts-spark-fee-transparency-debate/",
       "environment": "localhost (pc)",
       "time": "2026-09-22 11:55:06 PM IST"
-    },
-    {
-      "id": 1898,
-      "title": "Nifty 50 Outlook: Key Technical Levels & Global Cues for Wednesday Trade",
-      "link": "https://ipobulletin.com/market-analysis/nifty-50-outlook-key-technical-levels-global-cues-for-wednesday-trade/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 05:05:37 PM IST"
-    },
-    {
-      "id": 1895,
-      "title": "Optiemus Infracom JV with Nothing: Financial Impact & Growth Catalysts",
-      "link": "https://ipobulletin.com/market-analysis/optiemus-infracom-jv-with-nothing-financial-impact-growth-catalysts/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 04:38:30 PM IST"
-    },
-    {
-      "id": 1893,
-      "title": "Nasdaq Hits Record High: Tech Rally & Falling Oil Prices Fuel Global Market Sentiment",
-      "link": "https://ipobulletin.com/market-analysis/nasdaq-hits-record-high-tech-rally-falling-oil-prices-fuel-global-market-sentiment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 04:04:14 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-22 07:34:38 PM IST",
+  "last_updated_at": "2026-09-23 01:24:52 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 07:34:38 PM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 01:24:52 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
