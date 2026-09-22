@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 1784,
+      "title": "Why Mindteck Shares Are Falling: March Net Sales Decline & IT Sector Trend",
+      "link": "https://ipobulletin.com/market-analysis/why-mindteck-shares-are-falling-march-net-sales-decline-it-sector-trend/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 04:36:58 AM IST"
+    },
+    {
+      "id": 1782,
+      "title": "Why Sterling and Wilson Shares Are Surging: \u20b9985 Cr Orders & Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-sterling-and-wilson-shares-are-surging-%e2%82%b9985-cr-orders-financial-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 04:36:58 AM IST"
+    },
+    {
       "id": 1779,
       "title": "Stock Alert & F&O Ban: Bandhan Bank & SAIL Barred From Derivatives Trade",
       "link": "https://ipobulletin.com/market-analysis/stock-alert-fo-ban-bandhan-bank-sail-barred-from-derivatives-trade/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-anchor-allocation-valuation-sector-benchmarks/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-22 01:03:34 AM IST"
-    },
-    {
-      "id": 1745,
-      "title": "Why Nifty 50 Underperformed: 13 Laggards That Dragged Down Benchmark Returns",
-      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-underperformed-13-laggards-that-dragged-down-benchmark-returns/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-22 06:24:43 AM IST"
-    },
-    {
-      "id": 1742,
-      "title": "Moneyview IPO: Valuation Analysis, Sector Peer Benchmarks & Grey Market",
-      "link": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-valuation-analysis-sector-peer-benchmarks-grey-market/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-22 06:24:43 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-22 04:03:42 AM IST",
+  "last_updated_at": "2026-09-22 04:36:58 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 04:03:42 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 04:36:58 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
