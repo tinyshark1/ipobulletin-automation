@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 1749,
+      "title": "Asian Markets Surge on Tech Rallies: Global Sentiment & India Impact",
+      "link": "https://ipobulletin.com/market-analysis/asian-markets-surge-on-tech-rallies-global-sentiment-india-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 01:03:34 AM IST"
+    },
+    {
+      "id": 1747,
+      "title": "Varmora Granito IPO: Anchor Allocation, Valuation & Sector Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-anchor-allocation-valuation-sector-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-22 01:03:34 AM IST"
+    },
+    {
       "id": 1745,
       "title": "Why Nifty 50 Underperformed: 13 Laggards That Dragged Down Benchmark Returns",
       "link": "https://ipobulletin.com/market-analysis/why-nifty-50-underperformed-13-laggards-that-dragged-down-benchmark-returns/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/jindal-supreme-ipo-valuation-analysis-what-grey-market-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-21 08:04:21 PM IST"
-    },
-    {
-      "id": 1702,
-      "title": "Indian Rupee Stability & RBI Backstop: What Forward Premiums Signal for Forex",
-      "link": "https://ipobulletin.com/market-analysis/indian-rupee-stability-rbi-backstop-what-forward-premiums-signal-for-forex/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-21 07:36:22 PM IST"
-    },
-    {
-      "id": 1690,
-      "title": "FX Multitech IPO Subscribed: Price Band \u20b9110\u2013\u20b9116, Issue Size & Demand Breakdown",
-      "link": "https://ipobulletin.com/ipo-news-analysis/fx-multitech-ipo-subscribed-price-band-%e2%82%b9110-%e2%82%b9116-issue-size-demand-breakdown/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-22 12:24:02 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-22 06:24:43 AM IST",
+  "last_updated_at": "2026-09-22 01:03:34 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-22 06:24:43 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-22 01:03:34 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
