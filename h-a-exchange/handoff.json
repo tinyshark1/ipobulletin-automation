@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2016,
+      "title": "Why Indian Stock Markets Are Surging: Easing Oil & Foreign Inflows",
+      "link": "https://ipobulletin.com/market-analysis/why-indian-stock-markets-are-surging-easing-oil-foreign-inflows/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 01:36:04 AM IST"
+    },
+    {
+      "id": 2014,
+      "title": "CD Liquidity Divergence: Short-Term Rates Ease While Long-Term Yields Climb",
+      "link": "https://ipobulletin.com/market-analysis/cd-liquidity-divergence-short-term-rates-ease-while-long-term-yields-climb/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 01:36:04 AM IST"
+    },
+    {
       "id": 2011,
       "title": "Indian Rupee Recovery: RBI Intervention & Oil Retreat Spark Rebound",
       "link": "https://ipobulletin.com/market-analysis/indian-rupee-recovery-rbi-intervention-oil-retreat-spark-rebound/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/green-asia-impex-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-22 10:03:49 PM IST"
-    },
-    {
-      "id": 1976,
-      "title": "Swastika Infra IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/swastika-infra-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 03:24:22 AM IST"
-    },
-    {
-      "id": 1974,
-      "title": "Liqvd Digital IPO: Valuation Analysis, Sector Peers & Subscription Insights",
-      "link": "https://ipobulletin.com/ipo-news-analysis/liqvd-digital-ipo-valuation-analysis-sector-peers-subscription-insights/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 03:24:22 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 01:05:53 AM IST",
+  "last_updated_at": "2026-09-23 01:36:04 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 01:05:53 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 01:36:04 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
