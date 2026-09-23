@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2158,
+      "title": "Adroit Industries IPO: Valuation Analysis, Peer Benchmarks & GMP Trends",
+      "link": "https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-valuation-analysis-peer-benchmarks-gmp-trends/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 01:24:40 PM IST"
+    },
+    {
+      "id": 2156,
+      "title": "Why Dr Reddy's Shares Are Surging: Takeda Deal & Pharma Sector Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-dr-reddys-shares-are-surging-takeda-deal-pharma-sector-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 01:24:40 PM IST"
+    },
+    {
       "id": 2151,
       "title": "Shah Investor's Home IPO: Valuation Analysis & Price Band \u20b9159\u2013\u20b9167",
       "link": "https://ipobulletin.com/ipo-news-analysis/shah-investors-home-ipo-valuation-analysis-price-band-%e2%82%b9159-%e2%82%b9167/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/escorts-kubota-ltd-massive-270-fold-volume-spike-signals-potential-re-rating/",
       "environment": "localhost (pc)",
       "time": "2026-09-23 11:25:56 AM IST"
-    },
-    {
-      "id": 2112,
-      "title": "ArMee Infotech IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/armee-infotech-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 11:25:56 AM IST"
-    },
-    {
-      "id": 2108,
-      "title": "Why Ola Electric Shares Are Surging: S1Z Launch & PLI Catalysts",
-      "link": "https://ipobulletin.com/market-analysis/why-ola-electric-shares-are-surging-s1z-launch-pli-catalysts/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 05:36:58 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 07:37:35 AM IST",
+  "last_updated_at": "2026-09-23 01:24:40 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 07:37:35 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 01:24:40 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
