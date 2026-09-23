@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2121,
+      "title": "US Markets: Nasdaq Hits Record High on Tech Rally & Oil Price Dip",
+      "link": "https://ipobulletin.com/market-analysis/us-markets-nasdaq-hits-record-high-on-tech-rally-oil-price-dip/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 06:06:09 AM IST"
+    },
+    {
+      "id": 2119,
+      "title": "360 ONE WAM: Executive Appointment Cuts Uncertainty, Lifts Shares 4%",
+      "link": "https://ipobulletin.com/market-analysis/360-one-wam-executive-appointment-cuts-uncertainty-lifts-shares-4/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 06:06:09 AM IST"
+    },
+    {
       "id": 2115,
       "title": "Escorts Kubota Ltd: Massive 270-Fold Volume Spike Signals Potential Re-Rating",
       "link": "https://ipobulletin.com/market-analysis/escorts-kubota-ltd-massive-270-fold-volume-spike-signals-potential-re-rating/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/global-market-yuan-pboc-midpoint-fix-signals-caution-as-trade-pressures-mount/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 04:37:58 AM IST"
-    },
-    {
-      "id": 2077,
-      "title": "Global Market Liquidity: Fed Facility Reforms & What They Signal for Banks",
-      "link": "https://ipobulletin.com/market-analysis/global-market-liquidity-fed-facility-reforms-what-they-signal-for-banks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 04:37:58 AM IST"
-    },
-    {
-      "id": 2075,
-      "title": "Why Nifty 50 Shares Are Surging: Key Triggers & Long-Term Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-shares-are-surging-key-triggers-long-term-financial-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 04:37:58 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 11:25:56 AM IST",
+  "last_updated_at": "2026-09-23 06:06:09 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 11:25:56 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 06:06:09 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
