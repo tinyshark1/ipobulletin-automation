@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 2144,
+      "title": "Arvind SmartSpaces Surging on \u20b9500 Cr Bookings: Bengaluru Project Impact",
+      "link": "https://ipobulletin.com/market-analysis/arvind-smartspaces-surging-on-%e2%82%b9500-cr-bookings-bengaluru-project-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 12:54:20 PM IST"
+    },
+    {
       "id": 2140,
       "title": "Airtel Money London IPO: Targeting Up to $9B Valuation in 2026 Debut",
       "link": "https://ipobulletin.com/ipo-news-analysis/airtel-money-london-ipo-targeting-up-to-9b-valuation-in-2026-debut/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/listing-day-reviews/jindal-supreme-debuts-at-37-6-premium-listing-day-analysis-outlook/",
       "environment": "localhost (pc)",
       "time": "2026-09-23 10:54:49 AM IST"
-    },
-    {
-      "id": 2097,
-      "title": "Hero Motors Debuts at 2% Discount: Listing Day Analysis & Valuations",
-      "link": "https://ipobulletin.com/listing-day-reviews/hero-motors-debuts-at-2-discount-listing-day-analysis-valuations/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 10:54:49 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 07:06:10 AM IST",
+  "last_updated_at": "2026-09-23 12:54:20 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 07:06:10 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 12:54:20 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
