@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2200,
+      "title": "Why Elecon Engineering Shares Are Surging: Massive Volume Spike & Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-elecon-engineering-shares-are-surging-massive-volume-spike-financial-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 02:54:16 PM IST"
+    },
+    {
+      "id": 2198,
+      "title": "Subex: APAC Contract Win Triggers 12.37% Surge \u2014 Deal Impact & Outlook",
+      "link": "https://ipobulletin.com/market-analysis/subex-apac-contract-win-triggers-12-37-surge-deal-impact-outlook/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 02:54:16 PM IST"
+    },
+    {
       "id": 2194,
       "title": "Capital Market Stocks Rally: Jefferies Projects Up to 36% Upside",
       "link": "https://ipobulletin.com/market-analysis/capital-market-stocks-rally-jefferies-projects-up-to-36-upside/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/indian-aviation-domestic-traffic-slides-6-34-as-indigo-dominates-67-4-market-share/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 08:06:45 AM IST"
-    },
-    {
-      "id": 2158,
-      "title": "Adroit Industries IPO: Valuation Analysis, Peer Benchmarks & GMP Trends",
-      "link": "https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-valuation-analysis-peer-benchmarks-gmp-trends/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 01:24:40 PM IST"
-    },
-    {
-      "id": 2156,
-      "title": "Why Dr Reddy's Shares Are Surging: Takeda Deal & Pharma Sector Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-dr-reddys-shares-are-surging-takeda-deal-pharma-sector-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 01:24:40 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 09:03:55 AM IST",
+  "last_updated_at": "2026-09-23 02:54:16 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 09:03:55 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 02:54:16 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
