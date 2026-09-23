@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2194,
+      "title": "Capital Market Stocks Rally: Jefferies Projects Up to 36% Upside",
+      "link": "https://ipobulletin.com/market-analysis/capital-market-stocks-rally-jefferies-projects-up-to-36-upside/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 09:03:55 AM IST"
+    },
+    {
+      "id": 2191,
+      "title": "Bajaj Finance Share Surge: UBS Upgrade & Jefferies Buy Call Drive Momentum",
+      "link": "https://ipobulletin.com/market-analysis/bajaj-finance-share-surge-ubs-upgrade-jefferies-buy-call-drive-momentum/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 09:03:55 AM IST"
+    },
+    {
+      "id": 2188,
+      "title": "Why Clean Max Shares Are Surging: Macquarie Target & Long-Term Outlook",
+      "link": "https://ipobulletin.com/market-analysis/why-clean-max-shares-are-surging-macquarie-target-long-term-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 09:03:55 AM IST"
+    },
+    {
       "id": 2185,
       "title": "RBI Policy Outlook: S&P Forecasts 25 Bps Rate Hike as Inflation Stays Firm",
       "link": "https://ipobulletin.com/market-analysis/rbi-policy-outlook-sp-forecasts-25-bps-rate-hike-as-inflation-stays-firm/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-dr-reddys-shares-are-surging-takeda-deal-pharma-sector-impact/",
       "environment": "localhost (pc)",
       "time": "2026-09-23 01:24:40 PM IST"
-    },
-    {
-      "id": 2151,
-      "title": "Shah Investor's Home IPO: Valuation Analysis & Price Band \u20b9159\u2013\u20b9167",
-      "link": "https://ipobulletin.com/ipo-news-analysis/shah-investors-home-ipo-valuation-analysis-price-band-%e2%82%b9159-%e2%82%b9167/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 07:37:35 AM IST"
-    },
-    {
-      "id": 2149,
-      "title": "SRIT India IPO: Valuation Analysis, Sector Peer Benchmarks & GMP Trends",
-      "link": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-gmp-trends/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 07:37:35 AM IST"
-    },
-    {
-      "id": 2147,
-      "title": "NSE Debuts at 2.5% Premium: Listing Day Analysis & Valuation Multiple",
-      "link": "https://ipobulletin.com/listing-day-reviews/nse-debuts-at-2-5-premium-listing-day-analysis-valuation-multiple/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 07:37:35 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 02:24:32 PM IST",
+  "last_updated_at": "2026-09-23 09:03:55 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 02:24:32 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 09:03:55 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
