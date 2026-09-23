@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 2256,
+      "title": "Nifty 50 Outlook: Key Support at 23,300, Asian Cues & Trading Plan",
+      "link": "https://ipobulletin.com/market-analysis/nifty-50-outlook-key-support-at-23300-asian-cues-trading-plan/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 05:54:53 PM IST"
+    },
+    {
       "id": 2252,
       "title": "Kotak Alternate Closes \u20b95,000 Cr Fund: What Domestic Capital Influx Means",
       "link": "https://ipobulletin.com/market-analysis/kotak-alternate-closes-%e2%82%b95000-cr-fund-what-domestic-capital-influx-means/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/whirlpool-of-india-surges-20-promoter-stake-sale-reports-valuation-impact/",
       "environment": "localhost (pc)",
       "time": "2026-09-23 03:55:13 PM IST"
-    },
-    {
-      "id": 2215,
-      "title": "Singapore\u2019s US Stock Trading Initiative: Why Subdued Volumes Persist in Asian Hours",
-      "link": "https://ipobulletin.com/market-analysis/singapores-us-stock-trading-initiative-why-subdued-volumes-persist-in-asian-hours/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 10:05:22 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 12:06:27 PM IST",
+  "last_updated_at": "2026-09-23 05:54:53 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 12:06:27 PM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 05:54:53 PM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
