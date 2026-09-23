@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2163,
+      "title": "Hero Motors: 20% Upper Circuit Reverses Tepid Listing\u2014Valuation & Peer Outlook",
+      "link": "https://ipobulletin.com/listing-day-reviews/hero-motors-20-upper-circuit-reverses-tepid-listing-valuation-peer-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 08:06:45 AM IST"
+    },
+    {
+      "id": 2161,
+      "title": "Indian Aviation: Domestic Traffic Slides 6.34% as IndiGo Dominates 67.4% Market Share",
+      "link": "https://ipobulletin.com/market-analysis/indian-aviation-domestic-traffic-slides-6-34-as-indigo-dominates-67-4-market-share/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 08:06:45 AM IST"
+    },
+    {
       "id": 2158,
       "title": "Adroit Industries IPO: Valuation Analysis, Peer Benchmarks & GMP Trends",
       "link": "https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-valuation-analysis-peer-benchmarks-gmp-trends/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/us-markets-nasdaq-hits-record-high-on-tech-rally-oil-price-dip/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 06:06:09 AM IST"
-    },
-    {
-      "id": 2119,
-      "title": "360 ONE WAM: Executive Appointment Cuts Uncertainty, Lifts Shares 4%",
-      "link": "https://ipobulletin.com/market-analysis/360-one-wam-executive-appointment-cuts-uncertainty-lifts-shares-4/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 06:06:09 AM IST"
-    },
-    {
-      "id": 2115,
-      "title": "Escorts Kubota Ltd: Massive 270-Fold Volume Spike Signals Potential Re-Rating",
-      "link": "https://ipobulletin.com/market-analysis/escorts-kubota-ltd-massive-270-fold-volume-spike-signals-potential-re-rating/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 11:25:56 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 01:24:40 PM IST",
+  "last_updated_at": "2026-09-23 08:06:45 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 01:24:40 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 08:06:45 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
