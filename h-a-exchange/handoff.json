@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2030,
+      "title": "Dollar Hovering Near Two-Month Peak: Rate Hike Pressures and Iran Talks",
+      "link": "https://ipobulletin.com/market-analysis/dollar-hovering-near-two-month-peak-rate-hike-pressures-and-iran-talks/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 07:54:36 AM IST"
+    },
+    {
+      "id": 2028,
+      "title": "GIFT Nifty Cautious Start: Asian Tech Rally and Crude Oil Impact on Sensex",
+      "link": "https://ipobulletin.com/market-analysis/gift-nifty-cautious-start-asian-tech-rally-and-crude-oil-impact-on-sensex/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 07:54:36 AM IST"
+    },
+    {
+      "id": 2025,
+      "title": "Why Positive Breakout Shares Are Surging: 200-DMA Crossings & Market Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-positive-breakout-shares-are-surging-200-dma-crossings-market-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 07:54:36 AM IST"
+    },
+    {
       "id": 2022,
       "title": "September IPO Surge: Rs 38,785 Crore Inflows Signal Massive Market Liquidity",
       "link": "https://ipobulletin.com/market-analysis/september-ipo-surge-rs-38785-crore-inflows-signal-massive-market-liquidity/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/listing-day-reviews/hero-motors-debuts-on-bse-nse-listing-day-analysis-subscription-breakdown/",
       "environment": "localhost (pc)",
       "time": "2026-09-23 03:54:37 AM IST"
-    },
-    {
-      "id": 1988,
-      "title": "Adroit Industries IPO: Valuation Analysis & Sector Peer Benchmarks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-valuation-analysis-sector-peer-benchmarks/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 03:54:37 AM IST"
-    },
-    {
-      "id": 1986,
-      "title": "S.K.Offset IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/s-k-offset-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals-2/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 03:54:37 AM IST"
-    },
-    {
-      "id": 1983,
-      "title": "Unitec Fibres IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/unitec-fibres-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 10:03:49 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 02:03:31 AM IST",
+  "last_updated_at": "2026-09-23 07:54:36 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 02:03:31 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 07:54:36 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
