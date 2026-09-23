@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2071,
+      "title": "IPO Multibagger Meltdown: Why 10 Top Debutants are Now Trading Below Listing Highs",
+      "link": "https://ipobulletin.com/market-analysis/ipo-multibagger-meltdown-why-10-top-debutants-are-now-trading-below-listing-highs/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 09:55:35 AM IST"
+    },
+    {
+      "id": 2069,
+      "title": "360 ONE WAM: Leadership Transition Cuts Execution Risk, Lifts Valuation",
+      "link": "https://ipobulletin.com/expert-opinions/360-one-wam-leadership-transition-cuts-execution-risk-lifts-valuation/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 09:55:35 AM IST"
+    },
+    {
       "id": 2064,
       "title": "NSE IPO Debuts at 2.4% Premium: Listing Day Analysis & \u20b922,562 Cr Valuation",
       "link": "https://ipobulletin.com/listing-day-reviews/nse-ipo-debuts-at-2-4-premium-listing-day-analysis-%e2%82%b922562-cr-valuation/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/5-sme-ipos-open-today-%e2%82%b9169-crore-capital-raise-platform-breakdown/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 02:36:47 AM IST"
-    },
-    {
-      "id": 2030,
-      "title": "Dollar Hovering Near Two-Month Peak: Rate Hike Pressures and Iran Talks",
-      "link": "https://ipobulletin.com/market-analysis/dollar-hovering-near-two-month-peak-rate-hike-pressures-and-iran-talks/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 07:54:36 AM IST"
-    },
-    {
-      "id": 2028,
-      "title": "GIFT Nifty Cautious Start: Asian Tech Rally and Crude Oil Impact on Sensex",
-      "link": "https://ipobulletin.com/market-analysis/gift-nifty-cautious-start-asian-tech-rally-and-crude-oil-impact-on-sensex/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 07:54:36 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 04:04:09 AM IST",
+  "last_updated_at": "2026-09-23 09:55:35 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 04:04:09 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 09:55:35 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
