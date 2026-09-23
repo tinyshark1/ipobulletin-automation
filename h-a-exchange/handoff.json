@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 2020,
+      "title": "Asian Markets Surge: US Tech Rally & Falling Oil Signal Positive India Start",
+      "link": "https://ipobulletin.com/market-analysis/asian-markets-surge-us-tech-rally-falling-oil-signal-positive-india-start/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 07:24:23 AM IST"
+    },
+    {
       "id": 2016,
       "title": "Why Indian Stock Markets Are Surging: Easing Oil & Foreign Inflows",
       "link": "https://ipobulletin.com/market-analysis/why-indian-stock-markets-are-surging-easing-oil-foreign-inflows/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-nifty-50-fell-on-tuesday-profit-booking-sector-triggers-explained/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-22 10:03:49 PM IST"
-    },
-    {
-      "id": 1978,
-      "title": "Green Asia Impex IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/green-asia-impex-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-22 10:03:49 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 01:36:04 AM IST",
+  "last_updated_at": "2026-09-23 07:24:23 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 01:36:04 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 07:24:23 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
