@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2372,
+      "title": "Why the Rupee Fell to 95.74 Per Dollar: RBI Actions & Macro Impacts Analyzed",
+      "link": "https://ipobulletin.com/market-analysis/why-the-rupee-fell-to-95-74-per-dollar-rbi-actions-macro-impacts-analyzed/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 10:04:03 PM IST"
+    },
+    {
+      "id": 2370,
+      "title": "HSBC Upgrades STOXX 600 Target to 680: Earnings Growth & Market Outlook",
+      "link": "https://ipobulletin.com/market-analysis/hsbc-upgrades-stoxx-600-target-to-680-earnings-growth-market-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 10:04:03 PM IST"
+    },
+    {
+      "id": 2368,
+      "title": "Top Breakout Stocks to Watch: Technical Targets & Momentum Analysis",
+      "link": "https://ipobulletin.com/market-analysis/top-breakout-stocks-to-watch-technical-targets-momentum-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 10:04:03 PM IST"
+    },
+    {
       "id": 2366,
       "title": "Cupid Guidance Hike: Profit Targets and FY27 Revenue Outlook",
       "link": "https://ipobulletin.com/market-analysis/cupid-guidance-hike-profit-targets-and-fy27-revenue-outlook/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-us-stocks-fell-oil-surges-past-100-treasury-yields-weigh-on-wall-street/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 08:37:24 PM IST"
-    },
-    {
-      "id": 2336,
-      "title": "Varmora Granito IPO: 27% Subscription, Anchor Book & Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-27-subscription-anchor-book-grey-market-signals/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-24 01:54:19 AM IST"
-    },
-    {
-      "id": 2334,
-      "title": "Acevector IPO: Price Band \u20b930\u2013\u20b932, \u20b9420 Cr Issue Size & What Investors Must Watch",
-      "link": "https://ipobulletin.com/ipo-news-analysis/acevector-ipo-price-band-%e2%82%b930-%e2%82%b932-%e2%82%b9420-cr-issue-size-what-investors-must-watch/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-24 01:54:19 AM IST"
-    },
-    {
-      "id": 2330,
-      "title": "US Diesel Futures Volatility: White House Denies Export Ban Rumors Amid Supply Strain",
-      "link": "https://ipobulletin.com/market-analysis/us-diesel-futures-volatility-white-house-denies-export-ban-rumors-amid-supply-strain/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 07:36:12 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 03:24:07 AM IST",
+  "last_updated_at": "2026-09-23 10:04:03 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-24 03:24:07 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 10:04:03 PM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
