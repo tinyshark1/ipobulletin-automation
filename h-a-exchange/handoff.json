@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2064,
+      "title": "NSE IPO Debuts at 2.4% Premium: Listing Day Analysis & \u20b922,562 Cr Valuation",
+      "link": "https://ipobulletin.com/listing-day-reviews/nse-ipo-debuts-at-2-4-premium-listing-day-analysis-%e2%82%b922562-cr-valuation/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 04:04:09 AM IST"
+    },
+    {
+      "id": 2062,
+      "title": "Glenmark Pharmaceuticals: EIR Receipt at Goa Facility Boosts Regulatory Outlook",
+      "link": "https://ipobulletin.com/market-analysis/glenmark-pharmaceuticals-eir-receipt-at-goa-facility-boosts-regulatory-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 04:04:09 AM IST"
+    },
+    {
+      "id": 2059,
+      "title": "Brahma AI Funding: $150M Multiples-Led Round Sets $2B Valuation",
+      "link": "https://ipobulletin.com/market-analysis/brahma-ai-funding-150m-multiples-led-round-sets-2b-valuation/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 04:04:09 AM IST"
+    },
+    {
       "id": 2056,
       "title": "Voltas Share Price Action: Nuvama Upgrade vs Jefferies Target Cut",
       "link": "https://ipobulletin.com/market-analysis/voltas-share-price-action-nuvama-upgrade-vs-jefferies-target-cut/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/gift-nifty-cautious-start-asian-tech-rally-and-crude-oil-impact-on-sensex/",
       "environment": "localhost (pc)",
       "time": "2026-09-23 07:54:36 AM IST"
-    },
-    {
-      "id": 2025,
-      "title": "Why Positive Breakout Shares Are Surging: 200-DMA Crossings & Market Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-positive-breakout-shares-are-surging-200-dma-crossings-market-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 07:54:36 AM IST"
-    },
-    {
-      "id": 2022,
-      "title": "September IPO Surge: Rs 38,785 Crore Inflows Signal Massive Market Liquidity",
-      "link": "https://ipobulletin.com/market-analysis/september-ipo-surge-rs-38785-crore-inflows-signal-massive-market-liquidity/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 02:03:31 AM IST"
-    },
-    {
-      "id": 2020,
-      "title": "Asian Markets Surge: US Tech Rally & Falling Oil Signal Positive India Start",
-      "link": "https://ipobulletin.com/market-analysis/asian-markets-surge-us-tech-rally-falling-oil-signal-positive-india-start/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 07:24:23 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 09:24:25 AM IST",
+  "last_updated_at": "2026-09-23 04:04:09 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 09:24:25 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 04:04:09 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
