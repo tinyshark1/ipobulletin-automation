@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 2309,
+      "title": "Elevate Campuses IPO: Subscription Metrics, Anchor Book & Key Risks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/elevate-campuses-ipo-subscription-metrics-anchor-book-key-risks/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 11:26:09 PM IST"
+    },
+    {
       "id": 2304,
       "title": "Pyramid Technoplast: GPCB Waste Recycling Approval Bolsters ESG Profile",
       "link": "https://ipobulletin.com/market-analysis/pyramid-technoplast-gpcb-waste-recycling-approval-bolsters-esg-profile/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/swastika-infra-ipo-valuation-analysis-peer-benchmarks-day-1-demand/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 01:07:36 PM IST"
-    },
-    {
-      "id": 2267,
-      "title": "Airtel Money London IPO: $2 Billion Valuation, Expansion Strategy & Timeline",
-      "link": "https://ipobulletin.com/ipo-news-analysis/airtel-money-london-ipo-2-billion-valuation-expansion-strategy-timeline/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 01:07:36 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 09:56:58 PM IST",
+  "last_updated_at": "2026-09-23 11:26:09 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 09:56:58 PM IST",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 11:26:09 PM IST",
   "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
