@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2304,
+      "title": "Pyramid Technoplast: GPCB Waste Recycling Approval Bolsters ESG Profile",
+      "link": "https://ipobulletin.com/market-analysis/pyramid-technoplast-gpcb-waste-recycling-approval-bolsters-esg-profile/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 09:56:58 PM IST"
+    },
+    {
+      "id": 2301,
+      "title": "SEBI Strategy Shift: Tuhin Kanta Pandey Balances Derivatives & Capital Growth",
+      "link": "https://ipobulletin.com/market-analysis/sebi-strategy-shift-tuhin-kanta-pandey-balances-derivatives-capital-growth/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 09:56:58 PM IST"
+    },
+    {
       "id": 2298,
       "title": "SRIT India IPO: Valuation Analysis, Sector Peer Benchmarks & GMP Outlook",
       "link": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-gmp-outlook/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/airtel-money-london-ipo-2-billion-valuation-expansion-strategy-timeline/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 01:07:36 PM IST"
-    },
-    {
-      "id": 2265,
-      "title": "ArMee Infotech IPO Day 1: Analyzing 53% Subscription and Investor Demand",
-      "link": "https://ipobulletin.com/ipo-news-analysis/armee-infotech-ipo-day-1-analyzing-53-subscription-and-investor-demand/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 06:25:16 PM IST"
-    },
-    {
-      "id": 2263,
-      "title": "Shah Investor's Home IPO: Valuation Analysis & Key Price Band Details",
-      "link": "https://ipobulletin.com/ipo-news-analysis/shah-investors-home-ipo-valuation-analysis-key-price-band-details/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 06:25:16 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 09:27:07 PM IST",
+  "last_updated_at": "2026-09-23 09:56:58 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 09:27:07 PM IST",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 09:56:58 PM IST",
   "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
