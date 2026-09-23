@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2366,
+      "title": "Cupid Guidance Hike: Profit Targets and FY27 Revenue Outlook",
+      "link": "https://ipobulletin.com/market-analysis/cupid-guidance-hike-profit-targets-and-fy27-revenue-outlook/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-24 03:24:07 AM IST"
+    },
+    {
+      "id": 2364,
+      "title": "Claroid Pharmaceuticals IPO: Valuation Analysis, Sector Peer Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/claroid-pharmaceuticals-ipo-valuation-analysis-sector-peer-benchmarks/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-24 03:24:07 AM IST"
+    },
+    {
       "id": 2361,
       "title": "Sedemac Mechatronics Block Deal: \u20b91,329 Cr Stake Sale & Lock-In Impact",
       "link": "https://ipobulletin.com/market-analysis/sedemac-mechatronics-block-deal-%e2%82%b91329-cr-stake-sale-lock-in-impact/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/us-diesel-futures-volatility-white-house-denies-export-ban-rumors-amid-supply-strain/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 07:36:12 PM IST"
-    },
-    {
-      "id": 2328,
-      "title": "RBI Liquidity Action: \u20b971,971 Crore Absorption & Banking Sector Impact",
-      "link": "https://ipobulletin.com/market-analysis/rbi-liquidity-action-%e2%82%b971971-crore-absorption-banking-sector-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 07:36:12 PM IST"
-    },
-    {
-      "id": 2326,
-      "title": "Top 3 IPO Performance Report Card: Analyzing Hyundai, LIC & Paytm Debuts",
-      "link": "https://ipobulletin.com/ipo-news-analysis/top-3-ipo-performance-report-card-analyzing-hyundai-lic-paytm-debuts/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-24 12:54:06 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 09:35:58 PM IST",
+  "last_updated_at": "2026-09-24 03:24:07 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 09:35:58 PM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-24 03:24:07 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
