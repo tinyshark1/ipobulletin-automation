@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 2292,
+      "title": "Abakkus Asset Manager IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/abakkus-asset-manager-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 08:57:21 PM IST"
+    },
+    {
       "id": 2289,
       "title": "Orient Cables IPO: Price Band \u20b9258\u2013\u20b9272, Issue Size & Valuation Analysis",
       "link": "https://ipobulletin.com/ipo-news-analysis/orient-cables-ipo-price-band-%e2%82%b9258-%e2%82%b9272-issue-size-valuation-analysis/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/up-rera-investment-surge-%e2%82%b91664-cr-project-approvals-real-estate-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 12:43:11 PM IST"
-    },
-    {
-      "id": 2256,
-      "title": "Nifty 50 Outlook: Key Support at 23,300, Asian Cues & Trading Plan",
-      "link": "https://ipobulletin.com/market-analysis/nifty-50-outlook-key-support-at-23300-asian-cues-trading-plan/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 05:54:53 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 08:26:28 PM IST",
+  "last_updated_at": "2026-09-23 08:57:21 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 08:26:28 PM IST",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 08:57:21 PM IST",
   "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
