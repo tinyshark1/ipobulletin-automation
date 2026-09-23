@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2316,
+      "title": "Spinny IPO Confidential Filing: \u20b93,000 Cr Issue, Valuations & Strategy",
+      "link": "https://ipobulletin.com/ipo-news-analysis/spinny-ipo-confidential-filing-%e2%82%b93000-cr-issue-valuations-strategy/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 06:39:24 PM IST"
+    },
+    {
+      "id": 2314,
+      "title": "Moneyview IPO: Valuation Analysis, Sector Peer Benchmarks & Anchor Book",
+      "link": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-valuation-analysis-sector-peer-benchmarks-anchor-book/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 06:39:24 PM IST"
+    },
+    {
       "id": 2311,
       "title": "Indian Rupee Weakens to 95.74: US Dollar Strength & Fed Rate Hike Pressure",
       "link": "https://ipobulletin.com/market-analysis/indian-rupee-weakens-to-95-74-us-dollar-strength-fed-rate-hike-pressure/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-anlon-healthcare-shares-are-surging-105-surge-sector-momentum/",
       "environment": "localhost (pc)",
       "time": "2026-09-23 06:54:56 PM IST"
-    },
-    {
-      "id": 2274,
-      "title": "Stock Market Today: Global Cues, US Futures & Key Sector Triggers",
-      "link": "https://ipobulletin.com/market-analysis/stock-market-today-global-cues-us-futures-key-sector-triggers/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 06:54:56 PM IST"
-    },
-    {
-      "id": 2271,
-      "title": "Adroit Industries IPO Subscribed 5.18x: Retail Demand & GMP Analysis",
-      "link": "https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-subscribed-5-18x-retail-demand-gmp-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 01:07:36 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 06:06:27 PM IST",
+  "last_updated_at": "2026-09-23 06:39:24 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 06:06:27 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 06:39:24 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
