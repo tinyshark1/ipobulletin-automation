@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2281,
+      "title": "Muthoot Capital Services: NCD Allotment Bolsters Capital Base",
+      "link": "https://ipobulletin.com/market-analysis/muthoot-capital-services-ncd-allotment-bolsters-capital-base/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 07:26:02 PM IST"
+    },
+    {
+      "id": 2279,
+      "title": "Why Cupid Shares Are Surging: FY27 Guidance Hike & Long-Term Outlook",
+      "link": "https://ipobulletin.com/market-analysis/why-cupid-shares-are-surging-fy27-guidance-hike-long-term-outlook/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 07:26:02 PM IST"
+    },
+    {
       "id": 2276,
       "title": "Why Anlon Healthcare Shares Are Surging: 105% Surge & Sector Momentum",
       "link": "https://ipobulletin.com/market-analysis/why-anlon-healthcare-shares-are-surging-105-surge-sector-momentum/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/sebi-ipo-cost-review-new-merchant-banking-rules-set-to-reshape-listings/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 11:37:07 AM IST"
-    },
-    {
-      "id": 2243,
-      "title": "Why Indian Rupee Slipped to 95.74: US Fed Rate Hike Impact & RBI Action",
-      "link": "https://ipobulletin.com/market-analysis/why-indian-rupee-slipped-to-95-74-us-fed-rate-hike-impact-rbi-action/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 04:54:34 PM IST"
-    },
-    {
-      "id": 2240,
-      "title": "Why IonQ Shares Are Surging: Asia-Pacific Expansion & Quantum Breakthroughs",
-      "link": "https://ipobulletin.com/market-analysis/why-ionq-shares-are-surging-asia-pacific-expansion-quantum-breakthroughs/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 11:04:11 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 06:54:56 PM IST",
+  "last_updated_at": "2026-09-23 07:26:02 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 06:54:56 PM IST",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 07:26:02 PM IST",
   "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
