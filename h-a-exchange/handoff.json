@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2330,
+      "title": "US Diesel Futures Volatility: White House Denies Export Ban Rumors Amid Supply Strain",
+      "link": "https://ipobulletin.com/market-analysis/us-diesel-futures-volatility-white-house-denies-export-ban-rumors-amid-supply-strain/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 07:36:12 PM IST"
+    },
+    {
+      "id": 2328,
+      "title": "RBI Liquidity Action: \u20b971,971 Crore Absorption & Banking Sector Impact",
+      "link": "https://ipobulletin.com/market-analysis/rbi-liquidity-action-%e2%82%b971971-crore-absorption-banking-sector-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 07:36:12 PM IST"
+    },
+    {
       "id": 2326,
       "title": "Top 3 IPO Performance Report Card: Analyzing Hyundai, LIC & Paytm Debuts",
       "link": "https://ipobulletin.com/ipo-news-analysis/top-3-ipo-performance-report-card-analyzing-hyundai-lic-paytm-debuts/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/orient-cables-ipo-price-band-%e2%82%b9258-%e2%82%b9272-issue-size-valuation-analysis/",
       "environment": "localhost (pc)",
       "time": "2026-09-23 08:26:28 PM IST"
-    },
-    {
-      "id": 2286,
-      "title": "EverestIMS Technologies IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/everestims-technologies-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 02:41:38 PM IST"
-    },
-    {
-      "id": 2284,
-      "title": "NSE IPO & Primary Market Boom: Valuation Benchmarks & Grey Market Trends",
-      "link": "https://ipobulletin.com/ipo-news-analysis/nse-ipo-primary-market-boom-valuation-benchmarks-grey-market-trends/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 07:57:08 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 12:54:06 AM IST",
+  "last_updated_at": "2026-09-23 07:36:12 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-24 12:54:06 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 07:36:12 PM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
