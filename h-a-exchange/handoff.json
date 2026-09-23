@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2215,
+      "title": "Singapore\u2019s US Stock Trading Initiative: Why Subdued Volumes Persist in Asian Hours",
+      "link": "https://ipobulletin.com/market-analysis/singapores-us-stock-trading-initiative-why-subdued-volumes-persist-in-asian-hours/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 10:05:22 AM IST"
+    },
+    {
+      "id": 2213,
+      "title": "Why Nifty 50 and Sensex Are Surging: PSU Bank Demand & Key Support Levels",
+      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-and-sensex-are-surging-psu-bank-demand-key-support-levels/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 10:05:22 AM IST"
+    },
+    {
       "id": 2209,
       "title": "Why Arvind SmartSpaces Shares Are Surging: Bengaluru \u20b9500 Cr Booking Trigger & Long-Term Outlook",
       "link": "https://ipobulletin.com/market-analysis/why-arvind-smartspaces-shares-are-surging-bengaluru-%e2%82%b9500-cr-booking-trigger-long-term-outlook/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/elevate-campuses-ipo-valuation-analysis-peer-benchmarks-gmp-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 08:38:16 AM IST"
-    },
-    {
-      "id": 2172,
-      "title": "Pind Hospitality IPO: Price Band \u20b993\u2013\u20b999, Issue Size & Key Investor Details",
-      "link": "https://ipobulletin.com/ipo-news-analysis/pind-hospitality-ipo-price-band-%e2%82%b993-%e2%82%b999-issue-size-key-investor-details/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 08:38:16 AM IST"
-    },
-    {
-      "id": 2169,
-      "title": "Why Meesho Shares Are Falling: \u20b9900 Cr Block Deal & UBS Target Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-meesho-shares-are-falling-%e2%82%b9900-cr-block-deal-ubs-target-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 01:54:22 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 03:24:35 PM IST",
+  "last_updated_at": "2026-09-23 10:05:22 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 03:24:35 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 10:05:22 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
