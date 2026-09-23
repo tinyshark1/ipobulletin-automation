@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2352,
+      "title": "Stock Market Today: Sensex Surges 299 Points as Crude Eases & Metal Stocks Rally",
+      "link": "https://ipobulletin.com/market-analysis/stock-market-today-sensex-surges-299-points-as-crude-eases-metal-stocks-rally/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 09:04:13 PM IST"
+    },
+    {
+      "id": 2349,
+      "title": "Motilal Oswal Financial Services: Custodian Licence Cuts Costs, Lifts Asset Scale",
+      "link": "https://ipobulletin.com/market-analysis/motilal-oswal-financial-services-custodian-licence-cuts-costs-lifts-asset-scale/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 09:04:13 PM IST"
+    },
+    {
+      "id": 2346,
+      "title": "Omara Ventures IPO: Valuation Analysis, Issue Size & What Investors Must Watch",
+      "link": "https://ipobulletin.com/ipo-news-analysis/omara-ventures-ipo-valuation-analysis-issue-size-what-investors-must-watch/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 09:04:13 PM IST"
+    },
+    {
       "id": 2344,
       "title": "Acme Universal Safezone 9 IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/acme-universal-safezone-9-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-valuation-analysis-sector-peer-benchmarks-anchor-book/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 06:39:24 PM IST"
-    },
-    {
-      "id": 2311,
-      "title": "Indian Rupee Weakens to 95.74: US Dollar Strength & Fed Rate Hike Pressure",
-      "link": "https://ipobulletin.com/market-analysis/indian-rupee-weakens-to-95-74-us-dollar-strength-fed-rate-hike-pressure/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 06:06:27 PM IST"
-    },
-    {
-      "id": 2309,
-      "title": "Elevate Campuses IPO: Subscription Metrics, Anchor Book & Key Risks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/elevate-campuses-ipo-subscription-metrics-anchor-book-key-risks/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 11:26:09 PM IST"
-    },
-    {
-      "id": 2304,
-      "title": "Pyramid Technoplast: GPCB Waste Recycling Approval Bolsters ESG Profile",
-      "link": "https://ipobulletin.com/market-analysis/pyramid-technoplast-gpcb-waste-recycling-approval-bolsters-esg-profile/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 09:56:58 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 02:24:32 AM IST",
+  "last_updated_at": "2026-09-23 09:04:13 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-24 02:24:32 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 09:04:13 PM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
