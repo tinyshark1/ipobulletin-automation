@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2108,
+      "title": "Why Ola Electric Shares Are Surging: S1Z Launch & PLI Catalysts",
+      "link": "https://ipobulletin.com/market-analysis/why-ola-electric-shares-are-surging-s1z-launch-pli-catalysts/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 05:36:58 AM IST"
+    },
+    {
+      "id": 2105,
+      "title": "Sensex Down 10K Points From 85K Peak: Macro Triggers & What Drives the Next Bull Run",
+      "link": "https://ipobulletin.com/market-analysis/sensex-down-10k-points-from-85k-peak-macro-triggers-what-drives-the-next-bull-run/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-23 05:36:58 AM IST"
+    },
+    {
       "id": 2101,
       "title": "Why Empower India Shares Are Falling: Sector Slump & Long-Term Impact",
       "link": "https://ipobulletin.com/market-analysis/why-empower-india-shares-are-falling-sector-slump-long-term-impact/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/expert-opinions/360-one-wam-leadership-transition-cuts-execution-risk-lifts-valuation/",
       "environment": "localhost (pc)",
       "time": "2026-09-23 09:55:35 AM IST"
-    },
-    {
-      "id": 2064,
-      "title": "NSE IPO Debuts at 2.4% Premium: Listing Day Analysis & \u20b922,562 Cr Valuation",
-      "link": "https://ipobulletin.com/listing-day-reviews/nse-ipo-debuts-at-2-4-premium-listing-day-analysis-%e2%82%b922562-cr-valuation/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 04:04:09 AM IST"
-    },
-    {
-      "id": 2062,
-      "title": "Glenmark Pharmaceuticals: EIR Receipt at Goa Facility Boosts Regulatory Outlook",
-      "link": "https://ipobulletin.com/market-analysis/glenmark-pharmaceuticals-eir-receipt-at-goa-facility-boosts-regulatory-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 04:04:09 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 10:54:49 AM IST",
+  "last_updated_at": "2026-09-23 05:36:58 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 10:54:49 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 05:36:58 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
