@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2101,
+      "title": "Why Empower India Shares Are Falling: Sector Slump & Long-Term Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-empower-india-shares-are-falling-sector-slump-long-term-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 10:54:49 AM IST"
+    },
+    {
+      "id": 2099,
+      "title": "Jindal Supreme Debuts at 37.6% Premium: Listing Day Analysis & Outlook",
+      "link": "https://ipobulletin.com/listing-day-reviews/jindal-supreme-debuts-at-37-6-premium-listing-day-analysis-outlook/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 10:54:49 AM IST"
+    },
+    {
+      "id": 2097,
+      "title": "Hero Motors Debuts at 2% Discount: Listing Day Analysis & Valuations",
+      "link": "https://ipobulletin.com/listing-day-reviews/hero-motors-debuts-at-2-discount-listing-day-analysis-valuations/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-23 10:54:49 AM IST"
+    },
+    {
       "id": 2093,
       "title": "US Financial Stocks Fall: AI Disruption and Yield Curve Pressures",
       "link": "https://ipobulletin.com/market-analysis/us-financial-stocks-fall-ai-disruption-and-yield-curve-pressures/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/glenmark-pharmaceuticals-eir-receipt-at-goa-facility-boosts-regulatory-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 04:04:09 AM IST"
-    },
-    {
-      "id": 2059,
-      "title": "Brahma AI Funding: $150M Multiples-Led Round Sets $2B Valuation",
-      "link": "https://ipobulletin.com/market-analysis/brahma-ai-funding-150m-multiples-led-round-sets-2b-valuation/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 04:04:09 AM IST"
-    },
-    {
-      "id": 2056,
-      "title": "Voltas Share Price Action: Nuvama Upgrade vs Jefferies Target Cut",
-      "link": "https://ipobulletin.com/market-analysis/voltas-share-price-action-nuvama-upgrade-vs-jefferies-target-cut/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 09:24:25 AM IST"
-    },
-    {
-      "id": 2054,
-      "title": "Stock Alert & F&O Ban: Kaynes, LIC Housing & Market Impact Analysis",
-      "link": "https://ipobulletin.com/market-analysis/stock-alert-fo-ban-kaynes-lic-housing-market-impact-analysis/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-23 09:24:25 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-23 05:05:16 AM IST",
+  "last_updated_at": "2026-09-23 10:54:49 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-23 05:05:16 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-23 10:54:49 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
