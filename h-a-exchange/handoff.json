@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2639,
+      "title": "Black Opal Consultants IPO: Valuation Analysis & Grey Market Tracking",
+      "link": "https://ipobulletin.com/ipo-news-analysis/black-opal-consultants-ipo-valuation-analysis-grey-market-tracking/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 11:37:35 AM IST"
+    },
+    {
+      "id": 2637,
+      "title": "Sensex Plummets 1,250 Points: 5 Core Triggers Behind Thursday's Crash",
+      "link": "https://ipobulletin.com/market-analysis/sensex-plummets-1250-points-5-core-triggers-behind-thursdays-crash/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 11:37:35 AM IST"
+    },
+    {
+      "id": 2634,
+      "title": "Runwal Enterprises IPO: Valuation Analysis & Sector Peer Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-valuation-analysis-sector-peer-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 11:37:35 AM IST"
+    },
+    {
       "id": 2627,
       "title": "NSE Lists on BSE: Historic Market Debut & The Evolution of Indian Bourses",
       "link": "https://ipobulletin.com/market-analysis/nse-lists-on-bse-historic-market-debut-the-evolution-of-indian-bourses/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/reliance-industries-debt-fundraise-%e2%82%b910000-cr-10-year-bond-issuance-analysis/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 08:38:57 AM IST"
-    },
-    {
-      "id": 2570,
-      "title": "Moneyview IPO Subscribed 37% on Day 1: Anchor Allocation & Valuation Review",
-      "link": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-subscribed-37-on-day-1-anchor-allocation-valuation-review/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 08:38:57 AM IST"
-    },
-    {
-      "id": 2561,
-      "title": "RBI Liquidity Drain: \u20b975,026 Crore VRRR Auction & What It Signals for Banks",
-      "link": "https://ipobulletin.com/market-analysis/rbi-liquidity-drain-%e2%82%b975026-crore-vrrr-auction-what-it-signals-for-banks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 08:04:37 AM IST"
-    },
-    {
-      "id": 2559,
-      "title": "AssetGro Fintech IPO: \u20b92,000\u2013\u20b92,500 Cr Draft Papers Filed with SEBI",
-      "link": "https://ipobulletin.com/ipo-news-analysis/assetgro-fintech-ipo-%e2%82%b92000-%e2%82%b92500-cr-draft-papers-filed-with-sebi/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 08:04:37 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 11:04:40 AM IST",
+  "last_updated_at": "2026-09-24 11:37:35 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 11:04:40 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 11:37:35 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
