@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 2495,
+      "title": "Global Market Volatility: Yuan Dips As Fed Rate Hike Bets Lift Dollar",
+      "link": "https://ipobulletin.com/market-analysis/global-market-volatility-yuan-dips-as-fed-rate-hike-bets-lift-dollar/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 05:36:32 AM IST"
+    },
+    {
       "id": 2484,
       "title": "NSE Debuts at Quiet Premium: Listing Day Analysis & Valuation Multiple",
       "link": "https://ipobulletin.com/listing-day-reviews/nse-debuts-at-quiet-premium-listing-day-analysis-valuation-multiple/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-the-us-dollar-is-surging-hot-pmi-data-and-long-term-inflation-impacts/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 02:37:01 AM IST"
-    },
-    {
-      "id": 2433,
-      "title": "SEBI Strategy Shift: Margin Rationalisation & Derivatives Market Reforms",
-      "link": "https://ipobulletin.com/market-analysis/sebi-strategy-shift-margin-rationalisation-derivatives-market-reforms/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-24 07:54:05 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 05:03:41 AM IST",
+  "last_updated_at": "2026-09-24 05:36:32 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 05:03:41 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 05:36:32 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
