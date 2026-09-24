@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2561,
+      "title": "RBI Liquidity Drain: \u20b975,026 Crore VRRR Auction & What It Signals for Banks",
+      "link": "https://ipobulletin.com/market-analysis/rbi-liquidity-drain-%e2%82%b975026-crore-vrrr-auction-what-it-signals-for-banks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 08:04:37 AM IST"
+    },
+    {
+      "id": 2559,
+      "title": "AssetGro Fintech IPO: \u20b92,000\u2013\u20b92,500 Cr Draft Papers Filed with SEBI",
+      "link": "https://ipobulletin.com/ipo-news-analysis/assetgro-fintech-ipo-%e2%82%b92000-%e2%82%b92500-cr-draft-papers-filed-with-sebi/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 08:04:37 AM IST"
+    },
+    {
       "id": 2549,
       "title": "National Stock Exchange IPO: Valuation Benchmarks, Peer Multiples & Listing Outlook",
       "link": "https://ipobulletin.com/ipo-news-analysis/national-stock-exchange-ipo-valuation-benchmarks-peer-multiples-listing-outlook/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-bse-shares-in-focus-macquaries-outperform-call-nse-debut-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 04:37:58 AM IST"
-    },
-    {
-      "id": 2468,
-      "title": "Bharat Dynamics: Ministry of Defence Contract Boosts Order Book and Margins",
-      "link": "https://ipobulletin.com/market-analysis/bharat-dynamics-ministry-of-defence-contract-boosts-order-book-and-margins/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 04:37:58 AM IST"
-    },
-    {
-      "id": 2460,
-      "title": "Power Grid Acquisition: Barmer HVDC Project Win Bolsters Balance Sheet",
-      "link": "https://ipobulletin.com/market-analysis/power-grid-acquisition-barmer-hvdc-project-win-bolsters-balance-sheet/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 04:03:56 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 07:38:04 AM IST",
+  "last_updated_at": "2026-09-24 08:04:37 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 07:38:04 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 08:04:37 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
