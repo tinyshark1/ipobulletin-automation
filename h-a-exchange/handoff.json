@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2707,
+      "title": "Why MGM Resorts Shares Are Falling: Diller's $18B Bid Withdrawal Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-mgm-resorts-shares-are-falling-dillers-18b-bid-withdrawal-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 06:40:28 PM IST"
+    },
+    {
+      "id": 2705,
+      "title": "Runwal Enterprises IPO: Price Band \u20b9290\u2013\u20b9305, Debt Strategy & Anchor Book",
+      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-price-band-%e2%82%b9290-%e2%82%b9305-debt-strategy-anchor-book/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 06:40:28 PM IST"
+    },
+    {
       "id": 2702,
       "title": "Why Indian Equities Are Falling: US Treasury Yields & Global Selloff",
       "link": "https://ipobulletin.com/market-analysis/why-indian-equities-are-falling-us-treasury-yields-global-selloff/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/german-green-steel-ipo-valuation-analysis-peer-benchmarks-gmp-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 10:37:49 AM IST"
-    },
-    {
-      "id": 2607,
-      "title": "Varmora Granito IPO: Valuation, Day 3 Subscription & Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-valuation-day-3-subscription-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 10:03:54 AM IST"
-    },
-    {
-      "id": 2598,
-      "title": "Why Japan Shares Are Surging: AI Rally & Weaker Yen Trigger Tech Surge",
-      "link": "https://ipobulletin.com/market-analysis/why-japan-shares-are-surging-ai-rally-weaker-yen-trigger-tech-surge/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 09:37:51 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 05:35:58 PM IST",
+  "last_updated_at": "2026-09-24 06:40:28 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 05:35:58 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 06:40:28 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
