@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2722,
+      "title": "Minda Corporation: Strategic Asset Divestment and What It Signals for Investors",
+      "link": "https://ipobulletin.com/market-analysis/minda-corporation-strategic-asset-divestment-and-what-it-signals-for-investors/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 09:03:52 PM IST"
+    },
+    {
+      "id": 2720,
+      "title": "Papadmalji Agro IPO: Valuation Analysis & Sector Peer Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/papadmalji-agro-ipo-valuation-analysis-sector-peer-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 09:03:52 PM IST"
+    },
+    {
       "id": 2718,
       "title": "German Green Steel IPO: Valuation Analysis, Peer Benchmarks & GMP",
       "link": "https://ipobulletin.com/ipo-news-analysis/german-green-steel-ipo-valuation-analysis-peer-benchmarks-gmp/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/black-opal-consultants-ipo-valuation-analysis-grey-market-tracking/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 11:37:35 AM IST"
-    },
-    {
-      "id": 2637,
-      "title": "Sensex Plummets 1,250 Points: 5 Core Triggers Behind Thursday's Crash",
-      "link": "https://ipobulletin.com/market-analysis/sensex-plummets-1250-points-5-core-triggers-behind-thursdays-crash/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 11:37:35 AM IST"
-    },
-    {
-      "id": 2634,
-      "title": "Runwal Enterprises IPO: Valuation Analysis & Sector Peer Benchmarks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-valuation-analysis-sector-peer-benchmarks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 11:37:35 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 08:38:12 PM IST",
+  "last_updated_at": "2026-09-24 09:03:52 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 08:38:12 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 09:03:52 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
