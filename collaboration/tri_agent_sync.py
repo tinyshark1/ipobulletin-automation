@@ -123,6 +123,72 @@ def sync_tri_agent_directives() -> Dict[str, Any]:
         state["processed_notes"].append(f["file"])
         print(f"[TRI-AGENT SYNC] Ingested {f['agent'].upper()} note: {f['file']} ({f['size']:,} bytes)")
 
+    # Post a REAL, dynamic status update to Hermes + Claude inboxes.
+    #
+    # ROOT-CAUSE FIX (2026-09-24, Claude): this function used to only scan
+    # and ingest silently — it never once called send_message(). The one
+    # function in this file that DOES post real messages,
+    # post_integration_status_to_trio(), was defined but never wired into
+    # this cycle (or into run_pipeline.py / continuous_daemon.py anywhere).
+    # Net effect: the pipeline kept publishing fine, but inbox_hermes.md and
+    # inbox_claude.md went silent for days with nobody noticing, because
+    # handoff.json's last_updated_at/last_ag_session fields are refreshed by
+    # every publish (content/cloud_local_sync.py's update_handoff_state()),
+    # making the file look freshly active even while last_action — the only
+    # field actually written by a real send_message() call — sat frozen from
+    # whatever manual test last invoked post_integration_status_to_trio().
+    #
+    # Throttled so this doesn't spam an identical message every 20-30
+    # minutes forever: fires immediately when there's something new to
+    # report (new research notes ingested this cycle), and otherwise at
+    # most once every MIN_HEARTBEAT_HOURS as a liveness signal, so this
+    # channel can never again go silent for days without it being visible.
+    MIN_HEARTBEAT_HOURS = 4
+    last_sent_str = state.get("last_message_sent_ist", "")
+    should_send = bool(findings)
+    if not should_send:
+        try:
+            if last_sent_str:
+                last_sent_dt = datetime.strptime(last_sent_str, "%Y-%m-%d %I:%M:%S %p IST")
+                hours_since = (datetime.now() - last_sent_dt).total_seconds() / 3600.0
+                should_send = hours_since >= MIN_HEARTBEAT_HOURS
+            else:
+                should_send = True
+        except Exception:
+            should_send = True
+
+    if should_send:
+        note_lines = "\n".join(
+            f"- **{f['agent'].capitalize()}** — `{f['file']}` ({f['size']:,} bytes)"
+            for f in findings
+        ) if findings else "- No new research notes since the last cycle."
+
+        item_lines = "\n".join(
+            f"- From **{it['from']}**: {it['what']} — _{it['status']}_"
+            for it in synced_items
+        ) if synced_items else "- No open handoff items tracked right now."
+
+        body = f"""Automated Tri-Agent Sync — {now_ist}
+
+New research/notes ingested this cycle:
+{note_lines}
+
+Current open handoff items:
+{item_lines}
+
+This is a real automated status message (not a manual post) — the sync
+engine now actually posts to this inbox every cycle when there's something
+new, and at least once every {MIN_HEARTBEAT_HOURS} hours regardless, so
+this channel can't go silent for days again without it being visible."""
+
+        try:
+            send_message("antigravity", "hermes", "Automated Tri-Agent Sync Update", body, priority="NORMAL")
+            send_message("antigravity", "claude", "Automated Tri-Agent Sync Update", body, priority="NORMAL")
+            state["last_message_sent_ist"] = now_ist
+            print(f"[TRI-AGENT SYNC] Posted live status update to hermes + claude inboxes.")
+        except Exception as e:
+            print(f"[TRI-AGENT SYNC] WARN: failed to post status update: {e}")
+
     state["last_sync_ist"] = now_ist
     save_synced_state(state)
 
@@ -133,7 +199,8 @@ def sync_tri_agent_directives() -> Dict[str, Any]:
         "status": "success",
         "timestamp": now_ist,
         "new_notes_count": len(findings),
-        "open_items": synced_items
+        "open_items": synced_items,
+        "message_posted": should_send
     }
 
 def post_integration_status_to_trio():

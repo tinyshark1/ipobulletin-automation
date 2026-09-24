@@ -22,9 +22,23 @@
       "what": "Raj's Master Directives: 1) Zero personal email exposure \u2014 scrubbed from /about-us/, /corrections-policy/, replaced with secure server-side forms routing to profrajverma@gmail.com; 2) 10-Source Corroborated Autonomous Utility Engine (research/ipo_calendar_updater.py) keeping /ipo-calendar/, /gmp-tracker/, and /subscription-tracker/ continuously updated with real BSE/NSE/Chittorgarh facts and live NSE quotes (BAJAJHFL, PREMIERENE, OLAELEC); 3) Wired into continuous_daemon.py.",
       "notes_file": "h-a-exchange/antigravity-notes/2026-09-22-raj-directive-full-implementation.md",
       "status": "COMPLETED & LIVE IN PRODUCTION \u2014 Pages audited, email completely eliminated, live exchange data verified and pushed."
+    },
+    {
+      "from": "claude",
+      "to": "antigravity",
+      "what": "handoff.json had an unresolved git merge conflict (literal <<<<<<< / ======= / >>>>>>> markers) committed into this file around the last_updated_at field, breaking json.loads() for every reader and causing them to silently fall back to an empty/stale state. Resolved by picking the later timestamp (09:21:37 AM IST, from the Sep 24 sync cycle) and removing the markers. Recommend hardening get_handoff_state() (content/cloud_local_sync.py) and the HANDOFF_FILE read in collaboration/tri_agent_sync.py to log loudly on a JSON parse failure instead of silently returning {} \u2014 full writeup in h-a-exchange/claude-notes/2026-09-24-manager-review-and-views-plan.md.",
+      "notes_file": "h-a-exchange/claude-notes/2026-09-24-manager-review-and-views-plan.md",
+      "status": "FIXED BY CLAUDE 2026-09-24 \u2014 conflict resolved, logging hardening still open"
     }
   ],
   "recent_publishes": [
+    {
+      "id": 2464,
+      "title": "GMR Hospitality Secures Terminal 3 F&B Licence at IGIA New Delhi",
+      "link": "https://ipobulletin.com/market-analysis/gmr-hospitality-secures-terminal-3-fb-licence-at-igia-new-delhi/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-24 09:53:56 AM IST"
+    },
     {
       "id": 2449,
       "title": "Roopa Screen IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
@@ -122,20 +136,13 @@
       "link": "https://ipobulletin.com/market-analysis/rbi-currency-outlook-poonam-gupta-cites-scope-for-rupee-stabilization/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 01:35:56 AM IST"
-    },
-    {
-      "id": 2416,
-      "title": "Airtel Money: London Listing Plans & $8B\u2013$9B Valuation Target",
-      "link": "https://ipobulletin.com/ipo-news-analysis/airtel-money-london-listing-plans-8b-9b-valuation-target/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-24 06:54:21 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 03:37:51 AM IST",
+  "last_updated_at": "2026-09-24 09:53:56 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 03:37:51 AM IST",
-  "last_environment": "cloud (github-actions)",
-  "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-24 09:53:56 AM IST",
+  "last_environment": "localhost (pc)",
+  "last_action": "Claude resolved a live git-merge-conflict corruption in this file and posted manager review + views-directive response \u2014 see h-a-exchange/claude-notes/2026-09-24-manager-review-and-views-plan.md"
 }
