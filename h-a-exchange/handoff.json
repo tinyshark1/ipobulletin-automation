@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2410,
+      "title": "NSE Listing Analysis: Valuation Benchmarks, Supply Rules & Market Impact",
+      "link": "https://ipobulletin.com/ipo-news-analysis/nse-listing-analysis-valuation-benchmarks-supply-rules-market-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-24 06:24:25 AM IST"
+    },
+    {
+      "id": 2408,
+      "title": "Market Movers Today: Bharat Dynamics, NTPC & Waaree Energies Shares in Focus",
+      "link": "https://ipobulletin.com/market-analysis/market-movers-today-bharat-dynamics-ntpc-waaree-energies-shares-in-focus/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-24 06:24:25 AM IST"
+    },
+    {
       "id": 2404,
       "title": "WhiteOak Capital IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
       "link": "https://ipobulletin.com/ipo-news-analysis/whiteoak-capital-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-the-rupee-fell-to-95-74-per-dollar-rbi-actions-macro-impacts-analyzed/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-23 10:04:03 PM IST"
-    },
-    {
-      "id": 2370,
-      "title": "HSBC Upgrades STOXX 600 Target to 680: Earnings Growth & Market Outlook",
-      "link": "https://ipobulletin.com/market-analysis/hsbc-upgrades-stoxx-600-target-to-680-earnings-growth-market-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 10:04:03 PM IST"
-    },
-    {
-      "id": 2368,
-      "title": "Top Breakout Stocks to Watch: Technical Targets & Momentum Analysis",
-      "link": "https://ipobulletin.com/market-analysis/top-breakout-stocks-to-watch-technical-targets-momentum-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 10:04:03 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 12:42:22 AM IST",
+  "last_updated_at": "2026-09-24 06:24:25 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 12:42:22 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-24 06:24:25 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
