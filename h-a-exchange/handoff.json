@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2615,
+      "title": "Why PB Fintech Shares Crashed 34%: IRDAI Fee Caps & Long-Term Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-pb-fintech-shares-crashed-34-irdai-fee-caps-long-term-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 10:37:49 AM IST"
+    },
+    {
+      "id": 2612,
+      "title": "German Green Steel IPO: Valuation Analysis, Peer Benchmarks & GMP Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/german-green-steel-ipo-valuation-analysis-peer-benchmarks-gmp-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 10:37:49 AM IST"
+    },
+    {
       "id": 2607,
       "title": "Varmora Granito IPO: Valuation, Day 3 Subscription & Grey Market Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/varmora-granito-ipo-valuation-day-3-subscription-grey-market-signals/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/rentomojo-ipo-legal-advisers-mobilize-for-%e2%82%b91255-cr-public-issue-debut/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 07:38:04 AM IST"
-    },
-    {
-      "id": 2533,
-      "title": "Why McDonald\u2019s Shares Are Falling: $8.5B Modernization Plan & Traffic Pressures",
-      "link": "https://ipobulletin.com/market-analysis/why-mcdonalds-shares-are-falling-8-5b-modernization-plan-traffic-pressures/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 07:04:56 AM IST"
-    },
-    {
-      "id": 2531,
-      "title": "Why Yen Is Sliding Toward 160: Intervention Risks & Market Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-yen-is-sliding-toward-160-intervention-risks-market-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 07:04:56 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 10:03:54 AM IST",
+  "last_updated_at": "2026-09-24 10:37:49 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 10:03:54 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 10:37:49 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
