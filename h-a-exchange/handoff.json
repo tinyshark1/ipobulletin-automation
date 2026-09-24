@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2444,
+      "title": "National Stock Exchange Debuts: Valuation Multiples & Listing Analysis",
+      "link": "https://ipobulletin.com/listing-day-reviews/national-stock-exchange-debuts-valuation-multiples-listing-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 03:03:56 AM IST"
+    },
+    {
+      "id": 2442,
+      "title": "S.D. International IPO: Valuation Analysis & Draft Papers Breakdown",
+      "link": "https://ipobulletin.com/ipo-news-analysis/s-d-international-ipo-valuation-analysis-draft-papers-breakdown/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 03:03:56 AM IST"
+    },
+    {
       "id": 2439,
       "title": "Why Gold Prices Are Falling: Fed Rate Hike Fears & Market Impact",
       "link": "https://ipobulletin.com/market-analysis/why-gold-prices-are-falling-fed-rate-hike-fears-market-impact/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/nse-listing-analysis-valuation-benchmarks-supply-rules-market-impact/",
       "environment": "localhost (pc)",
       "time": "2026-09-24 06:24:25 AM IST"
-    },
-    {
-      "id": 2408,
-      "title": "Market Movers Today: Bharat Dynamics, NTPC & Waaree Energies Shares in Focus",
-      "link": "https://ipobulletin.com/market-analysis/market-movers-today-bharat-dynamics-ntpc-waaree-energies-shares-in-focus/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-24 06:24:25 AM IST"
-    },
-    {
-      "id": 2404,
-      "title": "WhiteOak Capital IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/whiteoak-capital-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 12:42:22 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 02:37:01 AM IST",
+  "last_updated_at": "2026-09-24 03:03:56 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 02:37:01 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 03:03:56 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
