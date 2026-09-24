@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2583,
+      "title": "Why NTPC Green Energy Shares Are Surging: Fifth Straight Gain & Outlook",
+      "link": "https://ipobulletin.com/market-analysis/why-ntpc-green-energy-shares-are-surging-fifth-straight-gain-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 09:04:34 AM IST"
+    },
+    {
+      "id": 2580,
+      "title": "Why Insurance Shares Are Falling: IRDAI Overhaul & Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-insurance-shares-are-falling-irdai-overhaul-financial-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 09:04:34 AM IST"
+    },
+    {
       "id": 2573,
       "title": "Reliance Industries Debt Fundraise: \u20b910,000 Cr 10-Year Bond Issuance Analysis",
       "link": "https://ipobulletin.com/market-analysis/reliance-industries-debt-fundraise-%e2%82%b910000-cr-10-year-bond-issuance-analysis/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/green-asia-impex-ipo-price-band-%e2%82%b985-%e2%82%b990-issue-size-what-investors-must-watch/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 06:04:50 AM IST"
-    },
-    {
-      "id": 2495,
-      "title": "Global Market Volatility: Yuan Dips As Fed Rate Hike Bets Lift Dollar",
-      "link": "https://ipobulletin.com/market-analysis/global-market-volatility-yuan-dips-as-fed-rate-hike-bets-lift-dollar/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 05:36:32 AM IST"
-    },
-    {
-      "id": 2484,
-      "title": "NSE Debuts at Quiet Premium: Listing Day Analysis & Valuation Multiple",
-      "link": "https://ipobulletin.com/listing-day-reviews/nse-debuts-at-quiet-premium-listing-day-analysis-valuation-multiple/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 05:03:41 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 08:38:57 AM IST",
+  "last_updated_at": "2026-09-24 09:04:34 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 08:38:57 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 09:04:34 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
