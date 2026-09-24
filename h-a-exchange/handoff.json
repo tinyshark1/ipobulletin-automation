@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2433,
+      "title": "SEBI Strategy Shift: Margin Rationalisation & Derivatives Market Reforms",
+      "link": "https://ipobulletin.com/market-analysis/sebi-strategy-shift-margin-rationalisation-derivatives-market-reforms/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-24 07:54:05 AM IST"
+    },
+    {
+      "id": 2431,
+      "title": "Why These 12 Midcap Stocks Are Surging: Technical Triggers & Market Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-these-12-midcap-stocks-are-surging-technical-triggers-market-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-24 07:54:05 AM IST"
+    },
+    {
       "id": 2428,
       "title": "Can Moneyview IPO: Valuation Analysis & Key Asset Quality Risks",
       "link": "https://ipobulletin.com/ipo-news-analysis/can-moneyview-ipo-valuation-analysis-key-asset-quality-risks/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/roopa-screen-ipo-price-band-%e2%82%b960-%e2%82%b964-issue-size-valuation-analysis/",
       "environment": "localhost (pc)",
       "time": "2026-09-24 05:24:29 AM IST"
-    },
-    {
-      "id": 2395,
-      "title": "Omara Ventures IPO: Valuation Analysis, Peer Benchmarks & Issue Size",
-      "link": "https://ipobulletin.com/ipo-news-analysis/omara-ventures-ipo-valuation-analysis-peer-benchmarks-issue-size/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-24 05:24:29 AM IST"
-    },
-    {
-      "id": 2392,
-      "title": "Peshwa Wheat IPO: Valuation Analysis, Peer Benchmarks & What GMP Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/peshwa-wheat-ipo-valuation-analysis-peer-benchmarks-what-gmp-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-23 11:33:22 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 02:03:36 AM IST",
+  "last_updated_at": "2026-09-24 07:54:05 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 02:03:36 AM IST",
-  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-24 07:54:05 AM IST",
+  "last_environment": "localhost (pc)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
