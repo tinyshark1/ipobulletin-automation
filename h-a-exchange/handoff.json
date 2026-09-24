@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2627,
+      "title": "NSE Lists on BSE: Historic Market Debut & The Evolution of Indian Bourses",
+      "link": "https://ipobulletin.com/market-analysis/nse-lists-on-bse-historic-market-debut-the-evolution-of-indian-bourses/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 11:04:40 AM IST"
+    },
+    {
+      "id": 2624,
+      "title": "Shivchem Agro IPO: Valuation Analysis, Peer Benchmarks & GMP Sentiment",
+      "link": "https://ipobulletin.com/ipo-news-analysis/shivchem-agro-ipo-valuation-analysis-peer-benchmarks-gmp-sentiment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 11:04:40 AM IST"
+    },
+    {
+      "id": 2622,
+      "title": "Omara Ventures India IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/omara-ventures-india-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 11:04:40 AM IST"
+    },
+    {
       "id": 2615,
       "title": "Why PB Fintech Shares Crashed 34%: IRDAI Fee Caps & Long-Term Impact",
       "link": "https://ipobulletin.com/market-analysis/why-pb-fintech-shares-crashed-34-irdai-fee-caps-long-term-impact/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/assetgro-fintech-ipo-%e2%82%b92000-%e2%82%b92500-cr-draft-papers-filed-with-sebi/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 08:04:37 AM IST"
-    },
-    {
-      "id": 2549,
-      "title": "National Stock Exchange IPO: Valuation Benchmarks, Peer Multiples & Listing Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/national-stock-exchange-ipo-valuation-benchmarks-peer-multiples-listing-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 07:38:04 AM IST"
-    },
-    {
-      "id": 2547,
-      "title": "Investment Research: Decoding the 'Hold' Rating & What It Means for Portfolios",
-      "link": "https://ipobulletin.com/market-analysis/investment-research-decoding-the-hold-rating-what-it-means-for-portfolios/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 07:38:04 AM IST"
-    },
-    {
-      "id": 2545,
-      "title": "Rentomojo IPO: Legal Advisers Mobilize for \u20b91,255 Cr Public Issue Debut",
-      "link": "https://ipobulletin.com/ipo-news-analysis/rentomojo-ipo-legal-advisers-mobilize-for-%e2%82%b91255-cr-public-issue-debut/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 07:38:04 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 10:37:49 AM IST",
+  "last_updated_at": "2026-09-24 11:04:40 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 10:37:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 11:04:40 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
