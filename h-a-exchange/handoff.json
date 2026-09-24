@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2549,
+      "title": "National Stock Exchange IPO: Valuation Benchmarks, Peer Multiples & Listing Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/national-stock-exchange-ipo-valuation-benchmarks-peer-multiples-listing-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 07:38:04 AM IST"
+    },
+    {
+      "id": 2547,
+      "title": "Investment Research: Decoding the 'Hold' Rating & What It Means for Portfolios",
+      "link": "https://ipobulletin.com/market-analysis/investment-research-decoding-the-hold-rating-what-it-means-for-portfolios/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 07:38:04 AM IST"
+    },
+    {
+      "id": 2545,
+      "title": "Rentomojo IPO: Legal Advisers Mobilize for \u20b91,255 Cr Public Issue Debut",
+      "link": "https://ipobulletin.com/ipo-news-analysis/rentomojo-ipo-legal-advisers-mobilize-for-%e2%82%b91255-cr-public-issue-debut/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 07:38:04 AM IST"
+    },
+    {
       "id": 2533,
       "title": "Why McDonald\u2019s Shares Are Falling: $8.5B Modernization Plan & Traffic Pressures",
       "link": "https://ipobulletin.com/market-analysis/why-mcdonalds-shares-are-falling-8-5b-modernization-plan-traffic-pressures/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/power-grid-acquisition-barmer-hvdc-project-win-bolsters-balance-sheet/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 04:03:56 AM IST"
-    },
-    {
-      "id": 2457,
-      "title": "Why Winsome Yarns Shares Are Falling: June Quarter Loss Triggers Selloff",
-      "link": "https://ipobulletin.com/market-analysis/why-winsome-yarns-shares-are-falling-june-quarter-loss-triggers-selloff/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 04:03:56 AM IST"
-    },
-    {
-      "id": 2455,
-      "title": "Stock Alert: F&O Ban Lists, Dividend Milestones & Sector Triggers",
-      "link": "https://ipobulletin.com/market-analysis/stock-alert-fo-ban-lists-dividend-milestones-sector-triggers/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 04:03:56 AM IST"
-    },
-    {
-      "id": 2449,
-      "title": "Roopa Screen IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/roopa-screen-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 03:37:51 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 07:04:56 AM IST",
+  "last_updated_at": "2026-09-24 07:38:04 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 07:04:56 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 07:38:04 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
