@@ -33,6 +33,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 2696,
+      "title": "Why Tata Power Shares Are Falling: Boardroom Shifts & Valuation Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-tata-power-shares-are-falling-boardroom-shifts-valuation-impact/",
+      "environment": "localhost (on-demand)",
+      "time": "2026-09-24 10:57:53 PM IST"
+    },
+    {
       "id": 2464,
       "title": "GMR Hospitality Secures Terminal 3 F&B Licence at IGIA New Delhi",
       "link": "https://ipobulletin.com/market-analysis/gmr-hospitality-secures-terminal-3-fb-licence-at-igia-new-delhi/",
@@ -129,20 +136,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-the-indian-rupee-is-slipping-fed-hike-pressures-oil-dynamics/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 01:35:56 AM IST"
-    },
-    {
-      "id": 2418,
-      "title": "RBI Currency Outlook: Poonam Gupta Cites Scope for Rupee Stabilization",
-      "link": "https://ipobulletin.com/market-analysis/rbi-currency-outlook-poonam-gupta-cites-scope-for-rupee-stabilization/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 01:35:56 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 09:53:56 AM IST",
+  "last_updated_at": "2026-09-24 10:57:53 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-24 09:53:56 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on localhost (on-demand) at 2026-09-24 10:57:53 PM IST",
+  "last_environment": "localhost (on-demand)",
   "last_action": "Claude resolved a live git-merge-conflict corruption in this file and posted manager review + views-directive response \u2014 see h-a-exchange/claude-notes/2026-09-24-manager-review-and-views-plan.md"
 }
