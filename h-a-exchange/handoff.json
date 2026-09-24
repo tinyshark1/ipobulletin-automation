@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2533,
+      "title": "Why McDonald\u2019s Shares Are Falling: $8.5B Modernization Plan & Traffic Pressures",
+      "link": "https://ipobulletin.com/market-analysis/why-mcdonalds-shares-are-falling-8-5b-modernization-plan-traffic-pressures/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 07:04:56 AM IST"
+    },
+    {
+      "id": 2531,
+      "title": "Why Yen Is Sliding Toward 160: Intervention Risks & Market Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-yen-is-sliding-toward-160-intervention-risks-market-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 07:04:56 AM IST"
+    },
+    {
+      "id": 2529,
+      "title": "Why Sensex Is Falling Today: Crude Above $100 & Yield Triggers",
+      "link": "https://ipobulletin.com/market-analysis/why-sensex-is-falling-today-crude-above-100-yield-triggers/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 07:04:56 AM IST"
+    },
+    {
       "id": 2516,
       "title": "Hero Motors Shares Surge 19%: Why the Post-Listing Rally is Defying Weak Markets",
       "link": "https://ipobulletin.com/listing-day-reviews/hero-motors-shares-surge-19-why-the-post-listing-rally-is-defying-weak-markets/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/roopa-screen-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 03:37:51 AM IST"
-    },
-    {
-      "id": 2447,
-      "title": "Sonaselection India Debuts at \u20b9141.57 Cr Issue Size: Listing Day Analysis",
-      "link": "https://ipobulletin.com/listing-day-reviews/sonaselection-india-debuts-at-%e2%82%b9141-57-cr-issue-size-listing-day-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 03:37:51 AM IST"
-    },
-    {
-      "id": 2444,
-      "title": "National Stock Exchange Debuts: Valuation Multiples & Listing Analysis",
-      "link": "https://ipobulletin.com/listing-day-reviews/national-stock-exchange-debuts-valuation-multiples-listing-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 03:03:56 AM IST"
-    },
-    {
-      "id": 2442,
-      "title": "S.D. International IPO: Valuation Analysis & Draft Papers Breakdown",
-      "link": "https://ipobulletin.com/ipo-news-analysis/s-d-international-ipo-valuation-analysis-draft-papers-breakdown/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 03:03:56 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 06:41:58 AM IST",
+  "last_updated_at": "2026-09-24 07:04:56 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 06:41:58 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 07:04:56 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
