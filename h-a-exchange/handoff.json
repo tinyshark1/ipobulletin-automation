@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2702,
+      "title": "Why Indian Equities Are Falling: US Treasury Yields & Global Selloff",
+      "link": "https://ipobulletin.com/market-analysis/why-indian-equities-are-falling-us-treasury-yields-global-selloff/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 05:35:58 PM IST"
+    },
+    {
+      "id": 2700,
+      "title": "Orient Cables IPO: Price Band \u20b9258\u2013\u20b9272, Anchor Allocation & \u20b9552Cr Issue Details",
+      "link": "https://ipobulletin.com/ipo-news-analysis/orient-cables-ipo-price-band-%e2%82%b9258-%e2%82%b9272-anchor-allocation-%e2%82%b9552cr-issue-details/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 05:35:58 PM IST"
+    },
+    {
+      "id": 2698,
+      "title": "AceVector IPO: Price Band \u20b930\u2013\u20b932, Value Fashion Pivot & Key Risks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/acevector-ipo-price-band-%e2%82%b930-%e2%82%b932-value-fashion-pivot-key-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 05:35:58 PM IST"
+    },
+    {
       "id": 2691,
       "title": "SEBI Overhauls PMS Regulations: New Framework Boosts FPI Access and Settlement Rules",
       "link": "https://ipobulletin.com/market-analysis/sebi-overhauls-pms-regulations-new-framework-boosts-fpi-access-and-settlement-rules/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-japan-shares-are-surging-ai-rally-weaker-yen-trigger-tech-surge/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 09:37:51 AM IST"
-    },
-    {
-      "id": 2596,
-      "title": "Paramount Syntex IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/gmp-updates/paramount-syntex-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 09:37:51 AM IST"
-    },
-    {
-      "id": 2594,
-      "title": "Why Nifty 50 and Sensex Are Falling: Crude Over $102 & Sector Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-and-sensex-are-falling-crude-over-102-sector-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 09:37:51 AM IST"
-    },
-    {
-      "id": 2583,
-      "title": "Why NTPC Green Energy Shares Are Surging: Fifth Straight Gain & Outlook",
-      "link": "https://ipobulletin.com/market-analysis/why-ntpc-green-energy-shares-are-surging-fifth-straight-gain-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 09:04:34 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 05:04:53 PM IST",
+  "last_updated_at": "2026-09-24 05:35:58 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 05:04:53 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 05:35:58 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
