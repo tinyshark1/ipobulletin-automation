@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 2504,
+      "title": "Green Asia Impex IPO: Price Band \u20b985\u2013\u20b990, Issue Size & What Investors Must Watch",
+      "link": "https://ipobulletin.com/ipo-news-analysis/green-asia-impex-ipo-price-band-%e2%82%b985-%e2%82%b990-issue-size-what-investors-must-watch/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-24 06:04:50 AM IST"
+    },
+    {
       "id": 2495,
       "title": "Global Market Volatility: Yuan Dips As Fed Rate Hike Bets Lift Dollar",
       "link": "https://ipobulletin.com/market-analysis/global-market-volatility-yuan-dips-as-fed-rate-hike-bets-lift-dollar/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-crude-oil-prices-are-falling-iran-diplomacy-trigger-market-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 02:37:01 AM IST"
-    },
-    {
-      "id": 2435,
-      "title": "Why the US Dollar Is Surging: Hot PMI Data and Long-Term Inflation Impacts",
-      "link": "https://ipobulletin.com/market-analysis/why-the-us-dollar-is-surging-hot-pmi-data-and-long-term-inflation-impacts/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 02:37:01 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 05:36:32 AM IST",
+  "last_updated_at": "2026-09-24 06:04:50 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 05:36:32 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 06:04:50 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
