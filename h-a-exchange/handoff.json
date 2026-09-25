@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2766,
+      "title": "Why Ola Shares Are Falling: Rights Issue Trigger & Long-Term Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-ola-shares-are-falling-rights-issue-trigger-long-term-financial-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 04:39:03 AM IST"
+    },
+    {
+      "id": 2764,
+      "title": "Why ESDS Software Shares Are Falling: Q1 Margin Pressures & Valuation Check",
+      "link": "https://ipobulletin.com/market-analysis/why-esds-software-shares-are-falling-q1-margin-pressures-valuation-check/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 04:39:03 AM IST"
+    },
+    {
+      "id": 2762,
+      "title": "OpenAI GPT-6 Cyber: Strategic Architecture, Security Breakthroughs & Impact",
+      "link": "https://ipobulletin.com/market-analysis/openai-gpt-6-cyber-strategic-architecture-security-breakthroughs-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 04:39:03 AM IST"
+    },
+    {
       "id": 2758,
       "title": "Welspun Corp Expansion: USD 412.5M Order Win & Financial Impact Analysis",
       "link": "https://ipobulletin.com/market-analysis/welspun-corp-expansion-usd-412-5m-order-win-financial-impact-analysis/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/expert-opinions/top-stocks-to-buy-gail-texmaco-hbl-engineering-strategies/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 11:35:39 PM IST"
-    },
-    {
-      "id": 2727,
-      "title": "GIFT Nifty Correction: Why a 150-Point Gap-Down Threatens Indian Equities",
-      "link": "https://ipobulletin.com/market-analysis/gift-nifty-correction-why-a-150-point-gap-down-threatens-indian-equities/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 11:35:39 PM IST"
-    },
-    {
-      "id": 2724,
-      "title": "Pind Hospitality IPO: Business Model Analysis, Sector Peers & Grey Market Discovery",
-      "link": "https://ipobulletin.com/ipo-news-analysis/pind-hospitality-ipo-business-model-analysis-sector-peers-grey-market-discovery/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 11:04:14 PM IST"
-    },
-    {
-      "id": 2722,
-      "title": "Minda Corporation: Strategic Asset Divestment and What It Signals for Investors",
-      "link": "https://ipobulletin.com/market-analysis/minda-corporation-strategic-asset-divestment-and-what-it-signals-for-investors/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 09:03:52 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-25 04:04:09 AM IST",
+  "last_updated_at": "2026-09-25 04:39:03 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 04:04:09 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 04:39:03 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
