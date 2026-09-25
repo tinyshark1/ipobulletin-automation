@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2851,
+      "title": "Why Engineers India Shares Are Surging: 52-Week High Trigger & Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-engineers-india-shares-are-surging-52-week-high-trigger-financial-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 02:06:13 PM IST"
+    },
+    {
+      "id": 2849,
+      "title": "US Equities Market Surge: AI Enthusiasm Offsets Rising Yields & Oil Pressure",
+      "link": "https://ipobulletin.com/market-analysis/us-equities-market-surge-ai-enthusiasm-offsets-rising-yields-oil-pressure/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 02:06:13 PM IST"
+    },
+    {
       "id": 2847,
       "title": "Why PVR Inox Shares Are Falling: 5-Screen Kochi Launch & Kickback Probe",
       "link": "https://ipobulletin.com/market-analysis/why-pvr-inox-shares-are-falling-5-screen-kochi-launch-kickback-probe/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/himalayan-solar-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-25 10:37:53 AM IST"
-    },
-    {
-      "id": 2817,
-      "title": "Macquarie: $500B Flywheel Sparks Capital Market Stocks Growth and Top Picks",
-      "link": "https://ipobulletin.com/market-analysis/macquarie-500b-flywheel-sparks-capital-market-stocks-growth-and-top-picks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 10:04:07 AM IST"
-    },
-    {
-      "id": 2815,
-      "title": "German Green Steel IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/german-green-steel-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 10:04:07 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-25 01:38:59 PM IST",
+  "last_updated_at": "2026-09-25 02:06:13 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 01:38:59 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 02:06:13 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
