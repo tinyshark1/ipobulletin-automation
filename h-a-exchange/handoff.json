@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2908,
+      "title": "A-One Steels IPO: Valuation Analysis, Sector Peer Benchmarks & Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/a-one-steels-ipo-valuation-analysis-sector-peer-benchmarks-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 11:34:12 PM IST"
+    },
+    {
+      "id": 2906,
+      "title": "SEBI PMS PRIM Route: New \u20b925 Lakh Framework Redraws Wealth Management",
+      "link": "https://ipobulletin.com/market-analysis/sebi-pms-prim-route-new-%e2%82%b925-lakh-framework-redraws-wealth-management/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 11:34:12 PM IST"
+    },
+    {
       "id": 2904,
       "title": "Why Sensex & Nifty Are Falling: Crude Above $100 & High Yields Drive Selloff",
       "link": "https://ipobulletin.com/market-analysis/why-sensex-nifty-are-falling-crude-above-100-high-yields-drive-selloff/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/acevector-ipo-subscribed-23-day-1-demand-breakdown-valuation-analysis/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-25 05:03:36 PM IST"
-    },
-    {
-      "id": 2876,
-      "title": "Kian-M Export IPO: DRHP Filing, Capital Structure & Growth Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/kian-m-export-ipo-drhp-filing-capital-structure-growth-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 05:03:36 PM IST"
-    },
-    {
-      "id": 2874,
-      "title": "JSW One Platforms IPO: Valuation Analysis, Peer Benchmarks & \u20b93,054Cr Issue",
-      "link": "https://ipobulletin.com/ipo-news-analysis/jsw-one-platforms-ipo-valuation-analysis-peer-benchmarks-%e2%82%b93054cr-issue/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 05:03:36 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-25 10:03:25 PM IST",
+  "last_updated_at": "2026-09-25 11:34:12 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 10:03:25 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 11:34:12 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
