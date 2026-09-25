@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2806,
+      "title": "Vascon Engineers: Qualcomm India Order Win Lifts Stock \u2014 What Investors Must Know",
+      "link": "https://ipobulletin.com/market-analysis/vascon-engineers-qualcomm-india-order-win-lifts-stock-what-investors-must-know/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 08:39:31 AM IST"
+    },
+    {
+      "id": 2803,
+      "title": "NSE Debuts at Modest 0.8% Premium: Listing Analysis & Brokerage Targets",
+      "link": "https://ipobulletin.com/listing-day-reviews/nse-debuts-at-modest-0-8-premium-listing-analysis-brokerage-targets/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 08:39:31 AM IST"
+    },
+    {
       "id": 2799,
       "title": "Axiom Gas Engineering SME Debuts: Listing Day Analysis & Post-Listing Outlook",
       "link": "https://ipobulletin.com/listing-day-reviews/axiom-gas-engineering-sme-debuts-listing-day-analysis-post-listing-outlook/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/openai-gpt-6-cyber-strategic-architecture-security-breakthroughs-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-25 04:39:03 AM IST"
-    },
-    {
-      "id": 2758,
-      "title": "Welspun Corp Expansion: USD 412.5M Order Win & Financial Impact Analysis",
-      "link": "https://ipobulletin.com/market-analysis/welspun-corp-expansion-usd-412-5m-order-win-financial-impact-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 04:04:09 AM IST"
-    },
-    {
-      "id": 2756,
-      "title": "Augmont Enterprises IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/augmont-enterprises-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 04:04:09 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-25 08:06:21 AM IST",
+  "last_updated_at": "2026-09-25 08:39:31 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 08:06:21 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 08:39:31 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
