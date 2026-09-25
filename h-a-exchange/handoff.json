@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2858,
+      "title": "US Stocks Surge on AI Enthusiasm: Wall Street Macro Cues & Impact on Nifty",
+      "link": "https://ipobulletin.com/market-analysis/us-stocks-surge-on-ai-enthusiasm-wall-street-macro-cues-impact-on-nifty/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 02:40:18 PM IST"
+    },
+    {
+      "id": 2855,
+      "title": "Why Indian Equities Are Falling: Seven-Week Slide & FPI Outflows",
+      "link": "https://ipobulletin.com/market-analysis/why-indian-equities-are-falling-seven-week-slide-fpi-outflows/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 02:40:18 PM IST"
+    },
+    {
+      "id": 2853,
+      "title": "Anthropic IPO: Dual-Class Voting Structure, Nasdaq Plans & Valuation Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-dual-class-voting-structure-nasdaq-plans-valuation-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 02:40:18 PM IST"
+    },
+    {
       "id": 2851,
       "title": "Why Engineers India Shares Are Surging: 52-Week High Trigger & Financial Impact",
       "link": "https://ipobulletin.com/market-analysis/why-engineers-india-shares-are-surging-52-week-high-trigger-financial-impact/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/paramount-syntex-ipo-price-band-%e2%82%b9119-%e2%82%b9127-issue-size-valuation-analysis/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-25 11:04:16 AM IST"
-    },
-    {
-      "id": 2824,
-      "title": "AceVector IPO: \u20b9420 Cr Issue, \u20b930\u201332 Price Band & Value Fashion Strategy",
-      "link": "https://ipobulletin.com/ipo-news-analysis/acevector-ipo-%e2%82%b9420-cr-issue-%e2%82%b930-32-price-band-value-fashion-strategy/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 11:04:16 AM IST"
-    },
-    {
-      "id": 2822,
-      "title": "Kalpataru Projects International: Strategic LMG Listing on Nasdaq Stockholm Boosts Global Footprint",
-      "link": "https://ipobulletin.com/market-analysis/kalpataru-projects-international-strategic-lmg-listing-on-nasdaq-stockholm-boosts-global-footprint/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 10:37:53 AM IST"
-    },
-    {
-      "id": 2819,
-      "title": "Himalayan Solar IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/himalayan-solar-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 10:37:53 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-25 02:06:13 PM IST",
+  "last_updated_at": "2026-09-25 02:40:18 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 02:06:13 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 02:40:18 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
