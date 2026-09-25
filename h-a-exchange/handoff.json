@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 2736,
+      "title": "AceVector IPO: \u20b9189 Cr Anchor Book, Valuation Benchmarks & Key Risks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/acevector-ipo-%e2%82%b9189-cr-anchor-book-valuation-benchmarks-key-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 12:42:36 AM IST"
+    },
+    {
       "id": 2734,
       "title": "SEBI Overhauls Accredited Investors Framework & Approves New Ad Code",
       "link": "https://ipobulletin.com/market-analysis/sebi-overhauls-accredited-investors-framework-approves-new-ad-code/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-price-band-%e2%82%b9290-%e2%82%b9305-debt-strategy-anchor-book/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 06:40:28 PM IST"
-    },
-    {
-      "id": 2702,
-      "title": "Why Indian Equities Are Falling: US Treasury Yields & Global Selloff",
-      "link": "https://ipobulletin.com/market-analysis/why-indian-equities-are-falling-us-treasury-yields-global-selloff/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 05:35:58 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-25 12:04:43 AM IST",
+  "last_updated_at": "2026-09-25 12:42:36 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 12:04:43 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 12:42:36 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
