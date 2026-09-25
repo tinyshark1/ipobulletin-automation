@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 2799,
+      "title": "Axiom Gas Engineering SME Debuts: Listing Day Analysis & Post-Listing Outlook",
+      "link": "https://ipobulletin.com/listing-day-reviews/axiom-gas-engineering-sme-debuts-listing-day-analysis-post-listing-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 08:06:21 AM IST"
+    },
+    {
+      "id": 2797,
+      "title": "ArMee Infotech IPO: Day 3 Demand Hits 1.5x as GMP Holds at 5%",
+      "link": "https://ipobulletin.com/ipo-news-analysis/armee-infotech-ipo-day-3-demand-hits-1-5x-as-gmp-holds-at-5/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 08:06:21 AM IST"
+    },
+    {
+      "id": 2795,
+      "title": "Runwal Enterprises IPO: \u20b9149 Cr Anchor Allotment & Valuation Analysis Ahead of Launch",
+      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-%e2%82%b9149-cr-anchor-allotment-valuation-analysis-ahead-of-launch/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 08:06:21 AM IST"
+    },
+    {
       "id": 2791,
       "title": "JSW One Platforms IPO: Filing \u20b93,054 Cr Issue, Valuation & Peer Benchmark",
       "link": "https://ipobulletin.com/ipo-news-analysis/jsw-one-platforms-ipo-filing-%e2%82%b93054-cr-issue-valuation-peer-benchmark/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/augmont-enterprises-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-25 04:04:09 AM IST"
-    },
-    {
-      "id": 2752,
-      "title": "Dove Soft IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/dove-soft-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 03:03:46 AM IST"
-    },
-    {
-      "id": 2750,
-      "title": "NSE Debuts at \u20b91,800 on BSE: Valuation Analysis & \u20b94.5 Trillion Market Cap Impact",
-      "link": "https://ipobulletin.com/listing-day-reviews/nse-debuts-at-%e2%82%b91800-on-bse-valuation-analysis-%e2%82%b94-5-trillion-market-cap-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 02:04:21 AM IST"
-    },
-    {
-      "id": 2747,
-      "title": "National Stock Exchange: Listing Day Analysis & Post-Debut Valuation Outlook",
-      "link": "https://ipobulletin.com/listing-day-reviews/national-stock-exchange-listing-day-analysis-post-debut-valuation-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 02:04:21 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-25 07:38:43 AM IST",
+  "last_updated_at": "2026-09-25 08:06:21 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 07:38:43 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 08:06:21 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
