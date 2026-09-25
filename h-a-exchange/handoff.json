@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2886,
+      "title": "AI Infrastructure Surge: Federal Reserve Warnings and Systemic Risks",
+      "link": "https://ipobulletin.com/market-analysis/ai-infrastructure-surge-federal-reserve-warnings-and-systemic-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 07:35:32 PM IST"
+    },
+    {
+      "id": 2884,
+      "title": "Runwal Enterprises IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 07:35:32 PM IST"
+    },
+    {
       "id": 2882,
       "title": "Data Center IPOs Face Scrutiny: Yotta & STT Shift Focus Amid Cost Pressures",
       "link": "https://ipobulletin.com/ipo-news-analysis/data-center-ipos-face-scrutiny-yotta-stt-shift-focus-amid-cost-pressures/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-dual-class-voting-structure-nasdaq-plans-valuation-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-25 02:40:18 PM IST"
-    },
-    {
-      "id": 2851,
-      "title": "Why Engineers India Shares Are Surging: 52-Week High Trigger & Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-engineers-india-shares-are-surging-52-week-high-trigger-financial-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 02:06:13 PM IST"
-    },
-    {
-      "id": 2849,
-      "title": "US Equities Market Surge: AI Enthusiasm Offsets Rising Yields & Oil Pressure",
-      "link": "https://ipobulletin.com/market-analysis/us-equities-market-surge-ai-enthusiasm-offsets-rising-yields-oil-pressure/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 02:06:13 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-25 06:40:08 PM IST",
+  "last_updated_at": "2026-09-25 07:35:32 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 06:40:08 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 07:35:32 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
