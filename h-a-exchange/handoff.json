@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2895,
+      "title": "US Federal Reserve Oversight Shift: How Asset Threshold Tweaks Impact Banks",
+      "link": "https://ipobulletin.com/market-analysis/us-federal-reserve-oversight-shift-how-asset-threshold-tweaks-impact-banks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 08:37:23 PM IST"
+    },
+    {
+      "id": 2893,
+      "title": "Anthropic IPO: 50.1% Co-Founder Control, Nasdaq Listing & Valuation Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-50-1-co-founder-control-nasdaq-listing-valuation-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 08:37:23 PM IST"
+    },
+    {
       "id": 2891,
       "title": "German Green Steel IPO: Subscription Analysis, Price Band \u20b9132\u2013\u20b9139 & GMP",
       "link": "https://ipobulletin.com/ipo-news-analysis/german-green-steel-ipo-subscription-analysis-price-band-%e2%82%b9132-%e2%82%b9139-gmp/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/cleanmax-enviro-stake-sale-what-augment-indias-%e2%82%b91063-cr-exit-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-25 04:04:09 PM IST"
-    },
-    {
-      "id": 2861,
-      "title": "Liqvd Digital IPO Ends 5.08x: Analyzing Retail vs HNI Subscription Demand",
-      "link": "https://ipobulletin.com/ipo-news-analysis/liqvd-digital-ipo-ends-5-08x-analyzing-retail-vs-hni-subscription-demand/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 03:37:00 PM IST"
-    },
-    {
-      "id": 2858,
-      "title": "US Stocks Surge on AI Enthusiasm: Wall Street Macro Cues & Impact on Nifty",
-      "link": "https://ipobulletin.com/market-analysis/us-stocks-surge-on-ai-enthusiasm-wall-street-macro-cues-impact-on-nifty/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 02:40:18 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-25 08:03:57 PM IST",
+  "last_updated_at": "2026-09-25 08:37:23 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 08:03:57 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 08:37:23 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
