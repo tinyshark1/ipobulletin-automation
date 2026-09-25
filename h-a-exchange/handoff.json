@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2734,
+      "title": "SEBI Overhauls Accredited Investors Framework & Approves New Ad Code",
+      "link": "https://ipobulletin.com/market-analysis/sebi-overhauls-accredited-investors-framework-approves-new-ad-code/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 12:04:43 AM IST"
+    },
+    {
+      "id": 2732,
+      "title": "Acme Universal Safezone 9 IPO: Valuation Analysis, Peer Benchmarks & GMP",
+      "link": "https://ipobulletin.com/ipo-news-analysis/acme-universal-safezone-9-ipo-valuation-analysis-peer-benchmarks-gmp/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 12:04:43 AM IST"
+    },
+    {
       "id": 2730,
       "title": "Top Stocks to Buy: GAIL, Texmaco & HBL Engineering Strategies",
       "link": "https://ipobulletin.com/expert-opinions/top-stocks-to-buy-gail-texmaco-hbl-engineering-strategies/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-indian-equities-are-falling-us-treasury-yields-global-selloff/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-24 05:35:58 PM IST"
-    },
-    {
-      "id": 2700,
-      "title": "Orient Cables IPO: Price Band \u20b9258\u2013\u20b9272, Anchor Allocation & \u20b9552Cr Issue Details",
-      "link": "https://ipobulletin.com/ipo-news-analysis/orient-cables-ipo-price-band-%e2%82%b9258-%e2%82%b9272-anchor-allocation-%e2%82%b9552cr-issue-details/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 05:35:58 PM IST"
-    },
-    {
-      "id": 2698,
-      "title": "AceVector IPO: Price Band \u20b930\u2013\u20b932, Value Fashion Pivot & Key Risks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/acevector-ipo-price-band-%e2%82%b930-%e2%82%b932-value-fashion-pivot-key-risks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-24 05:35:58 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-24 11:35:39 PM IST",
+  "last_updated_at": "2026-09-25 12:04:43 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-24 11:35:39 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 12:04:43 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
