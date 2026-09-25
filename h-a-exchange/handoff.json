@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 2809,
+      "title": "UK Consumer Confidence Surges to 2-Year High: Personal Finance Shift Impacts Markets",
+      "link": "https://ipobulletin.com/market-analysis/uk-consumer-confidence-surges-to-2-year-high-personal-finance-shift-impacts-markets/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-25 09:05:27 AM IST"
+    },
+    {
       "id": 2806,
       "title": "Vascon Engineers: Qualcomm India Order Win Lifts Stock \u2014 What Investors Must Know",
       "link": "https://ipobulletin.com/market-analysis/vascon-engineers-qualcomm-india-order-win-lifts-stock-what-investors-must-know/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-esds-software-shares-are-falling-q1-margin-pressures-valuation-check/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-25 04:39:03 AM IST"
-    },
-    {
-      "id": 2762,
-      "title": "OpenAI GPT-6 Cyber: Strategic Architecture, Security Breakthroughs & Impact",
-      "link": "https://ipobulletin.com/market-analysis/openai-gpt-6-cyber-strategic-architecture-security-breakthroughs-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 04:39:03 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-25 08:39:31 AM IST",
+  "last_updated_at": "2026-09-25 09:05:27 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 08:39:31 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 09:05:27 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
