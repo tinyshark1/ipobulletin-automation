@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 2910,
+      "title": "Indian Rupee Recovers 19 Paise to 95.80: Forex Dynamics & Dollar Pressures",
+      "link": "https://ipobulletin.com/market-analysis/indian-rupee-recovers-19-paise-to-95-80-forex-dynamics-dollar-pressures/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 12:04:16 AM IST"
+    },
+    {
       "id": 2908,
       "title": "A-One Steels IPO: Valuation Analysis, Sector Peer Benchmarks & Grey Market Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/a-one-steels-ipo-valuation-analysis-sector-peer-benchmarks-grey-market-signals/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/nse-self-listing-feasibility-chairman-injetis-stance-exchange-dynamics/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-25 05:40:07 PM IST"
-    },
-    {
-      "id": 2878,
-      "title": "AceVector IPO Subscribed 23%: Day-1 Demand Breakdown & Valuation Analysis",
-      "link": "https://ipobulletin.com/ipo-news-analysis/acevector-ipo-subscribed-23-day-1-demand-breakdown-valuation-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 05:03:36 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-25 11:34:12 PM IST",
+  "last_updated_at": "2026-09-26 12:04:16 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-25 11:34:12 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 12:04:16 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
