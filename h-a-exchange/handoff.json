@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 2920,
+      "title": "OFSS Shares Tumble 5%: Oracle\u2019s Force Majeure Notice Sparks AI Infrastructure Fears",
+      "link": "https://ipobulletin.com/market-analysis/ofss-shares-tumble-5-oracles-force-majeure-notice-sparks-ai-infrastructure-fears/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 02:36:50 AM IST"
+    },
+    {
       "id": 2918,
       "title": "Balrampur Chini Mills Strategy: BioE3 Grant Cuts R&D Costs, Lifts Outlook",
       "link": "https://ipobulletin.com/market-analysis/balrampur-chini-mills-strategy-bioe3-grant-cuts-rd-costs-lifts-outlook/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/german-green-steel-ipo-subscription-analysis-price-band-%e2%82%b9132-%e2%82%b9139-gmp/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-25 08:03:57 PM IST"
-    },
-    {
-      "id": 2889,
-      "title": "Moneyview IPO: Valuation Analysis, Sector Peer Benchmarks & GMP Trends",
-      "link": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-valuation-analysis-sector-peer-benchmarks-gmp-trends/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 08:03:57 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 02:04:03 AM IST",
+  "last_updated_at": "2026-09-26 02:36:50 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 02:04:03 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 02:36:50 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
