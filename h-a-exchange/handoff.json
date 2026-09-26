@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2976,
+      "title": "RBI Deputy Governor Poonam Gupta: Bond Market Resiliency and Equities",
+      "link": "https://ipobulletin.com/market-analysis/rbi-deputy-governor-poonam-gupta-bond-market-resiliency-and-equities/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 08:04:44 AM IST"
+    },
+    {
+      "id": 2974,
+      "title": "Vishal Nirmiti IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/vishal-nirmiti-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 08:04:44 AM IST"
+    },
+    {
       "id": 2972,
       "title": "SAIL Strategic MOU: Joint Coal Block Development and Capital Outlook",
       "link": "https://ipobulletin.com/market-analysis/sail-strategic-mou-joint-coal-block-development-and-capital-outlook/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-nifty-50-and-sensex-shares-rebounded-key-market-drivers-and-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 05:03:46 AM IST"
-    },
-    {
-      "id": 2938,
-      "title": "Forex Reserves Drop to $766B: RBI Data & Macroeconomic Impact Analysis",
-      "link": "https://ipobulletin.com/market-analysis/forex-reserves-drop-to-766b-rbi-data-macroeconomic-impact-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 05:03:46 AM IST"
-    },
-    {
-      "id": 2936,
-      "title": "Dudani Retail IPO: Price Band \u20b929, Issue Size \u20b911 Cr & Subscription Breakdown",
-      "link": "https://ipobulletin.com/ipo-news-analysis/dudani-retail-ipo-price-band-%e2%82%b929-issue-size-%e2%82%b911-cr-subscription-breakdown/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 04:37:08 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 07:35:27 AM IST",
+  "last_updated_at": "2026-09-26 08:04:44 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 07:35:27 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 08:04:44 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
