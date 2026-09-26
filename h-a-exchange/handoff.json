@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 3035,
+      "title": "Indian Rupee Rebounds: PSU Bank Dollar Sales & Crude Dynamics Impact",
+      "link": "https://ipobulletin.com/market-analysis/indian-rupee-rebounds-psu-bank-dollar-sales-crude-dynamics-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 03:03:26 PM IST"
+    },
+    {
       "id": 3033,
       "title": "Semiconductor Sector IPOs: $150B Valuations, Deal Pipelines & Outlook",
       "link": "https://ipobulletin.com/ipo-news-analysis/semiconductor-sector-ipos-150b-valuations-deal-pipelines-outlook/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/solidigm-ipo-valuation-analysis-sector-peer-benchmarks-what-to-expect/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 10:36:12 AM IST"
-    },
-    {
-      "id": 3001,
-      "title": "SRIT India IPO: Anchor Allocation, Valuation & Sector Peer Benchmarks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-anchor-allocation-valuation-sector-peer-benchmarks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 10:04:04 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 02:36:42 PM IST",
+  "last_updated_at": "2026-09-26 03:03:26 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 02:36:42 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 03:03:26 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
