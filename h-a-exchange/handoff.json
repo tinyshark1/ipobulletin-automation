@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 3011,
+      "title": "JSW One Platforms IPO: DRHP Valuation Analysis, B2B Growth & Issue Size",
+      "link": "https://ipobulletin.com/ipo-news-analysis/jsw-one-platforms-ipo-drhp-valuation-analysis-b2b-growth-issue-size/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 11:03:55 AM IST"
+    },
+    {
+      "id": 3009,
+      "title": "Why Prestige Group Dropped Its Rs 2,700 Cr IPO: Market Impact & Strategy",
+      "link": "https://ipobulletin.com/ipo-news-analysis/why-prestige-group-dropped-its-rs-2700-cr-ipo-market-impact-strategy/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 11:03:55 AM IST"
+    },
+    {
+      "id": 3007,
+      "title": "Runwal Enterprises IPO Subscribed 42% on Day 1: Anchor Book & Valuation",
+      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-subscribed-42-on-day-1-anchor-book-valuation/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 11:03:55 AM IST"
+    },
+    {
       "id": 3005,
       "title": "J Infratech IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/j-infratech-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/baanganga-gold-diamond-ipo-%e2%82%b9540-cr-fresh-issue-valuation-analysis/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 08:37:37 AM IST"
-    },
-    {
-      "id": 2979,
-      "title": "RCFL: \u20b9797 Cr L&T Order to Cut Energy Costs; What It Means for Profit Margins",
-      "link": "https://ipobulletin.com/market-analysis/rcfl-%e2%82%b9797-cr-l-what-it-means-for-profit-margins/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 08:37:37 AM IST"
-    },
-    {
-      "id": 2976,
-      "title": "RBI Deputy Governor Poonam Gupta: Bond Market Resiliency and Equities",
-      "link": "https://ipobulletin.com/market-analysis/rbi-deputy-governor-poonam-gupta-bond-market-resiliency-and-equities/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 08:04:44 AM IST"
-    },
-    {
-      "id": 2974,
-      "title": "Vishal Nirmiti IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/vishal-nirmiti-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 08:04:44 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 10:36:12 AM IST",
+  "last_updated_at": "2026-09-26 11:03:55 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 10:36:12 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 11:03:55 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
