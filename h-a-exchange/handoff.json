@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 3060,
+      "title": "Motilal Oswal Financial Services: Credit Upgrade Cuts Borrowing Costs",
+      "link": "https://ipobulletin.com/market-analysis/motilal-oswal-financial-services-credit-upgrade-cuts-borrowing-costs/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 08:03:47 PM IST"
+    },
+    {
+      "id": 3057,
+      "title": "Vishal Nirmiti IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/vishal-nirmiti-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 08:03:47 PM IST"
+    },
+    {
       "id": 3055,
       "title": "FII Capital Flows: Why Bernstein Warns Foreign Investors Will Remain Cautious",
       "link": "https://ipobulletin.com/market-analysis/fii-capital-flows-why-bernstein-warns-foreign-investors-will-remain-cautious/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/expert-opinions/sebi-pms-overhaul-%e2%82%b925-lakh-prim-route-new-rules-reshape-wealth-management/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 01:35:36 PM IST"
-    },
-    {
-      "id": 3022,
-      "title": "Nifty 50: Why the Index is Testing 23,000 Support and What Bulls Need for a Rebound",
-      "link": "https://ipobulletin.com/market-analysis/nifty-50-why-the-index-is-testing-23000-support-and-what-bulls-need-for-a-rebound/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 12:40:59 PM IST"
-    },
-    {
-      "id": 3019,
-      "title": "FPI Selling & Market Sentiment: What Underlying Portfolio Shifts Reveal",
-      "link": "https://ipobulletin.com/market-analysis/fpi-selling-market-sentiment-what-underlying-portfolio-shifts-reveal/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 12:40:59 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 07:03:29 PM IST",
+  "last_updated_at": "2026-09-26 08:03:47 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 07:03:29 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 08:03:47 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
