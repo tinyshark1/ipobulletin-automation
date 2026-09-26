@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2995,
+      "title": "Why Sensex Rebounded 315 Points: Value Buying, Key Drivers & Market Outlook",
+      "link": "https://ipobulletin.com/market-analysis/why-sensex-rebounded-315-points-value-buying-key-drivers-market-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 09:35:54 AM IST"
+    },
+    {
+      "id": 2992,
+      "title": "Why Smallcap Stocks Are Surging: 5-Day Winning Streaks Amid Volatility",
+      "link": "https://ipobulletin.com/market-analysis/why-smallcap-stocks-are-surging-5-day-winning-streaks-amid-volatility/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 09:35:54 AM IST"
+    },
+    {
       "id": 2990,
       "title": "Deon Energy IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/deon-energy-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/utkarsh-small-finance-bank-%e2%82%b9300-cr-ncd-allotment-balance-sheet-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 07:01:47 AM IST"
-    },
-    {
-      "id": 2957,
-      "title": "Wheels India QIP Allotment: Capital Expansion & Balance Sheet Impact",
-      "link": "https://ipobulletin.com/market-analysis/wheels-india-qip-allotment-capital-expansion-balance-sheet-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 07:01:47 AM IST"
-    },
-    {
-      "id": 2954,
-      "title": "Anmol Industries IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/anmol-industries-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 06:41:10 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 09:03:48 AM IST",
+  "last_updated_at": "2026-09-26 09:35:54 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 09:03:48 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 09:35:54 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
