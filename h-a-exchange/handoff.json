@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2950,
+      "title": "Wall Street Week Ahead: Macro Data Forces Repricing of U.S. Rate Path",
+      "link": "https://ipobulletin.com/market-analysis/wall-street-week-ahead-macro-data-forces-repricing-of-u-s-rate-path/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 06:04:30 AM IST"
+    },
+    {
+      "id": 2948,
+      "title": "Global Debt Strategies: How Innovative Sovereign Bond Programs Reshape Retail Liquidity",
+      "link": "https://ipobulletin.com/market-analysis/global-debt-strategies-how-innovative-sovereign-bond-programs-reshape-retail-liquidity/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 06:04:30 AM IST"
+    },
+    {
       "id": 2946,
       "title": "Omaxe Regulatory Action: SEBI MPS Norms Breach Triggers Market Restraint",
       "link": "https://ipobulletin.com/market-analysis/omaxe-regulatory-action-sebi-mps-norms-breach-triggers-market-restraint/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/balrampur-chini-mills-strategy-bioe3-grant-cuts-rd-costs-lifts-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 02:04:03 AM IST"
-    },
-    {
-      "id": 2916,
-      "title": "JSW One Platforms Files \u20b93,054 Cr IPO: Valuation Analysis & B2B Sector Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/jsw-one-platforms-files-%e2%82%b93054-cr-ipo-valuation-analysis-b2b-sector-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 02:04:03 AM IST"
-    },
-    {
-      "id": 2914,
-      "title": "Orient Cables IPO: Valuation Analysis, Sector Peer Benchmarks & Grey Market",
-      "link": "https://ipobulletin.com/ipo-news-analysis/orient-cables-ipo-valuation-analysis-sector-peer-benchmarks-grey-market/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 01:36:32 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 05:35:49 AM IST",
+  "last_updated_at": "2026-09-26 06:04:30 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 05:35:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 06:04:30 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
