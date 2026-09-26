@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2963,
+      "title": "Prestige Group Shelves \u20b92,700 Cr Hospitality IPO: Strategic Retraction & Market Impact",
+      "link": "https://ipobulletin.com/ipo-news-analysis/prestige-group-shelves-%e2%82%b92700-cr-hospitality-ipo-strategic-retraction-market-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 07:03:47 AM IST"
+    },
+    {
+      "id": 2961,
+      "title": "Solidigm IPO Valuation: SK Hynix Unit Eyes $150 Billion Listing Target",
+      "link": "https://ipobulletin.com/ipo-news-analysis/solidigm-ipo-valuation-sk-hynix-unit-eyes-150-billion-listing-target/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 07:03:47 AM IST"
+    },
+    {
       "id": 2959,
       "title": "Utkarsh Small Finance Bank: \u20b9300 Cr NCD Allotment & Balance Sheet Impact",
       "link": "https://ipobulletin.com/market-analysis/utkarsh-small-finance-bank-%e2%82%b9300-cr-ncd-allotment-balance-sheet-impact/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/armee-infotech-ipo-subscribed-2-62x-final-subscription-breakdown-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 04:17:43 AM IST"
-    },
-    {
-      "id": 2928,
-      "title": "Welspun Corp US Order: $412M HFIW Win Lifts Global Order Book to $4.7B",
-      "link": "https://ipobulletin.com/market-analysis/welspun-corp-us-order-412m-hfiw-win-lifts-global-order-book-to-4-7b/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 04:03:50 AM IST"
-    },
-    {
-      "id": 2926,
-      "title": "Runwal Enterprises IPO: Price Band \u20b9290\u2013\u20b9305, Anchor Book & Key Risks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-price-band-%e2%82%b9290-%e2%82%b9305-anchor-book-key-risks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 04:03:50 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 07:01:47 AM IST",
+  "last_updated_at": "2026-09-26 07:03:47 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 07:01:47 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 07:03:47 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
