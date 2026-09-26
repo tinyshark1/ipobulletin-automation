@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2928,
+      "title": "Welspun Corp US Order: $412M HFIW Win Lifts Global Order Book to $4.7B",
+      "link": "https://ipobulletin.com/market-analysis/welspun-corp-us-order-412m-hfiw-win-lifts-global-order-book-to-4-7b/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 04:03:50 AM IST"
+    },
+    {
+      "id": 2926,
+      "title": "Runwal Enterprises IPO: Price Band \u20b9290\u2013\u20b9305, Anchor Book & Key Risks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-price-band-%e2%82%b9290-%e2%82%b9305-anchor-book-key-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 04:03:50 AM IST"
+    },
+    {
       "id": 2924,
       "title": "SK Hynix Solidigm IPO: $150B Valuation Target & Memory Market Impact",
       "link": "https://ipobulletin.com/ipo-news-analysis/sk-hynix-solidigm-ipo-150b-valuation-target-memory-market-impact/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/anjali-labtech-ipo-valuation-analysis-sector-peer-benchmarks-what-to-watch/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-25 09:04:09 PM IST"
-    },
-    {
-      "id": 2897,
-      "title": "Liqvd Digital IPO 5.08x Subscription: Valuation & Grey Market Impact",
-      "link": "https://ipobulletin.com/ipo-news-analysis/liqvd-digital-ipo-5-08x-subscription-valuation-grey-market-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 09:04:09 PM IST"
-    },
-    {
-      "id": 2895,
-      "title": "US Federal Reserve Oversight Shift: How Asset Threshold Tweaks Impact Banks",
-      "link": "https://ipobulletin.com/market-analysis/us-federal-reserve-oversight-shift-how-asset-threshold-tweaks-impact-banks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 08:37:23 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 03:37:30 AM IST",
+  "last_updated_at": "2026-09-26 04:03:50 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 03:37:30 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 04:03:50 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
