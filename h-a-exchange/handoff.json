@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 3067,
+      "title": "Sai Urja IPO Review: Assessing SME Valuations and Grey Market Trends",
+      "link": "https://ipobulletin.com/ipo-news-analysis/sai-urja-ipo-review-assessing-sme-valuations-and-grey-market-trends/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 09:04:38 PM IST"
+    },
+    {
+      "id": 3065,
+      "title": "Acevector IPO: Valuation Analysis, Sector Peer Benchmarks & Grey Market",
+      "link": "https://ipobulletin.com/ipo-news-analysis/acevector-ipo-valuation-analysis-sector-peer-benchmarks-grey-market/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 09:04:38 PM IST"
+    },
+    {
       "id": 3063,
       "title": "Nifty 50 Market Analysis: Why Analysts Re-Evaluate 25,000 Target Amid Crude Shock",
       "link": "https://ipobulletin.com/market-analysis/nifty-50-market-analysis-why-analysts-re-evaluate-25000-target-amid-crude-shock/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/semiconductor-sector-ipos-150b-valuations-deal-pipelines-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 02:36:42 PM IST"
-    },
-    {
-      "id": 3031,
-      "title": "FX Multitech Debuts on BSE: Listing Day Analysis & Subscription Breakdown",
-      "link": "https://ipobulletin.com/listing-day-reviews/fx-multitech-debuts-on-bse-listing-day-analysis-subscription-breakdown/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 02:04:05 PM IST"
-    },
-    {
-      "id": 3028,
-      "title": "Robokidz Eduventures Debuts at Massive Premium: Listing Day Analysis",
-      "link": "https://ipobulletin.com/listing-day-reviews/robokidz-eduventures-debuts-at-massive-premium-listing-day-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 01:35:36 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 08:36:22 PM IST",
+  "last_updated_at": "2026-09-26 09:04:38 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 08:36:22 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 09:04:38 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
