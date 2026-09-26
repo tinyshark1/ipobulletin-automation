@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2946,
+      "title": "Omaxe Regulatory Action: SEBI MPS Norms Breach Triggers Market Restraint",
+      "link": "https://ipobulletin.com/market-analysis/omaxe-regulatory-action-sebi-mps-norms-breach-triggers-market-restraint/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 05:35:49 AM IST"
+    },
+    {
+      "id": 2944,
+      "title": "Why Microsoft Shares Are Surging: Copilot Overhaul & Long-Term Outlook",
+      "link": "https://ipobulletin.com/market-analysis/why-microsoft-shares-are-surging-copilot-overhaul-long-term-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 05:35:49 AM IST"
+    },
+    {
       "id": 2941,
       "title": "Why Nifty 50 and Sensex Shares Rebounded: Key Market Drivers and Outlook",
       "link": "https://ipobulletin.com/market-analysis/why-nifty-50-and-sensex-shares-rebounded-key-market-drivers-and-outlook/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/orient-cables-ipo-valuation-analysis-sector-peer-benchmarks-grey-market/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 01:36:32 AM IST"
-    },
-    {
-      "id": 2912,
-      "title": "Pind Hospitality IPO: Valuation Analysis & Sector Peer Benchmarks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/pind-hospitality-ipo-valuation-analysis-sector-peer-benchmarks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 01:36:32 AM IST"
-    },
-    {
-      "id": 2910,
-      "title": "Indian Rupee Recovers 19 Paise to 95.80: Forex Dynamics & Dollar Pressures",
-      "link": "https://ipobulletin.com/market-analysis/indian-rupee-recovers-19-paise-to-95-80-forex-dynamics-dollar-pressures/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 12:04:16 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 05:03:46 AM IST",
+  "last_updated_at": "2026-09-26 05:35:49 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 05:03:46 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 05:35:49 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
