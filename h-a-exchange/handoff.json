@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 3028,
+      "title": "Robokidz Eduventures Debuts at Massive Premium: Listing Day Analysis",
+      "link": "https://ipobulletin.com/listing-day-reviews/robokidz-eduventures-debuts-at-massive-premium-listing-day-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 01:35:36 PM IST"
+    },
+    {
+      "id": 3026,
+      "title": "SEBI PMS Overhaul: \u20b925 Lakh PRIM Route & New Rules Reshape Wealth Management",
+      "link": "https://ipobulletin.com/expert-opinions/sebi-pms-overhaul-%e2%82%b925-lakh-prim-route-new-rules-reshape-wealth-management/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 01:35:36 PM IST"
+    },
+    {
       "id": 3022,
       "title": "Nifty 50: Why the Index is Testing 23,000 Support and What Bulls Need for a Rebound",
       "link": "https://ipobulletin.com/market-analysis/nifty-50-why-the-index-is-testing-23000-support-and-what-bulls-need-for-a-rebound/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/anmol-industries-ipo-valuation-analysis-sector-peer-benchmarks-what-investors-must-watch/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 10:04:04 AM IST"
-    },
-    {
-      "id": 2995,
-      "title": "Why Sensex Rebounded 315 Points: Value Buying, Key Drivers & Market Outlook",
-      "link": "https://ipobulletin.com/market-analysis/why-sensex-rebounded-315-points-value-buying-key-drivers-market-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 09:35:54 AM IST"
-    },
-    {
-      "id": 2992,
-      "title": "Why Smallcap Stocks Are Surging: 5-Day Winning Streaks Amid Volatility",
-      "link": "https://ipobulletin.com/market-analysis/why-smallcap-stocks-are-surging-5-day-winning-streaks-amid-volatility/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 09:35:54 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 12:40:59 PM IST",
+  "last_updated_at": "2026-09-26 01:35:36 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 12:40:59 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 01:35:36 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
