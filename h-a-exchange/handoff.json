@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 2934,
+      "title": "Why Ola Electric Shares Are Falling: Rights Issue Plans & Brokerage Views",
+      "link": "https://ipobulletin.com/market-analysis/why-ola-electric-shares-are-falling-rights-issue-plans-brokerage-views/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 04:17:43 AM IST"
+    },
+    {
+      "id": 2931,
+      "title": "ArMee Infotech IPO Subscribed 2.62x: Final Subscription Breakdown & Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/armee-infotech-ipo-subscribed-2-62x-final-subscription-breakdown-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-26 04:17:43 AM IST"
+    },
+    {
       "id": 2928,
       "title": "Welspun Corp US Order: $412M HFIW Win Lifts Global Order Book to $4.7B",
       "link": "https://ipobulletin.com/market-analysis/welspun-corp-us-order-412m-hfiw-win-lifts-global-order-book-to-4-7b/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/why-sensex-nifty-are-falling-crude-above-100-high-yields-drive-selloff/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-25 10:03:25 PM IST"
-    },
-    {
-      "id": 2901,
-      "title": "NSE\u2019s D-Street Debut: Valuation Metrics & Global Exchange Benchmarks",
-      "link": "https://ipobulletin.com/market-analysis/nses-d-street-debut-valuation-metrics-global-exchange-benchmarks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 09:37:16 PM IST"
-    },
-    {
-      "id": 2899,
-      "title": "Anjali LabTech IPO: Valuation Analysis, Sector Peer Benchmarks & What to Watch",
-      "link": "https://ipobulletin.com/ipo-news-analysis/anjali-labtech-ipo-valuation-analysis-sector-peer-benchmarks-what-to-watch/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-25 09:04:09 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 04:03:50 AM IST",
+  "last_updated_at": "2026-09-26 04:17:43 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 04:03:50 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 04:17:43 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
