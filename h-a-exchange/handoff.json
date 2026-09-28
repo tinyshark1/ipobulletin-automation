@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 3158,
+      "title": "Upcoming IPO Rush: \u20b93,825 Crore Public Issues & Dalal Street Listing Watch",
+      "link": "https://ipobulletin.com/ipo-news-analysis/upcoming-ipo-rush-%e2%82%b93825-crore-public-issues-dalal-street-listing-watch/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 06:06:17 PM IST"
+    },
+    {
       "id": 3080,
       "title": "SRIT India IPO: Valuation Analysis, Sector Peer Benchmarks & GMP Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-gmp-signals/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/sk-hynix-solidigm-ipo-150b-valuation-target-nand-strategy-analysis/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 04:03:54 PM IST"
-    },
-    {
-      "id": 3038,
-      "title": "Vivekanand Cotspin Debuts Flat on BSE: Listing Day Analysis & Subscription Breakdown",
-      "link": "https://ipobulletin.com/listing-day-reviews/vivekanand-cotspin-debuts-flat-on-bse-listing-day-analysis-subscription-breakdown/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 03:37:36 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-26 11:04:12 PM IST",
+  "last_updated_at": "2026-09-28 06:06:17 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-26 11:04:12 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-28 06:06:17 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
