@@ -43,6 +43,9 @@ jobs:
           PUBLISH_STATUS: 'publish'
           MAX_POSTS_PER_RUN: '3'
           PYTHONUNBUFFERED: '1'
+          IPOB_API_KEY: ${{ secrets.IPOB_API_KEY }}
+          SCENE_IMAGES: 'on'
+          QUALITY_GATE: 'on'
         run: |
           python hermes/editorial_agent.py
           python run_pipeline.py
@@ -53,7 +56,7 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/published.db data/used_thumbnails.json collaboration/ h-a-exchange/ || true
+          git add data/published.db data/used_thumbnails.json data/scene_history.json data/quality_log.jsonl collaboration/ h-a-exchange/ || true
           git commit -m 'chore: update publication tracker and exchange state [skip ci]' || echo 'No new state changes to commit'
           git pull --rebase origin main || true
           git push origin main || echo 'Push skipped'
