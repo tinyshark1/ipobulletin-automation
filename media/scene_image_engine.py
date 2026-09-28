@@ -374,7 +374,13 @@ def _gemini_generate(prompt: str) -> Tuple[Optional[bytes], str]:
         from google.genai import types
     except Exception as e:
         return None, f"google-genai not installed ({e})"
-    client = genai.Client(api_key=key)
+    # AI Studio keys start with "AIza"; Vertex AI express-mode keys start with "AQ." and need vertexai=True.
+    use_vertex = key.startswith("AQ.") or os.getenv("GEMINI_USE_VERTEX", "").lower() in ("1", "on", "true", "yes")
+    try:
+        client = genai.Client(vertexai=True, api_key=key) if use_vertex else genai.Client(api_key=key)
+    except Exception as e:
+        return None, f"client init failed ({e})"
+    errors = []
     size = os.getenv("SCENE_IMAGE_SIZE", "1K")
     models = [m.strip() for m in os.getenv("GEMINI_IMAGE_MODELS", DEFAULT_MODELS).split(",") if m.strip()]
     last_err = ""
@@ -416,10 +422,11 @@ def _gemini_generate(prompt: str) -> Tuple[Optional[bytes], str]:
                 last_err = f"{model}: no image in response"
             except Exception as e:  # wrong config for this model/SDK, quota, network ...
                 last_err = f"{model}: {e}"
+                errors.append(last_err[:200])
                 msg = str(e).lower()
                 if "quota" in msg or "resource_exhausted" in msg or "429" in msg:
                     break  # try next model, don't hammer this one
-    return None, last_err
+    return None, " | ".join(errors[-3:]) or last_err
 
 
 # --------------------------------------------------------------------------------------
