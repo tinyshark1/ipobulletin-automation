@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 3200,
+      "title": "Shah Investor's Home IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/?p=3200",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 11:03:58 PM IST"
+    },
+    {
+      "id": 3198,
+      "title": "NCC \u20b91,076 Cr Water Project Win: Order Book Impact & Infrastructure Outlook",
+      "link": "https://ipobulletin.com/market-analysis/ncc-%e2%82%b91076-cr-water-project-win-order-book-impact-infrastructure-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 11:03:58 PM IST"
+    },
+    {
       "id": 3194,
       "title": "Instinct Raises $1B Funding: What This Massive Capital Influx Signals for AI",
       "link": "https://ipobulletin.com/market-analysis/instinct-raises-1b-funding-what-this-massive-capital-influx-signals-for-ai/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/september-28-trade-setup-nifty-key-levels-15-critical-market-catalysts/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-28 06:42:56 PM IST"
-    },
-    {
-      "id": 3158,
-      "title": "Upcoming IPO Rush: \u20b93,825 Crore Public Issues & Dalal Street Listing Watch",
-      "link": "https://ipobulletin.com/ipo-news-analysis/upcoming-ipo-rush-%e2%82%b93825-crore-public-issues-dalal-street-listing-watch/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-28 06:06:17 PM IST"
-    },
-    {
-      "id": 3080,
-      "title": "SRIT India IPO: Valuation Analysis, Sector Peer Benchmarks & GMP Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-gmp-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 11:04:12 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-28 10:04:58 PM IST",
+  "last_updated_at": "2026-09-28 11:03:58 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-28 10:04:58 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-28 11:03:58 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
