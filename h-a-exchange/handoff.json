@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 3183,
+      "title": "Small Caps Outperform Precious Metals: H1 FY27 Performance Breakdown",
+      "link": "https://ipobulletin.com/market-analysis/small-caps-outperform-precious-metals-h1-fy27-performance-breakdown/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 08:39:20 PM IST"
+    },
+    {
+      "id": 3181,
+      "title": "Tonbo Imaging IPO: Valuation Analysis, Peer Benchmarks & Issue Breakdown",
+      "link": "https://ipobulletin.com/ipo-news-analysis/tonbo-imaging-ipo-valuation-analysis-peer-benchmarks-issue-breakdown/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 08:39:20 PM IST"
+    },
+    {
+      "id": 3179,
+      "title": "Acme India Industries IPO: Price Band \u20b9186\u2013\u20b9196, Lot Size & Valuation",
+      "link": "https://ipobulletin.com/ipo-news-analysis/acme-india-industries-ipo-price-band-%e2%82%b9186-%e2%82%b9196-lot-size-valuation/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 08:39:20 PM IST"
+    },
+    {
       "id": 3176,
       "title": "DayOne IPO Strategy: Multi-Billion $ Data Center Expansion & Market Risks",
       "link": "https://ipobulletin.com/ipo-news-analysis/dayone-ipo-strategy-multi-billion-data-center-expansion-market-risks/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/acevector-ipo-valuation-analysis-sector-peer-benchmarks-grey-market/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 09:04:38 PM IST"
-    },
-    {
-      "id": 3063,
-      "title": "Nifty 50 Market Analysis: Why Analysts Re-Evaluate 25,000 Target Amid Crude Shock",
-      "link": "https://ipobulletin.com/market-analysis/nifty-50-market-analysis-why-analysts-re-evaluate-25000-target-amid-crude-shock/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 08:36:22 PM IST"
-    },
-    {
-      "id": 3060,
-      "title": "Motilal Oswal Financial Services: Credit Upgrade Cuts Borrowing Costs",
-      "link": "https://ipobulletin.com/market-analysis/motilal-oswal-financial-services-credit-upgrade-cuts-borrowing-costs/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 08:03:47 PM IST"
-    },
-    {
-      "id": 3057,
-      "title": "Vishal Nirmiti IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/vishal-nirmiti-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 08:03:47 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-28 08:06:19 PM IST",
+  "last_updated_at": "2026-09-28 08:39:20 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-28 08:06:19 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-28 08:39:20 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
