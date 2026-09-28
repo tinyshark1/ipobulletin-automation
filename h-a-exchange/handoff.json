@@ -26,6 +26,27 @@
   ],
   "recent_publishes": [
     {
+      "id": 3166,
+      "title": "S.G.Encon IPO: Valuation Analysis, Sector Peer Benchmarks & What Draft Papers Reveal",
+      "link": "https://ipobulletin.com/ipo-news-analysis/s-g-encon-ipo-valuation-analysis-sector-peer-benchmarks-what-draft-papers-reveal/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 06:42:56 PM IST"
+    },
+    {
+      "id": 3164,
+      "title": "Electromech Infraprojects IPO: Valuation Analysis & \u20b9326 Crore Fresh Issue",
+      "link": "https://ipobulletin.com/ipo-news-analysis/electromech-infraprojects-ipo-valuation-analysis-%e2%82%b9326-crore-fresh-issue/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 06:42:56 PM IST"
+    },
+    {
+      "id": 3162,
+      "title": "September 28 Trade Setup: Nifty Key Levels & 15 Critical Market Catalysts",
+      "link": "https://ipobulletin.com/market-analysis/september-28-trade-setup-nifty-key-levels-15-critical-market-catalysts/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 06:42:56 PM IST"
+    },
+    {
       "id": 3158,
       "title": "Upcoming IPO Rush: \u20b93,825 Crore Public Issues & Dalal Street Listing Watch",
       "link": "https://ipobulletin.com/ipo-news-analysis/upcoming-ipo-rush-%e2%82%b93825-crore-public-issues-dalal-street-listing-watch/",
@@ -108,34 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/himalayan-solar-ipo-valuation-analysis-peer-benchmarks-gmp-trends/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 05:36:25 PM IST"
-    },
-    {
-      "id": 3044,
-      "title": "Bench Mark Infotech IPO: Valuation Analysis, Peer Benchmarks & Grey Market",
-      "link": "https://ipobulletin.com/ipo-news-analysis/bench-mark-infotech-ipo-valuation-analysis-peer-benchmarks-grey-market/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 05:03:43 PM IST"
-    },
-    {
-      "id": 3042,
-      "title": "J Infratech IPO: Valuation Analysis, Sector Peer Benchmarks & Growth Risks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/j-infratech-ipo-valuation-analysis-sector-peer-benchmarks-growth-risks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 04:37:00 PM IST"
-    },
-    {
-      "id": 3040,
-      "title": "SK Hynix Solidigm IPO: $150B Valuation Target & NAND Strategy Analysis",
-      "link": "https://ipobulletin.com/ipo-news-analysis/sk-hynix-solidigm-ipo-150b-valuation-target-nand-strategy-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 04:03:54 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-28 06:06:17 PM IST",
+  "last_updated_at": "2026-09-28 06:42:56 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-28 06:06:17 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-28 06:42:56 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
