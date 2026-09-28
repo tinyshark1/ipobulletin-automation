@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 3171,
+      "title": "Jagatjit Agri Engineering IPO: DRHP Filing, Capital Outlay & Growth Plans",
+      "link": "https://ipobulletin.com/ipo-news-analysis/jagatjit-agri-engineering-ipo-drhp-filing-capital-outlay-growth-plans/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 07:38:41 PM IST"
+    },
+    {
       "id": 3168,
       "title": "Crude Oil Surges Past $106: Geopolitical Catalysts & Dalal Street Outlook",
       "link": "https://ipobulletin.com/market-analysis/crude-oil-surges-past-106-geopolitical-catalysts-dalal-street-outlook/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/prestige-hospitality-pulls-%e2%82%b92700-cr-ipo-market-volatility-impact-on-sector/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-26 06:39:34 PM IST"
-    },
-    {
-      "id": 3050,
-      "title": "JSW One Platforms IPO: Valuation Analysis, Peer Benchmarks & DRHP Insights",
-      "link": "https://ipobulletin.com/ipo-news-analysis/jsw-one-platforms-ipo-valuation-analysis-peer-benchmarks-drhp-insights/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-26 06:39:34 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-28 07:06:31 PM IST",
+  "last_updated_at": "2026-09-28 07:38:41 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-28 07:06:31 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-28 07:38:41 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
