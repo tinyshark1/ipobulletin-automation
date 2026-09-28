@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 3205,
+      "title": "Power Mech Projects Order Win: \u20b9279.20 Cr O&M Deal Bolsters Order Book",
+      "link": "https://ipobulletin.com/market-analysis/power-mech-projects-order-win-%e2%82%b9279-20-cr-om-deal-bolsters-order-book/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 11:37:03 PM IST"
+    },
+    {
+      "id": 3203,
+      "title": "Vishal Nirmiti IPO: Valuation Analysis, Peer Benchmarks & Price Band",
+      "link": "https://ipobulletin.com/?p=3203",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 11:37:03 PM IST"
+    },
+    {
       "id": 3200,
       "title": "Shah Investor's Home IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
       "link": "https://ipobulletin.com/?p=3200",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/s-g-encon-ipo-valuation-analysis-sector-peer-benchmarks-what-draft-papers-reveal/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-28 06:42:56 PM IST"
-    },
-    {
-      "id": 3164,
-      "title": "Electromech Infraprojects IPO: Valuation Analysis & \u20b9326 Crore Fresh Issue",
-      "link": "https://ipobulletin.com/ipo-news-analysis/electromech-infraprojects-ipo-valuation-analysis-%e2%82%b9326-crore-fresh-issue/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-28 06:42:56 PM IST"
-    },
-    {
-      "id": 3162,
-      "title": "September 28 Trade Setup: Nifty Key Levels & 15 Critical Market Catalysts",
-      "link": "https://ipobulletin.com/market-analysis/september-28-trade-setup-nifty-key-levels-15-critical-market-catalysts/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-28 06:42:56 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-28 11:03:58 PM IST",
+  "last_updated_at": "2026-09-28 11:37:03 PM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-28 11:03:58 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-28 11:37:03 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
