@@ -1,0 +1,61 @@
+name: Add-ons check (quality gate + scene images)
+
+on:
+  pull_request:
+    paths: ["media/scene_image_engine.py", "quality/**", "tests/**", "run_pipeline.py", "media/featured_image.py"]
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: "Generate real sample images with Gemini (costs about $0.07 each)"
+        default: "3"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+      - name: Unit tests (no network, no API cost)
+        run: python -m pytest -q tests/test_prepublish_gate.py tests/test_scene_image_engine.py
+      - name: Real sample images (manual run only)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SAMPLES: ${{ github.event.inputs.samples }}
+        run: |
+          python - <<'PY'
+          import os, sys, json
+          sys.path.insert(0, ".")
+          from pathlib import Path
+          import media.scene_image_engine as S
+          S.HISTORY_FILE = Path("samples/history.json")
+          titles = ["SRIT India IPO opens today: price band and subscription status",
+                    "Himalayan Solar IPO allotment status out: how to check",
+                    "Pharma company Q2 results: profit rises 18%",
+                    "Sensex, Nifty end lower as IT stocks slip",
+                    "SME IPO lists at 40% premium on NSE Emerge"]
+          n = max(1, min(5, int(os.getenv("SAMPLES", "3") or 3)))
+          out = Path("samples"); out.mkdir(exist_ok=True)
+          report = []
+          for i, t in enumerate(titles[:n]):
+              r = S.generate_scene_image(t, slug=f"sample-{i}", out_dir=out)
+              report.append({"title": t, "ok": bool(r), **({k: r[k] for k in ("path", "model", "prompt")} if r else {})})
+              print(("OK  " if r else "FAIL"), t, "->", (r or {}).get("path"))
+          Path("samples/report.json").write_text(json.dumps(report, indent=2))
+          if not any(x["ok"] for x in report):
+              sys.exit("No image generated - check GEMINI_API_KEY and GEMINI_IMAGE_MODELS")
+          PY
+      - name: Upload sample images
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-images
+          path: samples/
