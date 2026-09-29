@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3472,
+      "title": "US 30 Debt Yield Surges Past 5.6%: Balance Sheet Pressures & Outlook",
+      "link": "https://ipobulletin.com/market-analysis/us-30-debt-yield-surges-past-5-6-balance-sheet-pressures-outlook/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-30 12:33:47 AM IST"
+    },
+    {
+      "id": 3470,
+      "title": "Anthropic IPO: Valuations, $42B Losses & Catastrophic AI Risks Revealed",
+      "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-valuations-42b-losses-catastrophic-ai-risks-revealed/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-30 12:33:47 AM IST"
+    },
+    {
       "id": 3467,
       "title": "Why Gold Prices Are Falling: Strong Dollar & Local Demand Shifts",
       "link": "https://ipobulletin.com/market-analysis/why-gold-prices-are-falling-strong-dollar-local-demand-shifts/",
@@ -47,8 +61,8 @@
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 06:42:24 PM IST",
-  "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 06:42:24 PM IST",
-  "last_action": "Synced Tri-Agent research & directives at 2026-09-29 11:59:43 PM IST"
+  "last_updated_at": "2026-09-30 12:33:47 AM IST",
+  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-30 12:33:47 AM IST",
+  "last_action": "Synced Tri-Agent research & directives at 2026-09-30 12:32:12 AM IST"
 }
