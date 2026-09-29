@@ -1,0 +1,93 @@
+diff --git a/.github/workflows/publish.yml b/.github/workflows/publish.yml
+index 5850ca8..e149568 100644
+--- a/.github/workflows/publish.yml
++++ b/.github/workflows/publish.yml
+@@ -43,6 +43,9 @@ jobs:
+           PUBLISH_STATUS: 'publish'
+           MAX_POSTS_PER_RUN: '3'
+           PYTHONUNBUFFERED: '1'
++          IPOB_API_KEY: ${{ secrets.IPOB_API_KEY }}
++          SCENE_IMAGES: 'on'
++          QUALITY_GATE: 'on'
+         run: |
+           python hermes/editorial_agent.py
+           python run_pipeline.py
+@@ -53,7 +56,7 @@ jobs:
+         run: |
+           git config --global user.name 'github-actions[bot]'
+           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+-          git add data/published.db data/used_thumbnails.json collaboration/ h-a-exchange/ || true
++          git add data/published.db data/used_thumbnails.json data/scene_history.json data/quality_log.jsonl collaboration/ h-a-exchange/ || true
+           git commit -m 'chore: update publication tracker and exchange state [skip ci]' || echo 'No new state changes to commit'
+           git pull --rebase origin main || true
+           git push origin main || echo 'Push skipped'
+diff --git a/media/featured_image.py b/media/featured_image.py
+index e7a78c0..33e8d8a 100644
+--- a/media/featured_image.py
++++ b/media/featured_image.py
+@@ -1281,6 +1281,18 @@ def generate_financial_media_asset(
+ 
+ def get_or_generate_image(title: str, category: str, slug: str, ticker: str = "", search_hint: str = "", is_ndtv_style: bool = False) -> Optional[Path]:
+     """Seamless drop-in bridge for run_pipeline.py utilizing the new Lead Visual Strategist Asset Engine."""
++    # Editorial scene tier (media/scene_image_engine.py): varied, realistic Gemini "Nano Banana"
++    # images chosen per story type and sector, with anti-repetition and an AI label.
++    # Skipped for the every-third-post NDTV plinth cadence; any failure falls through below.
++    if not is_ndtv_style:
++        try:
++            from media.scene_image_engine import generate_scene_image
++            scene = generate_scene_image(title, category, slug, sector_hint=search_hint, out_dir=ASSETS_DIR)
++            if scene and scene.get("path"):
++                print(f"[OK] Scene image ({scene.get('model')}): {scene['combo'].get('scene_id')} / {scene['combo'].get('setting')}")
++                return Path(scene["path"])
++        except Exception as e_scene:
++            print(f"[WARN] Scene image engine unavailable ({e_scene}) - using existing image tiers")
+     asset_result = generate_financial_media_asset(title, category, slug, ticker, search_hint, is_ndtv_style=is_ndtv_style)
+     local_path = asset_result.get("output_image", {}).get("saved_local_path")
+     return Path(local_path) if local_path else None
+diff --git a/run_pipeline.py b/run_pipeline.py
+index c248ca4..2cfb701 100644
+--- a/run_pipeline.py
++++ b/run_pipeline.py
+@@ -80,6 +80,8 @@ def run():
+     # /author/... page was empty -- "admin" with no bio, no named person). Idempotent --
+     # only writes when the live profile actually differs, so this is a no-op most cycles.
+     try:
++        if os.getenv("SYNC_AUTHOR_PROFILE", "off").lower() != "on":
++            raise RuntimeError("author profile sync disabled (site publishes as Team IPO Bulletin; set SYNC_AUTHOR_PROFILE=on to re-enable)")
+         profile_result = sync_author_profile(AUTHOR_NAME, AUTHOR_DESCRIPTION, slug="raj-verma")
+         if profile_result.get("changed"):
+             print(f"[OK] Author profile updated to reflect honest named identity ({AUTHOR_NAME}).")
+@@ -366,6 +368,24 @@ def run():
+ 
+         print(f"[OK] AI Article Generated: '{title}' ({len(content_html)} chars)")
+ 
++        # A2. Pre-publish quality & compliance gate (quality/prepublish_gate.py):
++        # auto-removes verdict boxes / fake verification claims / placeholder tables, then checks
++        # freshness, facts against api.ipobulletin.com, advice language and duplicates.
++        post_status = PUBLISH_STATUS
++        try:
++            from quality.prepublish_gate import review_article
++            gate = review_article(title=title, content_html=content_html, item=item, dossier=dossier, category=category)
++            content_html = gate.html
++            print(f"[QUALITY] {gate.summary()}")
++            if gate.status == "reject":
++                print(f"[QUALITY] Skipping '{title[:60]}' - blocked by quality gate.")
++                continue
++            if gate.status == "draft":
++                post_status = "draft"
++                print(f"[QUALITY] Saving '{title[:60]}' as DRAFT for human review.")
++        except Exception as e_gate:
++            print(f"[WARN] Quality gate unavailable ({e_gate}) - publishing with default status")
++
+         # B. Media / Featured Graphic (NDTV-style 3D plinth strictly on every third post across the website)
+         slug = slugify(title)
+         site_total = get_site_total_published_count()
+@@ -393,7 +413,7 @@ def run():
+             tags=tags,
+             excerpt=excerpt,
+             featured_media_id=featured_media_id,
+-            status=PUBLISH_STATUS,
++            status=post_status,
+         )
+ 
+         if post_result:

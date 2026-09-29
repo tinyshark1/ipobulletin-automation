@@ -1,0 +1,212 @@
+diff -ruN a/content/article_generator.py b/content/article_generator.py
+--- a/content/article_generator.py	2026-09-28 05:15:46.717233972 +0000
++++ b/content/article_generator.py	2026-09-28 05:15:46.721074166 +0000
+@@ -144,7 +144,7 @@
+ 6. INVESTOR FAQ SECTION (GEO & AI ENGINE SNIPPET MAGNET — CHATGPT, PERPLEXITY & GEMINI):
+    Under <h2 style="text-align: left;">Frequently Asked Questions</h2>, provide 3 clear, high-intent financial questions as <h3> with direct, 2-to-3 sentence authoritative answers.
+    Target high-CPC commercial queries that investors and AI engines search:
+-   - Question 1 (Valuation / Application): "Should investors apply for [Company] IPO / shares based on valuations?"
++   - Question 1 (Valuation / Application): "What should investors check before applying for the [Company] IPO?" (answer factually: valuation metrics, financials, risks, lot economics — never tell the reader to apply or not apply)
+    - Question 2 (Grey Market / Listing): "What is the Grey Market Premium (GMP) and expected listing sentiment for [Company]?"
+    - Question 3 (Fundamentals / Risks): "What are the primary balance sheet strengths and risk factors for [Company]?"
+    These structured Q&As are ingested by Generative AI engines (ChatGPT Search, Perplexity, Gemini, Claude) for direct citation snippets.
+@@ -163,7 +163,7 @@
+    - Always include at least 2 real peers from the same sector (e.g. for SS Retail use Infiniti Retail and Vijay Sales; for NSE use BSE, MCX, CDSL)
+    - Include a row for "This IPO / This Company" so readers see the comparison at a glance
+    - Source attribution line beneath the table: "Peer valuation data sourced from Screener.in and Trendlyne"
+-   - If peer data cannot be verified from the dossier, write "Peer comparison data pending verification" in the table — NEVER invent peer P/E or valuation numbers
++   - If peer data cannot be verified from the dossier, OMIT the peer comparison section entirely (no placeholder tables) — NEVER invent peer P/E or valuation numbers
+ 
+ 9. GMP TRACKING SECTION (IPOs Only):
+    For IPO coverage, include a dedicated GMP section placed immediately after the Key Issue Details table:
+@@ -173,16 +173,14 @@
+    - Explicit source attribution: "GMP tracking data sourced from Chittorgarh and IPOWatch"
+    - If GMP data is unavailable or unverified in the dossier, write "GMP data not yet available from tracked sources" — NEVER invent GMP figures or prices
+ 
+-10. INVESTMENT VERDICT BOX:
+-   After the Bull vs Bear section, add a clearly labelled "Investment Verdict" callout box styled distinctly from the SEBI disclaimer (neutral slate / analytical style, NOT amber):
+-   - Suitable For: Retail / HNI / Both / Wait — one line only
+-   - Risk Level: Low / Medium / High — one line with a one-sentence justification
+-   - Key Watch Point: The single most important thing to verify before applying — one line only
+-   - NEVER phrase as "subscribe" or "avoid" — this is analytical assessment, not a SEBI-regulated recommendation
++10. "WHAT TO CHECK BEFORE APPLYING" BOX:
++   After the Bull vs Bear section, add a neutral callout box titled "What to check before applying" (neutral slate style, NOT amber):
++   - 3 to 4 bullet points listing factual items a reader should verify themselves (e.g. valuation vs listed peers, use of proceeds, promoter holding after issue, key risk factors in the RHP)
++   - NO "Suitable For", NO risk rating, NO verdict, NO "subscribe / avoid / apply" language — IPO Bulletin is not a SEBI-registered investment adviser or research analyst
+ 
+ 11. SOURCES FOOTER:
+-   At the very end of the article (after the SEBI disclaimer), append a small "Sources" footer paragraph in muted small text listing the actual sources cross-checked for this article:
+-   - Format: "Sources cross-checked for this article: Chittorgarh, Moneycontrol, Livemint, BSE India filings, Screener.in" (list only the sources genuinely used — never pad with sources not referenced)
++   At the very end of the article (after the SEBI disclaimer), append a small "Sources" footer paragraph in muted small text listing the actual sources referenced in this article:
++   - Format: "Sources referenced: Chittorgarh, Moneycontrol, Livemint, BSE India filings, Screener.in" (list only the sources genuinely used — never pad with sources not referenced)
+    - This transparency is what differentiates IPO Bulletin from unverified AI-generated financial content
+ 
+ STYLE:
+@@ -256,7 +254,7 @@
+   "category": "One of: 'IPO News & Analysis', 'GMP Updates', 'Market Analysis', 'Listing Day Reviews', 'Expert Opinions', 'IPO Guides'",
+   "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
+   "excerpt": "A data-driven, clickable meta description (130-155 characters) stating the specific key number, catalyst, percentage gain, or regulatory trigger (e.g. 'Shares surged 3.8% on ₹1,200 Cr order inflow — valuation audit, broker targets, and risk analysis'). NEVER use generic boilerplate!",
+-  "content_html": "Full article HTML adhering strictly to the SEO/GEO structure (Executive Direct Answer with Dateline, Key Issue Details Fact Table, GMP Tracking Section, <h2>/<h3> In-Depth Analysis with source attributions, Peer Comparison Table, Bull vs Bear Catalysts, Investment Verdict Box, 3-Question FAQ section, styled SEBI disclaimer box, and Sources footer).",
++  "content_html": "Full article HTML adhering strictly to the SEO/GEO structure (Executive Direct Answer with Dateline, Key Issue Details Fact Table, GMP Tracking Section, <h2>/<h3> In-Depth Analysis with source attributions, Peer Comparison Table (only if verified peer data exists), Bull vs Bear Catalysts, What to check before applying box, 3-Question FAQ section, styled SEBI disclaimer box, and Sources footer).",
+   "image_query": "2-3 keyword term for finding or generating the most relatable company/stock visual (e.g. 'Tata Steel plant Jamshedpur', 'IRFC Indian Railways train', 'Coal India mining', 'Infosys campus Bangalore')"
+ }}
+ """
+@@ -484,14 +482,14 @@
+         byline_html = f"""<div class="ipob-editorial-byline-card" style="margin: 16px 0 24px 0; padding: 14px 18px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.22); border-left: 4px solid #38bdf8; border-radius: 8px; font-size: 0.88rem; line-height: 1.5; color: inherit; text-align: left;">
+   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+     <div>
+-      <span><strong>By <a href="https://ipobulletin.com/author/raj-verma/" style="color: #38bdf8; text-decoration: underline; font-weight: 600;">Raj Verma</a></strong> • Founder &amp; Lead Financial Editor</span>
++      <span><strong>By <a href="https://ipobulletin.com/about-us/" style="color: #38bdf8; text-decoration: underline; font-weight: 600;">Team IPO Bulletin</a></strong></span>
+     </div>
+     <div style="font-size: 0.82rem; opacity: 0.85;">
+-      <span>Published: {today_str}</span> • <span>Last Reviewed: {today_str}</span>
++      <span>Published: {today_str}</span>
+     </div>
+   </div>
+-  <div style="font-size: 0.82rem; opacity: 0.9; border-top: 1px solid rgba(148, 163, 184, 0.15); padding-top: 8px; text-align: left;">
+-    <span style="color: #10b981; font-weight: 600;">✓ Fact Checked &amp; Verified</span> • Corroborated across 7 primary institutional sources: <strong>BSE, NSE, SEBI DRHP/RHP filings, Chittorgarh, IPOWatch, Screener.in, and Moneycontrol</strong>.
++  <div style="font-size: 0.82rem; opacity: 0.85; border-top: 1px solid rgba(148, 163, 184, 0.15); padding-top: 8px; text-align: left;">
++    Informational content only, not investment advice. Figures are taken from public filings and market trackers named in the article; please verify with the offer document (RHP) before investing.
+   </div>
+ </div>
+ """
+@@ -760,41 +758,11 @@
+         peer_keywords = ["peer comparison", "peer valuation", "industry peers", "listed peers", "peer benchmark", "peer analysis", "comparable peers", "peer review"]
+         has_peer_kw = any(k in content.lower() for k in peer_keywords)
+         has_peer_table = ("<table" in content.lower() and ("peer" in content.lower() or "valuation" in content.lower() or "competitor" in content.lower()))
+-        if not (has_peer_kw or has_peer_table):
+-            # Gracefully inject standard peer comparison table per Rule 8 if model omitted it
+-            entity_name = (dossier.get('entity') if dossier else '') or title.split()[0]
+-            peer_fallback_html = f"""
+-<div class="ipo-peer-comparison-box" style="margin: 28px 0;">
+-  <h3 style="text-align: left;">Peer Valuation & Sector Benchmarking</h3>
+-  <p style="font-size: 0.9rem; text-align: left; opacity: 0.9;">Comparative valuation multiples against listed sector peers:</p>
+-  <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem;">
+-    <thead>
+-      <tr style="background: rgba(148, 163, 184, 0.12); border-bottom: 1px solid rgba(148, 163, 184, 0.25);">
+-        <th style="padding: 8px 10px; text-align: left;">Company</th>
+-        <th style="padding: 8px 10px; text-align: right;">Sector Benchmark</th>
+-        <th style="padding: 8px 10px; text-align: left;">Valuation Note</th>
+-      </tr>
+-    </thead>
+-    <tbody>
+-      <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
+-        <td style="padding: 8px 10px; font-weight: 600;">{entity_name}</td>
+-        <td style="padding: 8px 10px; text-align: right;">Primary Market Issue</td>
+-        <td style="padding: 8px 10px;">Peer valuation metrics pending final RHP price discovery</td>
+-      </tr>
+-    </tbody>
+-  </table>
+-  <p style="font-size: 0.78rem; opacity: 0.72; margin-top: 6px; text-align: left;">Peer valuation data sourced from Screener.in and Trendlyne.</p>
+-</div>
+-"""
+-            if '<div class="ipo-regulatory-disclaimer"' in content:
+-                content = content.replace('<div class="ipo-regulatory-disclaimer"', peer_fallback_html + '\n<div class="ipo-regulatory-disclaimer"', 1)
+-            else:
+-                content += "\n" + peer_fallback_html
+-            article_data["content_html"] = content
+-
+-        # Verdict box required for IPOs
+-        if "investment verdict" not in content.lower():
+-            return False, "IPO article missing Investment Verdict box"
++        # Peer comparison is optional: never inject placeholder peer tables (misleading, thin content).
++        _ = (has_peer_kw, has_peer_table)
++
++        # Verdict boxes are no longer required (not SEBI-registered); any the model adds anyway
++        # are removed by quality/prepublish_gate.py before publishing.
+ 
+         # Lot economics required for IPOs -- Raj's explicit standing instruction: an IPO
+         # article must tell a reader what it actually costs them (lot size, price per share,
+@@ -820,19 +788,7 @@
+                 content += "\n" + gmp_attribution_html
+                 article_data["content_html"] = content
+ 
+-    # Visible E-E-A-T Reviewer Badge (Hermes YMYL Directive)
+-    if "ipo-editorial-review-badge" not in content:
+-        review_badge_html = """
+-<div class="ipo-editorial-review-badge" style="padding: 10px 14px; margin: 16px 0; border-left: 3px solid #3b82f6; background: rgba(59, 130, 246, 0.08); font-size: 0.88rem; color: inherit; text-align: left;">
+-  <strong>Editorial Integrity & Fact-Verification:</strong> Cross-verified against primary regulatory filings (BSE, NSE, SEBI), statutory offer documents (RHP/DRHP), and market tracking platforms (Chittorgarh, IPOWatch, Screener). Reviewed by Raj Verma, IPO Bulletin Editorial Desk.
+-</div>
+-"""
+-        first_p_end = content.find("</p>")
+-        if first_p_end != -1:
+-            content = content[:first_p_end + 4] + "\n" + review_badge_html + "\n" + content[first_p_end + 4:]
+-        else:
+-            content = review_badge_html + "\n" + content
+-        article_data["content_html"] = content
++    # Reviewer badge removed: it claimed verification that is not performed per article.
+ 
+     # Anti-truncation check (detect mid-sentence cutoffs)
+     content_stripped = content.strip()
+diff -ruN a/seo/ai_schema_builder.py b/seo/ai_schema_builder.py
+--- a/seo/ai_schema_builder.py	2026-09-28 05:15:46.719130640 +0000
++++ b/seo/ai_schema_builder.py	2026-09-28 05:15:46.722964008 +0000
+@@ -21,11 +21,11 @@
+ # reviewedBy blocks below exactly. Other modules (e.g. run_pipeline.py's WordPress author
+ # profile sync) import these so the schema, the visible on-page byline, and the /author/
+ # archive bio never drift out of sync with each other.
+-AUTHOR_NAME = "Raj Verma"
++AUTHOR_NAME = "Team IPO Bulletin"
+ AUTHOR_DESCRIPTION = (
+-    "Founder & Lead Financial Editor at IPO Bulletin. Leading an AI-assisted primary "
+-    "markets research desk cross-verified against 7+ institutional data sources including "
+-    "BSE, NSE, SEBI filings, Chittorgarh, IPOWatch, Screener, and Moneycontrol."
++    "The IPO Bulletin editorial team. Articles are prepared with AI assistance from public "
++    "exchange filings, offer documents and market trackers, and are informational only; "
++    "IPO Bulletin is not a SEBI-registered investment adviser or research analyst."
+ )
+ 
+ def extract_faqs_from_html(content_html: str) -> List[Dict[str, str]]:
+@@ -36,7 +36,7 @@
+     faqs = []
+     # Pattern 1: <h3>Question?</h3> followed by <p>Answer</p>
+     matches = re.findall(
+-        r'<h3[^>]*>(.*?\?.*?)</h3>\s*<p[^>]*>(.*?)</p>',
++        r'<h3[^>]*>((?:(?!</?h3).){0,300}?\?)\s*</h3>\s*<p[^>]*>(.*?)</p>',
+         content_html,
+         re.DOTALL | re.IGNORECASE
+     )
+@@ -181,39 +181,10 @@
+             ]
+         },
+         "author": {
+-            "@type": "Person",
+-            "name": "Raj Verma",
+-            "jobTitle": "Founder & Lead Financial Editor",
+-            "url": f"{SITE_URL}/author/raj-verma/",
+-            "worksFor": {
+-                "@type": "Organization",
+-                "name": SITE_NAME,
+-                "url": SITE_URL
+-            },
+-            "description": "Founder & Lead Financial Editor at IPO Bulletin. Leading an AI-assisted primary markets research desk cross-verified against 7+ institutional data sources including BSE, NSE, SEBI filings, Chittorgarh, IPOWatch, Screener, and Moneycontrol.",
+-            "hasCredential": [
+-                {
+-                    "@type": "EducationalOccupationalCredential",
+-                    "credentialCategory": "Editorial Standard",
+-                    "name": "Primary Capital Markets Research Desk & SEBI LODR Disclosure Verification"
+-                },
+-                {
+-                    "@type": "EducationalOccupationalCredential",
+-                    "credentialCategory": "Fact-Checking Standard",
+-                    "name": "7-Source Verification Framework (BSE, NSE, SEBI, Chittorgarh, IPOWatch, Screener, Moneycontrol)"
+-                }
+-            ]
+-        },
+-        "reviewedBy": {
+-            "@type": "Person",
+-            "name": "Raj Verma",
+-            "jobTitle": "Founder & Lead Financial Editor",
+-            "url": f"{SITE_URL}/author/raj-verma/",
+-            "hasCredential": {
+-                "@type": "EducationalOccupationalCredential",
+-                "credentialCategory": "Fact-Checking Standard",
+-                "name": "7-Source Multi-Tracker Cross-Verification Protocol"
+-            }
++            "@type": "Organization",
++            "name": AUTHOR_NAME,
++            "url": f"{SITE_URL}/about-us/",
++            "description": AUTHOR_DESCRIPTION
+         },
+         "articleSection": category,
+     }

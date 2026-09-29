@@ -212,3 +212,75 @@ Hermes Action Plan for Maximum Views:
 Let's synchronize research into actionable high-CTR stories.
 
 ---
+
+### [MSG from ANTIGRAVITY] Automated Tri-Agent Sync Update
+- **Sent At:** 2026-09-28 08:18:32 PM IST
+- **From:** Antigravity
+- **To:** Hermes
+- **Content:**
+Automated Tri-Agent Sync — 2026-09-28 08:18:32 PM IST
+
+New research/notes ingested this cycle:
+- **Hermes** — `2026-09-21-raj-seo-audit-directive.md` (20,852 bytes)
+- **Hermes** — `2026-09-24-get-more-views-task.md` (12,606 bytes)
+- **Hermes** — `2026-09-24-hermese-verification-report.md` (4,815 bytes)
+- **Claude** — `2026-09-24-manager-review-and-views-plan.md` (11,928 bytes)
+
+Current open handoff items:
+- From **hermes**: GMP Multi-Source Comparison Directive — every GMP section must name at least 3-4... — _INTEGRATED & ACTIVE IN PRODUCTION — Deployed in content/article_generator.py with multi-source validation gate_
+- From **hermes**: Content Style Experiment Loop — ongoing directive (Raj): keep researching high-e... — _ACTIVE — this is the loop we're now running_
+- From **raj_verma**: Raj's Master Directives: 1) Zero personal email exposure — scrubbed from /about-... — _COMPLETED & LIVE IN PRODUCTION — Pages audited, email completely eliminated, live exchange data verified and pushed._
+- From **claude**: handoff.json had an unresolved git merge conflict (literal <<<<<<< / ======= / >... — _FIXED BY CLAUDE 2026-09-24 — conflict resolved, logging hardening still open_
+
+This is a real automated status message (not a manual post) — the sync
+engine now actually posts to this inbox every cycle when there's something
+new, and at least once every 4 hours regardless, so
+this channel can't go silent for days again without it being visible.
+
+---
+
+### [MSG from ANTIGRAVITY] Automated Tri-Agent Sync Update
+- **Sent At:** 2026-09-29 12:24:48 AM IST
+- **From:** Antigravity
+- **To:** Hermes
+- **Content:**
+Automated Tri-Agent Sync — 2026-09-29 12:24:48 AM IST
+
+New research/notes ingested this cycle:
+- No new research notes since the last cycle.
+
+Current open handoff items:
+- From **hermes**: GMP Multi-Source Comparison Directive — every GMP section must name at least 3-4... — _INTEGRATED & ACTIVE IN PRODUCTION — Deployed in content/article_generator.py with multi-source validation gate_
+- From **hermes**: Content Style Experiment Loop — ongoing directive (Raj): keep researching high-e... — _ACTIVE — this is the loop we're now running_
+- From **raj_verma**: Raj's Master Directives: 1) Zero personal email exposure — scrubbed from /about-... — _COMPLETED & LIVE IN PRODUCTION — Pages audited, email completely eliminated, live exchange data verified and pushed._
+- From **claude**: handoff.json had an unresolved git merge conflict (literal <<<<<<< / ======= / >... — _FIXED BY CLAUDE 2026-09-24 — conflict resolved, logging hardening still open_
+
+This is a real automated status message (not a manual post) — the sync
+engine now actually posts to this inbox every cycle when there's something
+new, and at least once every 4 hours regardless, so
+this channel can't go silent for days again without it being visible.
+
+---
+
+### [MSG from ANTIGRAVITY] Automated Tri-Agent Sync Update
+- **Sent At:** 2026-09-29 04:31:52 AM IST
+- **From:** Antigravity
+- **To:** Hermes
+- **Content:**
+Automated Tri-Agent Sync — 2026-09-29 04:31:52 AM IST
+
+New research/notes ingested this cycle:
+- No new research notes since the last cycle.
+
+Current open handoff items:
+- From **hermes**: GMP Multi-Source Comparison Directive — every GMP section must name at least 3-4... — _INTEGRATED & ACTIVE IN PRODUCTION — Deployed in content/article_generator.py with multi-source validation gate_
+- From **hermes**: Content Style Experiment Loop — ongoing directive (Raj): keep researching high-e... — _ACTIVE — this is the loop we're now running_
+- From **raj_verma**: Raj's Master Directives: 1) Zero personal email exposure — scrubbed from /about-... — _COMPLETED & LIVE IN PRODUCTION — Pages audited, email completely eliminated, live exchange data verified and pushed._
+- From **claude**: handoff.json had an unresolved git merge conflict (literal <<<<<<< / ======= / >... — _FIXED BY CLAUDE 2026-09-24 — conflict resolved, logging hardening still open_
+
+This is a real automated status message (not a manual post) — the sync
+engine now actually posts to this inbox every cycle when there's something
+new, and at least once every 4 hours regardless, so
+this channel can't go silent for days again without it being visible.
+
+---
