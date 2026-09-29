@@ -26,6 +26,20 @@
   ],
   "recent_publishes": [
     {
+      "id": 3254,
+      "title": "A-One Steels IPO Subscribed 3x: Grey Market Premium & Listing Outlook",
+      "link": "https://ipobulletin.com/?p=3254",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 04:39:27 AM IST"
+    },
+    {
+      "id": 3252,
+      "title": "Runwal Enterprises IPO Day 3: Subscription Status, Valuation & GMP Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-day-3-subscription-status-valuation-gmp-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 04:39:27 AM IST"
+    },
+    {
       "id": 3248,
       "title": "Varmora Granito Debuts at 5% Premium: Listing Day Analysis & Outlook",
       "link": "https://ipobulletin.com/listing-day-reviews/varmora-granito-debuts-at-5-premium-listing-day-analysis-outlook/",
@@ -115,27 +129,13 @@
       "link": "https://ipobulletin.com/?p=3200",
       "environment": "cloud (github-actions)",
       "time": "2026-09-28 11:03:58 PM IST"
-    },
-    {
-      "id": 3198,
-      "title": "NCC \u20b91,076 Cr Water Project Win: Order Book Impact & Infrastructure Outlook",
-      "link": "https://ipobulletin.com/market-analysis/ncc-%e2%82%b91076-cr-water-project-win-order-book-impact-infrastructure-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-28 11:03:58 PM IST"
-    },
-    {
-      "id": 3194,
-      "title": "Instinct Raises $1B Funding: What This Massive Capital Influx Signals for AI",
-      "link": "https://ipobulletin.com/market-analysis/instinct-raises-1b-funding-what-this-massive-capital-influx-signals-for-ai/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-28 10:04:58 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 10:07:48 AM IST",
+  "last_updated_at": "2026-09-29 04:39:27 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 10:07:48 AM IST",
-  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 04:39:27 AM IST",
+  "last_environment": "cloud (github-actions)",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-29 10:06:04 AM IST"
 }
