@@ -137,3 +137,12 @@ Notes:
 
 
 
+
+
+### [SYNC ALERT] Git pull/rebase failure — 2026-09-29 11:27:37 PM IST
+Error: error: Pulling is not possible because you have unmerged files.
+hint: Fix them up in the work tree, and then use 'git add/rm <file>'
+hint: as appropriate to mark resolution and make a commit.
+fatal: Exiting because of an unresolved conflict.
+Status: BLOCKED
+Notes: Automated git pull failed. Immediate attention required to prevent divergence.

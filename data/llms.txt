@@ -1,6 +1,6 @@
 # IPO Bulletin (ipobulletin.com) — AI Research Knowledge Base
 > Canonical real-time intelligence for Indian primary capital markets, SME & Mainboard IPOs, live Grey Market Premium (GMP), and audited Corporate Financial Results.
-> Last Automated Refresh: 2026-09-29T05:10:11Z
+> Last Automated Refresh: 2026-09-29T17:48:02Z
 
 ## Editorial Leadership & Standards
 - Editorial Team: **Team IPO Bulletin** (https://ipobulletin.com/about-us/)
@@ -20,21 +20,21 @@
 - IPO Allotment Status Verification: https://ipobulletin.com/check-allotment/
 
 ## Recent Published Research & Analysis
-- [Why Surveillance Stocks Are Surging: Market Drivers and Financial Impact](https://ipobulletin.com/market-analysis/why-surveillance-stocks-are-surging-market-drivers-and-financial-impact/)
-- [Why GIFT Nifty Shares Are Falling: Crude Surge, FII Selling &#038; Impact](https://ipobulletin.com/market-analysis/why-gift-nifty-shares-are-falling-crude-surge-fii-selling-impact/)
-- [Runwal Enterprises IPO Day 3: Subscription Status, Valuation &#038; GMP Outlook](https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-day-3-subscription-status-valuation-gmp-outlook/)
-- [Varmora Granito Debuts at 5% Premium: Listing Day Analysis &#038; Outlook](https://ipobulletin.com/listing-day-reviews/varmora-granito-debuts-at-5-premium-listing-day-analysis-outlook/)
-- [Orient Cables IPO: Valuation Analysis, Sector Peer Benchmarks &#038; P/E Comparison](https://ipobulletin.com/ipo-news-analysis/orient-cables-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/)
-- [German Green Steel IPO: Valuation Analysis &#038; Broker Recommendations](https://ipobulletin.com/ipo-news-analysis/german-green-steel-ipo-valuation-analysis-broker-recommendations/)
-- [Anthropic IPO Prospectus: NASDAQ Listing, AI Risk Disclosures &#038; Valuation](https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-prospectus-nasdaq-listing-ai-risk-disclosures-valuation/)
-- [S.G.Encon IPO: Valuation Analysis, Sector Peer Benchmarks &#038; What Grey Market Signals](https://ipobulletin.com/ipo-news-analysis/s-g-encon-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/)
-- [Electromech Infraprojects IPO: Valuation, Issue Size &#038; AIG backing](https://ipobulletin.com/ipo-news-analysis/electromech-infraprojects-ipo-valuation-issue-size-aig-backing/)
-- [SRIT India IPO: Valuation Analysis, Sector Peer Benchmarks &#038; GMP Signals](https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-gmp-signals-2/)
-- [Fiserv Activist Strategy: Cost Cuts &#038; Palantir Integration](https://ipobulletin.com/market-analysis/fiserv-activist-strategy-cost-cuts-palantir-integration/)
-- [RBI Debt Sale: 1 Trillion Rupee Liquidity Absorption &#038; Bond Market Impact](https://ipobulletin.com/market-analysis/rbi-debt-sale-1-trillion-rupee-liquidity-absorption-bond-market-impact/)
-- [Nvidia Capital Strategy: Record $150B Buyback Signals AI Cash Flow Strength](https://ipobulletin.com/market-analysis/nvidia-capital-strategy-record-150b-buyback-signals-ai-cash-flow-strength/)
-- [Power Mech Projects Order Win: ₹279.20 Cr O&#038;M Deal Bolsters Order Book](https://ipobulletin.com/market-analysis/power-mech-projects-order-win-%e2%82%b9279-20-cr-om-deal-bolsters-order-book/)
-- [NCC ₹1,076 Cr Water Project Win: Order Book Impact &#038; Infrastructure Outlook](https://ipobulletin.com/market-analysis/ncc-%e2%82%b91076-cr-water-project-win-order-book-impact-infrastructure-outlook/)
+- [A-One Steels IPO: Allotment Status, Subscription Breakdown &#038; Listing Outlook](https://ipobulletin.com/ipo-news-analysis/a-one-steels-ipo-allotment-status-subscription-breakdown-listing-outlook/)
+- [Why Nifty 50 Is Falling: September Sell-Off Trigger &#038; Outlook](https://ipobulletin.com/market-analysis/why-nifty-50-is-falling-september-sell-off-trigger-outlook/)
+- [RBI FX Intervention: Dollar Sales Stabilize Rupee Near 95.99 Amid Liquidity Drain](https://ipobulletin.com/market-analysis/rbi-fx-intervention-dollar-sales-stabilize-rupee-near-95-99-amid-liquidity-drain/)
+- [J B Ecotex IPO: Draft Papers Filed for ₹400 Cr Fresh Issue &#038; Growth Outlook](https://ipobulletin.com/ipo-news-analysis/j-b-ecotex-ipo-draft-papers-filed-for-%e2%82%b9400-cr-fresh-issue-growth-outlook/)
+- [Why Tata Group Shares Are Falling: Trusts&#8217; Move and Market Volatility](https://ipobulletin.com/market-analysis/why-tata-group-shares-are-falling-trusts-move-and-market-volatility/)
+- [CleanMax: Green Bond Issuance &#038; Nuvoco Deal Bolster Balance Sheet](https://ipobulletin.com/market-analysis/cleanmax-green-bond-issuance-nuvoco-deal-bolster-balance-sheet/)
+- [Transport Corporation Buyback: ₹150 Crore Share Repurchase &#038; China Subsidiary](https://ipobulletin.com/market-analysis/transport-corporation-buyback-%e2%82%b9150-crore-share-repurchase-china-subsidiary/)
+- [India 10-Year Bond Yields: Why Softer US Treasuries and Crude Prices Sparked a Rebound](https://ipobulletin.com/market-analysis/india-10-year-bond-yields-why-softer-us-treasuries-and-crude-prices-sparked-a-rebound/)
+- [US Stocks Surge on Oil Retreat: Tech Rally &#038; AI Investment Wave Analysis](https://ipobulletin.com/market-analysis/us-stocks-surge-on-oil-retreat-tech-rally-ai-investment-wave-analysis/)
+- [Why Medico Remedies Shares Are Falling: Healthcare Index Pressure &#038; 52-Week Lows](https://ipobulletin.com/market-analysis/why-medico-remedies-shares-are-falling-healthcare-index-pressure-52-week-lows/)
+- [Carnival Annual Profit Forecast Upgrade: Demand Momentum &#038; Growth Catalyst](https://ipobulletin.com/market-analysis/carnival-annual-profit-forecast-upgrade-demand-momentum-growth-catalyst/)
+- [Why Gold Prices Are Falling: Delhi Rates Slip Below ₹1.5 Lakh &#038; Market Impact](https://ipobulletin.com/market-analysis/why-gold-prices-are-falling-delhi-rates-slip-below-%e2%82%b91-5-lakh-market-impact/)
+- [EverBrands India IPO: Valuation Analysis, Backed by Norwest &#038; Subway](https://ipobulletin.com/ipo-news-analysis/everbrands-india-ipo-valuation-analysis-backed-by-norwest-subway/)
+- [Anthropic IPO: $2 Trillion Valuation Target, $42B Loss &#038; AI Risks](https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-2-trillion-valuation-target-42b-loss-ai-risks/)
+- [Adroit Industries IPO: Valuation Analysis &#038; What Grey Market Signals](https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-valuation-analysis-what-grey-market-signals/)
 
 
 
