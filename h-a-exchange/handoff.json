@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3398,
+      "title": "Why Japan Stocks Are Falling: Higher Bond Yields & Oil Prices Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-japan-stocks-are-falling-higher-bond-yields-oil-prices-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 12:05:17 PM IST"
+    },
+    {
+      "id": 3396,
+      "title": "RBI Rate Hikes & Liquidity: Nomura Forecasts 50 Bps Against 125 Bps Bets",
+      "link": "https://ipobulletin.com/market-analysis/rbi-rate-hikes-liquidity-nomura-forecasts-50-bps-against-125-bps-bets/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 12:05:17 PM IST"
+    },
+    {
       "id": 3394,
       "title": "Nifty September Futures Discount: Why Heavy Selloff Sparks 21K Bear Views",
       "link": "https://ipobulletin.com/market-analysis/nifty-september-futures-discount-why-heavy-selloff-sparks-21k-bear-views/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/global-market-ecb-inflation-outlook-what-central-bank-policy-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 09:05:58 AM IST"
-    },
-    {
-      "id": 3353,
-      "title": "EverestIMS Technologies IPO: Price Band \u20b980\u2013\u20b985, Issue Size & What Investors Must Watch",
-      "link": "https://ipobulletin.com/ipo-news-analysis/everestims-technologies-ipo-price-band-%e2%82%b980-%e2%82%b985-issue-size-what-investors-must-watch/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 09:05:58 AM IST"
-    },
-    {
-      "id": 3349,
-      "title": "JM Financial Q2 IT Outlook: Margin Recovery vs Sector Growth Headwinds",
-      "link": "https://ipobulletin.com/market-analysis/jm-financial-q2-it-outlook-margin-recovery-vs-sector-growth-headwinds/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 02:24:00 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 11:37:59 AM IST",
+  "last_updated_at": "2026-09-29 12:05:17 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 11:37:59 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 12:05:17 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-29 05:03:12 PM IST"
 }
