@@ -374,12 +374,28 @@ def _gemini_generate(prompt: str) -> Tuple[Optional[bytes], str]:
         from google.genai import types
     except Exception as e:
         return None, f"google-genai not installed ({e})"
-    # AI Studio keys start with "AIza"; Vertex AI express-mode keys start with "AQ." and need vertexai=True.
-    use_vertex = key.startswith("AQ.") or os.getenv("GEMINI_USE_VERTEX", "").lower() in ("1", "on", "true", "yes")
-    try:
-        client = genai.Client(vertexai=True, api_key=key) if use_vertex else genai.Client(api_key=key)
-    except Exception as e:
-        return None, f"client init failed ({e})"
+    # Try the normal Gemini API first (works for AI Studio keys, including newer "AQ." auth keys).
+    # Fall back to Vertex AI express mode only if that fails with an auth error, or if forced.
+    force_vertex = os.getenv("GEMINI_USE_VERTEX", "").lower() in ("1", "on", "true", "yes")
+    modes = [True] if force_vertex else ([False, True] if key.startswith("AQ.") else [False])
+    all_errors = []
+    for vertex in modes:
+        try:
+            client = genai.Client(vertexai=True, api_key=key) if vertex else genai.Client(api_key=key)
+        except Exception as e:
+            all_errors.append(f"client init failed ({e})")
+            continue
+        data, info = _generate_with_client(client, types, prompt)
+        if data:
+            return data, info
+        all_errors.append(("vertex: " if vertex else "") + info)
+        low = info.lower()
+        if not any(k in low for k in ("401", "403", "unauthenticated", "permission", "api key", "api_key")):
+            break  # not an auth problem: switching endpoint will not help
+    return None, " || ".join(all_errors)
+
+
+def _generate_with_client(client, types, prompt: str) -> Tuple[Optional[bytes], str]:
     errors = []
     size = os.getenv("SCENE_IMAGE_SIZE", "1K")
     models = [m.strip() for m in os.getenv("GEMINI_IMAGE_MODELS", DEFAULT_MODELS).split(",") if m.strip()]

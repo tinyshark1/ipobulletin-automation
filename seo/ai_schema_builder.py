@@ -21,11 +21,11 @@ PUBLISHER_LOGO = "https://ipobulletin.com/wp-content/uploads/2024/09/cropped-ipo
 # reviewedBy blocks below exactly. Other modules (e.g. run_pipeline.py's WordPress author
 # profile sync) import these so the schema, the visible on-page byline, and the /author/
 # archive bio never drift out of sync with each other.
-AUTHOR_NAME = "Raj Verma"
+AUTHOR_NAME = "Team IPO Bulletin"
 AUTHOR_DESCRIPTION = (
-    "Founder & Lead Financial Editor at IPO Bulletin. Leading an AI-assisted primary "
-    "markets research desk cross-verified against 7+ institutional data sources including "
-    "BSE, NSE, SEBI filings, Chittorgarh, IPOWatch, Screener, and Moneycontrol."
+    "The IPO Bulletin editorial team. Articles are prepared with AI assistance from public "
+    "exchange filings, offer documents and market trackers, and are informational only; "
+    "IPO Bulletin is not a SEBI-registered investment adviser or research analyst."
 )
 
 def extract_faqs_from_html(content_html: str) -> List[Dict[str, str]]:
@@ -36,7 +36,7 @@ def extract_faqs_from_html(content_html: str) -> List[Dict[str, str]]:
     faqs = []
     # Pattern 1: <h3>Question?</h3> followed by <p>Answer</p>
     matches = re.findall(
-        r'<h3[^>]*>(.*?\?.*?)</h3>\s*<p[^>]*>(.*?)</p>',
+        r'<h3[^>]*>((?:(?!</?h3).){0,300}?\?)\s*</h3>\s*<p[^>]*>(.*?)</p>',
         content_html,
         re.DOTALL | re.IGNORECASE
     )
@@ -181,39 +181,10 @@ def build_schema_jsonld(
             ]
         },
         "author": {
-            "@type": "Person",
-            "name": "Raj Verma",
-            "jobTitle": "Founder & Lead Financial Editor",
-            "url": f"{SITE_URL}/author/raj-verma/",
-            "worksFor": {
-                "@type": "Organization",
-                "name": SITE_NAME,
-                "url": SITE_URL
-            },
-            "description": "Founder & Lead Financial Editor at IPO Bulletin. Leading an AI-assisted primary markets research desk cross-verified against 7+ institutional data sources including BSE, NSE, SEBI filings, Chittorgarh, IPOWatch, Screener, and Moneycontrol.",
-            "hasCredential": [
-                {
-                    "@type": "EducationalOccupationalCredential",
-                    "credentialCategory": "Editorial Standard",
-                    "name": "Primary Capital Markets Research Desk & SEBI LODR Disclosure Verification"
-                },
-                {
-                    "@type": "EducationalOccupationalCredential",
-                    "credentialCategory": "Fact-Checking Standard",
-                    "name": "7-Source Verification Framework (BSE, NSE, SEBI, Chittorgarh, IPOWatch, Screener, Moneycontrol)"
-                }
-            ]
-        },
-        "reviewedBy": {
-            "@type": "Person",
-            "name": "Raj Verma",
-            "jobTitle": "Founder & Lead Financial Editor",
-            "url": f"{SITE_URL}/author/raj-verma/",
-            "hasCredential": {
-                "@type": "EducationalOccupationalCredential",
-                "credentialCategory": "Fact-Checking Standard",
-                "name": "7-Source Multi-Tracker Cross-Verification Protocol"
-            }
+            "@type": "Organization",
+            "name": AUTHOR_NAME,
+            "url": f"{SITE_URL}/about-us/",
+            "description": AUTHOR_DESCRIPTION
         },
         "articleSection": category,
     }
