@@ -80,6 +80,8 @@ def run():
     # /author/... page was empty -- "admin" with no bio, no named person). Idempotent --
     # only writes when the live profile actually differs, so this is a no-op most cycles.
     try:
+        if os.getenv("SYNC_AUTHOR_PROFILE", "off").lower() != "on":
+            raise RuntimeError("author profile sync disabled (site publishes as Team IPO Bulletin; set SYNC_AUTHOR_PROFILE=on to re-enable)")
         profile_result = sync_author_profile(AUTHOR_NAME, AUTHOR_DESCRIPTION, slug="raj-verma")
         if profile_result.get("changed"):
             print(f"[OK] Author profile updated to reflect honest named identity ({AUTHOR_NAME}).")
@@ -366,6 +368,24 @@ def run():
 
         print(f"[OK] AI Article Generated: '{title}' ({len(content_html)} chars)")
 
+        # A2. Pre-publish quality & compliance gate (quality/prepublish_gate.py):
+        # auto-removes verdict boxes / fake verification claims / placeholder tables, then checks
+        # freshness, facts against api.ipobulletin.com, advice language and duplicates.
+        post_status = PUBLISH_STATUS
+        try:
+            from quality.prepublish_gate import review_article
+            gate = review_article(title=title, content_html=content_html, item=item, dossier=dossier, category=category)
+            content_html = gate.html
+            print(f"[QUALITY] {gate.summary()}")
+            if gate.status == "reject":
+                print(f"[QUALITY] Skipping '{title[:60]}' - blocked by quality gate.")
+                continue
+            if gate.status == "draft":
+                post_status = "draft"
+                print(f"[QUALITY] Saving '{title[:60]}' as DRAFT for human review.")
+        except Exception as e_gate:
+            print(f"[WARN] Quality gate unavailable ({e_gate}) - publishing with default status")
+
         # B. Media / Featured Graphic (NDTV-style 3D plinth strictly on every third post across the website)
         slug = slugify(title)
         site_total = get_site_total_published_count()
@@ -393,7 +413,7 @@ def run():
             tags=tags,
             excerpt=excerpt,
             featured_media_id=featured_media_id,
-            status=PUBLISH_STATUS,
+            status=post_status,
         )
 
         if post_result:

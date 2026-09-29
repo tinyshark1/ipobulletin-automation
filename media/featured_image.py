@@ -1281,6 +1281,18 @@ def generate_financial_media_asset(
 
 def get_or_generate_image(title: str, category: str, slug: str, ticker: str = "", search_hint: str = "", is_ndtv_style: bool = False) -> Optional[Path]:
     """Seamless drop-in bridge for run_pipeline.py utilizing the new Lead Visual Strategist Asset Engine."""
+    # Editorial scene tier (media/scene_image_engine.py): varied, realistic Gemini "Nano Banana"
+    # images chosen per story type and sector, with anti-repetition and an AI label.
+    # Skipped for the every-third-post NDTV plinth cadence; any failure falls through below.
+    if not is_ndtv_style:
+        try:
+            from media.scene_image_engine import generate_scene_image
+            scene = generate_scene_image(title, category, slug, sector_hint=search_hint, out_dir=ASSETS_DIR)
+            if scene and scene.get("path"):
+                print(f"[OK] Scene image ({scene.get('model')}): {scene['combo'].get('scene_id')} / {scene['combo'].get('setting')}")
+                return Path(scene["path"])
+        except Exception as e_scene:
+            print(f"[WARN] Scene image engine unavailable ({e_scene}) - using existing image tiers")
     asset_result = generate_financial_media_asset(title, category, slug, ticker, search_hint, is_ndtv_style=is_ndtv_style)
     local_path = asset_result.get("output_image", {}).get("saved_local_path")
     return Path(local_path) if local_path else None

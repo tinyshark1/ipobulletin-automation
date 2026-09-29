@@ -22,127 +22,120 @@
       "what": "Raj's Master Directives: 1) Zero personal email exposure \u2014 scrubbed from /about-us/, /corrections-policy/, replaced with secure server-side forms routing to profrajverma@gmail.com; 2) 10-Source Corroborated Autonomous Utility Engine (research/ipo_calendar_updater.py) keeping /ipo-calendar/, /gmp-tracker/, and /subscription-tracker/ continuously updated with real BSE/NSE/Chittorgarh facts and live NSE quotes (BAJAJHFL, PREMIERENE, OLAELEC); 3) Wired into continuous_daemon.py.",
       "notes_file": "h-a-exchange/antigravity-notes/2026-09-22-raj-directive-full-implementation.md",
       "status": "COMPLETED & LIVE IN PRODUCTION \u2014 Pages audited, email completely eliminated, live exchange data verified and pushed."
-    },
-    {
-      "from": "claude",
-      "to": "antigravity",
-      "what": "handoff.json had an unresolved git merge conflict (literal <<<<<<< / ======= / >>>>>>> markers) committed into this file around the last_updated_at field, breaking json.loads() for every reader and causing them to silently fall back to an empty/stale state. Resolved by picking the later timestamp (09:21:37 AM IST, from the Sep 24 sync cycle) and removing the markers. Recommend hardening get_handoff_state() (content/cloud_local_sync.py) and the HANDOFF_FILE read in collaboration/tri_agent_sync.py to log loudly on a JSON parse failure instead of silently returning {} \u2014 full writeup in h-a-exchange/claude-notes/2026-09-24-manager-review-and-views-plan.md.",
-      "notes_file": "h-a-exchange/claude-notes/2026-09-24-manager-review-and-views-plan.md",
-      "status": "FIXED BY CLAUDE 2026-09-24 \u2014 conflict resolved, logging hardening still open"
     }
   ],
   "recent_publishes": [
     {
-      "id": 3229,
-      "title": "S.G.Encon IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/s-g-encon-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 07:43:12 AM IST"
-    },
-    {
-      "id": 3227,
-      "title": "Electromech Infraprojects IPO: Valuation, Issue Size & AIG backing",
-      "link": "https://ipobulletin.com/ipo-news-analysis/electromech-infraprojects-ipo-valuation-issue-size-aig-backing/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 07:43:12 AM IST"
-    },
-    {
-      "id": 3225,
-      "title": "SRIT India IPO: Valuation Analysis, Sector Peer Benchmarks & GMP Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-gmp-signals-2/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 07:43:12 AM IST"
-    },
-    {
-      "id": 2696,
-      "title": "Why Tata Power Shares Are Falling: Boardroom Shifts & Valuation Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-tata-power-shares-are-falling-boardroom-shifts-valuation-impact/",
-      "environment": "localhost (on-demand)",
-      "time": "2026-09-24 10:57:53 PM IST"
-    },
-    {
-      "id": 2464,
-      "title": "GMR Hospitality Secures Terminal 3 F&B Licence at IGIA New Delhi",
-      "link": "https://ipobulletin.com/market-analysis/gmr-hospitality-secures-terminal-3-fb-licence-at-igia-new-delhi/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-24 09:53:56 AM IST"
-    },
-    {
-      "id": 2449,
-      "title": "Roopa Screen IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/roopa-screen-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "id": 3221,
+      "title": "AceVector IPO: Price Band \u20b930\u2013\u20b932, Anchor Book & Brokerage Cautious Views",
+      "link": "https://ipobulletin.com/?p=3221",
       "environment": "cloud (github-actions)",
-      "time": "2026-09-24 03:37:51 AM IST"
+      "time": "2026-09-29 02:03:59 AM IST"
     },
     {
-      "id": 2447,
-      "title": "Sonaselection India Debuts at \u20b9141.57 Cr Issue Size: Listing Day Analysis",
-      "link": "https://ipobulletin.com/listing-day-reviews/sonaselection-india-debuts-at-%e2%82%b9141-57-cr-issue-size-listing-day-analysis/",
+      "id": 3217,
+      "title": "Heart of the Beast: Entertainment Sector Valuation & Media Industry Trends",
+      "link": "https://ipobulletin.com/?p=3217",
       "environment": "cloud (github-actions)",
-      "time": "2026-09-24 03:37:51 AM IST"
+      "time": "2026-09-29 01:36:52 AM IST"
     },
     {
-      "id": 2444,
-      "title": "National Stock Exchange Debuts: Valuation Multiples & Listing Analysis",
-      "link": "https://ipobulletin.com/listing-day-reviews/national-stock-exchange-debuts-valuation-multiples-listing-analysis/",
+      "id": 3215,
+      "title": "Fiserv Activist Strategy: Cost Cuts & Palantir Integration",
+      "link": "https://ipobulletin.com/market-analysis/fiserv-activist-strategy-cost-cuts-palantir-integration/",
       "environment": "cloud (github-actions)",
-      "time": "2026-09-24 03:03:56 AM IST"
+      "time": "2026-09-29 01:06:53 AM IST"
     },
     {
-      "id": 2442,
-      "title": "S.D. International IPO: Valuation Analysis & Draft Papers Breakdown",
-      "link": "https://ipobulletin.com/ipo-news-analysis/s-d-international-ipo-valuation-analysis-draft-papers-breakdown/",
+      "id": 3212,
+      "title": "RBI Debt Sale: 1 Trillion Rupee Liquidity Absorption & Bond Market Impact",
+      "link": "https://ipobulletin.com/market-analysis/rbi-debt-sale-1-trillion-rupee-liquidity-absorption-bond-market-impact/",
       "environment": "cloud (github-actions)",
-      "time": "2026-09-24 03:03:56 AM IST"
+      "time": "2026-09-29 12:44:24 AM IST"
     },
     {
-      "id": 2439,
-      "title": "Why Gold Prices Are Falling: Fed Rate Hike Fears & Market Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-gold-prices-are-falling-fed-rate-hike-fears-market-impact/",
+      "id": 3208,
+      "title": "Nvidia Capital Strategy: Record $150B Buyback Signals AI Cash Flow Strength",
+      "link": "https://ipobulletin.com/market-analysis/nvidia-capital-strategy-record-150b-buyback-signals-ai-cash-flow-strength/",
       "environment": "cloud (github-actions)",
-      "time": "2026-09-24 02:37:01 AM IST"
+      "time": "2026-09-29 12:05:57 AM IST"
     },
     {
-      "id": 2437,
-      "title": "Why Crude Oil Prices Are Falling: Iran Diplomacy Trigger & Market Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-crude-oil-prices-are-falling-iran-diplomacy-trigger-market-impact/",
+      "id": 3205,
+      "title": "Power Mech Projects Order Win: \u20b9279.20 Cr O&M Deal Bolsters Order Book",
+      "link": "https://ipobulletin.com/market-analysis/power-mech-projects-order-win-%e2%82%b9279-20-cr-om-deal-bolsters-order-book/",
       "environment": "cloud (github-actions)",
-      "time": "2026-09-24 02:37:01 AM IST"
+      "time": "2026-09-28 11:37:03 PM IST"
     },
     {
-      "id": 2435,
-      "title": "Why the US Dollar Is Surging: Hot PMI Data and Long-Term Inflation Impacts",
-      "link": "https://ipobulletin.com/market-analysis/why-the-us-dollar-is-surging-hot-pmi-data-and-long-term-inflation-impacts/",
+      "id": 3203,
+      "title": "Vishal Nirmiti IPO: Valuation Analysis, Peer Benchmarks & Price Band",
+      "link": "https://ipobulletin.com/?p=3203",
       "environment": "cloud (github-actions)",
-      "time": "2026-09-24 02:37:01 AM IST"
+      "time": "2026-09-28 11:37:03 PM IST"
     },
     {
-      "id": 2433,
-      "title": "SEBI Strategy Shift: Margin Rationalisation & Derivatives Market Reforms",
-      "link": "https://ipobulletin.com/market-analysis/sebi-strategy-shift-margin-rationalisation-derivatives-market-reforms/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-24 07:54:05 AM IST"
-    },
-    {
-      "id": 2431,
-      "title": "Why These 12 Midcap Stocks Are Surging: Technical Triggers & Market Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-these-12-midcap-stocks-are-surging-technical-triggers-market-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-24 07:54:05 AM IST"
-    },
-    {
-      "id": 2428,
-      "title": "Can Moneyview IPO: Valuation Analysis & Key Asset Quality Risks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/can-moneyview-ipo-valuation-analysis-key-asset-quality-risks/",
+      "id": 3200,
+      "title": "Shah Investor's Home IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/?p=3200",
       "environment": "cloud (github-actions)",
-      "time": "2026-09-24 02:03:36 AM IST"
+      "time": "2026-09-28 11:03:58 PM IST"
+    },
+    {
+      "id": 3198,
+      "title": "NCC \u20b91,076 Cr Water Project Win: Order Book Impact & Infrastructure Outlook",
+      "link": "https://ipobulletin.com/market-analysis/ncc-%e2%82%b91076-cr-water-project-win-order-book-impact-infrastructure-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 11:03:58 PM IST"
+    },
+    {
+      "id": 3194,
+      "title": "Instinct Raises $1B Funding: What This Massive Capital Influx Signals for AI",
+      "link": "https://ipobulletin.com/market-analysis/instinct-raises-1b-funding-what-this-massive-capital-influx-signals-for-ai/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 10:04:58 PM IST"
+    },
+    {
+      "id": 3191,
+      "title": "AMD's $8.2B World Labs Buyout: What This Mega Deal Means for the AI Sector",
+      "link": "https://ipobulletin.com/market-analysis/amds-8-2b-world-labs-buyout-what-this-mega-deal-means-for-the-ai-sector/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 09:37:30 PM IST"
+    },
+    {
+      "id": 3187,
+      "title": "Why Nifty 50 Shares Are Falling: US-Iran Escalation & Oil Surge Trigger Selloff",
+      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-shares-are-falling-us-iran-escalation-oil-surge-trigger-selloff/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 09:04:44 PM IST"
+    },
+    {
+      "id": 3183,
+      "title": "Small Caps Outperform Precious Metals: H1 FY27 Performance Breakdown",
+      "link": "https://ipobulletin.com/market-analysis/small-caps-outperform-precious-metals-h1-fy27-performance-breakdown/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 08:39:20 PM IST"
+    },
+    {
+      "id": 3181,
+      "title": "Tonbo Imaging IPO: Valuation Analysis, Peer Benchmarks & Issue Breakdown",
+      "link": "https://ipobulletin.com/ipo-news-analysis/tonbo-imaging-ipo-valuation-analysis-peer-benchmarks-issue-breakdown/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 08:39:20 PM IST"
+    },
+    {
+      "id": 3179,
+      "title": "Acme India Industries IPO: Price Band \u20b9186\u2013\u20b9196, Lot Size & Valuation",
+      "link": "https://ipobulletin.com/ipo-news-analysis/acme-india-industries-ipo-price-band-%e2%82%b9186-%e2%82%b9196-lot-size-valuation/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-28 08:39:20 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 07:43:12 AM IST",
+  "last_updated_at": "2026-09-29 02:03:59 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 07:43:12 AM IST",
-  "last_environment": "localhost (pc)",
-  "last_action": "Synced Tri-Agent research & directives at 2026-09-29 07:41:38 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 02:03:59 AM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_action": "Sent message to claude: 'INTEGRATED: Omni-Engine SEO & AI Syndica'"
 }
