@@ -440,7 +440,6 @@ def run():
     wait_for_pending_notifications(timeout=20.0)
 
     if published_count > 0:
-        import os
         env_label = "cloud (github-actions)" if os.getenv("GITHUB_ACTIONS") else "localhost (pc)"
         print(f"\n[SYNC] Updating exchange handoff and synchronizing state to GitHub ({env_label})...")
         update_handoff_state(env_label, new_publishes=newly_published)
