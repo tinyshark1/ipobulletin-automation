@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3437,
+      "title": "CleanMax: Green Bond Issuance & Nuvoco Deal Bolster Balance Sheet",
+      "link": "https://ipobulletin.com/market-analysis/cleanmax-green-bond-issuance-nuvoco-deal-bolster-balance-sheet/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 04:06:27 PM IST"
+    },
+    {
       "id": 3432,
       "title": "India 10-Year Bond Yields: Why Softer US Treasuries and Crude Prices Sparked a Rebound",
       "link": "https://ipobulletin.com/market-analysis/india-10-year-bond-yields-why-softer-us-treasuries-and-crude-prices-sparked-a-rebound/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/why-bosch-home-comfort-shares-are-surging-ac-price-hikes-91-rebound/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 10:05:02 AM IST"
-    },
-    {
-      "id": 3374,
-      "title": "CleanMax Strategy: Nuvoco Deal & \u20b91,063 Cr Block Trade Shape Outlook",
-      "link": "https://ipobulletin.com/market-analysis/cleanmax-strategy-nuvoco-deal-%e2%82%b91063-cr-block-trade-shape-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 10:05:02 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 03:40:44 PM IST",
+  "last_updated_at": "2026-09-29 04:06:27 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 03:40:44 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 04:06:27 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-29 05:03:12 PM IST"
 }
