@@ -4,6 +4,27 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3529,
+      "title": "Dudani Retail IPO: Valuation Analysis, Sector Peer Benchmarks & GMP",
+      "link": "https://ipobulletin.com/gmp-updates/dudani-retail-ipo-valuation-analysis-sector-peer-benchmarks-gmp/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 10:04:28 PM IST"
+    },
+    {
+      "id": 3527,
+      "title": "India 10-Year Bond Yields: US Treasury Relief Snaps Four-Day Slide",
+      "link": "https://ipobulletin.com/market-analysis/india-10-year-bond-yields-us-treasury-relief-snaps-four-day-slide/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 10:04:28 PM IST"
+    },
+    {
+      "id": 3525,
+      "title": "Anthropic IPO Valuation & Risks: Inside the $2 Trillion Listing Filing",
+      "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-valuation-risks-inside-the-2-trillion-listing-filing/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 10:04:28 PM IST"
+    },
+    {
       "id": 3518,
       "title": "Royal Chain IPO: \u20b91,000-Crore Issue, B2B Jewellery Growth & Key Risks",
       "link": "https://ipobulletin.com/ipo-news-analysis/royal-chain-ipo-%e2%82%b91000-crore-issue-b2b-jewellery-growth-key-risks/",
@@ -86,32 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/cleanmax-green-bond-issue-nuvoco-deal-balance-sheet-valuation-analysis/",
       "environment": "localhost (pc)",
       "time": "2026-09-30 01:05:51 AM IST"
-    },
-    {
-      "id": 3483,
-      "title": "Transport Corporation Buyback: \u20b9150 Cr Plan & Subsidiary Expansion Strategy",
-      "link": "https://ipobulletin.com/market-analysis/transport-corporation-buyback-%e2%82%b9150-cr-plan-subsidiary-expansion-strategy/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-30 01:05:51 AM IST"
-    },
-    {
-      "id": 3481,
-      "title": "Anthropic IPO Valuation & AI Risks: Inside the $2T Prospectus & Loss",
-      "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-valuation-ai-risks-inside-the-2t-prospectus-loss/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-30 01:05:51 AM IST"
-    },
-    {
-      "id": 3478,
-      "title": "Midcap Stock Accumulation: 4-Quarter MF Buying Triggers Up to 98% Rally",
-      "link": "https://ipobulletin.com/market-analysis/midcap-stock-accumulation-4-quarter-mf-buying-triggers-up-to-98-rally/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 07:05:47 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 09:37:56 PM IST",
+  "last_updated_at": "2026-09-29 10:04:28 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 09:37:56 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 10:04:28 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 01:36:12 AM IST"
 }
