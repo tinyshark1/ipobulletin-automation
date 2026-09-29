@@ -4,6 +4,27 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3492,
+      "title": "Rupee Plummets Past 96: RBI Defense Strategies and Macroeconomic Fallout",
+      "link": "https://ipobulletin.com/market-analysis/rupee-plummets-past-96-rbi-defense-strategies-and-macroeconomic-fallout/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 07:39:00 PM IST"
+    },
+    {
+      "id": 3490,
+      "title": "Why Nifty 50 Is Falling: September Sell-Off Trigger & Support Levels",
+      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-is-falling-september-sell-off-trigger-support-levels/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 07:39:00 PM IST"
+    },
+    {
+      "id": 3487,
+      "title": "AssetGro Fintech Files Pre-Filed IPO: Valuation & Strategy Insights",
+      "link": "https://ipobulletin.com/ipo-news-analysis/assetgro-fintech-files-pre-filed-ipo-valuation-strategy-insights/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 07:39:00 PM IST"
+    },
+    {
       "id": 3485,
       "title": "CleanMax Green Bond Issue & Nuvoco Deal: Balance Sheet & Valuation Analysis",
       "link": "https://ipobulletin.com/market-analysis/cleanmax-green-bond-issue-nuvoco-deal-balance-sheet-valuation-analysis/",
@@ -86,25 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-broker-views-valuation-benchmarks-day-3-subscription/",
       "environment": "localhost (pc)",
       "time": "2026-09-30 12:01:28 AM IST"
-    },
-    {
-      "id": 3458,
-      "title": "Moneyview IPO Subscription & Allotment: Basis Finalised at 101.87x Demand",
-      "link": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-subscription-allotment-basis-finalised-at-101-87x-demand/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-30 12:01:28 AM IST"
-    },
-    {
-      "id": 3455,
-      "title": "Why Indian Stock Markets Are Volatile: Nifty Closing Auction & FII Flows",
-      "link": "https://ipobulletin.com/market-analysis/why-indian-stock-markets-are-volatile-nifty-closing-auction-fii-flows/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 11:29:06 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-30 01:05:51 AM IST",
-  "last_environment": "localhost (pc)",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-30 01:05:51 AM IST",
+  "last_updated_at": "2026-09-29 07:39:00 PM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 07:39:00 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 01:04:05 AM IST"
 }
