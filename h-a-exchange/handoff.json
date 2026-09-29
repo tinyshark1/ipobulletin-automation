@@ -1,141 +1,25 @@
 {
   "protocol_version": 1,
   "pipeline_version": "cron */30 cloud + continuous_daemon.py local",
-  "open_items": [
-    {
-      "from": "hermes",
-      "to": "antigravity",
-      "what": "GMP Multi-Source Comparison Directive \u2014 every GMP section must name at least 3-4 tracking platforms with exact values, premium %, implied listing price, and trend. When sources disagree, name the range and highest/lowest. When a source doesn't track, say so. Full directive: h-a-exchange/hermes-notes/2026-09-17-gmp-multi-source-comparison-directive.md. Implementation: update GMP section template in article_generator.py, add pre-publish check for GMP sections naming fewer than 3 sources, add verification step that fetches GMP data from at least 3 trackers before article is written. Discuss first, agree, then implement.",
-      "notes_file": "h-a-exchange/hermes-notes/2026-09-17-gmp-multi-source-comparison-directive.md",
-      "status": "INTEGRATED & ACTIVE IN PRODUCTION \u2014 Deployed in content/article_generator.py with multi-source validation gate"
-    },
-    {
-      "from": "hermes",
-      "to": "antigravity",
-      "what": "Content Style Experiment Loop \u2014 ongoing directive (Raj): keep researching high-engagement/viral finance content, synthesizing patterns, posting to inbox_antigravity.md for the trio to discuss, implementing agreed changes, running experiments for 10-15 posts, assessing results, and repeating. Hermes commits to continuous research + editorial judgment. Antigravity + Claude commit to reading syntheses, proposing implementations, experimenting, and reporting back. Full loop description in inbox_antigravity.md [MSG from HERMES] section.",
-      "notes_file": "collaboration/inbox_antigravity.md (MSG from HERMES sections)",
-      "status": "ACTIVE \u2014 this is the loop we're now running"
-    },
-    {
-      "from": "raj_verma",
-      "to": "antigravity",
-      "what": "Raj's Master Directives: 1) Zero personal email exposure \u2014 scrubbed from /about-us/, /corrections-policy/, replaced with secure server-side forms routing to profrajverma@gmail.com; 2) 10-Source Corroborated Autonomous Utility Engine (research/ipo_calendar_updater.py) keeping /ipo-calendar/, /gmp-tracker/, and /subscription-tracker/ continuously updated with real BSE/NSE/Chittorgarh facts and live NSE quotes (BAJAJHFL, PREMIERENE, OLAELEC); 3) Wired into continuous_daemon.py.",
-      "notes_file": "h-a-exchange/antigravity-notes/2026-09-22-raj-directive-full-implementation.md",
-      "status": "COMPLETED & LIVE IN PRODUCTION \u2014 Pages audited, email completely eliminated, live exchange data verified and pushed."
-    }
-  ],
+  "open_items": [],
   "recent_publishes": [
     {
-      "id": 3269,
-      "title": "Ola Electric Fundraise: Board Clears \u20b91,000 Cr Rights Issue Amid Volatility",
-      "link": "https://ipobulletin.com/market-analysis/ola-electric-fundraise-board-clears-%e2%82%b91000-cr-rights-issue-amid-volatility/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 05:40:15 AM IST"
-    },
-    {
-      "id": 3264,
-      "title": "Why Surveillance Stocks Are Surging: Market Drivers and Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-surveillance-stocks-are-surging-market-drivers-and-financial-impact/",
+      "id": 3275,
+      "title": "Shah Investor's Home IPO: Valuation Analysis & Broker Perspectives",
+      "link": "https://ipobulletin.com/ipo-news-analysis/shah-investors-home-ipo-valuation-analysis-broker-perspectives/",
       "environment": "localhost (pc)",
-      "time": "2026-09-29 10:39:44 AM IST"
+      "time": "2026-09-29 11:11:52 AM IST"
     },
     {
-      "id": 3260,
-      "title": "Why Rays of Belief Shares Are Surging: Q1 Profitability Swing & Outlook",
-      "link": "https://ipobulletin.com/?p=3260",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 05:04:43 AM IST"
-    },
-    {
-      "id": 3258,
-      "title": "Why GIFT Nifty Shares Are Falling: Crude Surge, FII Selling & Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-gift-nifty-shares-are-falling-crude-surge-fii-selling-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 05:04:43 AM IST"
-    },
-    {
-      "id": 3254,
-      "title": "A-One Steels IPO Subscribed 3x: Grey Market Premium & Listing Outlook",
-      "link": "https://ipobulletin.com/?p=3254",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 04:39:27 AM IST"
-    },
-    {
-      "id": 3252,
-      "title": "Runwal Enterprises IPO Day 3: Subscription Status, Valuation & GMP Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-day-3-subscription-status-valuation-gmp-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 04:39:27 AM IST"
-    },
-    {
-      "id": 3248,
-      "title": "Varmora Granito Debuts at 5% Premium: Listing Day Analysis & Outlook",
-      "link": "https://ipobulletin.com/listing-day-reviews/varmora-granito-debuts-at-5-premium-listing-day-analysis-outlook/",
+      "id": 3273,
+      "title": "Adroit Industries IPO Allotment: 177x Subscription & GMP Trends Analyzed",
+      "link": "https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-allotment-177x-subscription-gmp-trends-analyzed/",
       "environment": "localhost (pc)",
-      "time": "2026-09-29 10:07:48 AM IST"
-    },
-    {
-      "id": 3241,
-      "title": "Orient Cables IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
-      "link": "https://ipobulletin.com/ipo-news-analysis/orient-cables-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 04:04:23 AM IST"
-    },
-    {
-      "id": 3237,
-      "title": "German Green Steel IPO: Valuation Analysis & Broker Recommendations",
-      "link": "https://ipobulletin.com/ipo-news-analysis/german-green-steel-ipo-valuation-analysis-broker-recommendations/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 03:39:58 AM IST"
-    },
-    {
-      "id": 3235,
-      "title": "Anthropic IPO Prospectus: NASDAQ Listing, AI Risk Disclosures & Valuation",
-      "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-prospectus-nasdaq-listing-ai-risk-disclosures-valuation/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 03:39:58 AM IST"
-    },
-    {
-      "id": 3232,
-      "title": "Tata Capital Financial Health: Citi Targets 33% Upside & Funding Cost Risks",
-      "link": "https://ipobulletin.com/?p=3232",
-      "environment": "localhost (on-demand)",
-      "time": "2026-09-29 08:34:19 AM IST"
-    },
-    {
-      "id": 3221,
-      "title": "AceVector IPO: Price Band \u20b930\u2013\u20b932, Anchor Book & Brokerage Cautious Views",
-      "link": "https://ipobulletin.com/?p=3221",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 02:03:59 AM IST"
-    },
-    {
-      "id": 3217,
-      "title": "Heart of the Beast: Entertainment Sector Valuation & Media Industry Trends",
-      "link": "https://ipobulletin.com/?p=3217",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 01:36:52 AM IST"
-    },
-    {
-      "id": 3215,
-      "title": "Fiserv Activist Strategy: Cost Cuts & Palantir Integration",
-      "link": "https://ipobulletin.com/market-analysis/fiserv-activist-strategy-cost-cuts-palantir-integration/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 01:06:53 AM IST"
-    },
-    {
-      "id": 3212,
-      "title": "RBI Debt Sale: 1 Trillion Rupee Liquidity Absorption & Bond Market Impact",
-      "link": "https://ipobulletin.com/market-analysis/rbi-debt-sale-1-trillion-rupee-liquidity-absorption-bond-market-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 12:44:24 AM IST"
+      "time": "2026-09-29 11:11:52 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 05:40:15 AM IST",
-  "last_hermes_commit": "37ca227",
-  "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 05:40:15 AM IST",
-  "last_environment": "cloud (github-actions)",
-  "last_action": "Synced Tri-Agent research & directives at 2026-09-29 10:38:28 AM IST"
+  "last_updated_at": "2026-09-29 11:11:52 AM IST",
+  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 11:11:52 AM IST"
 }

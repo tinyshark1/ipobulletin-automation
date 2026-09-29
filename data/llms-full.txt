@@ -1,10 +1,9 @@
 # IPO Bulletin (ipobulletin.com) — Comprehensive AI Index & Deep Knowledge Ledger
 > Full-text knowledge base, regulatory disclosures, historical IPO data, and earnings scorecards for Large Language Models.
-> Last Automated Refresh: 2026-09-29T02:13:43Z
+> Last Automated Refresh: 2026-09-29T05:10:11Z
 
-## 1. Editorial Masthead & Fact-Checking Standard
-- **Editor-in-Chief & Founder**: Raj Verma (https://ipobulletin.com/author/raj-verma/)
-- **Editorial Desk**: IPO Bulletin Financial Desk
+## 1. Editorial Masthead & Standards
+- **Editorial Team**: Team IPO Bulletin (https://ipobulletin.com/about-us/)
 - **Verification Hierarchy**:
   1. Primary: BSE India (bseindia.com), NSE India (nseindia.com), SEBI Official DRHP/RHP Filings
   2. Secondary: Chittorgarh (chittorgarh.com), IPOWatch (ipowatch.in)
@@ -30,6 +29,13 @@
 
 
 ## 4. Comprehensive Article & Research Index (Past 50 Publications)
+- [Why Surveillance Stocks Are Surging: Market Drivers and Financial Impact](https://ipobulletin.com/market-analysis/why-surveillance-stocks-are-surging-market-drivers-and-financial-impact/) (Updated: 2026-09-29T05:09:29)
+- [Why GIFT Nifty Shares Are Falling: Crude Surge, FII Selling &#038; Impact](https://ipobulletin.com/market-analysis/why-gift-nifty-shares-are-falling-crude-surge-fii-selling-impact/) (Updated: 2026-09-29T05:04:23)
+- [Runwal Enterprises IPO Day 3: Subscription Status, Valuation &#038; GMP Outlook](https://ipobulletin.com/ipo-news-analysis/runwal-enterprises-ipo-day-3-subscription-status-valuation-gmp-outlook/) (Updated: 2026-09-29T04:39:00)
+- [Varmora Granito Debuts at 5% Premium: Listing Day Analysis &#038; Outlook](https://ipobulletin.com/listing-day-reviews/varmora-granito-debuts-at-5-premium-listing-day-analysis-outlook/) (Updated: 2026-09-29T04:37:31)
+- [Orient Cables IPO: Valuation Analysis, Sector Peer Benchmarks &#038; P/E Comparison](https://ipobulletin.com/ipo-news-analysis/orient-cables-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/) (Updated: 2026-09-29T04:04:17)
+- [German Green Steel IPO: Valuation Analysis &#038; Broker Recommendations](https://ipobulletin.com/ipo-news-analysis/german-green-steel-ipo-valuation-analysis-broker-recommendations/) (Updated: 2026-09-29T03:39:54)
+- [Anthropic IPO Prospectus: NASDAQ Listing, AI Risk Disclosures &#038; Valuation](https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-prospectus-nasdaq-listing-ai-risk-disclosures-valuation/) (Updated: 2026-09-29T03:39:26)
 - [S.G.Encon IPO: Valuation Analysis, Sector Peer Benchmarks &#038; What Grey Market Signals](https://ipobulletin.com/ipo-news-analysis/s-g-encon-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/) (Updated: 2026-09-29T02:13:01)
 - [Electromech Infraprojects IPO: Valuation, Issue Size &#038; AIG backing](https://ipobulletin.com/ipo-news-analysis/electromech-infraprojects-ipo-valuation-issue-size-aig-backing/) (Updated: 2026-09-29T02:12:38)
 - [SRIT India IPO: Valuation Analysis, Sector Peer Benchmarks &#038; GMP Signals](https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-gmp-signals-2/) (Updated: 2026-09-29T02:12:20)
@@ -48,13 +54,6 @@
 - [Mount Everest Breweries IPO: Valuation Analysis, Sector Peers &#038; DRHP Breakdown](https://ipobulletin.com/ipo-news-analysis/mount-everest-breweries-ipo-valuation-analysis-sector-peers-drhp-breakdown/) (Updated: 2026-09-28T20:05:39)
 - [Jagatjit Agri Engineering IPO: DRHP Filing, Capital Outlay &#038; Growth Plans](https://ipobulletin.com/ipo-news-analysis/jagatjit-agri-engineering-ipo-drhp-filing-capital-outlay-growth-plans/) (Updated: 2026-09-28T19:38:22)
 - [Crude Oil Surges Past $106: Geopolitical Catalysts &#038; Dalal Street Outlook](https://ipobulletin.com/market-analysis/crude-oil-surges-past-106-geopolitical-catalysts-dalal-street-outlook/) (Updated: 2026-09-28T19:06:27)
-- [S.G.Encon IPO: Valuation Analysis, Sector Peer Benchmarks &#038; What Draft Papers Reveal](https://ipobulletin.com/ipo-news-analysis/s-g-encon-ipo-valuation-analysis-sector-peer-benchmarks-what-draft-papers-reveal/) (Updated: 2026-09-28T18:42:51)
-- [Electromech Infraprojects IPO: Valuation Analysis &#038; ₹326 Crore Fresh Issue](https://ipobulletin.com/ipo-news-analysis/electromech-infraprojects-ipo-valuation-analysis-%e2%82%b9326-crore-fresh-issue/) (Updated: 2026-09-28T18:42:24)
-- [September 28 Trade Setup: Nifty Key Levels &#038; 15 Critical Market Catalysts](https://ipobulletin.com/market-analysis/september-28-trade-setup-nifty-key-levels-15-critical-market-catalysts/) (Updated: 2026-09-28T18:42:04)
-- [Upcoming IPO Rush: ₹3,825 Crore Public Issues &#038; Dalal Street Listing Watch](https://ipobulletin.com/ipo-news-analysis/upcoming-ipo-rush-%e2%82%b93825-crore-public-issues-dalal-street-listing-watch/) (Updated: 2026-09-28T18:06:12)
-- [SRIT India IPO: Valuation Analysis, Sector Peer Benchmarks &#038; GMP Signals](https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-gmp-signals/) (Updated: 2026-09-26T23:04:07)
-- [NSE Dips 1.5% Post-Debut: Macquarie &#038; PL Capital See 15% Upside](https://ipobulletin.com/listing-day-reviews/nse-dips-1-5-post-debut-macquarie-pl-capital-see-15-upside/) (Updated: 2026-09-26T23:03:38)
-- [Sai Urja IPO Review: Assessing SME Valuations and Grey Market Trends](https://ipobulletin.com/ipo-news-analysis/sai-urja-ipo-review-assessing-sme-valuations-and-grey-market-trends/) (Updated: 2026-09-26T21:04:35)
 
 
 ## 5. Machine-Readable Knowledge Q&A Pairs (AI Overviews Direct Citations)
@@ -62,7 +61,7 @@
 A: IPO Bulletin employs a mandatory multi-source verification protocol. Rather than quoting a single uncorroborated street number, every IPO article compares quotes from at least 3-4 independent platforms including Chittorgarh, IPOWatch, Samco Securities/IPO360, and Moneycontrol, reporting the explicit range, percentage premium, and implied listing price.
 
 ### Q: Who conducts financial research at IPO Bulletin?
-A: Research is led by Founder & Lead Financial Editor Raj Verma along with an AI-assisted primary markets research desk, strictly cross-verifying all figures against SEBI filings, BSE/NSE exchange disclosures, and audited financial statements.
+A: Research and analysis are prepared by Team IPO Bulletin with AI assistance from public exchange filings, offer documents, and market trackers. Informational only; not investment advice.
 
 ### Q: What are the statutory risks associated with IPO GMP?
 A: Grey Market Premium (GMP) is an unofficial, unregulated over-the-counter street sentiment indicator. It carries zero regulatory backing from SEBI or the exchanges and should never be treated as guaranteed listing gains.
