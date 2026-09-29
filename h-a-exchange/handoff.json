@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3376,
+      "title": "Why Bosch Home Comfort Shares Are Surging: AC Price Hikes & 91% Rebound",
+      "link": "https://ipobulletin.com/market-analysis/why-bosch-home-comfort-shares-are-surging-ac-price-hikes-91-rebound/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 10:05:02 AM IST"
+    },
+    {
+      "id": 3374,
+      "title": "CleanMax Strategy: Nuvoco Deal & \u20b91,063 Cr Block Trade Shape Outlook",
+      "link": "https://ipobulletin.com/market-analysis/cleanmax-strategy-nuvoco-deal-%e2%82%b91063-cr-block-trade-shape-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 10:05:02 AM IST"
+    },
+    {
       "id": 3370,
       "title": "Why Honasa Consumer Shares Are Falling: \u20b9643 Cr Block Deal Triggers Volatility",
       "link": "https://ipobulletin.com/market-analysis/why-honasa-consumer-shares-are-falling-%e2%82%b9643-cr-block-deal-triggers-volatility/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/azad-engineering-expansion-manufacturing-footprint-boost-outlook/",
       "environment": "localhost (pc)",
       "time": "2026-09-29 01:52:05 PM IST"
-    },
-    {
-      "id": 3331,
-      "title": "Orient Cables IPO: Subscription Surges Past 11x on Final Bidding Day",
-      "link": "https://ipobulletin.com/ipo-news-analysis/orient-cables-ipo-subscription-surges-past-11x-on-final-bidding-day/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 01:52:05 PM IST"
-    },
-    {
-      "id": 3327,
-      "title": "Sensex Plunges 512 Points: Crude Shock, FII Outflows & Key Market Triggers",
-      "link": "https://ipobulletin.com/market-analysis/sensex-plunges-512-points-crude-shock-fii-outflows-key-market-triggers/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 08:06:49 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 03:28:59 PM IST",
-  "last_environment": "localhost (pc)",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 03:28:59 PM IST",
+  "last_updated_at": "2026-09-29 10:05:02 AM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 10:05:02 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-29 03:27:23 PM IST"
 }
