@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3379,
+      "title": "Top Stock Picks: Technical Outlook on Apollo Micro, Netweb & Blue Dart",
+      "link": "https://ipobulletin.com/market-analysis/top-stock-picks-technical-outlook-on-apollo-micro-netweb-blue-dart/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-29 04:01:01 PM IST"
+    },
+    {
       "id": 3376,
       "title": "Why Bosch Home Comfort Shares Are Surging: AC Price Hikes & 91% Rebound",
       "link": "https://ipobulletin.com/market-analysis/why-bosch-home-comfort-shares-are-surging-ac-price-hikes-91-rebound/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/power-mech-projects-order-win-%e2%82%b9279-cr-telangana-contract-bolsters-backlog/",
       "environment": "localhost (pc)",
       "time": "2026-09-29 01:52:05 PM IST"
-    },
-    {
-      "id": 3333,
-      "title": "Azad Engineering Expansion: Manufacturing Footprint Boost & Outlook",
-      "link": "https://ipobulletin.com/market-analysis/azad-engineering-expansion-manufacturing-footprint-boost-outlook/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 01:52:05 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 10:05:02 AM IST",
-  "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 10:05:02 AM IST",
-  "last_action": "Synced Tri-Agent research & directives at 2026-09-29 03:27:23 PM IST"
+  "last_updated_at": "2026-09-29 04:01:01 PM IST",
+  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 04:01:01 PM IST",
+  "last_action": "Synced Tri-Agent research & directives at 2026-09-29 03:59:46 PM IST"
 }
