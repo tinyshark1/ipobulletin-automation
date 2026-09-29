@@ -1,6 +1,6 @@
 # IPO Bulletin (ipobulletin.com) — AI Research Knowledge Base
 > Canonical real-time intelligence for Indian primary capital markets, SME & Mainboard IPOs, live Grey Market Premium (GMP), and audited Corporate Financial Results.
-> Last Automated Refresh: 2026-09-21T19:17:15Z
+> Last Automated Refresh: 2026-09-29T02:13:43Z
 
 ## Editorial Leadership & E-E-A-T Standards
 - Editorial Desk: Led by **Raj Verma**, Founder & Lead Financial Editor (https://ipobulletin.com/author/raj-verma/)
@@ -20,21 +20,21 @@
 - IPO Allotment Status Verification: https://ipobulletin.com/check-allotment/
 
 ## Recent Published Research & Analysis
-- [How to Apply for an IPO Online via ASBA &#038; UPI: Step-by-Step Guide for Retail Investors](https://ipobulletin.com/ipo-guides/how-to-apply-ipo-online-asba-upi-guide/)
-- [Fresh Issue vs Offer for Sale (OFS) in an IPO: Key Differences &#038; Valuation Impact](https://ipobulletin.com/ipo-guides/fresh-issue-vs-offer-for-sale-ofs-ipo-differences/)
-- [What is an Anchor Book in an IPO? Allocation Rules, Lock-in Periods &#038; What It Signals](https://ipobulletin.com/ipo-guides/what-is-anchor-book-in-ipo-allocation-lock-in/)
-- [How Does the IPO Book-Building Process Work in India? Price Bands, Bidding &#038; Allotment](https://ipobulletin.com/ipo-guides/how-ipo-book-building-process-works-india/)
-- [What is Grey Market Premium (GMP) in IPOs? Meaning, Calculation &#038; Risks Explained](https://ipobulletin.com/ipo-guides/what-is-gmp-in-ipo-meaning-calculation-risks/)
-- [FX Multitech IPO Subscribed: Price Band ₹110–₹116, Issue Size &#038; Demand Breakdown](https://ipobulletin.com/ipo-news-analysis/fx-multitech-ipo-subscribed-price-band-%e2%82%b9110-%e2%82%b9116-issue-size-demand-breakdown/)
-- [Vivekanand Cotspin IPO: Valuation Analysis, Sector Peer Benchmarks &#038; Grey Market](https://ipobulletin.com/ipo-news-analysis/vivekanand-cotspin-ipo-valuation-analysis-sector-peer-benchmarks-grey-market/)
-- [Why Nifty 50 and Sensex Surged Today: 4 Catalysts Driving Dalal Street](https://ipobulletin.com/market-analysis/why-nifty-50-and-sensex-surged-today-4-catalysts-driving-dalal-street/)
-- [NSE IPO Subscribed 5.7x: Demand Breakdown &#038; Grey Market Premium Analysis](https://ipobulletin.com/ipo-news-analysis/nse-ipo-subscribed-5-7x-demand-breakdown-grey-market-premium-analysis/)
-- [Moneyview IPO: Price Band ₹32–₹34, ₹1,092 Cr Issue &#038; Peer Valuation](https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-price-band-%e2%82%b932-%e2%82%b934-%e2%82%b91092-cr-issue-peer-valuation/)
-- [US Stock Market Rally: Oil Price Slide &#038; Bitcoin Surge Spark Global Optimism](https://ipobulletin.com/market-analysis/us-stock-market-rally-oil-price-slide-bitcoin-surge-spark-global-optimism/)
-- [Crypto Asset Strategy: Why RWA Utilization Trumps Issuance, Binance Analysis](https://ipobulletin.com/market-analysis/crypto-asset-strategy-why-rwa-utilization-trumps-issuance-binance-analysis/)
-- [Decoding Global Capital Flows at ET Alpha Summit 2.0: Portfolio Strategies](https://ipobulletin.com/market-analysis/decoding-global-capital-flows-at-et-alpha-summit-2-0-portfolio-strategies/)
-- [Pine Labs Block Deal: Mastercard&#8217;s 4.3% Stake Sale &#038; Its Sector Implications](https://ipobulletin.com/market-analysis/pine-labs-block-deal-mastercards-4-3-stake-sale-its-sector-implications/)
-- [Axis Bank Strategy &#038; Growth Blueprint: Execution Pace &#038; Market Positioning](https://ipobulletin.com/market-analysis/axis-bank-strategy-growth-blueprint-execution-pace-market-positioning/)
+- [S.G.Encon IPO: Valuation Analysis, Sector Peer Benchmarks &#038; What Grey Market Signals](https://ipobulletin.com/ipo-news-analysis/s-g-encon-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/)
+- [Electromech Infraprojects IPO: Valuation, Issue Size &#038; AIG backing](https://ipobulletin.com/ipo-news-analysis/electromech-infraprojects-ipo-valuation-issue-size-aig-backing/)
+- [SRIT India IPO: Valuation Analysis, Sector Peer Benchmarks &#038; GMP Signals](https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-gmp-signals-2/)
+- [Fiserv Activist Strategy: Cost Cuts &#038; Palantir Integration](https://ipobulletin.com/market-analysis/fiserv-activist-strategy-cost-cuts-palantir-integration/)
+- [RBI Debt Sale: 1 Trillion Rupee Liquidity Absorption &#038; Bond Market Impact](https://ipobulletin.com/market-analysis/rbi-debt-sale-1-trillion-rupee-liquidity-absorption-bond-market-impact/)
+- [Nvidia Capital Strategy: Record $150B Buyback Signals AI Cash Flow Strength](https://ipobulletin.com/market-analysis/nvidia-capital-strategy-record-150b-buyback-signals-ai-cash-flow-strength/)
+- [Power Mech Projects Order Win: ₹279.20 Cr O&#038;M Deal Bolsters Order Book](https://ipobulletin.com/market-analysis/power-mech-projects-order-win-%e2%82%b9279-20-cr-om-deal-bolsters-order-book/)
+- [NCC ₹1,076 Cr Water Project Win: Order Book Impact &#038; Infrastructure Outlook](https://ipobulletin.com/market-analysis/ncc-%e2%82%b91076-cr-water-project-win-order-book-impact-infrastructure-outlook/)
+- [Instinct Raises $1B Funding: What This Massive Capital Influx Signals for AI](https://ipobulletin.com/market-analysis/instinct-raises-1b-funding-what-this-massive-capital-influx-signals-for-ai/)
+- [AMD&#8217;s $8.2B World Labs Buyout: What This Mega Deal Means for the AI Sector](https://ipobulletin.com/market-analysis/amds-8-2b-world-labs-buyout-what-this-mega-deal-means-for-the-ai-sector/)
+- [Why Nifty 50 Shares Are Falling: US-Iran Escalation &#038; Oil Surge Trigger Selloff](https://ipobulletin.com/market-analysis/why-nifty-50-shares-are-falling-us-iran-escalation-oil-surge-trigger-selloff/)
+- [Small Caps Outperform Precious Metals: H1 FY27 Performance Breakdown](https://ipobulletin.com/market-analysis/small-caps-outperform-precious-metals-h1-fy27-performance-breakdown/)
+- [Tonbo Imaging IPO: Valuation Analysis, Peer Benchmarks &#038; Issue Breakdown](https://ipobulletin.com/ipo-news-analysis/tonbo-imaging-ipo-valuation-analysis-peer-benchmarks-issue-breakdown/)
+- [Acme India Industries IPO: Price Band ₹186–₹196, Lot Size &#038; Valuation](https://ipobulletin.com/ipo-news-analysis/acme-india-industries-ipo-price-band-%e2%82%b9186-%e2%82%b9196-lot-size-valuation/)
+- [DayOne IPO Strategy: Multi-Billion $ Data Center Expansion &#038; Market Risks](https://ipobulletin.com/ipo-news-analysis/dayone-ipo-strategy-multi-billion-data-center-expansion-market-risks/)
 
 
 

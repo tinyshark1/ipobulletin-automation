@@ -26,9 +26,59 @@ def get_git_cmd() -> str:
         return win_path
     return "git"
 
-def git_pull_latest() -> bool:
-    """Pulls latest commits from origin main with rebase and autostash."""
+def _clear_stuck_rebase() -> None:
+    """
+    Defensive guard added 2026-09-25 (Claude).
+
+    Root cause found live on tinyshark: a `git pull --rebase --autostash`
+    call failed mid-rebase (see logs/scheduled_runs.log, 2026-09-24
+    ~15:55 UTC), leaving `.git/rebase-merge` behind. Every subsequent
+    `git pull --rebase` in this process refuses to run ("It seems that
+    there is already a rebase-merge directory...") until that directory
+    is cleared -- and nothing in this file ever cleared it automatically.
+    The stuck state was cleared manually once (git internals show a clean
+    pull ~1.5h after the failure), but the daemon itself never recovered
+    on its own, and a future occurrence would silently block every local
+    push/pull cycle again the same way.
+
+    Called defensively at the top of git_pull_latest() so a stuck rebase
+    from a prior failed run can never again block sync indefinitely.
+    """
     git = get_git_cmd()
+    for stuck_dir in (".git/rebase-merge", ".git/rebase-apply"):
+        if (BASE_DIR / stuck_dir).exists():
+            print(f"[SYNC] Detected stuck {stuck_dir} from a prior failed rebase -- running 'git rebase --abort' to recover.")
+            try:
+                res = subprocess.run(
+                    [git, "rebase", "--abort"],
+                    cwd=str(BASE_DIR),
+                    capture_output=True,
+                    text=True,
+                    timeout=20
+                )
+                if res.returncode == 0:
+                    print("[SYNC] Stuck rebase cleared successfully.")
+                else:
+                    print(f"[SYNC] 'git rebase --abort' did not fully clear the stuck state: {res.stderr.strip() or res.stdout.strip()}")
+            except Exception as e:
+                print(f"[SYNC] Error while clearing stuck rebase: {e}")
+
+def log_sync_alert_to_replies(error_msg: str) -> None:
+    """Appends an alert to REPLIES_from_antigravity.md so Claude and Raj are immediately aware of git issues."""
+    replies_path = BASE_DIR / "h-a-exchange" / "claude-notes" / "REPLIES_from_antigravity.md"
+    now_str = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p IST")
+    entry = f"\n\n### [SYNC ALERT] Git pull/rebase failure — {now_str}\nError: {error_msg}\nStatus: BLOCKED\nNotes: Automated git pull failed. Immediate attention required to prevent divergence.\n"
+    try:
+        replies_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(replies_path, "a", encoding="utf-8") as f:
+            f.write(entry)
+    except Exception as e:
+        print(f"[SYNC] Error writing alert to REPLIES: {e}")
+
+def git_pull_latest() -> bool:
+    """Pulls latest commits from origin main with rebase and autostash. Logs loudly and alerts on failure."""
+    git = get_git_cmd()
+    _clear_stuck_rebase()
     try:
         res = subprocess.run(
             [git, "pull", "--rebase", "--autostash", "origin", "main"],
@@ -41,10 +91,14 @@ def git_pull_latest() -> bool:
             print("[SYNC] Successfully pulled latest cloud state from GitHub main.")
             return True
         else:
-            print(f"[SYNC] Git pull note: {res.stderr.strip() or res.stdout.strip()}")
+            err_msg = res.stderr.strip() or res.stdout.strip()
+            print(f"\n{'='*70}\n[SYNC ALERT] Git pull/rebase FAILED! Code: {res.returncode}\n{err_msg}\n{'='*70}\n")
+            log_sync_alert_to_replies(err_msg)
             return False
     except Exception as e:
-        print(f"[SYNC] Git pull error: {e}")
+        err_msg = str(e)
+        print(f"\n{'='*70}\n[SYNC ALERT] Git pull exception: {err_msg}\n{'='*70}\n")
+        log_sync_alert_to_replies(err_msg)
         return False
 
 def get_handoff_state() -> Dict[str, Any]:
