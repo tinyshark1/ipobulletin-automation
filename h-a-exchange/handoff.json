@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3432,
+      "title": "India 10-Year Bond Yields: Why Softer US Treasuries and Crude Prices Sparked a Rebound",
+      "link": "https://ipobulletin.com/market-analysis/india-10-year-bond-yields-why-softer-us-treasuries-and-crude-prices-sparked-a-rebound/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 03:40:44 PM IST"
+    },
+    {
+      "id": 3430,
+      "title": "US Stocks Surge on Oil Retreat: Tech Rally & AI Investment Wave Analysis",
+      "link": "https://ipobulletin.com/market-analysis/us-stocks-surge-on-oil-retreat-tech-rally-ai-investment-wave-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 03:40:44 PM IST"
+    },
+    {
       "id": 3425,
       "title": "Carnival Annual Profit Forecast Upgrade: Demand Momentum & Growth Catalyst",
       "link": "https://ipobulletin.com/market-analysis/carnival-annual-profit-forecast-upgrade-demand-momentum-growth-catalyst/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/cleanmax-strategy-nuvoco-deal-%e2%82%b91063-cr-block-trade-shape-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 10:05:02 AM IST"
-    },
-    {
-      "id": 3370,
-      "title": "Why Honasa Consumer Shares Are Falling: \u20b9643 Cr Block Deal Triggers Volatility",
-      "link": "https://ipobulletin.com/market-analysis/why-honasa-consumer-shares-are-falling-%e2%82%b9643-cr-block-deal-triggers-volatility/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 03:28:59 PM IST"
-    },
-    {
-      "id": 3365,
-      "title": "Anthropic IPO Preps: Valuation, Funding, Claude Growth & Regulatory Risks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-preps-valuation-funding-claude-growth-regulatory-risks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 09:40:19 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 03:07:42 PM IST",
+  "last_updated_at": "2026-09-29 03:40:44 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 03:07:42 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 03:40:44 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-29 05:03:12 PM IST"
 }
