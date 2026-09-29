@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3388,
+      "title": "Imagicaa Warrant Conversion: \u20b9172 Cr Equity Allotment & Capital Structure",
+      "link": "https://ipobulletin.com/market-analysis/imagicaa-warrant-conversion-%e2%82%b9172-cr-equity-allotment-capital-structure/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 11:04:32 AM IST"
+    },
+    {
+      "id": 3386,
+      "title": "Coal India Partnership: MoU with HURL Bolsters Coal Gasification Strategy",
+      "link": "https://ipobulletin.com/market-analysis/coal-india-partnership-mou-with-hurl-bolsters-coal-gasification-strategy/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 11:04:32 AM IST"
+    },
+    {
       "id": 3383,
       "title": "SRIT India IPO Day 2: Subscription Crosses 2x as Grey Market Premium Holds at 25%",
       "link": "https://ipobulletin.com/?p=3383",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/?p=3343",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 08:40:33 AM IST"
-    },
-    {
-      "id": 3341,
-      "title": "Pine Labs: Woolworths Partnership & 25% Surge \u2014 What Catalyst Drives Valuation",
-      "link": "https://ipobulletin.com/market-analysis/pine-labs-woolworths-partnership-25-surge-what-catalyst-drives-valuation/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 08:40:33 AM IST"
-    },
-    {
-      "id": 3339,
-      "title": "Crude Oil Shock & Yields: Macro Volatility Impact on Indian Equities",
-      "link": "https://ipobulletin.com/market-analysis/crude-oil-shock-yields-macro-volatility-impact-on-indian-equities/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 08:40:33 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 04:32:40 PM IST",
-  "last_environment": "localhost (pc)",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 04:32:40 PM IST",
+  "last_updated_at": "2026-09-29 11:04:32 AM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 11:04:32 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-29 04:31:28 PM IST"
 }
