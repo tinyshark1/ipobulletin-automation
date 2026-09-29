@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3451,
+      "title": "A-One Steels IPO: Allotment Status, Subscription Breakdown & Listing Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/a-one-steels-ipo-allotment-status-subscription-breakdown-listing-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 05:38:57 PM IST"
+    },
+    {
+      "id": 3449,
+      "title": "Why Nifty 50 Is Falling: September Sell-Off Trigger & Outlook",
+      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-is-falling-september-sell-off-trigger-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 05:38:57 PM IST"
+    },
+    {
       "id": 3445,
       "title": "RBI FX Intervention: Dollar Sales Stabilize Rupee Near 95.99 Amid Liquidity Drain",
       "link": "https://ipobulletin.com/market-analysis/rbi-fx-intervention-dollar-sales-stabilize-rupee-near-95-99-amid-liquidity-drain/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-preps-valuation-funding-claude-growth-regulatory-risks/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 09:40:19 AM IST"
-    },
-    {
-      "id": 3361,
-      "title": "Vikram Solar: 400 MW EPC Order Triggers 3% Rally in Clean Energy Shares",
-      "link": "https://ipobulletin.com/market-analysis/vikram-solar-400-mw-epc-order-triggers-3-rally-in-clean-energy-shares/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 02:56:38 PM IST"
-    },
-    {
-      "id": 3359,
-      "title": "J B Ecotex IPO: Valuation Analysis, Sector Peer Benchmarks & What Investors Must Watch",
-      "link": "https://ipobulletin.com/ipo-news-analysis/j-b-ecotex-ipo-valuation-analysis-sector-peer-benchmarks-what-investors-must-watch/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 02:56:38 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 05:05:02 PM IST",
+  "last_updated_at": "2026-09-29 05:38:57 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 05:05:02 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 05:38:57 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-29 10:24:35 PM IST"
 }
