@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 3241,
+      "title": "Orient Cables IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison",
+      "link": "https://ipobulletin.com/ipo-news-analysis/orient-cables-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 04:04:23 AM IST"
+    },
+    {
       "id": 3237,
       "title": "German Green Steel IPO: Valuation Analysis & Broker Recommendations",
       "link": "https://ipobulletin.com/ipo-news-analysis/german-green-steel-ipo-valuation-analysis-broker-recommendations/",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/amds-8-2b-world-labs-buyout-what-this-mega-deal-means-for-the-ai-sector/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-28 09:37:30 PM IST"
-    },
-    {
-      "id": 3187,
-      "title": "Why Nifty 50 Shares Are Falling: US-Iran Escalation & Oil Surge Trigger Selloff",
-      "link": "https://ipobulletin.com/market-analysis/why-nifty-50-shares-are-falling-us-iran-escalation-oil-surge-trigger-selloff/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-28 09:04:44 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 03:39:58 AM IST",
+  "last_updated_at": "2026-09-29 04:04:23 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 03:39:58 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 04:04:23 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-29 08:08:00 AM IST"
 }
