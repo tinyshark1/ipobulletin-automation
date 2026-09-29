@@ -4,6 +4,27 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3283,
+      "title": "Government of India Debt Auction: \u20b933,000 Cr Dated Securities Sale & RBI e-Kuber Bidding Timeline",
+      "link": "https://ipobulletin.com/market-analysis/government-of-india-debt-auction-%e2%82%b933000-cr-dated-securities-sale-rbi-e-kuber-bidding-timeline/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 06:04:58 AM IST"
+    },
+    {
+      "id": 3281,
+      "title": "Why Gold and Silver Prices Are Falling: Global Yields & Dollar Trigger",
+      "link": "https://ipobulletin.com/market-analysis/why-gold-and-silver-prices-are-falling-global-yields-dollar-trigger/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 06:04:58 AM IST"
+    },
+    {
+      "id": 3279,
+      "title": "Anthropic Leadership Structure: Public Good Governance vs. Market Forces",
+      "link": "https://ipobulletin.com/expert-opinions/anthropic-leadership-structure-public-good-governance-vs-market-forces/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 06:04:58 AM IST"
+    },
+    {
       "id": 3275,
       "title": "Shah Investor's Home IPO: Valuation Analysis & Broker Perspectives",
       "link": "https://ipobulletin.com/ipo-news-analysis/shah-investors-home-ipo-valuation-analysis-broker-perspectives/",
@@ -19,7 +40,7 @@
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 11:11:52 AM IST",
-  "last_environment": "localhost (pc)",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 11:11:52 AM IST"
+  "last_updated_at": "2026-09-29 06:04:58 AM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 06:04:58 AM IST"
 }
