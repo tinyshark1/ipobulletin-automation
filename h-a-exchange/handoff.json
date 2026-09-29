@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3394,
+      "title": "Nifty September Futures Discount: Why Heavy Selloff Sparks 21K Bear Views",
+      "link": "https://ipobulletin.com/market-analysis/nifty-september-futures-discount-why-heavy-selloff-sparks-21k-bear-views/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 11:37:59 AM IST"
+    },
+    {
       "id": 3391,
       "title": "Bondada Engineering Order Win: \u20b9146.90 Cr BSNL Deal & Balance Sheet Impact",
       "link": "https://ipobulletin.com/market-analysis/bondada-engineering-order-win-%e2%82%b9146-90-cr-bsnl-deal-balance-sheet-impact/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/jm-financial-q2-it-outlook-margin-recovery-vs-sector-growth-headwinds/",
       "environment": "localhost (pc)",
       "time": "2026-09-29 02:24:00 PM IST"
-    },
-    {
-      "id": 3347,
-      "title": "Rupee Slips Toward 96 Against US Dollar: RBI Intervention & Market Impact",
-      "link": "https://ipobulletin.com/market-analysis/rupee-slips-toward-96-against-us-dollar-rbi-intervention-market-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 02:24:00 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 05:04:34 PM IST",
-  "last_environment": "localhost (pc)",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 05:04:34 PM IST",
+  "last_updated_at": "2026-09-29 11:37:59 AM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 11:37:59 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-29 05:03:12 PM IST"
 }
