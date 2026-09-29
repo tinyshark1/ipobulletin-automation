@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3349,
+      "title": "JM Financial Q2 IT Outlook: Margin Recovery vs Sector Growth Headwinds",
+      "link": "https://ipobulletin.com/market-analysis/jm-financial-q2-it-outlook-margin-recovery-vs-sector-growth-headwinds/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-29 02:24:00 PM IST"
+    },
+    {
+      "id": 3347,
+      "title": "Rupee Slips Toward 96 Against US Dollar: RBI Intervention & Market Impact",
+      "link": "https://ipobulletin.com/market-analysis/rupee-slips-toward-96-against-us-dollar-rbi-intervention-market-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-29 02:24:00 PM IST"
+    },
+    {
       "id": 3343,
       "title": "A-One Steels India IPO Subscribed 11.61x: Retail & HNI Demand Breakdown",
       "link": "https://ipobulletin.com/?p=3343",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/?p=3305",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 07:06:55 AM IST"
-    },
-    {
-      "id": 3302,
-      "title": "Axiscades Technologies: Block Deal Triggers 10% Upper Circuit & Defence Rally",
-      "link": "https://ipobulletin.com/market-analysis/axiscades-technologies-block-deal-triggers-10-upper-circuit-defence-rally/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 07:06:55 AM IST"
-    },
-    {
-      "id": 3298,
-      "title": "Prediction Markets Target US Stocks: Financial Risk Analysis & Sector Impact",
-      "link": "https://ipobulletin.com/market-analysis/prediction-markets-target-us-stocks-financial-risk-analysis-sector-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 12:16:31 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 08:40:33 AM IST",
-  "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 08:40:33 AM IST",
-  "last_action": "Synced Tri-Agent research & directives at 2026-09-29 01:50:28 PM IST"
+  "last_updated_at": "2026-09-29 02:24:00 PM IST",
+  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 02:24:00 PM IST",
+  "last_action": "Synced Tri-Agent research & directives at 2026-09-29 02:22:25 PM IST"
 }
