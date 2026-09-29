@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3361,
+      "title": "Vikram Solar: 400 MW EPC Order Triggers 3% Rally in Clean Energy Shares",
+      "link": "https://ipobulletin.com/market-analysis/vikram-solar-400-mw-epc-order-triggers-3-rally-in-clean-energy-shares/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-29 02:56:38 PM IST"
+    },
+    {
+      "id": 3359,
+      "title": "J B Ecotex IPO: Valuation Analysis, Sector Peer Benchmarks & What Investors Must Watch",
+      "link": "https://ipobulletin.com/ipo-news-analysis/j-b-ecotex-ipo-valuation-analysis-sector-peer-benchmarks-what-investors-must-watch/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-29 02:56:38 PM IST"
+    },
+    {
       "id": 3355,
       "title": "Global Market: ECB Inflation Outlook & What Central Bank Policy Signals",
       "link": "https://ipobulletin.com/market-analysis/global-market-ecb-inflation-outlook-what-central-bank-policy-signals/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/why-nifty-slipped-below-23k-key-macro-triggers-expert-roadmap-for-investors/",
       "environment": "localhost (pc)",
       "time": "2026-09-29 01:20:12 PM IST"
-    },
-    {
-      "id": 3315,
-      "title": "DayOne IPO Strategy: Data Center Operator Targets November Launch Amid Scrutiny",
-      "link": "https://ipobulletin.com/ipo-news-analysis/dayone-ipo-strategy-data-center-operator-targets-november-launch-amid-scrutiny/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 07:39:42 AM IST"
-    },
-    {
-      "id": 3311,
-      "title": "NCC Order Win: \u20b91,076 Cr Water Project Triggers Rally & Earnings Impact",
-      "link": "https://ipobulletin.com/market-analysis/ncc-order-win-%e2%82%b91076-cr-water-project-triggers-rally-earnings-impact/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 12:48:11 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 09:05:58 AM IST",
-  "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 09:05:58 AM IST",
-  "last_action": "Synced Tri-Agent research & directives at 2026-09-29 02:22:25 PM IST"
+  "last_updated_at": "2026-09-29 02:56:38 PM IST",
+  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 02:56:38 PM IST",
+  "last_action": "Synced Tri-Agent research & directives at 2026-09-29 02:54:46 PM IST"
 }
