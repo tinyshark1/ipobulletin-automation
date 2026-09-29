@@ -4,6 +4,27 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3478,
+      "title": "Midcap Stock Accumulation: 4-Quarter MF Buying Triggers Up to 98% Rally",
+      "link": "https://ipobulletin.com/market-analysis/midcap-stock-accumulation-4-quarter-mf-buying-triggers-up-to-98-rally/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 07:05:47 PM IST"
+    },
+    {
+      "id": 3476,
+      "title": "Why US Stocks Are Retreating: Yield Pressures Overwhelm Tech Momentum",
+      "link": "https://ipobulletin.com/market-analysis/why-us-stocks-are-retreating-yield-pressures-overwhelm-tech-momentum/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 07:05:47 PM IST"
+    },
+    {
+      "id": 3474,
+      "title": "Carnival Corporation: Annual Profit Forecast Raised Following Strong Booking Momentum",
+      "link": "https://ipobulletin.com/market-analysis/carnival-corporation-annual-profit-forecast-raised-following-strong-booking-momentum/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 07:05:47 PM IST"
+    },
+    {
       "id": 3472,
       "title": "US 30 Debt Yield Surges Past 5.6%: Balance Sheet Pressures & Outlook",
       "link": "https://ipobulletin.com/market-analysis/us-30-debt-yield-surges-past-5-6-balance-sheet-pressures-outlook/",
@@ -61,8 +82,8 @@
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-30 12:33:47 AM IST",
-  "last_environment": "localhost (pc)",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-30 12:33:47 AM IST",
+  "last_updated_at": "2026-09-29 07:05:47 PM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 07:05:47 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 12:32:12 AM IST"
 }
