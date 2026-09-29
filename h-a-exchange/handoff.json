@@ -4,6 +4,27 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3485,
+      "title": "CleanMax Green Bond Issue & Nuvoco Deal: Balance Sheet & Valuation Analysis",
+      "link": "https://ipobulletin.com/market-analysis/cleanmax-green-bond-issue-nuvoco-deal-balance-sheet-valuation-analysis/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-30 01:05:51 AM IST"
+    },
+    {
+      "id": 3483,
+      "title": "Transport Corporation Buyback: \u20b9150 Cr Plan & Subsidiary Expansion Strategy",
+      "link": "https://ipobulletin.com/market-analysis/transport-corporation-buyback-%e2%82%b9150-cr-plan-subsidiary-expansion-strategy/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-30 01:05:51 AM IST"
+    },
+    {
+      "id": 3481,
+      "title": "Anthropic IPO Valuation & AI Risks: Inside the $2T Prospectus & Loss",
+      "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-valuation-ai-risks-inside-the-2t-prospectus-loss/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-30 01:05:51 AM IST"
+    },
+    {
       "id": 3478,
       "title": "Midcap Stock Accumulation: 4-Quarter MF Buying Triggers Up to 98% Rally",
       "link": "https://ipobulletin.com/market-analysis/midcap-stock-accumulation-4-quarter-mf-buying-triggers-up-to-98-rally/",
@@ -82,8 +103,8 @@
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 07:05:47 PM IST",
-  "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 07:05:47 PM IST",
-  "last_action": "Synced Tri-Agent research & directives at 2026-09-30 12:32:12 AM IST"
+  "last_updated_at": "2026-09-30 01:05:51 AM IST",
+  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-30 01:05:51 AM IST",
+  "last_action": "Synced Tri-Agent research & directives at 2026-09-30 01:04:05 AM IST"
 }
