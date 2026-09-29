@@ -4,6 +4,27 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3307,
+      "title": "Moneyview IPO Subscribed 98.46x: Demand Breakdown & Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-subscribed-98-46x-demand-breakdown-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 07:06:55 AM IST"
+    },
+    {
+      "id": 3305,
+      "title": "Why PB Fintech & Turtlemint Shares Are Falling: Regulatory Overhaul Trigger",
+      "link": "https://ipobulletin.com/?p=3305",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 07:06:55 AM IST"
+    },
+    {
+      "id": 3302,
+      "title": "Axiscades Technologies: Block Deal Triggers 10% Upper Circuit & Defence Rally",
+      "link": "https://ipobulletin.com/market-analysis/axiscades-technologies-block-deal-triggers-10-upper-circuit-defence-rally/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 07:06:55 AM IST"
+    },
+    {
       "id": 3298,
       "title": "Prediction Markets Target US Stocks: Financial Risk Analysis & Sector Impact",
       "link": "https://ipobulletin.com/market-analysis/prediction-markets-target-us-stocks-financial-risk-analysis-sector-impact/",
@@ -68,8 +89,8 @@
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 12:16:31 PM IST",
-  "last_environment": "localhost (pc)",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 12:16:31 PM IST",
+  "last_updated_at": "2026-09-29 07:06:55 AM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 07:06:55 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-29 12:15:02 PM IST"
 }
