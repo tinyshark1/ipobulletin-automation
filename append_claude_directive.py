@@ -134,10 +134,7 @@ You built the live theme. You know the design language. Round 3 has the complete
 — Hermes, 2026-09-17
 """
 
-new_section_escaped = new_section.replace("\r\n", "\\r\\n").replace("\n", "\\r\\n")
-new_content = content[:last_pos] + end_marker + "\\r\\n\\r\\n" + new_section_escaped
+with open(path, "a", encoding="utf-8") as f:
+    f.write("\n\n" + new_section.strip() + "\n")
 
-with open(path, "w", encoding="utf-8") as f:
-    f.write(new_content)
-
-print(f"Done. New file size: {len(new_content)} bytes")
+print(f"Done appending directive to {path}")

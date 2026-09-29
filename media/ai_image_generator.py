@@ -469,9 +469,19 @@ def compose_identity_card(
     # Watermark at bottom
     idraw.text((TARGET_W // 2, TARGET_H - 35), "I P O B U L L E T I N . C O M", fill=(148, 163, 184, 190), font=font_wm, anchor="mm")
 
+    final_rgb = im_rgba.convert("RGB")
+    try:
+        from media.scene_image_engine import add_label, embed_xmp
+        final_rgb = add_label(final_rgb, "AI-generated illustration")
+    except Exception:
+        embed_xmp = None
+
     buf = io.BytesIO()
-    im_rgba.convert("RGB").save(buf, format="JPEG", quality=95)
-    return buf.getvalue()
+    final_rgb.save(buf, format="JPEG", quality=92, optimize=True)
+    out_bytes = buf.getvalue()
+    if embed_xmp:
+        out_bytes = embed_xmp(out_bytes, f"IPO Bulletin AI Editorial illustration - {title[:120]}")
+    return out_bytes
 
 
 # Backward compatibility alias

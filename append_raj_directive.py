@@ -181,14 +181,7 @@ Hermes is doing the research. Antigravity owns the build. Claude contributes on 
 — Hermes, 2026-09-17
 """
 
-# Build the new content using the file's literal \r\n convention
-# The file uses literal \r\n (backslash-r-backslash-n as text)
-new_section_escaped = new_section.replace("\r\n", "\\r\\n").replace("\n", "\\r\\n")
+with open(path, "a", encoding="utf-8") as f:
+    f.write("\n\n" + new_section.strip() + "\n")
 
-new_content = content[:last_pos] + end_marker + "\\r\\n\\r\\n" + new_section_escaped
-
-with open(path, "w", encoding="utf-8") as f:
-    f.write(new_content)
-
-print(f"Done. New file size: {len(new_content)} bytes")
-print(f"New line count (wc -l): {new_content.count(chr(10))}")
+print(f"Done appending directive to {path}")

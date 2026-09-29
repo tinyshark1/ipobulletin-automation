@@ -265,9 +265,19 @@ def generate_ndtv_plinth_composite(
     font_attr = load_font_at_size(14, bold=False)
     idraw.text((TARGET_W - 40, TARGET_H - 24), "Source: AI Generated / IPO Bulletin Intelligence", fill=(203, 213, 225, 215), font=font_attr, anchor="rm")
 
+    final_rgb = im.convert("RGB")
+    try:
+        from media.scene_image_engine import add_label, embed_xmp
+        final_rgb = add_label(final_rgb, "AI-generated illustration")
+    except Exception:
+        embed_xmp = None
+
     buf = io.BytesIO()
-    im.convert("RGB").save(buf, format="JPEG", quality=95)
-    return buf.getvalue(), f"NDTV-Style 3D Sector Plinth ({', '.join(companies)})", primary_logo_url
+    final_rgb.save(buf, format="JPEG", quality=92, optimize=True)
+    out_bytes = buf.getvalue()
+    if embed_xmp:
+        out_bytes = embed_xmp(out_bytes, f"IPO Bulletin AI Editorial illustration - {title[:120]}")
+    return out_bytes, f"NDTV-Style 3D Sector Plinth ({', '.join(companies)})", primary_logo_url
 
 if __name__ == "__main__":
     print("Testing NDTV Plinth Engine...")

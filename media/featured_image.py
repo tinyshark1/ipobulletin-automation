@@ -1258,6 +1258,19 @@ def generate_financial_media_asset(
             output_path=output_path
         )
 
+    if is_priority_0_asset or source_method in ("AI_GENERATED", "AI_LOGO_COMPOSITE", "FINANCIAL_CANVAS_SYNTHESIS"):
+        try:
+            from media.scene_image_engine import add_label, embed_xmp
+            with Image.open(saved_path) as fin_img:
+                fin_labeled = add_label(fin_img, "AI-generated illustration")
+                buf = io.BytesIO()
+                fin_labeled.save(buf, "JPEG", quality=88, optimize=True)
+                final_bytes = embed_xmp(buf.getvalue(), f"IPO Bulletin (AI-generated illustration) - {title[:120]}")
+            with open(saved_path, "wb") as f_out:
+                f_out.write(final_bytes)
+        except Exception as e_lbl:
+            print(f"[WARN] Failed stamping AI label/XMP on fallback image: {e_lbl}")
+
     with open(saved_path, "rb") as f:
         rendered_bytes = f.read()
 

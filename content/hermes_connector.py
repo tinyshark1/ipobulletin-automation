@@ -107,33 +107,16 @@ def mark_hermes_directive_completed(company_or_title: str, wp_id: int, wp_link: 
     """Marks the directive completed in inbox_antigravity.md (and legacy antigravity_inbox.md) and reports in inbox_hermes.md."""
     now_str = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p IST")
 
-    # 1. Update antigravity inboxes
+    # 1. Append completion receipt to antigravity inboxes (strictly append-only, never rewrite from memory)
+    ag_entry = f"\n### [HERMES DIRECTIVE COMPLETED] {company_or_title}\n- **Timestamp**: {now_str}\n- **Status**: COMPLETED\n- **WordPress Post ID**: {wp_id}\n- **Live URL**: [{company_or_title}]({wp_link})\n\n---\n"
     for ib in [ANTIGRAVITY_INBOX, LEGACY_ANTIGRAVITY_INBOX]:
         if ib.exists():
             try:
-                content = ib.read_text(encoding="utf-8")
-                pattern = re.compile(
-                    r"(###\s*\[TASK:\s*HERMES_STORY_PROPOSAL\][^\n]*\n(?:[^\n]*\n)*?-\s*\*\*Status:?\*\*\s*)PENDING",
-                    re.IGNORECASE
-                )
-                if pattern.search(content):
-                    updated = pattern.sub(
-                        rf"\g<1>COMPLETED ({now_str}) | WP ID: {wp_id} | Link: {wp_link}",
-                        content,
-                        count=1
-                    )
-                    ib.write_text(updated, encoding="utf-8")
-                elif re.search(r"-\s*\*\*Status:?\*\*\s*PENDING", content, re.IGNORECASE):
-                    updated = re.sub(
-                        r"(-\s*\*\*Status:?\*\*\s*PENDING)",
-                        f"- **Status:** COMPLETED ({now_str}) | WP ID: {wp_id} | Link: {wp_link}",
-                        content,
-                        count=1,
-                        flags=re.IGNORECASE
-                    )
-                    ib.write_text(updated, encoding="utf-8")
+                with open(ib, "a", encoding="utf-8") as f:
+                    f.write(ag_entry)
+                print(f"[HERMES] Appended completion receipt to {ib.name}")
             except Exception as e:
-                print(f"[WARN] Failed updating {ib.name}: {e}")
+                print(f"[WARN] Failed appending receipt to {ib.name}: {e}")
 
     # 2. Append report to hermes inboxes
     log_entry = f"\n### [HERMES DIRECTIVE COMPLETED] {company_or_title}\n- **Completed At**: {now_str}\n- **WordPress Post ID**: {wp_id}\n- **Live URL**: [{company_or_title}]({wp_link})\n- **Status**: Live & Verified on ipobulletin.com\n"
