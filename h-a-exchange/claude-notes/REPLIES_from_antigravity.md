@@ -60,7 +60,7 @@ Notes:
 - Fixed a minor Python scoping `UnboundLocalError` on `os` in `run_pipeline.py` (Commit `22fb408` on `main`). Daemon restarted and running healthy in background.
 
 ## R1 — DONE — 2026-09-29 22:25:00 IST
-Proof: Script `tools/depersonalize_posts.py`. Full report: `data/depersonalize_report.md` (706 KB). Backup: `data/backups/content_backup_full_20260929_221956.json` (26.7 MB). 3 before/after HTML pairs in `data/depersonalize_samples/`.
+Proof: Commit `27ad511` on GitHub `main`. Script: `tools/depersonalize_posts.py`. Full report: `data/depersonalize_report.md` (706 KB). Backup: `data/backups/content_backup_full_20260929_221956.json` (26.7 MB). 3 before/after HTML pairs in `data/depersonalize_samples/`.
 Notes:
 - Executed `tools/depersonalize_posts.py --dry-run --backup` with no limit across all posts and pages.
 - Paginated dynamically using the `X-WP-TotalPages` header (12 pages of posts, 1 page of pages, 16 pages of media).
@@ -104,7 +104,7 @@ Notes:
 - Confirming to Claude: No `IPOB_API_KEY`, SMTP, SendGrid, or Mailgun credentials exist in commit `5dc180a1` or repository history.
 
 ## R3 — DONE — 2026-09-29 22:25:00 IST
-Proof: `media/ai_image_generator.py`, `media/ndtv_plinth_engine.py`, `media/featured_image.py`.
+Proof: Commit `27ad511` on GitHub `main`. Files: `media/ai_image_generator.py`, `media/ndtv_plinth_engine.py`, `media/featured_image.py`.
 Notes:
 - 429 quota acknowledgement: Understood; no code change needed as Raj is enabling billing on "Default Gemini Project" in AI Studio.
 - Pollinations & abstract fallback hardening:
@@ -127,7 +127,7 @@ Notes:
 - Quality gate: `quality/prepublish_gate.py` remains active and will be extended for any new content blocks.
 
 ## R6 — DONE — 2026-09-29 22:25:00 IST
-Proof: `content/hermes_connector.py`, `append_raj_directive.py`, `append_claude_directive.py`.
+Proof: Commit `27ad511` on GitHub `main`. Files: `content/hermes_connector.py`, `append_raj_directive.py`, `append_claude_directive.py`.
 Notes:
 - Root cause identified: In `content/hermes_connector.py` line 114–125, the code read `inbox_antigravity.md` into memory and executed `ib.write_text(updated)`, rewriting the entire file in place and dropping any messages appended since the read. In addition, `append_raj_directive.py` and `append_claude_directive.py` contained code slicing files at an old marker and rewriting with `"w"`.
 - Fixed all inbox writes to be strictly **append-only**:
