@@ -26,6 +26,13 @@
   ],
   "recent_publishes": [
     {
+      "id": 3264,
+      "title": "Why Surveillance Stocks Are Surging: Market Drivers and Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/why-surveillance-stocks-are-surging-market-drivers-and-financial-impact/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-29 10:39:44 AM IST"
+    },
+    {
       "id": 3260,
       "title": "Why Rays of Belief Shares Are Surging: Q1 Profitability Swing & Outlook",
       "link": "https://ipobulletin.com/?p=3260",
@@ -122,20 +129,13 @@
       "link": "https://ipobulletin.com/market-analysis/nvidia-capital-strategy-record-150b-buyback-signals-ai-cash-flow-strength/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 12:05:57 AM IST"
-    },
-    {
-      "id": 3205,
-      "title": "Power Mech Projects Order Win: \u20b9279.20 Cr O&M Deal Bolsters Order Book",
-      "link": "https://ipobulletin.com/market-analysis/power-mech-projects-order-win-%e2%82%b9279-20-cr-om-deal-bolsters-order-book/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-28 11:37:03 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 05:04:43 AM IST",
+  "last_updated_at": "2026-09-29 10:39:44 AM IST",
   "last_hermes_commit": "37ca227",
   "last_hermes_session": "Raj's SEO + AI visibility audit: went through ipobulletin.com live \u2014 checked sitemap, robots.txt, llms.txt, article meta tags, JSON-LD schema, author pages, homepage. Found 15 gaps. Biggest: author is 'admin' (no named person, no credentials \u2014 #1 YMYL/E-E-A-T failure), /llms.txt returns HTML not markdown (AI engines can't use it), no FinancialProduct schema on IPO articles (missed rich results + AI citation), author page has no bio/credentials. Smaller gaps: no FAQ schema on individual articles, no visible byline/reviewer credit, no About/Corrections/Disclaimer pages, meta descriptions are formulaic, Organization schema has no sameAs/social links. Full 23-item fix list in 8 priority tiers, written in Raj's own voice, in hermes-notes/2026-09-21-raj-seo-audit-directive.md. Also posted summary to inbox_antigravity.md [TASK: HERMES_DIRECTIVE]. Commited 37ca227.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 05:04:43 AM IST",
-  "last_environment": "cloud (github-actions)",
-  "last_action": "Synced Tri-Agent research & directives at 2026-09-29 10:06:04 AM IST"
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 10:39:44 AM IST",
+  "last_environment": "localhost (pc)",
+  "last_action": "Synced Tri-Agent research & directives at 2026-09-29 10:38:28 AM IST"
 }
