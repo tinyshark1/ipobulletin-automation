@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3412,
+      "title": "October 2026 IPO Pipeline: Eight Mainboard Issues Racing to Dalal Street",
+      "link": "https://ipobulletin.com/ipo-news-analysis/october-2026-ipo-pipeline-eight-mainboard-issues-racing-to-dalal-street/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 01:41:23 PM IST"
+    },
+    {
       "id": 3398,
       "title": "Why Japan Stocks Are Falling: Higher Bond Yields & Oil Prices Impact",
       "link": "https://ipobulletin.com/market-analysis/why-japan-stocks-are-falling-higher-bond-yields-oil-prices-impact/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/j-b-ecotex-ipo-valuation-analysis-sector-peer-benchmarks-what-investors-must-watch/",
       "environment": "localhost (pc)",
       "time": "2026-09-29 02:56:38 PM IST"
-    },
-    {
-      "id": 3355,
-      "title": "Global Market: ECB Inflation Outlook & What Central Bank Policy Signals",
-      "link": "https://ipobulletin.com/market-analysis/global-market-ecb-inflation-outlook-what-central-bank-policy-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 09:05:58 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 12:05:17 PM IST",
+  "last_updated_at": "2026-09-29 01:41:23 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 12:05:17 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 01:41:23 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-29 05:03:12 PM IST"
 }
