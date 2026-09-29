@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3518,
+      "title": "Royal Chain IPO: \u20b91,000-Crore Issue, B2B Jewellery Growth & Key Risks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/royal-chain-ipo-%e2%82%b91000-crore-issue-b2b-jewellery-growth-key-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 09:37:56 PM IST"
+    },
+    {
+      "id": 3516,
+      "title": "Anmol Industries IPO: Valuation Analysis & $188M Draft Filing Details",
+      "link": "https://ipobulletin.com/ipo-news-analysis/anmol-industries-ipo-valuation-analysis-188m-draft-filing-details/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 09:37:56 PM IST"
+    },
+    {
       "id": 3509,
       "title": "Gold Allocation Strategy: Safe-Haven Demand, H1 FY27 Returns & Portfolio Balance",
       "link": "https://ipobulletin.com/market-analysis/gold-allocation-strategy-safe-haven-demand-h1-fy27-returns-portfolio-balance/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/midcap-stock-accumulation-4-quarter-mf-buying-triggers-up-to-98-rally/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 07:05:47 PM IST"
-    },
-    {
-      "id": 3476,
-      "title": "Why US Stocks Are Retreating: Yield Pressures Overwhelm Tech Momentum",
-      "link": "https://ipobulletin.com/market-analysis/why-us-stocks-are-retreating-yield-pressures-overwhelm-tech-momentum/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 07:05:47 PM IST"
-    },
-    {
-      "id": 3474,
-      "title": "Carnival Corporation: Annual Profit Forecast Raised Following Strong Booking Momentum",
-      "link": "https://ipobulletin.com/market-analysis/carnival-corporation-annual-profit-forecast-raised-following-strong-booking-momentum/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 07:05:47 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 09:04:13 PM IST",
+  "last_updated_at": "2026-09-29 09:37:56 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 09:04:13 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 09:37:56 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 01:36:12 AM IST"
 }
