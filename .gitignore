@@ -1,6 +1,12 @@
 # Environment & Secrets (NEVER COMMIT)
 .env
+.env.*
+!.env.example
 backup env/
+*.pem
+*.key
+data/backups/
+samples/
 *service_account*.json
 data/*service_account*.json
 

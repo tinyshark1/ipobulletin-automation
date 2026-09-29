@@ -22,7 +22,9 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt pytest
+          pip install -r requirements.txt pip-audit
+      - name: Security audit dependencies
+        run: pip-audit
       - name: Unit tests (no network, no API cost)
         run: python -m pytest -q tests/test_prepublish_gate.py tests/test_scene_image_engine.py
       - name: Real sample images (manual run only)
