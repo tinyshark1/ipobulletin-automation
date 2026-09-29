@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3355,
+      "title": "Global Market: ECB Inflation Outlook & What Central Bank Policy Signals",
+      "link": "https://ipobulletin.com/market-analysis/global-market-ecb-inflation-outlook-what-central-bank-policy-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 09:05:58 AM IST"
+    },
+    {
+      "id": 3353,
+      "title": "EverestIMS Technologies IPO: Price Band \u20b980\u2013\u20b985, Issue Size & What Investors Must Watch",
+      "link": "https://ipobulletin.com/ipo-news-analysis/everestims-technologies-ipo-price-band-%e2%82%b980-%e2%82%b985-issue-size-what-investors-must-watch/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 09:05:58 AM IST"
+    },
+    {
       "id": 3349,
       "title": "JM Financial Q2 IT Outlook: Margin Recovery vs Sector Growth Headwinds",
       "link": "https://ipobulletin.com/market-analysis/jm-financial-q2-it-outlook-margin-recovery-vs-sector-growth-headwinds/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/ncc-order-win-%e2%82%b91076-cr-water-project-triggers-rally-earnings-impact/",
       "environment": "localhost (pc)",
       "time": "2026-09-29 12:48:11 PM IST"
-    },
-    {
-      "id": 3307,
-      "title": "Moneyview IPO Subscribed 98.46x: Demand Breakdown & Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-subscribed-98-46x-demand-breakdown-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 07:06:55 AM IST"
-    },
-    {
-      "id": 3305,
-      "title": "Why PB Fintech & Turtlemint Shares Are Falling: Regulatory Overhaul Trigger",
-      "link": "https://ipobulletin.com/?p=3305",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 07:06:55 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 02:24:00 PM IST",
-  "last_environment": "localhost (pc)",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 02:24:00 PM IST",
+  "last_updated_at": "2026-09-29 09:05:58 AM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 09:05:58 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-29 02:22:25 PM IST"
 }
