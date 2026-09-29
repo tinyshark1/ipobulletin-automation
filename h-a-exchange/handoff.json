@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3496,
+      "title": "Why US Stocks Are Falling Today: Yield Pressure Overrides Tech Optimism",
+      "link": "https://ipobulletin.com/market-analysis/why-us-stocks-are-falling-today-yield-pressure-overrides-tech-optimism/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 08:05:27 PM IST"
+    },
+    {
+      "id": 3494,
+      "title": "Why Tata Group Shares Are Falling: Trusts' Move & Listing Impact Analyzed",
+      "link": "https://ipobulletin.com/market-analysis/why-tata-group-shares-are-falling-trusts-move-listing-impact-analyzed/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 08:05:27 PM IST"
+    },
+    {
       "id": 3492,
       "title": "Rupee Plummets Past 96: RBI Defense Strategies and Macroeconomic Fallout",
       "link": "https://ipobulletin.com/market-analysis/rupee-plummets-past-96-rbi-defense-strategies-and-macroeconomic-fallout/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/everbrands-india-ipo-valuation-analysis-peer-benchmarks-%e2%82%b9600-cr-plan/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 06:42:24 PM IST"
-    },
-    {
-      "id": 3463,
-      "title": "SBI Funds Management: Centrum Initiates Buy with \u20b9700 Target and 34% Upside",
-      "link": "https://ipobulletin.com/expert-opinions/sbi-funds-management-centrum-initiates-buy-with-%e2%82%b9700-target-and-34-upside/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-30 12:01:28 AM IST"
-    },
-    {
-      "id": 3460,
-      "title": "SRIT India IPO: Broker Views, Valuation Benchmarks & Day 3 Subscription",
-      "link": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-broker-views-valuation-benchmarks-day-3-subscription/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-30 12:01:28 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 07:39:00 PM IST",
+  "last_updated_at": "2026-09-29 08:05:27 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 07:39:00 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 08:05:27 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 01:04:05 AM IST"
 }
