@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3327,
+      "title": "Sensex Plunges 512 Points: Crude Shock, FII Outflows & Key Market Triggers",
+      "link": "https://ipobulletin.com/market-analysis/sensex-plunges-512-points-crude-shock-fii-outflows-key-market-triggers/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 08:06:49 AM IST"
+    },
+    {
+      "id": 3324,
+      "title": "German Green Steel IPO Subscribed 6x: Grey Market Premium & Demand Trends",
+      "link": "https://ipobulletin.com/?p=3324",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 08:06:49 AM IST"
+    },
+    {
       "id": 3320,
       "title": "Why Nifty Slipped Below 23K: Key Macro Triggers & Expert Roadmap for Investors",
       "link": "https://ipobulletin.com/market-analysis/why-nifty-slipped-below-23k-key-macro-triggers-expert-roadmap-for-investors/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/expert-opinions/anthropic-leadership-structure-public-good-governance-vs-market-forces/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 06:04:58 AM IST"
-    },
-    {
-      "id": 3275,
-      "title": "Shah Investor's Home IPO: Valuation Analysis & Broker Perspectives",
-      "link": "https://ipobulletin.com/ipo-news-analysis/shah-investors-home-ipo-valuation-analysis-broker-perspectives/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 11:11:52 AM IST"
-    },
-    {
-      "id": 3273,
-      "title": "Adroit Industries IPO Allotment: 177x Subscription & GMP Trends Analyzed",
-      "link": "https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-allotment-177x-subscription-gmp-trends-analyzed/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 11:11:52 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 01:20:12 PM IST",
-  "last_environment": "localhost (pc)",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 01:20:12 PM IST",
+  "last_updated_at": "2026-09-29 08:06:49 AM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 08:06:49 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-29 01:18:55 PM IST"
 }
