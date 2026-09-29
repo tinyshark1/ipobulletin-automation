@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3503,
+      "title": "US Markets Fall: Bond Yields and Consumer Confidence Slump Drive Volatility",
+      "link": "https://ipobulletin.com/market-analysis/us-markets-fall-bond-yields-and-consumer-confidence-slump-drive-volatility/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-29 08:39:30 PM IST"
+    },
+    {
       "id": 3499,
       "title": "Roopa Screen IPO Closes Strong: Subscription Momentum & Market Outlook",
       "link": "https://ipobulletin.com/ipo-news-analysis/roopa-screen-ipo-closes-strong-subscription-momentum-market-outlook/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-valuations-42b-losses-catastrophic-ai-risks-revealed/",
       "environment": "localhost (pc)",
       "time": "2026-09-30 12:33:47 AM IST"
-    },
-    {
-      "id": 3467,
-      "title": "Why Gold Prices Are Falling: Strong Dollar & Local Demand Shifts",
-      "link": "https://ipobulletin.com/market-analysis/why-gold-prices-are-falling-strong-dollar-local-demand-shifts/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 06:42:24 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-30 01:37:36 AM IST",
-  "last_environment": "localhost (pc)",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-30 01:37:36 AM IST",
+  "last_updated_at": "2026-09-29 08:39:30 PM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 08:39:30 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 01:36:12 AM IST"
 }
