@@ -1,0 +1,25 @@
+diff -ruN a/media/scene_image_engine.py b/media/scene_image_engine.py
+--- a/media/scene_image_engine.py	2026-09-29 18:05:15.415841138 +0000
++++ b/media/scene_image_engine.py	2026-09-29 18:05:15.417405537 +0000
+@@ -366,9 +366,10 @@
+ # Gemini call
+ # --------------------------------------------------------------------------------------
+ def _gemini_generate(prompt: str) -> Tuple[Optional[bytes], str]:
+-    key = os.getenv("GEMINI_API_KEY", "")
++    # A separate image key (e.g. a Vertex AI key on a project with Cloud credits) wins over the main key.
++    key = os.getenv("GEMINI_IMAGE_API_KEY", "") or os.getenv("GEMINI_API_KEY", "")
+     if not key:
+-        return None, "no GEMINI_API_KEY"
++        return None, "no GEMINI_IMAGE_API_KEY / GEMINI_API_KEY"
+     try:
+         from google import genai
+         from google.genai import types
+@@ -376,7 +377,7 @@
+         return None, f"google-genai not installed ({e})"
+     # Try the normal Gemini API first (works for AI Studio keys, including newer "AQ." auth keys).
+     # Fall back to Vertex AI express mode only if that fails with an auth error, or if forced.
+-    force_vertex = os.getenv("GEMINI_USE_VERTEX", "").lower() in ("1", "on", "true", "yes")
++    force_vertex = any(os.getenv(v, "").lower() in ("1", "on", "true", "yes") for v in ("GEMINI_IMAGE_VERTEX", "GEMINI_USE_VERTEX"))
+     modes = [True] if force_vertex else ([False, True] if key.startswith("AQ.") else [False])
+     all_errors = []
+     for vertex in modes:

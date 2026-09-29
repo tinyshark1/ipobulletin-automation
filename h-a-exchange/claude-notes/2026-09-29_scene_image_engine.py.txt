@@ -1,0 +1,664 @@
+"""
+IPO Bulletin - Editorial Scene Image Engine
+===========================================
+Generates varied, realistic, *relatable* featured images for each article with
+Google's Gemini image models ("Nano Banana"), instead of the same abstract
+sector gradient on every post.
+
+Why the old images all looked alike
+-----------------------------------
+`media/ai_image_generator.build_atmosphere_prompt()` builds one fixed prompt
+per sector ("abstract gradient ... dark navy base ... no people ...") and calls
+it without a seed, so every post in a sector gets near-identical art.
+
+What this engine does differently
+---------------------------------
+1. Picks a SCENE that fits the story type (listing day, GMP, subscription,
+   allotment, results, SME, market wrap, regulation, sector news), plus a
+   SECTOR scene (pharma lab, EV charging bay, textile mill, ...).
+2. Varies SETTING (Indian cities and places), SHOT, LENS, LIGHT, SEASON and
+   COLOUR MOOD. The combination is seeded from the article slug (so re-runs are
+   stable) and checked against a rolling history so recent combinations are not
+   repeated.
+3. Rejects near-duplicate images using a perceptual hash (dHash) of the last
+   images, and retries once with a different combination.
+4. Adds a small visible "AI-generated illustration" label and IPTC/XMP
+   DigitalSourceType = trainedAlgorithmicMedia metadata (Google Images reads
+   it; India's IT Amendment Rules 2026 ask for labelling of synthetic images).
+
+Hard rules (legal and editorial)
+--------------------------------
+* The company name is NEVER sent to the model. Images illustrate the *theme*
+  (e.g. "retail investors checking an IPO allotment"), never "Company X's
+  factory", which the model cannot know and would invent.
+* No identifiable real people, no logos, no brand names, no readable text or
+  numbers. People are anonymous (from behind, out of focus, partial frame).
+* Every failure returns None so the caller falls back to the existing
+  logo-card / plinth / procedural tiers. Nothing here raises into the pipeline.
+
+Environment variables
+---------------------
+GEMINI_API_KEY          required (already used by the pipeline)
+SCENE_IMAGES            "on" (default) / "off"
+GEMINI_IMAGE_MODELS     comma list, tried in order
+                        default "gemini-2.5-flash-image,gemini-3.1-flash-image" (cheapest first)
+SCENE_IMAGE_SIZE        "1K" (default) or "2K"
+SCENE_MAX_PER_DAY       daily cap on paid generations (default 16)
+SCENE_MONTHLY_BUDGET_USD hard monthly spend cap in USD (default 20). Every paid call, including
+                        retries, is counted at the model's list price and stored in data/scene_history.json.
+GEMINI_IMAGE_API_KEY    optional separate key for images (wins over GEMINI_API_KEY)
+GEMINI_IMAGE_VERTEX     "on" to force Vertex AI mode for the image key
+SCENE_LABEL             label text (default "AI-generated illustration")
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import hashlib
+import io
+import json
+import os
+import random
+import re
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+try:
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+except Exception:  # pragma: no cover - Pillow is in requirements.txt
+    Image = None  # type: ignore
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+ASSETS_DIR = BASE_DIR / "assets"
+HISTORY_FILE = DATA_DIR / "scene_history.json"
+
+TARGET_W, TARGET_H = 1200, 675
+HISTORY_KEEP = 150          # combinations / hashes remembered
+AVOID_RECENT = 40           # a scene/setting pair is not reused within this many images
+DHASH_MIN_DISTANCE = 8      # 64-bit dHash; <= this many differing bits = "too similar"
+
+DEFAULT_MODELS = "gemini-2.5-flash-image,gemini-3.1-flash-image"
+# Approximate list price per generated image in USD (1K output). Unknown models are charged
+# at the highest rate so the budget cap errs on the safe side.
+MODEL_COST_USD = {"gemini-2.5-flash-image": 0.039, "gemini-3.1-flash-image": 0.067}
+MAX_COST_USD = 0.07
+
+# --------------------------------------------------------------------------------------
+# Scene library
+# --------------------------------------------------------------------------------------
+# Every scene is a *theme*, never a specific company, person or fact.
+STORY_SCENES: Dict[str, List[str]] = {
+    "listing_day": [
+        "a young investor in a small home office watching a stock chart climb on a laptop, face turned away from camera",
+        "a busy brokerage trading floor at market open, rows of monitors glowing with abstract green candlesticks, traders seen from behind",
+        "friends in a Mumbai cafe comparing phone screens that show a rising market graph, faces out of focus",
+        "a close-up of a hand holding a smartphone showing an abstract upward price line, blurred city lights behind",
+        "the stone facade of a heritage stock exchange-style building at dawn with pigeons in the foreground, no readable signage",
+    ],
+    "gmp": [
+        "an informal street-side market conversation between two traders in a Gujarati commercial lane, faces turned away",
+        "a notebook with hand-drawn arrows and a calculator on a wooden desk beside a cup of cutting chai, soft morning light",
+        "a crowded old-city trading lane with shop shutters half open, early morning, candid documentary feel",
+        "a close-up of hands tapping numbers into a calculator next to a smartphone with an abstract price ticker",
+    ],
+    "subscription": [
+        "a long queue of people outside a bank branch counter, seen from behind, documentary style",
+        "a family at a dining table filling in an investment form on a tablet, faces out of frame",
+        "an overhead view of many smartphones on a table, each screen showing an abstract progress bar filling up",
+        "office workers gathered around a large screen with an abstract rising bar chart, seen from behind",
+    ],
+    "allotment": [
+        "a person checking a result on a laptop at night in a small apartment, face lit by the screen but turned away",
+        "a close-up of a finger hovering over a smartphone refresh button, anticipation, shallow depth of field",
+        "two siblings on a sofa looking at a phone together, one reacting with excitement, faces not identifiable",
+        "an envelope and a laptop on a study table with a lamp, evening mood",
+    ],
+    "ipo_open": [
+        "a modern corporate boardroom with an empty long table and a city skyline through glass walls",
+        "a bell on a polished wooden stand in a ceremonial hall, soft spotlights, no text",
+        "a young professional on a Mumbai local train platform reading financial news on a phone, face turned away",
+        "a stack of printed prospectus documents with blank covers on a desk beside reading glasses",
+    ],
+    "results": [
+        "an accountant's desk with ledgers, a calculator and a laptop showing abstract bar charts, late evening office",
+        "a corporate office after hours with a single lit cabin and city lights outside",
+        "a close-up of a printed financial report with blank tables and a pen, shallow depth of field",
+        "a finance team meeting seen through a glass wall, silhouettes around a whiteboard with abstract shapes",
+    ],
+    "sme": [
+        "a small family-run workshop in a Tier-2 Indian town, owner working at a bench, face turned away",
+        "a busy wholesale market in an Indian town with sacks, handcarts and warm light",
+        "a small manufacturing unit with a few workers at machines, seen from a distance",
+        "a shopkeeper arranging stock in a narrow storeroom, candid, face not visible",
+    ],
+    "market_wrap": [
+        "an aerial view of the Mumbai skyline and Marine Drive at golden hour",
+        "a crowded Mumbai street outside a financial district at rush hour, motion blur",
+        "a rain-soaked Mumbai street with office lights reflecting on the road at dusk",
+        "a wide view of a modern Indian business district with glass towers under a monsoon sky",
+    ],
+    "regulation": [
+        "a courtroom-style wooden hall with empty benches and tall windows, neutral light",
+        "a gavel and a thick blank rulebook on a wooden table, dramatic side light",
+        "a government office corridor with files stacked on shelves, soft daylight",
+        "a close-up of a fountain pen signing a blank document on a desk",
+    ],
+    "stock_move": [
+        "a trader leaning back in a chair in front of several monitors with abstract red and green charts, seen from behind",
+        "a street-level view of an electronic ticker board with abstract blurred lights, evening",
+        "a hand holding a phone with an abstract falling and rising line, blurred office background",
+    ],
+}
+
+SECTOR_SCENES: Dict[str, List[str]] = {
+    "pharma": ["a clean pharmaceutical laboratory with glass beakers and a technician in a lab coat seen from behind",
+               "a pill packaging line in a sterile factory, soft blue light"],
+    "healthcare": ["a modern hospital corridor with soft daylight and a nurse walking away from camera"],
+    "banking": ["a modern bank branch interior with counters and customers seen from behind",
+                "a stack of rupee notes and coins on a desk beside a laptop, shallow depth of field"],
+    "nbfc": ["a loan officer's desk in a small-town finance office with a customer seen from behind"],
+    "insurance": ["a family seen from behind walking in a park at sunset, sense of security"],
+    "it_software": ["a bright open-plan tech office in Bengaluru with developers at screens, faces not visible",
+                    "a close-up of code-like abstract light patterns on a monitor in a dark room"],
+    "automotive": ["a car assembly line with robotic arms and unbranded car bodies",
+                   "rows of unbranded scooters in a dealership yard at dusk"],
+    "ev": ["an electric car charging at a modern charging bay at night, unbranded",
+           "electric auto-rickshaws lined up at a charging hub in an Indian city"],
+    "power_steel": ["a steel plant with molten metal glowing orange, workers in safety gear seen from afar",
+                    "high-voltage transmission towers across green fields at sunrise"],
+    "renewable": ["a large solar farm in Rajasthan at golden hour", "wind turbines on a ridge in Tamil Nadu with clouds"],
+    "infrastructure": ["a highway flyover under construction with cranes and workers in hard hats seen from afar",
+                       "a metro rail viaduct under construction in an Indian city"],
+    "real_estate": ["a residential tower under construction with cranes against a blue sky",
+                    "a new apartment interior with sunlight on the floor, empty"],
+    "fmcg": ["supermarket aisles with colourful unbranded packages, shoppers seen from behind",
+             "a kirana store counter with unbranded goods and a shopkeeper's hands"],
+    "retail": ["a bright shopping mall atrium with shoppers carrying bags, faces not visible"],
+    "textiles": ["a textile mill with rows of looms and colourful threads", "bolts of bright fabric in a Surat wholesale market"],
+    "chemicals": ["a chemical plant with pipes and tanks at dusk, industrial lights"],
+    "logistics": ["a container port with cranes and stacked unbranded containers at sunrise",
+                  "a warehouse with forklifts and neatly stacked boxes"],
+    "telecom": ["telecom towers on a rooftop against an evening sky", "fibre optic cables glowing with light, macro shot"],
+    "agri": ["a farmer walking through a green paddy field at sunrise, seen from behind", "a grain mandi with sacks and traders"],
+    "food": ["a commercial kitchen with chefs plating food, faces not visible", "a food processing line with packaged snacks, unbranded"],
+    "hospitality": ["a hotel lobby with warm lighting and a traveller with luggage seen from behind"],
+    "aviation": ["a passenger aircraft on an Indian airport runway at sunset, unbranded livery"],
+    "defence": ["an engineering hangar with a partially assembled aircraft frame, technicians seen from afar"],
+    "education": ["students in a classroom seen from the back of the room, sunlight through windows"],
+    "media": ["a film studio set with lights and cameras, crew seen from behind"],
+    "jewellery": ["gold jewellery displayed under warm light in a showroom, no brand names"],
+    "consumer_durables": ["a living room with modern unbranded appliances and a family seen from behind"],
+    "exchanges": ["a modern stock exchange control room with many screens showing abstract charts"],
+}
+
+SECTOR_KEYWORDS: Dict[str, List[str]] = {
+    "pharma": ["pharma", "drug", "api ", "formulation", "biotech"],
+    "healthcare": ["hospital", "health", "diagnostic", "clinic", "medical"],
+    "banking": ["bank", "lender"],
+    "nbfc": ["nbfc", "finance ltd", "financial services", "microfinance", "housing finance", "credit"],
+    "insurance": ["insurance", "insurer"],
+    "it_software": ["software", " it ", "technology", "tech ", "saas", "digital", "infotech", "ai "],
+    "ev": ["ev ", "electric vehicle", "battery", "charging"],
+    "automotive": ["auto", "motor", "vehicle", "tyre", "two-wheeler", "tractor"],
+    "renewable": ["solar", "renewable", "wind", "green energy"],
+    "power_steel": ["steel", "power", "transmission", "metal", "alloy", "aluminium"],
+    "infrastructure": ["infra", "construction", "epc", "road", "railway", "metro", "cement"],
+    "real_estate": ["realty", "real estate", "housing", "developer", "properties"],
+    "fmcg": ["fmcg", "consumer products", "packaged", "personal care"],
+    "retail": ["retail", "mall", "store", "fashion", "apparel"],
+    "textiles": ["textile", "fabric", "cotton", "spinning", "yarn", "garment"],
+    "chemicals": ["chemical", "specialty", "fertiliser", "fertilizer", "agrochem"],
+    "logistics": ["logistics", "shipping", "port", "freight", "warehouse", "courier"],
+    "telecom": ["telecom", "tower", "fibre", "broadband"],
+    "agri": ["agri", "seed", "farm", "rice", "sugar", "dairy"],
+    "food": ["food", "snack", "beverage", "restaurant", "qsr"],
+    "hospitality": ["hotel", "hospitality", "travel", "tourism"],
+    "aviation": ["airline", "aviation", "airport"],
+    "defence": ["defence", "defense", "aerospace", "drone"],
+    "education": ["education", "edtech", "school", "learning"],
+    "media": ["media", "entertainment", "film", "studio", "broadcast"],
+    "jewellery": ["jewel", "gold", "diamond"],
+    "consumer_durables": ["appliance", "electronics", "durable", "cable", "wire"],
+    "exchanges": ["nse", "bse", "exchange", "sebi", "depository"],
+}
+
+SETTINGS = [
+    "in Mumbai", "in Bengaluru", "in Ahmedabad", "in Pune", "in Hyderabad", "in Chennai", "in Kolkata",
+    "in Delhi NCR", "in Jaipur", "in Indore", "in Surat", "in Kochi", "in Lucknow", "in Coimbatore",
+]
+SHOTS = [
+    "wide establishing shot", "medium shot", "close-up detail shot", "over-the-shoulder shot",
+    "low-angle shot", "high-angle overhead shot", "eye-level candid shot",
+]
+LENSES = ["24mm lens", "35mm lens", "50mm lens", "85mm lens with shallow depth of field", "70-200mm telephoto compression"]
+LIGHT = [
+    "soft early-morning light", "golden-hour sunlight", "overcast monsoon light", "bright midday light",
+    "blue-hour dusk with city lights", "warm tungsten interior light", "cool fluorescent office light",
+    "window light with gentle shadows",
+]
+SEASONS = ["", "during the monsoon", "on a hazy winter morning", "in the heat of summer", "during the festive season with subtle lights"]
+MOODS = {
+    "POSITIVE": ["warm, optimistic colour grade", "bright and hopeful tones", "vibrant but natural colours"],
+    "NEGATIVE": ["cool, subdued colour grade", "muted, cautious tones", "desaturated blue-grey palette"],
+    "NEUTRAL": ["natural, balanced colours", "clean neutral grade", "true-to-life colours"],
+}
+STYLES = [
+    "photorealistic editorial news photograph, documentary style",
+    "photorealistic candid photojournalism",
+    "cinematic realistic still, natural grain",
+    "high-end magazine editorial photograph",
+]
+
+GUARDRAILS = (
+    "Any people are anonymous: seen from behind, out of focus or partially framed, so no face is identifiable. "
+    "All screens, signs, papers and packaging are blank, blurred or unbranded, so the image contains no words, "
+    "letters, numbers, logos or brand names. It does not depict any real, identifiable company, building sign or public figure."
+)
+
+
+# --------------------------------------------------------------------------------------
+# Classification
+# --------------------------------------------------------------------------------------
+def classify_story(title: str, category: str = "") -> str:
+    t = f" {title.lower()} {category.lower()} "
+    rules = [
+        ("allotment", ["allotment", "basis of allotment", "allotted"]),
+        ("listing_day", ["listing", "lists at", "debut", "debuts", "listed at", "day-1", "day 1"]),
+        ("ipo_open", ["ipo opens", "opens today", "price band", "drhp", "files for ipo", "ipo launch"]),
+        ("gmp", ["gmp", "grey market", "grey-market"]),
+        ("subscription", ["subscribed", "subscription", "bids", "day 2", "day 3"]),
+        ("results", ["q1", "q2", "q3", "q4", "results", "profit", "earnings", "revenue", "quarter"]),
+        ("regulation", ["sebi", "rbi", "regulator", "rule", "circular", "penalty", "order"]),
+        ("sme", [" sme", "nse emerge", "bse sme"]),
+        ("ipo_open", ["ipo opens", "opens today", "price band", "drhp", "rhp", "files for ipo", "ipo launch", "anchor"]),
+        ("market_wrap", ["sensex", "nifty", "market today", "closing bell", "market wrap", "dalal street"]),
+        ("stock_move", ["shares", "stock", "surge", "jump", "falls", "slips", "rallies", "tanks"]),
+    ]
+    for key, words in rules:
+        if any(re.search(r"(?<![a-z0-9])" + re.escape(w.strip()) + r"(?![a-z0-9])", t) for w in words):
+            return key
+    return "ipo_open"
+
+
+def detect_sector(title: str, category: str = "", hint: str = "") -> Optional[str]:
+    t = f" {title.lower()} {category.lower()} {hint.lower()} "
+    for sector, words in SECTOR_KEYWORDS.items():
+        for w in words:
+            if re.search(r"(?<![a-z])" + re.escape(w.strip()) + r"(?![a-z])", t):
+                return sector
+    return None
+
+
+def detect_sentiment(title: str) -> str:
+    t = title.lower()
+    if any(w in t for w in ["surge", "jump", "soar", "rally", "premium", "strong", "record", "oversubscribed", "gains", "rises"]):
+        return "POSITIVE"
+    if any(w in t for w in ["fall", "slip", "drop", "plunge", "discount", "weak", "tank", "crash", "loss", "penalty", "delay"]):
+        return "NEGATIVE"
+    return "NEUTRAL"
+
+
+# --------------------------------------------------------------------------------------
+# History (anti-repetition + daily cap)
+# --------------------------------------------------------------------------------------
+def _load_history() -> Dict:
+    try:
+        return json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return {"items": []}
+
+
+def _save_history(h: Dict) -> None:
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        h["items"] = h.get("items", [])[-HISTORY_KEEP:]
+        HISTORY_FILE.write_text(json.dumps(h, indent=1), encoding="utf-8")
+    except Exception as e:
+        print(f"[SCENE] could not save history: {e}")
+
+
+def _month_key() -> str:
+    return _dt.date.today().strftime("%Y-%m")
+
+
+def _cost_of(model: str) -> float:
+    base = MODEL_COST_USD.get(model, MAX_COST_USD)
+    if os.getenv("SCENE_IMAGE_SIZE", "1K").upper() != "1K":
+        base *= 1.5  # larger outputs cost more; stay conservative
+    return base
+
+
+def month_spend(h: Dict) -> float:
+    return float(h.get("spend_usd", {}).get(_month_key(), 0.0))
+
+
+def _add_spend(h: Dict, model: str) -> None:
+    sp = h.setdefault("spend_usd", {})
+    k = _month_key()
+    sp[k] = round(float(sp.get(k, 0.0)) + _cost_of(model), 4)
+    h.setdefault("calls", {})
+    h["calls"][k] = int(h["calls"].get(k, 0)) + 1
+
+
+def _budget_left(h: Dict) -> float:
+    budget = float(os.getenv("SCENE_MONTHLY_BUDGET_USD", "20"))
+    return budget - month_spend(h)
+
+
+def _today_count(h: Dict) -> int:
+    today = _dt.date.today().isoformat()
+    return sum(1 for it in h.get("items", []) if str(it.get("date", "")).startswith(today))
+
+
+# --------------------------------------------------------------------------------------
+# Prompt building
+# --------------------------------------------------------------------------------------
+def build_scene_prompt(title: str, category: str = "", slug: str = "", attempt: int = 0,
+                       history: Optional[Dict] = None, sector_hint: str = "") -> Tuple[str, Dict]:
+    """Returns (prompt, combo). Deterministic for (slug, attempt); avoids recent combos."""
+    story = classify_story(title, category)
+    sector = detect_sector(title, category, sector_hint)
+    sentiment = detect_sentiment(title)
+    seed = int(hashlib.sha256(f"{slug or title}|{attempt}".encode()).hexdigest()[:12], 16)
+    rng = random.Random(seed)
+
+    pool: List[Tuple[str, str]] = [(f"story:{story}:{i}", s) for i, s in enumerate(STORY_SCENES[story])]
+    if sector and sector in SECTOR_SCENES:
+        # sector scenes are weighted up for company-specific stories
+        pool += [(f"sector:{sector}:{i}", s) for i, s in enumerate(SECTOR_SCENES[sector])] * 2
+
+    recent = [(it.get("scene_id"), it.get("setting")) for it in (history or {}).get("items", [])[-AVOID_RECENT:]]
+    recent_scenes = {r[0] for r in recent}
+    best = None
+    for _ in range(25):
+        scene_id, scene = rng.choice(pool)
+        setting = rng.choice(SETTINGS)
+        if scene_id not in recent_scenes and (scene_id, setting) not in recent:
+            best = (scene_id, scene, setting)
+            break
+        best = best or (scene_id, scene, setting)
+    scene_id, scene, setting = best  # type: ignore[misc]
+
+    combo = {
+        "story": story, "sector": sector, "sentiment": sentiment,
+        "scene_id": scene_id, "setting": setting,
+        "shot": rng.choice(SHOTS), "lens": rng.choice(LENSES), "light": rng.choice(LIGHT),
+        "season": rng.choice(SEASONS), "mood": rng.choice(MOODS[sentiment]), "style": rng.choice(STYLES),
+    }
+    # "in Mumbai" is dropped for scenes that already name a place
+    place = "" if re.search(r"\b(mumbai|bengaluru|rajasthan|tamil nadu|surat|gujarati)\b", scene, re.I) else f" {setting}"
+    season = f" {combo['season']}" if combo["season"] else ""
+    prompt = (
+        f"{combo['style'].capitalize()} for an Indian business news website. "
+        f"Scene: {scene}{place}{season}. "
+        f"Composition: {combo['shot']}, {combo['lens']}, {combo['light']}. "
+        f"Colour: {combo['mood']}. Natural skin tones, realistic textures, authentic Indian setting and clothing. "
+        f"{GUARDRAILS} Landscape 16:9 frame with space at the bottom for a caption."
+    )
+    return prompt, combo
+
+
+# --------------------------------------------------------------------------------------
+# Gemini call
+# --------------------------------------------------------------------------------------
+def _gemini_generate(prompt: str) -> Tuple[Optional[bytes], str]:
+    # A separate image key (e.g. a Vertex AI key on a project with Cloud credits) wins over the main key.
+    key = os.getenv("GEMINI_IMAGE_API_KEY", "") or os.getenv("GEMINI_API_KEY", "")
+    if not key:
+        return None, "no GEMINI_IMAGE_API_KEY / GEMINI_API_KEY"
+    try:
+        from google import genai
+        from google.genai import types
+    except Exception as e:
+        return None, f"google-genai not installed ({e})"
+    # Try the normal Gemini API first (works for AI Studio keys, including newer "AQ." auth keys).
+    # Fall back to Vertex AI express mode only if that fails with an auth error, or if forced.
+    force_vertex = any(os.getenv(v, "").lower() in ("1", "on", "true", "yes") for v in ("GEMINI_IMAGE_VERTEX", "GEMINI_USE_VERTEX"))
+    modes = [True] if force_vertex else ([False, True] if key.startswith("AQ.") else [False])
+    all_errors = []
+    for vertex in modes:
+        try:
+            client = genai.Client(vertexai=True, api_key=key) if vertex else genai.Client(api_key=key)
+        except Exception as e:
+            all_errors.append(f"client init failed ({e})")
+            continue
+        data, info = _generate_with_client(client, types, prompt)
+        if data:
+            return data, info
+        all_errors.append(("vertex: " if vertex else "") + info)
+        low = info.lower()
+        if not any(k in low for k in ("401", "403", "unauthenticated", "permission", "api key", "api_key")):
+            break  # not an auth problem: switching endpoint will not help
+    return None, " || ".join(all_errors)
+
+
+def _generate_with_client(client, types, prompt: str) -> Tuple[Optional[bytes], str]:
+    errors = []
+    size = os.getenv("SCENE_IMAGE_SIZE", "1K")
+    models = [m.strip() for m in os.getenv("GEMINI_IMAGE_MODELS", DEFAULT_MODELS).split(",") if m.strip()]
+    last_err = ""
+    for model in models:
+        configs = []
+        try:
+            configs.append(types.GenerateContentConfig(
+                response_modalities=["IMAGE"],
+                image_config=types.ImageConfig(aspect_ratio="16:9", image_size=size)))
+        except Exception:
+            pass
+        try:
+            configs.append(types.GenerateContentConfig(
+                response_modalities=["IMAGE"], image_config=types.ImageConfig(aspect_ratio="16:9")))
+        except Exception:
+            pass
+        configs.append(None)
+        for cfg in configs:
+            try:
+                kw = {"model": model, "contents": prompt}
+                if cfg is not None:
+                    kw["config"] = cfg
+                resp = client.models.generate_content(**kw)
+                parts = getattr(resp, "parts", None)
+                if not parts and getattr(resp, "candidates", None):
+                    cand = resp.candidates[0]
+                    reason = str(getattr(cand, "finish_reason", ""))
+                    if "SAFETY" in reason or "PROHIBITED" in reason:
+                        return None, f"{model}: blocked by safety filter ({reason})"
+                    parts = cand.content.parts if cand.content else []
+                for part in parts or []:
+                    inline = getattr(part, "inline_data", None)
+                    if inline is not None and getattr(inline, "data", None):
+                        raw = inline.data
+                        if isinstance(raw, str):
+                            import base64
+                            raw = base64.b64decode(raw)
+                        return raw, model
+                last_err = f"{model}: no image in response"
+            except Exception as e:  # wrong config for this model/SDK, quota, network ...
+                last_err = f"{model}: {e}"
+                errors.append(last_err[:200])
+                msg = str(e).lower()
+                if "quota" in msg or "resource_exhausted" in msg or "429" in msg:
+                    break  # try next model, don't hammer this one
+    return None, " | ".join(errors[-3:]) or last_err
+
+
+# --------------------------------------------------------------------------------------
+# Image post-processing
+# --------------------------------------------------------------------------------------
+def dhash(img: "Image.Image", size: int = 8) -> str:
+    g = img.convert("L").resize((size + 1, size), Image.LANCZOS)
+    px = list(g.getdata())
+    bits = 0
+    for row in range(size):
+        for col in range(size):
+            left = px[row * (size + 1) + col]
+            right = px[row * (size + 1) + col + 1]
+            bits = (bits << 1) | (1 if left > right else 0)
+    return f"{bits:016x}"
+
+
+def hamming(a: str, b: str) -> int:
+    try:
+        return bin(int(a, 16) ^ int(b, 16)).count("1")
+    except Exception:
+        return 64
+
+
+def _fit_16x9(img: "Image.Image") -> "Image.Image":
+    img = img.convert("RGB")
+    w, h = img.size
+    target = TARGET_W / TARGET_H
+    if w / h > target:
+        nw = int(h * target)
+        img = img.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    else:
+        nh = int(w / target)
+        img = img.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+    img = img.resize((TARGET_W, TARGET_H), Image.LANCZOS)
+    return img.filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=3))
+
+
+def _font(size: int):
+    for p in [ASSETS_DIR / "fonts" / "Inter-SemiBold.ttf", ASSETS_DIR / "fonts" / "Inter-Bold.ttf",
+              Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"), Path("C:/Windows/Fonts/segoeuib.ttf"),
+              Path("C:/Windows/Fonts/arialbd.ttf")]:
+        try:
+            if p.exists():
+                return ImageFont.truetype(str(p), size)
+        except Exception:
+            pass
+    try:
+        return ImageFont.load_default(size=size)
+    except Exception:
+        return ImageFont.load_default()
+
+
+def add_label(img: "Image.Image", text: str) -> "Image.Image":
+    """Small, readable pill in the bottom-left corner (visible AI label)."""
+    if not text:
+        return img
+    img = img.convert("RGBA")
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    f = _font(20)
+    try:
+        tw, th = d.textbbox((0, 0), text, font=f)[2:]
+    except Exception:
+        tw, th = (len(text) * 10, 20)
+    pad_x, pad_y, x, y = 14, 8, 20, TARGET_H - 20
+    box = (x, y - th - 2 * pad_y, x + tw + 2 * pad_x, y)
+    d.rounded_rectangle(box, radius=12, fill=(0, 0, 0, 150))
+    d.text((x + pad_x, y - th - pad_y - 2), text, font=f, fill=(255, 255, 255, 235))
+    return Image.alpha_composite(img, layer).convert("RGB")
+
+
+XMP_TEMPLATE = (
+    '<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?>'
+    '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+    '<rdf:Description rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" '
+    'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/" '
+    'Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia" '
+    'photoshop:Credit="IPO Bulletin (AI-generated illustration)">'
+    '<dc:description><rdf:Alt><rdf:li xml:lang="x-default">{desc}</rdf:li></rdf:Alt></dc:description>'
+    '</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>'
+)
+
+
+def embed_xmp(jpeg: bytes, description: str) -> bytes:
+    """Insert an APP1 XMP segment right after SOI. Keeps the file a valid JPEG."""
+    if not jpeg.startswith(b"\xff\xd8"):
+        return jpeg
+    desc = (description or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    payload = b"http://ns.adobe.com/xap/1.0/\x00" + XMP_TEMPLATE.replace("{desc}", desc[:300]).encode("utf-8")
+    if len(payload) + 2 > 65535:
+        return jpeg
+    seg = b"\xff\xe1" + (len(payload) + 2).to_bytes(2, "big") + payload
+    return jpeg[:2] + seg + jpeg[2:]
+
+
+def finish_image(raw: bytes, label: str, description: str) -> Tuple[bytes, str]:
+    img = Image.open(io.BytesIO(raw))
+    img = _fit_16x9(img)
+    h = dhash(img)
+    img = add_label(img, label)
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=86, optimize=True, progressive=True)
+    return embed_xmp(buf.getvalue(), description), h
+
+
+# --------------------------------------------------------------------------------------
+# Public entry point
+# --------------------------------------------------------------------------------------
+def generate_scene_image(title: str, category: str = "", slug: str = "", sector_hint: str = "",
+                         out_dir: Optional[Path] = None, generator=None) -> Optional[Dict]:
+    """
+    Returns {"path", "alt", "caption", "prompt", "model", "combo"} or None.
+    `generator(prompt) -> (bytes|None, model_or_error)` can be injected for tests.
+    """
+    if os.getenv("SCENE_IMAGES", "on").lower() in ("off", "0", "false", "no"):
+        return None
+    if Image is None:
+        return None
+    history = _load_history()
+    cap = int(os.getenv("SCENE_MAX_PER_DAY", "16"))
+    if _today_count(history) >= cap:
+        print(f"[SCENE] daily cap of {cap} images reached, using fallback tiers")
+        return None
+    if _budget_left(history) < MAX_COST_USD * (1.5 if os.getenv("SCENE_IMAGE_SIZE", "1K").upper() != "1K" else 1):
+        print(f"[SCENE] monthly budget reached (${month_spend(history):.2f} spent), using fallback tiers")
+        return None
+    gen = generator or _gemini_generate
+    label = os.getenv("SCENE_LABEL", "AI-generated illustration")
+    recent_hashes = [it.get("dhash") for it in history.get("items", [])[-HISTORY_KEEP:] if it.get("dhash")]
+    out_dir = out_dir or ASSETS_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
+    slug = slug or re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60]
+
+    for attempt in range(2):
+        if attempt and _budget_left(history) < MAX_COST_USD:
+            break  # no budget for a retry; keep whatever we had
+        prompt, combo = build_scene_prompt(title, category, slug, attempt, history, sector_hint)
+        raw, model = gen(prompt)
+        if not raw:
+            print(f"[SCENE] generation failed: {model}")
+            return None
+        _add_spend(history, model)   # count every paid image, including rejected retries
+        _save_history(history)
+        desc = (f"AI-generated illustration: {STORY_LABEL.get(combo['story'], 'market news')} theme"
+                + (f", {combo['sector'].replace('_', ' ')} sector" if combo.get("sector") else "") + ".")
+        try:
+            jpeg, h = finish_image(raw, label, desc)
+        except Exception as e:
+            print(f"[SCENE] could not process image: {e}")
+            return None
+        closest = min((hamming(h, r) for r in recent_hashes), default=64)
+        if closest <= DHASH_MIN_DISTANCE and attempt == 0:
+            print(f"[SCENE] image too similar to a recent one (distance {closest}), retrying with a new scene")
+            continue
+        path = out_dir / f"{slug[:70]}-scene.jpg"
+        path.write_bytes(jpeg)
+        history.setdefault("items", []).append({
+            "date": _dt.datetime.now().isoformat(timespec="seconds"), "slug": slug, "model": model,
+            "dhash": h, **{k: combo[k] for k in ("story", "sector", "scene_id", "setting", "shot", "light", "style")},
+        })
+        _save_history(history)
+        return {"path": str(path), "alt": desc, "caption": f"{label}. Not an actual photograph of the company.",
+                "prompt": prompt, "model": model, "combo": combo}
+    return None
+
+
+STORY_LABEL = {
+    "listing_day": "IPO listing day", "gmp": "grey market premium", "subscription": "IPO subscription",
+    "allotment": "IPO allotment", "ipo_open": "IPO launch", "results": "quarterly results", "sme": "SME business",
+    "market_wrap": "market update", "regulation": "market regulation", "stock_move": "stock market move",
+}
+
+
+if __name__ == "__main__":  # quick manual test:  python -m media.scene_image_engine "Title here"
+    import sys
+    t = " ".join(sys.argv[1:]) or "SRIT India IPO opens: price band, GMP and subscription status"
+    for i in range(3):
+        p, c = build_scene_prompt(t, "", f"demo-{i}")
+        print(f"\n--- variant {i} ---\n{p}")
+    r = generate_scene_image(t, slug="manual-test")
+    print("\nRESULT:", {k: v for k, v in (r or {}).items() if k != "prompt"})
