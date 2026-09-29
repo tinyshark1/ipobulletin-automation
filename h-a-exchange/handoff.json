@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3383,
+      "title": "SRIT India IPO Day 2: Subscription Crosses 2x as Grey Market Premium Holds at 25%",
+      "link": "https://ipobulletin.com/?p=3383",
+      "environment": "localhost (pc)",
+      "time": "2026-09-29 04:32:40 PM IST"
+    },
+    {
       "id": 3379,
       "title": "Top Stock Picks: Technical Outlook on Apollo Micro, Netweb & Blue Dart",
       "link": "https://ipobulletin.com/market-analysis/top-stock-picks-technical-outlook-on-apollo-micro-netweb-blue-dart/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/crude-oil-shock-yields-macro-volatility-impact-on-indian-equities/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 08:40:33 AM IST"
-    },
-    {
-      "id": 3335,
-      "title": "Power Mech Projects Order Win: \u20b9279 Cr Telangana Contract Bolsters Backlog",
-      "link": "https://ipobulletin.com/market-analysis/power-mech-projects-order-win-%e2%82%b9279-cr-telangana-contract-bolsters-backlog/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-29 01:52:05 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 04:01:01 PM IST",
+  "last_updated_at": "2026-09-29 04:32:40 PM IST",
   "last_environment": "localhost (pc)",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 04:01:01 PM IST",
-  "last_action": "Synced Tri-Agent research & directives at 2026-09-29 03:59:46 PM IST"
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-29 04:32:40 PM IST",
+  "last_action": "Synced Tri-Agent research & directives at 2026-09-29 04:31:28 PM IST"
 }
