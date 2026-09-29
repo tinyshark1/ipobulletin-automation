@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3499,
+      "title": "Roopa Screen IPO Closes Strong: Subscription Momentum & Market Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/roopa-screen-ipo-closes-strong-subscription-momentum-market-outlook/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-30 01:37:36 AM IST"
+    },
+    {
       "id": 3496,
       "title": "Why US Stocks Are Falling Today: Yield Pressure Overrides Tech Optimism",
       "link": "https://ipobulletin.com/market-analysis/why-us-stocks-are-falling-today-yield-pressure-overrides-tech-optimism/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/why-gold-prices-are-falling-strong-dollar-local-demand-shifts/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 06:42:24 PM IST"
-    },
-    {
-      "id": 3465,
-      "title": "EverBrands India IPO: Valuation Analysis, Peer Benchmarks & \u20b9600 Cr Plan",
-      "link": "https://ipobulletin.com/ipo-news-analysis/everbrands-india-ipo-valuation-analysis-peer-benchmarks-%e2%82%b9600-cr-plan/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 06:42:24 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-29 08:05:27 PM IST",
-  "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-29 08:05:27 PM IST",
-  "last_action": "Synced Tri-Agent research & directives at 2026-09-30 01:04:05 AM IST"
+  "last_updated_at": "2026-09-30 01:37:36 AM IST",
+  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-30 01:37:36 AM IST",
+  "last_action": "Synced Tri-Agent research & directives at 2026-09-30 01:36:12 AM IST"
 }
