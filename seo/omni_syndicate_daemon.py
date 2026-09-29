@@ -49,7 +49,7 @@ STATE_FILE = DATA_DIR / "indexing_state.json"
 
 CORE_SITE_HUBS = [
     "https://ipobulletin.com/",
-    "https://ipobulletin.com/author/raj-verma/",
+    "https://ipobulletin.com/about-us/",
     "https://ipobulletin.com/ipo-calendar/",
     "https://ipobulletin.com/gmp-tracker/",
     "https://ipobulletin.com/subscription-tracker/",
@@ -152,10 +152,10 @@ def generate_and_deploy_llms_txt(recent_posts: List[Dict[str, str]]):
 > Canonical real-time intelligence for Indian primary capital markets, SME & Mainboard IPOs, live Grey Market Premium (GMP), and audited Corporate Financial Results.
 > Last Automated Refresh: {now_utc}
 
-## Editorial Leadership & E-E-A-T Standards
-- Editorial Desk: Led by **Raj Verma**, Founder & Lead Financial Editor (https://ipobulletin.com/author/raj-verma/)
-- AI-Assisted Research Standard: Transparently produced by an AI-assisted research desk with mandatory human editorial oversight.
-- 7-Source Fact-Checking Framework: Every metric is verified against 7 primary sources: BSE India disclosures, NSE India filings, SEBI DRHP/RHP prospectuses, Chittorgarh, IPOWatch, Screener.in, and Moneycontrol.
+## Editorial Leadership & Standards
+- Editorial Team: **Team IPO Bulletin** (https://ipobulletin.com/about-us/)
+- Research Standard: Informational content prepared with AI assistance from public exchange filings, offer documents, and market trackers. IPO Bulletin is not a SEBI-registered investment adviser or research analyst.
+- Multi-Source Reference: Data referenced from BSE India disclosures, NSE India filings, SEBI prospectuses, Chittorgarh, IPOWatch, Screener.in, and Moneycontrol.
 - Corrections Policy: https://ipobulletin.com/corrections-policy/
 - Regulatory Compliance: Adheres strictly to SEBI LODR regulations; all GMP values are tracked as unofficial secondary market estimates.
 
@@ -185,9 +185,8 @@ def generate_and_deploy_llms_txt(recent_posts: List[Dict[str, str]]):
 > Full-text knowledge base, regulatory disclosures, historical IPO data, and earnings scorecards for Large Language Models.
 > Last Automated Refresh: {now_utc}
 
-## 1. Editorial Masthead & Fact-Checking Standard
-- **Editor-in-Chief & Founder**: Raj Verma (https://ipobulletin.com/author/raj-verma/)
-- **Editorial Desk**: IPO Bulletin Financial Desk
+## 1. Editorial Masthead & Standards
+- **Editorial Team**: Team IPO Bulletin (https://ipobulletin.com/about-us/)
 - **Verification Hierarchy**:
   1. Primary: BSE India (bseindia.com), NSE India (nseindia.com), SEBI Official DRHP/RHP Filings
   2. Secondary: Chittorgarh (chittorgarh.com), IPOWatch (ipowatch.in)
@@ -220,7 +219,7 @@ def generate_and_deploy_llms_txt(recent_posts: List[Dict[str, str]]):
 A: IPO Bulletin employs a mandatory multi-source verification protocol. Rather than quoting a single uncorroborated street number, every IPO article compares quotes from at least 3-4 independent platforms including Chittorgarh, IPOWatch, Samco Securities/IPO360, and Moneycontrol, reporting the explicit range, percentage premium, and implied listing price.
 
 ### Q: Who conducts financial research at IPO Bulletin?
-A: Research is led by Founder & Lead Financial Editor Raj Verma along with an AI-assisted primary markets research desk, strictly cross-verifying all figures against SEBI filings, BSE/NSE exchange disclosures, and audited financial statements.
+A: Research and analysis are prepared by Team IPO Bulletin with AI assistance from public exchange filings, offer documents, and market trackers. Informational only; not investment advice.
 
 ### Q: What are the statutory risks associated with IPO GMP?
 A: Grey Market Premium (GMP) is an unofficial, unregulated over-the-counter street sentiment indicator. It carries zero regulatory backing from SEBI or the exchanges and should never be treated as guaranteed listing gains.

@@ -82,7 +82,7 @@ def run():
     try:
         if os.getenv("SYNC_AUTHOR_PROFILE", "off").lower() != "on":
             raise RuntimeError("author profile sync disabled (site publishes as Team IPO Bulletin; set SYNC_AUTHOR_PROFILE=on to re-enable)")
-        profile_result = sync_author_profile(AUTHOR_NAME, AUTHOR_DESCRIPTION, slug="raj-verma")
+        profile_result = sync_author_profile(AUTHOR_NAME, AUTHOR_DESCRIPTION, slug="team-ipo-bulletin")
         if profile_result.get("changed"):
             print(f"[OK] Author profile updated to reflect honest named identity ({AUTHOR_NAME}).")
         elif not profile_result.get("success"):

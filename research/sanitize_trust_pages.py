@@ -24,10 +24,10 @@ about_us_html = """
   <div style="margin: 28px 0; padding: 20px 24px; background: rgba(56, 189, 248, 0.08); border-left: 4px solid #38bdf8; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.25);">
     <h3 style="margin: 0 0 8px 0; color: #38bdf8; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.05em;">Editorial Leadership &amp; Masthead</h3>
     <p style="margin: 0 0 6px 0; font-size: 1rem;">
-      <strong>Raj Verma</strong> — <em>Founder &amp; Lead Financial Editor</em> (<a href="https://ipobulletin.com/author/raj-verma/" style="color: #38bdf8; text-decoration: underline;">View Profile &amp; Research Archives</a>)
+      <strong>Team IPO Bulletin</strong> (<a href="https://ipobulletin.com/about-us/" style="color: #38bdf8; text-decoration: underline;">Editorial Standards &amp; Process</a>)
     </p>
     <p style="margin: 0; font-size: 0.92rem; opacity: 0.88;">
-      Heading an AI-assisted primary markets research desk with mandatory human editorial review. Raj oversees capital market teardowns, institutional flow audits, prospectus verifications, and compliance with SEBI LODR disclosure standards.
+      Our editorial team prepares market teardowns, institutional flow summaries, prospectus data verifications, and compliance monitoring across Indian capital markets.
     </p>
   </div>
 
@@ -98,7 +98,7 @@ corrections_html = """
 
   <h2>Our Commitment to Accuracy</h2>
   <p>
-    Our editorial desk, led by Founder &amp; Lead Financial Editor <strong>Raj Verma</strong>, verifies all price bands, issue sizes, lot sizes, subscription numbers, and earnings figures against primary filings from BSE, NSE, and SEBI. However, during rapid corporate actions, addendums, and grey market shifts, errors or discrepancies can occasionally arise.
+    Our editorial team (Team IPO Bulletin) verifies price bands, issue sizes, lot sizes, subscription numbers, and earnings figures against primary filings from BSE, NSE, and SEBI. However, during rapid corporate actions, addendums, and grey market shifts, errors or discrepancies can occasionally arise.
   </p>
 
   <h2>How We Handle Corrections</h2>
@@ -141,7 +141,7 @@ corrections_html = """
 
   <div class="ipo-regulatory-disclaimer" style="margin-top: 36px; padding: 16px 20px; background: rgba(234, 179, 8, 0.08); border-left: 4px solid #eab308; border-radius: 6px; border: 1px solid rgba(234, 179, 8, 0.25); border-left-width: 4px;">
     <p style="margin: 0 0 6px 0; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #eab308;">Policy Version &amp; Oversight</p>
-    <p style="margin: 0; font-size: 0.84rem; opacity: 0.88; line-height: 1.6;">Last reviewed: September 22, 2026. Governed by the IPO Bulletin Editorial Standards Desk under the leadership of Raj Verma.</p>
+    <p style="margin: 0; font-size: 0.84rem; opacity: 0.88; line-height: 1.6;">Last reviewed: September 29, 2026. Governed by the Team IPO Bulletin Editorial Standards Desk.</p>
   </div>
 </div>
 """
