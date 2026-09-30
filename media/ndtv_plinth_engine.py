@@ -90,8 +90,11 @@ SECTOR_PEERS = {
     "exchanges": ["NSE", "BSE", "MCX", "SEBI"],
 }
 
-def create_3d_concrete_plinth(width: int, height: int, logo_bytes: Optional[bytes] = None, label: str = "") -> Image.Image:
-    """Renders an NDTV-style 3D concrete / limestone plinth with official logo or crisp typography."""
+def create_3d_concrete_plinth(width: int, height: int, logo_bytes: Optional[bytes] = None, label: str = "",
+                              logo_box_out: Optional[list] = None) -> Image.Image:
+    """Renders an NDTV-style 3D concrete / limestone plinth with official logo or crisp typography.
+    The logo is only scaled (identification size, see media/logo_policy.py), never altered.
+    When a logo is placed, its box (relative to the returned image) is appended to logo_box_out."""
     top_h = 18  # 3D perspective depth for top plane
     block_img = Image.new("RGBA", (width, height + top_h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(block_img)
@@ -120,14 +123,16 @@ def create_3d_concrete_plinth(width: int, height: int, logo_bytes: Optional[byte
     has_logo = False
     if logo_bytes:
         try:
+            from media.logo_policy import scale_logo
             l_im = Image.open(io.BytesIO(logo_bytes)).convert("RGBA")
-            max_lw = width - 44
-            max_lh = height - 34
-            l_im.thumbnail((max_lw, max_lh), Image.Resampling.LANCZOS)
-            
+            l_im = scale_logo(l_im, TARGET_W, TARGET_H,
+                              max_w_frac=min(0.14, (width - 44) / TARGET_W),
+                              max_h_frac=min(0.12, (height - 34) / TARGET_H))
             lx = (width - l_im.width) // 2
             ly = top_h + (height - l_im.height) // 2
             block_img.alpha_composite(l_im, (lx, ly))
+            if logo_box_out is not None:
+                logo_box_out.append((lx, ly, lx + l_im.width, ly + l_im.height))
             has_logo = True
         except Exception:
             has_logo = False
@@ -155,7 +160,8 @@ def generate_ndtv_plinth_composite(
     company_name: str,
     title: str,
     sector: str = "general_retail",
-    sentiment: str = "NEUTRAL"
+    sentiment: str = "NEUTRAL",
+    layout_out: Optional[dict] = None,
 ) -> Tuple[Optional[bytes], str, Optional[str]]:
     """
     Generates a full NDTV Profit-style featured image:
@@ -238,6 +244,7 @@ def generate_ndtv_plinth_composite(
     base_y = TARGET_H - block_h - 40
 
     primary_logo_url = None
+    logo_boxes = []
 
     # 5. Render and composite each 3D concrete plinth
     for i, comp in enumerate(companies):
@@ -248,7 +255,9 @@ def generate_ndtv_plinth_composite(
         if i == 0 and logo_res:
             primary_logo_url = logo_res[1]
 
-        plinth = create_3d_concrete_plinth(block_w, block_h, logo_bytes=l_bytes, label=comp)
+        placed = []
+        plinth = create_3d_concrete_plinth(block_w, block_h, logo_bytes=l_bytes, label=comp, logo_box_out=placed)
+        logo_boxes += [(bx + b[0], base_y + b[1], bx + b[2], base_y + b[3]) for b in placed]
 
         # Soft ground contact shadow
         shadow = Image.new("RGBA", (block_w + 30, 40), (0, 0, 0, 0))
@@ -260,17 +269,18 @@ def generate_ndtv_plinth_composite(
         # Composite block onto terrain
         im.alpha_composite(plinth, (bx, base_y))
 
-    # 6. NDTV-style attribution watermark at bottom-right
-    idraw = ImageDraw.Draw(im)
-    font_attr = load_font_at_size(14, bold=False)
-    idraw.text((TARGET_W - 40, TARGET_H - 24), "Source: AI Generated / IPO Bulletin Intelligence", fill=(203, 213, 225, 215), font=font_attr, anchor="rm")
-
+    # 6. Branding: AI label, IPO BULLETIN pill in a corner clear of every logo (no tile over logos)
     final_rgb = im.convert("RGB")
+    embed_xmp = None
     try:
-        from media.scene_image_engine import add_label, embed_xmp
-        final_rgb = add_label(final_rgb, "AI-generated illustration")
-    except Exception:
-        embed_xmp = None
+        from media.branding import apply_branding
+        from media.scene_image_engine import embed_xmp
+        final_rgb, layout = apply_branding(final_rgb, ai_label="AI-generated illustration", logo_boxes=logo_boxes)
+        layout["logos"] = logo_boxes
+        if layout_out is not None:
+            layout_out.update(layout)
+    except Exception as e:
+        print(f"[NDTV_PLINTH] Branding failed: {e}")
 
     buf = io.BytesIO()
     final_rgb.save(buf, format="JPEG", quality=92, optimize=True)

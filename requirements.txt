@@ -9,4 +9,3 @@ yfinance==1.7.0
 matplotlib==3.11.2
 pytest==9.1.1
 rapidfuzz
-textstat

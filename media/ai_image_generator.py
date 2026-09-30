@@ -73,16 +73,24 @@ TARGET_W, TARGET_H = 1200, 675
 
 def fetch_company_logo(company_name: str) -> Optional[Tuple[bytes, str]]:
     """
-    Looks up a real, verifiable logo for `company_name` on Wikimedia Commons —
-    the same trusted source `search_internet_image()` already uses, just with
-    a query scoped to actual logo/wordmark files instead of editorial photos.
+    Official, unmodified company logo under media/logo_policy.py rules:
+    1. Companies on data/logo_blocklist.json (takedowns) never get a logo.
+    2. A logo already recorded in data/logo_sources.json (press kit or Commons, known licence) wins.
+    3. Otherwise search Wikimedia Commons for a logo/wordmark file; it is used only when Commons
+       states its licence, and the source URL + licence are then recorded.
 
-    Returns (png_bytes, source_url) or None. Never returns a placeholder —
-    if nothing that looks like a real logo turns up, the caller falls through
-    to the AI-backdrop tier.
+    Returns (png_bytes, file_url) or None. Never returns a placeholder or an AI image.
     """
+    from media import logo_policy as LP
     if not company_name or len(company_name.strip()) < 3:
         return None
+    if LP.is_blocked(company_name):
+        print(f"[AI_IMAGE] Logo for '{company_name}' is on the takedown list, skipping")
+        return None
+
+    recorded = LP.recorded_logo_bytes(company_name)
+    if recorded:
+        return recorded[0], recorded[1]["file_url"]
 
     # Strip corporate fluff and event keywords so query targets the core company name
     clean_name = re.sub(
@@ -97,7 +105,7 @@ def fetch_company_logo(company_name: str) -> Optional[Tuple[bytes, str]]:
     url = (
         "https://commons.wikimedia.org/w/api.php?action=query&generator=search"
         f"&gsrsearch={q}&gsrnamespace=6&gsrlimit=10&prop=imageinfo"
-        "&iiprop=url|mime|size&format=json"
+        "&iiprop=url|mime|size|extmetadata&iiextmetadatafilter=LicenseShortName&format=json"
     )
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
 
@@ -130,29 +138,32 @@ def fetch_company_logo(company_name: str) -> Optional[Tuple[bytes, str]]:
         # SVG needs rasterization we don't want to depend on here — PNG only.
         if mime == "image/svg+xml":
             continue
-        # Reject tiny icons/favicons that would look bad at 1200x675.
+        # Reject tiny icons/favicons.
         if width and width < 120:
             continue
         token_hits = sum(1 for t in name_tokens if t in title)
         if token_hits == 0:
             continue
-        candidates.append((token_hits, width * height, img_url))
+        license_name = ((imageinfo.get("extmetadata") or {}).get("LicenseShortName") or {}).get("value", "")
+        if not LP.license_is_known(license_name):
+            continue          # licence unknown: never use it
+        source_page = imageinfo.get("descriptionurl") or img_url
+        if LP.is_blocked(company_name, source_page) or LP.is_blocked(company_name, img_url):
+            continue
+        candidates.append((token_hits, width * height, img_url, source_page, license_name))
 
     if not candidates:
         return None
 
     # Best match: most name-token hits, then largest resolution.
     candidates.sort(key=lambda c: (c[0], c[1]), reverse=True)
-    best_url = candidates[0][2]
+    _, _, best_url, source_page, license_name = candidates[0]
 
-    try:
-        req = urllib.request.Request(best_url, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(req, timeout=WIKI_TIMEOUT) as resp:
-            logo_bytes = resp.read()
-        return logo_bytes, best_url
-    except Exception as e:
-        print(f"[AI_IMAGE] Logo fetch failed for '{company_name}' ({best_url}): {e}")
+    logo_bytes = LP.download(best_url)
+    if not logo_bytes:
         return None
+    LP.record_logo_source(company_name, "wikimedia_commons", source_page, best_url, license_name)
+    return logo_bytes, best_url
 
 
 # ==============================================================================
@@ -353,6 +364,7 @@ def compose_identity_card(
     logo_bytes: Optional[bytes] = None,
     backdrop_bytes: Optional[bytes] = None,
     sentiment: str = "NEUTRAL",
+    layout_out: Optional[dict] = None,
 ) -> bytes:
     """
     Renders a finished, high-contrast institutional Brand Identity Card
@@ -426,37 +438,36 @@ def compose_identity_card(
     font_main = _font(38, bold=True)
     font_sub = _font(17, bold=False)
     font_pill = _font(14, bold=True)
-    font_wm = _font(15, bold=True)
 
-    has_valid_logo = False
+    # The typographic card is always the main element. An official logo, when present, is added
+    # unmodified (uniform scale only) at identification size in the card's top-left corner.
+    logo_card_box = None
     if logo_bytes:
         try:
-            logo_img = Image.open(io.BytesIO(logo_bytes)).convert("RGBA")
-            max_lw, max_lh = int(card_w * 0.75), int(card_h * 0.70)
-            ratio = min(max_lw / logo_img.width, max_lh / logo_img.height, 2.5)
-            lw, lh = max(1, int(logo_img.width * ratio)), max(1, int(logo_img.height * ratio))
-            resized_logo = logo_img.resize((lw, lh), Image.LANCZOS)
-            card.alpha_composite(resized_logo, ((card_w - lw) // 2, (card_h - lh) // 2))
-            has_valid_logo = True
+            from media.logo_policy import scale_logo
+            logo_img = scale_logo(Image.open(io.BytesIO(logo_bytes)).convert("RGBA"), TARGET_W, TARGET_H,
+                                  max_w_frac=150 / TARGET_W, max_h_frac=40 / TARGET_H)
+            lx, ly = 22, 12
+            card.alpha_composite(logo_img, (lx, ly))
+            logo_card_box = (lx, ly, lx + logo_img.width, ly + logo_img.height)
         except Exception as e:
             print(f"[AI_IMAGE] Failed placing logo on card: {e}")
-            has_valid_logo = False
+            logo_card_box = None
 
-    if not has_valid_logo:
-        # Category Pill
-        pill_w = len(pill_text) * 11 + 36
-        px1 = (card_w - pill_w) // 2
-        cdraw.rounded_rectangle([px1, 44, px1 + pill_w, 76], radius=16, fill=(241, 245, 249, 255))
-        cdraw.text((card_w // 2, 60), pill_text, fill=(71, 85, 105), font=font_pill, anchor="mm")
+    # Category Pill
+    pill_w = len(pill_text) * 11 + 36
+    px1 = (card_w - pill_w) // 2
+    cdraw.rounded_rectangle([px1, 44, px1 + pill_w, 76], radius=16, fill=(241, 245, 249, 255))
+    cdraw.text((card_w // 2, 60), pill_text, fill=(71, 85, 105), font=font_pill, anchor="mm")
 
-        # Main Title (auto-scale if long)
-        if len(main_title) > 18:
-            font_main = _font(30, bold=True)
-        cdraw.text((card_w // 2, 148), main_title, fill=(15, 23, 42), font=font_main, anchor="mm")
+    # Main Title (auto-scale if long)
+    if len(main_title) > 18:
+        font_main = _font(30, bold=True)
+    cdraw.text((card_w // 2, 148), main_title, fill=(15, 23, 42), font=font_main, anchor="mm")
 
-        # Subtitle rule & text
-        cdraw.line([(card_w // 2 - 50, 206), (card_w // 2 + 50, 206)], fill=accent_color + (255,), width=3)
-        cdraw.text((card_w // 2, 238), sub_text, fill=(100, 116, 139), font=font_sub, anchor="mm")
+    # Subtitle rule & text
+    cdraw.line([(card_w // 2 - 50, 206), (card_w // 2 + 50, 206)], fill=accent_color + (255,), width=3)
+    cdraw.text((card_w // 2, 238), sub_text, fill=(100, 116, 139), font=font_sub, anchor="mm")
 
     # Composite card onto canvas
     im_rgba = im.convert("RGBA")
@@ -466,15 +477,21 @@ def compose_identity_card(
     idraw = ImageDraw.Draw(im_rgba)
     idraw.rectangle([0, 0, TARGET_W, 6], fill=accent_color + (255,))
 
-    # Watermark at bottom
-    idraw.text((TARGET_W // 2, TARGET_H - 35), "I P O B U L L E T I N . C O M", fill=(148, 163, 184, 190), font=font_wm, anchor="mm")
-
     final_rgb = im_rgba.convert("RGB")
+    logo_boxes = []
+    if logo_card_box:
+        logo_boxes.append((card_x + logo_card_box[0], card_y + logo_card_box[1],
+                           card_x + logo_card_box[2], card_y + logo_card_box[3]))
+    embed_xmp = None
     try:
-        from media.scene_image_engine import add_label, embed_xmp
-        final_rgb = add_label(final_rgb, "AI-generated illustration")
-    except Exception:
-        embed_xmp = None
+        from media.branding import apply_branding
+        from media.scene_image_engine import embed_xmp
+        final_rgb, layout = apply_branding(final_rgb, ai_label="AI-generated illustration", logo_boxes=logo_boxes)
+        layout["logo"] = logo_boxes[0] if logo_boxes else None
+        if layout_out is not None:
+            layout_out.update(layout)
+    except Exception as e:
+        print(f"[AI_IMAGE] Branding failed: {e}")
 
     buf = io.BytesIO()
     final_rgb.save(buf, format="JPEG", quality=92, optimize=True)
@@ -519,7 +536,7 @@ def get_ai_generated_asset(
             sentiment=sentiment,
         )
         if logo_bytes:
-            desc = f"Logo: {company_name} (Wikimedia Commons) on AI backdrop"
+            desc = f"Logo: {company_name} (official logo, source recorded in data/logo_sources.json) on AI backdrop"
         else:
             desc = f"Brand Identity Card: {title[:40]} ({backdrop_source})"
         return composed, desc, logo_url
