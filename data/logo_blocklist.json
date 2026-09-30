@@ -1,0 +1,4 @@
+{
+  "_format": "Takedown list. blocked[] = {company, source_url (optional), reason, date YYYY-MM-DD}. A blocked company or source never gets a logo. See media/logo_policy.py.",
+  "blocked": []
+}
