@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3715,
+      "title": "Adani Wilmar: Why Shares Fell Post-Adani Exit & Q4 Outlook",
+      "link": "https://ipobulletin.com/market-analysis/adani-wilmar-why-shares-fell-post-adani-exit-q4-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-30 09:25:44 PM IST"
+    },
+    {
       "id": 3709,
       "title": "Moneyview IPO Subscribed 98x: Allotment Status & 38% Listing Premium Outlook",
       "link": "https://ipobulletin.com/?p=3709",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/gmp-updates/s-k-offset-ipo-valuation-analysis-sector-peer-benchmarks-gmp-tracking/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-30 02:04:44 AM IST"
-    },
-    {
-      "id": 3558,
-      "title": "Shapoorji Pallonji Group Financing: $125M Tap Issue & \u20b93,250 Cr Rupee Bonds",
-      "link": "https://ipobulletin.com/market-analysis/shapoorji-pallonji-group-financing-125m-tap-issue-%e2%82%b93250-cr-rupee-bonds/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 01:37:55 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-30 08:25:53 PM IST",
+  "last_updated_at": "2026-09-30 09:25:44 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 08:25:53 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 09:25:44 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
