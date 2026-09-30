@@ -37,7 +37,47 @@ TRUSTED_DOMAINS = [
 ]
 
 def extract_entity_name(title: str) -> str:
-    """Extracts clean company/stock/market entity name from headline."""
+    """Extracts clean company/stock/market entity name from headline.
+
+    Regex rules first (unchanged). Only when they find nothing, spaCy ORG entities plus a small rules
+    layer are tried (research/entity_nlp.py); without spaCy the result is the regex result.
+    """
+    entity = _extract_entity_regex(title)
+    if entity:
+        return entity
+    try:
+        from research.entity_nlp import extract_entity_nlp
+        cand = extract_entity_nlp(title)
+    except Exception as e:
+        print(f"[ENTITY] spaCy fallback failed: {e}")
+        return ""
+    return cand if _passes_entity_filters(cand) else ""
+
+
+def _passes_entity_filters(entity: str) -> bool:
+    # 1. Must contain alphabetic characters
+    if not any(c.isalpha() for c in entity):
+        return False
+    # 2. No currency symbols
+    if any(curr in entity for curr in ["₹", "$", "€", "£"]):
+        return False
+    # 3. Disallowed generic noise words (Nifty and Sensex are now allowed as indices)
+    disallowed = {
+        "watch", "ipo watch", "date", "price", "gmp", "review", "analysis", "details", "platform",
+        "multibagger", "penny stock", "small caps", "large caps", "mid caps",
+        "stocks", "shares", "india", "investors", "allotment status",
+        "stock market holiday", "market holiday", "holiday", "trading holiday"
+    }
+    if entity.lower() in disallowed or "holiday" in entity.lower():
+        return False
+    # 4. Length constraints: between 2 and 45 chars, max 6 words
+    if len(entity) < 2 or len(entity) > 45 or len(entity.split()) > 6:
+        return False
+    return True
+
+
+def _extract_entity_regex(title: str) -> str:
+    """Regex-only extraction (the original rules)."""
     cleaned = title.strip()
     # Strip prefix labels and headlines fluff
     cleaned = re.sub(
@@ -126,26 +166,10 @@ def extract_entity_name(title: str) -> str:
     # Strip non-alphanumeric at boundaries
     entity = re.sub(r"^[^\w]+|[^\w]+$", "", entity).strip()
     
-    # Strict validation filters:
-    # 1. Must contain alphabetic characters
-    if not any(c.isalpha() for c in entity):
+    # Strict validation filters
+    if not _passes_entity_filters(entity):
         return ""
-    # 2. No currency symbols
-    if any(curr in entity for curr in ["₹", "$", "€", "£"]):
-        return ""
-    # 3. Disallowed generic noise words (Nifty and Sensex are now allowed as indices)
-    disallowed = {
-        "watch", "ipo watch", "date", "price", "gmp", "review", "analysis", "details", "platform",
-        "multibagger", "penny stock", "small caps", "large caps", "mid caps",
-        "stocks", "shares", "india", "investors", "allotment status",
-        "stock market holiday", "market holiday", "holiday", "trading holiday"
-    }
-    if entity.lower() in disallowed or "holiday" in entity.lower():
-        return ""
-    # 4. Length constraints: between 2 and 45 chars, max 6 words
-    if len(entity) < 2 or len(entity) > 45 or len(entity.split()) > 6:
-        return ""
-        
+
     return " ".join(entity.split())
 
 def fetch_google_news_intelligence(query: str, max_items: int = 8) -> List[Dict[str, Any]]:
