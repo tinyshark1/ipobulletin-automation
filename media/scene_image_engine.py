@@ -41,9 +41,13 @@ Environment variables
 GEMINI_API_KEY          required (already used by the pipeline)
 SCENE_IMAGES            "on" (default) / "off"
 GEMINI_IMAGE_MODELS     comma list, tried in order
-                        default "gemini-3.1-flash-image,gemini-2.5-flash-image"
+                        default "gemini-2.5-flash-image,gemini-3.1-flash-image" (cheapest first)
 SCENE_IMAGE_SIZE        "1K" (default) or "2K"
-SCENE_MAX_PER_DAY       daily cap on paid generations (default 80)
+SCENE_MAX_PER_DAY       daily cap on paid generations (default 16)
+SCENE_MONTHLY_BUDGET_USD hard monthly spend cap in USD (default 20). Every paid call, including
+                        retries, is counted at the model's list price and stored in data/scene_history.json.
+GEMINI_IMAGE_API_KEY    optional separate key for images (wins over GEMINI_API_KEY)
+GEMINI_IMAGE_VERTEX     "on" to force Vertex AI mode for the image key
 SCENE_LABEL             label text (default "AI-generated illustration")
 """
 from __future__ import annotations
@@ -73,7 +77,11 @@ HISTORY_KEEP = 150          # combinations / hashes remembered
 AVOID_RECENT = 40           # a scene/setting pair is not reused within this many images
 DHASH_MIN_DISTANCE = 8      # 64-bit dHash; <= this many differing bits = "too similar"
 
-DEFAULT_MODELS = "gemini-3.1-flash-image,gemini-2.5-flash-image"
+DEFAULT_MODELS = "gemini-2.5-flash-image,gemini-3.1-flash-image"
+# Approximate list price per generated image in USD (1K output). Unknown models are charged
+# at the highest rate so the budget cap errs on the safe side.
+MODEL_COST_USD = {"gemini-2.5-flash-image": 0.039, "gemini-3.1-flash-image": 0.067}
+MAX_COST_USD = 0.07
 
 # --------------------------------------------------------------------------------------
 # Scene library
@@ -309,6 +317,34 @@ def _save_history(h: Dict) -> None:
         print(f"[SCENE] could not save history: {e}")
 
 
+def _month_key() -> str:
+    return _dt.date.today().strftime("%Y-%m")
+
+
+def _cost_of(model: str) -> float:
+    base = MODEL_COST_USD.get(model, MAX_COST_USD)
+    if os.getenv("SCENE_IMAGE_SIZE", "1K").upper() != "1K":
+        base *= 1.5  # larger outputs cost more; stay conservative
+    return base
+
+
+def month_spend(h: Dict) -> float:
+    return float(h.get("spend_usd", {}).get(_month_key(), 0.0))
+
+
+def _add_spend(h: Dict, model: str) -> None:
+    sp = h.setdefault("spend_usd", {})
+    k = _month_key()
+    sp[k] = round(float(sp.get(k, 0.0)) + _cost_of(model), 4)
+    h.setdefault("calls", {})
+    h["calls"][k] = int(h["calls"].get(k, 0)) + 1
+
+
+def _budget_left(h: Dict) -> float:
+    budget = float(os.getenv("SCENE_MONTHLY_BUDGET_USD", "20"))
+    return budget - month_spend(h)
+
+
 def _today_count(h: Dict) -> int:
     today = _dt.date.today().isoformat()
     return sum(1 for it in h.get("items", []) if str(it.get("date", "")).startswith(today))
@@ -366,9 +402,10 @@ def build_scene_prompt(title: str, category: str = "", slug: str = "", attempt: 
 # Gemini call
 # --------------------------------------------------------------------------------------
 def _gemini_generate(prompt: str) -> Tuple[Optional[bytes], str]:
-    key = os.getenv("GEMINI_API_KEY", "")
+    # A separate image key (e.g. a Vertex AI key on a project with Cloud credits) wins over the main key.
+    key = os.getenv("GEMINI_IMAGE_API_KEY", "") or os.getenv("GEMINI_API_KEY", "")
     if not key:
-        return None, "no GEMINI_API_KEY"
+        return None, "no GEMINI_IMAGE_API_KEY / GEMINI_API_KEY"
     try:
         from google import genai
         from google.genai import types
@@ -376,7 +413,7 @@ def _gemini_generate(prompt: str) -> Tuple[Optional[bytes], str]:
         return None, f"google-genai not installed ({e})"
     # Try the normal Gemini API first (works for AI Studio keys, including newer "AQ." auth keys).
     # Fall back to Vertex AI express mode only if that fails with an auth error, or if forced.
-    force_vertex = os.getenv("GEMINI_USE_VERTEX", "").lower() in ("1", "on", "true", "yes")
+    force_vertex = any(os.getenv(v, "").lower() in ("1", "on", "true", "yes") for v in ("GEMINI_IMAGE_VERTEX", "GEMINI_USE_VERTEX"))
     modes = [True] if force_vertex else ([False, True] if key.startswith("AQ.") else [False])
     all_errors = []
     for vertex in modes:
@@ -563,9 +600,12 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
     if Image is None:
         return None
     history = _load_history()
-    cap = int(os.getenv("SCENE_MAX_PER_DAY", "80"))
+    cap = int(os.getenv("SCENE_MAX_PER_DAY", "16"))
     if _today_count(history) >= cap:
         print(f"[SCENE] daily cap of {cap} images reached, using fallback tiers")
+        return None
+    if _budget_left(history) < MAX_COST_USD * (1.5 if os.getenv("SCENE_IMAGE_SIZE", "1K").upper() != "1K" else 1):
+        print(f"[SCENE] monthly budget reached (${month_spend(history):.2f} spent), using fallback tiers")
         return None
     gen = generator or _gemini_generate
     label = os.getenv("SCENE_LABEL", "AI-generated illustration")
@@ -575,11 +615,15 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
     slug = slug or re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60]
 
     for attempt in range(2):
+        if attempt and _budget_left(history) < MAX_COST_USD:
+            break  # no budget for a retry; keep whatever we had
         prompt, combo = build_scene_prompt(title, category, slug, attempt, history, sector_hint)
         raw, model = gen(prompt)
         if not raw:
             print(f"[SCENE] generation failed: {model}")
             return None
+        _add_spend(history, model)   # count every paid image, including rejected retries
+        _save_history(history)
         desc = (f"AI-generated illustration: {STORY_LABEL.get(combo['story'], 'market news')} theme"
                 + (f", {combo['sector'].replace('_', ' ')} sector" if combo.get("sector") else "") + ".")
         try:

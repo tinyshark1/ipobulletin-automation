@@ -59,3 +59,24 @@ def test_daily_cap(monkeypatch=None):
         assert S.generate_scene_image("x", slug="cap", out_dir=TMP, generator=fake) is None
     finally:
         os.environ.pop("SCENE_MAX_PER_DAY")
+
+
+def test_monthly_budget_cap():
+    import os, json
+    old = S.HISTORY_FILE
+    S.HISTORY_FILE = TMP / "budget_hist.json"
+    os.environ["SCENE_MONTHLY_BUDGET_USD"] = "0.1"   # room for one cheap image, not two
+    try:
+        calls = []
+        def cheap(p):
+            calls.append(p)
+            data, _ = fake(p)
+            return data, "gemini-2.5-flash-image"
+        assert S.generate_scene_image("Alpha IPO opens", slug="b1", out_dir=TMP, generator=cheap)
+        spent = json.loads(S.HISTORY_FILE.read_text())["spend_usd"]
+        assert abs(sum(spent.values()) - 0.039) < 1e-6
+        assert S.generate_scene_image("Beta IPO GMP", slug="b2", out_dir=TMP, generator=cheap) is None
+        assert len(calls) == 1                        # the second call never reached the paid API
+    finally:
+        os.environ.pop("SCENE_MONTHLY_BUDGET_USD")
+        S.HISTORY_FILE = old
