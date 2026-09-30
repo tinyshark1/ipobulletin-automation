@@ -1,0 +1,23 @@
+{
+ "items": [
+  {
+   "date": "2026-09-30T13:14:43",
+   "slug": "test-tata-power-image",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7f3f1b1333050700",
+   "story": "ipo_open",
+   "sector": "renewable",
+   "scene_id": "sector:renewable:0",
+   "setting": "in Delhi NCR",
+   "shot": "wide establishing shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style"
+  }
+ ],
+ "spend_usd": {
+  "2026-09": 0.067
+ },
+ "calls": {
+  "2026-09": 1
+ }
+}
