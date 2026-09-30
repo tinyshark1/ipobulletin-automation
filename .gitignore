@@ -20,6 +20,9 @@ __pycache__/
 assets/*.jpg
 assets/*.png
 assets/*.webp
+data/*.png
+data/*.jpg
+data/*.jpeg
 !assets/fonts/
 
 # Logs

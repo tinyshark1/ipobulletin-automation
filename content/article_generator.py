@@ -272,7 +272,7 @@ Return strictly valid JSON format with these exact keys:
             for vertex in modes:
                 try:
                     client = genai.Client(vertexai=True, api_key=key) if vertex else genai.Client(api_key=key)
-                    models_to_try = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-pro"]
+                    models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-pro"] if vertex else ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-pro"]
                     for m_name in models_to_try:
                         try:
                             cfg = types.GenerateContentConfig(
@@ -296,20 +296,40 @@ Return strictly valid JSON format with these exact keys:
                                     except Exception:
                                         pass
                                 text_content = resp.text.strip()
-                                if text_content.startswith("```json"):
-                                    text_content = text_content.replace("```json", "", 1)
+                                # Clean markdown code fences if present
+                                if text_content.startswith("```"):
+                                    text_content = re.sub(r"^```(?:json)?\s*", "", text_content)
                                 if text_content.endswith("```"):
-                                    text_content = text_content[:-3]
-                                article_data = json.loads(text_content.strip())
+                                    text_content = re.sub(r"\s*```$", "", text_content)
+                                text_content = text_content.strip()
+
+                                article_data = None
+                                try:
+                                    article_data = json.loads(text_content, strict=False)
+                                except Exception as je:
+                                    # Fallback: extract outermost JSON object
+                                    m = re.search(r"(\{.*\})", text_content, re.DOTALL)
+                                    if m:
+                                        try:
+                                            article_data = json.loads(m.group(1), strict=False)
+                                        except Exception as je2:
+                                            print(f"[WARN] Failed to parse {m_name} JSON object: {je2}")
+                                    else:
+                                        print(f"[WARN] Failed to parse {m_name} JSON: {je}")
+
                                 if article_data and (article_data.get("content_html") or article_data.get("content")):
                                     print(f"[OK] Generated via {m_name} ({'Vertex' if vertex else 'Direct'})")
                                     return article_data
-                        except Exception:
+                                else:
+                                    print(f"[WARN] {m_name} returned incomplete structure. Rotating to next model...")
+                        except Exception as me:
+                            print(f"[WARN] {m_name} ({'Vertex' if vertex else 'Direct'}) generation error: {me}")
                             continue
-                except Exception:
+                except Exception as ce:
+                    print(f"[WARN] GenAI Client init error (vertex={vertex}): {ce}")
                     continue
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[WARN] GenAI engine error: {e}")
 
     # 2. Legacy REST Fallback
     payload = {

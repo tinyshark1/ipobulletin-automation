@@ -51,12 +51,26 @@
    "shot": "eye-level candid shot",
    "light": "cool fluorescent office light",
    "style": "photorealistic candid photojournalism"
+  },
+  {
+   "date": "2026-09-30T23:31:11",
+   "slug": "cremica-ipo-2000-cr-valuation-expansion-plans-key-growth-drivers",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "43032736b168eba2",
+   "story": "ipo_open",
+   "sector": "fmcg",
+   "scene_id": "sector:fmcg:0",
+   "setting": "in Kochi",
+   "shot": "eye-level candid shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph"
   }
  ],
  "spend_usd": {
-  "2026-09": 0.24
+  "2026-09": 0.307
  },
  "calls": {
-  "2026-09": 4
- }
+  "2026-09": 5
+ },
+ "provider_seq": 1
 }
