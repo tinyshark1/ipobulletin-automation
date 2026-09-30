@@ -77,13 +77,26 @@
    "shot": "close-up detail shot",
    "light": "warm tungsten interior light",
    "style": "photorealistic editorial news photograph, documentary style"
+  },
+  {
+   "date": "2026-09-30T19:25:39",
+   "slug": "roongta-entertainment-ipo-drhp-filed-for-nse-sme-listing-fresh-issue-details",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "df9b0d32e9cc4e4f",
+   "story": "listing_day",
+   "sector": "media",
+   "scene_id": "story:listing_day:1",
+   "setting": "in Mumbai",
+   "shot": "low-angle shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style"
   }
  ],
  "spend_usd": {
-  "2026-09": 0.374
+  "2026-09": 0.441
  },
  "calls": {
-  "2026-09": 6
+  "2026-09": 7
  },
- "provider_seq": 2
+ "provider_seq": 3
 }
