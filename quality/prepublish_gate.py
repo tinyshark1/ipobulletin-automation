@@ -397,11 +397,64 @@ def recent_titles_from_db(limit: int = 300) -> List[str]:
         return []
 
 
+def recent_titles_from_site(hours: int = 48, limit: int = 60) -> List[str]:
+    """Titles published on the live site in the last `hours` (public REST, no auth).
+    Covers posts made by any runner (PC or GitHub), which the local DB may not know about."""
+    try:
+        import urllib.request
+        base = os.getenv("WORDPRESS_URL", "https://ipobulletin.com").rstrip("/")
+        after = (_dt.datetime.utcnow() - _dt.timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%S")
+        url = f"{base}/wp-json/wp/v2/posts?per_page={limit}&after={after}&_fields=title"
+        req = urllib.request.Request(url, headers={"User-Agent": "IPOBulletin-QualityGate/2"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        import html as _html
+        return [_html.unescape(re.sub(r"<[^>]+>", "", d.get("title", {}).get("rendered", ""))) for d in data]
+    except Exception:
+        return []
+
+
+def _similarity(a: str, b: str) -> float:
+    """0..1 similarity robust to reordered or reworded endings (rapidfuzz if installed)."""
+    try:
+        from rapidfuzz import fuzz
+        return max(fuzz.token_set_ratio(a, b), fuzz.ratio(a, b)) / 100.0
+    except Exception:
+        ta, tb = set(a.split()), set(b.split())
+        jac = len(ta & tb) / max(1, len(ta | tb))
+        return max(difflib.SequenceMatcher(None, a, b).ratio(), jac)
+
+
+def _stem(title: str) -> str:
+    """Headline before the first ':' / ' - ' / '|' (the story itself, without the angle)."""
+    return _norm(re.split(r"\s*(?::|\s[-\u2013\u2014|]\s)", title, maxsplit=1)[0])
+
+
 def near_duplicate(title: str, recent: Iterable[str], threshold: float = 0.88) -> Optional[str]:
-    t = _norm(title)
+    t, ts = _norm(title), _stem(title)
     for r in recent:
-        if difflib.SequenceMatcher(None, t, _norm(r)).ratio() >= threshold:
+        if not r:
+            continue
+        rn, rs = _norm(r), _stem(r)
+        if difflib.SequenceMatcher(None, t, rn).ratio() >= threshold:
             return r
+        if _similarity(t, rn) >= float(os.getenv("DUP_FUZZY_THRESHOLD", "0.85")):
+            return r
+        # same story stem ("India IPO market surpasses $9B in Q3") with a different angle after the colon
+        if len(ts.split()) >= 4 and _similarity(ts, rs) >= 0.9:
+            return r
+    return None
+
+
+def readability_note(text: str) -> Optional[str]:
+    """Flesch reading ease via textstat (if installed). Informational only."""
+    try:
+        import textstat
+        score = textstat.flesch_reading_ease(text[:20000])
+        if score < 20:
+            return f"hard to read (Flesch {score:.0f}); shorten sentences"
+    except Exception:
+        pass
     return None
 
 
@@ -425,7 +478,8 @@ def review_article(title: str, content_html: str, item: Optional[Dict[str, Any]]
     # blocks
     if len(text.split()) < 250:
         res.blocks.append(f"article only {len(text.split())} words after clean-up")
-    dup = near_duplicate(title, recent_titles if recent_titles is not None else recent_titles_from_db())
+    pool = list(recent_titles) if recent_titles is not None else (recent_titles_from_db() + recent_titles_from_site())
+    dup = near_duplicate(title, pool)
     if dup:
         res.blocks.append(f"near-duplicate of recent post '{dup[:70]}'")
 
@@ -442,6 +496,9 @@ def review_article(title: str, content_html: str, item: Optional[Dict[str, Any]]
         res.issues.append("no 'not investment advice / SEBI' disclaimer")
     res.issues += check_freshness(title, text, item, now)
     res.issues += check_facts(title, text, dossier.get("entity") or item.get("company") or "", ipos)
+    note = readability_note(text)
+    if note:
+        res.fixes.append("note: " + note)   # informational, never blocks
 
     strict = os.getenv("GATE_STRICT", "off").lower() in ("on", "1", "true", "yes")
     if res.blocks or (strict and res.issues):

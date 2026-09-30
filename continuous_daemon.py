@@ -4,6 +4,7 @@ Runs 3 verified posts per cycle, rests for 25 minutes, then resumes thorough mul
 Produces exactly 6 verified posts per hour (144 posts per day).
 """
 
+import os
 import sys
 import time
 from datetime import datetime
@@ -70,11 +71,16 @@ def start_daemon():
             except Exception as te:
                 print(f"[WARN] Tri-Agent sync error: {te}")
 
-            # C. Execute 3-Post Research & Generation Pipeline
-            try:
-                run()
-            except Exception as pe:
-                print(f"[ERROR] Pipeline encountered an exception in cycle #{cycle_count}: {pe}")
+            # C. Article publishing. GitHub Actions is now the main publisher (hourly, runs even when
+            #    this PC is off). The PC only publishes if PC_PUBLISH=on in .env, so the two don't
+            #    double-post or double-spend.
+            if os.getenv("PC_PUBLISH", "off").lower() in ("on", "1", "true", "yes"):
+                try:
+                    run()
+                except Exception as pe:
+                    print(f"[ERROR] Pipeline encountered an exception in cycle #{cycle_count}: {pe}")
+            else:
+                print("[PUBLISH] PC publishing is off (PC_PUBLISH=off); GitHub Actions publishes hourly.")
 
             # D. Autonomous Calendar, GMP & Subscription Multi-Source Sync
             try:

@@ -264,15 +264,6 @@ Return strictly valid JSON format with these exact keys:
     key = os.getenv("GEMINI_IMAGE_API_KEY", "") or os.getenv("GEMINI_API_KEY", "") or GEMINI_API_KEY
     if key:
         try:
-            from content.text_spend_guard import is_text_budget_available, record_text_generation_spend
-            if not is_text_budget_available():
-                print("[TEXT GUARD] Monthly text budget cap reached, falling back to other providers")
-                key = ""
-        except Exception:
-            pass
-
-    if key:
-        try:
             from google import genai
             from google.genai import types
             force_vertex = any(os.getenv(v, "").lower() in ("1", "on", "true", "yes") for v in ("GEMINI_IMAGE_VERTEX", "GEMINI_USE_VERTEX"))
@@ -304,7 +295,6 @@ Return strictly valid JSON format with these exact keys:
                                         record_text_generation_spend(m_name, p_toks, c_toks)
                                     except Exception:
                                         pass
-
                                 text_content = resp.text.strip()
                                 if text_content.startswith("```json"):
                                     text_content = text_content.replace("```json", "", 1)
