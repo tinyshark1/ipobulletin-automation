@@ -116,13 +116,26 @@
    "shot": "low-angle shot",
    "light": "bright midday light",
    "style": "photorealistic editorial news photograph, documentary style"
+  },
+  {
+   "date": "2026-09-30T23:23:00",
+   "slug": "shiva-cement-merger-with-jsw-cement-541-swap-ratio-signals-growth",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7197298b168f985e",
+   "story": "ipo_open",
+   "sector": "infrastructure",
+   "scene_id": "story:ipo_open:1",
+   "setting": "in Surat",
+   "shot": "wide establishing shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style"
   }
  ],
  "spend_usd": {
-  "2026-09": 0.547
+  "2026-09": 0.614
  },
  "calls": {
-  "2026-09": 9
+  "2026-09": 10
  },
- "provider_seq": 5
+ "provider_seq": 6
 }
