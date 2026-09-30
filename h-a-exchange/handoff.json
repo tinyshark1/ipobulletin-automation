@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3721,
+      "title": "Orient Cables IPO: GMP Signals 33% Premium Amid Strong Investor Demand",
+      "link": "https://ipobulletin.com/?p=3721",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-30 10:26:49 PM IST"
+    },
+    {
       "id": 3715,
       "title": "Adani Wilmar: Why Shares Fell Post-Adani Exit & Q4 Outlook",
       "link": "https://ipobulletin.com/market-analysis/adani-wilmar-why-shares-fell-post-adani-exit-q4-outlook/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/why-technical-breakouts-above-200-dmas-signal-major-institutional-momentum/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-30 02:38:35 AM IST"
-    },
-    {
-      "id": 3565,
-      "title": "S.K.Offset IPO: Valuation Analysis, Sector Peer Benchmarks & GMP Tracking",
-      "link": "https://ipobulletin.com/gmp-updates/s-k-offset-ipo-valuation-analysis-sector-peer-benchmarks-gmp-tracking/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 02:04:44 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-30 09:25:44 PM IST",
+  "last_updated_at": "2026-09-30 10:26:49 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 09:25:44 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 10:26:49 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }

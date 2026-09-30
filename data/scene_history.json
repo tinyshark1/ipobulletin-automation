@@ -103,13 +103,26 @@
    "shot": "high-angle overhead shot",
    "light": "warm tungsten interior light",
    "style": "photorealistic candid photojournalism"
+  },
+  {
+   "date": "2026-09-30T22:26:48",
+   "slug": "orient-cables-ipo-gmp-signals-33-premium-amid-strong-investor-demand",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "93f3377c54c96d75",
+   "story": "gmp",
+   "sector": "consumer_durables",
+   "scene_id": "sector:consumer_durables:0",
+   "setting": "in Kolkata",
+   "shot": "low-angle shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style"
   }
  ],
  "spend_usd": {
-  "2026-09": 0.48
+  "2026-09": 0.547
  },
  "calls": {
-  "2026-09": 8
+  "2026-09": 9
  },
- "provider_seq": 4
+ "provider_seq": 5
 }
