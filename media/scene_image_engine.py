@@ -26,7 +26,9 @@ What this engine does differently
    DigitalSourceType = trainedAlgorithmicMedia metadata (Google Images reads
    it; India's IT Amendment Rules 2026 ask for labelling of synthetic images),
    plus the IPO BULLETIN brand pill / tile and brand rights metadata (media/branding.py).
-5. Optionally adds the company's official logo, unmodified, as a small top-left inset,
+5. Makes the company's product / industry the main subject when media/product_hint.py finds a
+   generic, name-free visual for it (keyword map, then one budget-guarded Gemini text call).
+6. Optionally adds the company's official logo, unmodified, as a small top-left inset,
    only when data/logo_sources.json records it with a known licence (media/logo_policy.py).
 
 Hard rules (legal and editorial)
@@ -59,6 +61,8 @@ POLLINATIONS_API_KEY    key from enter.pollinations.ai (Bearer token)
 POLLINATIONS_MODEL      image model (default "zimage"; "flux" is the cheapest)
 POLLINATIONS_MAX_PER_DAY daily cap on Pollinations images (default 60)
 SCENE_LABEL             label text (default "AI-generated illustration")
+PRODUCT_HINT_LLM        "on" (default) / "off": the one Gemini text call for a product hint when the
+                        keyword map finds nothing (counts against GEMINI_TEXT_MONTHLY_BUDGET_USD)
 WATERMARK_TILE_OPACITY  faint diagonal "IPO BULLETIN" tile layer opacity (default 0.06, 0 disables);
                         never drawn when the image carries a company logo (see media/branding.py)
 """
@@ -366,8 +370,13 @@ def _today_count(h: Dict) -> int:
 # Prompt building
 # --------------------------------------------------------------------------------------
 def build_scene_prompt(title: str, category: str = "", slug: str = "", attempt: int = 0,
-                       history: Optional[Dict] = None, sector_hint: str = "") -> Tuple[str, Dict]:
-    """Returns (prompt, combo). Deterministic for (slug, attempt); avoids recent combos."""
+                       history: Optional[Dict] = None, sector_hint: str = "",
+                       product_hint: Optional[str] = None) -> Tuple[str, Dict]:
+    """Returns (prompt, combo). Deterministic for (slug, attempt); avoids recent combos.
+
+    `product_hint` (media/product_hint.py): a generic, name-free product/industry phrase. When given it
+    becomes the main subject of the scene; shot, light, setting and mood still vary per post.
+    """
     story = classify_story(title, category)
     sector = detect_sector(title, category, sector_hint)
     sentiment = detect_sentiment(title)
@@ -390,19 +399,26 @@ def build_scene_prompt(title: str, category: str = "", slug: str = "", attempt: 
             break
         best = best or (scene_id, scene, setting)
     scene_id, scene, setting = best  # type: ignore[misc]
+    if product_hint:
+        scene_id, scene = "product", product_hint
 
     combo = {
         "story": story, "sector": sector, "sentiment": sentiment,
         "scene_id": scene_id, "setting": setting,
         "shot": rng.choice(SHOTS), "lens": rng.choice(LENSES), "light": rng.choice(LIGHT),
         "season": rng.choice(SEASONS), "mood": rng.choice(MOODS[sentiment]), "style": rng.choice(STYLES),
+        "product_hint": product_hint,
     }
     # "in Mumbai" is dropped for scenes that already name a place
     place = "" if re.search(r"\b(mumbai|bengaluru|rajasthan|tamil nadu|surat|gujarati)\b", scene, re.I) else f" {setting}"
+    if product_hint:
+        place = " in India"            # a random city can contradict the product (a mine "in Ahmedabad")
     season = f" {combo['season']}" if combo["season"] else ""
+    subject = (" The product or industry is the clear main subject, large in frame and instantly recognisable,"
+               " generic and unbranded." if product_hint else "")
     prompt = (
         f"{combo['style'].capitalize()} for an Indian business news website. "
-        f"Scene: {scene}{place}{season}. "
+        f"Scene: {scene}{place}{season}.{subject} "
         f"Composition: {combo['shot']}, {combo['lens']}, {combo['light']}. "
         f"Colour: {combo['mood']}. Natural skin tones, realistic textures, authentic Indian setting and clothing. "
         f"{GUARDRAILS} Landscape 16:9 frame with space at the bottom for a caption."
@@ -685,9 +701,12 @@ def finish_image(raw: bytes, label: str, description: str, logo_bytes: Optional[
 # Public entry point
 # --------------------------------------------------------------------------------------
 def generate_scene_image(title: str, category: str = "", slug: str = "", sector_hint: str = "",
-                         out_dir: Optional[Path] = None, generator=None, company_name: str = "") -> Optional[Dict]:
+                         out_dir: Optional[Path] = None, generator=None, company_name: str = "",
+                         article_text: str = "", hint_llm_caller=None) -> Optional[Dict]:
     """
-    Returns {"path", "alt", "caption", "prompt", "model", "combo", "logo"} or None.
+    Returns {"path", "alt", "caption", "prompt", "model", "combo", "logo", "product_hint"} or None.
+    `article_text` + `company_name` feed media/product_hint.py (keyword map, then one budget-guarded
+    Gemini text call); the resulting generic phrase makes the product/industry the main subject.
     `generator(prompt) -> (bytes|None, model_or_error)` can be injected for tests.
     `company_name`: when data/logo_sources.json has an official logo with a known licence for it,
     that logo is added unmodified as a small top-left inset. The name and logo never reach the model.
@@ -721,10 +740,21 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
         except Exception as e:
             print(f"[SCENE] logo lookup skipped: {e}")
 
+    hint = {"phrase": None, "source": "none", "sector": None}
+    try:
+        from media.product_hint import get_product_hint, is_company
+        if is_company(company_name):
+            hint = get_product_hint(title, article_text, company_name, llm_caller=hint_llm_caller)
+    except Exception as e:
+        print(f"[SCENE] product hint skipped: {type(e).__name__}")
+    if hint["phrase"]:
+        print(f"[SCENE] product hint ({hint['source']}): {hint['phrase']}")
+
     history["provider_seq"] = int(history.get("provider_seq", 0)) + 1   # flips the alternation per post
     provider_idx = 0
     for attempt in range(2):
-        prompt, combo = build_scene_prompt(title, category, slug, attempt, history, sector_hint)
+        prompt, combo = build_scene_prompt(title, category, slug, attempt, history, sector_hint,
+                                           product_hint=hint["phrase"])
         raw, model = None, ""
         while provider_idx < len(plan):
             prov = plan[provider_idx]
@@ -758,13 +788,14 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
         history.setdefault("items", []).append({
             "date": _dt.datetime.now().isoformat(timespec="seconds"), "slug": slug, "model": model,
             "dhash": h, **{k: combo[k] for k in ("story", "sector", "scene_id", "setting", "shot", "light", "style")},
+            "product_hint": hint["phrase"], "hint_source": hint["source"], "hint_sector": hint["sector"],
         })
         _save_history(history)
         caption = f"{label}. Not an actual photograph of the company."
         if logo_entry:
             caption += f" Logo: {logo_entry.get('name')} ({logo_entry.get('license')})."
         return {"path": str(path), "alt": desc, "caption": caption,
-                "prompt": prompt, "model": model, "combo": combo,
+                "prompt": prompt, "model": model, "combo": combo, "product_hint": hint,
                 "logo": ({"company": logo_entry.get("name"), "source_url": logo_entry.get("source_url"),
                           "license": logo_entry.get("license")} if logo_entry else None)}
     return None
