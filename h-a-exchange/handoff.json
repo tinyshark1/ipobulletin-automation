@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3599,
+      "title": "GIFT Nifty Pre-Market Analysis: Cautious Sensex Open & Asian Rebound Cues",
+      "link": "https://ipobulletin.com/market-analysis/gift-nifty-pre-market-analysis-cautious-sensex-open-asian-rebound-cues/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-30 03:39:44 AM IST"
+    },
+    {
       "id": 3589,
       "title": "BSE 500 Market Valuation Analysis: Over 50% Stocks Trade Below 5-Year Average P/E",
       "link": "https://ipobulletin.com/market-analysis/bse-500-market-valuation-analysis-over-50-stocks-trade-below-5-year-average-p-e/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/india-10-year-bond-yields-us-treasury-relief-snaps-four-day-slide/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 10:04:28 PM IST"
-    },
-    {
-      "id": 3525,
-      "title": "Anthropic IPO Valuation & Risks: Inside the $2 Trillion Listing Filing",
-      "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-valuation-risks-inside-the-2-trillion-listing-filing/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 10:04:28 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-30 03:04:31 AM IST",
+  "last_updated_at": "2026-09-30 03:39:44 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 03:04:31 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 03:39:44 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 01:36:12 AM IST"
 }
