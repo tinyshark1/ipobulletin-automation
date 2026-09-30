@@ -90,13 +90,26 @@
    "shot": "low-angle shot",
    "light": "overcast monsoon light",
    "style": "photorealistic editorial news photograph, documentary style"
+  },
+  {
+   "date": "2026-09-30T20:25:51",
+   "slug": "moneyview-ipo-subscribed-98x-allotment-status-38-listing-premium-outlook",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "93935f1e16573333",
+   "story": "allotment",
+   "sector": "it_software",
+   "scene_id": "sector:it_software:1",
+   "setting": "in Chennai",
+   "shot": "high-angle overhead shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism"
   }
  ],
  "spend_usd": {
-  "2026-09": 0.441
+  "2026-09": 0.48
  },
  "calls": {
-  "2026-09": 7
+  "2026-09": 8
  },
- "provider_seq": 3
+ "provider_seq": 4
 }

@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3709,
+      "title": "Moneyview IPO Subscribed 98x: Allotment Status & 38% Listing Premium Outlook",
+      "link": "https://ipobulletin.com/?p=3709",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-30 08:25:53 PM IST"
+    },
+    {
       "id": 3697,
       "title": "Roongta Entertainment IPO: DRHP Filed for NSE SME Listing, Fresh Issue Details",
       "link": "https://ipobulletin.com/ipo-news-analysis/roongta-entertainment-ipo-drhp-filed-for-nse-sme-listing-fresh-issue-details/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/shapoorji-pallonji-group-financing-125m-tap-issue-%e2%82%b93250-cr-rupee-bonds/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-30 01:37:55 AM IST"
-    },
-    {
-      "id": 3556,
-      "title": "Why KPIT Tech Shares Are Falling: Auto Demand Slump & Goldman Sachs Cut",
-      "link": "https://ipobulletin.com/market-analysis/why-kpit-tech-shares-are-falling-auto-demand-slump-goldman-sachs-cut/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 01:37:55 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-30 07:25:45 PM IST",
+  "last_updated_at": "2026-09-30 08:25:53 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 07:25:45 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 08:25:53 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
