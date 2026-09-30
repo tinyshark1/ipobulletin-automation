@@ -15,6 +15,7 @@ import os
 import re
 import sys
 import json
+import html as html_lib
 import urllib.request
 import urllib.parse
 from datetime import datetime
@@ -34,6 +35,7 @@ STATE_FILE = DATA_DIR / "ipo_calendar_state.json"
 from config import WP_URL
 from publisher.wp_client import get_auth_header
 from research.market_data import fetch_live_quote
+from research import live_tracker_data as LT
 
 # WordPress Page IDs
 CALENDAR_PAGE_ID = 1693
@@ -388,217 +390,128 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
 # ==============================================================================
 # 2. GENERATE GMP TRACKER HTML (/gmp-tracker/)
 # ==============================================================================
-def build_gmp_html(gmp_items: List[Dict]) -> str:
-    html = """
-<div class="ipob-gmp-container" style="max-width: 1120px; margin: 0 auto; line-height: 1.6; color: inherit; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-  <p class="lead" style="font-size: 1.12rem; opacity: 0.94; margin-bottom: 20px; line-height: 1.7;">
-    Real-time Grey Market Premium (GMP) multi-source comparison ledger. Verified across <strong>Chittorgarh, IPOWatch, Samco Securities/IPO360, and Moneycontrol</strong> to eliminate single-source distortions and deliver verified street consensus.
-  </p>
+_TABLE_WRAP = ('<div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; '
+               'margin: 16px 0 8px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">'
+               '<table style="width:100%; border-collapse: collapse; min-width: 740px; font-size: 0.92rem;">')
+_TH = '<th style="padding: 12px 14px; text-align: {a};">{t}</th>'
+_TD = '<td style="padding: 10px 14px; text-align: {a};{x}">{v}</td>'
+_BADGE = '<span style="background: rgba(148, 163, 184, 0.15); padding: 2px 7px; border-radius: 4px; font-size: 0.78rem;">{}</span>'
 
-  <div style="margin: 20px 0; padding: 14px 18px; background: rgba(16, 185, 129, 0.08); border-left: 4px solid #10b981; border-radius: 6px; border: 1px solid rgba(16, 185, 129, 0.25);">
-    <span style="font-weight: 700; color: #10b981;">Multi-Source Verification Standard:</span>
-    Every figure below reflects consensus across at least 3 tracking platforms. Figures are dynamically reconciled against exchange announcements. Outdated, listed, or deferred issues are automatically scrubbed.
-  </div>
 
-  <h2>Live Grey Market Premium (GMP) Multi-Platform Ledger</h2>
-  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 20px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
-    <table style="width:100%; border-collapse: collapse; min-width: 780px; font-size: 0.92rem;">
-      <thead>
-        <tr style="background: #0f172a; color: #f8fafc;">
-          <th style="padding: 12px 14px; text-align: left;">IPO Name</th>
-          <th style="padding: 12px 14px; text-align: center;">Segment</th>
-          <th style="padding: 12px 14px; text-align: right;">Price Band</th>
-          <th style="padding: 12px 14px; text-align: right;">Chittorgarh GMP</th>
-          <th style="padding: 12px 14px; text-align: right;">IPOWatch GMP</th>
-          <th style="padding: 12px 14px; text-align: right;">Samco / 360</th>
-          <th style="padding: 12px 14px; text-align: right;">Est. Listing Price</th>
-          <th style="padding: 12px 14px; text-align: right;">Gain %</th>
-          <th style="padding: 12px 14px; text-align: center;">Trend</th>
-        </tr>
-      </thead>
-      <tbody>
-"""
-    for item in gmp_items:
-        name = item.get("name")
-        board = item.get("board", "Mainboard")
-        price = item.get("price", 100)
-        cgmp = item.get("chittorgarh_gmp", 0)
-        iwgmp = item.get("ipowatch_gmp", 0)
-        samgmp = item.get("samco_gmp", 0)
-        avg_gmp = round((cgmp + iwgmp + samgmp) / 3, 1)
-        est_listing = price + avg_gmp
-        pct = (avg_gmp / price) * 100 if price else 0
-        trend = item.get("trend", "▲ Rising")
-        color = "#10b981" if pct > 0 else "#94a3b8"
+def _esc(v: Any) -> str:
+    return html_lib.escape(str(v))
 
-        html += f"""
-        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{name}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(148, 163, 184, 0.15); padding: 2px 7px; border-radius: 4px; font-size: 0.78rem;">{board}</span></td>
-          <td style="padding: 10px 14px; text-align: right;">₹{price:,.0f}</td>
-          <td style="padding: 10px 14px; text-align: right; color: #10b981; font-weight: 600;">₹{cgmp:,.0f}</td>
-          <td style="padding: 10px 14px; text-align: right; color: #10b981; font-weight: 600;">₹{iwgmp:,.0f}</td>
-          <td style="padding: 10px 14px; text-align: right; color: #10b981; font-weight: 600;">₹{samgmp:,.0f}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 700;">₹{est_listing:,.1f}</td>
-          <td style="padding: 10px 14px; text-align: right; color: {color}; font-weight: 700;">+{pct:.1f}%</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="color: {color}; font-weight: 700;">{trend}</span></td>
-        </tr>
-"""
-    html += """
-      </tbody>
-    </table>
-  </div>
 
+def _x(v: float) -> str:
+    return f"{v:,.2f}x"
+
+
+def data_as_of_line(tbl: Dict) -> str:
+    """'Data as of <IST timestamp> - Source: <names>' shown under every table."""
+    return (f'<p class="ipob-data-asof" style="margin: 0 0 26px 0; font-size: 0.82rem; opacity: 0.8;">'
+            f'Data as of {_esc(LT.fmt_ist(tbl["as_of"]))} - Source: {_esc(", ".join(tbl["sources"]))}</p>')
+
+
+def unavailable_block(what: str) -> str:
+    return ('<div class="ipob-data-unavailable" style="margin: 20px 0; padding: 16px 20px; '
+            'background: rgba(148, 163, 184, 0.10); border-left: 4px solid #94a3b8; border-radius: 6px;">'
+            '<p style="margin: 0 0 6px 0; font-weight: 700;">Data temporarily unavailable</p>'
+            f'<p style="margin: 0; font-size: 0.9rem; opacity: 0.88;">We could not get current {_esc(what)} from our '
+            'sources just now. We do not show old or estimated figures; this page updates automatically '
+            'as soon as live data is available.</p></div>')
+
+
+def _render_table(headers: List[tuple], rows_html: List[str], tbl: Dict) -> str:
+    head = "".join(_TH.format(a=a, t=t) for t, a in headers)
+    return (_TABLE_WRAP + f'<thead><tr style="background: #0f172a; color: #f8fafc;">{head}</tr></thead><tbody>'
+            + "".join(rows_html) + "</tbody></table></div>" + data_as_of_line(tbl))
+
+
+def _tr(cells: List[str]) -> str:
+    return '<tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">' + "".join(cells) + "</tr>"
+
+
+def build_gmp_html(gmp_table: Dict) -> str:
+    rows = gmp_table.get("rows") or []
+    note = (f'<div class="ipob-gmp-unofficial" style="margin: 20px 0; padding: 14px 18px; background: rgba(234, 179, 8, 0.08); '
+            f'border-left: 4px solid #eab308; border-radius: 6px;"><strong>Note:</strong> {_esc(LT.GMP_NOTE)}</div>')
+    out = ['<div class="ipob-gmp-container" style="max-width: 1120px; margin: 0 auto; line-height: 1.6; color: inherit;">',
+           '<p class="lead" style="font-size: 1.12rem; opacity: 0.94; margin-bottom: 20px; line-height: 1.7;">'
+           'Grey Market Premium (GMP) for current and upcoming Indian IPOs, updated automatically. '
+           'Issues without a current GMP quote are not listed.</p>', note,
+           '<h2>Grey Market Premium (GMP) for Current IPOs</h2>']
+    if not rows:
+        out.append(unavailable_block("grey market premium (GMP) figures"))
+    else:
+        body = []
+        for r in rows:
+            gain = r["gmp"] / r["price"] * 100 if r["price"] else 0.0
+            color = "#10b981" if r["gmp"] > 0 else ("#ef4444" if r["gmp"] < 0 else "#94a3b8")
+            body.append(_tr([
+                _TD.format(a="left", x=" font-weight: 600;", v=_esc(r["name"])),
+                _TD.format(a="center", x="", v=_BADGE.format(_esc(r["board"]))),
+                _TD.format(a="right", x="", v=f"₹{r['price']:,.0f}"),
+                _TD.format(a="right", x=f" color: {color}; font-weight: 600;", v=f"₹{r['gmp']:,.0f}"),
+                _TD.format(a="right", x=" font-weight: 700;", v=f"₹{r['price'] + r['gmp']:,.0f}"),
+                _TD.format(a="right", x=f" color: {color}; font-weight: 700;", v=f"{gain:+.1f}%"),
+                _TD.format(a="center", x="", v=_esc(r["close_date"].strftime("%d %b %Y")) if r.get("close_date") else "Open"),
+            ]))
+        out.append(_render_table([("IPO Name", "left"), ("Segment", "center"), ("Upper Price Band", "right"),
+                                  ("GMP (unofficial)", "right"), ("Implied Listing Price", "right"),
+                                  ("GMP %", "right"), ("Issue Closes", "center")], body, gmp_table))
+    out.append("""
   <h2>Understanding Grey Market Terms &amp; Calculations</h2>
   <ul style="line-height: 1.8;">
-    <li><strong>Kostak Rate</strong>: The fixed lump-sum profit amount paid for an IPO application irrespective of allotment status.</li>
-    <li><strong>Subject to Sauda (SS)</strong>: The agreed premium amount payable only if the applicant is successfully allotted shares.</li>
-    <li><strong>Implied Listing Price</strong>: Calculated as <code>Upper Price Band + Multi-Source Consensus GMP</code>.</li>
+    <li><strong>Kostak Rate</strong>: The fixed lump-sum amount paid for an IPO application irrespective of allotment status.</li>
+    <li><strong>Subject to Sauda (SS)</strong>: The agreed premium payable only if the applicant is allotted shares.</li>
+    <li><strong>Implied Listing Price</strong>: <code>Upper Price Band + GMP</code>. It is an indication, not a forecast.</li>
   </ul>
-
-  <div class="ipo-regulatory-disclaimer" style="margin-top: 36px; padding: 16px 20px; background: rgba(234, 179, 8, 0.08); border-left: 4px solid #eab308; border-radius: 6px; border: 1px solid rgba(234, 179, 8, 0.25); border-left-width: 4px;">
+  <div class="ipo-regulatory-disclaimer" style="margin-top: 36px; padding: 16px 20px; background: rgba(234, 179, 8, 0.08); border-left: 4px solid #eab308; border-radius: 6px;">
     <p style="margin: 0 0 6px 0; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #eab308;">Statutory Warning on Grey Market Premiums</p>
-    <p style="margin: 0; font-size: 0.84rem; opacity: 0.88; line-height: 1.6;">Grey Market Premium (GMP) is an unregulated over-the-counter indicator. GMP does not guarantee listing gains. Actual debut pricing depends on institutional demand and broader market liquidity on listing day.</p>
+    <p style="margin: 0; font-size: 0.84rem; opacity: 0.88; line-height: 1.6;">Grey Market Premium (GMP) is an unregulated, unofficial indicator. GMP does not guarantee listing gains. Actual debut pricing depends on demand and market conditions on listing day. This is not investment advice.</p>
   </div>
-</div>
-"""
-    return html
+</div>""")
+    return "\n".join(out)
 
-# ==============================================================================
-# 3. GENERATE SUBSCRIPTION TRACKER HTML (/subscription-tracker/)
-# ==============================================================================
-def build_subscription_html(active_subs: List[Dict], closed_subs: List[Dict], benchmark_subs: List[Dict]) -> str:
-    html = """
-<div class="ipob-sub-container" style="max-width: 1120px; margin: 0 auto; line-height: 1.6; color: inherit; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-  <p class="lead" style="font-size: 1.12rem; opacity: 0.94; margin-bottom: 20px; line-height: 1.7;">
-    Live cumulative subscription status for active and recently closed Indian IPOs. Track bidding multiples across <strong>Qualified Institutional Buyers (QIB), Non-Institutional Investors (NII/HNI), and Retail Individual Investors (RII)</strong> sourced directly from consolidated BSE and NSE electronic bidding engines.
-  </p>
 
-  <!-- SECTION 1: ACTIVE BIDDING TODAY -->
-  <h2>1. Active IPO Subscription Multiples (Bidding Today)</h2>
-  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
-    <table style="width:100%; border-collapse: collapse; min-width: 740px; font-size: 0.92rem;">
-      <thead>
-        <tr style="background: #0f172a; color: #f8fafc;">
-          <th style="padding: 12px 14px; text-align: left;">Company</th>
-          <th style="padding: 12px 14px; text-align: center;">Segment</th>
-          <th style="padding: 12px 14px; text-align: center;">Day / Status</th>
-          <th style="padding: 12px 14px; text-align: right;">QIB (x)</th>
-          <th style="padding: 12px 14px; text-align: right;">NII / HNI (x)</th>
-          <th style="padding: 12px 14px; text-align: right;">Retail (x)</th>
-          <th style="padding: 12px 14px; text-align: right;">Total Sub (x)</th>
-          <th style="padding: 12px 14px; text-align: center;">Data Source</th>
-        </tr>
-      </thead>
-      <tbody>
-"""
-    for item in active_subs:
-        name = item.get("name")
-        board = item.get("board", "SME")
-        day = item.get("day", "Day 2 Active")
-        qib = item.get("qib", "—")
-        nii = item.get("nii", "—")
-        retail = item.get("retail", "—")
-        total = item.get("total", "—")
-        source = item.get("source", "BSE / NSE")
+def _sub_cells(r: Dict) -> List[str]:
+    return [_TD.format(a="right", x="", v=_x(r["qib"])), _TD.format(a="right", x="", v=_x(r["nii"])),
+            _TD.format(a="right", x="", v=_x(r["retail"])),
+            _TD.format(a="right", x=" font-weight: 700;", v=_x(r["total"]))]
 
-        html += f"""
-        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{name}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(148, 163, 184, 0.15); padding: 2px 7px; border-radius: 4px; font-size: 0.78rem;">{board}</span></td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="color: #10b981; font-weight: 600;">{day}</span></td>
-          <td style="padding: 10px 14px; text-align: right;">{qib}</td>
-          <td style="padding: 10px 14px; text-align: right;">{nii}</td>
-          <td style="padding: 10px 14px; text-align: right; color: #10b981; font-weight: 600;">{retail}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 700; color: #10b981;">{total}</td>
-          <td style="padding: 10px 14px; text-align: center; font-size: 0.8rem;">{source}</td>
-        </tr>
-"""
-    html += """
-      </tbody>
-    </table>
-  </div>
 
-  <!-- SECTION 2: RECENTLY CLOSED BIDDING NUMBERS -->
-  <h2>2. Final Subscription Breakdown (Recently Closed Issues)</h2>
-  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
-    <table style="width:100%; border-collapse: collapse; min-width: 740px; font-size: 0.92rem;">
-      <thead>
-        <tr style="background: #0f172a; color: #f8fafc;">
-          <th style="padding: 12px 14px; text-align: left;">Company</th>
-          <th style="padding: 12px 14px; text-align: center;">Close Date</th>
-          <th style="padding: 12px 14px; text-align: right;">QIB (x)</th>
-          <th style="padding: 12px 14px; text-align: right;">NII / HNI (x)</th>
-          <th style="padding: 12px 14px; text-align: right;">Retail (x)</th>
-          <th style="padding: 12px 14px; text-align: right;">Final Total (x)</th>
-          <th style="padding: 12px 14px; text-align: center;">Status</th>
-        </tr>
-      </thead>
-      <tbody>
-"""
-    for item in closed_subs:
-        name = item.get("name")
-        close_d = item.get("close_date", "Sep 2026")
-        qib = item.get("qib", "—")
-        nii = item.get("nii", "—")
-        retail = item.get("retail", "—")
-        total = item.get("total", "—")
-
-        html += f"""
-        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{name}</td>
-          <td style="padding: 10px 14px; text-align: center;">{close_d}</td>
-          <td style="padding: 10px 14px; text-align: right;">{qib}</td>
-          <td style="padding: 10px 14px; text-align: right;">{nii}</td>
-          <td style="padding: 10px 14px; text-align: right;">{retail}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 700; color: #f59e0b;">{total}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(148, 163, 184, 0.18); padding: 3px 8px; border-radius: 4px; font-size: 0.78rem;">Closed</span></td>
-        </tr>
-"""
-    html += """
-      </tbody>
-    </table>
-  </div>
-
-  <!-- SECTION 3: ALL-TIME BENCHMARK SUBSCRIPTIONS -->
-  <h2>3. Major Listed Benchmark IPO Subscriptions</h2>
-  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
-    <table style="width:100%; border-collapse: collapse; min-width: 740px; font-size: 0.92rem;">
-      <thead>
-        <tr style="background: #0f172a; color: #f8fafc;">
-          <th style="padding: 12px 14px; text-align: left;">Benchmark Issue</th>
-          <th style="padding: 12px 14px; text-align: right;">QIB Demand (x)</th>
-          <th style="padding: 12px 14px; text-align: right;">NII / HNI Demand (x)</th>
-          <th style="padding: 12px 14px; text-align: right;">Retail Demand (x)</th>
-          <th style="padding: 12px 14px; text-align: right;">Final Total (x)</th>
-          <th style="padding: 12px 14px; text-align: center;">Exchange Listing</th>
-        </tr>
-      </thead>
-      <tbody>
-"""
-    for item in benchmark_subs:
-        name = item.get("name")
-        qib = item.get("qib", "—")
-        nii = item.get("nii", "—")
-        retail = item.get("retail", "—")
-        total = item.get("total", "—")
-        lst = item.get("listing", "Listed")
-
-        html += f"""
-        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{name}</td>
-          <td style="padding: 10px 14px; text-align: right;">{qib}</td>
-          <td style="padding: 10px 14px; text-align: right;">{nii}</td>
-          <td style="padding: 10px 14px; text-align: right;">{retail}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 700; color: #10b981;">{total}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(148, 163, 184, 0.18); padding: 3px 8px; border-radius: 4px; font-size: 0.78rem;">{lst}</span></td>
-        </tr>
-"""
-    html += """
-      </tbody>
-    </table>
-  </div>
-
+def build_subscription_html(active: Dict, closed: Dict) -> str:
+    out = ['<div class="ipob-sub-container" style="max-width: 1120px; margin: 0 auto; line-height: 1.6; color: inherit;">',
+           '<p class="lead" style="font-size: 1.12rem; opacity: 0.94; margin-bottom: 20px; line-height: 1.7;">'
+           'Subscription status for open and recently closed Indian IPOs by investor category: Qualified '
+           'Institutional Buyers (QIB), Non-Institutional Investors (NII/HNI) and Retail Individual Investors (RII). '
+           'Issues without a full category breakdown are not listed.</p>']
+    if not active["rows"] and not closed["rows"]:
+        out.append(unavailable_block("IPO subscription figures"))
+    else:
+        out.append("<h2>1. Open IPOs: Subscription So Far</h2>")
+        if active["rows"]:
+            body = [_tr([_TD.format(a="left", x=" font-weight: 600;", v=_esc(r["name"])),
+                         _TD.format(a="center", x="", v=_BADGE.format(_esc(r["board"]))),
+                         _TD.format(a="center", x="", v=_esc(r["close_date"].strftime("%d %b %Y"))),
+                         *_sub_cells(r)]) for r in active["rows"]]
+            out.append(_render_table([("Company", "left"), ("Segment", "center"), ("Closes", "center"),
+                                      ("QIB (x)", "right"), ("NII / HNI (x)", "right"), ("Retail (x)", "right"),
+                                      ("Total (x)", "right")], body, active))
+        else:
+            out.append('<p style="margin: 0 0 26px 0; opacity: 0.85;">No open IPO has current subscription data right now.</p>')
+        out.append("<h2>2. Recently Closed IPOs: Final Subscription (last 3 days)</h2>")
+        if closed["rows"]:
+            body = [_tr([_TD.format(a="left", x=" font-weight: 600;", v=_esc(r["name"])),
+                         _TD.format(a="center", x="", v=_BADGE.format(_esc(r["board"]))),
+                         _TD.format(a="center", x="", v=_esc(r["close_date"].strftime("%d %b %Y"))),
+                         *_sub_cells(r)]) for r in closed["rows"]]
+            out.append(_render_table([("Company", "left"), ("Segment", "center"), ("Closed", "center"),
+                                      ("QIB (x)", "right"), ("NII / HNI (x)", "right"), ("Retail (x)", "right"),
+                                      ("Final Total (x)", "right")], body, closed))
+        else:
+            out.append('<p style="margin: 0 0 26px 0; opacity: 0.85;">No IPO closed in the last 3 days with a full category breakdown.</p>')
+    out.append("""
   <h2>How Bidding Categories Impact Allotment Odds</h2>
   <ul style="line-height: 1.8;">
     <li><strong>Retail Individual Investors (RII)</strong>: Allotment is computerized via randomized lottery when oversubscribed. Bidding at the cut-off price ensures participation in the lottery.</li>
@@ -606,14 +519,8 @@ def build_subscription_html(active_subs: List[Dict], closed_subs: List[Dict], be
     <li><strong>Big NII (bNII: Above ₹10 Lakh)</strong>: High-ticket competitive bidding window with proportional quota.</li>
     <li><strong>Qualified Institutional Buyers (QIB)</strong>: Proportionate allocation among mutual funds, pension funds, and foreign institutional investors (FIIs).</li>
   </ul>
-
-  <div class="ipo-regulatory-disclaimer" style="margin-top: 36px; padding: 16px 20px; background: rgba(234, 179, 8, 0.08); border-left: 4px solid #eab308; border-radius: 6px; border: 1px solid rgba(234, 179, 8, 0.25); border-left-width: 4px;">
-    <p style="margin: 0 0 6px 0; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #eab308;">Consolidated Exchange Data Notice</p>
-    <p style="margin: 0; font-size: 0.84rem; opacity: 0.88; line-height: 1.6;">Subscription figures reflect consolidated electronic book numbers reported by BSE and NSE at 5:00 PM IST on bidding days.</p>
-  </div>
-</div>
-"""
-    return html
+</div>""")
+    return "\n".join(out)
 
 def push_page_update(page_id: int, title: str, content: str) -> bool:
     url = f"{WP_URL}/wp-json/wp/v2/pages/{page_id}"
@@ -657,56 +564,21 @@ def update_all_utility_trackers():
             benchmark_quotes[t] = q
             print(f"  {t} -> LTP: ₹{q['ltp']} ({q['pct_change']:+.2f}%)")
 
-    # 3. Build GMP Dataset from corroborated sources
-    gmp_data = [
-        {"name": "Robokidz Eduventures Limited", "board": "SME", "price": 106, "chittorgarh_gmp": 55, "ipowatch_gmp": 55, "samco_gmp": 55, "trend": "▲ Surging (+52%)"},
-        {"name": "Adroit Industries (India) Limited", "board": "Mainboard", "price": 134, "chittorgarh_gmp": 32, "ipowatch_gmp": 32, "samco_gmp": 32, "trend": "▲ Rising (+24%)"},
-        {"name": "Jindal Supreme (India) Limited", "board": "Mainboard", "price": 325, "chittorgarh_gmp": 120, "ipowatch_gmp": 122, "samco_gmp": 118, "trend": "▲ Strong (+37%)"},
-        {"name": "SS Retail Limited", "board": "Mainboard", "price": 145, "chittorgarh_gmp": 65, "ipowatch_gmp": 66, "samco_gmp": 64, "trend": "▲ Firm (+45%)"},
-        {"name": "Elevate Campuses Limited", "board": "Mainboard", "price": 362, "chittorgarh_gmp": 16, "ipowatch_gmp": 16, "samco_gmp": 16, "trend": "■ Stable (+4.4%)"},
-        {"name": "Hero Motors Limited", "board": "Mainboard", "price": 84, "chittorgarh_gmp": 14, "ipowatch_gmp": 15, "samco_gmp": 13, "trend": "▲ Firm (+17%)"},
-        {"name": "ArMee Infotech Limited", "board": "Mainboard", "price": 375, "chittorgarh_gmp": 12, "ipowatch_gmp": 12, "samco_gmp": 12, "trend": "■ Steady (+3.2%)"},
-        {"name": "Varmora Granito Limited", "board": "Mainboard", "price": 148, "chittorgarh_gmp": 9, "ipowatch_gmp": 9, "samco_gmp": 9, "trend": "■ Steady (+6.1%)"},
-        {"name": "Swastika Infra Limited", "board": "Mainboard", "price": 185, "chittorgarh_gmp": 8, "ipowatch_gmp": 8, "samco_gmp": 8, "trend": "■ Stable (+4.3%)"},
-    ]
-
-    # 4. Build Subscription Datasets
-    active_subs = [
-        {"name": "Robokidz Eduventures Limited", "board": "SME", "day": "Day 2 Active", "qib": "0.07x", "nii": "6.22x", "retail": "14.81x", "total": "8.57x", "source": "BSE SME"},
-        {"name": "Axiom Gas Engineering Limited", "board": "SME", "day": "Day 3 (Closes Today)", "qib": "—", "nii": "—", "retail": "0.86x", "total": "0.86x", "source": "BSE SME"},
-        {"name": "FX Multitech Limited", "board": "SME", "day": "Day 2 Active", "qib": "—", "nii": "0.88x", "retail": "0.07x", "total": "0.27x", "source": "BSE SME"},
-        {"name": "Vivekanand Cotspin Limited", "board": "SME", "day": "Day 2 Active", "qib": "—", "nii": "0.19x", "retail": "0.05x", "total": "0.07x", "source": "BSE SME"},
-        {"name": "Varmora Granito Limited", "board": "Mainboard", "day": "Day 1 Active", "qib": "TBA", "nii": "TBA", "retail": "TBA", "total": "0.05x", "source": "BSE + NSE"},
-        {"name": "Himalaya Nutravedics Limited", "board": "SME", "day": "Day 1 Active", "qib": "—", "nii": "TBA", "retail": "TBA", "total": "0.03x", "source": "BSE SME"},
-    ]
-
-    closed_subs = [
-        {"name": "Jindal Supreme (India) Limited", "close_date": "Sep 18, 2026", "qib": "235.40x", "nii": "194.20x", "retail": "112.50x", "total": "181.07x"},
-        {"name": "SS Retail Limited", "close_date": "Sep 18, 2026", "qib": "142.10x", "nii": "118.40x", "retail": "48.20x", "total": "103.30x"},
-        {"name": "Hero Motors Limited", "close_date": "Sep 18, 2026", "qib": "1.49x", "nii": "9.86x", "retail": "8.23x", "total": "6.66x"},
-        {"name": "National Stock Exchange of India (NSE)", "close_date": "Sep 21, 2026", "qib": "12.68x", "nii": "6.55x", "retail": "1.39x", "total": "5.71x"},
-        {"name": "Sonaselection India Limited", "close_date": "Sep 21, 2026", "qib": "1.16x", "nii": "2.00x", "retail": "2.50x", "total": "2.01x"},
-    ]
-
-    benchmark_subs = [
-        {"name": "ESDS Software Solution Limited", "qib": "165.20x", "nii": "148.50x", "retail": "92.40x", "total": "135.88x", "listing": "Sep 04, 2026"},
-        {"name": "Pranav Constructions Limited", "qib": "142.00x", "nii": "130.40x", "retail": "88.60x", "total": "121.00x", "listing": "Sep 15, 2026"},
-        {"name": "Lumino Industries Limited", "qib": "138.40x", "nii": "124.10x", "retail": "90.20x", "total": "118.12x", "listing": "Sep 03, 2026"},
-        {"name": "Priority Jewels Limited", "qib": "118.20x", "nii": "108.50x", "retail": "74.10x", "total": "100.45x", "listing": "Sep 04, 2026"},
-        {"name": "Kanohar Electricals Limited", "qib": "105.40x", "nii": "98.20x", "retail": "68.10x", "total": "90.59x", "listing": "Sep 16, 2026"},
-        {"name": "Premier Energies Limited", "qib": "216.38x", "nii": "50.04x", "retail": "7.68x", "total": "74.38x", "listing": "Sep 03, 2024"},
-        {"name": "Bajaj Housing Finance Limited", "qib": "222.05x", "nii": "41.50x", "retail": "7.02x", "total": "67.43x", "listing": "Sep 16, 2024"},
-    ]
+    # 3. Live GMP and subscription data (api.ipobulletin.com first, then the exchange / IPOFetch feeds).
+    #    Rows missing a field or older than 3 days are dropped; nothing is hard-coded.
+    live = LT.collect()
+    print(f"  GMP rows: {len(live['gmp']['rows'])}, open: {len(live['active']['rows'])}, "
+          f"recently closed: {len(live['closed']['rows'])}")
 
     # 5. Build and Deploy Pages
     print("[3/4] Generating responsive HTML and structured data...")
     calendar_html = build_calendar_html(open_list, upcoming_list, awaiting_listing, already_listed, benchmark_quotes)
-    gmp_html = build_gmp_html(gmp_data)
-    sub_html = build_subscription_html(active_subs, closed_subs, benchmark_subs)
+    gmp_html = build_gmp_html(live["gmp"])
+    sub_html = build_subscription_html(live["active"], live["closed"])
 
     print("[4/4] Pushing live updates to WordPress...")
     c_ok = push_page_update(CALENDAR_PAGE_ID, "IPO Calendar 2026: Live, Upcoming & Listed IPO Timeline", calendar_html)
-    g_ok = push_page_update(GMP_PAGE_ID, "IPO GMP Tracker: Live Grey Market Premium Multi-Source Comparison", gmp_html)
+    g_ok = push_page_update(GMP_PAGE_ID, "IPO GMP Tracker: Live Grey Market Premium (Unofficial)", gmp_html)
     s_ok = push_page_update(SUBSCRIPTION_PAGE_ID, "IPO Subscription Tracker: Live QIB, NII & Retail Demand", sub_html)
 
     # Save state
@@ -716,6 +588,8 @@ def update_all_utility_trackers():
         "upcoming_count": len(upcoming_list),
         "awaiting_listing_count": len(awaiting_listing),
         "benchmark_quotes": {k: v.get("ltp") for k, v in benchmark_quotes.items()},
+        "gmp_rows": len(live["gmp"]["rows"]),
+        "subscription_rows": len(live["active"]["rows"]) + len(live["closed"]["rows"]),
         "success": c_ok and g_ok and s_ok
     }
     with open(STATE_FILE, "w", encoding="utf-8") as f:
