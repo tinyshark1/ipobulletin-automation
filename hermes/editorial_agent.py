@@ -88,6 +88,27 @@ Formulate a new high-authority story proposal that Antigravity should fact-check
 Focus on either an active upcoming IPO, a high-interest PSU disinvestment/OFS, or a post-listing valuation review.
 """
 
+    key = os.getenv("GEMINI_IMAGE_API_KEY", "") or os.getenv("GEMINI_API_KEY", "") or GEMINI_API_KEY
+    if key:
+        try:
+            from google import genai
+            from google.genai import types
+            force_vertex = any(os.getenv(v, "").lower() in ("1", "on", "true", "yes") for v in ("GEMINI_IMAGE_VERTEX", "GEMINI_USE_VERTEX"))
+            client = genai.Client(vertexai=True, api_key=key) if (force_vertex or key.startswith("AQ.")) else genai.Client(api_key=key)
+            cfg = types.GenerateContentConfig(temperature=0.4, response_mime_type="application/json", system_instruction=HERMES_SYSTEM_PROMPT)
+            resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt, config=cfg)
+            if resp and resp.text:
+                text_content = resp.text.strip()
+                if text_content.startswith("```json"):
+                    text_content = text_content.replace("```json", "", 1)
+                if text_content.endswith("```"):
+                    text_content = text_content[:-3]
+                data = json.loads(text_content.strip())
+                print(f"[HERMES BRAIN] Proposal generated via gemini-2.5-flash (Vertex)")
+                return data
+        except Exception:
+            pass
+
     if GEMINI_API_KEY:
         models = ["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3-flash-preview"]
         payload = {

@@ -12,12 +12,25 @@
    "shot": "wide establishing shot",
    "light": "blue-hour dusk with city lights",
    "style": "photorealistic editorial news photograph, documentary style"
+  },
+  {
+   "date": "2026-09-30T17:04:23",
+   "slug": "paramount-syntex-ipo-opens-for-bidding-issue-structure-retail-quota-financial-track-record",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "3b07174d495c8e13",
+   "story": "ipo_open",
+   "sector": "retail",
+   "scene_id": "story:ipo_open:0",
+   "setting": "in Lucknow",
+   "shot": "wide establishing shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style"
   }
  ],
  "spend_usd": {
-  "2026-09": 0.067
+  "2026-09": 0.106
  },
  "calls": {
-  "2026-09": 1
+  "2026-09": 2
  }
 }

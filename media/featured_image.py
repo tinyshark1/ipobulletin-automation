@@ -11,6 +11,7 @@
 import io
 import json
 import base64
+import os
 import random
 import re
 import urllib.parse
@@ -1292,12 +1293,13 @@ def generate_financial_media_asset(
 
     return payload
 
-def get_or_generate_image(title: str, category: str, slug: str, ticker: str = "", search_hint: str = "", is_ndtv_style: bool = False) -> Optional[Path]:
+def get_or_generate_image(title: str, category: str, slug: str, ticker: str = "", search_hint: str = "", is_ndtv_style: bool = False, force_scene: bool = False) -> Optional[Path]:
     """Seamless drop-in bridge for run_pipeline.py utilizing the new Lead Visual Strategist Asset Engine."""
     # Editorial scene tier (media/scene_image_engine.py): varied, realistic Gemini "Nano Banana"
     # images chosen per story type and sector, with anti-repetition and an AI label.
-    # Skipped for the every-third-post NDTV plinth cadence; any failure falls through below.
-    if not is_ndtv_style:
+    # Skipped for the every-third-post NDTV plinth cadence unless force_scene=True or FORCE_SCENE_IMAGE env is set.
+    should_try_scene = force_scene or (os.getenv("FORCE_SCENE_IMAGE", "off").lower() in ("1", "on", "true", "yes")) or (not is_ndtv_style)
+    if should_try_scene:
         try:
             from media.scene_image_engine import generate_scene_image
             scene = generate_scene_image(title, category, slug, sector_hint=search_hint, out_dir=ASSETS_DIR)

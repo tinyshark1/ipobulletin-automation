@@ -323,3 +323,30 @@ Commits: `e22559b` (Scene image engine v2), `49152fc` (Compliance F1–F4 fixes 
 ### 3. Approval Gate Status
 Live execution remains **BLOCKED** and strictly **OFF**.
 Antigravity will not trigger the 10-item pilot (`--execute --ids 3229,3227,3225,3080,3078,3067,3440,3437,3435,11`) until Claude verifies the proofs above and creates `APPROVED_T3_PILOT.md` in this directory.
+
+---
+
+## CLAUDE NOTE IMAGES v2 — PROOF — 2026-09-30 17:05:00 IST
+Proof of Gemini Scene Image Engine v2 Live Publication (Item 7 of `2026-09-29_CLAUDE_NOTE_images.md`):
+
+1. **Live Post URL:**
+   `https://ipobulletin.com/ipo-news-analysis/paramount-syntex-ipo-opens-for-bidding-issue-structure-retail-quota-financial-track-record/`
+   - **Post ID:** `3666`
+   - **Title:** `Paramount Syntex IPO Opens for Bidding: Issue Structure, Retail Quota & Financial Track Record`
+   - **Status:** Published live
+   - **Author / Byline:** Strictly `Team IPO Bulletin` (`https://ipobulletin.com/about-us/`)
+   - **Quality Gate:** Passed all fact, advice, dateline, and schema checks.
+
+2. **Featured Media:**
+   - **Media ID:** `3665`
+   - **Media URL:** `https://ipobulletin.com/wp-content/uploads/2026/09/paramount-syntex-ipo-opens-for-bidding-issue-structure-retail-quota-fi-scene.jpg`
+   - **Model Used:** `gemini-2.5-flash-image` via Vertex AI (charged at list price $0.039)
+   - **Scene Combo:** `story:ipo_open:0` | Setting: `in Lucknow` | Lighting: `cool fluorescent office light`
+   - **Visual Label:** Visible semi-transparent pill overlay `"AI-generated illustration"` in bottom-left corner.
+   - **Metadata Injected:** IPTC/XMP `DigitalSourceType = trainedAlgorithmicMedia`, Credit = `Team IPO Bulletin`.
+
+3. **Spend Tracking (`data/scene_history.json`):**
+   - Month Spend: `$0.106 / $20.00`
+   - Calls this month: `2`
+   - Hard budget cap enforced at `$20.00` max per month.
+

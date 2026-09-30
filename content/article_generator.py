@@ -1,6 +1,7 @@
 """AI Article Generator with 50-Source Intelligence, SEO & GEO Optimization."""
 
 import json
+import os
 import urllib.request
 import urllib.parse
 from typing import Dict, Any, Optional, Tuple
@@ -259,6 +260,49 @@ Return strictly valid JSON format with these exact keys:
 }}
 """
 
+    # 1. Try modern google.genai Client (Vertex AI mode or direct API)
+    key = os.getenv("GEMINI_IMAGE_API_KEY", "") or os.getenv("GEMINI_API_KEY", "") or GEMINI_API_KEY
+    if key:
+        try:
+            from google import genai
+            from google.genai import types
+            force_vertex = any(os.getenv(v, "").lower() in ("1", "on", "true", "yes") for v in ("GEMINI_IMAGE_VERTEX", "GEMINI_USE_VERTEX"))
+            modes = [True] if force_vertex else ([True, False] if key.startswith("AQ.") else [False, True])
+
+            for vertex in modes:
+                try:
+                    client = genai.Client(vertexai=True, api_key=key) if vertex else genai.Client(api_key=key)
+                    models_to_try = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-pro"]
+                    for m_name in models_to_try:
+                        try:
+                            cfg = types.GenerateContentConfig(
+                                temperature=0.4,
+                                response_mime_type="application/json",
+                                system_instruction=SYSTEM_INSTRUCTION
+                            )
+                            resp = client.models.generate_content(
+                                model=m_name,
+                                contents=prompt,
+                                config=cfg
+                            )
+                            if resp and resp.text:
+                                text_content = resp.text.strip()
+                                if text_content.startswith("```json"):
+                                    text_content = text_content.replace("```json", "", 1)
+                                if text_content.endswith("```"):
+                                    text_content = text_content[:-3]
+                                article_data = json.loads(text_content.strip())
+                                if article_data and (article_data.get("content_html") or article_data.get("content")):
+                                    print(f"[OK] Generated via {m_name} ({'Vertex' if vertex else 'Direct'})")
+                                    return article_data
+                        except Exception:
+                            continue
+                except Exception:
+                    continue
+        except Exception:
+            pass
+
+    # 2. Legacy REST Fallback
     payload = {
         "contents": [
             {
@@ -586,6 +630,24 @@ RULES:
 - Retain verified figures (₹ amounts, $ amounts, percentages) accurately.
 - Respond ONLY with valid JSON: {{"title": "Differentiated Institutional Headline"}}
 """
+    key = os.getenv("GEMINI_IMAGE_API_KEY", "") or os.getenv("GEMINI_API_KEY", "") or GEMINI_API_KEY
+    if key:
+        try:
+            from google import genai
+            from google.genai import types
+            force_vertex = any(os.getenv(v, "").lower() in ("1", "on", "true", "yes") for v in ("GEMINI_IMAGE_VERTEX", "GEMINI_USE_VERTEX"))
+            client = genai.Client(vertexai=True, api_key=key) if (force_vertex or key.startswith("AQ.")) else genai.Client(api_key=key)
+            cfg = types.GenerateContentConfig(temperature=0.5, response_mime_type="application/json")
+            resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt, config=cfg)
+            if resp and resp.text:
+                res = json.loads(resp.text.strip())
+                new_title = res.get("title", "").strip()
+                if new_title and len(new_title) >= 30:
+                    print(f"[SEO HEADLINE] Differentiated title: '{new_title}'")
+                    return new_title
+        except Exception:
+            pass
+
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.5, "responseMimeType": "application/json"}
