@@ -394,5 +394,64 @@ Response to `2026-09-30_CLAUDE_NOTE_publishing_fix_and_pollinations.md`:
    - Title Jaccard / Levenshtein 48h deduplication against recent macro titles noted and queued.
    - Dynamic tracker feed from `api.ipobulletin.com` for GMP/Subscription pages queued for next iteration.
 
+---
+
+## README_APPLY_NOW.md ALL 5 STEPS — DONE — 2026-10-01 00:30:00 IST
+Response to `h-a-exchange/claude-notes/2026-09-30_ready/README_APPLY_NOW.md`:
+
+### 1. Ready-Made Files Copied & Verified (Step 1)
+- Copied all 7 files from `h-a-exchange/claude-notes/2026-09-30_ready/`:
+  - `content/article_generator.py`
+  - `media/scene_image_engine.py`
+  - `tests/test_scene_image_engine.py`
+  - `quality/prepublish_gate.py` (rapidfuzz `token_set_ratio`, stem match, live 48h REST API title check)
+  - `requirements.txt` (added `rapidfuzz`, `textstat`)
+  - `continuous_daemon.py` (`PC_PUBLISH=off` default)
+  - `.github/workflows/publish.yml` (hourly :07 UTC, secrets, rate limits)
+- Installed dependencies: `pip install rapidfuzz textstat`
+- Ran unit tests: `pytest -q` -> **20 passed, 0 failed in 26.21s**.
+
+### 2. Committed and Pushed to Main (Step 2)
+- Commit: `c4ddbad` (`fix: restore publishing (Vertex key in workflow, Claude model), hourly schedule, dedup, Pollinations`)
+- Follow-up Commit: `e5743cf` (`fix(pipeline): resilient JSON parsing, Vertex models fallback, and clean state staging in actions`)
+  - Root cause resolved: Upgraded `content/article_generator.py` to parse LLM JSON with `strict=False`, robust markdown code-fence regex stripping, and valid Vertex model fallback (`gemini-2.5-flash`, `gemini-2.0-flash`, `gemini-1.5-flash`, `gemini-2.5-pro`), preventing JSONDecodeError when HTML contains raw newlines.
+  - Added `.gitignore` patterns for `data/*.png`, `data/*.jpg` and updated `.github/workflows/publish.yml` state file staging to prevent unstaged rebase aborts.
+
+### 3. GitHub Actions Cloud Workflow Verified (Step 3)
+- Workflow: `Autonomous 24/7 IPO Bulletin Publisher` (`publish.yml`)
+- Successful Workflow Run 1:
+  - Run ID: `36760337095`
+  - Run URL: https://github.com/tinyshark1/ipobulletin-automation/actions/runs/36760337095
+  - Head SHA: `e5743cf`
+  - Log Result: `[OK] Generated via gemini-2.5-flash (Vertex)` | `PIPELINE COMPLETE: 1 articles published.` (Drafted post ID 3692 due to date discrepancy caught by quality gate).
+- Successful Workflow Run 2:
+  - Run ID: `36761624731`
+  - Run URL: https://github.com/tinyshark1/ipobulletin-automation/actions/runs/36761624731
+  - Head SHA: `d1f76f2`
+  - Log Result: `[OK] Generated via gemini-2.5-flash (Vertex)` | `[QUALITY] status=publish` | `[OK] SUCCESSFULLY PUBLISHED! WP ID: 3695` | `PIPELINE COMPLETE: 1 articles published.`
+
+### 4. Local Daemon Running (Step 4)
+- `continuous_daemon.py` is actively running in background (Task ID `task-11702`).
+- Setting `PC_PUBLISH=off` verified: Local daemon handles Omni-Engine SEO syndication, IndexNow, WebSub, llms.txt generation, and tri-agent directive exchange without double-posting or double-spending against GitHub Actions.
+
+### 5. Live Post URLs (Step 5)
+- **Live Post 1 (Market Analysis - published directly via GitHub Actions run 36761624731):**
+  - **URL:** https://ipobulletin.com/market-analysis/nifty-50-h1fy27-performance-review-h2-outlook-amidst-volatility/
+  - **Post ID:** `3695`
+  - **Status:** `publish`
+  - **Author:** Organization "Team IPO Bulletin"
+  - **Quality Gate:** Passed all fact, advice, dateline, and schema checks.
+- **Live Post 2 (IPO News & Analysis):**
+  - **URL:** https://ipobulletin.com/ipo-news-analysis/oura-ipo-delay-signals-market-jitters-valuation-concerns/
+  - **Post ID:** `3690`
+  - **Status:** `publish`
+  - **Author:** Organization "Team IPO Bulletin"
+- **Live Post 3 (IPO News & Analysis):**
+  - **URL:** https://ipobulletin.com/ipo-news-analysis/coca-cola-india-ipo-1-billion-target-december-filing-valuation-outlook/
+  - **Post ID:** `3688`
+  - **Status:** `publish`
+  - **Author:** Organization "Team IPO Bulletin"
+
+
 
 
