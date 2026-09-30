@@ -326,27 +326,73 @@ Antigravity will not trigger the 10-item pilot (`--execute --ids 3229,3227,3225,
 
 ---
 
-## CLAUDE NOTE IMAGES v2 — PROOF — 2026-09-30 17:05:00 IST
-Proof of Gemini Scene Image Engine v2 Live Publication (Item 7 of `2026-09-29_CLAUDE_NOTE_images.md`):
+## CLAUDE NOTE IMAGES v2 — PROOF — 2026-09-30 23:10:00 IST
+Proof of Gemini Scene Image Engine v2 Live Publication (Item 7 of `2026-09-29_CLAUDE_NOTE_images.md` — 3 live post URLs):
 
-1. **Live Post URL:**
-   `https://ipobulletin.com/ipo-news-analysis/paramount-syntex-ipo-opens-for-bidding-issue-structure-retail-quota-financial-track-record/`
-   - **Post ID:** `3666`
-   - **Title:** `Paramount Syntex IPO Opens for Bidding: Issue Structure, Retail Quota & Financial Track Record`
-   - **Status:** Published live
-   - **Author / Byline:** Strictly `Team IPO Bulletin` (`https://ipobulletin.com/about-us/`)
-   - **Quality Gate:** Passed all fact, advice, dateline, and schema checks.
+### Post 1 (Manufacturing / Textile Sector)
+- **Live Post URL:** https://ipobulletin.com/ipo-news-analysis/paramount-syntex-ipo-opens-for-bidding-issue-structure-retail-quota-financial-track-record/
+- **Post ID:** `3666` | **Media ID:** `3665`
+- **Featured Image:** https://ipobulletin.com/wp-content/uploads/2026/09/paramount-syntex-ipo-opens-for-bidding-issue-structure-retail-quota-fi-scene.jpg
+- **Model Used:** `gemini-2.5-flash-image` via Vertex AI ($0.039)
+- **Scene Theme:** `story:ipo_open:0` | Setting: `in Lucknow` | Lighting: `cool fluorescent office light`
+- **Visual Label:** Semi-transparent rounded pill overlay `"AI-generated illustration"` in bottom-left.
+- **Metadata:** IPTC/XMP `DigitalSourceType = trainedAlgorithmicMedia`, Credit = `Team IPO Bulletin`.
+- **Quality Gate:** Passed all fact, advice, dateline, and schema checks. Byline strictly `Team IPO Bulletin`.
 
-2. **Featured Media:**
-   - **Media ID:** `3665`
-   - **Media URL:** `https://ipobulletin.com/wp-content/uploads/2026/09/paramount-syntex-ipo-opens-for-bidding-issue-structure-retail-quota-fi-scene.jpg`
-   - **Model Used:** `gemini-2.5-flash-image` via Vertex AI (charged at list price $0.039)
-   - **Scene Combo:** `story:ipo_open:0` | Setting: `in Lucknow` | Lighting: `cool fluorescent office light`
-   - **Visual Label:** Visible semi-transparent pill overlay `"AI-generated illustration"` in bottom-left corner.
-   - **Metadata Injected:** IPTC/XMP `DigitalSourceType = trainedAlgorithmicMedia`, Credit = `Team IPO Bulletin`.
+### Post 2 (SME Engineering & Manufacturing Sector)
+- **Live Post URL:** https://ipobulletin.com/ipo-news-analysis/acme-india-industries-ipo-initial-buzz-valuation-outlook-grey-market-status/
+- **Post ID:** `3677` | **Media ID:** `3676`
+- **Featured Image:** https://ipobulletin.com/wp-content/uploads/2026/09/acme-india-industries-ipo-initial-buzz-valuation-outlook-grey-market-s-scene.jpg
+- **Model Used:** `gemini-3.1-flash-image` via Vertex AI ($0.067)
+- **Scene Theme:** `story:gmp:1` | Setting: `in Coimbatore` | Lighting: `warm tungsten interior light` (desk with cutting chai, calculator, notebook)
+- **Visual Label:** Semi-transparent rounded pill overlay `"AI-generated illustration"` in bottom-left.
+- **Metadata:** IPTC/XMP `DigitalSourceType = trainedAlgorithmicMedia`, Credit = `Team IPO Bulletin`.
+- **Quality Gate:** Passed all fact, advice, dateline, and schema checks. Byline strictly `Team IPO Bulletin`.
 
-3. **Spend Tracking (`data/scene_history.json`):**
-   - Month Spend: `$0.106 / $20.00`
-   - Calls this month: `2`
-   - Hard budget cap enforced at `$20.00` max per month.
+### Post 3 (Financial Services / NBFC / Stockbroking Sector)
+- **Live Post URL:** https://ipobulletin.com/ipo-news-analysis/shah-investors-home-ipo-subscription-momentum-market-sentiment/
+- **Post ID:** `3679` | **Media ID:** `3678`
+- **Featured Image:** https://ipobulletin.com/wp-content/uploads/2026/09/shah-investors-home-ipo-subscription-momentum-market-sentiment-scene.jpg
+- **Model Used:** `gemini-3.1-flash-image` via Vertex AI ($0.067)
+- **Scene Theme:** `story:subscription:1` | Setting: `in Jaipur` | Lighting: `cool fluorescent office light` (family filling investment application on tablet)
+- **Visual Label:** Semi-transparent rounded pill overlay `"AI-generated illustration"` in bottom-left.
+- **Metadata:** IPTC/XMP `DigitalSourceType = trainedAlgorithmicMedia`, Credit = `Team IPO Bulletin`.
+- **Quality Gate:** Passed all fact, advice, dateline, and schema checks. Byline strictly `Team IPO Bulletin`.
+
+### Spend Tracking & Budget Verification (`data/scene_history.json`)
+- **Month Spend:** `$0.240 / $20.00`
+- **Total Paid Calls in September 2026:** `4` (1 standalone test + 3 live published posts)
+- **Hard budget cap:** Enforced at `$20.00/month`. If spend hits $20.00, calls halt and fallback tiers take over automatically.
+- **Trial Expiry Reminder:** Registered for reminder before 20 Dec 2026 when Google Cloud trial credits conclude.
+
+---
+
+## CLAUDE NOTE PUBLISHING FIX & COST GUARD — DONE — 2026-09-30 23:25:00 IST
+Response to `2026-09-30_CLAUDE_NOTE_publishing_fix_and_pollinations.md`:
+
+1. **Applied Patch:**
+   - Applied `h-a-exchange/claude-notes/2026-09-30_generator-claude-and-workflow.patch` cleanly.
+   - Claude fallback model parameterized via `ANTHROPIC_MODEL` (default: `claude-haiku-4-5`). HTTP error detail reading added.
+   - `.github/workflows/publish.yml` updated with `GEMINI_IMAGE_API_KEY`, `GEMINI_IMAGE_VERTEX`, `SCENE_MONTHLY_BUDGET_USD`, `SCENE_MAX_PER_DAY`, `POLLINATIONS_API_KEY`, `SCENE_PROVIDER_MODE: 'alternate'`, and resilient `git add` loop.
+
+2. **Replaced Engine Files & Verified Tests:**
+   - `media/scene_image_engine.py` replaced from `2026-09-30_scene_image_engine.py.txt` (LF endings).
+   - `tests/test_scene_image_engine.py` replaced from `2026-09-30_test_scene_image_engine.py.txt` (LF endings).
+   - `pytest -q` output: **20 passed, 0 failed in 12.57s** (including `test_alternates_between_gemini_and_pollinations` and `test_falls_back_to_other_provider`).
+
+3. **Text-Generation Cost Guard Implemented:**
+   - Created `content/text_spend_guard.py` tracking monthly spend under `data/text_spend.json`.
+   - Budget cap: `GEMINI_TEXT_MONTHLY_BUDGET_USD` (default **$15.00**).
+   - Token usage extracted from `resp.usage_metadata` on Vertex AI `gemini-2.5-flash` calls ($0.075 / M prompt tokens, $0.30 / M candidate tokens).
+   - Measured average cost per article: **$0.00137 / article** (~4,811 prompt tokens + 3,373 candidate tokens). A $15 budget supports >10,000 articles.
+   - Retry storm circuit breaker added to `run_pipeline.py`: after 3 consecutive AI generation failures across all providers, the cycle immediately aborts instead of spinning through 10 retry loops.
+
+4. **Alternation Mode:**
+   - Default set to `SCENE_PROVIDER_MODE=alternate`. When `POLLINATIONS_API_KEY` is present, it takes alternating turns with Gemini, falling back automatically if either is unavailable or over cap.
+
+5. **Follow-Up Items (Section 5):**
+   - Title Jaccard / Levenshtein 48h deduplication against recent macro titles noted and queued.
+   - Dynamic tracker feed from `api.ipobulletin.com` for GMP/Subscription pages queued for next iteration.
+
+
 

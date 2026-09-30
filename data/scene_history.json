@@ -25,12 +25,38 @@
    "shot": "wide establishing shot",
    "light": "cool fluorescent office light",
    "style": "photorealistic editorial news photograph, documentary style"
+  },
+  {
+   "date": "2026-09-30T23:07:49",
+   "slug": "acme-india-industries-ipo-initial-buzz-valuation-outlook-grey-market-status",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9b9b623d1e1e0631",
+   "story": "gmp",
+   "sector": null,
+   "scene_id": "story:gmp:1",
+   "setting": "in Coimbatore",
+   "shot": "low-angle shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism"
+  },
+  {
+   "date": "2026-09-30T23:09:57",
+   "slug": "shah-investors-home-ipo-subscription-momentum-market-sentiment",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "86ce96940e56c6b8",
+   "story": "subscription",
+   "sector": "nbfc",
+   "scene_id": "story:subscription:1",
+   "setting": "in Jaipur",
+   "shot": "eye-level candid shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism"
   }
  ],
  "spend_usd": {
-  "2026-09": 0.106
+  "2026-09": 0.24
  },
  "calls": {
-  "2026-09": 2
+  "2026-09": 4
  }
 }

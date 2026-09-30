@@ -44,6 +44,13 @@ jobs:
           MAX_POSTS_PER_RUN: '3'
           PYTHONUNBUFFERED: '1'
           IPOB_API_KEY: ${{ secrets.IPOB_API_KEY }}
+          GEMINI_IMAGE_API_KEY: ${{ secrets.GEMINI_IMAGE_API_KEY }}
+          GEMINI_IMAGE_VERTEX: ${{ secrets.GEMINI_IMAGE_VERTEX }}
+          SCENE_MONTHLY_BUDGET_USD: ${{ secrets.SCENE_MONTHLY_BUDGET_USD }}
+          SCENE_MAX_PER_DAY: ${{ secrets.SCENE_MAX_PER_DAY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          SCENE_PROVIDER_MODE: 'alternate'
+          ANTHROPIC_MODEL: 'claude-haiku-4-5'
           SCENE_IMAGES: 'on'
           QUALITY_GATE: 'on'
         run: |
@@ -56,7 +63,7 @@ jobs:
         run: |
           git config --global user.name 'IPO Bulletin Bot'
           git config --global user.email 'bot@ipobulletin.com'
-          git add data/published.db data/used_thumbnails.json data/scene_history.json data/quality_log.jsonl collaboration/ h-a-exchange/ || true
+          for f in data/published.db data/used_thumbnails.json data/scene_history.json data/quality_log.jsonl collaboration h-a-exchange; do [ -e "$f" ] && git add "$f"; done; true
           git commit -m 'chore: update publication tracker and exchange state [skip ci]' || echo 'No new state changes to commit'
           git pull --rebase origin main || true
           git push origin main || echo 'Push skipped'

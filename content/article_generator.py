@@ -264,6 +264,15 @@ Return strictly valid JSON format with these exact keys:
     key = os.getenv("GEMINI_IMAGE_API_KEY", "") or os.getenv("GEMINI_API_KEY", "") or GEMINI_API_KEY
     if key:
         try:
+            from content.text_spend_guard import is_text_budget_available, record_text_generation_spend
+            if not is_text_budget_available():
+                print("[TEXT GUARD] Monthly text budget cap reached, falling back to other providers")
+                key = ""
+        except Exception:
+            pass
+
+    if key:
+        try:
             from google import genai
             from google.genai import types
             force_vertex = any(os.getenv(v, "").lower() in ("1", "on", "true", "yes") for v in ("GEMINI_IMAGE_VERTEX", "GEMINI_USE_VERTEX"))
@@ -286,6 +295,16 @@ Return strictly valid JSON format with these exact keys:
                                 config=cfg
                             )
                             if resp and resp.text:
+                                usage = getattr(resp, "usage_metadata", None)
+                                if usage:
+                                    p_toks = getattr(usage, "prompt_token_count", 0) or 0
+                                    c_toks = getattr(usage, "candidates_token_count", 0) or 0
+                                    try:
+                                        from content.text_spend_guard import record_text_generation_spend
+                                        record_text_generation_spend(m_name, p_toks, c_toks)
+                                    except Exception:
+                                        pass
+
                                 text_content = resp.text.strip()
                                 if text_content.startswith("```json"):
                                     text_content = text_content.replace("```json", "", 1)
@@ -426,7 +445,8 @@ Respond strictly with valid JSON:
 """
 
     payload = {
-        "model": "claude-3-5-haiku-20241022",
+        # claude-3-5-haiku-20241022 is retired (API returned HTTP 400). Model is configurable.
+        "model": os.getenv("ANTHROPIC_MODEL", "claude-haiku-4-5"),
         "max_tokens": 3500,
         "system": SYSTEM_INSTRUCTION,
         "messages": [{"role": "user", "content": prompt}]
@@ -453,6 +473,13 @@ Respond strictly with valid JSON:
         if text_content.endswith("```"):
             text_content = text_content[:-3]
         return json.loads(text_content.strip())
+    except urllib.error.HTTPError as e:
+        try:
+            detail = e.read().decode("utf-8", "replace")[:300]
+        except Exception:
+            detail = ""
+        print(f"[ERROR] Error calling Claude API: HTTP {e.code} {detail}")
+        return None
     except Exception as e:
         print(f"[ERROR] Error calling Claude API: {e}")
         return None

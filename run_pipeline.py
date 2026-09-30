@@ -235,8 +235,9 @@ def run():
     published_count = 0
     newly_published = []
     candidate_queue = list(fresh_items)
-    max_attempts = 10
+    max_attempts = int(os.getenv("MAX_GENERATION_ATTEMPTS", "6"))
     attempts = 0
+    consecutive_gen_failures = 0
 
     while published_count < MAX_POSTS_PER_RUN and attempts < max_attempts:
         attempts += 1
@@ -270,8 +271,13 @@ def run():
         dossier = item.get("verified_dossier")
         article_data = generate_article(item, dossier=dossier)
         if not article_data:
+            consecutive_gen_failures += 1
             print("[!] Skipping: AI generation returned empty result.")
+            if consecutive_gen_failures >= 3:
+                print("[WARN] 3 consecutive AI generation failures across all providers. Aborting cycle to avoid retry storm.")
+                break
             continue
+        consecutive_gen_failures = 0
 
         # Pre-publish fact & format validation
         is_valid, val_msg = validate_article_facts(article_data, dossier, source_item=item)

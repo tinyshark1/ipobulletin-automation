@@ -80,3 +80,42 @@ def test_monthly_budget_cap():
     finally:
         os.environ.pop("SCENE_MONTHLY_BUDGET_USD")
         S.HISTORY_FILE = old
+
+
+def test_alternates_between_gemini_and_pollinations():
+    import os
+    old = (S.HISTORY_FILE, S._gemini_generate, S._pollinations_generate)
+    S.HISTORY_FILE = TMP / "alt_hist.json"
+    os.environ["POLLINATIONS_API_KEY"] = "test"
+    used = []
+    def g(p):
+        used.append("gemini"); d, _ = fake(p + "g"); return d, "gemini-2.5-flash-image"
+    def pol(p):
+        used.append("pollinations"); d, _ = fake(p + "p"); return d, "pollinations/zimage"
+    S._gemini_generate, S._pollinations_generate = g, pol
+    try:
+        for i, t in enumerate(["A IPO opens today", "B IPO GMP rises", "C allotment status", "D lists at premium"]):
+            r = S.generate_scene_image(t, slug=f"alt{i}", out_dir=TMP)
+            assert r
+        assert used == ["gemini", "pollinations", "gemini", "pollinations"]
+        import json
+        spend = json.loads(S.HISTORY_FILE.read_text())["spend_usd"]
+        assert abs(sum(spend.values()) - 2 * 0.039) < 1e-6        # Pollinations not charged to the Gemini budget
+    finally:
+        os.environ.pop("POLLINATIONS_API_KEY")
+        S.HISTORY_FILE, S._gemini_generate, S._pollinations_generate = old
+
+
+def test_falls_back_to_other_provider():
+    import os
+    old = (S.HISTORY_FILE, S._gemini_generate, S._pollinations_generate)
+    S.HISTORY_FILE = TMP / "fb_hist.json"
+    os.environ["POLLINATIONS_API_KEY"] = "test"
+    S._gemini_generate = lambda p: (None, "402 Payment Required")
+    S._pollinations_generate = lambda p: (fake(p)[0], "pollinations/zimage")
+    try:
+        r = S.generate_scene_image("E IPO opens", slug="fb", out_dir=TMP)
+        assert r and r["model"] == "pollinations/zimage"
+    finally:
+        os.environ.pop("POLLINATIONS_API_KEY")
+        S.HISTORY_FILE, S._gemini_generate, S._pollinations_generate = old
