@@ -4,6 +4,27 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3589,
+      "title": "BSE 500 Market Valuation Analysis: Over 50% Stocks Trade Below 5-Year Average P/E",
+      "link": "https://ipobulletin.com/market-analysis/bse-500-market-valuation-analysis-over-50-stocks-trade-below-5-year-average-p-e/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-30 03:04:31 AM IST"
+    },
+    {
+      "id": 3586,
+      "title": "Swastika Infra Debuts: Listing Day Analysis & Post-Listing Outlook",
+      "link": "https://ipobulletin.com/listing-day-reviews/swastika-infra-debuts-listing-day-analysis-post-listing-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-30 03:04:31 AM IST"
+    },
+    {
+      "id": 3584,
+      "title": "Why Japan Stocks Are Falling: Higher Yields, Oil Prices & Yen Volatility",
+      "link": "https://ipobulletin.com/market-analysis/why-japan-stocks-are-falling-higher-yields-oil-prices-yen-volatility/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-30 03:04:31 AM IST"
+    },
+    {
       "id": 3579,
       "title": "IGL and Natco Pharma Corporate Actions: Exact Record Dates and T+1 Rules",
       "link": "https://ipobulletin.com/market-analysis/igl-and-natco-pharma-corporate-actions-exact-record-dates-and-t1-rules/",
@@ -86,32 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-valuation-risks-inside-the-2-trillion-listing-filing/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 10:04:28 PM IST"
-    },
-    {
-      "id": 3518,
-      "title": "Royal Chain IPO: \u20b91,000-Crore Issue, B2B Jewellery Growth & Key Risks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/royal-chain-ipo-%e2%82%b91000-crore-issue-b2b-jewellery-growth-key-risks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 09:37:56 PM IST"
-    },
-    {
-      "id": 3516,
-      "title": "Anmol Industries IPO: Valuation Analysis & $188M Draft Filing Details",
-      "link": "https://ipobulletin.com/ipo-news-analysis/anmol-industries-ipo-valuation-analysis-188m-draft-filing-details/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 09:37:56 PM IST"
-    },
-    {
-      "id": 3509,
-      "title": "Gold Allocation Strategy: Safe-Haven Demand, H1 FY27 Returns & Portfolio Balance",
-      "link": "https://ipobulletin.com/market-analysis/gold-allocation-strategy-safe-haven-demand-h1-fy27-returns-portfolio-balance/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 09:04:13 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-30 02:38:35 AM IST",
+  "last_updated_at": "2026-09-30 03:04:31 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 02:38:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 03:04:31 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 01:36:12 AM IST"
 }
