@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3684,
+      "title": "Cremica IPO: \u20b92,000 Cr Valuation, Expansion Plans & Key Growth Drivers",
+      "link": "https://ipobulletin.com/ipo-news-analysis/cremica-ipo-%e2%82%b92000-cr-valuation-expansion-plans-key-growth-drivers/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-30 11:31:25 PM IST"
+    },
+    {
+      "id": 3682,
+      "title": "EverBrands India IPO: \u20b9600 Cr Issue, Valuation & QSR Sector Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/everbrands-india-ipo-%e2%82%b9600-cr-issue-valuation-qsr-sector-outlook/",
+      "environment": "localhost (pc)",
+      "time": "2026-09-30 11:31:25 PM IST"
+    },
+    {
       "id": 3599,
       "title": "GIFT Nifty Pre-Market Analysis: Cautious Sensex Open & Asian Rebound Cues",
       "link": "https://ipobulletin.com/market-analysis/gift-nifty-pre-market-analysis-cautious-sensex-open-asian-rebound-cues/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/inox-clean-energy-ipo-%e2%82%b910000-cr-filing-valuation-analysis-motilal-backing/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-29 10:37:21 PM IST"
-    },
-    {
-      "id": 3529,
-      "title": "Dudani Retail IPO: Valuation Analysis, Sector Peer Benchmarks & GMP",
-      "link": "https://ipobulletin.com/gmp-updates/dudani-retail-ipo-valuation-analysis-sector-peer-benchmarks-gmp/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 10:04:28 PM IST"
-    },
-    {
-      "id": 3527,
-      "title": "India 10-Year Bond Yields: US Treasury Relief Snaps Four-Day Slide",
-      "link": "https://ipobulletin.com/market-analysis/india-10-year-bond-yields-us-treasury-relief-snaps-four-day-slide/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 10:04:28 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-30 03:39:44 AM IST",
-  "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 03:39:44 AM IST",
-  "last_action": "Synced Tri-Agent research & directives at 2026-09-30 01:36:12 AM IST"
+  "last_updated_at": "2026-09-30 11:31:25 PM IST",
+  "last_environment": "localhost (pc)",
+  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-30 11:31:25 PM IST",
+  "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:28:35 PM IST"
 }

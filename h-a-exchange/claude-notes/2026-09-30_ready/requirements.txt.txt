@@ -1,0 +1,12 @@
+requests==2.34.2
+beautifulsoup4==4.15.0
+feedparser==6.0.14
+python-dotenv==1.2.3
+google-genai==2.23.0
+anthropic==1.5.0
+pillow==12.3.0
+yfinance==1.7.0
+matplotlib==3.11.2
+pytest==9.1.1
+rapidfuzz
+textstat
