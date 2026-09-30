@@ -196,6 +196,16 @@ def generate_article_gemini(topic_info: Dict[str, Any], dossier: Optional[Dict[s
         print("[ERROR] GEMINI_API_KEY is not set.")
         return None
 
+    # Monthly text budget cap (GEMINI_TEXT_MONTHLY_BUDGET_USD, default 15). When reached,
+    # skip all Gemini text paths so generate_article() falls back to Claude.
+    try:
+        from content.text_spend_guard import is_text_budget_available, get_current_text_spend, get_monthly_text_budget
+        if not is_text_budget_available():
+            print(f"[TEXT GUARD] Monthly Gemini text budget reached (${get_current_text_spend():.2f} / ${get_monthly_text_budget():.2f}); skipping Gemini text, falling back to Claude")
+            return None
+    except Exception as e:
+        print(f"[TEXT GUARD] Budget check unavailable ({e}); continuing with Gemini")
+
     now = datetime.now()
     current_date_str = now.strftime("%B %d, %Y")
     current_day_str = now.strftime("%A")
