@@ -1058,6 +1058,22 @@ def generate_procedural_financial_backdrop(sector: str = "general_retail", width
 # Section 5: Master JSON Engine Interface (Antigravity -> Gemini/Module)
 # ==============================================================================
 
+# Height of the footer bar drawn by render_editorial_template()/render_event_card();
+# branding pills sit just above it so they never cover the footer text.
+TEMPLATE_FOOTER_H = 50
+
+
+def _logo_credit(company: str, file_url: Optional[str]) -> str:
+    try:
+        from media.logo_policy import get_recorded_logo
+        entry = get_recorded_logo(company)
+        if entry:
+            return f"{entry.get('name')} official logo ({entry.get('license')}, {entry.get('source_url')})"
+    except Exception:
+        pass
+    return f"{file_url or company} (Wikimedia Commons)"
+
+
 def generate_financial_media_asset(
     title: str,
     category: str = "Market Analysis",
@@ -1149,7 +1165,7 @@ def generate_financial_media_asset(
         source_method = "AI_GENERATED" if "AI-generated backdrop" in (chosen_query or "") else "AI_LOGO_COMPOSITE"
         required_attribution = (
             f"Feature Image: {chosen_query}" if "AI-generated" in (chosen_query or "")
-            else f"Logo: {direct_url or prompt_subject} (Wikimedia Commons, editorial use) — Backdrop: IPOBulletin AI Editorial Graphics"
+            else f"Logo: {_logo_credit(prompt_subject, direct_url)} — Backdrop: IPOBulletin AI Editorial Graphics"
         )
     else:
         source_method = "INTERNET_SOURCED_AI_EDITED" if image_bytes else "CC0_FETCH"
@@ -1259,18 +1275,27 @@ def generate_financial_media_asset(
             output_path=output_path
         )
 
-    if is_priority_0_asset or source_method in ("AI_GENERATED", "AI_LOGO_COMPOSITE", "FINANCIAL_CANVAS_SYNTHESIS"):
+    # Branding. Priority 0 composites (identity card / plinth) are already branded with their
+    # logo positions known, so they are not stamped a second time. Template cards get the AI label
+    # (synthetic sources only) and the IPO BULLETIN pill above their footer bar. Third-party CC photos
+    # get the visible pill but no IPO Bulletin copyright claim in their metadata.
+    if not is_priority_0_asset:
         try:
-            from media.scene_image_engine import add_label, embed_xmp
+            from media.branding import apply_branding
+            from media.scene_image_engine import embed_xmp
+            synthetic = source_method in ("AI_GENERATED", "AI_LOGO_COMPOSITE", "FINANCIAL_CANVAS_SYNTHESIS")
             with Image.open(saved_path) as fin_img:
-                fin_labeled = add_label(fin_img, "AI-generated illustration")
-                buf = io.BytesIO()
-                fin_labeled.save(buf, "JPEG", quality=88, optimize=True)
-                final_bytes = embed_xmp(buf.getvalue(), f"IPO Bulletin (AI-generated illustration) - {title[:120]}")
+                branded, _ = apply_branding(fin_img, ai_label="AI-generated illustration" if synthetic else None,
+                                            bottom_margin=TEMPLATE_FOOTER_H)
+            buf = io.BytesIO()
+            branded.save(buf, "JPEG", quality=88, optimize=True)
+            final_bytes = buf.getvalue()
+            if synthetic:
+                final_bytes = embed_xmp(final_bytes, f"IPO Bulletin (AI-generated illustration) - {title[:120]}")
             with open(saved_path, "wb") as f_out:
                 f_out.write(final_bytes)
         except Exception as e_lbl:
-            print(f"[WARN] Failed stamping AI label/XMP on fallback image: {e_lbl}")
+            print(f"[WARN] Failed stamping branding/XMP on fallback image: {e_lbl}")
 
     with open(saved_path, "rb") as f:
         rendered_bytes = f.read()
@@ -1302,7 +1327,14 @@ def get_or_generate_image(title: str, category: str, slug: str, ticker: str = ""
     if should_try_scene:
         try:
             from media.scene_image_engine import generate_scene_image
-            scene = generate_scene_image(title, category, slug, sector_hint=search_hint, out_dir=ASSETS_DIR)
+            company = ""
+            try:
+                from research.verifier import extract_entity_name
+                company = extract_entity_name(title) or ""
+            except Exception:
+                pass
+            scene = generate_scene_image(title, category, slug, sector_hint=search_hint, out_dir=ASSETS_DIR,
+                                         company_name=company)
             if scene and scene.get("path"):
                 print(f"[OK] Scene image ({scene.get('model')}): {scene['combo'].get('scene_id')} / {scene['combo'].get('setting')}")
                 return Path(scene["path"])

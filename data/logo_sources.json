@@ -1,0 +1,4 @@
+{
+  "_format": "companies.<key> = {name, source_type: press_kit|wikimedia_commons, source_url (page stating the licence), file_url, license, recorded}. Only official, unmodified logos. Entries without a known licence are ignored. See media/logo_policy.py.",
+  "companies": {}
+}

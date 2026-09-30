@@ -24,7 +24,10 @@ What this engine does differently
    images, and retries once with a different combination.
 4. Adds a small visible "AI-generated illustration" label and IPTC/XMP
    DigitalSourceType = trainedAlgorithmicMedia metadata (Google Images reads
-   it; India's IT Amendment Rules 2026 ask for labelling of synthetic images).
+   it; India's IT Amendment Rules 2026 ask for labelling of synthetic images),
+   plus the IPO BULLETIN brand pill / tile and brand rights metadata (media/branding.py).
+5. Optionally adds the company's official logo, unmodified, as a small top-left inset,
+   only when data/logo_sources.json records it with a known licence (media/logo_policy.py).
 
 Hard rules (legal and editorial)
 --------------------------------
@@ -32,7 +35,8 @@ Hard rules (legal and editorial)
   (e.g. "retail investors checking an IPO allotment"), never "Company X's
   factory", which the model cannot know and would invent.
 * No identifiable real people, no logos, no brand names, no readable text or
-  numbers. People are anonymous (from behind, out of focus, partial frame).
+  numbers in the generated image. The logo inset is composited afterwards and never
+  sent to or altered by the model. People are anonymous (from behind, out of focus, partial frame).
 * Every failure returns None so the caller falls back to the existing
   logo-card / plinth / procedural tiers. Nothing here raises into the pipeline.
 
@@ -55,6 +59,8 @@ POLLINATIONS_API_KEY    key from enter.pollinations.ai (Bearer token)
 POLLINATIONS_MODEL      image model (default "zimage"; "flux" is the cheapest)
 POLLINATIONS_MAX_PER_DAY daily cap on Pollinations images (default 60)
 SCENE_LABEL             label text (default "AI-generated illustration")
+WATERMARK_TILE_OPACITY  faint diagonal "IPO BULLETIN" tile layer opacity (default 0.06, 0 disables);
+                        never drawn when the image carries a company logo (see media/branding.py)
 """
 from __future__ import annotations
 
@@ -595,67 +601,96 @@ def _font(size: int):
         return ImageFont.load_default()
 
 
-def add_label(img: "Image.Image", text: str) -> "Image.Image":
+def add_label(img: "Image.Image", text: str, bottom_margin: int = 0) -> "Image.Image":
     """Small, readable pill in the bottom-left corner (visible AI label)."""
     if not text:
         return img
+    from media.branding import LABEL_BG_ALPHA, _draw_pill, label_box
     img = img.convert("RGBA")
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    f = _font(20)
-    try:
-        tw, th = d.textbbox((0, 0), text, font=f)[2:]
-    except Exception:
-        tw, th = (len(text) * 10, 20)
-    pad_x, pad_y, x, y = 14, 8, 20, TARGET_H - 20
-    box = (x, y - th - 2 * pad_y, x + tw + 2 * pad_x, y)
-    d.rounded_rectangle(box, radius=12, fill=(0, 0, 0, 150))
-    d.text((x + pad_x, y - th - pad_y - 2), text, font=f, fill=(255, 255, 255, 235))
+    _draw_pill(layer, label_box(img.size, text, bottom_margin), text, LABEL_BG_ALPHA, (255, 255, 255, 235))
     return Image.alpha_composite(img, layer).convert("RGB")
 
+
+BRAND_CREATOR = "Team IPO Bulletin"
+BRAND_CREDIT = "IPO Bulletin (ipobulletin.com)"
+BRAND_COPYRIGHT = ("(c) IPO Bulletin, ipobulletin.com. "
+                   "Reuse allowed only with credit and a link to the source article.")
+BRAND_WEB_STATEMENT = "https://ipobulletin.com/content-license/"
+AI_SOURCE_TYPE = "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
 
 XMP_TEMPLATE = (
     '<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?>'
     '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
     '<rdf:Description rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" '
     'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/" '
-    'Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia" '
-    'photoshop:Credit="IPO Bulletin (AI-generated illustration)">'
+    'xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/" '
+    '{source_type}'
+    'photoshop:Credit="{credit}" xmpRights:Marked="True" xmpRights:WebStatement="{web}">'
+    '<dc:creator><rdf:Seq><rdf:li>{creator}</rdf:li></rdf:Seq></dc:creator>'
+    '<dc:rights><rdf:Alt><rdf:li xml:lang="x-default">{rights}</rdf:li></rdf:Alt></dc:rights>'
     '<dc:description><rdf:Alt><rdf:li xml:lang="x-default">{desc}</rdf:li></rdf:Alt></dc:description>'
     '</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>'
 )
 
 
-def embed_xmp(jpeg: bytes, description: str) -> bytes:
+def _xml_escape(v: str) -> str:
+    return (v or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def build_xmp(description: str, ai_generated: bool = True) -> str:
+    """XMP packet with IPTC Core/Extension fields: Creator, Credit Line, Copyright Notice, WebStatement."""
+    return XMP_TEMPLATE.format(
+        source_type=f'Iptc4xmpExt:DigitalSourceType="{AI_SOURCE_TYPE}" ' if ai_generated else "",
+        credit=_xml_escape(BRAND_CREDIT), web=_xml_escape(BRAND_WEB_STATEMENT),
+        creator=_xml_escape(BRAND_CREATOR), rights=_xml_escape(BRAND_COPYRIGHT),
+        desc=_xml_escape(description)[:300],
+    )
+
+
+def embed_xmp(jpeg: bytes, description: str, ai_generated: bool = True) -> bytes:
     """Insert an APP1 XMP segment right after SOI. Keeps the file a valid JPEG."""
     if not jpeg.startswith(b"\xff\xd8"):
         return jpeg
-    desc = (description or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
-    payload = b"http://ns.adobe.com/xap/1.0/\x00" + XMP_TEMPLATE.replace("{desc}", desc[:300]).encode("utf-8")
+    payload = b"http://ns.adobe.com/xap/1.0/\x00" + build_xmp(description, ai_generated).encode("utf-8")
     if len(payload) + 2 > 65535:
         return jpeg
     seg = b"\xff\xe1" + (len(payload) + 2).to_bytes(2, "big") + payload
     return jpeg[:2] + seg + jpeg[2:]
 
 
-def finish_image(raw: bytes, label: str, description: str) -> Tuple[bytes, str]:
+def finish_image_with_layout(raw: bytes, label: str, description: str,
+                             logo_bytes: Optional[bytes] = None) -> Tuple[bytes, str, Dict]:
+    """Fit to 16:9, optional official logo inset (top-left), AI label, brand pill/tile, XMP."""
+    from media.branding import add_logo_inset, apply_branding
     img = Image.open(io.BytesIO(raw))
     img = _fit_16x9(img)
     h = dhash(img)
-    img = add_label(img, label)
+    logo_box = None
+    if logo_bytes:
+        img, logo_box = add_logo_inset(img, logo_bytes)
+    img, layout = apply_branding(img, ai_label=label, logo_boxes=[logo_box] if logo_box else [])
+    layout["logo"] = logo_box
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=86, optimize=True, progressive=True)
-    return embed_xmp(buf.getvalue(), description), h
+    return embed_xmp(buf.getvalue(), description), h, layout
+
+
+def finish_image(raw: bytes, label: str, description: str, logo_bytes: Optional[bytes] = None) -> Tuple[bytes, str]:
+    jpeg, h, _ = finish_image_with_layout(raw, label, description, logo_bytes)
+    return jpeg, h
 
 
 # --------------------------------------------------------------------------------------
 # Public entry point
 # --------------------------------------------------------------------------------------
 def generate_scene_image(title: str, category: str = "", slug: str = "", sector_hint: str = "",
-                         out_dir: Optional[Path] = None, generator=None) -> Optional[Dict]:
+                         out_dir: Optional[Path] = None, generator=None, company_name: str = "") -> Optional[Dict]:
     """
-    Returns {"path", "alt", "caption", "prompt", "model", "combo"} or None.
+    Returns {"path", "alt", "caption", "prompt", "model", "combo", "logo"} or None.
     `generator(prompt) -> (bytes|None, model_or_error)` can be injected for tests.
+    `company_name`: when data/logo_sources.json has an official logo with a known licence for it,
+    that logo is added unmodified as a small top-left inset. The name and logo never reach the model.
     """
     if os.getenv("SCENE_IMAGES", "on").lower() in ("off", "0", "false", "no"):
         return None
@@ -676,6 +711,15 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
     out_dir = out_dir or ASSETS_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
     slug = slug or re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60]
+    logo_bytes, logo_entry = None, None
+    if company_name:
+        try:
+            from media.logo_policy import recorded_logo_bytes
+            rec = recorded_logo_bytes(company_name)
+            if rec:
+                logo_bytes, logo_entry = rec
+        except Exception as e:
+            print(f"[SCENE] logo lookup skipped: {e}")
 
     history["provider_seq"] = int(history.get("provider_seq", 0)) + 1   # flips the alternation per post
     provider_idx = 0
@@ -701,7 +745,7 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
         desc = (f"AI-generated illustration: {STORY_LABEL.get(combo['story'], 'market news')} theme"
                 + (f", {combo['sector'].replace('_', ' ')} sector" if combo.get("sector") else "") + ".")
         try:
-            jpeg, h = finish_image(raw, label, desc)
+            jpeg, h = finish_image(raw, label, desc, logo_bytes=logo_bytes)
         except Exception as e:
             print(f"[SCENE] could not process image: {e}")
             return None
@@ -716,8 +760,13 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
             "dhash": h, **{k: combo[k] for k in ("story", "sector", "scene_id", "setting", "shot", "light", "style")},
         })
         _save_history(history)
-        return {"path": str(path), "alt": desc, "caption": f"{label}. Not an actual photograph of the company.",
-                "prompt": prompt, "model": model, "combo": combo}
+        caption = f"{label}. Not an actual photograph of the company."
+        if logo_entry:
+            caption += f" Logo: {logo_entry.get('name')} ({logo_entry.get('license')})."
+        return {"path": str(path), "alt": desc, "caption": caption,
+                "prompt": prompt, "model": model, "combo": combo,
+                "logo": ({"company": logo_entry.get("name"), "source_url": logo_entry.get("source_url"),
+                          "license": logo_entry.get("license")} if logo_entry else None)}
     return None
 
 
