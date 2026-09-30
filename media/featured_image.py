@@ -1318,7 +1318,7 @@ def generate_financial_media_asset(
 
     return payload
 
-def get_or_generate_image(title: str, category: str, slug: str, ticker: str = "", search_hint: str = "", is_ndtv_style: bool = False, force_scene: bool = False) -> Optional[Path]:
+def get_or_generate_image(title: str, category: str, slug: str, ticker: str = "", search_hint: str = "", is_ndtv_style: bool = False, force_scene: bool = False, article_text: str = "") -> Optional[Path]:
     """Seamless drop-in bridge for run_pipeline.py utilizing the new Lead Visual Strategist Asset Engine."""
     # Editorial scene tier (media/scene_image_engine.py): varied, realistic Gemini "Nano Banana"
     # images chosen per story type and sector, with anti-repetition and an AI label.
@@ -1334,7 +1334,7 @@ def get_or_generate_image(title: str, category: str, slug: str, ticker: str = ""
             except Exception:
                 pass
             scene = generate_scene_image(title, category, slug, sector_hint=search_hint, out_dir=ASSETS_DIR,
-                                         company_name=company)
+                                         company_name=company, article_text=article_text)
             if scene and scene.get("path"):
                 print(f"[OK] Scene image ({scene.get('model')}): {scene['combo'].get('scene_id')} / {scene['combo'].get('setting')}")
                 return Path(scene["path"])

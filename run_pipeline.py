@@ -403,7 +403,8 @@ def run():
             print(f"[IMAGE CADENCE] Site Post #{next_post_num}: Using standard Brand Identity Card.")
 
         image_path = get_or_generate_image(
-            title, category, slug, ticker=detected_sym, search_hint=image_query, is_ndtv_style=is_ndtv_style
+            title, category, slug, ticker=detected_sym, search_hint=image_query, is_ndtv_style=is_ndtv_style,
+            article_text=content_html,
         )
         featured_media_id = None
         if image_path:
