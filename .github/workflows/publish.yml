@@ -34,6 +34,25 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Cache spaCy model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/spacy-models
+          key: spacy-model-en_core_web_sm-3.8.0
+
+      - name: Install spaCy model (en_core_web_sm 3.8.0)
+        # Company-name extraction falls back to regex if this fails, so it never blocks publishing.
+        continue-on-error: true
+        run: |
+          WHL=en_core_web_sm-3.8.0-py3-none-any.whl
+          mkdir -p ~/.cache/spacy-models
+          if [ ! -f ~/.cache/spacy-models/$WHL ]; then
+            curl -fsSL --retry 3 -o ~/.cache/spacy-models/$WHL \
+              "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/$WHL"
+          fi
+          pip install --no-deps ~/.cache/spacy-models/$WHL
+          python -c "import spacy; spacy.load('en_core_web_sm'); print('spaCy model OK')"
+
       - name: Run AI Publishing Engine
         env:
           WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
