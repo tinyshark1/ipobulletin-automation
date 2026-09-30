@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3695,
+      "title": "Nifty 50: H1FY27 Performance Review & H2 Outlook Amidst Volatility",
+      "link": "https://ipobulletin.com/market-analysis/nifty-50-h1fy27-performance-review-h2-outlook-amidst-volatility/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-30 06:53:24 PM IST"
+    },
+    {
       "id": 3692,
       "title": "Nityas Gems & Jewellery IPO: Key Details, Market Sentiment & Initial Subscription",
       "link": "https://ipobulletin.com/?p=3692",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/asian-markets-surge-on-tech-rally-semiconductor-momentum-global-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-30 01:06:34 AM IST"
-    },
-    {
-      "id": 3542,
-      "title": "Tata Steel & Key Market Stocks: What Nifty's 6-Month Low Signals",
-      "link": "https://ipobulletin.com/market-analysis/tata-steel-key-market-stocks-what-niftys-6-month-low-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 12:46:17 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-30 06:42:32 PM IST",
+  "last_updated_at": "2026-09-30 06:53:24 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 06:42:32 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 06:53:24 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
