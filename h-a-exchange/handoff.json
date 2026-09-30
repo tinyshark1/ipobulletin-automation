@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3692,
+      "title": "Nityas Gems & Jewellery IPO: Key Details, Market Sentiment & Initial Subscription",
+      "link": "https://ipobulletin.com/?p=3692",
+      "environment": "cloud (github-actions)",
+      "time": "2026-09-30 06:42:32 PM IST"
+    },
+    {
       "id": 3684,
       "title": "Cremica IPO: \u20b92,000 Cr Valuation, Expansion Plans & Key Growth Drivers",
       "link": "https://ipobulletin.com/ipo-news-analysis/cremica-ipo-%e2%82%b92000-cr-valuation-expansion-plans-key-growth-drivers/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/tata-steel-key-market-stocks-what-niftys-6-month-low-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-30 12:46:17 AM IST"
-    },
-    {
-      "id": 3532,
-      "title": "Inox Clean Energy IPO: \u20b910,000 Cr Filing, Valuation Analysis & Motilal Backing",
-      "link": "https://ipobulletin.com/ipo-news-analysis/inox-clean-energy-ipo-%e2%82%b910000-cr-filing-valuation-analysis-motilal-backing/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-29 10:37:21 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-09-30 11:52:57 PM IST",
-  "last_environment": "localhost (pc)",
-  "last_ag_session": "Ran pipeline on localhost (pc) at 2026-09-30 11:31:25 PM IST",
+  "last_updated_at": "2026-09-30 06:42:32 PM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-09-30 06:42:32 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }

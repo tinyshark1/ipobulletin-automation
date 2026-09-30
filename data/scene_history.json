@@ -64,13 +64,26 @@
    "shot": "eye-level candid shot",
    "light": "overcast monsoon light",
    "style": "high-end magazine editorial photograph"
+  },
+  {
+   "date": "2026-09-30T18:42:31",
+   "slug": "nityas-gems-jewellery-ipo-key-details-market-sentiment-initial-subscription",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "17170e9f172e6425",
+   "story": "subscription",
+   "sector": null,
+   "scene_id": "story:subscription:2",
+   "setting": "in Jaipur",
+   "shot": "close-up detail shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style"
   }
  ],
  "spend_usd": {
-  "2026-09": 0.307
+  "2026-09": 0.374
  },
  "calls": {
-  "2026-09": 5
+  "2026-09": 6
  },
- "provider_seq": 1
+ "provider_seq": 2
 }
