@@ -110,9 +110,13 @@ def main(argv=None) -> int:
     if sender is None:
         return finish("not sent: no mail transport (SMTP_USER/SMTP_PASSWORD or BREVO_API_KEY)")
 
+    from mailer import track
+    tracked = track.enabled()
+    campaign = brief.get("campaign") or kind
     messages = []
     for email in recipients:
         s, h, t = mb.render_brief(brief, email, secret)
+        h = track.apply(h, email, campaign, secret) if tracked else h
         messages.append(Message(email, s, h, t, links.list_unsubscribe_headers(email, secret)))
     counts = send_all(messages, sender, label=f"{kind} " + ("live" if live else "preview"))
     summary.update(sent=counts["sent"], failed=counts["failed"], audience="live" if live else "preview")

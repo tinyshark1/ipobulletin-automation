@@ -119,6 +119,20 @@ def test_live_sends_to_active_subscribers(env, monkeypatch):
     assert len(box.sent) == 3 and summary(out)["audience"] == "live"
 
 
+def test_live_brief_links_are_tracked_once_the_plugin_supports_it(env, monkeypatch):
+    from mailer import track
+    out, box = env
+    monkeypatch.setenv("DIGEST_LIVE", "true")
+    monkeypatch.setattr(subscribers, "audience", lambda kind: ["a@example.com"] if kind == "brief" else [])
+    assert runner.main(["--out", str(out), "--send"]) == 0
+    assert "/email/c/?" not in box.sent[0].html                       # plugin not confirmed: plain links
+    track._CACHE["on"] = True
+    assert runner.main(["--out", str(out), "--send"]) == 0
+    html = box.sent[1].html
+    assert "/email/c/?" in html and "/email/o/?" in html and "/email/unsubscribe/?" in html
+    assert "/email/c/?" not in box.sent[1].text and "/email/c/?" not in (out / "morning-brief.html").read_text()
+
+
 def test_live_aborts_when_list_unavailable(env, monkeypatch):
     out, box = env
     monkeypatch.setenv("DIGEST_LIVE", "true")

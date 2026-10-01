@@ -132,9 +132,12 @@ def main(argv=None) -> int:
     sender = get_sender()
     if sender is None:
         return finish("not sent: no mail transport (NEWS_SMTP_PASSWORD, SMTP_USER/SMTP_PASSWORD or BREVO_API_KEY)")
+    from mailer import track
+    tracked = track.enabled()
     messages, stage_of = [], {}
     for e, st in plan:
         s, h, t = wl.render_welcome(contents[st], e, secret)
+        h = track.apply(h, e, contents[st]["campaign"], secret) if tracked else h
         m = Message(e, s, h, t, links.list_unsubscribe_headers(e, secret))
         stage_of[id(m)] = st
         messages.append(m)
