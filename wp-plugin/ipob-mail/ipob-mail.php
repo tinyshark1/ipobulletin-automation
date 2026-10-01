@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: IPO Bulletin Mail
- * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup), "Follow this IPO" (double opt-in), bounce suppression and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
- * Version: 1.3.0
+ * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup), "Follow this IPO" (double opt-in), welcome-series state, bounce suppression and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
+ * Version: 1.4.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IPOB_MAIL_VERSION       = '1.3.0';
+const IPOB_MAIL_VERSION       = '1.4.0';
 const IPOB_MAIL_ALERT_PREFIX  = '[IPO Bulletin Alert]';
 const IPOB_MAIL_OPT_SUPPRESS  = 'ipob_mail_suppressed';
 const IPOB_MAIL_OPT_BLOCKED   = 'ipob_mail_blocked_alerts';
@@ -281,6 +281,7 @@ function ipob_mail_mask( $email ) {
 }
 
 require_once __DIR__ . '/includes/follow.php';
+require_once __DIR__ . '/includes/welcome.php';
 
 // ---- /email/unsubscribe/ and /email/preferences/ ----------------------------------------------------------
 add_action( 'parse_request', function ( $wp ) {

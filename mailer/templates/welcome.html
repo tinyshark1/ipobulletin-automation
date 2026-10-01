@@ -1,0 +1,31 @@
+{% extends "_layout.html" %}
+{% block body %}
+<tr><td class="ipob-px" style="padding:4px 32px 4px;">
+<h1 class="ipob-tx" style="margin:0 0 8px;font:700 22px/1.3 {{ font }};color:#0f172a;">{{ subject }}</h1>
+{% if stage == 0 %}
+<p class="ipob-tx" style="margin:0 0 4px;font:16px/1.6 {{ font }};color:#334155;">Thanks for subscribing. Here is what you'll get, and how to change it any time.</p>
+{% elif stage == 2 %}
+<p class="ipob-tx" style="margin:0 0 4px;font:16px/1.6 {{ font }};color:#334155;">Two things on the site that save time, and three short explainers our readers find most useful.</p>
+{% else %}
+<p class="ipob-tx" style="margin:0 0 4px;font:16px/1.6 {{ font }};color:#334155;">Only interested in a few IPOs? You can hear about just those.</p>
+{% endif %}
+</td></tr>
+{% for it in items %}
+<tr><td class="ipob-px" style="padding:12px 32px 4px;">
+<h2 class="ipob-tx" style="margin:0 0 4px;font:700 17px/1.35 {{ font }};color:#0f172a;">{% if it.url %}<a href="{{ it.url }}" class="ipob-tx" style="color:#0f172a;text-decoration:none;">{{ it.title }}</a>{% else %}{{ it.title }}{% endif %}</h2>
+<p class="ipob-tx" style="margin:0;font:15px/1.6 {{ font }};color:#334155;">{{ it.summary }}</p>
+</td></tr>
+{% endfor %}
+{% if guides %}
+<tr><td class="ipob-px" style="padding:20px 32px 4px;">
+<p class="ipob-mu" style="margin:0 0 4px;font:600 13px/1.4 {{ font }};color:#475569;text-transform:uppercase;letter-spacing:.04em;">Worth a read</p>
+{% for g in guides %}
+<p style="margin:10px 0 0;font:15px/1.5 {{ font }};"><a href="{{ g.url }}" class="ipob-ln" style="color:#0369a1;font-weight:600;text-decoration:none;">{{ g.title }} &rarr;</a><br><span class="ipob-mu" style="color:#475569;">{{ g.summary }}</span></p>
+{% endfor %}
+</td></tr>
+{% endif %}
+<tr><td class="ipob-px" style="padding:20px 32px 24px;">
+<a href="{{ cta.url }}" class="ipob-btn" style="display:inline-block;padding:11px 20px;border-radius:6px;background:#0369a1;color:#ffffff;font:600 15px/1 {{ font }};text-decoration:none;">{{ cta.label }}</a>
+<p class="ipob-mu" style="margin:16px 0 0;font:13px/1.5 {{ font }};color:#475569;">This is {% if stage == 0 %}the first{% elif stage == 2 %}the second{% else %}the last{% endif %} of three short welcome emails. <a href="{{ preferences_url }}" class="ipob-ln" style="color:#0369a1;">Change what you receive</a>.</p>
+</td></tr>
+{% endblock %}

@@ -91,6 +91,10 @@ then `p=quarantine`, and only later `p=reject`. A separate mailbox such as `dmar
   link to the privacy policy. Followers get only their IPOs' alerts (opens / allotment / listing), within the same
   3-a-day cap; follows and the Mainboard / SME choice for general IPO alerts are on the preferences page.
   Spam guards: honeypot field, 10 requests per IP per hour, one confirmation email per address and IPO per hour.
+* Welcome series (`welcome.yml`, ipob-mail 1.4.0): day 0 (what to expect, preferences), day 2 (IPO pages, ticker
+  previews, explainers on allotment / unofficial GMP / SME vs Mainboard), day 5 (follow an IPO, Sunday roundup).
+  Same template, footer and unsubscribe as the brief, sent from news@. Subscribers get it only when
+  `DIGEST_LIVE=true`; the first live run records existing subscribers so only new sign-ups get the series.
 * Bounces: `.github/workflows/bounces.yml` runs daily at 06:47 IST (before the Morning Brief). It reads bounce
   reports from the news@ and alerts@ mailboxes over IMAP (`imap.ionos.com:993`, same passwords as SMTP) and sends
   only SHA-256 hashes to ipob-mail (1.2.1+, `POST /wp-json/ipob/v1/mail-bounces`). A hard bounce (5.x.x, or IONOS

@@ -1,0 +1,125 @@
+"""Welcome series: stage windows, content, rollout (preview only until DIGEST_LIVE) and the first-run seed."""
+import datetime as _dt
+import json
+
+import pytest
+
+import brief_fixture as fx
+from mailer import links, send, subscribers
+from mailer import welcome as wl
+from tools import welcome_series as runner
+
+SECRET = "unit-secret"
+D = _dt.date(2026, 10, 10)
+
+
+def test_due_stage_windows_and_skips():
+    first = lambda days: (D - _dt.timedelta(days=days)).isoformat()   # noqa: E731
+    assert wl.due_stage(first(0), [], D) == 0 and wl.due_stage(first(1), [], D) == 0
+    assert wl.due_stage(first(0), [0], D) is None
+    assert wl.due_stage(first(3), [0], D) == 2
+    assert wl.due_stage(first(3), [], D) == 2                       # day 0 missed: skipped, never sent late
+    assert wl.due_stage(first(6), [0], D) == 5 and wl.due_stage(first(6), [0, 2, 5], D) is None
+    assert wl.due_stage(first(12), [], D) is None and wl.due_stage("", [], D) is None
+
+
+def test_content_and_rendering(monkeypatch):
+    monkeypatch.setattr(wl.settings, "SITE_URL", fx.SITE)
+    fetch = fx.make_fetch()
+    c0, c2, c5 = (wl.content(s, fetch) for s in wl.STAGES)
+    s, h, t = wl.render_welcome(c0, "new@example.com", SECRET, fx.SITE)
+    assert s == "Welcome to IPO Bulletin: here's what to expect"
+    assert "Morning Brief, every day at about 07:30 IST" in h and "/email/preferences/?e=" in h and ">Unsubscribe</a>" in h
+    assert "first of three short welcome emails" in t
+    _, h2, _ = wl.render_welcome(c2, "new@example.com", SECRET, fx.SITE)
+    urls = [g["url"].split("?")[0] for g in c2["guides"]]
+    assert len(urls) == 3 and len(set(urls)) == 3                    # no explainer twice
+    assert "Hover or tap the ticker" in h2 and "utm_campaign=welcome-day2" in h2 and "Worth a read" in h2
+    _, h5, _ = wl.render_welcome(c5, "new@example.com", SECRET, fx.SITE)
+    assert "Follow an IPO" in h5 and "/ipo/?status=open" in h5 and "Sunday roundup" in h5
+    assert all(len(x.encode()) < 100_000 for x in (h, h2, h5))
+    assert "unofficial" in c2["guides"][1]["summary"] and "SME vs Mainboard" in json.dumps(c2)
+
+
+class WP:
+    def __init__(self, seeded=True, rows=None):
+        self.state = {"seeded": seeded, "rows": rows or {}}
+        self.writes = []
+
+    def __call__(self, path, payload=None):
+        if payload is None:
+            return self.state
+        self.writes.append(payload)
+        return {"ok": True}
+
+
+@pytest.fixture
+def env(monkeypatch, tmp_path):
+    monkeypatch.setattr(wl, "guides", lambda fetch=None, campaign="": [{"title": "G", "summary": "s", "url": "https://x/g"}])
+    for k in ("DIGEST_LIVE", "DIGEST_PREVIEW_TO", "SMTP_USER", "SMTP_PASSWORD", "BREVO_API_KEY", "MAIL_TRANSPORT", "EMAIL_MODE"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("MAIL_LINK_SECRET", SECRET)
+    box = send.OutboxSender()
+    monkeypatch.setattr(runner, "get_sender", lambda: box)
+    monkeypatch.setattr(send.time, "sleep", lambda s: None)
+    return tmp_path, box
+
+
+def summary(out):
+    return json.loads((out / "summary.json").read_text())
+
+
+def test_preview_mode_never_mails_subscribers(env, monkeypatch):
+    out, box = env
+    monkeypatch.setattr(subscribers, "active_subscribers", lambda: pytest.fail("subscriber list read in preview"))
+    assert runner.main(["--out", str(out), "--send", "--now", "2026-10-10T08:53"]) == 0
+    assert box.sent == [] and "preview mode" in summary(out)["status"]
+    assert (out / "welcome-day0.html").exists() and (out / "welcome-day5.txt").exists()
+    monkeypatch.setenv("DIGEST_PREVIEW_TO", "owner@example.com")
+    assert runner.main(["--out", str(out), "--preview-send"]) == 0
+    assert [m.to for m in box.sent] == ["owner@example.com"] * 3
+
+
+def test_first_live_run_seeds_existing_subscribers_without_mail(env, monkeypatch):
+    out, box = env
+    monkeypatch.setenv("DIGEST_LIVE", "true")
+    wp = WP(seeded=False)
+    monkeypatch.setattr(runner, "_wp", wp)
+    monkeypatch.setattr(subscribers, "active_subscribers", lambda: ["a@example.com", "b@example.com"])
+    assert runner.main(["--out", str(out), "--send", "--now", "2026-10-10T08:53"]) == 0
+    assert box.sent == [] and wp.writes == [{"seed": sorted(links.email_hash(e) for e in ("a@example.com", "b@example.com"))}]
+
+
+def test_live_sends_due_stage_once_and_records_it(env, monkeypatch, capsys):
+    out, box = env
+    monkeypatch.setenv("DIGEST_LIVE", "true")
+    h = links.email_hash
+    old, mid, late = "old@example.com", "mid@example.com", "late@example.com"
+    wp = WP(rows={h(old): {"first": "", "sent": [0, 2, 5]},
+                  h(mid): {"first": "2026-10-07", "sent": [0]},
+                  h(late): {"first": "2026-10-04", "sent": [0, 2]}})
+    monkeypatch.setattr(runner, "_wp", wp)
+    monkeypatch.setattr(subscribers, "active_subscribers", lambda: [old, mid, late, "new@example.com"])
+    assert runner.main(["--out", str(out), "--send", "--now", "2026-10-10T08:53"]) == 0
+    by = {m.to: m.subject for m in box.sent}
+    assert by == {"new@example.com": wl.SUBJECTS[0], mid: wl.SUBJECTS[2], late: wl.SUBJECTS[5]}
+    assert wp.writes[0] == {"first": {h("new@example.com"): "2026-10-10"}}
+    assert wp.writes[1] == {"sent": {h("new@example.com"): [0], h(mid): [2], h(late): [5]}}
+    s = summary(out)
+    assert s["sent"] == 3 and s["due"] == {"day0": 1, "day2": 1, "day5": 1} and s["new_subscribers"] == 1
+    assert "@example.com" not in capsys.readouterr().out
+
+
+def test_live_stops_without_state(env, monkeypatch):
+    out, box = env
+    monkeypatch.setenv("DIGEST_LIVE", "true")
+
+    def boom(path, payload=None):
+        raise OSError("404")
+    monkeypatch.setattr(runner, "_wp", boom)
+    assert runner.main(["--out", str(out), "--send"]) == 1 and box.sent == []
+
+
+def test_workflow_is_pinned_and_daytime_only():
+    wf = (runner.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "welcome.yml").read_text()
+    assert "ubuntu-24.04" in wf and "'23 3,7,11,15 * * *'" in wf and "DIGEST_LIVE" in wf

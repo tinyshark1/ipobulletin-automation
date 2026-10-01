@@ -289,5 +289,29 @@ prefs = json.loads(req("/wp-json/ipob/v1/mail-prefs", auth=True)[2])["prefs"].ge
 check(links.email_hash(FAN) not in supp and not any(prefs.get(k) for k in ("brief", "alerts", "weekly"))
       and follows_api()[1].get("count") == 1, "following after unsubscribing: follow alerts only, other emails stay off")
 
+# ---- welcome series state (1.4.0) -------------------------------------------------------------------------------
+from tools import welcome_series  # noqa: E402
+
+h1, h2, h3 = (links.email_hash(f"w{i}@example.com") for i in (1, 2, 3))
+
+
+def welcome_post(body, auth=True):
+    return req("/wp-json/ipob/v1/mail-welcome", data=json.dumps(body).encode(), auth=auth, method="POST", ctype="application/json")
+
+
+check(welcome_post({"seed": [h1]}, auth=False)[0] == 401 and welcome_post({"seed": [h1]}, auth=READER_AUTH)[0] == 403,
+      "mail-welcome writes need the pipeline's application password")
+st = welcome_series.read_state()
+check(st == {"seeded": False, "rows": {}}, "welcome state starts unseeded")
+welcome_series.write_state({"seed": [h1, "junk"]})
+welcome_series.write_state({"seed": [h2]})                       # a second seed is ignored
+welcome_series.write_state({"first": {h3: "2026-10-01", h1: "2026-10-01"}})
+welcome_series.write_state({"sent": {h3: [0, 7], h2: [0]}})
+st = welcome_series.read_state()
+check(st["seeded"] and set(st["rows"]) == {h1, h3}, "seed once; existing subscribers are not re-dated")
+check(st["rows"][h1]["sent"] == [0, 2, 5] and st["rows"][h3] == {"first": "2026-10-01", "sent": [0]},
+      "seeded rows count as done; only valid stages are recorded")
+check("w1@example.com" not in json.dumps(st), "welcome state holds hashes only")
+
 print(f"\n{len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)
