@@ -1,0 +1,9 @@
+{
+  "name": "ipob/hubs-test-env",
+  "description": "WordPress core + WP-CLI for the ipob-hubs integration test (tests/wp/setup_wp.sh).",
+  "require": {
+    "johnpbloch/wordpress-core": "^6.6",
+    "wp-cli/wp-cli-bundle": "^2.11"
+  },
+  "config": { "allow-plugins": true, "vendor-dir": "vendor" }
+}

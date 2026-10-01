@@ -1,0 +1,48 @@
+/* IPO Bulletin hubs. Uses currentColor and translucent tints so it works on light and dark themes. */
+.ipob-hub-main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+.ipob-hub { line-height: 1.6; }
+.ipob-hub-crumbs { font-size: .85rem; opacity: .75; margin-bottom: 12px; }
+.ipob-hub-crumbs a { color: inherit; }
+.ipob-hub-header h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; }
+.ipob-hub-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.ipob-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600;
+  background: rgba(148,163,184,.18); border: 1px solid rgba(148,163,184,.35); }
+.ipob-status-open { background: rgba(16,185,129,.15); border-color: rgba(16,185,129,.45); }
+.ipob-status-listed, .ipob-status-allotted { background: rgba(59,130,246,.14); border-color: rgba(59,130,246,.4); }
+.ipob-status-withdrawn { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.4); }
+.ipob-hub-intro { font-size: 1.05rem; margin: 0 0 16px; }
+.ipob-hub-dates { list-style: none; margin: 16px 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 0; }
+.ipob-hub-dates li { flex: 1 1 120px; padding: 10px 12px; border-top: 3px solid rgba(148,163,184,.4); }
+.ipob-hub-dates li.is-past { border-top-color: rgba(16,185,129,.8); }
+.ipob-hub-date-label { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; opacity: .7; }
+.ipob-hub-dates time { font-weight: 600; }
+.ipob-hub-stocklink { margin: 20px 0; padding: 14px 16px; border-radius: 8px; font-weight: 600;
+  background: rgba(59,130,246,.10); border: 1px solid rgba(59,130,246,.35); }
+.ipob-hub-block { margin: 28px 0; padding: 16px 18px; border-radius: 10px; border: 1px solid rgba(148,163,184,.3); }
+.ipob-hub-block h2, .ipob-hub-posts h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.ipob-hub-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }
+.ipob-hub-facts dt { opacity: .75; }
+.ipob-hub-facts dd { margin: 0; font-weight: 600; }
+.ipob-hub-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.ipob-hub-table th, .ipob-hub-table td { padding: 8px 10px; border-bottom: 1px solid rgba(148,163,184,.25); text-align: right; }
+.ipob-hub-table th:first-child, .ipob-hub-table td:first-child { text-align: left; }
+.ipob-hub-note { font-size: .85rem; opacity: .85; margin: 0 0 10px; }
+.ipob-hub-asof { font-size: .78rem; opacity: .7; margin: 10px 0 0; }
+.ipob-hub-posts { margin-top: 32px; }
+.ipob-hub-posts-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ipob-hub-toggle { font: inherit; font-size: .85rem; padding: 4px 12px; border-radius: 6px; cursor: pointer;
+  background: transparent; color: inherit; border: 1px solid rgba(148,163,184,.5); }
+.ipob-hub-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.ipob-hub-timeline { list-style: none; margin: 8px 0 0; padding: 0 0 0 18px; border-left: 2px solid rgba(148,163,184,.35); }
+.ipob-hub-timeline li { position: relative; padding: 8px 0 8px 6px; }
+.ipob-hub-timeline li::before { content: ""; position: absolute; left: -25px; top: 16px; width: 10px; height: 10px;
+  border-radius: 50%; background: rgba(59,130,246,.9); }
+.ipob-hub-timeline time { display: block; font-size: .78rem; opacity: .7; }
+.ipob-hub-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 12px 0 20px; }
+.ipob-hub-filters label { display: flex; flex-direction: column; font-size: .8rem; gap: 4px; }
+.ipob-hub-filters select, .ipob-hub-filters input, .ipob-hub-filters button { font: inherit; padding: 6px 8px; }
+.ipob-hub-list { list-style: none; margin: 0; padding: 0; }
+.ipob-hub-list li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(148,163,184,.25); }
+.ipob-hub-list li a { font-weight: 600; margin-right: auto; }
+.ipob-hub-count, .ipob-hub-list time { font-size: .8rem; opacity: .7; }
+@media (max-width: 600px) { .ipob-hub-facts { grid-template-columns: 1fr; } .ipob-hub-facts dd { margin-bottom: 8px; } }

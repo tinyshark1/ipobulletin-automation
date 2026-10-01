@@ -32,3 +32,10 @@ logs/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# ipob-hubs local test environment
+tests/wp/vendor/
+tests/wp/.wp/
+tests/wp/composer.lock
+data/entity_review.jsonl
+data/entity_backfill_log.jsonl
