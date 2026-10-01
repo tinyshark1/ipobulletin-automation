@@ -177,7 +177,8 @@ def _msg(to="r@example.com"):
 def test_mime_has_both_parts_and_one_click_headers():
     m = email.message_from_bytes(send.build_mime(_msg()).as_bytes())
     assert m["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
-    assert m["From"] == "IPO Bulletin <alerts@ipobulletin.com>"
+    assert m["From"] == "IPO Bulletin <news@ipobulletin.com>"
+    assert m["Reply-To"] == "contact@ipobulletin.com"
     assert {p.get_content_type() for p in m.walk()} >= {"text/plain", "text/html"}
 
 
@@ -198,7 +199,7 @@ def test_failures_logged_by_type_without_addresses(capsys):
 
 
 def test_transport_selection(monkeypatch):
-    for k in ("SMTP_USER", "SMTP_PASSWORD", "BREVO_API_KEY", "MAIL_TRANSPORT"):
+    for k in ("SMTP_USER", "SMTP_PASSWORD", "NEWS_SMTP_PASSWORD", "BREVO_API_KEY", "MAIL_TRANSPORT"):
         monkeypatch.delenv(k, raising=False)
     assert send.get_sender() is None
     monkeypatch.setenv("SMTP_USER", "u")
@@ -216,4 +217,81 @@ def test_brevo_payload_carries_headers_and_text(monkeypatch):
     monkeypatch.setenv("BREVO_API_KEY", "k")
     p = send.BrevoSender().payload(_msg())
     assert p["headers"]["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
-    assert p["textContent"] and p["htmlContent"] and p["sender"]["email"] == "alerts@ipobulletin.com"
+    assert p["textContent"] and p["htmlContent"] and p["sender"]["email"] == "news@ipobulletin.com"
+
+
+# ---- sender: news@ with alerts@ fallback -------------------------------------------------------------------
+class FakeSMTP:
+    accept = {}
+    sent = []
+
+    def __init__(self, *a, **k):
+        pass
+
+    def starttls(self, **k):
+        pass
+
+    def login(self, user, password):
+        if FakeSMTP.accept.get(user) != password:
+            import smtplib
+            raise smtplib.SMTPAuthenticationError(535, b"auth failed")
+        self.user = user
+
+    def send_message(self, m):
+        FakeSMTP.sent.append(m["From"])
+
+    def quit(self):
+        pass
+
+
+@pytest.fixture
+def fake_smtp(monkeypatch):
+    for k in ("SMTP_USER", "SMTP_PASSWORD", "NEWS_SMTP_PASSWORD", "NEWS_SMTP_USER", "BREVO_API_KEY", "MAIL_TRANSPORT"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(send.smtplib, "SMTP", FakeSMTP)
+    FakeSMTP.sent = []
+    return FakeSMTP
+
+
+def test_sender_defaults():
+    assert settings.FROM_NAME == "IPO Bulletin" and settings.FROM_ADDRESS == "news@ipobulletin.com"
+    assert settings.REPLY_TO == "contact@ipobulletin.com"
+
+
+def test_news_mailbox_is_primary(fake_smtp, monkeypatch, capsys):
+    monkeypatch.setenv("NEWS_SMTP_PASSWORD", "n-secret")
+    monkeypatch.setenv("SMTP_USER", "alerts@ipobulletin.com")
+    monkeypatch.setenv("SMTP_PASSWORD", "a-secret")
+    fake_smtp.accept = {"news@ipobulletin.com": "n-secret", "alerts@ipobulletin.com": "a-secret"}
+    res = send.send_all([_msg()], send.get_sender(), throttle=0)
+    assert res["sent"] == 1 and fake_smtp.sent == ["IPO Bulletin <news@ipobulletin.com>"]
+    out = capsys.readouterr().out
+    assert "WARNING" not in out and "secret" not in out
+
+
+def test_falls_back_to_alerts_when_news_secret_missing(fake_smtp, monkeypatch, capsys):
+    monkeypatch.setenv("SMTP_USER", "alerts@ipobulletin.com")
+    monkeypatch.setenv("SMTP_PASSWORD", "a-secret")
+    fake_smtp.accept = {"alerts@ipobulletin.com": "a-secret"}
+    res = send.send_all([_msg()], send.get_sender(), throttle=0)
+    assert res["sent"] == 1 and fake_smtp.sent == ["IPO Bulletin <alerts@ipobulletin.com>"]
+    out = capsys.readouterr().out
+    assert "NEWS_SMTP_PASSWORD not set" in out and "a-secret" not in out
+
+
+def test_falls_back_to_alerts_when_news_login_fails(fake_smtp, monkeypatch, capsys):
+    monkeypatch.setenv("NEWS_SMTP_PASSWORD", "wrong")
+    monkeypatch.setenv("SMTP_USER", "alerts@ipobulletin.com")
+    monkeypatch.setenv("SMTP_PASSWORD", "a-secret")
+    fake_smtp.accept = {"news@ipobulletin.com": "right", "alerts@ipobulletin.com": "a-secret"}
+    res = send.send_all([_msg(), _msg("b@example.com")], send.get_sender(), throttle=0)
+    assert res["sent"] == 2 and set(fake_smtp.sent) == {"IPO Bulletin <alerts@ipobulletin.com>"}
+    out = capsys.readouterr().out
+    assert "login for the primary sender failed" in out and "wrong" not in out and "a-secret" not in out
+
+
+def test_all_logins_fail_sends_nothing(fake_smtp, monkeypatch, capsys):
+    monkeypatch.setenv("NEWS_SMTP_PASSWORD", "wrong")
+    fake_smtp.accept = {}
+    res = send.send_all([_msg()], send.get_sender(), throttle=0)
+    assert res["sent"] == 0 and res["failed"] == 1 and "SMTPAuthenticationError" in capsys.readouterr().out

@@ -1,7 +1,9 @@
 """
 Sending. Transports:
-  * SMTP (IONOS, current): SMTP_HOST (default smtp.ionos.com), SMTP_PORT (587, STARTTLS; 465 = SSL),
-    SMTP_USER, SMTP_PASSWORD.
+  * SMTP (IONOS): SMTP_HOST (default smtp.ionos.com), SMTP_PORT (587, STARTTLS; 465 = SSL).
+    Primary login: the From mailbox (EMAIL_FROM, default news@ipobulletin.com) with NEWS_SMTP_PASSWORD.
+    Fallback: SMTP_USER / SMTP_PASSWORD (the older alerts@ mailbox), used when NEWS_SMTP_PASSWORD is missing
+    or its login fails; the From address then switches to that mailbox (IONOS only sends as the login).
   * Brevo transactional API (free tier 300/day): BREVO_API_KEY.
 MAIL_TRANSPORT = auto (Brevo if BREVO_API_KEY is set, else SMTP if SMTP_USER/SMTP_PASSWORD are set) | smtp | brevo.
 
@@ -30,14 +32,15 @@ class Message:
     headers: dict = field(default_factory=dict)
 
 
-def build_mime(msg: Message) -> EmailMessage:
+def build_mime(msg: Message, from_address: str = None) -> EmailMessage:
+    from_address = from_address or settings.FROM_ADDRESS
     m = EmailMessage()
-    m["From"] = formataddr((settings.FROM_NAME, settings.FROM_ADDRESS))
+    m["From"] = formataddr((settings.FROM_NAME, from_address))
     m["To"] = msg.to
     m["Subject"] = msg.subject
     m["Reply-To"] = settings.REPLY_TO
     m["Date"] = formatdate(localtime=False)
-    m["Message-ID"] = make_msgid(domain=settings.FROM_ADDRESS.split("@")[-1])
+    m["Message-ID"] = make_msgid(domain=from_address.split("@")[-1])
     for k, v in msg.headers.items():
         m[k] = v
     m.set_content(msg.text, cte="quoted-printable")
@@ -51,27 +54,60 @@ class SmtpSender:
     def __init__(self):
         self.host = (os.getenv("SMTP_HOST") or "smtp.ionos.com")
         self.port = int((os.getenv("SMTP_PORT") or "587"))
-        self._user = (os.getenv("SMTP_USER") or "")
-        self._password = (os.getenv("SMTP_PASSWORD") or "")
+        self._logins = self.logins()
+        self.from_address = self._logins[0][0] if self._logins else settings.FROM_ADDRESS
         self._conn = None
 
     @staticmethod
-    def configured() -> bool:
-        return bool(os.getenv("SMTP_USER") and os.getenv("SMTP_PASSWORD"))
+    def logins() -> list:
+        """[(user, password)] in order of preference: news@ (NEWS_SMTP_PASSWORD), then the alerts@ fallback."""
+        out = []
+        if os.getenv("NEWS_SMTP_PASSWORD"):
+            out.append((os.getenv("NEWS_SMTP_USER") or settings.FROM_ADDRESS, os.getenv("NEWS_SMTP_PASSWORD")))
+        if os.getenv("SMTP_USER") and os.getenv("SMTP_PASSWORD"):
+            out.append((os.getenv("SMTP_USER"), os.getenv("SMTP_PASSWORD")))
+        return out
 
-    def open(self):
+    @staticmethod
+    def configured() -> bool:
+        return bool(SmtpSender.logins())
+
+    def _connect(self):
         ctx = ssl.create_default_context()
         if self.port == 465:
-            self._conn = smtplib.SMTP_SSL(self.host, self.port, timeout=30, context=ctx)
-        else:
-            self._conn = smtplib.SMTP(self.host, self.port, timeout=30)
-            self._conn.starttls(context=ctx)
-        self._conn.login(self._user, self._password)
+            return smtplib.SMTP_SSL(self.host, self.port, timeout=30, context=ctx)
+        conn = smtplib.SMTP(self.host, self.port, timeout=30)
+        conn.starttls(context=ctx)
+        return conn
+
+    def open(self):
+        if not os.getenv("NEWS_SMTP_PASSWORD"):
+            print("[MAIL] WARNING: NEWS_SMTP_PASSWORD not set; sending from the fallback mailbox")
+        last = None
+        for i, (user, password) in enumerate(self._logins):
+            conn = self._connect()
+            try:
+                conn.login(user, password)
+            except smtplib.SMTPAuthenticationError as e:
+                last = e
+                try:
+                    conn.quit()
+                except Exception:
+                    pass
+                if i + 1 < len(self._logins):
+                    print("[MAIL] WARNING: SMTP login for the primary sender failed; trying the fallback mailbox")
+                continue
+            self._conn = conn
+            self.from_address = user if "@" in user else settings.FROM_ADDRESS
+            if i:
+                print(f"[MAIL] WARNING: using fallback sender {self.from_address}")
+            return
+        raise last or RuntimeError("no SMTP credentials")
 
     def send(self, msg: Message):
         if self._conn is None:
             self.open()
-        self._conn.send_message(build_mime(msg))
+        self._conn.send_message(build_mime(msg, self.from_address))
 
     def close(self):
         if self._conn is not None:
