@@ -193,15 +193,47 @@
    "product_hint": "new cars rolling off a bright assembly line",
    "hint_source": "keyword",
    "hint_sector": "automobile"
+  },
+  {
+   "date": "2026-10-01T05:25:41",
+   "slug": "rkfashion-ipo-price-band-gmp-trends-allotment-outlook",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "606959e7791ee4f8",
+   "story": "allotment",
+   "sector": "retail",
+   "scene_id": "product",
+   "setting": "in Jaipur",
+   "shot": "high-angle overhead shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "folded shirts and garments on a boutique display table",
+   "hint_source": "keyword",
+   "hint_sector": "apparel"
+  },
+  {
+   "date": "2026-10-01T05:26:55",
+   "slug": "acme-india-industries-post-ipo-trading-dynamics-valuation-benchmarks",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "3000003103213009",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product",
+   "setting": "in Lucknow",
+   "shot": "medium shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "new cars rolling off a bright assembly line",
+   "hint_source": "keyword",
+   "hint_sector": "automobile"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 0.212
+  "2026-10": 0.29
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 4
+  "2026-10": 6
  },
- "provider_seq": 10
+ "provider_seq": 12
 }
