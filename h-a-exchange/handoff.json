@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4518,
+      "title": "Fintech IPOs: India's \u20b930,000 Cr Pipeline Faces Listing Volatility",
+      "link": "https://ipobulletin.com/ipo-news-analysis/fintech-ipos-indias-%e2%82%b930000-cr-pipeline-faces-listing-volatility/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 12:33:18 PM IST"
+    },
+    {
       "id": 4514,
       "title": "SRIT India IPO Allotment: 36% Listing Gain Expected, What's Next?",
       "link": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-allotment-36-listing-gain-expected-whats-next/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/paramount-syntex-ipo-sme-debut-valuation-outlook-early-subscription-trends/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-01 04:27:12 AM IST"
-    },
-    {
-      "id": 3758,
-      "title": "Robinhood: 24/7 Weekend Trading Reshapes US Stock Access & Investor Habits",
-      "link": "https://ipobulletin.com/market-analysis/robinhood-24-7-weekend-trading-reshapes-us-stock-access-investor-habits/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 03:27:07 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 11:27:11 AM IST",
+  "last_updated_at": "2026-10-01 12:33:18 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 11:27:11 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 12:33:18 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }

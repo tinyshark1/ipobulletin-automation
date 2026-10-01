@@ -321,15 +321,31 @@
    "product_hint": null,
    "hint_source": "none",
    "hint_sector": null
+  },
+  {
+   "date": "2026-10-01T12:32:32",
+   "slug": "fintech-ipos-indias-30000-cr-pipeline-faces-listing-volatility",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "db4f51d3d7cd5e5b",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "product",
+   "setting": "in Bengaluru",
+   "shot": "wide establishing shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a phone making a UPI payment at a shop counter",
+   "hint_source": "keyword",
+   "hint_sector": "fintech_payments"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 0.608
+  "2026-10": 0.675
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 12
+  "2026-10": 13
  },
- "provider_seq": 18
+ "provider_seq": 19
 }
