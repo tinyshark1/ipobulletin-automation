@@ -1,6 +1,7 @@
 """Email settings, all from the environment (GitHub secrets / variables). Nothing here is ever printed."""
 import base64
 import os
+from email.utils import parseaddr
 
 EMAIL_MODES = ("off", "digest", "instant")
 DEFAULT_EMAIL_MODE = "digest"
@@ -8,9 +9,13 @@ DEFAULT_EMAIL_MODE = "digest"
 SITE_URL = (os.getenv("WORDPRESS_URL") or "https://ipobulletin.com").rstrip("/")
 LOGO_URL = (os.getenv("MAIL_LOGO_URL") or "https://ipobulletin.com/wp-content/uploads/2024/09/cropped-ipobulletin-logo.png")
 
-FROM_ADDRESS = (os.getenv("MAIL_FROM") or "alerts@ipobulletin.com")
-FROM_NAME = (os.getenv("MAIL_FROM_NAME") or "IPO Bulletin")
-REPLY_TO = (os.getenv("MAIL_REPLY_TO") or "grievance@ipobulletin.com")
+# Sender: the news@ IONOS mailbox (SMTP login = the From address, as IONOS requires).
+DEFAULT_EMAIL_FROM = "IPO Bulletin <news@ipobulletin.com>"
+FROM_NAME, FROM_ADDRESS = parseaddr(os.getenv("EMAIL_FROM") or DEFAULT_EMAIL_FROM)
+if "@" not in FROM_ADDRESS:
+    FROM_NAME, FROM_ADDRESS = parseaddr(DEFAULT_EMAIL_FROM)
+FROM_NAME = FROM_NAME or "IPO Bulletin"
+REPLY_TO = os.getenv("EMAIL_REPLY_TO") or "contact@ipobulletin.com"
 # Optional mailto: fallback in List-Unsubscribe; only set it once that mailbox exists and is read.
 UNSUBSCRIBE_MAILTO = os.getenv("MAIL_UNSUBSCRIBE_MAILTO") or ""
 

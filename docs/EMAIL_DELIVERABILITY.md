@@ -3,14 +3,32 @@
 ## What sends mail from @ipobulletin.com
 | Sender | Path | From | When |
 |---|---|---|---|
-| Publishing pipeline (`mailer/`) | **IONOS SMTP** `smtp.ionos.com:587` (STARTTLS), logged in as `SMTP_USER` | `IPO Bulletin <alerts@ipobulletin.com>`, Reply-To `grievance@ipobulletin.com` | Morning Brief (daily) and, only if `EMAIL_MODE=instant`, per-post alerts |
-| Pipeline, later | **Brevo API** (`BREVO_API_KEY`, free tier 300/day) | same From | once the owner switches (`MAIL_TRANSPORT=brevo` or just setting the key) |
+| Publishing pipeline (`mailer/`) | **IONOS SMTP** `smtp.ionos.com:587` (STARTTLS), logged in as `news@ipobulletin.com` with `NEWS_SMTP_PASSWORD` | `IPO Bulletin <news@ipobulletin.com>`, Reply-To `contact@ipobulletin.com` | Morning Brief (daily), and per-post alerts only if `EMAIL_MODE=instant` |
+| Pipeline, fallback | same IONOS host, logged in as `SMTP_USER` / `SMTP_PASSWORD` (the older `alerts@ipobulletin.com` mailbox) | `IPO Bulletin <alerts@ipobulletin.com>` | only when `NEWS_SMTP_PASSWORD` is missing or its login fails; the run logs a warning (never the password) |
+| Pipeline, later | **Brevo API** (`BREVO_API_KEY`, free tier 300/day) | `IPO Bulletin <news@ipobulletin.com>` | once the owner switches (`MAIL_TRANSPORT=brevo` or just setting the key) |
 | WordPress theme `ipo-bulletin` | `wp_mail()` on the web host (via an SMTP plugin if one is configured, else the host's PHP mail) | as configured in WordPress | welcome emails; its per-post `[IPO Bulletin Alert]` emails are blocked by the `ipob-mail` plugin |
 
-IONOS only accepts a From address that is the SMTP login mailbox or an alias of it, so `SMTP_USER` should be
-`alerts@ipobulletin.com` (or make `alerts@` an alias of the login mailbox).
+### Sender settings
+| Setting | Where | Default |
+|---|---|---|
+| `EMAIL_FROM` | repository variable (optional) | `IPO Bulletin <news@ipobulletin.com>` |
+| `EMAIL_REPLY_TO` | repository variable (optional) | `contact@ipobulletin.com` |
+| `NEWS_SMTP_PASSWORD` | secret | password of the `news@` IONOS mailbox (SMTP login = the From address; `NEWS_SMTP_USER` overrides the login) |
+| `SMTP_USER`, `SMTP_PASSWORD` | secrets | fallback mailbox (`alerts@`) |
+| `SMTP_HOST`, `SMTP_PORT` | secrets (optional) | `smtp.ionos.com`, `587` |
+
+IONOS only sends a message whose From address is the logged-in mailbox (or one of its aliases), so the code switches
+the From address to the fallback mailbox whenever it has to log in with it.
+
+Make sure `contact@ipobulletin.com` exists and is read: replies to every subscriber email go there.
+
+**Sender avatar in Gmail.** A Google account registered on `news@ipobulletin.com` with the logo as its profile picture
+makes Gmail show the logo next to the sender for many readers. The full brand logo for all Gmail readers needs BIMI
+(DMARC at `p=quarantine` or `p=reject` plus a verified mark certificate), which is a later step.
 
 ## DNS records (IONOS → Domains & SSL → ipobulletin.com → DNS)
+SPF, DKIM and DMARC are set per domain, so the records below cover every mailbox on ipobulletin.com: `news@`, `alerts@`, `contact@` and `grievance@`. Adding `news@` needs no DNS change.
+
 Check first: there must be **exactly one** TXT record starting with `v=spf1` on `@`. Edit it rather than adding a second one.
 
 ### 1. SPF (TXT on `@`)

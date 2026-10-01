@@ -77,6 +77,10 @@ jobs:
           EMAIL_MODE: ${{ vars.EMAIL_MODE || 'digest' }}
           MAIL_LINK_SECRET: ${{ secrets.MAIL_LINK_SECRET }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          EMAIL_REPLY_TO: ${{ vars.EMAIL_REPLY_TO }}
+          NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
+          # Fallback mailbox (alerts@), used if NEWS_SMTP_PASSWORD is missing or its login fails
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
