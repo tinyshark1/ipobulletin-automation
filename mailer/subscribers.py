@@ -69,6 +69,8 @@ def active_subscribers():
 
 
 DEFAULT_PREFS = {"brief": True, "alerts": False, "weekly": False}
+BOARDS = ("all", "mainboard", "sme")
+_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,190}-ipo$")
 
 
 def parse_prefs(data):
@@ -85,20 +87,98 @@ def parse_prefs(data):
     return defaults, prefs
 
 
+def parse_boards(data) -> dict:
+    """{hash: 'mainboard' | 'sme'} for readers who limited IPO alerts to one board (ipob-mail >= 1.3.0)."""
+    out = {}
+    rows = data.get("prefs") if isinstance(data, dict) else None
+    for h, row in (rows or {}).items() if isinstance(rows, dict) else []:
+        if isinstance(row, dict) and row.get("board") in ("mainboard", "sme") and re.fullmatch(r"[0-9a-f]{64}", str(h)):
+            out[h] = row["board"]
+    return out
+
+
+def parse_follows(data) -> dict:
+    """{email: {ipo slug, …}} from GET /ipob/v1/mail-follows (confirmed follows only)."""
+    out = {}
+    rows = data.get("follows", []) if isinstance(data, dict) else []
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict) or not isinstance(row.get("email"), str):
+            continue
+        email = links.normalise(row["email"])
+        slugs = {s for s in row.get("ipos") or [] if isinstance(s, str) and _SLUG_RE.match(s)}
+        if valid_email(email) and slugs:
+            out.setdefault(email, set()).update(slugs)
+    return out
+
+
 def wants(email: str, kind: str, defaults: dict, prefs: dict) -> bool:
     return prefs.get(links.email_hash(email), {}).get(kind, defaults.get(kind, False))
 
 
+def _prefs_payload():
+    try:
+        return _get_json("ipob/v1/mail-prefs")
+    except Exception as e:
+        print(f"[MAIL] preferences unavailable ({type(e).__name__}); using defaults (Morning Brief only)")
+        return None
+
+
+def _followers(suppressed: set) -> dict:
+    """Confirmed followers who are not unsubscribed or bounced; {} when the endpoint is missing (ipob-mail < 1.3.0)."""
+    try:
+        follows = parse_follows(_get_json("ipob/v1/mail-follows"))
+    except Exception as e:
+        print(f"[MAIL] follows unavailable ({type(e).__name__}; ipob-mail 1.3.0 not active?); no follow alerts")
+        return {}
+    return {e: s for e, s in follows.items() if links.email_hash(e) not in suppressed}
+
+
+def _suppressed():
+    try:
+        return parse_suppressions(_get_json("ipob/v1/mail-suppressions"))
+    except Exception:
+        return None
+
+
 def audience(kind: str):
-    """Active subscribers who chose `kind` (brief | alerts | weekly), or None when the lists are unavailable."""
+    """Active subscribers who chose `kind` (brief | alerts | weekly), or None when the lists are unavailable.
+    People who only follow an IPO (not on the theme's subscriber list) are added only if they explicitly ticked
+    `kind` on their preferences page."""
     active = active_subscribers()
     if active is None:
         return None
-    try:
-        defaults, prefs = parse_prefs(_get_json("ipob/v1/mail-prefs"))
-    except Exception as e:
-        print(f"[MAIL] preferences unavailable ({type(e).__name__}); using defaults (Morning Brief only)")
-        defaults, prefs = dict(DEFAULT_PREFS), {}
+    payload = _prefs_payload()
+    defaults, prefs = parse_prefs(payload) if payload is not None else (dict(DEFAULT_PREFS), {})
     chosen = [e for e in active if wants(e, kind, defaults, prefs)]
-    print(f"[MAIL] audience {kind}: {len(chosen)} of {len(active)} active subscribers")
-    return chosen
+    extra = []
+    if prefs:
+        suppressed = _suppressed() or set()
+        extra = [e for e in _followers(suppressed) if e not in active and prefs.get(links.email_hash(e), {}).get(kind) is True]
+    print(f"[MAIL] audience {kind}: {len(chosen)} of {len(active)} active subscribers"
+          + (f" + {len(extra)} follower(s) who opted in" if extra else ""))
+    return chosen + extra
+
+
+def alert_targets():
+    """(readers, followers) for IPO alerts, or None when the subscriber or unsubscribe list is unavailable.
+    readers: {email: 'all' | 'mainboard' | 'sme'} for subscribers who chose IPO alerts;
+    followers: {email: {ipo slug, …}} for confirmed follows (unsubscribed / bounced removed)."""
+    active = active_subscribers()
+    if active is None:
+        return None
+    suppressed = _suppressed()
+    if suppressed is None:
+        return None
+    payload = _prefs_payload()
+    defaults, prefs = parse_prefs(payload) if payload is not None else (dict(DEFAULT_PREFS), {})
+    boards = parse_boards(payload)
+    readers = {e: boards.get(links.email_hash(e), "all") for e in active if wants(e, "alerts", defaults, prefs)}
+    followers = _followers(suppressed)
+    for e in followers:                         # follow-only readers who also ticked "IPO alerts" themselves
+        h = links.email_hash(e)
+        if e not in readers and e not in active and prefs.get(h, {}).get("alerts") is True:
+            readers[e] = boards.get(h, "all")
+    n_board = sum(1 for b in readers.values() if b != "all")
+    print(f"[MAIL] alert audience: {len(readers)} reader(s) with IPO alerts ({n_board} limited to one board), "
+          f"{len(followers)} follower(s)")
+    return readers, followers

@@ -5,7 +5,8 @@ Opt-in IPO alerts runner (.github/workflows/ipo-alerts.yml).
     python tools/ipo_alerts.py --kinds allotment --out out/ipo-alerts --send        # send per rollout rules
 
 Same rollout as the Morning Brief: DIGEST_LIVE not true -> only DIGEST_PREVIEW_TO; unset -> nothing sent.
-Live: readers who ticked "IPO alerts" and have had fewer than 3 alerts today. Events already sent today
+Live: readers who ticked "IPO alerts" (filtered by their Mainboard / SME choice) plus followers of today's IPOs,
+each with their own events, if they have had fewer than 3 alerts today. Events already sent today
 (ipob-mail alert log) are skipped; live sending stops if that log can't be read, so nothing is ever repeated.
 Logs counts only.
 """
@@ -71,26 +72,30 @@ def main(argv=None) -> int:
         return finish("rendered only (no --send)")
     if not secret:
         return finish("not sent: no link secret (install ipob-mail 1.2.0 or set MAIL_LINK_SECRET); unsubscribe links would not work")
+    followers = {}
     if live:
-        from mailer.subscribers import audience
-        recipients = audience("alerts")
-        if recipients is None:
+        from mailer import subscribers
+        targets = subscribers.alert_targets()
+        if targets is None:
             return finish("not sent: subscriber or unsubscribe list unavailable", 1)
+        readers, followers = targets
+        per_reader = ea.plan(events, readers, followers)
         limit = log["limit"]
-        capped = [e for e in recipients if int(log["counts"].get(links.email_hash(e), 0)) >= limit]
-        recipients = [e for e in recipients if e not in capped]
+        capped = [e for e in per_reader if int(log["counts"].get(links.email_hash(e), 0)) >= limit]
+        per_reader = {e: evs for e, evs in per_reader.items() if e not in capped}
         summary["over_daily_limit"] = len(capped)
+        summary["followers"] = sum(1 for e in per_reader if e in followers)
     else:
-        recipients = preview_recipients()
-        if not recipients:
+        per_reader = {e: events for e in preview_recipients()}
+        if not per_reader:
             return finish("not sent: DIGEST_PREVIEW_TO is not set (preview mode); see the HTML artifact")
     sender = get_sender()
     if sender is None:
         return finish("not sent: no mail transport (NEWS_SMTP_PASSWORD, SMTP_USER/SMTP_PASSWORD or BREVO_API_KEY)")
 
     messages = []
-    for email in recipients:
-        s, h, t = ea.render_alert(alert, events, email, secret)
+    for email, evs in per_reader.items():
+        s, h, t = ea.render_alert(alert, evs, email, secret, followed=followers.get(email))
         messages.append(Message(email, s, h, t, links.list_unsubscribe_headers(email, secret)))
     sent_hashes = []
     counts = send_all(messages, sender, label="ipo alert " + ("live" if live else "preview"),

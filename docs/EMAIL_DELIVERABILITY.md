@@ -84,6 +84,13 @@ then `p=quarantine`, and only later `p=reject`. A separate mailbox such as `dmar
   A `mailto:` fallback is added only when `MAIL_UNSUBSCRIBE_MAILTO` is set to a mailbox that is actually read.
 * Plain-text part, real Reply-To, one message per 2 s, counts-only logs.
 * No per-post bursts: `EMAIL_MODE` defaults to `digest`.
+* Follow this IPO (ipob-mail 1.3.0, ipob-hubs 1.1.2): a form on every IPO hub and under IPO-tagged posts
+  (also `[ipob_follow ipo="delta-foods-ipo"]`). Double opt-in: the confirmation email's signed link (7 days) opens a
+  page where the reader presses "Yes, follow" (a POST, so link scanners can't confirm). The consent box reads: "I agree
+  that IPO Bulletin may email me about this IPO. I can unfollow or unsubscribe at any time from any email." with a
+  link to the privacy policy. Followers get only their IPOs' alerts (opens / allotment / listing), within the same
+  3-a-day cap; follows and the Mainboard / SME choice for general IPO alerts are on the preferences page.
+  Spam guards: honeypot field, 10 requests per IP per hour, one confirmation email per address and IPO per hour.
 * Bounces: `.github/workflows/bounces.yml` runs daily at 06:47 IST (before the Morning Brief). It reads bounce
   reports from the news@ and alerts@ mailboxes over IMAP (`imap.ionos.com:993`, same passwords as SMTP) and sends
   only SHA-256 hashes to ipob-mail (1.2.1+, `POST /wp-json/ipob/v1/mail-bounces`). A hard bounce (5.x.x, or IONOS

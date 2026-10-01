@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: IPO Bulletin Mail
- * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup), bounce suppression and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
- * Version: 1.2.1
+ * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup), "Follow this IPO" (double opt-in), bounce suppression and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
+ * Version: 1.3.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IPOB_MAIL_VERSION       = '1.2.1';
+const IPOB_MAIL_VERSION       = '1.3.0';
 const IPOB_MAIL_ALERT_PREFIX  = '[IPO Bulletin Alert]';
 const IPOB_MAIL_OPT_SUPPRESS  = 'ipob_mail_suppressed';
 const IPOB_MAIL_OPT_BLOCKED   = 'ipob_mail_blocked_alerts';
@@ -246,23 +246,30 @@ function ipob_mail_all_prefs() {
 	return is_array( $all ) ? $all : array();
 }
 
-/** array( kind => bool ) for one address, with defaults for kinds never saved. */
+/** Which IPOs the general IPO alerts cover (followed IPOs always alert, whatever the board). */
+function ipob_mail_boards() {
+	return array( 'all' => 'Mainboard and SME', 'mainboard' => 'Mainboard only', 'sme' => 'SME only' );
+}
+
+/** array( kind => bool, 'board' => all|mainboard|sme ) for one address, with defaults for anything never saved. */
 function ipob_mail_get_prefs( $email ) {
 	$saved = ipob_mail_all_prefs()[ ipob_mail_hash( $email ) ] ?? array();
 	$out   = array();
 	foreach ( ipob_mail_kinds() as $kind => $cfg ) {
 		$out[ $kind ] = isset( $saved[ $kind ] ) ? (bool) $saved[ $kind ] : $cfg['default'];
 	}
+	$out['board'] = isset( ipob_mail_boards()[ $saved['board'] ?? '' ] ) ? $saved['board'] : 'all';
 	return $out;
 }
 
-function ipob_mail_save_prefs( $email, $prefs ) {
+function ipob_mail_save_prefs( $email, $prefs, $board = 'all' ) {
 	$all  = ipob_mail_all_prefs();
 	$hash = ipob_mail_hash( $email );
 	$row  = array();
 	foreach ( array_keys( ipob_mail_kinds() ) as $kind ) {
 		$row[ $kind ] = ! empty( $prefs[ $kind ] );
 	}
+	$row['board'] = isset( ipob_mail_boards()[ $board ] ) ? $board : 'all';
 	$all[ $hash ] = $row;
 	update_option( IPOB_MAIL_OPT_PREFS, $all, false );
 }
@@ -272,6 +279,8 @@ function ipob_mail_mask( $email ) {
 	list( $local, $domain ) = array_pad( explode( '@', $email, 2 ), 2, '' );
 	return substr( $local, 0, 1 ) . str_repeat( '*', max( 3, strlen( $local ) - 1 ) ) . '@' . $domain;
 }
+
+require_once __DIR__ . '/includes/follow.php';
 
 // ---- /email/unsubscribe/ and /email/preferences/ ----------------------------------------------------------
 add_action( 'parse_request', function ( $wp ) {
@@ -306,8 +315,15 @@ add_action( 'parse_request', function ( $wp ) {
 		}
 	} elseif ( $post && 'save' === $action ) {
 		$chosen = isset( $_POST['pref'] ) && is_array( $_POST['pref'] ) ? array_map( 'sanitize_key', wp_unslash( $_POST['pref'] ) ) : array();
-		ipob_mail_save_prefs( $email, array_fill_keys( $chosen, true ) );
-		if ( ! $chosen ) {
+		$board  = isset( $_POST['board'] ) ? sanitize_key( wp_unslash( $_POST['board'] ) ) : 'all';
+		$keep   = isset( $_POST['follow'] ) && is_array( $_POST['follow'] ) ? array_map( 'sanitize_title', wp_unslash( $_POST['follow'] ) ) : array();
+		ipob_mail_save_prefs( $email, array_fill_keys( $chosen, true ), $board );
+		foreach ( array_keys( ipob_mail_get_follows( $email ) ) as $slug ) {
+			if ( ! in_array( $slug, $keep, true ) ) {
+				ipob_mail_set_follow( $email, $slug, false );   // unticked = unfollow
+			}
+		}
+		if ( ! $chosen && ! ipob_mail_get_follows( $email ) ) {
 			ipob_mail_set_suppressed( $email, true );          // nothing chosen = unsubscribe from everything
 		}
 	} elseif ( $post && 'resubscribe' === $action ) {
@@ -335,8 +351,22 @@ add_action( 'parse_request', function ( $wp ) {
 		$rows .= '<div class="opt"><input type="checkbox" id="' . esc_attr( $id ) . '" name="pref[]" value="' . esc_attr( $kind ) . '"' . checked( $prefs[ $kind ], true, false ) . '>'
 			. '<label for="' . esc_attr( $id ) . '"><strong>' . esc_html( $cfg['label'] ) . '</strong><span>' . esc_html( $cfg['help'] ) . '</span></label></div>';
 	}
+	$boards = '';
+	foreach ( ipob_mail_boards() as $key => $label ) {
+		$id      = 'ipob-board-' . $key;
+		$boards .= '<div class="opt"><input type="radio" id="' . esc_attr( $id ) . '" name="board" value="' . esc_attr( $key ) . '"' . checked( $prefs['board'], $key, false ) . '>'
+			. '<label for="' . esc_attr( $id ) . '"><strong>' . esc_html( $label ) . '</strong></label></div>';
+	}
+	$follows = '';
+	foreach ( ipob_mail_get_follows( $email ) as $slug => $since ) {
+		$id       = 'ipob-follow-' . $slug;
+		$follows .= '<div class="opt"><input type="checkbox" id="' . esc_attr( $id ) . '" name="follow[]" value="' . esc_attr( $slug ) . '" checked>'
+			. '<label for="' . esc_attr( $id ) . '"><strong>' . esc_html( ipob_mail_ipo_name( $slug ) ) . '</strong><span>Opens, allotment and listing day. Untick to unfollow.</span></label></div>';
+	}
 	$form = '<form method="post" action="' . esc_url( $self ) . '"><fieldset><legend>Emails for <strong>' . $masked . '</strong></legend>' . $rows
-		. '</fieldset><input type="hidden" name="ipob_action" value="save"><button type="submit">Save preferences</button></form>';
+		. '</fieldset><fieldset><legend>IPO alerts cover</legend>' . $boards . '</fieldset>'
+		. ( $follows ? '<fieldset><legend>IPOs you follow</legend>' . $follows . '</fieldset>' : '' )
+		. '<input type="hidden" name="ipob_action" value="save"><button type="submit">Save preferences</button></form>';
 	ipob_mail_page( 200, 'Email preferences', $notice . $form . '<p class="alt">Prefer no emails at all?</p>' . $button( 'unsubscribe', 'Unsubscribe from all emails' ) );
 }, 0 );
 
