@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3758,
+      "title": "Robinhood: 24/7 Weekend Trading Reshapes US Stock Access & Investor Habits",
+      "link": "https://ipobulletin.com/market-analysis/robinhood-24-7-weekend-trading-reshapes-us-stock-access-investor-habits/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 03:27:07 AM IST"
+    },
+    {
+      "id": 3756,
+      "title": "Tata Sons: S&P Global Affirms Ratings Amidst Leadership Transition & IPO Speculation",
+      "link": "https://ipobulletin.com/?p=3756",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 03:27:07 AM IST"
+    },
+    {
       "id": 3749,
       "title": "Inside the Anthropic IPO: AI 'Doomsday' Clause, Key Risks & Valuation Questions",
       "link": "https://ipobulletin.com/ipo-news-analysis/inside-the-anthropic-ipo-ai-doomsday-clause-key-risks-valuation-questions/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/gift-nifty-pre-market-analysis-cautious-sensex-open-asian-rebound-cues/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-30 03:39:44 AM IST"
-    },
-    {
-      "id": 3589,
-      "title": "BSE 500 Market Valuation Analysis: Over 50% Stocks Trade Below 5-Year Average P/E",
-      "link": "https://ipobulletin.com/market-analysis/bse-500-market-valuation-analysis-over-50-stocks-trade-below-5-year-average-p-e/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 03:04:31 AM IST"
-    },
-    {
-      "id": 3586,
-      "title": "Swastika Infra Debuts: Listing Day Analysis & Post-Listing Outlook",
-      "link": "https://ipobulletin.com/listing-day-reviews/swastika-infra-debuts-listing-day-analysis-post-listing-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 03:04:31 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 02:28:33 AM IST",
+  "last_updated_at": "2026-10-01 03:27:07 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 02:28:33 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 03:27:07 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }

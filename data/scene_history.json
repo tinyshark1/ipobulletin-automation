@@ -161,15 +161,31 @@
    "product_hint": "a glowing neural-network visual on a large screen in a dark office",
    "hint_source": "keyword",
    "hint_sector": "ai_tech"
+  },
+  {
+   "date": "2026-10-01T03:27:01",
+   "slug": "robinhood-247-weekend-trading-reshapes-us-stock-access-investor-habits",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "9b3fefb27296e7cb",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "product",
+   "setting": "in Mumbai",
+   "shot": "high-angle overhead shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "new cars rolling off a bright assembly line",
+   "hint_source": "keyword",
+   "hint_sector": "automobile"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 0.106
+  "2026-10": 0.145
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 2
+  "2026-10": 3
  },
- "provider_seq": 8
+ "provider_seq": 9
 }
