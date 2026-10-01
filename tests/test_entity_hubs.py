@@ -222,6 +222,14 @@ def test_backfill_execute_throttles_and_resumes(tmp_path, emap):
     assert calls == []                                                  # resume: everything already done
 
 
+def test_backfill_execute_only_selected_posts(tmp_path, emap):
+    rows = BF.plan(POSTS, resolve=_resolver(emap))
+    calls = []
+    BF.execute(rows, assign=lambda pid, r: calls.append(pid) or {"ipos": [1]}, sleep=lambda s: None,
+               log=tmp_path / "log.jsonl", only={3, 99})
+    assert calls == [3]                                                  # retry one post, ignore unknown ids
+
+
 def test_backfill_db_source_and_cli_defaults(tmp_path, monkeypatch):
     db = tmp_path / "p.db"
     con = sqlite3.connect(str(db))

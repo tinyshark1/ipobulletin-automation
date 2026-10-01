@@ -182,11 +182,12 @@ def done_ids(log: Path = LOG) -> set:
 
 
 def execute(rows: List[Dict], assign: Callable[[int, Dict], Dict] = None, sleep: Callable[[float], None] = time.sleep,
-            log: Path = LOG) -> int:
+            log: Path = LOG, only: Optional[set] = None) -> int:
     if assign is None:
         from publisher.hub_terms import assign_terms as assign
     skip = done_ids(log)
-    todo = [r for r in rows if (r["ipo"] or r["stock"] or r["indices"]) and int(r["post_id"]) not in skip]
+    todo = [r for r in rows if (r["ipo"] or r["stock"] or r["indices"]) and int(r["post_id"]) not in skip
+            and (not only or int(r["post_id"]) in only)]
     log.parent.mkdir(parents=True, exist_ok=True)
     n = 0
     for i, r in enumerate(todo):
@@ -208,7 +209,9 @@ def main(argv=None) -> int:
     ap.add_argument("--execute", action="store_true", help="apply terms in WordPress (default: dry run)")
     ap.add_argument("--report", type=Path, default=REPORT)
     ap.add_argument("--clusters", type=Path, default=CLUSTERS)
+    ap.add_argument("--post-ids", default="", help="comma-separated post IDs: execute only these (e.g. to retry a failure)")
     args = ap.parse_args(argv)
+    only = {int(x) for x in args.post_ids.replace(" ", "").split(",") if x.isdigit()}
     if args.execute and args.source != "wp":
         print("--execute needs --source wp")
         return 2
@@ -224,7 +227,7 @@ def main(argv=None) -> int:
     print(json.dumps(s, indent=1))
     print(f"Report: {args.report}\nDuplicate clusters: {args.clusters}")
     if args.execute:
-        execute(rows)
+        execute(rows, only=only or None)
     else:
         print("Dry run: nothing was changed. Re-run with --execute (WordPress source) after approval.")
     return 0
