@@ -26,7 +26,7 @@ def on_post_published(post_id, title: str, link: str, excerpt: str = "", categor
     try:
         secret = settings.link_secret()
         if not secret:
-            print("[MAIL] MAIL_LINK_SECRET not set (needed for unsubscribe links); sending nothing")
+            print("[MAIL] no link secret (ipob-mail 1.2.0 on WordPress or MAIL_LINK_SECRET) for unsubscribe links; sending nothing")
             return {"mode": mode, "sent": 0}
         sender = get_sender()
         if sender is None:

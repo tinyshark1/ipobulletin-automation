@@ -78,8 +78,9 @@ then `p=quarantine`, and only later `p=reject`. A separate mailbox such as `dmar
 
 ## Other things the code already does (Gmail / Yahoo bulk-sender rules)
 * `List-Unsubscribe: <https://ipobulletin.com/email/unsubscribe/?e=…&t=…>` + `List-Unsubscribe-Post: List-Unsubscribe=One-Click`
-  (RFC 8058) on every email, plus visible Unsubscribe / Manage preferences links. The links are signed with
-  `MAIL_LINK_SECRET` (GitHub) = `IPOB_MAIL_SECRET` (wp-config.php); the `ipob-mail` plugin handles them.
+  (RFC 8058) on every email, plus visible Unsubscribe / Manage preferences links. The links are signed with a
+  secret the `ipob-mail` plugin (1.2.0+) generates and the pipeline fetches with its application password; the
+  GitHub secret `MAIL_LINK_SECRET` / wp-config `IPOB_MAIL_SECRET` are optional overrides.
   A `mailto:` fallback is added only when `MAIL_UNSUBSCRIBE_MAILTO` is set to a mailbox that is actually read.
 * Plain-text part, real Reply-To, one message per 2 s, counts-only logs.
 * No per-post bursts: `EMAIL_MODE` defaults to `digest`.

@@ -95,7 +95,7 @@ def main(argv=None) -> int:
     if not args.send:
         return finish("rendered only (no --send)")
     if not secret:
-        return finish("not sent: MAIL_LINK_SECRET is not set (unsubscribe links would not work)")
+        return finish("not sent: no link secret (install ipob-mail 1.2.0 or set MAIL_LINK_SECRET); unsubscribe links would not work")
     live = truthy(os.getenv("DIGEST_LIVE"))
     if live:
         from mailer.subscribers import audience

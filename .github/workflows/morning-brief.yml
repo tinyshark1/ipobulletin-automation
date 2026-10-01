@@ -44,6 +44,7 @@ jobs:
           WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
           WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
           IPOB_API_KEY: ${{ secrets.IPOB_API_KEY }}
+          # Optional: the link secret is fetched from ipob-mail (1.2.0+) when this is empty
           MAIL_LINK_SECRET: ${{ secrets.MAIL_LINK_SECRET }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}

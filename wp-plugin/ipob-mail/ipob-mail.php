@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IPO Bulletin Mail
  * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup) and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -10,7 +10,10 @@
  * Text Domain: ipob-mail
  *
  * wp-config.php:
- *   define( 'IPOB_MAIL_SECRET', '…' );            // same value as the GitHub secret MAIL_LINK_SECRET (required)
+ *   Nothing is required. The link-signing secret is generated on first use (64 random characters, stored in the
+ *   non-autoloaded option ipob_mail_secret) and handed to the publishing pipeline over an authenticated REST
+ *   call (GET /wp-json/ipob/v1/mail-secret, application password + publish_posts). Optional override:
+ *   define( 'IPOB_MAIL_SECRET', '…' );            // then also set the same value as GitHub secret MAIL_LINK_SECRET
  *   define( 'IPOB_MAIL_THEME_ALERTS', false );     // true re-enables the theme's per-post alert emails (not recommended)
  *
  * Unsubscribed addresses are stored only as SHA-256 hashes (option ipob_mail_suppressed). Addresses are never logged.
@@ -18,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IPOB_MAIL_VERSION       = '1.1.0';
+const IPOB_MAIL_VERSION       = '1.2.0';
 const IPOB_MAIL_ALERT_PREFIX  = '[IPO Bulletin Alert]';
 const IPOB_MAIL_OPT_SUPPRESS  = 'ipob_mail_suppressed';
 const IPOB_MAIL_OPT_BLOCKED   = 'ipob_mail_blocked_alerts';
@@ -36,8 +39,47 @@ function ipob_mail_kinds() {
 	);
 }
 
+const IPOB_MAIL_OPT_SECRET    = 'ipob_mail_secret';
+
+/** Link-signing secret: the IPOB_MAIL_SECRET constant if set, else the generated option (created on first use). */
 function ipob_mail_secret() {
-	return defined( 'IPOB_MAIL_SECRET' ) ? (string) IPOB_MAIL_SECRET : '';
+	if ( defined( 'IPOB_MAIL_SECRET' ) && '' !== (string) IPOB_MAIL_SECRET ) {
+		return (string) IPOB_MAIL_SECRET;
+	}
+	$secret = (string) get_option( IPOB_MAIL_OPT_SECRET, '' );
+	if ( strlen( $secret ) < 32 ) {
+		$secret = ipob_mail_generate_secret();
+	}
+	return $secret;
+}
+
+/** Creates the secret once (non-autoloaded, so it is never loaded on ordinary page views). */
+function ipob_mail_generate_secret() {
+	$secret = bin2hex( random_bytes( 32 ) );
+	if ( ! add_option( IPOB_MAIL_OPT_SECRET, $secret, '', false ) ) {     // exists (e.g. a race): keep the stored one
+		$stored = (string) get_option( IPOB_MAIL_OPT_SECRET, '' );
+		if ( strlen( $stored ) >= 32 ) {
+			return $stored;
+		}
+		update_option( IPOB_MAIL_OPT_SECRET, $secret, false );
+	}
+	return $secret;
+}
+
+function ipob_mail_secret_source() {
+	return defined( 'IPOB_MAIL_SECRET' ) && '' !== (string) IPOB_MAIL_SECRET ? 'constant' : 'option';
+}
+
+register_activation_hook( __FILE__, 'ipob_mail_secret' );
+
+/**
+ * Who may read the secret over REST: requests authenticated with an application password (the pipeline's,
+ * never a browser cookie session) by a user who can publish posts (filter ipob_mail_secret_capability).
+ */
+function ipob_mail_can_read_secret() {
+	$cap = apply_filters( 'ipob_mail_secret_capability', 'publish_posts' );
+	return function_exists( 'rest_get_authenticated_app_password' ) && rest_get_authenticated_app_password()
+		&& current_user_can( $cap );
 }
 
 function ipob_mail_theme_alerts_allowed() {
@@ -223,6 +265,12 @@ function ipob_mail_alert_log( $date ) {
 	return $log;
 }
 
+function ipob_mail_secret_autoloaded() {
+	global $wpdb;
+	$autoload = $wpdb->get_var( $wpdb->prepare( "SELECT autoload FROM {$wpdb->options} WHERE option_name = %s", IPOB_MAIL_OPT_SECRET ) );
+	return in_array( $autoload, array( 'yes', 'on', 'auto-on', 'auto' ), true );
+}
+
 // ---- REST ---------------------------------------------------------------------------------------------------
 add_action( 'rest_api_init', function () {
 	register_rest_route(
@@ -302,6 +350,19 @@ add_action( 'rest_api_init', function () {
 	);
 	register_rest_route(
 		'ipob/v1',
+		'/mail-secret',
+		array(
+			'methods'             => 'GET',
+			'permission_callback' => 'ipob_mail_can_read_secret',
+			'callback'            => function () {
+				$resp = new WP_REST_Response( array( 'secret' => ipob_mail_secret(), 'source' => ipob_mail_secret_source() ), 200 );
+				$resp->header( 'Cache-Control', 'no-store, private' );
+				return $resp;
+			},
+		)
+	);
+	register_rest_route(
+		'ipob/v1',
 		'/mail-status',
 		array(
 			'methods'             => 'GET',
@@ -312,6 +373,8 @@ add_action( 'rest_api_init', function () {
 				return array(
 					'version'              => IPOB_MAIL_VERSION,
 					'secret_configured'    => '' !== ipob_mail_secret(),
+					'secret_source'        => ipob_mail_secret_source(),
+					'secret_autoloaded'    => ipob_mail_secret_autoloaded(),
 					'theme_alerts_allowed' => ipob_mail_theme_alerts_allowed(),
 					'blocked_alerts'       => (int) get_option( IPOB_MAIL_OPT_BLOCKED, 0 ),
 					'unsubscribed'         => count( ipob_mail_suppressed() ),

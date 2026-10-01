@@ -33,9 +33,42 @@ def email_mode() -> str:
     return mode if mode in EMAIL_MODES else DEFAULT_EMAIL_MODE
 
 
+_LINK_SECRET_CACHE = {}
+
+
+def _fetch_link_secret() -> str:
+    """The secret ipob-mail (>= 1.2.0) generated, from its authenticated endpoint. '' when unavailable."""
+    import json
+    import urllib.request
+    headers = {"Accept": "application/json", **wp_auth_header()}
+    if "Authorization" not in headers:
+        return ""
+    req = urllib.request.Request(f"{SITE_URL}/wp-json/ipob/v1/mail-secret", headers=headers)
+    with urllib.request.urlopen(req, timeout=20) as r:
+        secret = (json.loads(r.read().decode("utf-8")) or {}).get("secret") or ""
+    return secret if isinstance(secret, str) and len(secret) >= 32 else ""
+
+
 def link_secret() -> str:
-    """Shared with the ipob-mail WordPress plugin (IPOB_MAIL_SECRET) to sign unsubscribe links."""
-    return (os.getenv("MAIL_LINK_SECRET") or "")
+    """Secret that signs unsubscribe / preferences links, shared with the ipob-mail WordPress plugin.
+    MAIL_LINK_SECRET (GitHub secret) wins when set; otherwise it is fetched once per run from WordPress with the
+    pipeline's application password. '' when neither works (callers then send nothing). Never printed."""
+    env = os.getenv("MAIL_LINK_SECRET") or ""
+    if env:
+        return env
+    if "value" not in _LINK_SECRET_CACHE:
+        try:
+            _LINK_SECRET_CACHE["value"] = _fetch_link_secret()
+            if _LINK_SECRET_CACHE["value"]:
+                print("[MAIL] link secret: from WordPress (ipob-mail)")
+            else:
+                print("[MAIL] link secret: WordPress returned none")
+        except Exception as e:
+            _LINK_SECRET_CACHE["value"] = ""
+            code = getattr(e, "code", "")
+            print(f"[MAIL] link secret unavailable from WordPress ({type(e).__name__}{' ' + str(code) if code else ''}; "
+                  "is ipob-mail 1.2.0 active?)")
+    return _LINK_SECRET_CACHE["value"]
 
 
 def wp_auth_header() -> dict:

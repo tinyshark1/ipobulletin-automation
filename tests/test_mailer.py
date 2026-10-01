@@ -296,3 +296,43 @@ def test_all_logins_fail_sends_nothing(fake_smtp, monkeypatch, capsys):
     fake_smtp.accept = {}
     res = send.send_all([_msg()], send.get_sender(), throttle=0)
     assert res["sent"] == 0 and res["failed"] == 1 and "SMTPAuthenticationError 535" in capsys.readouterr().out
+
+
+# ---- link secret: GitHub override, else fetched from ipob-mail ---------------------------------------------
+def test_link_secret_env_override_wins(monkeypatch):
+    monkeypatch.setenv("MAIL_LINK_SECRET", "env-secret-value")
+    monkeypatch.setattr(settings, "_fetch_link_secret", lambda: pytest.fail("fetched despite override"))
+    assert settings.link_secret() == "env-secret-value"
+
+
+def test_link_secret_fetched_once_and_never_printed(monkeypatch, capsys):
+    monkeypatch.delenv("MAIL_LINK_SECRET", raising=False)
+    calls = []
+    monkeypatch.setattr(settings, "_fetch_link_secret", lambda: calls.append(1) or "f" * 64)
+    assert settings.link_secret() == "f" * 64 and settings.link_secret() == "f" * 64
+    assert calls == [1]
+    out = capsys.readouterr().out
+    assert "from WordPress" in out and "f" * 64 not in out
+
+
+def test_link_secret_unavailable_means_empty(monkeypatch, capsys):
+    monkeypatch.delenv("MAIL_LINK_SECRET", raising=False)
+
+    def boom():
+        import urllib.error
+        raise urllib.error.HTTPError("u", 401, "no", {}, None)
+    monkeypatch.setattr(settings, "_fetch_link_secret", boom)
+    assert settings.link_secret() == ""
+    assert "HTTPError 401" in capsys.readouterr().out
+
+
+def test_fetch_needs_wordpress_credentials(monkeypatch):
+    from conftest import REAL_FETCH_LINK_SECRET
+    monkeypatch.delenv("WORDPRESS_APP_PASSWORD", raising=False)
+    assert REAL_FETCH_LINK_SECRET() == ""                       # no credentials -> no request at all
+
+
+def test_links_use_the_fetched_secret(monkeypatch):
+    monkeypatch.delenv("MAIL_LINK_SECRET", raising=False)
+    monkeypatch.setattr(settings, "_fetch_link_secret", lambda: "s" * 64)
+    assert links.unsubscribe_url("r@example.com", site=SITE) == links.unsubscribe_url("r@example.com", "s" * 64, SITE)
