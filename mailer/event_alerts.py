@@ -3,9 +3,11 @@ Opt-in IPO alerts: one short email per run listing today's new events of the cho
   opens      an IPO opens for subscription today
   allotment  allotment is out today
   listing    an IPO lists today
-Data comes from mailer.brief.todays_events (api.ipobulletin.com, then the exchange feed). Only readers who
-ticked "IPO alerts" on the preferences page get them, never more than 3 a day (enforced with the ipob-mail
-alert log), and an event is never sent twice (the log keeps today's event keys).
+Data comes from mailer.brief.todays_events (api.ipobulletin.com, then the exchange feed). Readers who ticked
+"IPO alerts" get every event (or only Mainboard / only SME if they chose that); people who follow an IPO
+(ipob-mail 1.3.0 "Follow this IPO") get the events of the IPOs they follow. Each reader gets one email with
+their own events, never more than 3 alerts a day (enforced with the ipob-mail alert log), and an event is never
+sent twice (the log keeps today's event keys).
 """
 from __future__ import annotations
 
@@ -47,6 +49,27 @@ def collect(kinds: List[str], now: Optional[_dt.datetime] = None, fetch=None) ->
     return {"date": today, "campaign": campaign, "events": events, "calendar_url": calendar}
 
 
+def event_board(e: Dict) -> str:
+    """'sme' | 'mainboard' | '' (unknown: shown to everyone)."""
+    b = (e.get("board") or "").lower()
+    return "sme" if "sme" in b else ("mainboard" if b else "")
+
+
+def plan(events: List[Dict], readers: Dict[str, str], followers: Dict[str, set]) -> Dict[str, List[Dict]]:
+    """{email: [events]}: readers get every event on their board, followers the events of IPOs they follow.
+    Each event appears once per reader, in the order of `events`."""
+    out: Dict[str, List[Dict]] = {}
+    for email in list(readers) + [f for f in followers if f not in readers]:
+        board = readers.get(email)
+        follows = followers.get(email, set())
+        mine = [e for e in events
+                if e["slug"] in follows
+                or (board is not None and (board == "all" or not event_board(e) or event_board(e) == board))]
+        if mine:
+            out[email] = mine
+    return out
+
+
 def subject(events: List[Dict]) -> str:
     if len(events) == 1:
         e = events[0]
@@ -56,12 +79,16 @@ def subject(events: List[Dict]) -> str:
     return "IPO alert: " + ", ".join(parts) + (f" and {more} more" if more > 0 else "")
 
 
-def render_alert(alert: Dict, events: List[Dict], email: str, secret: str = None, site: str = None) -> tuple:
+def render_alert(alert: Dict, events: List[Dict], email: str, secret: str = None, site: str = None,
+                 followed: set = None) -> tuple:
+    """followed: slugs this reader follows; the email then says why it was sent."""
     subj = render.clean_text(subject(events), 120)
     pre = " · ".join(e["sentence"] for e in events)
     ctx = render.base_context(email, subj, pre, "IPO alert", secret, site)
+    names = [e["name"] for e in events if e["slug"] in (followed or set())]
     ctx.update({"events": events, "calendar_url": alert["calendar_url"],
-                "date_label": alert["date"].strftime("%A, %-d %B %Y")})
+                "date_label": alert["date"].strftime("%A, %-d %B %Y"),
+                "followed_names": list(dict.fromkeys(names))})
     html_out, text_out = render.render("event_alert", ctx)
     return subj, html_out, text_out
 

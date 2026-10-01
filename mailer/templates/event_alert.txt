@@ -8,6 +8,6 @@ IPO BULLETIN · IPO ALERT
 {{ e.url }}
 {% endfor %}
 
-You get these because you chose IPO alerts (at most 3 a day). Change what you receive: {{ preferences_url }}
+{% if followed_names %}You get this because you follow {{ followed_names | join(", ") }} (at most 3 alerts a day). Unfollow or change what you receive: {{ preferences_url }}{% else %}You get these because you chose IPO alerts (at most 3 a day). Change what you receive: {{ preferences_url }}{% endif %}
 
 {% include "_footer.txt" %}

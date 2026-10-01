@@ -13,6 +13,6 @@
 </td></tr>
 {% endfor %}
 <tr><td class="ipob-px" style="padding:8px 32px 24px;">
-<p class="ipob-mu" style="margin:0;font:13px/1.5 {{ font }};color:#475569;">You get these because you chose IPO alerts (at most 3 a day). <a href="{{ preferences_url }}" class="ipob-ln" style="color:#0369a1;">Change what you receive</a>.</p>
+<p class="ipob-mu" style="margin:0;font:13px/1.5 {{ font }};color:#475569;">{% if followed_names %}You get this because you follow {{ followed_names | join(", ") }} (at most 3 alerts a day). <a href="{{ preferences_url }}" class="ipob-ln" style="color:#0369a1;">Unfollow or change what you receive</a>.{% else %}You get these because you chose IPO alerts (at most 3 a day). <a href="{{ preferences_url }}" class="ipob-ln" style="color:#0369a1;">Change what you receive</a>.{% endif %}</p>
 </td></tr>
 {% endblock %}

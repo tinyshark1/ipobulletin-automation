@@ -42,6 +42,11 @@ $b = $view['blocks'];
 		<?php endif; ?>
 	</header>
 
+	<?php
+	/** "Follow this IPO" form (ipob-mail 1.3.0+). */
+	do_action( 'ipob_hubs_ipo_follow', $view['term'], $view );
+	?>
+
 	<?php if ( $view['stock_term'] ) : ?>
 		<p class="ipob-hub-stocklink">
 			<?php echo esc_html( preg_replace( '/\s+IPO$/i', '', $view['name'] ) ); ?> is now listed.

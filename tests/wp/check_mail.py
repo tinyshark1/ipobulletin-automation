@@ -7,6 +7,7 @@ Links are built with the pipeline's own mailer.links, so Python and PHP signing 
     SITE_URL=http://127.0.0.1:8080 WP_APP_PASSWORD=… python tests/wp/check_mail.py
 """
 import base64
+import html as htmllib
 import json
 import os
 import sys
@@ -117,7 +118,7 @@ check(s == 200 and "Saved." in html and 'value="alerts" checked' in html and 'va
       "saving preferences keeps the choices")
 s, _, txt = req("/wp-json/ipob/v1/mail-prefs", auth=True)
 data = json.loads(txt) if s == 200 else {}
-check(data.get("prefs", {}).get(links.email_hash(TWO)) == {"brief": False, "alerts": True, "weekly": True}
+check(data.get("prefs", {}).get(links.email_hash(TWO)) == {"brief": False, "alerts": True, "weekly": True, "board": "all"}
       and TWO not in txt, "mail-prefs returns hashed choices only")
 defaults, prefs = subscribers.parse_prefs(data)
 check(subscribers.wants(TWO, "alerts", defaults, prefs) and not subscribers.wants(TWO, "brief", defaults, prefs)
@@ -190,12 +191,103 @@ check({links.email_hash(HARD), links.email_hash(SOFT)} <= set(data["hashes"]) an
 check(subscribers.filter_active([HARD, SOFT, "fine@example.com"], subscribers.parse_suppressions(data)) == ["fine@example.com"],
       "pipeline filter drops bounced readers")
 st = json.loads(req("/wp-json/ipob/v1/mail-status", auth=True)[2])
-check(st.get("version") == "1.2.1" and st.get("bounced") == 2, "mail-status reports version 1.2.1 and bounced count")
+check(st.get("version", "") >= "1.2.1" and st.get("bounced") == 2, "mail-status reports version (1.2.1+) and bounced count")
 resub = links.preferences_url(HARD, SECRET, SITE)
 s, _, html = req(resub, data={"ipob_action": "resubscribe"})
 s, _, txt = req("/wp-json/ipob/v1/mail-suppressions", auth=True)
 check(links.email_hash(HARD) not in json.loads(txt)["hashes"], "subscribing again from the preferences page clears the bounce")
 check(HARD not in txt and SOFT not in txt, "no addresses in REST output")
+
+# ---- Follow this IPO (1.3.0) ------------------------------------------------------------------------------------
+import hashlib  # noqa: E402
+import hmac  # noqa: E402
+import re  # noqa: E402
+import time  # noqa: E402
+
+FAN = "ipo.fan@example.com"
+
+
+def last_mail():
+    return json.loads(req("/wp-json/ipob-test/v1/last-mail")[2])
+
+
+def follow(email, ipo="delta-foods-ipo", consent=True, **extra):
+    data = {"email": email, "ipo": ipo, "return": SITE + "/ipo/delta-foods-ipo/", **extra}
+    if consent:
+        data["consent"] = "1"
+    return req("/email/follow/", data=data)
+
+
+def follows_api(auth=True):
+    s, _, txt = req("/wp-json/ipob/v1/mail-follows", auth=auth)
+    return s, (json.loads(txt) if s == 200 else {})
+
+
+def follow_token(email, slug, ts):
+    msg = f"ipob-follow:{email}|{slug}|{ts}".encode()
+    return hmac.new(SECRET.encode(), msg, hashlib.sha256).hexdigest()[:32]
+
+
+s, _, html = req("/ipo/delta-foods-ipo/")
+check('class="ipob-follow"' in html and 'name="ipo" value="delta-foods-ipo"' in html and 'name="consent"' in html
+      and "Privacy policy" in html, "IPO hub shows the Follow form with a consent box")
+s, _, html = req("/delta-foods-sme-ipo-issue-details/")
+check(s == 200 and html.count('class="ipob-follow"') == 1 and 'value="delta-foods-ipo"' in html, "IPO post shows the Follow form once")
+s, _, html = req("/nifty-50-weekly-wrap/")
+check('class="ipob-follow"' not in html, "posts without an IPO tag have no Follow form")
+
+before = last_mail().get("n", 0)
+s, _, html = follow(FAN, consent=False)
+check(s == 400 and last_mail().get("n", 0) == before, "no consent: refused, nothing sent")
+s, _, html = follow(FAN, ipo="no-such-ipo")
+check(s == 400, "unknown IPO refused")
+s, _, html = follow(FAN, website="http://spam.example")
+check(s == 200 and "Check your inbox" in html and last_mail().get("n", 0) == before, "honeypot: same answer, nothing sent")
+s, _, html = follow(FAN)
+mail = last_mail()
+m = re.search(r'href="([^"]+/email/follow/confirm/[^"]+)"', mail.get("message", ""))
+check(s == 200 and "Check your inbox" in html and "i***" in html and FAN not in html, "follow request answered with a masked address")
+check(mail.get("n") == before + 1 and mail.get("to") == FAN and mail.get("subject") == "Confirm: follow Delta Foods IPO" and m,
+      "double opt-in email sent with a confirmation link")
+follow(FAN)
+check(last_mail().get("n") == before + 1, "a second request within the hour sends no second email")
+check(follows_api()[1].get("count") == 0, "nothing stored before confirmation")
+confirm = htmllib.unescape(m.group(1)) if m else SITE
+s, _, html = req(confirm)
+check(s == 200 and "Yes, follow this IPO" in html and follows_api()[1].get("count") == 0, "GET on the link only asks (link scanners can't confirm)")
+s, _, html = req(confirm, data={"confirm": "1"})
+st, data = follows_api()
+check(s == 200 and "You are following Delta Foods IPO" in html, "POST confirms the follow")
+check(data.get("follows") == [{"email": FAN, "ipos": ["delta-foods-ipo"]}], "mail-follows lists the confirmed follow for the pipeline")
+check(subscribers.parse_follows(data) == {FAN: {"delta-foods-ipo"}}, "pipeline parses follows")
+check(follows_api(auth=False)[0] == 401 and follows_api(auth=READER_AUTH)[0] == 403, "mail-follows needs the pipeline's application password")
+s, _, _ = req(confirm.replace("t=", "t=0")[:-1])
+check(s == 400, "tampered confirmation link refused")
+old_ts = int(time.time()) - 8 * 86400
+expired = (f"{SITE}/email/follow/confirm/?e={links.encode_email(FAN)}&s=delta-foods-ipo&ts={old_ts}"
+           f"&t={follow_token(FAN, 'delta-foods-ipo', old_ts)}")
+s, _, html = req(expired)
+check(s == 410 and "Link expired" in html, "confirmation links expire after 7 days")
+
+prefs_fan = links.preferences_url(FAN, SECRET, SITE)
+s, _, html = req(prefs_fan)
+check("IPOs you follow" in html and 'name="follow[]" value="delta-foods-ipo" checked' in html
+      and 'name="board" value="all" checked' in html and "SME only" in html, "preferences page lists follows and the board choice")
+s, _, html = req(prefs_fan, data={"ipob_action": "save", "pref[]": "weekly", "board": "sme"})
+prefs = json.loads(req("/wp-json/ipob/v1/mail-prefs", auth=True)[2])["prefs"].get(links.email_hash(FAN), {})
+check(s == 200 and prefs.get("board") == "sme" and prefs.get("weekly") is True and follows_api()[1].get("count") == 0,
+      "saving: board stored, unticked follow removed")
+check(subscribers.parse_boards({"prefs": {links.email_hash(FAN): prefs}}) == {links.email_hash(FAN): "sme"}, "pipeline reads the board choice")
+
+# Following after unsubscribing is fresh consent for that IPO only
+s, _, _ = req(links.unsubscribe_url(FAN, SECRET, SITE), data={"List-Unsubscribe": "One-Click"})
+ts = int(time.time())
+again = f"{SITE}/email/follow/confirm/?e={links.encode_email(FAN)}&s=delta-foods-ipo&ts={ts}&t={follow_token(FAN, 'delta-foods-ipo', ts)}"
+req(again, data={"confirm": "1"})
+supp = json.loads(req("/wp-json/ipob/v1/mail-suppressions", auth=True)[2])["hashes"]
+prefs = json.loads(req("/wp-json/ipob/v1/mail-prefs", auth=True)[2])["prefs"].get(links.email_hash(FAN), {})
+check(links.email_hash(FAN) not in supp and not any(prefs.get(k) for k in ("brief", "alerts", "weekly"))
+      and follows_api()[1].get("count") == 1, "following after unsubscribing: follow alerts only, other emails stay off")
 
 print(f"\n{len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)

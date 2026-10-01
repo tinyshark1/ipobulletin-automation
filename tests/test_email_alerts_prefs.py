@@ -21,8 +21,10 @@ def test_preferences_defaults_and_choices(monkeypatch):
     payload = {"defaults": {"brief": True, "alerts": False, "weekly": False},
                "prefs": {links.email_hash(b): {"brief": False, "alerts": True, "weekly": True},
                          "not-a-hash": {"alerts": True}}}
-    calls = iter([{"subscribers": [{"email": a}, {"email": b}, {"email": c}]}, {"hashes": [links.email_hash(c)]}, payload] * 3)
-    monkeypatch.setattr(subscribers, "_get_json", lambda path: next(calls))
+    routes = {"ipob/v1/subscribers": {"subscribers": [{"email": a}, {"email": b}, {"email": c}]},
+              "ipob/v1/mail-suppressions": {"hashes": [links.email_hash(c)]}, "ipob/v1/mail-prefs": payload,
+              "ipob/v1/mail-follows": {"follows": []}}
+    monkeypatch.setattr(subscribers, "_get_json", lambda path: routes[path])
     assert subscribers.audience("brief") == [a]
     assert subscribers.audience("alerts") == [b]
     assert subscribers.audience("weekly") == [b]
@@ -89,7 +91,7 @@ def test_live_sends_once_to_opted_in_readers_under_cap(env, monkeypatch, capsys)
     readers = ["a@example.com", "b@example.com", "c@example.com"]
     state["log"]["counts"] = {links.email_hash("c@example.com"): 3}
     state["log"]["events"] = {"2026-10-01:lists:acme-smart-rings-ipo"}
-    monkeypatch.setattr(subscribers, "audience", lambda kind: readers if kind == "alerts" else pytest.fail(kind))
+    monkeypatch.setattr(subscribers, "alert_targets", lambda: ({r: "all" for r in readers}, {}))
     assert runner.main(["--kinds", "opens,listing", "--out", str(out), "--send"]) == 0
     assert [m.to for m in box.sent] == ["a@example.com", "b@example.com"]           # c is at the daily limit
     assert "Acme Smart Rings" not in box.sent[0].html                                 # already sent today
@@ -121,7 +123,7 @@ def test_preview_only_and_unset_preview(env, monkeypatch):
     assert runner.main(["--kinds", "opens", "--out", str(out), "--send"]) == 0
     assert box.sent == [] and (out / "ipo-alert.html").exists()
     monkeypatch.setenv("DIGEST_PREVIEW_TO", "owner@example.com")
-    monkeypatch.setattr(subscribers, "audience", lambda kind: pytest.fail("subscriber list read in preview"))
+    monkeypatch.setattr(subscribers, "alert_targets", lambda: pytest.fail("subscriber list read in preview"))
     assert runner.main(["--kinds", "opens", "--out", str(out), "--send"]) == 0
     assert [m.to for m in box.sent] == ["owner@example.com"]
 
