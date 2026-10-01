@@ -101,6 +101,7 @@ class SmtpSender:
             self.from_address = user if "@" in user else settings.FROM_ADDRESS
             if i:
                 print(f"[MAIL] WARNING: using fallback sender {self.from_address}")
+            print(f"[MAIL] SMTP login OK ({self.host}:{self.port}); sending as {settings.FROM_NAME} <{self.from_address}>")
             return
         raise last or RuntimeError("no SMTP credentials")
 
@@ -196,7 +197,8 @@ def send_all(messages, sender, throttle: float = None, sleep=time.sleep, label: 
     except Exception as e:
         counts["failed"] = len(messages)
         counts["errors"][type(e).__name__] = len(messages)
-        print(f"[MAIL] {label}: transport {sender.name} unavailable ({type(e).__name__}); sent 0 of {len(messages)}")
+        code = f" {e.smtp_code}" if isinstance(e, smtplib.SMTPResponseException) else ""
+        print(f"[MAIL] {label}: transport {sender.name} unavailable ({type(e).__name__}{code}); sent 0 of {len(messages)}")
         return counts
     try:
         for i, msg in enumerate(messages):

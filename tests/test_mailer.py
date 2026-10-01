@@ -267,6 +267,7 @@ def test_news_mailbox_is_primary(fake_smtp, monkeypatch, capsys):
     assert res["sent"] == 1 and fake_smtp.sent == ["IPO Bulletin <news@ipobulletin.com>"]
     out = capsys.readouterr().out
     assert "WARNING" not in out and "secret" not in out
+    assert "SMTP login OK (smtp.ionos.com:587); sending as IPO Bulletin <news@ipobulletin.com>" in out
 
 
 def test_falls_back_to_alerts_when_news_secret_missing(fake_smtp, monkeypatch, capsys):
@@ -294,4 +295,4 @@ def test_all_logins_fail_sends_nothing(fake_smtp, monkeypatch, capsys):
     monkeypatch.setenv("NEWS_SMTP_PASSWORD", "wrong")
     fake_smtp.accept = {}
     res = send.send_all([_msg()], send.get_sender(), throttle=0)
-    assert res["sent"] == 0 and res["failed"] == 1 and "SMTPAuthenticationError" in capsys.readouterr().out
+    assert res["sent"] == 0 and res["failed"] == 1 and "SMTPAuthenticationError 535" in capsys.readouterr().out
