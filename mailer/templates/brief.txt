@@ -1,0 +1,37 @@
+IPO BULLETIN MORNING BRIEF
+{{ date_label }}
+{% if events %}
+
+TODAY ON DALAL STREET
+{% for e in events %}
+- {{ {"Opens": "Opens", "Closes": "Closes", "Allotment": "Allotment", "Lists": "Listing"}[e.event] }}: {{ e.name }} IPO{% if e.board %} ({{ e.board }}){% endif %}{% if e.hub_url %} {{ e.hub_url }}{% endif %}
+
+{% endfor %}
+Full IPO calendar: {{ upcoming_url }}
+{% endif %}
+{% if gmp %}
+
+GMP SNAPSHOT (UNOFFICIAL)
+{% for r in gmp.rows %}
+- {{ r.name }}{% if r.board == "SME" %} (SME){% endif %}: price {{ r.price|inr("Rs ") }}, GMP {{ r.gmp|inr("Rs ") }}{% if r.pct is not none %} ({{ "{:+.1f}".format(r.pct) }}%){% endif %}
+
+{% endfor %}
+Data as of {{ gmp.as_of }}{% if gmp.sources %} · Source: {{ gmp.sources }}{% endif %}. {{ gmp_note }}
+{% endif %}
+
+TOP STORIES
+{% for s in stories %}
+
+{{ s.title }}
+{% if s.summary %}{{ s.summary }}
+{% endif %}
+Read: {{ s.url }}
+{% endfor %}
+{% if learn %}
+
+LEARN
+{{ learn.title }}
+{{ learn.url }}
+{% endif %}
+
+{% include "_footer.txt" %}

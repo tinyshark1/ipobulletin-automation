@@ -25,6 +25,16 @@ _ENV_HTML = Environment(loader=FileSystemLoader(str(TEMPLATES)), autoescape=sele
 _ENV_TEXT = Environment(loader=FileSystemLoader(str(TEMPLATES)), autoescape=False,
                         undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
 
+
+def inr(value, symbol: str = "\u20b9") -> str:
+    """1180 -> ₹1,180; -12 -> -₹12 (sign before the symbol)."""
+    v = float(value)
+    return ("-" if v < 0 else "") + symbol + f"{abs(v):,.0f}"
+
+
+for _env in (_ENV_HTML, _ENV_TEXT):
+    _env.filters["inr"] = inr
+
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
 
