@@ -337,15 +337,31 @@
    "product_hint": "a phone making a UPI payment at a shop counter",
    "hint_source": "keyword",
    "hint_sector": "fintech_payments"
+  },
+  {
+   "date": "2026-10-01T13:32:34",
+   "slug": "anthropic-ipo-ais-catastrophic-risk-warning-vs-trillion-dollar-ambition",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "670f0f236f1b3b2b",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product",
+   "setting": "in Coimbatore",
+   "shot": "close-up detail shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 0.675
+  "2026-10": 0.714
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 13
+  "2026-10": 14
  },
- "provider_seq": 19
+ "provider_seq": 20
 }
