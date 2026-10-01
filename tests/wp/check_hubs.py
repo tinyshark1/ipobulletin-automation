@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 SITE = os.environ.get("SITE_URL", "http://127.0.0.1:8080").rstrip("/")
@@ -118,6 +119,49 @@ s, _, txt = get("/wp-json/ipob/v1/lookup?taxonomy=ipob_stock&slug=acmering")
 check(s == 200 and json.loads(txt).get("by") == "old_slug", "REST lookup follows old slug")
 s, _, txt = get("/wp-json/wp/v2/ipos?slug=acme-smart-rings-ipo")
 check(s == 200 and json.loads(txt)[0]["meta"]["isin"] == "INE000A01011", "taxonomy + term meta exposed in REST")
+
+# ---- Phase 2: hub previews (ticker), constituents ------------------------------------------------------
+def preview(q):
+    st, hd, tx = get("/wp-json/ipob/v1/hub-preview?" + q)
+    try:
+        return st, hd, json.loads(tx)
+    except ValueError:
+        return st, hd, {}
+
+s, h, d = preview("term=index:nifty-50")
+check(s == 200 and d.get("name") == "Nifty 50" and d.get("url", "").endswith("/index/nifty-50/")
+      and [p["title"] for p in d.get("posts", [])] == ["Nifty 50 weekly wrap", "Nifty 50 ends higher on bank gains"],
+      "hub-preview by term: name, hub URL, newest posts first")
+check("max-age=300" in (h.get("Cache-Control") or ""), "hub-preview is cacheable for 5 minutes")
+s, _, d = preview("term=ipob_ipo:acme-smart-rings-ipo")
+check(s == 200 and 1 <= len(d.get("posts", [])) <= 5 and d.get("kind") == "IPO", "hub-preview by taxonomy key, at most 5 posts")
+s, _, d = preview("term=stock:acmering")
+check(s == 200 and d.get("term") == "ipob_stock:acmerings", "hub-preview follows an old stock slug")
+s, _, d = preview("name=" + urllib.parse.quote("NIFTY 50 25,114.30 ▲ 0.42%"))
+check(s == 200 and d.get("term") == "ipob_index:nifty-50", "hub-preview by ticker label (price stripped)")
+s, _, d = preview("name=" + urllib.parse.quote("Delta Foods IPO"))
+check(s == 200 and d.get("term") == "ipob_ipo:delta-foods-ipo", "hub-preview by IPO name")
+s, _, d = preview("name=ACMERINGS")
+check(s == 200 and d.get("term") == "ipob_stock:acmerings", "hub-preview by NSE symbol")
+check(preview("name=UNKNOWNCO%201%2C234.00")[0] == 404, "unknown label -> 404 (no popover)")
+s, _, d = preview("name=" + urllib.parse.quote("NIFTY BANK 54,210.50 ▼ 0.21%"))
+check(s == 200 and d.get("term") == "ipob_index:bank-nifty", "ticker alias NIFTY BANK -> Bank Nifty hub")
+s, _, d = preview("name=" + urllib.parse.quote("S&P BSE SENSEX"))
+check(s == 200 and d.get("term") == "ipob_index:sensex" and d.get("posts") == [], "alias S&P BSE SENSEX -> Sensex hub (no posts yet)")
+check(preview("term=bogus")[0] == 400 and preview("")[0] == 400, "bad or missing parameter -> 400")
+
+s, _, html = get("/index/nifty-50/")
+b = main_html(html)
+check("Nifty 50 constituents (2)" in b and 'href="' + SITE + '/stock/acmerings/"' in b, "index hub lists constituents, linked to stock hubs")
+check(re.search(r"<span>RELIANCE</span>", b) is not None and "List as of 30 Sep 2026" in b and "NSE Indices" in b,
+      "constituent without a hub is plain text; list date and source shown")
+s, _, html = get("/stock/acmerings/")
+b = main_html(html)
+check("Consumer Durables" in b and re.search(r'Part of:\s*<a href="' + re.escape(SITE) + r'/index/nifty-50/">Nifty 50</a>', b),
+      "stock hub shows sector and its index")
+s, _, html = get("/")
+check("assets/ticker.js" in html and "window.ipobHubsTicker=" in html and "hub-preview" in html,
+      "ticker script + config on front-end pages")
 
 print(f"\n{len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)

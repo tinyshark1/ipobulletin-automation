@@ -205,12 +205,18 @@ function ipob_hubs_simple_view( $term ) {
 		);
 		$ipo_terms = is_wp_error( $found ) ? array() : $found;
 	}
+	$is_index = 'ipob_index' === $term->taxonomy;
 	return array(
-		'term'      => $term,
-		'name'      => $term->name,
-		'meta'      => ipob_hubs_term_meta( $term ),
-		'posts'     => $posts,
-		'ipo_terms' => $ipo_terms,
-		'indexable' => count( $posts ) >= 2,
+		'term'         => $term,
+		'name'         => $term->name,
+		'meta'         => ipob_hubs_term_meta( $term ),
+		'posts'        => $posts,
+		'ipo_terms'    => $ipo_terms,
+		'sector'       => $is_index ? '' : (string) get_term_meta( $term->term_id, 'sector', true ),
+		'indices'      => $is_index ? array() : ipob_hubs_stock_indices( $term ),
+		'constituents' => $is_index ? ipob_hubs_index_constituents( $term ) : array(),
+		'const_as_of'  => $is_index ? (string) get_term_meta( $term->term_id, 'constituents_as_of', true ) : '',
+		'const_source' => $is_index ? (string) get_term_meta( $term->term_id, 'constituents_source', true ) : '',
+		'indexable'    => count( $posts ) >= 2,
 	);
 }

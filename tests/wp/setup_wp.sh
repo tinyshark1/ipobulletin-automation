@@ -19,6 +19,7 @@ wp rewrite structure '/%postname%/' --hard
 ln -sfn "$REPO/wp-plugin/ipob-hubs" "$WP_DIR/wp-content/plugins/ipob-hubs"
 ln -sfn "$REPO/wp-plugin/ipob-mail" "$WP_DIR/wp-content/plugins/ipob-mail"
 mkdir -p "$WP_DIR/wp-content/mu-plugins" && ln -sfn "$REPO/tests/wp/mu/fake-theme-mail.php" "$WP_DIR/wp-content/mu-plugins/fake-theme-mail.php"
+ln -sfn "$REPO/tests/wp/mu/fake-ticker.php" "$WP_DIR/wp-content/mu-plugins/fake-ticker.php"
 wp plugin activate ipob-hubs ipob-mail
 wp user application-password create admin tests --porcelain > "$WP_DIR/.app-password"
 wp rewrite flush --hard
@@ -35,7 +36,13 @@ ZETA=$(term ipob_ipo "Zeta Labs IPO" zeta-labs-ipo)
 STOCK=$(term ipob_stock "Acme Smart Rings Ltd" acmering)
 wp term meta update "$STOCK" nse_symbol ACMERINGS
 wp term update ipob_stock "$STOCK" --slug=acmerings            # symbol change: old slug must 301
+wp term meta update "$STOCK" sector "Consumer Durables"
 NIFTY=$(term ipob_index "Nifty 50" nifty-50)
+wp term meta update "$NIFTY" constituents "RELIANCE,ACMERINGS"
+wp term meta update "$NIFTY" constituents_as_of 2026-09-30
+wp term meta update "$NIFTY" constituents_source "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv"
+BANKNIFTY=$(term ipob_index "Bank Nifty" bank-nifty)
+term ipob_index "Sensex" sensex >/dev/null                      # hub with no posts yet: preview must stay hidden
 
 post() {  # title date tax term_id
   local id; id=$(wp post create --post_title="$1" --post_status=publish --post_date="$2" --post_content="Test article." --porcelain)
@@ -50,4 +57,5 @@ post "Delta Foods SME IPO: issue details" "2026-09-30 09:00:00" ipob_ipo "$DELTA
 post "Zeta Labs files draft papers" "2026-09-28 09:00:00" ipob_ipo "$ZETA" >/dev/null
 post "Nifty 50 ends higher on bank gains" "2026-09-29 16:00:00" ipob_index "$NIFTY" >/dev/null
 post "Nifty 50 weekly wrap" "2026-09-30 16:00:00" ipob_index "$NIFTY" >/dev/null
+post "Bank Nifty slips as lenders weigh on market" "2026-09-30 15:00:00" ipob_index "$BANKNIFTY" >/dev/null
 echo "seeded"
