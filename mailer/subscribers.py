@@ -3,6 +3,9 @@ Subscriber list. Source of truth is WordPress: the theme's GET /wp-json/ipob/v1/
 the homepage box). People who unsubscribe through our links are kept by the ipob-mail plugin as SHA-256
 hashes and exposed at GET /wp-json/ipob/v1/mail-suppressions; they are always removed before sending.
 If either list can't be read, active_subscribers() returns None and callers send nothing.
+Per-reader choices (Morning Brief / IPO alerts / Sunday roundup) come from GET /wp-json/ipob/v1/mail-prefs
+(hashed, ipob-mail >= 1.1.0); audience(kind) applies them. Without that endpoint everyone gets the defaults
+(Morning Brief only).
 Addresses are held in memory only: never printed, logged or written to disk.
 """
 import json
@@ -61,3 +64,39 @@ def active_subscribers():
     active = filter_active(emails, suppressed)
     print(f"[MAIL] subscribers: {len(emails)} total, {len(emails) - len(active)} unsubscribed, {len(active)} active")
     return active
+
+
+DEFAULT_PREFS = {"brief": True, "alerts": False, "weekly": False}
+
+
+def parse_prefs(data):
+    """(defaults, {hash: {kind: bool}}) from the mail-prefs payload; plugin defaults win over ours."""
+    defaults = dict(DEFAULT_PREFS)
+    prefs = {}
+    if isinstance(data, dict):
+        if isinstance(data.get("defaults"), dict):
+            defaults.update({k: bool(v) for k, v in data["defaults"].items() if k in DEFAULT_PREFS})
+        if isinstance(data.get("prefs"), dict):
+            for h, row in data["prefs"].items():
+                if isinstance(h, str) and re.fullmatch(r"[0-9a-f]{64}", h) and isinstance(row, dict):
+                    prefs[h] = {k: bool(v) for k, v in row.items() if k in DEFAULT_PREFS}
+    return defaults, prefs
+
+
+def wants(email: str, kind: str, defaults: dict, prefs: dict) -> bool:
+    return prefs.get(links.email_hash(email), {}).get(kind, defaults.get(kind, False))
+
+
+def audience(kind: str):
+    """Active subscribers who chose `kind` (brief | alerts | weekly), or None when the lists are unavailable."""
+    active = active_subscribers()
+    if active is None:
+        return None
+    try:
+        defaults, prefs = parse_prefs(_get_json("ipob/v1/mail-prefs"))
+    except Exception as e:
+        print(f"[MAIL] preferences unavailable ({type(e).__name__}); using defaults (Morning Brief only)")
+        defaults, prefs = dict(DEFAULT_PREFS), {}
+    chosen = [e for e in active if wants(e, kind, defaults, prefs)]
+    print(f"[MAIL] audience {kind}: {len(chosen)} of {len(active)} active subscribers")
+    return chosen

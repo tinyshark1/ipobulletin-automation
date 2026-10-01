@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: IPO Bulletin Mail
- * Description: Unsubscribe (incl. RFC 8058 one-click) and email preferences for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
- * Version: 1.0.0
+ * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup) and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
+ * Version: 1.1.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -18,11 +18,23 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IPOB_MAIL_VERSION       = '1.0.0';
+const IPOB_MAIL_VERSION       = '1.1.0';
 const IPOB_MAIL_ALERT_PREFIX  = '[IPO Bulletin Alert]';
 const IPOB_MAIL_OPT_SUPPRESS  = 'ipob_mail_suppressed';
 const IPOB_MAIL_OPT_BLOCKED   = 'ipob_mail_blocked_alerts';
 const IPOB_MAIL_GRIEVANCE     = 'grievance@ipobulletin.com';
+const IPOB_MAIL_OPT_PREFS     = 'ipob_mail_prefs';
+const IPOB_MAIL_OPT_ALERT_LOG = 'ipob_mail_alert_log';
+const IPOB_MAIL_ALERTS_PER_DAY = 3;
+
+/** Email kinds a reader can choose. Defaults apply to everyone who has never saved preferences. */
+function ipob_mail_kinds() {
+	return array(
+		'brief'  => array( 'label' => 'Morning Brief', 'help' => 'One email a day at about 07:30 IST: today on Dalal Street, GMP snapshot and top stories.', 'default' => true ),
+		'alerts' => array( 'label' => 'IPO alerts', 'help' => 'Short alerts when an IPO opens, when allotment is out and on listing day. At most ' . IPOB_MAIL_ALERTS_PER_DAY . ' a day.', 'default' => false ),
+		'weekly' => array( 'label' => 'Sunday roundup', 'help' => 'The week\'s most important IPO stories, every Sunday morning.', 'default' => false ),
+	);
+}
 
 function ipob_mail_secret() {
 	return defined( 'IPOB_MAIL_SECRET' ) ? (string) IPOB_MAIL_SECRET : '';
@@ -80,6 +92,32 @@ function ipob_mail_set_suppressed( $email, $suppressed ) {
 	do_action( $suppressed ? 'ipob_mail_unsubscribed' : 'ipob_mail_resubscribed', $email );
 }
 
+function ipob_mail_all_prefs() {
+	$all = get_option( IPOB_MAIL_OPT_PREFS, array() );
+	return is_array( $all ) ? $all : array();
+}
+
+/** array( kind => bool ) for one address, with defaults for kinds never saved. */
+function ipob_mail_get_prefs( $email ) {
+	$saved = ipob_mail_all_prefs()[ ipob_mail_hash( $email ) ] ?? array();
+	$out   = array();
+	foreach ( ipob_mail_kinds() as $kind => $cfg ) {
+		$out[ $kind ] = isset( $saved[ $kind ] ) ? (bool) $saved[ $kind ] : $cfg['default'];
+	}
+	return $out;
+}
+
+function ipob_mail_save_prefs( $email, $prefs ) {
+	$all  = ipob_mail_all_prefs();
+	$hash = ipob_mail_hash( $email );
+	$row  = array();
+	foreach ( array_keys( ipob_mail_kinds() ) as $kind ) {
+		$row[ $kind ] = ! empty( $prefs[ $kind ] );
+	}
+	$all[ $hash ] = $row;
+	update_option( IPOB_MAIL_OPT_PREFS, $all, false );
+}
+
 /** r***@example.com, so the page confirms which address without echoing it in full. */
 function ipob_mail_mask( $email ) {
 	list( $local, $domain ) = array_pad( explode( '@', $email, 2 ), 2, '' );
@@ -117,6 +155,12 @@ add_action( 'parse_request', function ( $wp ) {
 			echo 'Unsubscribed';
 			exit;
 		}
+	} elseif ( $post && 'save' === $action ) {
+		$chosen = isset( $_POST['pref'] ) && is_array( $_POST['pref'] ) ? array_map( 'sanitize_key', wp_unslash( $_POST['pref'] ) ) : array();
+		ipob_mail_save_prefs( $email, array_fill_keys( $chosen, true ) );
+		if ( ! $chosen ) {
+			ipob_mail_set_suppressed( $email, true );          // nothing chosen = unsubscribe from everything
+		}
 	} elseif ( $post && 'resubscribe' === $action ) {
 		ipob_mail_set_suppressed( $email, false );
 	} elseif ( $post && 'unsubscribe' === $action ) {
@@ -134,7 +178,17 @@ add_action( 'parse_request', function ( $wp ) {
 	if ( $off ) {
 		ipob_mail_page( 200, 'You are unsubscribed', '<p><strong>' . $masked . '</strong> will not receive IPO Bulletin emails any more. It can take up to a day for emails already queued to stop.</p>' . $button( 'resubscribe', 'Subscribe again' ) );
 	}
-	ipob_mail_page( 200, 'Email preferences', '<p><strong>' . $masked . '</strong> is subscribed to the IPO Bulletin <strong>Morning Brief</strong>, one email a day at about 07:30 IST.</p><p>More choices (instant alerts for IPO openings, allotment and listing day; a Sunday weekly roundup) are coming soon.</p>' . $button( 'unsubscribe', 'Unsubscribe from all emails' ) );
+	$prefs  = ipob_mail_get_prefs( $email );
+	$notice = 'save' === $action ? '<p class="ok" role="status">Saved. Your choices apply from the next email.</p>' : '';
+	$rows   = '';
+	foreach ( ipob_mail_kinds() as $kind => $cfg ) {
+		$id    = 'ipob-pref-' . $kind;
+		$rows .= '<div class="opt"><input type="checkbox" id="' . esc_attr( $id ) . '" name="pref[]" value="' . esc_attr( $kind ) . '"' . checked( $prefs[ $kind ], true, false ) . '>'
+			. '<label for="' . esc_attr( $id ) . '"><strong>' . esc_html( $cfg['label'] ) . '</strong><span>' . esc_html( $cfg['help'] ) . '</span></label></div>';
+	}
+	$form = '<form method="post" action="' . esc_url( $self ) . '"><fieldset><legend>Emails for <strong>' . $masked . '</strong></legend>' . $rows
+		. '</fieldset><input type="hidden" name="ipob_action" value="save"><button type="submit">Save preferences</button></form>';
+	ipob_mail_page( 200, 'Email preferences', $notice . $form . '<p class="alt">Prefer no emails at all?</p>' . $button( 'unsubscribe', 'Unsubscribe from all emails' ) );
 }, 0 );
 
 function ipob_mail_page( $status, $title, $body_html ) {
@@ -148,11 +202,25 @@ function ipob_mail_page( $status, $title, $body_html ) {
 		. 'body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}'
 		. 'main{max-width:560px;margin:40px auto;padding:24px 16px}.card{background:var(--card);border:1px solid var(--bd);border-top:4px solid #0ea5e9;border-radius:8px;padding:24px}'
 		. 'h1{font-size:22px;margin:0 0 12px}a{color:var(--ln)}button{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:6px;background:#0369a1;color:#fff;cursor:pointer}'
-		. 'button:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}footer{color:var(--mu);font-size:13px;margin-top:16px}'
+		. 'button:focus-visible,input:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}'
+		. 'fieldset{border:0;padding:0;margin:0 0 16px}legend{margin-bottom:8px}.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--bd)}'
+		. '.opt input{margin-top:5px;width:18px;height:18px}.opt label{display:grid;gap:2px;cursor:pointer}.opt span{color:var(--mu);font-size:14px}'
+		. '.ok{background:#dcfce7;color:#14532d;padding:8px 12px;border-radius:6px}.alt{margin:24px 0 8px;color:var(--mu)}footer{color:var(--mu);font-size:13px;margin-top:16px}'
 		. '</style></head><body><main><div class="card"><h1>' . esc_html( $title ) . '</h1>' . $body_html . '</div>'
 		. '<footer>Team IPO Bulletin · Kenduadih, Dhanbad, Jharkhand 828116 · <a href="mailto:' . IPOB_MAIL_GRIEVANCE . '">' . IPOB_MAIL_GRIEVANCE . '</a> · <a href="' . $home . '">ipobulletin.com</a></footer>'
 		. '</main></body></html>';
 	exit;
+}
+
+/** Today's alert log (a new date starts a fresh log). */
+function ipob_mail_alert_log( $date ) {
+	$log = get_option( IPOB_MAIL_OPT_ALERT_LOG, array() );
+	if ( ! is_array( $log ) || ( $log['date'] ?? '' ) !== $date ) {
+		$log = array( 'date' => $date, 'events' => array(), 'counts' => array() );
+	}
+	$log['counts'] = is_array( $log['counts'] ?? null ) ? $log['counts'] : array();   // JSON: [] when empty
+	$log['limit']  = IPOB_MAIL_ALERTS_PER_DAY;
+	return $log;
 }
 
 // ---- REST ---------------------------------------------------------------------------------------------------
@@ -173,6 +241,67 @@ add_action( 'rest_api_init', function () {
 	);
 	register_rest_route(
 		'ipob/v1',
+		'/mail-prefs',
+		array(
+			'methods'             => 'GET',
+			'permission_callback' => function () {
+				return current_user_can( 'edit_posts' );
+			},
+			'callback'            => function () {
+				$defaults = array();
+				foreach ( ipob_mail_kinds() as $kind => $cfg ) {
+					$defaults[ $kind ] = $cfg['default'];
+				}
+				return array( 'defaults' => $defaults, 'prefs' => (object) ipob_mail_all_prefs() );
+			},
+		)
+	);
+	// Alert send log for the pipeline: which events went out today and how many alerts each reader got
+	// (hashed), so re-runs never repeat an event and nobody gets more than IPOB_MAIL_ALERTS_PER_DAY.
+	register_rest_route(
+		'ipob/v1',
+		'/mail-alert-log',
+		array(
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => function () {
+					return current_user_can( 'edit_posts' );
+				},
+				'args'                => array( 'date' => array( 'required' => true, 'type' => 'string', 'pattern' => '^\\d{4}-\\d{2}-\\d{2}$' ) ),
+				'callback'            => function ( WP_REST_Request $r ) {
+					return ipob_mail_alert_log( $r['date'] );
+				},
+			),
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => function () {
+					return current_user_can( 'edit_posts' );
+				},
+				'callback'            => function ( WP_REST_Request $r ) {
+					$date = (string) $r['date'];
+					if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
+						return new WP_Error( 'ipob_bad_date', 'date must be YYYY-MM-DD', array( 'status' => 400 ) );
+					}
+					$log = ipob_mail_alert_log( $date );
+					foreach ( (array) $r['events'] as $key ) {
+						$key = substr( sanitize_text_field( (string) $key ), 0, 120 );
+						if ( '' !== $key && ! in_array( $key, $log['events'], true ) ) {
+							$log['events'][] = $key;
+						}
+					}
+					foreach ( (array) $r['hashes'] as $hash ) {
+						if ( is_string( $hash ) && preg_match( '/^[0-9a-f]{64}$/', $hash ) ) {
+							$log['counts'][ $hash ] = ( $log['counts'][ $hash ] ?? 0 ) + 1;
+						}
+					}
+					update_option( IPOB_MAIL_OPT_ALERT_LOG, $log, false );
+					return $log;
+				},
+			),
+		)
+	);
+	register_rest_route(
+		'ipob/v1',
 		'/mail-status',
 		array(
 			'methods'             => 'GET',
@@ -186,6 +315,7 @@ add_action( 'rest_api_init', function () {
 					'theme_alerts_allowed' => ipob_mail_theme_alerts_allowed(),
 					'blocked_alerts'       => (int) get_option( IPOB_MAIL_OPT_BLOCKED, 0 ),
 					'unsubscribed'         => count( ipob_mail_suppressed() ),
+					'saved_preferences'    => count( ipob_mail_all_prefs() ),
 				);
 			},
 		)

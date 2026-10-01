@@ -3,11 +3,13 @@ Morning Brief runner (GitHub Actions cron 02:00 UTC = 07:30 IST, .github/workflo
 
     python tools/morning_brief.py --out out/morning-brief            # render only (HTML + text + summary)
     python tools/morning_brief.py --out out/morning-brief --send     # render, then send per the rollout rules
+    python tools/morning_brief.py --weekly --out out/weekly --send   # Sunday Roundup (last 7 days)
 
 Rollout (safety):
   DIGEST_LIVE not true   -> send only to DIGEST_PREVIEW_TO (comma-separated); if that is unset, send nothing
                             (the rendered HTML is still written for the workflow artifact)
-  DIGEST_LIVE=true       -> every active subscriber (WordPress list minus ipob-mail unsubscribes)
+  DIGEST_LIVE=true       -> every active subscriber who chose this email on the preferences page
+                            (Morning Brief is on by default, Sunday Roundup is opt-in)
 Skips the day (no send) when fewer than 2 stories were published in the last 24 h.
 Logs counts only; recipient addresses are never printed.
 """
@@ -57,13 +59,15 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default="out/morning-brief")
     ap.add_argument("--send", action="store_true", help="send per DIGEST_LIVE / DIGEST_PREVIEW_TO")
     ap.add_argument("--now", help="ISO time (IST if naive), for tests and back-dated previews")
+    ap.add_argument("--weekly", action="store_true", help="Sunday Roundup instead of the Morning Brief")
     args = ap.parse_args(argv)
 
     now = None
     if args.now:
         now = _dt.datetime.fromisoformat(args.now)
         now = now if now.tzinfo else now.replace(tzinfo=mb.IST)
-    brief = mb.collect(now)
+    brief = mb.collect(now, weekly=args.weekly)
+    kind = "weekly" if args.weekly else "brief"
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     summary = {"date": brief["date"].isoformat(), "stories": len(brief["stories"]), "events": len(brief["events"]),
@@ -72,6 +76,7 @@ def main(argv=None) -> int:
 
     def finish(status: str, code: int = 0) -> int:
         summary["status"] = status
+        summary["kind"] = kind
         (out / "summary.json").write_text(json.dumps(summary, indent=2))
         print(f"[BRIEF] {status} | " + ", ".join(f"{k}={v}" for k, v in summary.items() if k != "status"))
         return code
@@ -81,8 +86,9 @@ def main(argv=None) -> int:
 
     secret = settings.link_secret()
     subj, html_out, text_out = fit(brief, secret)
-    (out / "morning-brief.html").write_text(html_out, encoding="utf-8")
-    (out / "morning-brief.txt").write_text(text_out, encoding="utf-8")
+    stem = "sunday-roundup" if args.weekly else "morning-brief"
+    (out / f"{stem}.html").write_text(html_out, encoding="utf-8")
+    (out / f"{stem}.txt").write_text(text_out, encoding="utf-8")
     summary["subject"] = subj
     summary["html_bytes"] = len(html_out.encode())
 
@@ -92,8 +98,8 @@ def main(argv=None) -> int:
         return finish("not sent: MAIL_LINK_SECRET is not set (unsubscribe links would not work)")
     live = truthy(os.getenv("DIGEST_LIVE"))
     if live:
-        from mailer.subscribers import active_subscribers
-        recipients = active_subscribers()
+        from mailer.subscribers import audience
+        recipients = audience(kind)
         if recipients is None:
             return finish("not sent: subscriber or unsubscribe list unavailable", 1)
     else:
@@ -108,7 +114,7 @@ def main(argv=None) -> int:
     for email in recipients:
         s, h, t = mb.render_brief(brief, email, secret)
         messages.append(Message(email, s, h, t, links.list_unsubscribe_headers(email, secret)))
-    counts = send_all(messages, sender, label="morning brief " + ("live" if live else "preview"))
+    counts = send_all(messages, sender, label=f"{kind} " + ("live" if live else "preview"))
     summary.update(sent=counts["sent"], failed=counts["failed"], audience="live" if live else "preview")
     return finish("sent" if counts["sent"] else "send failed", 0 if counts["sent"] or not messages else 1)
 

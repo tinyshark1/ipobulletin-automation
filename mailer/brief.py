@@ -8,6 +8,9 @@ Sections (each omitted when it has nothing to show, never "N/A"):
   TOP STORIES            6-8 posts from the last 24 h via WP REST (thumbnail, headline, one-line summary, Read link)
   LEARN                  one IPO Guides explainer
 Links to IPO hub pages (ipob-hubs) are added where the hub exists.
+
+Sunday Roundup (weekly=True): top stories of the last 7 days, spread across the days (newest day first,
+round-robin), plus the Learn link; no Dalal Street or GMP sections.
 """
 from __future__ import annotations
 
@@ -22,6 +25,7 @@ from research.entity_terms import clean_company, hub_slug
 IST = ltd.IST
 MIN_STORIES = 2
 MAX_STORIES = 8
+MAX_WEEKLY_STORIES = 10
 GUIDES_CATEGORY_SLUG = "ipo-guides"
 EVENT_ORDER = ("Opens", "Closes", "Allotment", "Lists")
 EVENT_FIELDS = {
@@ -122,20 +126,40 @@ def story(post: Dict, campaign: str) -> Dict:
     }
 
 
-def top_stories(fetch: Fetch, now: _dt.datetime, campaign: str, exclude_category: Optional[int] = None) -> List[Dict]:
-    after = (now - _dt.timedelta(hours=24)).astimezone(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
-    params = {"after": after, "per_page": 20, "orderby": "date", "order": "desc", "status": "publish",
-              "_embed": "wp:featuredmedia,wp:term"}
+def top_stories(fetch: Fetch, now: _dt.datetime, campaign: str, exclude_category: Optional[int] = None,
+                hours: int = 24, limit: int = MAX_STORIES) -> List[Dict]:
+    after = (now - _dt.timedelta(hours=hours)).astimezone(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    params = {"after": after, "per_page": 100 if hours > 24 else 20, "orderby": "date", "order": "desc",
+              "status": "publish", "_embed": "wp:featuredmedia,wp:term"}
     if exclude_category:
         params["categories_exclude"] = exclude_category
-    posts = _wp_get("wp/v2/posts", params, fetch) or []
+    posts = []
+    for page in range(1, 4 if hours > 24 else 2):
+        batch = _wp_get("wp/v2/posts", {**params, "page": page}, fetch)
+        if not isinstance(batch, list) or not batch:
+            break
+        posts += batch
+        if len(batch) < params["per_page"]:
+            break
     out, seen = [], set()
-    for p in posts if isinstance(posts, list) else []:
+    for p in posts:
         s = story(p, campaign)
         if s["title"] and s["title"].lower() not in seen:
             seen.add(s["title"].lower())
+            s["day"] = str(p.get("date") or "")[:10]
             out.append(s)
-    return out[:MAX_STORIES]
+    if hours <= 24:
+        return out[:limit]
+    by_day: Dict[str, List[Dict]] = {}
+    for s in out:
+        by_day.setdefault(s["day"], []).append(s)
+    days = sorted(by_day, reverse=True)
+    picked = []
+    while len(picked) < limit and any(by_day[d] for d in days):
+        for d in days:
+            if by_day[d] and len(picked) < limit:
+                picked.append(by_day[d].pop(0))
+    return picked
 
 
 def learn_link(fetch: Fetch, today: _dt.date, campaign: str, category_id: Optional[int]) -> Optional[Dict]:
@@ -165,19 +189,23 @@ def existing_hubs(fetch: Fetch, slugs: List[str]) -> Dict[str, str]:
 
 
 # ---- assemble ---------------------------------------------------------------------------------------------
-def collect(now: Optional[_dt.datetime] = None, fetch: Fetch = None) -> Dict:
+def collect(now: Optional[_dt.datetime] = None, fetch: Fetch = None, weekly: bool = False) -> Dict:
     fetch = fetch or ltd.http_get_json
     now = (now or _dt.datetime.now(IST)).astimezone(IST)
     today = now.date()
-    campaign = "morning-brief-" + today.isoformat()
+    campaign = ("weekly-roundup-" if weekly else "morning-brief-") + today.isoformat()
     guides = guides_category_id(fetch)
-    stories = top_stories(fetch, now, campaign, exclude_category=guides)
-    events = todays_events(fetch, today)
-    gmp = gmp_snapshot(fetch, now)
+    if weekly:
+        stories = top_stories(fetch, now, campaign, exclude_category=guides, hours=24 * 7, limit=MAX_WEEKLY_STORIES)
+        events, gmp = [], None
+    else:
+        stories = top_stories(fetch, now, campaign, exclude_category=guides)
+        events = todays_events(fetch, today)
+        gmp = gmp_snapshot(fetch, now)
     hubs = existing_hubs(fetch, [e["slug"] for e in events] + [r["slug"] for r in (gmp or {}).get("rows", [])])
     for row in events + (gmp or {}).get("rows", []):
         row["hub_url"] = links.with_utm(hubs[row["slug"]], campaign) if row["slug"] in hubs else None
-    return {"date": today, "now": now, "campaign": campaign, "events": events, "gmp": gmp,
+    return {"date": today, "now": now, "campaign": campaign, "events": events, "gmp": gmp, "weekly": weekly,
             "stories": stories, "learn": learn_link(fetch, today, campaign, guides)}
 
 
@@ -193,17 +221,25 @@ def preheader(brief: Dict) -> str:
     return " · ".join(parts)
 
 
+def title(brief: Dict) -> str:
+    return "Sunday Roundup" if brief.get("weekly") else "Morning Brief"
+
+
 def subject(brief: Dict) -> str:
     lead = brief["stories"][0]["title"] if brief["stories"] else "Today's IPO news"
-    return f"Morning Brief · {brief['date'].strftime('%-d %b')} · {render.clean_text(lead, 70)}"
+    return f"{title(brief)} · {brief['date'].strftime('%-d %b')} · {render.clean_text(lead, 70)}"
 
 
 def render_brief(brief: Dict, email: str, secret: str = None, site: str = None) -> tuple:
     """(subject, html, text) for one recipient (the footer links are personal)."""
     subj = subject(brief)
-    ctx = render.base_context(email, subj, preheader(brief), "Morning Brief", secret, site)
+    ctx = render.base_context(email, subj, preheader(brief), title(brief), secret, site)
+    week_start = brief["date"] - _dt.timedelta(days=6)
     ctx.update({
-        "date_label": brief["date"].strftime("%A, %-d %B %Y"),
+        "title": title(brief),
+        "date_label": (f"{week_start.strftime('%-d %b')} – {brief['date'].strftime('%-d %B %Y')}" if brief.get("weekly")
+                       else brief["date"].strftime("%A, %-d %B %Y")),
+        "stories_heading": "This week's top stories" if brief.get("weekly") else "Top stories",
         "events": brief["events"], "gmp": brief["gmp"], "stories": brief["stories"], "learn": brief["learn"],
         "gmp_note": "GMP is an unofficial grey-market indication, not published by SEBI, NSE or BSE, and does not predict listing gains.",
         "upcoming_url": links.with_utm(f"{site or settings.SITE_URL}/upcoming-ipos/", brief["campaign"]),

@@ -1,16 +1,22 @@
 name: Morning Brief
 
-# Daily subscriber email at 07:30 IST (02:00 UTC). Safety rollout:
+# Daily subscriber email at 07:30 IST (02:00 UTC), plus the opt-in Sunday Roundup at 09:00 IST (03:30 UTC Sunday).
+# Safety rollout:
 #   DIGEST_LIVE (repo variable or secret) not "true" -> only DIGEST_PREVIEW_TO (secret, comma-separated) gets it;
 #   DIGEST_PREVIEW_TO unset -> nothing is sent. The rendered HTML is always uploaded as the "morning-brief" artifact.
 # Manual runs render only unless "send" is ticked.
 on:
   schedule:
     - cron: '0 2 * * *'
+    - cron: '30 3 * * 0'
   workflow_dispatch:
     inputs:
       send:
         description: "Send (per DIGEST_LIVE / DIGEST_PREVIEW_TO). Unticked = render only."
+        type: boolean
+        default: false
+      weekly:
+        description: "Sunday Roundup instead of the Morning Brief"
         type: boolean
         default: false
 
@@ -47,9 +53,12 @@ jobs:
           DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}
           DIGEST_LIVE: ${{ vars.DIGEST_LIVE || secrets.DIGEST_LIVE || 'false' }}
           SEND: ${{ github.event_name == 'schedule' || inputs.send }}
+          WEEKLY: ${{ github.event.schedule == '30 3 * * 0' || inputs.weekly }}
         run: |
-          if [ "$SEND" = "true" ]; then FLAG=--send; else FLAG=; fi
-          python tools/morning_brief.py --out out/morning-brief $FLAG
+          FLAGS=""
+          if [ "$SEND" = "true" ]; then FLAGS="$FLAGS --send"; fi
+          if [ "$WEEKLY" = "true" ]; then FLAGS="$FLAGS --weekly"; fi
+          python tools/morning_brief.py --out out/morning-brief $FLAGS
       - uses: actions/upload-artifact@v4
         if: always()
         with:

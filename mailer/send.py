@@ -146,8 +146,9 @@ def get_sender():
     return None
 
 
-def send_all(messages, sender, throttle: float = None, sleep=time.sleep, label: str = "email") -> dict:
-    """Sends each message with a pause between them. Returns and logs counts only."""
+def send_all(messages, sender, throttle: float = None, sleep=time.sleep, label: str = "email", on_sent=None) -> dict:
+    """Sends each message with a pause between them. Returns and logs counts only.
+    on_sent(message) is called after each successful send (e.g. to record who got an alert)."""
     throttle = settings.THROTTLE_SECONDS if throttle is None else throttle
     counts = {"sent": 0, "failed": 0, "errors": {}}
     messages = list(messages)
@@ -168,6 +169,8 @@ def send_all(messages, sender, throttle: float = None, sleep=time.sleep, label: 
             try:
                 sender.send(msg)
                 counts["sent"] += 1
+                if on_sent:
+                    on_sent(msg)
             except Exception as e:
                 counts["failed"] += 1
                 name = type(e).__name__
