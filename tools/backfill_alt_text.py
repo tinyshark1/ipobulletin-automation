@@ -12,6 +12,7 @@ Every planned / applied change is appended to data/alt_backfill_log.jsonl.
 
     python tools/backfill_alt_text.py               # dry run
     python tools/backfill_alt_text.py --execute     # apply (needs approval)
+    python tools/backfill_alt_text.py --report alt_backfill_report.md   # also write a Markdown report
 """
 from __future__ import annotations
 
@@ -147,12 +148,42 @@ def run(execute: bool = False, days: int = 30, items: Optional[Iterable[Dict]] =
     return results
 
 
+def write_report(path: Path, results: List[Dict], execute: bool, days: int) -> None:
+    """Markdown report of what was planned (dry run) or applied (execute)."""
+    mode = "EXECUTE" if execute else "DRY RUN"
+    lines = [f"# Alt-text backfill report ({mode})", "",
+             f"- Generated: {_dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
+             f"- Window: posts published in the last {days} days",
+             f"- Featured images with empty alt text: **{len(results)}**"]
+    if execute:
+        ok = sum(1 for r in results if r.get("ok"))
+        lines.append(f"- Updated: **{ok}**, failed: **{len(results) - ok}**")
+    else:
+        lines.append("- Nothing was changed. Re-run the workflow with mode `execute` to apply.")
+    lines += ["", "| Post | Media | Alt text | Result |", "|---|---|---|---|"]
+    for r in results:
+        res = "would update" if r.get("ok") is None else ("updated" if r["ok"] else "FAILED")
+        alt = str(r.get("alt", "")).replace("|", "\\|")
+        lines.append(f"| {r.get('post_id')} | {r.get('media_id')} | {alt} | {res} |")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Report written to {path}")
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--execute", action="store_true", help="apply the changes (default: dry run)")
     ap.add_argument("--days", type=int, default=30, help="look back this many days (default 30)")
+    ap.add_argument("--report", type=Path, default=None, help="also write a Markdown report to this path")
     args = ap.parse_args(argv)
-    run(execute=args.execute, days=args.days)
+    try:
+        results = run(execute=args.execute, days=args.days)
+    except Exception as e:                      # e.g. site unreachable; no secrets in the message
+        print(f"[ERROR] backfill failed: {type(e).__name__}: {str(e)[:200]}")
+        if args.report:
+            args.report.write_text(f"# Alt-text backfill report\n\nFailed: {type(e).__name__}\n", encoding="utf-8")
+        return 1
+    if args.report:
+        write_report(args.report, results, args.execute, args.days)
     return 0
 
 

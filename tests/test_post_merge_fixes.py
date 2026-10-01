@@ -205,6 +205,18 @@ def test_backfill_execute_updates_alt_only_with_throttle(tmp_path, monkeypatch):
 def test_backfill_cli_is_dry_run_by_default(monkeypatch):
     import tools.backfill_alt_text as BF
     seen = {}
-    monkeypatch.setattr(BF, "run", lambda execute, days: seen.update(execute=execute, days=days))
-    BF.main([])
+    monkeypatch.setattr(BF, "run", lambda execute, days: seen.update(execute=execute, days=days) or [])
+    assert BF.main([]) == 0
     assert seen == {"execute": False, "days": 30}
+
+
+def test_backfill_report_and_error_exit(tmp_path, monkeypatch):
+    import tools.backfill_alt_text as BF
+    results = [{"post_id": 3726, "media_id": 901, "alt": "AI-generated illustration: a | b", "ok": None}]
+    monkeypatch.setattr(BF, "run", lambda execute, days: results)
+    rep = tmp_path / "r.md"
+    assert BF.main(["--report", str(rep)]) == 0
+    text = rep.read_text()
+    assert "DRY RUN" in text and "**1**" in text and "| 3726 | 901 |" in text and "would update" in text
+    monkeypatch.setattr(BF, "run", lambda execute, days: (_ for _ in ()).throw(OSError("unreachable")))
+    assert BF.main(["--report", str(rep)]) == 1 and "Failed: OSError" in rep.read_text()
