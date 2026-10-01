@@ -225,3 +225,17 @@ def test_backfill_report_and_error_exit(tmp_path, monkeypatch):
 def test_exchanges_is_not_named_as_a_sector():
     assert S.describe_image({"story": "ipo_open", "sector": "exchanges"}) == \
         "AI-generated illustration for an article on an IPO."
+
+
+@pytest.mark.parametrize("sector,expected", [
+    ("it_software", "IT software"), ("it_services", "IT services"), ("fmcg", "FMCG"), ("nbfc", "NBFC"),
+    ("ev", "EV"), ("sme_lending", "SME lending"), ("psu_banks", "PSU banks"), ("bfsi", "BFSI"),
+    ("ai_tech", "AI technology"), ("power_steel", "power and steel"), ("pharma", "pharma"),
+])
+def test_sector_names_keep_acronym_casing(sector, expected):
+    assert S.industry_name(sector) == expected
+
+
+def test_alt_for_it_software_ipo_keeps_capitals():
+    alt = S.describe_image({"story": "ipo_open", "sector": "it_software"})
+    assert alt == "AI-generated illustration for an article on an IPO in the IT software sector."
