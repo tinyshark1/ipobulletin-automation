@@ -18,6 +18,20 @@ add_filter( 'query_vars', function ( $vars ) {
 	return array_merge( $vars, array( 'ipob_hub_archive', 'ipob_year', 'ipob_board' ) );
 } );
 
+/**
+ * ?year= on /ipo/ is our filter, but "year" is also a WordPress query var: left alone it turns the request into
+ * a date archive and redirect_canonical sends /ipo/?year=2026 to /2026/. Move it to ipob_year.
+ */
+add_filter( 'request', function ( $vars ) {
+	if ( ! empty( $vars['ipob_hub_archive'] ) && isset( $vars['year'] ) ) {
+		if ( empty( $vars['ipob_year'] ) ) {
+			$vars['ipob_year'] = $vars['year'];
+		}
+		unset( $vars['year'] );
+	}
+	return $vars;
+} );
+
 /** Archive filters from the path and/or query string, validated. */
 function ipob_hubs_archive_filters() {
 	$board  = get_query_var( 'ipob_board' ) ?: ( isset( $_GET['board'] ) ? wp_unslash( $_GET['board'] ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification

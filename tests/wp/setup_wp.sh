@@ -19,6 +19,7 @@ ln -sfn "$REPO/wp-plugin/ipob-hubs" "$WP_DIR/wp-content/plugins/ipob-hubs"
 ln -sfn "$REPO/wp-plugin/ipob-mail" "$WP_DIR/wp-content/plugins/ipob-mail"
 mkdir -p "$WP_DIR/wp-content/mu-plugins" && ln -sfn "$REPO/tests/wp/mu/fake-theme-mail.php" "$WP_DIR/wp-content/mu-plugins/fake-theme-mail.php"
 ln -sfn "$REPO/tests/wp/mu/fake-ticker.php" "$WP_DIR/wp-content/mu-plugins/fake-ticker.php"
+ln -sfn "$REPO/tests/wp/mu/fake-aioseo.php" "$WP_DIR/wp-content/mu-plugins/fake-aioseo.php"
 wp plugin activate ipob-hubs ipob-mail
 wp user application-password create admin tests --porcelain > "$WP_DIR/.app-password"
 wp user create reader reader@example.com --role=subscriber --user_pass=reader >/dev/null

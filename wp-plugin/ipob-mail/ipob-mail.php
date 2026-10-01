@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: IPO Bulletin Mail
- * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup) and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
- * Version: 1.2.0
+ * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup), bounce suppression and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
+ * Version: 1.2.1
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -16,12 +16,13 @@
  *   define( 'IPOB_MAIL_SECRET', '…' );            // then also set the same value as GitHub secret MAIL_LINK_SECRET
  *   define( 'IPOB_MAIL_THEME_ALERTS', false );     // true re-enables the theme's per-post alert emails (not recommended)
  *
- * Unsubscribed addresses are stored only as SHA-256 hashes (option ipob_mail_suppressed). Addresses are never logged.
+ * Unsubscribed and bounced addresses are stored only as SHA-256 hashes (options ipob_mail_suppressed and
+ * ipob_mail_bounces). Addresses are never logged.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const IPOB_MAIL_VERSION       = '1.2.0';
+const IPOB_MAIL_VERSION       = '1.2.1';
 const IPOB_MAIL_ALERT_PREFIX  = '[IPO Bulletin Alert]';
 const IPOB_MAIL_OPT_SUPPRESS  = 'ipob_mail_suppressed';
 const IPOB_MAIL_OPT_BLOCKED   = 'ipob_mail_blocked_alerts';
@@ -29,6 +30,10 @@ const IPOB_MAIL_GRIEVANCE     = 'grievance@ipobulletin.com';
 const IPOB_MAIL_OPT_PREFS     = 'ipob_mail_prefs';
 const IPOB_MAIL_OPT_ALERT_LOG = 'ipob_mail_alert_log';
 const IPOB_MAIL_ALERTS_PER_DAY = 3;
+const IPOB_MAIL_OPT_BOUNCES   = 'ipob_mail_bounces';
+const IPOB_MAIL_SOFT_LIMIT    = 3;     // soft bounces (4.x.x) ...
+const IPOB_MAIL_SOFT_DAYS     = 30;    // ... within this many days make an address inactive
+const IPOB_MAIL_SEEN_MAX      = 5000;  // processed bounce ids kept, so a re-read message is never counted twice
 
 /** Email kinds a reader can choose. Defaults apply to everyone who has never saved preferences. */
 function ipob_mail_kinds() {
@@ -130,8 +135,110 @@ function ipob_mail_set_suppressed( $email, $suppressed ) {
 		unset( $list[ $hash ] );
 	}
 	update_option( IPOB_MAIL_OPT_SUPPRESS, $list, false );
+	if ( ! $suppressed ) {
+		ipob_mail_clear_bounces( $email );                 // the reader asked to get emails again from a working inbox
+	}
 	/** Lets the theme (or a later version of this plugin) drop or restore the address in its own list. */
 	do_action( $suppressed ? 'ipob_mail_unsubscribed' : 'ipob_mail_resubscribed', $email );
+}
+
+// ---- bounces ----------------------------------------------------------------------------------------------
+// Fed by the pipeline (tools/process_bounces.py reads the news@ / alerts@ mailboxes over IMAP) as SHA-256 hashes:
+// a hard bounce (5.x.x) makes an address inactive at once; soft bounces (4.x.x) only count, and
+// IPOB_MAIL_SOFT_LIMIT of them within IPOB_MAIL_SOFT_DAYS make it inactive. Inactive hashes are part of
+// /mail-suppressions, so the Morning Brief, IPO alerts and Sunday roundup all skip them.
+
+/** array( 'list' => array( hash => array( 'hard' => ts, 'soft' => array( ts ), 'inactive' => ts ) ), 'seen' => array( id => ts ) ) */
+function ipob_mail_bounces() {
+	$b = get_option( IPOB_MAIL_OPT_BOUNCES, array() );
+	$b = is_array( $b ) ? $b : array();
+	return array(
+		'list' => is_array( $b['list'] ?? null ) ? $b['list'] : array(),
+		'seen' => is_array( $b['seen'] ?? null ) ? $b['seen'] : array(),
+	);
+}
+
+function ipob_mail_bounced_hashes( $bounces = null ) {
+	$bounces = $bounces ?? ipob_mail_bounces();
+	return array_keys( array_filter( $bounces['list'], function ( $row ) {
+		return ! empty( $row['inactive'] );
+	} ) );
+}
+
+function ipob_mail_clear_bounces( $email ) {
+	$b    = ipob_mail_bounces();
+	$hash = ipob_mail_hash( $email );
+	if ( isset( $b['list'][ $hash ] ) ) {
+		unset( $b['list'][ $hash ] );
+		update_option( IPOB_MAIL_OPT_BOUNCES, $b, false );
+	}
+}
+
+/**
+ * Applies bounce reports: each array( 'hash' => sha256 hex, 'type' => 'hard'|'soft', 'at' => unix time,
+ * 'id' => 32 hex, unique per bounce message and recipient ). Reports already seen are ignored.
+ * $dry_run computes the outcome without saving. Returns counts only.
+ */
+function ipob_mail_apply_bounces( $reports, $dry_run = false, $now = null ) {
+	$now   = $now ?? time();
+	$b     = ipob_mail_bounces();
+	$floor = $now - IPOB_MAIL_SOFT_DAYS * DAY_IN_SECONDS;
+	$stats = array( 'received' => 0, 'invalid' => 0, 'duplicates' => 0, 'hard' => 0, 'soft' => 0, 'newly_inactive' => 0 );
+	foreach ( (array) $reports as $r ) {
+		$stats['received']++;
+		$hash = is_array( $r ) ? strtolower( (string) ( $r['hash'] ?? '' ) ) : '';
+		$type = is_array( $r ) ? (string) ( $r['type'] ?? '' ) : '';
+		$id   = is_array( $r ) ? strtolower( (string) ( $r['id'] ?? '' ) ) : '';
+		if ( ! preg_match( '/^[0-9a-f]{64}$/', $hash ) || ! in_array( $type, array( 'hard', 'soft' ), true ) || ! preg_match( '/^[0-9a-f]{32}$/', $id ) ) {
+			$stats['invalid']++;
+			continue;
+		}
+		if ( isset( $b['seen'][ $id ] ) ) {
+			$stats['duplicates']++;
+			continue;
+		}
+		$at                = min( $now, max( 0, (int) ( $r['at'] ?? $now ) ) );
+		$b['seen'][ $id ]  = $now;
+		$row               = $b['list'][ $hash ] ?? array( 'hard' => 0, 'soft' => array(), 'inactive' => 0 );
+		$was_inactive      = ! empty( $row['inactive'] );
+		$stats[ $type ]++;
+		if ( 'hard' === $type ) {
+			$row['hard']     = max( (int) $row['hard'], $at );
+			$row['inactive'] = $row['inactive'] ?: $now;
+		} else {
+			$soft   = array_filter( array_map( 'intval', (array) $row['soft'] ), function ( $t ) use ( $floor ) {
+				return $t >= $floor;
+			} );
+			if ( $at >= $floor ) {
+				$soft[] = $at;
+			}
+			sort( $soft );
+			$row['soft'] = array_values( array_slice( $soft, -10 ) );
+			if ( count( $row['soft'] ) >= IPOB_MAIL_SOFT_LIMIT ) {
+				$row['inactive'] = $row['inactive'] ?: $now;
+			}
+		}
+		if ( ! $was_inactive && ! empty( $row['inactive'] ) ) {
+			$stats['newly_inactive']++;
+		}
+		$b['list'][ $hash ] = $row;
+	}
+	if ( count( $b['seen'] ) > IPOB_MAIL_SEEN_MAX ) {
+		asort( $b['seen'] );
+		$b['seen'] = array_slice( $b['seen'], -IPOB_MAIL_SEEN_MAX, null, true );
+	}
+	if ( ! $dry_run ) {
+		update_option( IPOB_MAIL_OPT_BOUNCES, $b, false );
+	}
+	$stats['inactive_total'] = count( ipob_mail_bounced_hashes( $b ) );
+	$stats['dry_run']        = (bool) $dry_run;
+	return $stats;
+}
+
+/** Bounce reports are written only by the pipeline: application password + edit_posts. */
+function ipob_mail_can_write_bounces() {
+	return function_exists( 'rest_get_authenticated_app_password' ) && rest_get_authenticated_app_password()
+		&& current_user_can( 'edit_posts' );
 }
 
 function ipob_mail_all_prefs() {
@@ -282,8 +389,13 @@ add_action( 'rest_api_init', function () {
 				return current_user_can( 'edit_posts' );
 			},
 			'callback'            => function () {
-				$hashes = array_keys( ipob_mail_suppressed() );
-				return new WP_REST_Response( array( 'hashes' => $hashes, 'count' => count( $hashes ) ), 200 );
+				$unsubscribed = array_keys( ipob_mail_suppressed() );
+				$bounced      = ipob_mail_bounced_hashes();
+				$hashes       = array_values( array_unique( array_merge( $unsubscribed, $bounced ) ) );
+				return new WP_REST_Response(
+					array( 'hashes' => $hashes, 'count' => count( $hashes ), 'unsubscribed' => count( $unsubscribed ), 'bounced' => count( $bounced ) ),
+					200
+				);
 			},
 		)
 	);
@@ -350,6 +462,33 @@ add_action( 'rest_api_init', function () {
 	);
 	register_rest_route(
 		'ipob/v1',
+		'/mail-bounces',
+		array(
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => function () {
+					return current_user_can( 'edit_posts' );
+				},
+				'callback'            => function () {
+					$b = ipob_mail_bounces();
+					return array( 'tracked' => count( $b['list'] ), 'inactive' => count( ipob_mail_bounced_hashes( $b ) ), 'processed' => count( $b['seen'] ) );
+				},
+			),
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => 'ipob_mail_can_write_bounces',
+				'callback'            => function ( WP_REST_Request $r ) {
+					$reports = $r['bounces'];
+					if ( ! is_array( $reports ) || count( $reports ) > 2000 ) {
+						return new WP_Error( 'ipob_bad_bounces', 'bounces must be a list of at most 2000 reports', array( 'status' => 400 ) );
+					}
+					return ipob_mail_apply_bounces( $reports, rest_sanitize_boolean( $r['dry_run'] ?? false ) );
+				},
+			),
+		)
+	);
+	register_rest_route(
+		'ipob/v1',
 		'/mail-secret',
 		array(
 			'methods'             => 'GET',
@@ -378,6 +517,7 @@ add_action( 'rest_api_init', function () {
 					'theme_alerts_allowed' => ipob_mail_theme_alerts_allowed(),
 					'blocked_alerts'       => (int) get_option( IPOB_MAIL_OPT_BLOCKED, 0 ),
 					'unsubscribed'         => count( ipob_mail_suppressed() ),
+					'bounced'              => count( ipob_mail_bounced_hashes() ),
 					'saved_preferences'    => count( ipob_mail_all_prefs() ),
 				);
 			},

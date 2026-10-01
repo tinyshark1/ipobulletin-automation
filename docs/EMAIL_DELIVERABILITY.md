@@ -84,6 +84,13 @@ then `p=quarantine`, and only later `p=reject`. A separate mailbox such as `dmar
   A `mailto:` fallback is added only when `MAIL_UNSUBSCRIBE_MAILTO` is set to a mailbox that is actually read.
 * Plain-text part, real Reply-To, one message per 2 s, counts-only logs.
 * No per-post bursts: `EMAIL_MODE` defaults to `digest`.
+* Bounces: `.github/workflows/bounces.yml` runs daily at 06:47 IST (before the Morning Brief). It reads bounce
+  reports from the news@ and alerts@ mailboxes over IMAP (`imap.ionos.com:993`, same passwords as SMTP) and sends
+  only SHA-256 hashes to ipob-mail (1.2.1+, `POST /wp-json/ipob/v1/mail-bounces`). A hard bounce (5.x.x, or IONOS
+  "This is a permanent error") makes the address inactive at once; soft bounces (4.x.x, delays) only count, and
+  3 within 30 days make it inactive. Inactive addresses are part of `/mail-suppressions`, so every email skips
+  them. A reader who clicks "Subscribe again" on the preferences page is active again. Processed reports are moved
+  to the `Processed-bounces` folder (never deleted). Manual runs are a read-only dry run by default.
 
 ## Checks after changing DNS
 * `dig +short TXT ipobulletin.com` → one `v=spf1 …` line.
