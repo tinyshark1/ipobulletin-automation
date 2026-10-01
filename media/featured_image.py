@@ -1318,6 +1318,28 @@ def generate_financial_media_asset(
 
     return payload
 
+# Alt text / caption for images produced in this process, keyed by local path (see image_alt_caption()).
+IMAGE_META: Dict[str, Dict[str, str]] = {}
+SYNTHETIC_METHODS = ("AI_GENERATED", "AI_LOGO_COMPOSITE", "FINANCIAL_CANVAS_SYNTHESIS")
+
+
+def _generic_alt(title: str, category: str, synthetic: bool = True) -> str:
+    from media.scene_image_engine import classify_story, detect_sector, describe_image
+    combo = {"story": classify_story(title, category), "sector": detect_sector(title, category)}
+    alt = describe_image(combo)
+    return alt if synthetic else alt.replace("AI-generated illustration", "Photo", 1)
+
+
+def image_alt_caption(image_path, title: str = "", category: str = "") -> Tuple[str, str]:
+    """(alt_text, caption) for a featured image: a factual description of the generic scene plus the
+    article topic, never company or brand names."""
+    from media.scene_image_engine import CAPTION
+    meta = IMAGE_META.get(str(image_path)) if image_path else None
+    if meta and meta.get("alt"):
+        return meta["alt"], meta.get("caption") or CAPTION
+    return _generic_alt(title, category), CAPTION
+
+
 def get_or_generate_image(title: str, category: str, slug: str, ticker: str = "", search_hint: str = "", is_ndtv_style: bool = False, force_scene: bool = False, article_text: str = "") -> Optional[Path]:
     """Seamless drop-in bridge for run_pipeline.py utilizing the new Lead Visual Strategist Asset Engine."""
     # Editorial scene tier (media/scene_image_engine.py): varied, realistic Gemini "Nano Banana"
@@ -1337,11 +1359,23 @@ def get_or_generate_image(title: str, category: str, slug: str, ticker: str = ""
                                          company_name=company, article_text=article_text)
             if scene and scene.get("path"):
                 print(f"[OK] Scene image ({scene.get('model')}): {scene['combo'].get('scene_id')} / {scene['combo'].get('setting')}")
+                IMAGE_META[str(Path(scene["path"]))] = {"alt": scene.get("alt", ""), "caption": scene.get("caption", "")}
                 return Path(scene["path"])
         except Exception as e_scene:
             print(f"[WARN] Scene image engine unavailable ({e_scene}) - using existing image tiers")
     asset_result = generate_financial_media_asset(title, category, slug, ticker, search_hint, is_ndtv_style=is_ndtv_style)
-    local_path = asset_result.get("output_image", {}).get("saved_local_path")
+    out = asset_result.get("output_image", {})
+    local_path = out.get("saved_local_path")
+    if local_path:
+        synthetic = out.get("source_method") in SYNTHETIC_METHODS
+        try:
+            from media.scene_image_engine import CAPTION
+            IMAGE_META[str(Path(local_path))] = {
+                "alt": _generic_alt(title, category, synthetic),
+                "caption": CAPTION if synthetic else (out.get("required_attribution") or ""),
+            }
+        except Exception:
+            pass
     return Path(local_path) if local_path else None
 
 def get_inline_reference_html(title: str, category: str, search_hint: str = "") -> str:

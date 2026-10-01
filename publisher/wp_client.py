@@ -123,8 +123,27 @@ def sync_author_profile(display_name: str, description: str, slug: Optional[str]
                 return {"success": False, "error": f"Profile update failed: {e2}"}
         return {"success": False, "error": f"Profile update failed: {e}"}
 
-def upload_media_asset(image_path: Path, alt_text: str = "") -> Optional[Dict[str, Any]]:
-    """Uploads an image (PNG or JPG) to WordPress Media Library and returns metadata with source URL."""
+def update_media_meta(media_id: int, alt_text: str = "", caption: str = "") -> bool:
+    """Sets alt text / caption on an existing media item (a raw upload cannot carry them)."""
+    payload = {k: v for k, v in (("alt_text", alt_text), ("caption", caption)) if v}
+    if not media_id or not payload:
+        return False
+    headers = get_auth_header()
+    headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/media/{int(media_id)}",
+                                 data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as response:
+            response.read()
+        return True
+    except Exception as e:
+        print(f"[WARN] Could not set alt text/caption on media {media_id}: {type(e).__name__}")
+        return False
+
+
+def upload_media_asset(image_path: Path, alt_text: str = "", caption: str = "") -> Optional[Dict[str, Any]]:
+    """Uploads an image (PNG or JPG) to WordPress Media Library, sets its alt text/caption,
+    and returns metadata with source URL."""
     if not image_path or not image_path.exists():
         return None
 
@@ -144,18 +163,21 @@ def upload_media_asset(image_path: Path, alt_text: str = "") -> Optional[Dict[st
         req = urllib.request.Request(url, data=image_data, headers=headers, method="POST")
         with urllib.request.urlopen(req, timeout=30) as response:
             media_obj = json.loads(response.read().decode("utf-8"))
-            return {
-                "id": media_obj.get("id"),
-                "url": media_obj.get("source_url"),
-                "title": media_obj.get("title", {}).get("rendered", "")
-            }
     except Exception as e:
         print(f"[WARN] Failed to upload media asset ({filename}): {e}")
         return None
+    media_id = media_obj.get("id")
+    meta_ok = update_media_meta(media_id, alt_text=alt_text, caption=caption) if (alt_text or caption) else False
+    return {
+        "id": media_id,
+        "url": media_obj.get("source_url"),
+        "title": media_obj.get("title", {}).get("rendered", ""),
+        "alt_set": meta_ok,
+    }
 
-def upload_featured_image(image_path: Path, alt_text: str = "") -> Optional[int]:
-    """Uploads an image to the WordPress Media Library and returns the attachment ID."""
-    res = upload_media_asset(image_path, alt_text=alt_text)
+def upload_featured_image(image_path: Path, alt_text: str = "", caption: str = "") -> Optional[int]:
+    """Uploads an image to the WordPress Media Library (with alt text/caption) and returns the attachment ID."""
+    res = upload_media_asset(image_path, alt_text=alt_text, caption=caption)
     return res.get("id") if res else None
 
 import html
