@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4479,
+      "title": "TNA Solutions IPO: SME Market Watch as Subscription Window Opens",
+      "link": "https://ipobulletin.com/ipo-news-analysis/tna-solutions-ipo-sme-market-watch-as-subscription-window-opens/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 06:33:33 AM IST"
+    },
+    {
       "id": 4473,
       "title": "Acme India Industries: Post-IPO Trading Dynamics & Valuation Benchmarks",
       "link": "https://ipobulletin.com/market-analysis/acme-india-industries-post-ipo-trading-dynamics-valuation-benchmarks/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/roongta-entertainment-ipo-drhp-filed-for-nse-sme-listing-fresh-issue-details/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-30 07:25:45 PM IST"
-    },
-    {
-      "id": 3695,
-      "title": "Nifty 50: H1FY27 Performance Review & H2 Outlook Amidst Volatility",
-      "link": "https://ipobulletin.com/market-analysis/nifty-50-h1fy27-performance-review-h2-outlook-amidst-volatility/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 06:53:24 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 05:27:01 AM IST",
+  "last_updated_at": "2026-10-01 06:33:33 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 05:27:01 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 06:33:33 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }

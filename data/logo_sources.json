@@ -1,4 +1,29 @@
 {
   "_format": "companies.<key> = {name, source_type: press_kit|wikimedia_commons, source_url (page stating the licence), file_url, license, recorded}. Only official, unmodified logos. Entries without a known licence are ignored. See media/logo_policy.py.",
-  "companies": {}
+  "companies": {
+    "nse": {
+      "name": "NSE",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LOGO_NSE_CMJN_BLANC.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/LOGO_NSE_CMJN_BLANC.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY-SA 4.0",
+      "recorded": "2026-10-01"
+    },
+    "bse": {
+      "name": "BSE",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:BSE_logo_new.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/BSE_logo_new.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "recorded": "2026-10-01"
+    },
+    "mcx": {
+      "name": "MCX",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Logo_Eb_MCxVBC.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Logo_Eb_MCxVBC.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY-SA 3.0",
+      "recorded": "2026-10-01"
+    }
+  }
 }
