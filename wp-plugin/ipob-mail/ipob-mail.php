@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: IPO Bulletin Mail
- * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup), "Follow this IPO" (double opt-in), welcome-series state, signed click / open signals and win-back pause, forward-to-a-friend referral counts, bounce suppression and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
- * Version: 1.6.0
+ * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup), "Follow this IPO" (double opt-in), welcome-series state, signed click / open signals and win-back pause, forward-to-a-friend referral counts, weekly email metrics, bounce suppression and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
+ * Version: 1.7.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IPOB_MAIL_VERSION       = '1.6.0';
+const IPOB_MAIL_VERSION       = '1.7.0';
 const IPOB_MAIL_ALERT_PREFIX  = '[IPO Bulletin Alert]';
 const IPOB_MAIL_OPT_SUPPRESS  = 'ipob_mail_suppressed';
 const IPOB_MAIL_OPT_BLOCKED   = 'ipob_mail_blocked_alerts';
@@ -129,12 +129,16 @@ function ipob_mail_is_suppressed( $email ) {
 function ipob_mail_set_suppressed( $email, $suppressed ) {
 	$list = ipob_mail_suppressed();
 	$hash = ipob_mail_hash( $email );
+	$was  = isset( $list[ $hash ] );
 	if ( $suppressed ) {
 		$list[ $hash ] = time();
 	} else {
 		unset( $list[ $hash ] );
 	}
 	update_option( IPOB_MAIL_OPT_SUPPRESS, $list, false );
+	if ( $suppressed && ! $was && function_exists( 'ipob_mail_count_key' ) ) {
+		ipob_mail_count_key( 'unsubscribes', 'all' );          // daily count for the weekly metrics (no address)
+	}
 	if ( ! $suppressed ) {
 		ipob_mail_clear_bounces( $email );                 // the reader asked to get emails again from a working inbox
 		ipob_mail_unpause( $email );
@@ -230,6 +234,11 @@ function ipob_mail_apply_bounces( $reports, $dry_run = false, $now = null ) {
 	}
 	if ( ! $dry_run ) {
 		update_option( IPOB_MAIL_OPT_BOUNCES, $b, false );
+		foreach ( array( 'hard', 'soft' ) as $t ) {
+			if ( $stats[ $t ] && function_exists( 'ipob_mail_count_key' ) ) {
+				ipob_mail_count_key( 'bounces', $t, $stats[ $t ] );
+			}
+		}
 	}
 	$stats['inactive_total'] = count( ipob_mail_bounced_hashes( $b ) );
 	$stats['dry_run']        = (bool) $dry_run;

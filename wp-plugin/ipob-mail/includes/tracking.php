@@ -76,16 +76,30 @@ function ipob_mail_campaign_kind( $campaign ) {
 }
 
 function ipob_mail_count( $what, $campaign, $n = 1 ) {
+	ipob_mail_count_key( $what, ipob_mail_campaign_kind( $campaign ), $n );
+}
+
+/** Adds $n to today's counter stats[day][what][key] (no reader ids). */
+function ipob_mail_count_key( $what, $kind, $n = 1 ) {
 	$stats = get_option( IPOB_MAIL_OPT_STATS, array() );
 	$stats = is_array( $stats ) ? $stats : array();
 	$day   = wp_date( 'Y-m-d' );
-	$kind  = ipob_mail_campaign_kind( $campaign );
 	$stats[ $day ][ $what ][ $kind ] = ( $stats[ $day ][ $what ][ $kind ] ?? 0 ) + $n;
 	if ( count( $stats ) > IPOB_MAIL_STATS_DAYS ) {
 		ksort( $stats );
 		$stats = array_slice( $stats, -IPOB_MAIL_STATS_DAYS, null, true );
 	}
 	update_option( IPOB_MAIL_OPT_STATS, $stats, false );
+}
+
+/** Counts a click / open once per reader, email type and day as well (u_clicks / u_opens), for the weekly rates. */
+function ipob_mail_count_unique( $what, $rid, $campaign ) {
+	ipob_mail_count( $what, $campaign );
+	$key = 'ipob_u_' . substr( md5( $what . '|' . $rid . '|' . ipob_mail_campaign_kind( $campaign ) . '|' . wp_date( 'Y-m-d' ) ), 0, 24 );
+	if ( preg_match( '/^[0-9a-f]{24}$/', (string) $rid ) && ! get_transient( $key ) ) {
+		set_transient( $key, 1, 2 * DAY_IN_SECONDS );
+		ipob_mail_count( 'u_' . $what, $campaign );
+	}
 }
 
 /** array( 'sent' => array( hash => time ), 'paused' => array( hash => time ) ) */
@@ -164,14 +178,14 @@ add_action( 'parse_request', function ( $wp ) {
 			exit;
 		}
 		ipob_mail_touch( $rid );
-		ipob_mail_count( 'clicks', $camp );
+		ipob_mail_count_unique( 'clicks', $rid, $camp );
 		wp_redirect( esc_url_raw( $target ), 302 );  // phpcs:ignore WordPress.Security.SafeRedirect -- target signed by us
 		exit;
 	}
 	if ( 'email/o' === $path ) {
 		if ( hash_equals( ipob_mail_track_sig( array( 'o', $rid, $camp ) ), $sig ) ) {
 			ipob_mail_touch( $rid );
-			ipob_mail_count( 'opens', $camp );
+			ipob_mail_count_unique( 'opens', $rid, $camp );
 		}
 		header( 'Content-Type: image/gif' );
 		echo base64_decode( 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' ); // phpcs:ignore WordPress.Security.EscapeOutput
@@ -210,12 +224,34 @@ add_action( 'rest_api_init', function () {
 		},
 	) );
 	register_rest_route( 'ipob/v1', '/mail-stats', array(
-		'methods'             => 'GET',
-		'permission_callback' => $reader,
-		'callback'            => function () {
-			$s = get_option( IPOB_MAIL_OPT_STATS, array() );
-			return array( 'days' => (object) ( is_array( $s ) ? $s : array() ), 'paused' => count( ipob_mail_paused_hashes() ) );
-		},
+		array(
+			'methods'             => 'GET',
+			'permission_callback' => $reader,
+			'callback'            => function () {
+				$s = get_option( IPOB_MAIL_OPT_STATS, array() );
+				return array(
+					'days'         => (object) ( is_array( $s ) ? $s : array() ),
+					'paused'       => count( ipob_mail_paused_hashes() ),
+					'unsubscribed' => count( ipob_mail_suppressed() ),
+					'bounced'      => count( ipob_mail_bounced_hashes() ),
+				);
+			},
+		),
+		// The pipeline reports each live send run: { kind, sent, failed } (counts only).
+		array(
+			'methods'             => 'POST',
+			'permission_callback' => $writer,
+			'callback'            => function ( WP_REST_Request $r ) {
+				$kind = sanitize_key( (string) $r['kind'] );
+				foreach ( array( 'sent' => 'sends', 'failed' => 'send_failures' ) as $in => $what ) {
+					$n = max( 0, min( 100000, (int) $r[ $in ] ) );
+					if ( $n && $kind ) {
+						ipob_mail_count( $what, $kind, $n );
+					}
+				}
+				return array( 'ok' => true );
+			},
+		),
 	) );
 	register_rest_route( 'ipob/v1', '/mail-winback', array(
 		array(
