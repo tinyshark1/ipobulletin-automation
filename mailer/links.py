@@ -49,6 +49,27 @@ def keep_url(email: str, secret: str = None, site: str = None) -> str:
     return _signed("keep", email, secret or settings.link_secret(), site or settings.SITE_URL)
 
 
+def ref_code(email: str, secret: str = None) -> str:
+    """Reader's referral code: first 12 hex chars of HMAC-SHA256(secret, "ipob-ref:" + email). Not reversible."""
+    msg = ("ipob-ref:" + normalise(email)).encode("utf-8")
+    return hmac.new((secret or settings.link_secret()).encode("utf-8"), msg, hashlib.sha256).hexdigest()[:12]
+
+
+def share_url(email: str, secret: str = None, site: str = None) -> str:
+    """The reader's own link to the site; sign-ups that start from it count as their referrals (ipob-mail 1.6.0)."""
+    return f"{site or settings.SITE_URL}/?" + urlencode({"ref": ref_code(email, secret), "utm_source": "referral",
+                                                          "utm_medium": "email", "utm_campaign": "forward"})
+
+
+def forward_mailto(email: str, secret: str = None, site: str = None) -> str:
+    """mailto: link that opens a new email to a friend with the share link filled in."""
+    from urllib.parse import quote
+    subject = "IPO news in one short morning email"
+    body = ("I read IPO Bulletin's free Morning Brief: IPO dates, an unofficial GMP snapshot and the top stories "
+            "in five minutes. Thought you might like it: " + share_url(email, secret, site))
+    return f"mailto:?subject={quote(subject)}&body={quote(body)}"
+
+
 def list_unsubscribe_headers(email: str, secret: str = None, site: str = None) -> dict:
     """RFC 2369 + RFC 8058 one-click headers (Gmail / Yahoo bulk-sender requirement)."""
     value = f"<{unsubscribe_url(email, secret, site)}>"

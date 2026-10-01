@@ -101,6 +101,10 @@ then `p=quarantine`, and only later `p=reject`. A separate mailbox such as `dmar
   link rewriting on only after `/mail-status` reports `tracking` (1.5.0+); `MAIL_TRACKING=off` disables it. No
   activity in 60 days → one "Still want these?" email with a one-click Keep link; no response in 14 days → paused
   (reversible, never deleted). Proposed privacy-policy wording: `docs/PRIVACY_EMAIL.md`.
+* Forward to a friend (ipob-mail 1.6.0): every footer has a prefilled `mailto:` "Forward to a friend" link and the
+  reader's share link `/?ref=<code>` (code = HMAC of the address, 12 hex). A visit sets the `ipob_ref` cookie; a form
+  posted with an address while it is set notes a pending referral (self-referrals ignored); the welcome-series run
+  confirms it when that address first appears on the subscriber list. Counts only (`GET /ipob/v1/mail-referrals`).
 * Bounces: `.github/workflows/bounces.yml` runs daily at 06:47 IST (before the Morning Brief). It reads bounce
   reports from the news@ and alerts@ mailboxes over IMAP (`imap.ionos.com:993`, same passwords as SMTP) and sends
   only SHA-256 hashes to ipob-mail (1.2.1+, `POST /wp-json/ipob/v1/mail-bounces`). A hard bounce (5.x.x, or IONOS

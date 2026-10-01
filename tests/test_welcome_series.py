@@ -104,7 +104,8 @@ def test_live_sends_due_stage_once_and_records_it(env, monkeypatch, capsys):
     by = {m.to: m.subject for m in box.sent}
     assert by == {"new@example.com": wl.SUBJECTS[0], mid: wl.SUBJECTS[2], late: wl.SUBJECTS[5]}
     assert wp.writes[0] == {"first": {h("new@example.com"): "2026-10-10"}}
-    assert wp.writes[1] == {"sent": {h("new@example.com"): [0], h(mid): [2], h(late): [5]}}
+    assert wp.writes[1] == {"confirm": [h("new@example.com")]}                # referral confirmation for new sign-ups
+    assert wp.writes[2] == {"sent": {h("new@example.com"): [0], h(mid): [2], h(late): [5]}}
     s = summary(out)
     assert s["sent"] == 3 and s["due"] == {"day0": 1, "day2": 1, "day5": 1} and s["new_subscribers"] == 1
     assert "@example.com" not in capsys.readouterr().out

@@ -1,3 +1,5 @@
+Know someone who tracks IPOs? Share your link: {{ share_url }}
+
 --
 You are receiving this because you subscribed to IPO Bulletin updates at ipobulletin.com.
 Unsubscribe: {{ unsubscribe_url }}

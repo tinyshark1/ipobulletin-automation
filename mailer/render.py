@@ -59,6 +59,8 @@ def footer_context(email: str, secret: str = None, site: str = None) -> dict:
     return {
         "unsubscribe_url": links.unsubscribe_url(email, secret, site),
         "preferences_url": links.preferences_url(email, secret, site),
+        "share_url": links.share_url(email, secret, site),
+        "forward_url": links.forward_mailto(email, secret, site),
         "brand": settings.BRAND,
         "postal_address": settings.POSTAL_ADDRESS,
         "grievance_email": settings.GRIEVANCE_EMAIL,
