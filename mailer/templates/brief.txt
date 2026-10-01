@@ -1,4 +1,4 @@
-IPO BULLETIN MORNING BRIEF
+IPO BULLETIN {{ title|upper }}
 {{ date_label }}
 {% if events %}
 
@@ -19,7 +19,7 @@ GMP SNAPSHOT (UNOFFICIAL)
 Data as of {{ gmp.as_of }}{% if gmp.sources %} · Source: {{ gmp.sources }}{% endif %}. {{ gmp_note }}
 {% endif %}
 
-TOP STORIES
+{{ stories_heading|upper }}
 {% for s in stories %}
 
 {{ s.title }}

@@ -1,0 +1,18 @@
+{% extends "_layout.html" %}
+{% set event_label = {"Opens": "Opens today", "Allotment": "Allotment out", "Lists": "Lists today"} %}
+{% block body %}
+<tr><td class="ipob-px" style="padding:4px 32px 8px;">
+<p class="ipob-mu" style="margin:0;font:14px/1.5 {{ font }};color:#475569;">{{ date_label }}</p>
+</td></tr>
+{% for e in events %}
+<tr><td class="ipob-px" style="padding:8px 32px 12px;">
+<span class="ipob-tag" style="display:inline-block;padding:2px 8px;border-radius:4px;background:#e0f2fe;color:#075985;font:600 12px/1.5 {{ font }};">{{ event_label[e.event] }}</span>
+<h1 class="ipob-tx" style="margin:8px 0 6px;font:700 20px/1.3 {{ font }};color:#0f172a;"><a href="{{ e.url }}" class="ipob-tx" style="color:#0f172a;text-decoration:none;">{{ e.name }} IPO</a>{% if e.board %} <span class="ipob-mu" style="font-weight:400;font-size:14px;color:#475569;">{{ e.board }}</span>{% endif %}</h1>
+<p class="ipob-tx" style="margin:0 0 8px;font:16px/1.6 {{ font }};color:#334155;">{{ e.sentence }}</p>
+<p style="margin:0;font:600 14px/1.4 {{ font }};"><a href="{{ e.url }}" class="ipob-ln" style="color:#0369a1;text-decoration:none;">Dates, details and our coverage &rarr;</a></p>
+</td></tr>
+{% endfor %}
+<tr><td class="ipob-px" style="padding:8px 32px 24px;">
+<p class="ipob-mu" style="margin:0;font:13px/1.5 {{ font }};color:#475569;">You get these because you chose IPO alerts (at most 3 a day). <a href="{{ preferences_url }}" class="ipob-ln" style="color:#0369a1;">Change what you receive</a>.</p>
+</td></tr>
+{% endblock %}

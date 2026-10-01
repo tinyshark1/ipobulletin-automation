@@ -1,0 +1,13 @@
+IPO BULLETIN · IPO ALERT
+{{ date_label }}
+{% for e in events %}
+
+{{ e.name }} IPO{% if e.board %} ({{ e.board }}){% endif %}
+
+{{ e.sentence }}
+{{ e.url }}
+{% endfor %}
+
+You get these because you chose IPO alerts (at most 3 a day). Change what you receive: {{ preferences_url }}
+
+{% include "_footer.txt" %}

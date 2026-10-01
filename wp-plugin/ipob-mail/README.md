@@ -1,4 +1,4 @@
-# IPO Bulletin Mail (`ipob-mail`) — v1.0.0
+# IPO Bulletin Mail (`ipob-mail`) — v1.1.0
 
 Small companion plugin for subscriber email sent by the publishing pipeline (`mailer/`).
 
@@ -9,8 +9,13 @@ Small companion plugin for subscriber email sent by the publishing pipeline (`ma
   `define( 'IPOB_MAIL_THEME_ALERTS', true );` (not recommended).
 * **Unsubscribe** at `/email/unsubscribe/?e=…&t=…`: GET shows a confirm button (link scanners can't unsubscribe
   people), POST unsubscribes; `List-Unsubscribe=One-Click` POSTs (RFC 8058, Gmail/Yahoo) get a plain `200 Unsubscribed`.
-* **Manage preferences** at `/email/preferences/?e=…&t=…`: status, Unsubscribe / Subscribe again.
-  (Instant alerts and the weekly roundup choices come with the next version.)
+* **Manage preferences** at `/email/preferences/?e=…&t=…`: tick boxes for
+  **Morning Brief** (on by default), **IPO alerts** (opens / allotment out / listing day, at most 3 a day, opt-in) and
+  **Sunday roundup** (opt-in), plus Unsubscribe from all / Subscribe again. Saving with nothing ticked unsubscribes.
+  Choices are stored per SHA-256 hash (option `ipob_mail_prefs`) and served to the pipeline at
+  `GET /wp-json/ipob/v1/mail-prefs` (needs `edit_posts`).
+* **Alert log** `GET|POST /wp-json/ipob/v1/mail-alert-log` (needs `edit_posts`): today's sent event keys and per-reader
+  alert counts (hashes), so the pipeline never repeats an event and never sends a reader more than 3 alerts a day.
 * Unsubscribed addresses are stored only as SHA-256 hashes (option `ipob_mail_suppressed`); the pipeline reads
   them from `GET /wp-json/ipob/v1/mail-suppressions` (needs `edit_posts`) and skips those readers. Hooks
   `ipob_mail_unsubscribed` / `ipob_mail_resubscribed` fire with the address for the theme to sync its own list.
@@ -18,7 +23,9 @@ Small companion plugin for subscriber email sent by the publishing pipeline (`ma
 * Personal pages are `no-cache`, `noindex` and excluded from LiteSpeed cache; the address is shown masked.
 
 ## Install
-1. wp-admin → Plugins → Add New → Upload Plugin → `wp-plugin/dist/ipob-mail-1.0.0.zip` → Activate.
+Upgrading from 1.0.0: upload the new zip and choose "Replace current with uploaded"; settings and the unsubscribe list are kept.
+
+1. wp-admin → Plugins → Add New → Upload Plugin → `wp-plugin/dist/ipob-mail-1.1.0.zip` → Activate.
 2. `wp-config.php`:
    ```php
    define( 'IPOB_MAIL_SECRET', '…' );   // same value as GitHub secret MAIL_LINK_SECRET; 32+ random characters

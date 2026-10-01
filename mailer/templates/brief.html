@@ -3,7 +3,7 @@
 {% macro h2(text) %}<h2 class="ipob-tx" style="margin:0 0 10px;font:700 13px/1.4 {{ font }};letter-spacing:.06em;text-transform:uppercase;color:#0369a1;">{{ text }}</h2>{% endmacro %}
 {% block body %}
 <tr><td class="ipob-px" style="padding:4px 32px 16px;">
-<h1 class="ipob-tx" style="margin:0;font:700 24px/1.25 {{ font }};color:#0f172a;">Morning Brief</h1>
+<h1 class="ipob-tx" style="margin:0;font:700 24px/1.25 {{ font }};color:#0f172a;">{{ title }}</h1>
 <p class="ipob-mu" style="margin:4px 0 0;font:14px/1.5 {{ font }};color:#475569;">{{ date_label }}</p>
 </td></tr>
 
@@ -46,7 +46,7 @@
 {% endif %}
 
 <tr><td class="ipob-px" style="padding:8px 32px 12px;">
-{{ h2("Top stories") }}
+{{ h2(stories_heading) }}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 {% for s in stories %}
 <tr><td class="ipob-bd" style="padding:12px 0;border-bottom:1px solid #e2e8f0;">

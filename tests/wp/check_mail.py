@@ -23,9 +23,11 @@ AUTH = "Basic " + base64.b64encode(f"admin:{os.environ.get('WP_APP_PASSWORD', ''
 FAILS = []
 
 
-def req(url, data=None, auth=False, method=None):
+def req(url, data=None, auth=False, method=None, ctype=None):
     headers = {"Authorization": AUTH} if auth else {}
-    if isinstance(data, dict):
+    if ctype:
+        headers["Content-Type"] = ctype
+    if isinstance(data, (dict, list)):
         data = urllib.parse.urlencode(data).encode()
         headers["Content-Type"] = "application/x-www-form-urlencoded"
     r = urllib.request.Request(url if url.startswith("http") else SITE + url, data=data, headers=headers, method=method)
@@ -83,7 +85,43 @@ check(s == 200 and "Morning Brief" in html and "Unsubscribe from all emails" in 
 s, _, html = req(prefs_two, data={"ipob_action": "unsubscribe"})
 check(s == 200 and "You are unsubscribed" in html, "preferences: unsubscribe button works")
 s, _, html = req(prefs_two, data={"ipob_action": "resubscribe"})
-check(s == 200 and "is subscribed" in html, "preferences: subscribe again works")
+check(s == 200 and "Save preferences" in html, "preferences: subscribe again works")
+
+# ---- preferences (1.1.0) -----------------------------------------------------------------------------------
+check('value="brief" checked' in html and 'value="alerts">' in html and 'value="weekly">' in html,
+      "defaults: Morning Brief on, alerts and Sunday roundup off")
+check('<label for="ipob-pref-alerts">' in html, "checkboxes have labels")
+s, _, html = req(prefs_two, data=[("ipob_action", "save"), ("pref[]", "alerts"), ("pref[]", "weekly")])
+check(s == 200 and "Saved." in html and 'value="alerts" checked' in html and 'value="brief">' in html,
+      "saving preferences keeps the choices")
+s, _, txt = req("/wp-json/ipob/v1/mail-prefs", auth=True)
+data = json.loads(txt) if s == 200 else {}
+check(data.get("prefs", {}).get(links.email_hash(TWO)) == {"brief": False, "alerts": True, "weekly": True}
+      and TWO not in txt, "mail-prefs returns hashed choices only")
+defaults, prefs = subscribers.parse_prefs(data)
+check(subscribers.wants(TWO, "alerts", defaults, prefs) and not subscribers.wants(TWO, "brief", defaults, prefs)
+      and subscribers.wants("someone@example.com", "brief", defaults, prefs), "pipeline reads the preferences")
+s, _, _ = req("/wp-json/ipob/v1/mail-prefs")
+check(s in (401, 403), "mail-prefs needs auth")
+s, _, html = req(prefs_two, data={"ipob_action": "save"})
+check(s == 200 and "You are unsubscribed" in html, "saving with nothing ticked unsubscribes")
+req(prefs_two, data={"ipob_action": "resubscribe"})
+
+# ---- alert log ---------------------------------------------------------------------------------------------
+s, _, txt = req("/wp-json/ipob/v1/mail-alert-log?date=2026-10-01", auth=True)
+check(s == 200 and json.loads(txt)["events"] == [] and json.loads(txt)["limit"] == 3, "alert log starts empty")
+h1 = links.email_hash(ONE)
+body = json.dumps({"date": "2026-10-01", "events": ["2026-10-01:opens:delta-foods-ipo"], "hashes": [h1, "junk"]}).encode()
+s, _, txt = req("/wp-json/ipob/v1/mail-alert-log", data=body, auth=True, method="POST", ctype="application/json")
+req("/wp-json/ipob/v1/mail-alert-log", data=body, auth=True, method="POST", ctype="application/json")
+s, _, txt = req("/wp-json/ipob/v1/mail-alert-log?date=2026-10-01", auth=True)
+log = json.loads(txt) if s == 200 else {}
+check(log.get("events") == ["2026-10-01:opens:delta-foods-ipo"] and log.get("counts") == {h1: 2},
+      "alert log dedupes events and counts per reader (hashes only)")
+s, _, txt = req("/wp-json/ipob/v1/mail-alert-log?date=2026-10-02", auth=True)
+check(s == 200 and json.loads(txt)["events"] == [], "a new day starts a fresh log")
+s, _, _ = req("/wp-json/ipob/v1/mail-alert-log", data=body, method="POST", ctype="application/json")
+check(s in (401, 403), "alert log writes need auth")
 
 bad = unsub_one.replace("t=", "t=0") [:-1]
 s, _, html = req(bad)

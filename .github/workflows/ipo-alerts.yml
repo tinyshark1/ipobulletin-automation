@@ -1,0 +1,68 @@
+name: IPO alerts
+
+# Opt-in subscriber alerts (preferences page: "IPO alerts"), at most 3 a day, each event once:
+#   08:45 IST (03:15 UTC) Mon-Fri  IPOs opening today and listing today
+#   18:30 IST (13:00 UTC) Mon-Fri  allotment out today
+# Same rollout as the Morning Brief: DIGEST_LIVE not "true" -> only DIGEST_PREVIEW_TO; unset -> nothing sent.
+on:
+  schedule:
+    - cron: '15 3 * * 1-5'
+    - cron: '0 13 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      kinds:
+        description: "opens, allotment, listing (comma-separated)"
+        default: "opens,listing"
+      send:
+        description: "Send (per DIGEST_LIVE / DIGEST_PREVIEW_TO). Unticked = render only."
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ipo-alerts
+  cancel-in-progress: false
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: pip install jinja2==3.1.6
+      - name: Build and send
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          IPOB_API_KEY: ${{ secrets.IPOB_API_KEY }}
+          MAIL_LINK_SECRET: ${{ secrets.MAIL_LINK_SECRET }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          EMAIL_REPLY_TO: ${{ vars.EMAIL_REPLY_TO }}
+          NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
+          # Fallback mailbox (alerts@), used if NEWS_SMTP_PASSWORD is missing or its login fails
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}
+          DIGEST_LIVE: ${{ vars.DIGEST_LIVE || secrets.DIGEST_LIVE || 'false' }}
+          SEND: ${{ github.event_name == 'schedule' || inputs.send }}
+          KINDS: ${{ github.event.schedule == '0 13 * * 1-5' && 'allotment' || inputs.kinds || 'opens,listing' }}
+        run: |
+          FLAGS=""
+          if [ "$SEND" = "true" ]; then FLAGS="--send"; fi
+          python tools/ipo_alerts.py --kinds "$KINDS" --out out/ipo-alerts $FLAGS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ipo-alerts
+          path: out/ipo-alerts
+          retention-days: 14

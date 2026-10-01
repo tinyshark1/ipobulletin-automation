@@ -77,7 +77,7 @@ def test_light_and_dark():
 # ---- runner / rollout --------------------------------------------------------------------------------------
 @pytest.fixture
 def env(monkeypatch, tmp_path):
-    monkeypatch.setattr(mb, "collect", lambda now=None, fetch=None: _ORIG_COLLECT(fx.NOW, fx.make_fetch()))
+    monkeypatch.setattr(mb, "collect", lambda now=None, fetch=None, weekly=False: _ORIG_COLLECT(fx.NOW, fx.make_fetch(), weekly=weekly))
     for k in ("DIGEST_LIVE", "DIGEST_PREVIEW_TO", "SMTP_USER", "SMTP_PASSWORD", "BREVO_API_KEY", "MAIL_TRANSPORT"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("MAIL_LINK_SECRET", SECRET)
@@ -102,7 +102,7 @@ def test_preview_unset_sends_nothing_but_writes_html(env, capsys):
 def test_preview_sends_only_to_preview_list(env, monkeypatch, capsys):
     out, box = env
     monkeypatch.setenv("DIGEST_PREVIEW_TO", "Owner@Example.com, second@example.com;bad")
-    monkeypatch.setattr(subscribers, "active_subscribers", lambda: pytest.fail("subscriber list read in preview"))
+    monkeypatch.setattr(subscribers, "audience", lambda kind: pytest.fail("subscriber list read in preview"))
     assert runner.main(["--out", str(out), "--send"]) == 0
     assert [m.to for m in box.sent] == ["owner@example.com", "second@example.com"]
     assert box.sent[0].headers["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
@@ -114,7 +114,7 @@ def test_live_sends_to_active_subscribers(env, monkeypatch):
     out, box = env
     monkeypatch.setenv("DIGEST_LIVE", "true")
     monkeypatch.setenv("DIGEST_PREVIEW_TO", "owner@example.com")
-    monkeypatch.setattr(subscribers, "active_subscribers", lambda: ["a@example.com", "b@example.com", "c@example.com"])
+    monkeypatch.setattr(subscribers, "audience", lambda kind: ["a@example.com", "b@example.com", "c@example.com"] if kind == "brief" else [])
     assert runner.main(["--out", str(out), "--send"]) == 0
     assert len(box.sent) == 3 and summary(out)["audience"] == "live"
 
@@ -122,7 +122,7 @@ def test_live_sends_to_active_subscribers(env, monkeypatch):
 def test_live_aborts_when_list_unavailable(env, monkeypatch):
     out, box = env
     monkeypatch.setenv("DIGEST_LIVE", "true")
-    monkeypatch.setattr(subscribers, "active_subscribers", lambda: None)
+    monkeypatch.setattr(subscribers, "audience", lambda kind: None)
     assert runner.main(["--out", str(out), "--send"]) == 1 and box.sent == []
 
 
@@ -142,7 +142,7 @@ def test_render_only_without_send_flag(env, monkeypatch):
 
 def test_skips_when_fewer_than_two_stories(env, monkeypatch):
     out, box = env
-    monkeypatch.setattr(mb, "collect", lambda now=None, fetch=None: _ORIG_COLLECT(fx.NOW, fx.make_fetch(n_stories=1)))
+    monkeypatch.setattr(mb, "collect", lambda now=None, fetch=None, weekly=False: _ORIG_COLLECT(fx.NOW, fx.make_fetch(n_stories=1)))
     monkeypatch.setenv("DIGEST_PREVIEW_TO", "owner@example.com")
     assert runner.main(["--out", str(out), "--send"]) == 0
     assert box.sent == [] and not (out / "morning-brief.html").exists()
