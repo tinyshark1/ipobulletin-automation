@@ -419,5 +419,19 @@ s, _, txt = req("/wp-json/ipob/v1/mail-referrals", data=json.dumps({"confirm": [
 check(json.loads(txt).get("confirmed") == 0 and referrals().get("counts") == {code: 1}, "never counted twice")
 check(FRIEND not in json.dumps(referrals()) and REFERRER not in json.dumps(referrals()), "referral data holds no addresses")
 
+# ---- weekly metrics counters (1.7.0) -------------------------------------------------------------------------------
+from mailer import stats as mail_stats  # noqa: E402
+
+s, _, _ = req("/wp-json/ipob/v1/mail-stats", data=json.dumps({"kind": "brief", "sent": 5}).encode(), method="POST", ctype="application/json")
+check(s == 401, "send counts need the pipeline's application password")
+check(mail_stats.record_sends("brief", {"sent": 5, "failed": 1}), "pipeline records a live send run")
+head(click)                                          # second click by the same reader today
+today = stats_today()
+check(today.get("sends", {}).get("brief") == 5 and today.get("send_failures", {}).get("brief") == 1, "sends and failures counted per email type")
+check(today.get("clicks", {}).get("brief") == 2 and today.get("u_clicks", {}).get("brief") == 1, "unique clicks counted once per reader per day")
+check(today.get("unsubscribes", {}).get("all", 0) >= 1 and today.get("bounces", {}).get("hard", 0) >= 1,
+      "unsubscribes and bounces counted per day")
+check("@" not in json.dumps(json.loads(req("/wp-json/ipob/v1/mail-stats", auth=True)[2])), "metrics hold no addresses")
+
 print(f"\n{len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)

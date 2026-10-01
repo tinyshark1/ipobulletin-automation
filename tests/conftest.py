@@ -23,3 +23,12 @@ def _no_remote_tracking_check(monkeypatch):
     track._CACHE["on"] = False
     yield
     track._CACHE.clear()
+
+
+@pytest.fixture(autouse=True)
+def _no_remote_send_stats(monkeypatch):
+    """Send counts go to a list instead of WordPress (tests can read mailer.stats.RECORDED)."""
+    from mailer import stats
+    stats.RECORDED = []
+    monkeypatch.setattr(stats, "record_sends", lambda kind, counts: stats.RECORDED.append((kind, counts.get("sent", 0))) or True)
+    yield

@@ -103,6 +103,9 @@ def main(argv=None) -> int:
     sent_hashes = []
     counts = send_all(messages, sender, label="ipo alert " + ("live" if live else "preview"),
                       on_sent=lambda m: sent_hashes.append(links.email_hash(m.to)))
+    if live:
+        from mailer import stats
+        stats.record_sends("ipo-alert", counts)
     if counts["sent"] or not messages:
         ea.write_log(alert["date"], [e["key"] for e in events], sent_hashes)
     summary.update(sent=counts["sent"], failed=counts["failed"], audience="live" if live else "preview")

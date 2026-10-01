@@ -119,6 +119,9 @@ def main(argv=None) -> int:
         h = track.apply(h, email, campaign, secret) if tracked else h
         messages.append(Message(email, s, h, t, links.list_unsubscribe_headers(email, secret)))
     counts = send_all(messages, sender, label=f"{kind} " + ("live" if live else "preview"))
+    if live:
+        from mailer import stats
+        stats.record_sends(kind, counts)
     summary.update(sent=counts["sent"], failed=counts["failed"], audience="live" if live else "preview")
     return finish("sent" if counts["sent"] else "send failed", 0 if counts["sent"] or not messages else 1)
 

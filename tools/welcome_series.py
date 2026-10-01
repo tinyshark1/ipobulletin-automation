@@ -151,6 +151,9 @@ def main(argv=None) -> int:
                       on_sent=lambda m: done.setdefault(links.email_hash(m.to), []).append(stage_of[id(m)]))
     if done and not args.preview_send:
         write_state({"sent": done})
+    if not args.preview_send:
+        from mailer import stats
+        stats.record_sends("welcome", counts)
     summary.update(sent=counts["sent"], failed=counts["failed"], audience="preview" if args.preview_send else "live")
     return finish("sent" if counts["sent"] else "send failed", 0 if counts["sent"] else 1)
 

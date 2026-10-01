@@ -106,6 +106,9 @@ def main(argv=None, now: float = None) -> int:
                       on_sent=lambda m: sent.append(links.email_hash(m.to)))
     if sent and not args.preview_send:
         _wp("ipob/v1/mail-winback", {"sent": sent})
+    if not args.preview_send:
+        from mailer import stats
+        stats.record_sends("winback", counts)
     summary.update(sent=counts["sent"], failed=counts["failed"])
     return finish("sent" if counts["sent"] else "send failed", 0 if counts["sent"] else 1)
 

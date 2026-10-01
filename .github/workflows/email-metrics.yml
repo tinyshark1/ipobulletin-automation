@@ -1,0 +1,36 @@
+name: Email metrics
+
+# Mondays 09:17 IST (03:47 UTC): last week's email counts (no addresses) from ipob-mail 1.7.0 -> workflow summary and
+# docs/EMAIL_METRICS.md (committed by the bot, like the publisher's data files). Stdlib only, under a minute.
+on:
+  schedule:
+    - cron: '47 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: email-metrics
+  cancel-in-progress: false
+
+jobs:
+  metrics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Weekly report
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+        run: python3 tools/email_metrics.py --out-md docs/EMAIL_METRICS.md --summary "$GITHUB_STEP_SUMMARY"
+      - name: Commit report
+        run: |
+          git config --global user.name 'IPO Bulletin Bot'
+          git config --global user.email 'bot@ipobulletin.com'
+          git add docs/EMAIL_METRICS.md
+          git commit -m 'chore: weekly email metrics [skip ci]' || { echo 'No new report'; exit 0; }
+          git pull --rebase origin main || true
+          git push origin main || echo 'Push skipped'
