@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4510,
+      "title": "Nifty & Sensex Crash: FII Selling & Bond Yields Trigger \u20b99.5 Lakh Cr Loss",
+      "link": "https://ipobulletin.com/market-analysis/nifty-sensex-crash-fii-selling-bond-yields-trigger-%e2%82%b99-5-lakh-cr-loss/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 10:29:02 AM IST"
+    },
+    {
+      "id": 4507,
+      "title": "Top Stocks: Unpacking Today's Triggers & Their Market Trajectory",
+      "link": "https://ipobulletin.com/?p=4507",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 10:29:02 AM IST"
+    },
+    {
       "id": 4503,
       "title": "MRPL: Fire Incident Triggers 10% Intraday Drop; Outlook for Mangaluru Refinery",
       "link": "https://ipobulletin.com/market-analysis/mrpl-fire-incident-triggers-10-intraday-drop-outlook-for-mangaluru-refinery/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/?p=3756",
       "environment": "cloud (github-actions)",
       "time": "2026-10-01 03:27:07 AM IST"
-    },
-    {
-      "id": 3749,
-      "title": "Inside the Anthropic IPO: AI 'Doomsday' Clause, Key Risks & Valuation Questions",
-      "link": "https://ipobulletin.com/ipo-news-analysis/inside-the-anthropic-ipo-ai-doomsday-clause-key-risks-valuation-questions/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 02:28:33 AM IST"
-    },
-    {
-      "id": 3738,
-      "title": "Fed Cools Rate Hikes: What Falling Yields Mean for Global Markets",
-      "link": "https://ipobulletin.com/market-analysis/fed-cools-rate-hikes-what-falling-yields-mean-for-global-markets/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 01:25:51 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 09:27:51 AM IST",
+  "last_updated_at": "2026-10-01 10:29:02 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 09:27:51 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 10:29:02 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
