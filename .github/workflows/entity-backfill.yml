@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   backfill:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # execute tags ~600 posts at 1 per second
     timeout-minutes: 60
     steps:

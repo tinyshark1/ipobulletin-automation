@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   backfill:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # execute writes 1 update per second; ~1,300 images take ~22 minutes
     timeout-minutes: 60
     steps:

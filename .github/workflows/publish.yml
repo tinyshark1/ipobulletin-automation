@@ -2,18 +2,26 @@ name: Autonomous 24/7 IPO Bulletin Publisher
 
 on:
   schedule:
-    # Every hour at :07. 2 posts per run 08:00-20:59 IST, 1 post otherwise
-    # (max ~37 a day; the duplicate check and quality gate usually trim it to ~24-30).
+    # Every hour at :07. 2 posts per run 08:00-20:59 IST, 1 post otherwise; up to 3 when the day is behind
+    # its pro-rata target after missed runs (content/publish_pace.py). The duplicate check and quality gate
+    # usually trim it to ~24-30 a day.
     - cron: '7 * * * *'
   workflow_dispatch:
     # Allows manual trigger anytime from GitHub UI
 
 permissions:
   contents: write
+  issues: write        # "Publisher stalled" issue (tools/publisher_health.py)
+  actions: read        # reads recent publish runs for the health check
+
+# One publish run at a time: a new hourly run waits for a slow one instead of stacking or racing on data/.
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
 
     steps:
@@ -85,10 +93,12 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          DAILY_POST_TARGET: ${{ vars.DAILY_POST_TARGET || '24' }}
         run: |
-          H=$(TZ=Asia/Kolkata date +%H)
-          if [ "$H" -ge 8 ] && [ "$H" -le 20 ]; then export MAX_POSTS_PER_RUN=2; else export MAX_POSTS_PER_RUN=1; fi
-          echo "IST hour $H -> MAX_POSTS_PER_RUN=$MAX_POSTS_PER_RUN"
+          # 1-2 posts per run by IST hour, up to 3 to catch up when today is behind target (never more than 3)
+          MAX_POSTS_PER_RUN=$(python -m content.publish_pace) || MAX_POSTS_PER_RUN=1
+          export MAX_POSTS_PER_RUN
+          echo "MAX_POSTS_PER_RUN=$MAX_POSTS_PER_RUN"
           python hermes/editorial_agent.py
           python run_pipeline.py
 
@@ -102,3 +112,13 @@ jobs:
           git commit -m 'chore: update publication tracker and exchange state [skip ci]' || echo 'No new state changes to commit'
           git pull --rebase origin main || true
           git push origin main || echo 'Push skipped'
+
+      - name: Publisher health (open / update / close the "Publisher stalled" issue)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 tools/publisher_health.py --current "${{ job.status == 'success' && 'success' || 'failure' }}"
