@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4546,
+      "title": "Anarock IPO: Inside the \u20b91,000 Cr Issue, Business Model & Growth Drivers",
+      "link": "https://ipobulletin.com/ipo-news-analysis/anarock-ipo-inside-the-%e2%82%b91000-cr-issue-business-model-growth-drivers/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 10:23:33 PM IST"
+    },
+    {
       "id": 4543,
       "title": "VINOD TEXWORLD Listing: SME Segment Performance & Investor Outlook",
       "link": "https://ipobulletin.com/listing-day-reviews/vinod-texworld-listing-sme-segment-performance-investor-outlook/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/why-sensex-plunged-1000-points-%e2%82%b99-5-lakh-cr-investor-loss-market-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-01 08:30:39 AM IST"
-    },
-    {
-      "id": 4487,
-      "title": "Wadhwa Group Holdings IPO: Initial Valuation Analysis & Market Impact",
-      "link": "https://ipobulletin.com/ipo-news-analysis/wadhwa-group-holdings-ipo-initial-valuation-analysis-market-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 07:28:55 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 09:25:44 PM IST",
+  "last_updated_at": "2026-10-01 10:23:33 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 09:25:44 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 10:23:33 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
