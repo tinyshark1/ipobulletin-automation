@@ -1,0 +1,49 @@
+name: Email bounces
+
+# Daily at 06:47 IST (01:17 UTC), before the 07:30 Morning Brief: reads bounce reports from the news@ and alerts@
+# IONOS mailboxes (IMAP, imap.ionos.com:993) and marks bounced subscribers inactive in WordPress (ipob-mail 1.2.1+).
+# Hard bounces (5.x.x) stop at once; soft bounces (4.x.x) after 3 in 30 days. Processed reports are moved to the
+# "Processed-bounces" folder, never deleted. Logs show counts only. Manual runs are a read-only dry run unless
+# "dry_run" is unticked. Stdlib only (no pip install), so a run takes well under a minute.
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: count only, change nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bounces
+  cancel-in-progress: false
+
+jobs:
+  bounces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            mailer
+            tools/process_bounces.py
+          sparse-checkout-cone-mode: false
+      - name: Process bounces
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          FLAGS=""
+          if [ "$DRY_RUN" = "true" ]; then FLAGS="--dry-run"; fi
+          python3 tools/process_bounces.py $FLAGS

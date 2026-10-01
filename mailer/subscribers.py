@@ -1,7 +1,8 @@
 """
 Subscriber list. Source of truth is WordPress: the theme's GET /wp-json/ipob/v1/subscribers (sign-ups from
-the homepage box). People who unsubscribe through our links are kept by the ipob-mail plugin as SHA-256
-hashes and exposed at GET /wp-json/ipob/v1/mail-suppressions; they are always removed before sending.
+the homepage box). People who unsubscribe through our links, and addresses that bounced (ipob-mail >= 1.2.1, fed by
+tools/process_bounces.py), are kept by the ipob-mail plugin as SHA-256 hashes and exposed at
+GET /wp-json/ipob/v1/mail-suppressions; they are always removed before sending.
 If either list can't be read, active_subscribers() returns None and callers send nothing.
 Per-reader choices (Morning Brief / IPO alerts / Sunday roundup) come from GET /wp-json/ipob/v1/mail-prefs
 (hashed, ipob-mail >= 1.1.0); audience(kind) applies them. Without that endpoint everyone gets the defaults
@@ -62,7 +63,8 @@ def active_subscribers():
               "sending nothing")
         return None
     active = filter_active(emails, suppressed)
-    print(f"[MAIL] subscribers: {len(emails)} total, {len(emails) - len(active)} unsubscribed, {len(active)} active")
+    print(f"[MAIL] subscribers: {len(emails)} total, {len(emails) - len(active)} inactive (unsubscribed or bounced), "
+          f"{len(active)} active")
     return active
 
 

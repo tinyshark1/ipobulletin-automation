@@ -4,6 +4,7 @@ End-to-end checks for the ipob-hubs plugin against a running test WordPress seed
 
     SITE_URL=http://127.0.0.1:8080 python tests/wp/check_hubs.py
 """
+import html as htmllib
 import json
 import os
 import re
@@ -21,10 +22,11 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def get(path, follow=True):
+def get(path, follow=True, cookie=None):
     opener = urllib.request.build_opener() if follow else urllib.request.build_opener(NoRedirect)
+    req = urllib.request.Request(SITE + path, headers={"Cookie": cookie} if cookie else {})
     try:
-        r = opener.open(SITE + path, timeout=30)
+        r = opener.open(req, timeout=30)
         return r.status, r.headers, r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         return e.code, e.headers, e.read().decode("utf-8", "replace")
@@ -105,6 +107,47 @@ s, _, html = get("/ipo/2026/")
 check(s == 200 and "IPOs in 2026" in html, "/ipo/2026/ year view")
 b = main_html(get("/ipo/?status=listed")[2])
 check("Acme Smart Rings IPO" in b and "Zeta Labs IPO" not in b, "?status= filter")
+
+
+def head_tags(html):
+    """(title, meta description, canonical) of a page; the title with WordPress' en dash normalised."""
+    t = re.search(r"<title>(.*?)</title>", html, re.S)
+    d = re.findall(r'<meta name="description" content="([^"]*)"', html)
+    c = re.findall(r'<link rel=[\'"]canonical[\'"] href=[\'"]([^\'"]+)', html)
+    title = t.group(1).replace("&#8211;", "-").replace("&#8212;", "-").strip() if t else ""
+    return title, [htmllib.unescape(x) for x in d], [htmllib.unescape(x) for x in c]
+
+
+# Archive views run on index.php: without the fix they get the site's home title (and, with AIOSEO, its home
+# description and canonical). Checked without an SEO plugin and with the fake AIOSEO (tests/wp/mu/fake-aioseo.php).
+ARCHIVES = {
+    "/ipo/2026/": ("IPOs in 2026", "/ipo/2026/"),
+    "/ipo/sme/": ("SME IPOs", "/ipo/sme/"),
+    "/ipo/mainboard/": ("Mainboard IPOs", "/ipo/mainboard/"),
+    "/ipo/": ("IPOs", "/ipo/"),
+    "/ipo/?board=sme&year=2026": ("SME IPOs in 2026", "/ipo/?board=sme&year=2026"),
+}
+for cookie, label in ((None, "no SEO plugin"), ("fake_aioseo=1", "AIOSEO")):
+    for path, (name, canon) in ARCHIVES.items():
+        s, _, html = get(path, cookie=cookie)
+        title, desc, can = head_tags(html)
+        check(s == 200 and title == f"{name} - IPO Bulletin (test)", f"{label}: {path} <title> is '{name} - IPO Bulletin (test)' (got '{title}')")
+        check(len(desc) == 1 and desc[0].startswith(name + ":") and "tracked by IPO Bulletin" in desc[0],
+              f"{label}: {path} has one archive meta description")
+        check(can == [SITE + canon], f"{label}: {path} canonical is {canon} (got {can})")
+        if cookie:
+            raw = htmllib.unescape(html)
+            check("<!-- fake-aioseo -->" in raw and f'property="og:url" content="{SITE + canon}"' in raw
+                  and f'property="og:title" content="{name} - IPO Bulletin (test)"' in raw,
+                  f"{label}: {path} Open Graph title and url")
+s, _, html = get("/", cookie="fake_aioseo=1")
+check("IPO News, Updates" in head_tags(html)[0] and head_tags(html)[2] == [SITE + "/"], "AIOSEO: home page title and canonical untouched")
+s, _, html = get("/ipo/acme-smart-rings-ipo/")
+check(head_tags(html)[1] == [], "hub pages: no extra meta description from the archive code")
+s, h, _ = get("/ipo/?year=2026", follow=False)
+check(s == 200, f"/ipo/?year=2026 stays on the IPO archive (WordPress date-archive redirect avoided; got {s} {h.get('Location', '')})")
+ld = jsonld(get("/ipo/2026/")[2])
+check(ld and ld["@graph"][0]["url"] == SITE + "/ipo/2026/", "archive JSON-LD url is the canonical")
 
 # ---- stock / index hubs, redirects, REST --------------------------------------------------------------
 s, h, _ = get("/stock/acmering/", follow=False)

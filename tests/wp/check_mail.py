@@ -151,5 +151,51 @@ forged = links.unsubscribe_url(TWO, "wrong-secret", SITE)
 s, _, _ = req(forged, data={"List-Unsubscribe": "One-Click"})
 check(s == 400, "token signed with another secret is rejected")
 
+# ---- bounces (1.2.1) -------------------------------------------------------------------------------------------
+from tools import process_bounces  # noqa: E402
+
+HARD, SOFT = "bounced.hard@example.com", "bounced.soft@example.com"
+now = int(__import__("time").time())
+
+
+def bounce(addr, kind, n, days_ago=1):
+    return {"hash": links.email_hash(addr), "type": kind, "at": now - days_ago * 86400, "id": f"{n:032x}"}
+
+
+def bounce_req(body, auth=True):
+    return req("/wp-json/ipob/v1/mail-bounces", data=json.dumps(body).encode(), auth=auth, method="POST", ctype="application/json")
+
+
+s, _, _ = bounce_req({"bounces": [bounce(HARD, "hard", 1)]}, auth=False)
+check(s == 401, "mail-bounces refuses anonymous writes")
+s, _, _ = bounce_req({"bounces": [bounce(HARD, "hard", 1)]}, auth=READER_AUTH)
+check(s == 403, "mail-bounces refuses an application password without edit_posts")
+s, _, txt = bounce_req({"bounces": [bounce(HARD, "hard", 1), bounce(SOFT, "soft", 2)], "dry_run": True})
+d = json.loads(txt) if s == 200 else {}
+check(s == 200 and d.get("dry_run") is True and d.get("newly_inactive") == 1, "dry run reports the outcome")
+check(json.loads(req("/wp-json/ipob/v1/mail-bounces", auth=True)[2]).get("processed") == 0, "dry run saves nothing")
+res = process_bounces.wp_post("ipob/v1/mail-bounces", {"bounces": [bounce(HARD, "hard", 1), bounce(SOFT, "soft", 2, 40),
+                                                                   bounce(SOFT, "soft", 3), bounce(SOFT, "soft", 4)]})
+check(res.get("hard") == 1 and res.get("soft") == 3 and res.get("newly_inactive") == 1,
+      "pipeline client: hard bounce inactive at once; soft only counted (one is older than 30 days)")
+res = process_bounces.wp_post("ipob/v1/mail-bounces", {"bounces": [bounce(SOFT, "soft", 4), {"hash": "nope", "type": "hard", "id": "x"}]})
+check(res.get("duplicates") == 1 and res.get("invalid") == 1 and res.get("newly_inactive") == 0,
+      "re-sent report is ignored; malformed report rejected")
+res = process_bounces.wp_post("ipob/v1/mail-bounces", {"bounces": [bounce(SOFT, "soft", 5, 2)]})
+check(res.get("newly_inactive") == 1 and res.get("inactive_total") == 2, "third soft bounce within 30 days: inactive")
+s, _, txt = req("/wp-json/ipob/v1/mail-suppressions", auth=True)
+data = json.loads(txt)
+check({links.email_hash(HARD), links.email_hash(SOFT)} <= set(data["hashes"]) and data.get("bounced") == 2,
+      "bounced hashes are in mail-suppressions (Morning Brief, alerts and roundup skip them)")
+check(subscribers.filter_active([HARD, SOFT, "fine@example.com"], subscribers.parse_suppressions(data)) == ["fine@example.com"],
+      "pipeline filter drops bounced readers")
+st = json.loads(req("/wp-json/ipob/v1/mail-status", auth=True)[2])
+check(st.get("version") == "1.2.1" and st.get("bounced") == 2, "mail-status reports version 1.2.1 and bounced count")
+resub = links.preferences_url(HARD, SECRET, SITE)
+s, _, html = req(resub, data={"ipob_action": "resubscribe"})
+s, _, txt = req("/wp-json/ipob/v1/mail-suppressions", auth=True)
+check(links.email_hash(HARD) not in json.loads(txt)["hashes"], "subscribing again from the preferences page clears the bounce")
+check(HARD not in txt and SOFT not in txt, "no addresses in REST output")
+
 print(f"\n{len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)
