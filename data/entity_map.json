@@ -1,0 +1,931 @@
+{
+ "generated_at": "2026-10-01T01:07:57+00:00",
+ "sources": [
+  {
+   "name": "Exchange IPO feed (NSE/BSE issue data)",
+   "rows": 99
+  }
+ ],
+ "stocks": {
+  "INE00IT01020": {
+   "isin": "INE00IT01020",
+   "nse_symbol": "MILKYMIST",
+   "name": "Milky Mist Dairy Food Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE012G01022": {
+   "isin": "INE012G01022",
+   "nse_symbol": "HEROMOTORS",
+   "name": "Hero Motors Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE01NH01023": {
+   "isin": "INE01NH01023",
+   "nse_symbol": "DHOOTTRANS",
+   "name": "Dhoot Transmission Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE05C901015": {
+   "isin": "INE05C901015",
+   "nse_symbol": "JNPR",
+   "name": "Juniper Green Energy Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE084101034": {
+   "isin": "INE084101034",
+   "nse_symbol": "INDOMIM",
+   "name": "INDO-MIM Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE08T701025": {
+   "isin": "INE08T701025",
+   "nse_symbol": "RENTOMOJO",
+   "name": "Rentomojo Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0DRI01029": {
+   "isin": "INE0DRI01029",
+   "nse_symbol": "ESDS",
+   "name": "ESDS Software Solution Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0FOO01011": {
+   "isin": "INE0FOO01011",
+   "nse_symbol": "SHIPROCKET",
+   "name": "Shiprocket Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0FRO01022": {
+   "isin": "INE0FRO01022",
+   "nse_symbol": "STEAMHOUSE",
+   "name": "Steamhouse India Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0GAN01010": {
+   "isin": "INE0GAN01010",
+   "nse_symbol": "SPECTRAA",
+   "name": "SpectraA Technology Solutions Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE0H4201019": {
+   "isin": "INE0H4201019",
+   "nse_symbol": "PRANAV",
+   "name": "Pranav Constructions Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0HOL01013": {
+   "isin": "INE0HOL01013",
+   "nse_symbol": "KHERIAAUTO",
+   "name": "Kheria Autocomp Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE0I1B01016": {
+   "isin": "INE0I1B01016",
+   "nse_symbol": "PERNIASPOP",
+   "name": "Purple Style Labs Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0ISX01025": {
+   "isin": "INE0ISX01025",
+   "nse_symbol": "KUSUMGAR",
+   "name": "Kusumgar Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0K9O01026": {
+   "isin": "INE0K9O01026",
+   "nse_symbol": "LALITHAA",
+   "name": "Lalithaa Jewellery Mart Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0KWF01020": {
+   "isin": "INE0KWF01020",
+   "nse_symbol": "MANIKA",
+   "name": "Manika Plastech Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0LEG01024": {
+   "isin": "INE0LEG01024",
+   "nse_symbol": "HTEL",
+   "name": "Hy-Tech Engineers Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0LLZ01011": {
+   "isin": "INE0LLZ01011",
+   "nse_symbol": "SONA",
+   "name": "Sonaselection India Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0M5301040": {
+   "isin": "INE0M5301040",
+   "nse_symbol": "VARMORA",
+   "name": "Varmora Granito Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0NG701011": {
+   "isin": "INE0NG701011",
+   "nse_symbol": "XTRANET",
+   "name": "Xtranet Technologies Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0NR623014": {
+   "isin": "INE0NR623014",
+   "nse_symbol": "CUBEINVIT",
+   "name": "Cube Highways Trust",
+   "series": "IV",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0OWZ01020": {
+   "isin": "INE0OWZ01020",
+   "nse_symbol": "MVELECTRO",
+   "name": "MV Electrosystems Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0PX301025": {
+   "isin": "INE0PX301025",
+   "nse_symbol": "SKYWAYS",
+   "name": "Skyways Air Services Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0QJW01029": {
+   "isin": "INE0QJW01029",
+   "nse_symbol": "LCL",
+   "name": "Lohia Corp Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0R1301019": {
+   "isin": "INE0R1301019",
+   "nse_symbol": "TEJA",
+   "name": "Teja Engineering Industries Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE0TWE01016": {
+   "isin": "INE0TWE01016",
+   "nse_symbol": "ARMEE",
+   "name": "ArMee Infotech Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE0VFE01017": {
+   "isin": "INE0VFE01017",
+   "nse_symbol": "SKYTECH",
+   "name": "Skytech Infinite Platform Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE0XE501015": {
+   "isin": "INE0XE501015",
+   "nse_symbol": "ICELCO",
+   "name": "IC Electricals Company Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE0XNF01022": {
+   "isin": "INE0XNF01022",
+   "nse_symbol": "ARDEE",
+   "name": "Ardee Industries Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE103001017": {
+   "isin": "INE103001017",
+   "nse_symbol": "ANNU",
+   "name": "Annu Projects Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE11ES01010": {
+   "isin": "INE11ES01010",
+   "nse_symbol": "COREIN",
+   "name": "Coreintegra Consulting Services Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE11XY01018": {
+   "isin": "INE11XY01018",
+   "nse_symbol": "CMLL",
+   "name": "Caliber Mining and Logistics Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE11Z001019": {
+   "isin": "INE11Z001019",
+   "nse_symbol": "SUMAX",
+   "name": "Sumax Engineering Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE147X01013": {
+   "isin": "INE147X01013",
+   "nse_symbol": "ELEVATE",
+   "name": "Elevate Campuses Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE148G01016": {
+   "isin": "INE148G01016",
+   "nse_symbol": "ARCIL",
+   "name": "Asset Reconstruction Company (India) Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE15EH01014": {
+   "isin": "INE15EH01014",
+   "nse_symbol": "PRIORITY",
+   "name": "Priority Jewels Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE16J201028": {
+   "isin": "INE16J201028",
+   "nse_symbol": "AXIOMGAS",
+   "name": "Axiom Gas Engineering Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE16W401027": {
+   "isin": "INE16W401027",
+   "nse_symbol": "AUGMONT",
+   "name": "Augmont Enterprises Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE17IR01028": {
+   "isin": "INE17IR01028",
+   "nse_symbol": "LASERPOWER",
+   "name": "Laser Power & Infra Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE17QZ01016": {
+   "isin": "INE17QZ01016",
+   "nse_symbol": "KNACK",
+   "name": "Knack Packaging Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE185Q01025": {
+   "isin": "INE185Q01025",
+   "nse_symbol": "LUMINO",
+   "name": "Lumino Industries Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE18UN01038": {
+   "isin": "INE18UN01038",
+   "nse_symbol": "GAJA",
+   "name": "Gaja Alternative Asset Management Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE19FR01012": {
+   "isin": "INE19FR01012",
+   "nse_symbol": "ASHUTOSH",
+   "name": "Ashutosh Fibre Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE1A5U01014": {
+   "isin": "INE1A5U01014",
+   "nse_symbol": "VINOD",
+   "name": "Vinod Texworld Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE1B3O01011": {
+   "isin": "INE1B3O01011",
+   "nse_symbol": "SUNSHINE",
+   "name": "Sunshine Pictures Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE1C2Q01017": {
+   "isin": "INE1C2Q01017",
+   "nse_symbol": "POOJALOGIS",
+   "name": "Pooja Logistics Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE1D0W01018": {
+   "isin": "INE1D0W01018",
+   "nse_symbol": "TECHNOCRAF",
+   "name": "Technocraft Ventures Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE1DLO01028": {
+   "isin": "INE1DLO01028",
+   "nse_symbol": "JSIPL",
+   "name": "Jindal Supreme (India) Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE1EEM01017": {
+   "isin": "INE1EEM01017",
+   "nse_symbol": "BLEL",
+   "name": "Behari Lal Engineering Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE1EQW01028": {
+   "isin": "INE1EQW01028",
+   "nse_symbol": "SSRETAIL",
+   "name": "SS Retail Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE1FCO01014": {
+   "isin": "INE1FCO01014",
+   "nse_symbol": "MOMSBELIEF",
+   "name": "Rays of Belief Limited- For Profit Social Enterprise (FPSE)",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE1FFX01018": {
+   "isin": "INE1FFX01018",
+   "nse_symbol": "PROPSHOP",
+   "name": "Propshop Events and Exhibitions Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE1FPN01026": {
+   "isin": "INE1FPN01026",
+   "nse_symbol": "LCCPROJECT",
+   "name": "LCC Projects Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE1GFG01011": {
+   "isin": "INE1GFG01011",
+   "nse_symbol": "HAPPY",
+   "name": "Happy Steels Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE1II801013": {
+   "isin": "INE1II801013",
+   "nse_symbol": "METALIC",
+   "name": "Metalic Technoforge Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE1J5V01013": {
+   "isin": "INE1J5V01013",
+   "nse_symbol": "ANAWIL",
+   "name": "Anawil Wire and Engineering Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE1JCQ01037": {
+   "isin": "INE1JCQ01037",
+   "nse_symbol": "ALPINETEX",
+   "name": "Alpine Texworld Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE1JTV01015": {
+   "isin": "INE1JTV01015",
+   "nse_symbol": "VEEGALAND",
+   "name": "Veegaland Developers Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE1JZB01022": {
+   "isin": "INE1JZB01022",
+   "nse_symbol": "OPTIMYSTIX",
+   "name": "Optimystix Entertainment India Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE1KPX01025": {
+   "isin": "INE1KPX01025",
+   "nse_symbol": "CREDENT",
+   "name": "Credent Connect N Care Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE1KZI01025": {
+   "isin": "INE1KZI01025",
+   "nse_symbol": "TEMPSENS",
+   "name": "Tempsens Instruments (India) Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE1M2N01020": {
+   "isin": "INE1M2N01020",
+   "nse_symbol": "DEEPA",
+   "name": "Deepa Jewellers Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE1P5601010": {
+   "isin": "INE1P5601010",
+   "nse_symbol": "MADHURKNIT",
+   "name": "Madhur Knit Crafts Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE1Q2D01019": {
+   "isin": "INE1Q2D01019",
+   "nse_symbol": "FASCINATE",
+   "name": "Fascinate Textiles Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE1QJA01015": {
+   "isin": "INE1QJA01015",
+   "nse_symbol": "SWASTIKAIN",
+   "name": "Swastika Infra Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE1R2M01019": {
+   "isin": "INE1R2M01019",
+   "nse_symbol": "ABH",
+   "name": "ABH Healthcare Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE1WFC01025": {
+   "isin": "INE1WFC01025",
+   "nse_symbol": "SHANKESH",
+   "name": "Shankesh Jewellers Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE1XJ401012": {
+   "isin": "INE1XJ401012",
+   "nse_symbol": "QUALIANCE",
+   "name": "Qualiance International Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE1ZEE01019": {
+   "isin": "INE1ZEE01019",
+   "nse_symbol": "SHANTIINOR",
+   "name": "Shanti Inorganics Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE241U01028": {
+   "isin": "INE241U01028",
+   "nse_symbol": "MPIMANIPAL",
+   "name": "Manipal Payment and Identity Solutions Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE27V201011": {
+   "isin": "INE27V201011",
+   "nse_symbol": "VMOBILE",
+   "name": "Vinit Mobile Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE2JG601017": {
+   "isin": "INE2JG601017",
+   "nse_symbol": "PRAMODINI",
+   "name": "Pramodini Medicare Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "INE455U01024": {
+   "isin": "INE455U01024",
+   "nse_symbol": "PRASOLCHEM",
+   "name": "Prasol Chemicals Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE459N01021": {
+   "isin": "INE459N01021",
+   "nse_symbol": "MANIPALHOS",
+   "name": "Manipal Health Enterprises Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE505M01015": {
+   "isin": "INE505M01015",
+   "nse_symbol": "ADROITIND",
+   "name": "Adroit Industries (India) Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE590T01012": {
+   "isin": "INE590T01012",
+   "nse_symbol": "KARAMTARA",
+   "name": "Karamtara Engineering Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE640G01020": {
+   "isin": "INE640G01020",
+   "nse_symbol": "SBIFUNDS",
+   "name": "SBI Funds Management Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE644Q01039": {
+   "isin": "INE644Q01039",
+   "nse_symbol": "GLASSWALL",
+   "name": "Glass Wall Systems (India) Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE685T01010": {
+   "isin": "INE685T01010",
+   "nse_symbol": "HORIZONIND",
+   "name": "Horizon Industrial Parks Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE869T01028": {
+   "isin": "INE869T01028",
+   "nse_symbol": "MOLBIO",
+   "name": "Molbio Diagnostics Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE877D01025": {
+   "isin": "INE877D01025",
+   "nse_symbol": "KANOHAR",
+   "name": "Kanohar Electricals Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "INE899I01028": {
+   "isin": "INE899I01028",
+   "nse_symbol": "SYMBIOTEC",
+   "name": "Symbiotec Pharmalab Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "SYM:ACEVECTOR": {
+   "nse_symbol": "ACEVECTOR",
+   "name": "AceVector Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "SYM:AONESTEELS": {
+   "nse_symbol": "AONESTEELS",
+   "name": "A-One Steels India Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "SYM:BMISL": {
+   "nse_symbol": "BMISL",
+   "name": "Bench Mark Infotech Services Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "SYM:EVENTIONS": {
+   "nse_symbol": "EVENTIONS",
+   "name": "Eventions Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "SYM:GERMAN": {
+   "nse_symbol": "GERMAN",
+   "name": "German Green Steel and Power Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "SYM:GREENASIA": {
+   "nse_symbol": "GREENASIA",
+   "name": "Green Asia Impex Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "SYM:HIMALAYAN": {
+   "nse_symbol": "HIMALAYAN",
+   "name": "Himalayan Solar Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "SYM:LEAP": {
+   "nse_symbol": "LEAP",
+   "name": "Leap India Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "SYM:MONEYVIEW": {
+   "nse_symbol": "MONEYVIEW",
+   "name": "Moneyview Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "SYM:NITYAS": {
+   "nse_symbol": "NITYAS",
+   "name": "Nityas Gems and Jewellery Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "SYM:NSE": {
+   "nse_symbol": "NSE",
+   "name": "National Stock Exchange of India Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "SYM:ORIENTCABL": {
+   "nse_symbol": "ORIENTCABL",
+   "name": "Orient Cables (India) Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "SYM:PAPADMALJI": {
+   "nse_symbol": "PAPADMALJI",
+   "name": "Papadmalji Agro Foods Limited",
+   "series": "SME",
+   "board": "sme",
+   "ipo": true
+  },
+  "SYM:RUNWALENTR": {
+   "nse_symbol": "RUNWALENTR",
+   "name": "Runwal Enterprises Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "SYM:SHAHINVEST": {
+   "nse_symbol": "SHAHINVEST",
+   "name": "Shah Investor's Home Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "SYM:SRIT": {
+   "nse_symbol": "SRIT",
+   "name": "Srit India Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  },
+  "SYM:VNL": {
+   "nse_symbol": "VNL",
+   "name": "Vishal Nirmiti Limited",
+   "series": "EQ",
+   "board": "mainboard",
+   "ipo": true
+  }
+ },
+ "indices": [
+  {
+   "slug": "nifty-50",
+   "name": "Nifty 50",
+   "aliases": [
+    "nifty 50",
+    "nifty50",
+    "nifty"
+   ]
+  },
+  {
+   "slug": "sensex",
+   "name": "Sensex",
+   "aliases": [
+    "sensex",
+    "bse sensex",
+    "s&p bse sensex"
+   ]
+  },
+  {
+   "slug": "bank-nifty",
+   "name": "Bank Nifty",
+   "aliases": [
+    "bank nifty",
+    "nifty bank",
+    "banknifty"
+   ]
+  },
+  {
+   "slug": "nifty-next-50",
+   "name": "Nifty Next 50",
+   "aliases": [
+    "nifty next 50"
+   ]
+  },
+  {
+   "slug": "nifty-it",
+   "name": "Nifty IT",
+   "aliases": [
+    "nifty it"
+   ]
+  },
+  {
+   "slug": "nifty-midcap-100",
+   "name": "Nifty Midcap 100",
+   "aliases": [
+    "nifty midcap 100",
+    "nifty midcap"
+   ]
+  },
+  {
+   "slug": "nifty-smallcap-100",
+   "name": "Nifty Smallcap 100",
+   "aliases": [
+    "nifty smallcap 100",
+    "nifty smallcap"
+   ]
+  },
+  {
+   "slug": "nifty-financial-services",
+   "name": "Nifty Financial Services",
+   "aliases": [
+    "nifty financial services",
+    "finnifty",
+    "fin nifty"
+   ]
+  },
+  {
+   "slug": "nifty-auto",
+   "name": "Nifty Auto",
+   "aliases": [
+    "nifty auto"
+   ]
+  },
+  {
+   "slug": "nifty-pharma",
+   "name": "Nifty Pharma",
+   "aliases": [
+    "nifty pharma"
+   ]
+  },
+  {
+   "slug": "nifty-fmcg",
+   "name": "Nifty FMCG",
+   "aliases": [
+    "nifty fmcg"
+   ]
+  },
+  {
+   "slug": "nifty-metal",
+   "name": "Nifty Metal",
+   "aliases": [
+    "nifty metal"
+   ]
+  },
+  {
+   "slug": "nifty-realty",
+   "name": "Nifty Realty",
+   "aliases": [
+    "nifty realty"
+   ]
+  },
+  {
+   "slug": "nifty-psu-bank",
+   "name": "Nifty PSU Bank",
+   "aliases": [
+    "nifty psu bank"
+   ]
+  },
+  {
+   "slug": "nifty-energy",
+   "name": "Nifty Energy",
+   "aliases": [
+    "nifty energy"
+   ]
+  },
+  {
+   "slug": "bse-midcap",
+   "name": "BSE Midcap",
+   "aliases": [
+    "bse midcap"
+   ]
+  },
+  {
+   "slug": "bse-smallcap",
+   "name": "BSE Smallcap",
+   "aliases": [
+    "bse smallcap"
+   ]
+  },
+  {
+   "slug": "india-vix",
+   "name": "India VIX",
+   "aliases": [
+    "india vix"
+   ]
+  },
+  {
+   "slug": "gift-nifty",
+   "name": "GIFT Nifty",
+   "aliases": [
+    "gift nifty"
+   ]
+  }
+ ]
+}

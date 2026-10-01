@@ -1,0 +1,66 @@
+name: Hub terms backfill (IPO / stock / index)
+
+# Manual only. Proposes ipob-hubs terms for existing posts (tools/backfill_entity_terms.py).
+# Default is a dry run that changes nothing: it uploads the report CSV and the duplicate-cluster CSV.
+# Choose "execute" only after reviewing a dry-run report; the ipob-hubs plugin must be active on the site.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run (report only) or execute (assign terms in WordPress)"
+        type: choice
+        options: [dry-run, execute]
+        default: dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: entity-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    # execute tags ~600 posts at 1 per second
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Refresh entity map (NSE / BSE lists + IPO feed; keeps the committed map if they fail)
+        continue-on-error: true
+        run: |
+          python tools/build_entity_map.py \
+            --nse https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv \
+            --bse https://www.bseindia.com/downloads1/List_of_companies.csv
+      - name: Run backfill (${{ inputs.mode }})
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          PYTHONUNBUFFERED: '1'
+          MODE: ${{ inputs.mode }}
+        run: |
+          FLAGS=""
+          if [ "$MODE" = "execute" ]; then FLAGS="--execute"; fi
+          python tools/backfill_entity_terms.py --source wp $FLAGS | tee backfill_output.txt
+          { echo '```'; cat backfill_output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hub-terms-${{ inputs.mode }}-${{ github.run_number }}
+          path: |
+            data/entity_backfill_report.csv
+            data/entity_duplicate_clusters.csv
+            data/entity_backfill_log.jsonl
+            data/entity_map.json
+            backfill_output.txt
+          if-no-files-found: warn
+          retention-days: 30

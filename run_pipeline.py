@@ -430,6 +430,13 @@ def run():
             wp_link = post_result.get("link")
             print(f"[OK] SUCCESSFULLY PUBLISHED! WP ID: {wp_id} | Link: {wp_link}")
             record_published(item.get("url", ""), title, wp_id, category, entity=entity_name)
+            # Hub pages (ipob-hubs plugin): tag the post with its IPO / stock / index terms.
+            if os.getenv("HUB_TERMS", "on").lower() not in ("off", "0", "false", "no"):
+                try:
+                    from publisher.hub_terms import tag_published_post
+                    tag_published_post(wp_id, title, content_html, company=entity_name or None)
+                except Exception as e_hub:
+                    print(f"[HUBS] hub tagging skipped: {type(e_hub).__name__}")
             newly_published.append({"id": wp_id, "title": title, "link": wp_link})
             if item.get("source") == "Hermes Editorial Directive":
                 mark_hermes_directive_completed(item.get("company") or item.get("title"), wp_id, wp_link)

@@ -1,0 +1,52 @@
+name: WP plugin (ipob-hubs)
+
+# Lint + end-to-end test of the ipob-hubs plugin on a throwaway WordPress (MariaDB service, PHP built-in
+# server, tests/wp/mock_api.php standing in for api.ipobulletin.com), then the installable zip as an artifact.
+on:
+  pull_request:
+    paths: ["wp-plugin/**", "tests/wp/**", ".github/workflows/wp-plugin.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      db:
+        image: mariadb:11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: wp
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mysqli, gd, zip
+          tools: composer
+      - name: PHP lint
+        run: find wp-plugin/ipob-hubs tests/wp -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: WordPress core + WP-CLI
+        working-directory: tests/wp
+        run: composer install --no-interaction --no-progress
+      - name: End-to-end hub checks
+        env:
+          DB_HOST: 127.0.0.1:3306
+          DB_NAME: wp
+          DB_USER: root
+          DB_PASS: root
+        run: bash tests/wp/run_local.sh
+      - name: Build plugin zip
+        run: tools/build_plugin_zip.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipob-hubs-plugin
+          path: wp-plugin/dist/*.zip
+          retention-days: 30
