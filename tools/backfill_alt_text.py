@@ -91,7 +91,10 @@ def alt_for(title: str, media: Dict, history_by_slug: Dict[str, Dict]) -> str:
         if item.get("product_hint"):
             return describe_image(combo, item.get("hint_sector"))
         combo["sector"] = item.get("sector") or combo["sector"]
-    return describe_image(combo)
+        return describe_image(combo)
+    # Not a recorded AI scene: older template cards, CC photos and logo cards. Their content is unknown,
+    # so the alt text must not claim "AI-generated"; it states only the article topic.
+    return describe_image(combo).replace("AI-generated illustration", "Featured image", 1)
 
 
 def plan(days: int = 30, get: Callable[[str], Any] = None, base: Optional[str] = None,

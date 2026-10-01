@@ -177,7 +177,7 @@ def test_backfill_plans_only_empty_alt(tmp_path, monkeypatch):
     assert [i["media_id"] for i in items] == [901, 902]
     assert items[0]["alt"] == ("AI-generated illustration: a cement plant with a tall kiln tower, "
                                "for an article on a cement company merger.")
-    assert items[1]["alt"] == "AI-generated illustration for an article on an IPO."
+    assert items[1]["alt"] == "Featured image for an article on an IPO."     # not a recorded AI scene
     assert all("shiva" not in i["alt"].lower() and "oura" not in i["alt"].lower() for i in items)
 
 
@@ -220,3 +220,8 @@ def test_backfill_report_and_error_exit(tmp_path, monkeypatch):
     assert "DRY RUN" in text and "**1**" in text and "| 3726 | 901 |" in text and "would update" in text
     monkeypatch.setattr(BF, "run", lambda execute, days: (_ for _ in ()).throw(OSError("unreachable")))
     assert BF.main(["--report", str(rep)]) == 1 and "Failed: OSError" in rep.read_text()
+
+
+def test_exchanges_is_not_named_as_a_sector():
+    assert S.describe_image({"story": "ipo_open", "sector": "exchanges"}) == \
+        "AI-generated illustration for an article on an IPO."

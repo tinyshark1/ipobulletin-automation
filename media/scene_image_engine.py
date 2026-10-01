@@ -446,7 +446,8 @@ def describe_image(combo: Dict, hint_sector: Optional[str] = None) -> str:
         topic = STORY_TOPIC.get(story, "news")
         about = _a(f"{industry} company {topic}") if industry else f"a company {topic}"
         return f"AI-generated illustration: {combo['product_hint']}, for an article on {about}."
-    sector = industry_name(combo.get("sector"))
+    # "exchanges" is a scene category (NSE/BSE in the headline), not an industry a reader would name
+    sector = "" if combo.get("sector") == "exchanges" else industry_name(combo.get("sector"))
     about = STORY_NP.get(story, "market news") + (f" in the {sector} sector" if sector else "")
     scene = scene_text(combo.get("scene_id"))
     if scene:
