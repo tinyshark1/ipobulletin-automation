@@ -384,5 +384,40 @@ supp = json.loads(req("/wp-json/ipob/v1/mail-suppressions", auth=True)[2])
 check(s == 200 and "You are staying subscribed" in html and HQ not in supp["hashes"], "Keep me subscribed: one click restores emails")
 check(stats_today().get("keeps", {}).get("winback") == 1, "keep counted")
 
+# ---- forward to a friend / referrals (1.6.0) ---------------------------------------------------------------------
+REFERRER, FRIEND = "loyal.reader@example.com", "new.friend@example.com"
+code = links.ref_code(REFERRER, SECRET)
+r = urllib.request.urlopen(SITE + "/?ref=" + code, timeout=30)
+cookie = r.headers.get("Set-Cookie", "")
+check(cookie.startswith("ipob_ref=" + code) and "HttpOnly" in cookie and REFERRER not in cookie,
+      "a shared link stores only the referral code in a functional cookie")
+
+
+def post_with_ref(email, ref):
+    data = urllib.parse.urlencode({"subscriber_email": email, "action": "theme_subscribe"}).encode()
+    rq = urllib.request.Request(SITE + "/wp-admin/admin-ajax.php", data=data, headers={"Cookie": f"ipob_ref={ref}"})
+    try:
+        urllib.request.urlopen(rq, timeout=30)
+    except urllib.error.HTTPError:
+        pass                                       # the theme's handler isn't here; only the referral note matters
+
+
+def referrals():
+    return json.loads(req("/wp-json/ipob/v1/mail-referrals", auth=True)[2])
+
+
+post_with_ref(FRIEND, code)
+post_with_ref(REFERRER, code)                       # self-referral
+post_with_ref("other.friend@example.com", "zzzz")   # invalid code
+check(referrals().get("pending") == 1 and not referrals().get("counts"), "sign-up form with the cookie: one pending referral, nothing counted yet")
+s, _, txt = req("/wp-json/ipob/v1/mail-referrals", data=json.dumps({"confirm": [links.email_hash(FRIEND)]}).encode(),
+                auth=True, method="POST", ctype="application/json")
+check(s == 200 and json.loads(txt).get("confirmed") == 1 and referrals().get("counts") == {code: 1},
+      "confirmed new subscriber counts once for the referrer's code")
+s, _, txt = req("/wp-json/ipob/v1/mail-referrals", data=json.dumps({"confirm": [links.email_hash(FRIEND)]}).encode(),
+                auth=True, method="POST", ctype="application/json")
+check(json.loads(txt).get("confirmed") == 0 and referrals().get("counts") == {code: 1}, "never counted twice")
+check(FRIEND not in json.dumps(referrals()) and REFERRER not in json.dumps(referrals()), "referral data holds no addresses")
+
 print(f"\n{len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)

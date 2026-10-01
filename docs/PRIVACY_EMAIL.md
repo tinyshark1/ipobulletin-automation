@@ -28,6 +28,12 @@ opens as approximate.
 one email asking whether you want to stay subscribed. If you don't respond within 14 days we pause emails to that
 address. Nothing is deleted; you can restart any time from the preferences page or the link in that email.
 
+*Forward to a friend.* Each email has a "Forward to a friend" link and your personal share link
+(ipobulletin.com/?ref=…). The code in it is derived from your address but cannot be turned back into it. When
+someone visits through it, we store that code in a small cookie (`ipob_ref`, 30 days, nothing else); if they then
+subscribe, we count one referral for that code. We keep only counts: no names, no addresses of the people you
+share with, and no rewards or profiling.
+
 *Bounces.* If emails to your address bounce (for example, the mailbox no longer exists), we stop sending to it.
 
 *Who processes it.* Emails are sent through our email provider (IONOS) from news@ipobulletin.com. We do not sell or

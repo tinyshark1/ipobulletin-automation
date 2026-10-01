@@ -120,6 +120,11 @@ def main(argv=None) -> int:
         if new and not write_state({"first": new}):
             return finish("not sent: could not record new subscribers", 1)
         summary["new_subscribers"] = len(new)
+        if new:                                    # count "forward to a friend" sign-ups (ipob-mail 1.6.0)
+            try:
+                summary["referrals_confirmed"] = int(_wp("ipob/v1/mail-referrals", {"confirm": sorted(new)}).get("confirmed", 0))
+            except Exception as e:
+                print(f"[WELCOME] referral counts not updated ({type(e).__name__})")
         plan = []
         for e, h in hashes.items():
             row = rows.get(h) or {"first": new.get(h, ""), "sent": []}
