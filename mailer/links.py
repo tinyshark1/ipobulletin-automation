@@ -1,0 +1,63 @@
+"""
+Signed per-subscriber links, verified by the ipob-mail WordPress plugin with the same secret:
+
+    /email/unsubscribe/?e=<base64url(email)>&t=<token>   GET: confirm page, POST: one-click (RFC 8058)
+    /email/preferences/?e=<base64url(email)>&t=<token>
+
+token = first 32 hex chars of HMAC-SHA256(secret, "ipob-mail:" + lower(email)).
+"""
+import base64
+import hashlib
+import hmac
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+from mailer import settings
+
+
+def normalise(email: str) -> str:
+    return (email or "").strip().lower()
+
+
+def token(email: str, secret: str) -> str:
+    msg = ("ipob-mail:" + normalise(email)).encode("utf-8")
+    return hmac.new(secret.encode("utf-8"), msg, hashlib.sha256).hexdigest()[:32]
+
+
+def encode_email(email: str) -> str:
+    return base64.urlsafe_b64encode(normalise(email).encode("utf-8")).decode("ascii").rstrip("=")
+
+
+def email_hash(email: str) -> str:
+    """What the plugin stores for unsubscribed addresses (never the address itself)."""
+    return hashlib.sha256(normalise(email).encode("utf-8")).hexdigest()
+
+
+def _signed(path: str, email: str, secret: str, site: str) -> str:
+    return f"{site}/email/{path}/?" + urlencode({"e": encode_email(email), "t": token(email, secret)})
+
+
+def unsubscribe_url(email: str, secret: str = None, site: str = None) -> str:
+    return _signed("unsubscribe", email, secret or settings.link_secret(), site or settings.SITE_URL)
+
+
+def preferences_url(email: str, secret: str = None, site: str = None) -> str:
+    return _signed("preferences", email, secret or settings.link_secret(), site or settings.SITE_URL)
+
+
+def list_unsubscribe_headers(email: str, secret: str = None, site: str = None) -> dict:
+    """RFC 2369 + RFC 8058 one-click headers (Gmail / Yahoo bulk-sender requirement)."""
+    value = f"<{unsubscribe_url(email, secret, site)}>"
+    if settings.UNSUBSCRIBE_MAILTO:
+        value += f", <mailto:{settings.UNSUBSCRIBE_MAILTO}?subject=unsubscribe>"
+    return {"List-Unsubscribe": value, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}
+
+
+def with_utm(url: str, campaign: str, source: str = "newsletter", medium: str = "email") -> str:
+    """Adds utm_* to our own links (existing utm_* values are replaced); other hosts are left alone."""
+    parts = urlsplit(url)
+    host = (parts.hostname or "").removeprefix("www.")
+    if host and host != (urlsplit(settings.SITE_URL).hostname or "").removeprefix("www."):
+        return url
+    query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if not k.startswith("utm_")]
+    query += [("utm_source", source), ("utm_medium", medium), ("utm_campaign", campaign)]
+    return urlunsplit(parts._replace(query=urlencode(query)))

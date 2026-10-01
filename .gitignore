@@ -39,3 +39,6 @@ tests/wp/.wp/
 tests/wp/composer.lock
 data/entity_review.jsonl
 data/entity_backfill_log.jsonl
+
+# Subscriber addresses must never be committed (publish.yml commits data/)
+data/subscribers.json

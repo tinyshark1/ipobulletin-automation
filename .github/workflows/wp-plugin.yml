@@ -1,10 +1,10 @@
-name: WP plugin (ipob-hubs)
+name: WP plugins (ipob-hubs, ipob-mail)
 
-# Lint + end-to-end test of the ipob-hubs plugin on a throwaway WordPress (MariaDB service, PHP built-in
+# Lint + end-to-end test of the ipob-hubs and ipob-mail plugins on a throwaway WordPress (MariaDB service, PHP built-in
 # server, tests/wp/mock_api.php standing in for api.ipobulletin.com), then the installable zip as an artifact.
 on:
   pull_request:
-    paths: ["wp-plugin/**", "tests/wp/**", ".github/workflows/wp-plugin.yml"]
+    paths: ["wp-plugin/**", "tests/wp/**", "mailer/**", ".github/workflows/wp-plugin.yml"]
   workflow_dispatch:
 
 permissions:
@@ -32,11 +32,13 @@ jobs:
           extensions: mysqli, gd, zip
           tools: composer
       - name: PHP lint
-        run: find wp-plugin/ipob-hubs tests/wp -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find wp-plugin/ipob-hubs wp-plugin/ipob-mail tests/wp -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: WordPress core + WP-CLI
         working-directory: tests/wp
         run: composer install --no-interaction --no-progress
-      - name: End-to-end hub checks
+      - name: Python deps for the mail checks
+        run: pip install jinja2==3.1.6
+      - name: End-to-end hub + mail checks
         env:
           DB_HOST: 127.0.0.1:3306
           DB_NAME: wp
@@ -47,6 +49,6 @@ jobs:
         run: tools/build_plugin_zip.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: ipob-hubs-plugin
+          name: wp-plugins
           path: wp-plugin/dist/*.zip
           retention-days: 30

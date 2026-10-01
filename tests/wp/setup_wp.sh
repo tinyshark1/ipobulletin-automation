@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a throwaway WordPress with the ipob-hubs plugin and seeded hub data for tests and screenshots.
+# Builds a throwaway WordPress with the ipob-hubs and ipob-mail plugins and seeded hub data for tests and screenshots.
 # Needs: PHP with mysqli, a MySQL/MariaDB server, WordPress core in $WP_CORE and wp-cli at $WP_CLI.
 # Env: WP_DIR WP_CORE WP_CLI DB_HOST DB_NAME DB_USER DB_PASS SITE_URL API_URL
 set -euo pipefail
@@ -10,12 +10,17 @@ rm -rf "$WP_DIR" && mkdir -p "$WP_DIR" && cp -r "$WP_CORE"/. "$WP_DIR"/
 wp config create --dbname="$DB_NAME" --dbuser="$DB_USER" --dbpass="$DB_PASS" --dbhost="$DB_HOST" --skip-check --force
 wp config set IPOB_API_URL "$API_URL"
 wp config set IPOB_HUBS_CACHE_TTL 1 --raw
+wp config set IPOB_MAIL_SECRET test-link-secret
+wp config set WP_ENVIRONMENT_TYPE local
 php -r '[$h,$p]=array_pad(explode(":",getenv("DB_HOST")),2,3306); $m=new mysqli($h,getenv("DB_USER"),getenv("DB_PASS"),"",(int)$p);
   $d=getenv("DB_NAME"); $m->query("DROP DATABASE IF EXISTS `$d`"); $m->query("CREATE DATABASE `$d`") or exit(1);'
 wp core install --url="$SITE_URL" --title="IPO Bulletin (test)" --admin_user=admin --admin_password=admin --admin_email=test@example.com --skip-email
 wp rewrite structure '/%postname%/' --hard
 ln -sfn "$REPO/wp-plugin/ipob-hubs" "$WP_DIR/wp-content/plugins/ipob-hubs"
-wp plugin activate ipob-hubs
+ln -sfn "$REPO/wp-plugin/ipob-mail" "$WP_DIR/wp-content/plugins/ipob-mail"
+mkdir -p "$WP_DIR/wp-content/mu-plugins" && ln -sfn "$REPO/tests/wp/mu/fake-theme-mail.php" "$WP_DIR/wp-content/mu-plugins/fake-theme-mail.php"
+wp plugin activate ipob-hubs ipob-mail
+wp user application-password create admin tests --porcelain > "$WP_DIR/.app-password"
 wp rewrite flush --hard
 
 term() { wp term create "$1" "$2" --slug="$3" --porcelain; }

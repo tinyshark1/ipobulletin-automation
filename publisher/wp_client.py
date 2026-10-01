@@ -298,10 +298,12 @@ def publish_post(
                     except Exception as ws_err:
                         print(f"[WARN] Failed WebSub hub ping: {ws_err}")
                     try:
-                        from publisher.subscriber_notifier import dispatch_post_notification
-                        dispatch_post_notification(post_id, title, url, excerpt)
+                        # EMAIL_MODE gates this: only 'instant' emails per post; the default
+                        # 'digest' leaves it to the daily Morning Brief (see mailer/alerts.py).
+                        from mailer.alerts import on_post_published
+                        on_post_published(post_id, title, url, excerpt, category_name)
                     except Exception as sn_err:
-                        print(f"[WARN] Failed subscriber notification: {sn_err}")
+                        print(f"[WARN] Subscriber email step skipped ({type(sn_err).__name__})")
 
                 _t = threading.Thread(
                     target=_notify_search_engines, args=(post_link,),

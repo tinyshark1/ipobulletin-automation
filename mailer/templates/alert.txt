@@ -1,0 +1,11 @@
+IPO Bulletin
+{% if category %}{{ category }}
+{% endif %}
+{{ title }}
+
+{% if summary %}{{ summary }}
+
+{% endif %}
+Read the full story: {{ link }}
+
+{% include "_footer.txt" %}

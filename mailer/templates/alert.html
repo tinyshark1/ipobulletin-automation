@@ -1,0 +1,11 @@
+{% extends "_layout.html" %}
+{% block body %}
+<tr><td class="ipob-px" style="padding:8px 32px 24px;">
+{% if category %}<span class="ipob-tag" style="display:inline-block;padding:3px 8px;border-radius:4px;background:#e0f2fe;color:#075985;font:600 11px/1.4 {{ font }};letter-spacing:.04em;text-transform:uppercase;">{{ category }}</span>{% endif %}
+<h1 class="ipob-tx" style="margin:12px 0 10px;font:700 22px/1.3 {{ font }};color:#0f172a;"><a href="{{ link }}" class="ipob-tx" style="color:#0f172a;text-decoration:none;">{{ title }}</a></h1>
+{% if summary %}<p class="ipob-tx" style="margin:0 0 20px;font:16px/1.6 {{ font }};color:#334155;">{{ summary }}</p>{% endif %}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="ipob-btn" style="border-radius:6px;background:#0369a1;">
+<a href="{{ link }}" class="ipob-btn" style="display:inline-block;padding:11px 20px;font:600 15px/1 {{ font }};color:#ffffff;text-decoration:none;border-radius:6px;background:#0369a1;">Read the full story</a>
+</td></tr></table>
+</td></tr>
+{% endblock %}
