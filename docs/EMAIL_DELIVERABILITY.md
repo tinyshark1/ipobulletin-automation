@@ -91,6 +91,12 @@ then `p=quarantine`, and only later `p=reject`. A separate mailbox such as `dmar
   link to the privacy policy. Followers get only their IPOs' alerts (opens / allotment / listing), within the same
   3-a-day cap; follows and the Mainboard / SME choice for general IPO alerts are on the preferences page.
   Spam guards: honeypot field, 10 requests per IP per hour, one confirmation email per address and IPO per hour.
+* Instant Day-0 welcome (ipob-mail 1.8.0): right after the homepage sign-up (the theme's redirect to `?subscribed=1`),
+  WordPress sends Day 0 through WP Mail SMTP from news@, using `wp-plugin/ipob-mail/templates/welcome-day0.json`
+  (rebuild with `python3 tools/build_welcome_template.py` after changing the welcome template; a test enforces it).
+  Skipped when the pipeline has set the switch off (DIGEST_LIVE false), for unsubscribed / bounced / paused
+  addresses, for addresses already welcomed, and more than once per address per 24 h. `welcome.yml` runs hourly for
+  Day 2 / Day 5 and as the Day-0 fallback.
 * Welcome series (`welcome.yml`, ipob-mail 1.4.0): day 0 (what to expect, preferences), day 2 (IPO pages, ticker
   previews, explainers on allotment / unofficial GMP / SME vs Mainboard), day 5 (follow an IPO, Sunday roundup).
   Same template, footer and unsubscribe as the brief, sent from news@. Subscribers get it only when

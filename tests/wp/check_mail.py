@@ -433,5 +433,67 @@ check(today.get("unsubscribes", {}).get("all", 0) >= 1 and today.get("bounces", 
       "unsubscribes and bounces counted per day")
 check("@" not in json.dumps(json.loads(req("/wp-json/ipob/v1/mail-stats", auth=True)[2])), "metrics hold no addresses")
 
+# ---- instant Day-0 welcome (1.8.0) ---------------------------------------------------------------------------------
+NEWBIE, RAWBIE = "brand.new@example.com", "raw.header@example.com"
+
+
+def theme_subscribe(email, action="ipob_theme_subscribe"):
+    data = urllib.parse.urlencode({"action": action, "subscriber_email": email}).encode()
+    return head_post(SITE + "/wp-admin/admin-post.php", data)
+
+
+def head_post(url, data):
+    opener = urllib.request.build_opener(_NoRedirect)
+    try:
+        r = opener.open(urllib.request.Request(url, data=data), timeout=30)
+        return r.status, r.headers
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers
+
+
+def welcome_rows():
+    return json.loads(req("/wp-json/ipob/v1/mail-welcome", auth=True)[2])["rows"]
+
+
+vers = json.loads(req("/wp-json/ipob-test/v1/versions")[2])
+check(vers.get("mail") == "1.8.0" and vers.get("hubs") == "1.1.3", "rewrite rules flushed once per plugin version (version stored)")
+st = json.loads(req("/wp-json/ipob/v1/mail-status", auth=True)[2])
+check(st.get("instant_welcome") is True and st.get("live") is True, "instant welcome on by default")
+
+before = last_mail().get("n", 0)
+s, h = theme_subscribe(NEWBIE)
+mail = last_mail()
+check(s == 302 and "subscribed=1" in (h.get("Location") or ""), "theme-style form redirects to ?subscribed=1")
+check(mail.get("n") == before + 1 and mail.get("to") == NEWBIE and mail.get("subject") == "Welcome to IPO Bulletin: here's what to expect",
+      "Day-0 welcome sent immediately after the sign-up")
+hdrs = "\n".join(mail.get("headers") or [])
+check("From: IPO Bulletin <news@ipobulletin.com>" in hdrs and "Reply-To: IPO Bulletin <contact@ipobulletin.com>" in hdrs
+      and "List-Unsubscribe-Post: List-Unsubscribe=One-Click" in hdrs, "From news@, Reply-To contact@, one-click List-Unsubscribe")
+body = mail.get("message", "")
+check("%%" not in body and "Morning Brief, every day at about 07:30 IST" in body, "same Day-0 content, all placeholders filled")
+unsub = htmllib.unescape(re.search(r'href="([^"]+/email/unsubscribe/[^"]+)"', body).group(1))
+check(unsub == links.unsubscribe_url(NEWBIE, SECRET, SITE), "unsubscribe link signed exactly like the pipeline's")
+check(htmllib.unescape(re.search(r'href="([^"]+/email/preferences/[^"]+)"', body).group(1)) == links.preferences_url(NEWBIE, SECRET, SITE)
+      and links.share_url(NEWBIE, SECRET, SITE) in htmllib.unescape(body), "preferences and share links match the pipeline's")
+row = welcome_rows().get(links.email_hash(NEWBIE), {})
+check(row.get("sent") == [0] and len(row.get("first", "")) == 10, "Day 0 recorded, so the welcome workflow never sends it again")
+theme_subscribe(NEWBIE)
+check(last_mail().get("n") == before + 1, "no second welcome for the same address")
+s, h = theme_subscribe(RAWBIE, "ipob_theme_subscribe_raw")
+check(last_mail().get("n") == before + 2 and last_mail().get("to") == RAWBIE, "raw Location header redirects are detected too")
+n = last_mail().get("n")
+req("/email/follow/", data={"email": "follow.only@example.com", "ipo": "delta-foods-ipo", "consent": "1"})
+check(last_mail().get("subject", "").startswith("Confirm: follow"), "other forms with an address don't trigger a welcome")
+n = last_mail().get("n")
+req(links.unsubscribe_url("gone.before@example.com", SECRET, SITE), data={"List-Unsubscribe": "One-Click"})
+theme_subscribe("gone.before@example.com")
+check(last_mail().get("n") == n, "unsubscribed addresses get no welcome")
+s, _, _ = req("/wp-json/ipob/v1/mail-settings", data=json.dumps({"live": False}).encode(), method="POST", ctype="application/json")
+check(s == 401, "live switch needs the pipeline's application password")
+req("/wp-json/ipob/v1/mail-settings", data=json.dumps({"live": False}).encode(), auth=True, method="POST", ctype="application/json")
+theme_subscribe("while.off@example.com")
+check(last_mail().get("n") == n, "no instant welcome while DIGEST_LIVE is off")
+req("/wp-json/ipob/v1/mail-settings", data=json.dumps({"live": True}).encode(), auth=True, method="POST", ctype="application/json")
+
 print(f"\n{len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)

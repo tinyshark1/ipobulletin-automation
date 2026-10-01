@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       IPO Bulletin Hubs
  * Description:       Entity hub pages for IPOs, stocks and indices: taxonomies, term meta, hub templates with live data from api.ipobulletin.com, archive views, schema, thin-page guard, index constituents and ticker hover previews.
- * Version:           1.1.2
+ * Version:           1.1.3
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Team IPO Bulletin
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IPOB_HUBS_VERSION', '1.1.2' );
+define( 'IPOB_HUBS_VERSION', '1.1.3' );
 define( 'IPOB_HUBS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IPOB_HUBS_URL', plugin_dir_url( __FILE__ ) );
 
@@ -32,6 +32,15 @@ require_once IPOB_HUBS_DIR . 'includes/templates.php';
 require_once IPOB_HUBS_DIR . 'includes/preview.php';
 require_once IPOB_HUBS_DIR . 'includes/ticker.php';
 require_once IPOB_HUBS_DIR . 'includes/constituents.php';
+
+// After an update (zip upload skips the activation hook) refresh rewrite rules once per new version, after the
+// hub rules are registered (init priority 6).
+add_action( 'init', function () {
+	if ( get_option( 'ipob_hubs_version' ) !== IPOB_HUBS_VERSION ) {
+		flush_rewrite_rules( false );
+		update_option( 'ipob_hubs_version', IPOB_HUBS_VERSION, true );
+	}
+}, 99 );
 
 register_activation_hook( __FILE__, function () {
 	ipob_hubs_register_taxonomies();

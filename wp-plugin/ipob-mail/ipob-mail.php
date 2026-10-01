@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: IPO Bulletin Mail
- * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup), "Follow this IPO" (double opt-in), welcome-series state, signed click / open signals and win-back pause, forward-to-a-friend referral counts, weekly email metrics, bounce suppression and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
- * Version: 1.7.0
+ * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup), "Follow this IPO" (double opt-in), welcome-series state and instant Day-0 welcome, signed click / open signals and win-back pause, forward-to-a-friend referral counts, weekly email metrics, bounce suppression and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
+ * Version: 1.8.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IPOB_MAIL_VERSION       = '1.7.0';
+const IPOB_MAIL_VERSION       = '1.8.0';
 const IPOB_MAIL_ALERT_PREFIX  = '[IPO Bulletin Alert]';
 const IPOB_MAIL_OPT_SUPPRESS  = 'ipob_mail_suppressed';
 const IPOB_MAIL_OPT_BLOCKED   = 'ipob_mail_blocked_alerts';
@@ -294,6 +294,15 @@ require_once __DIR__ . '/includes/follow.php';
 require_once __DIR__ . '/includes/welcome.php';
 require_once __DIR__ . '/includes/tracking.php';
 require_once __DIR__ . '/includes/referral.php';
+require_once __DIR__ . '/includes/instant-welcome.php';
+
+// After an update (zip upload skips the activation hook) refresh rewrite rules once per new version.
+add_action( 'init', function () {
+	if ( get_option( 'ipob_mail_version' ) !== IPOB_MAIL_VERSION ) {
+		flush_rewrite_rules( false );
+		update_option( 'ipob_mail_version', IPOB_MAIL_VERSION, true );
+	}
+}, 99 );
 
 // ---- /email/unsubscribe/ and /email/preferences/ ----------------------------------------------------------
 add_action( 'parse_request', function ( $wp ) {
@@ -564,6 +573,8 @@ add_action( 'rest_api_init', function () {
 					'bounced'              => count( ipob_mail_bounced_hashes() ),
 					'paused'               => count( ipob_mail_paused_hashes() ),
 					'tracking'             => true,
+					'live'                 => ipob_mail_live(),
+					'instant_welcome'      => true,
 					'saved_preferences'    => count( ipob_mail_all_prefs() ),
 				);
 			},
