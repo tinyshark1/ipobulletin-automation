@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4487,
+      "title": "Wadhwa Group Holdings IPO: Initial Valuation Analysis & Market Impact",
+      "link": "https://ipobulletin.com/ipo-news-analysis/wadhwa-group-holdings-ipo-initial-valuation-analysis-market-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 07:28:55 AM IST"
+    },
+    {
+      "id": 4484,
+      "title": "PCI Infraprojects: IPO Filing Signals Market Debut, Growth Ambitions",
+      "link": "https://ipobulletin.com/ipo-news-analysis/pci-infraprojects-ipo-filing-signals-market-debut-growth-ambitions/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 07:28:55 AM IST"
+    },
+    {
       "id": 4479,
       "title": "TNA Solutions IPO: SME Market Watch as Subscription Window Opens",
       "link": "https://ipobulletin.com/ipo-news-analysis/tna-solutions-ipo-sme-market-watch-as-subscription-window-opens/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/adani-wilmar-why-shares-fell-post-adani-exit-q4-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-30 09:25:44 PM IST"
-    },
-    {
-      "id": 3709,
-      "title": "Moneyview IPO Subscribed 98x: Allotment Status & 38% Listing Premium Outlook",
-      "link": "https://ipobulletin.com/?p=3709",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 08:25:53 PM IST"
-    },
-    {
-      "id": 3697,
-      "title": "Roongta Entertainment IPO: DRHP Filed for NSE SME Listing, Fresh Issue Details",
-      "link": "https://ipobulletin.com/ipo-news-analysis/roongta-entertainment-ipo-drhp-filed-for-nse-sme-listing-fresh-issue-details/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 07:25:45 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 06:33:33 AM IST",
+  "last_updated_at": "2026-10-01 07:28:55 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 06:33:33 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 07:28:55 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
