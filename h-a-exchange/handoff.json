@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4503,
+      "title": "MRPL: Fire Incident Triggers 10% Intraday Drop; Outlook for Mangaluru Refinery",
+      "link": "https://ipobulletin.com/market-analysis/mrpl-fire-incident-triggers-10-intraday-drop-outlook-for-mangaluru-refinery/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 09:27:51 AM IST"
+    },
+    {
+      "id": 4500,
+      "title": "Inox Air Products IPO: 7.71 Cr OFS Filed, Valuation & Industrial Gas Sector Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/inox-air-products-ipo-7-71-cr-ofs-filed-valuation-industrial-gas-sector-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 09:27:51 AM IST"
+    },
+    {
       "id": 4495,
       "title": "Nityas Gems & Jewellery IPO: Valuation, Sector Benchmarks & Grey Market Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/nityas-gems-jewellery-ipo-valuation-sector-benchmarks-grey-market-signals/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/fed-cools-rate-hikes-what-falling-yields-mean-for-global-markets/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-01 01:25:51 AM IST"
-    },
-    {
-      "id": 3732,
-      "title": "Accelevation IPO: $540M Capital Raise, AI Infra Valuation & Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/accelevation-ipo-540m-capital-raise-ai-infra-valuation-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 12:34:12 AM IST"
-    },
-    {
-      "id": 3726,
-      "title": "Shiva Cement: Merger with JSW Cement & 5:41 Swap Ratio Signals Growth",
-      "link": "https://ipobulletin.com/market-analysis/shiva-cement-merger-with-jsw-cement-541-swap-ratio-signals-growth/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 11:23:07 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 08:30:39 AM IST",
+  "last_updated_at": "2026-10-01 09:27:51 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 08:30:39 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 09:27:51 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }

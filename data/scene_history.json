@@ -273,15 +273,31 @@
    "product_hint": "gold necklaces and diamond rings in a softly lit showroom case",
    "hint_source": "keyword",
    "hint_sector": "jewellery"
+  },
+  {
+   "date": "2026-10-01T09:27:23",
+   "slug": "inox-air-products-ipo-771-cr-ofs-filed-valuation-industrial-gas-sector-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "93a699878b293100",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product",
+   "setting": "in Lucknow",
+   "shot": "medium shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "new cars rolling off a bright assembly line",
+   "hint_source": "keyword",
+   "hint_sector": "automobile"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 0.463
+  "2026-10": 0.53
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 9
+  "2026-10": 10
  },
- "provider_seq": 15
+ "provider_seq": 16
 }
