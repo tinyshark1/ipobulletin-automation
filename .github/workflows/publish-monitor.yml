@@ -1,0 +1,33 @@
+name: Publisher monitor
+
+# Catches stalls the publish run itself can't report: runs that never start (e.g. "job was not acquired by
+# Runner" during a GitHub incident) or a site that stops receiving posts. Every 2 hours, ~15 s, no installs.
+# Opens / updates the "Publisher stalled" issue (GitHub emails the owner) and closes it after recovery.
+on:
+  schedule:
+    - cron: '37 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: publish-monitor
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/publisher_health.py
+          sparse-checkout-cone-mode: false
+      - name: Check publisher health
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+        run: python3 tools/publisher_health.py
