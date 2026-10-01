@@ -11,6 +11,9 @@ on:
         type: choice
         options: [dry-run, execute]
         default: dry-run
+      post_ids:
+        description: "Optional: comma-separated post IDs to execute only those (e.g. retry a failed post)"
+        default: ""
 
 permissions:
   contents: read
@@ -47,9 +50,12 @@ jobs:
           WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
           PYTHONUNBUFFERED: '1'
           MODE: ${{ inputs.mode }}
+          POST_IDS: ${{ inputs.post_ids }}
         run: |
           FLAGS=""
           if [ "$MODE" = "execute" ]; then FLAGS="--execute"; fi
+          case "$POST_IDS" in *[!0-9,]*) echo "post_ids must be numbers separated by commas, no spaces"; exit 1;; esac
+          if [ -n "$POST_IDS" ]; then FLAGS="$FLAGS --post-ids $POST_IDS"; fi
           python tools/backfill_entity_terms.py --source wp $FLAGS | tee backfill_output.txt
           { echo '```'; cat backfill_output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
