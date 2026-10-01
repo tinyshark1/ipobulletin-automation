@@ -72,6 +72,14 @@ jobs:
           ANTHROPIC_MODEL: 'claude-haiku-4-5'
           SCENE_IMAGES: 'on'
           QUALITY_GATE: 'on'
+          # Subscriber email: off | digest | instant. Default digest = no per-post emails (Morning Brief only).
+          # Set the repository variable EMAIL_MODE to change it; the rest is only used when it is 'instant'.
+          EMAIL_MODE: ${{ vars.EMAIL_MODE || 'digest' }}
+          MAIL_LINK_SECRET: ${{ secrets.MAIL_LINK_SECRET }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
         run: |
           H=$(TZ=Asia/Kolkata date +%H)
           if [ "$H" -ge 8 ] && [ "$H" -le 20 ]; then export MAX_POSTS_PER_RUN=2; else export MAX_POSTS_PER_RUN=1; fi

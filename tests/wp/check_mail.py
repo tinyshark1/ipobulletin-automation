@@ -1,0 +1,96 @@
+"""
+End-to-end checks for the ipob-mail plugin against the test WordPress from setup_wp.sh
+(IPOB_MAIL_SECRET=test-link-secret; tests/wp/mu/fake-theme-mail.php stands in for the theme's endpoints).
+Links are built with the pipeline's own mailer.links, so Python and PHP signing must agree.
+
+    SITE_URL=http://127.0.0.1:8080 WP_APP_PASSWORD=… python tests/wp/check_mail.py
+"""
+import base64
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from mailer import links, subscribers  # noqa: E402
+
+SITE = os.environ.get("SITE_URL", "http://127.0.0.1:8080").rstrip("/")
+SECRET = "test-link-secret"
+AUTH = "Basic " + base64.b64encode(f"admin:{os.environ.get('WP_APP_PASSWORD', '').replace(' ', '')}".encode()).decode()
+FAILS = []
+
+
+def req(url, data=None, auth=False, method=None):
+    headers = {"Authorization": AUTH} if auth else {}
+    if isinstance(data, dict):
+        data = urllib.parse.urlencode(data).encode()
+        headers["Content-Type"] = "application/x-www-form-urlencoded"
+    r = urllib.request.Request(url if url.startswith("http") else SITE + url, data=data, headers=headers, method=method)
+    try:
+        resp = urllib.request.urlopen(r, timeout=30)
+        return resp.status, resp.headers, resp.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers, e.read().decode("utf-8", "replace")
+
+
+def check(cond, msg):
+    print(("PASS " if cond else "FAIL ") + msg)
+    if not cond:
+        FAILS.append(msg)
+
+
+ONE, TWO = "reader.one@example.com", "reader.two@example.com"
+unsub_one = links.unsubscribe_url(ONE, SECRET, SITE)
+prefs_two = links.preferences_url(TWO, SECRET, SITE)
+
+# ---- theme per-post alerts are stopped --------------------------------------------------------------------
+s, _, txt = req("/wp-json/ipob/v1/notify-subscribers", data=b"{}", auth=True, method="POST")
+check(s == 200 and json.loads(txt).get("sent") == 0, "theme notify-subscribers endpoint replaced (sent 0)")
+s, _, txt = req("/wp-json/ipob-test/v1/mail-probe?" + urllib.parse.urlencode({"subject": "[IPO Bulletin Alert] Test"}))
+check(s == 200 and json.loads(txt).get("sent") is False, "wp_mail with '[IPO Bulletin Alert]' subject is blocked")
+s, _, txt = req("/wp-json/ipob-test/v1/mail-probe?" + urllib.parse.urlencode({"subject": "Welcome to IPO Bulletin"}))
+check(s == 200 and json.loads(txt).get("sent") is True, "other wp_mail (e.g. welcome email) still goes out")
+
+# ---- REST is admin-only ------------------------------------------------------------------------------------
+s, _, _ = req("/wp-json/ipob/v1/mail-suppressions")
+check(s in (401, 403), "mail-suppressions needs auth")
+s, _, txt = req("/wp-json/ipob/v1/mail-status", auth=True)
+st = json.loads(txt) if s == 200 else {}
+check(st.get("secret_configured") is True and st.get("blocked_alerts", 0) >= 1, "mail-status reports secret + blocked count")
+
+# ---- unsubscribe flow --------------------------------------------------------------------------------------
+s, h, html = req(unsub_one)
+check(s == 200 and "<form method=\"post\"" in html and "Unsubscribe" in html, "GET unsubscribe shows a confirm form (no change on GET)")
+check("no-cache" in (h.get("Cache-Control") or "") and "noindex" in (h.get("X-Robots-Tag") or ""), "personal pages are no-cache + noindex")
+check(ONE not in html and "r***" in html, "page masks the address")
+s, _, txt = req("/wp-json/ipob/v1/mail-suppressions", auth=True)
+check(s == 200 and json.loads(txt)["count"] == 0, "GET did not unsubscribe")
+
+s, _, txt = req(unsub_one, data={"List-Unsubscribe": "One-Click"})
+check(s == 200 and txt.strip() == "Unsubscribed", "RFC 8058 one-click POST unsubscribes")
+s, _, txt = req("/wp-json/ipob/v1/mail-suppressions", auth=True)
+data = json.loads(txt) if s == 200 else {}
+check(data.get("hashes") == [links.email_hash(ONE)], "suppression list holds only the SHA-256 hash")
+subs = subscribers.parse_subscribers(json.loads(req("/wp-json/ipob/v1/subscribers", auth=True)[2]))
+active = subscribers.filter_active(subs, subscribers.parse_suppressions(data))
+check(subs == [ONE, TWO] and active == [TWO], "pipeline filter drops the unsubscribed reader")
+
+s, _, html = req(prefs_two)
+check(s == 200 and "Morning Brief" in html and "Unsubscribe from all emails" in html, "preferences page renders")
+s, _, html = req(prefs_two, data={"ipob_action": "unsubscribe"})
+check(s == 200 and "You are unsubscribed" in html, "preferences: unsubscribe button works")
+s, _, html = req(prefs_two, data={"ipob_action": "resubscribe"})
+check(s == 200 and "is subscribed" in html, "preferences: subscribe again works")
+
+bad = unsub_one.replace("t=", "t=0") [:-1]
+s, _, html = req(bad)
+check(s == 400 and "grievance@ipobulletin.com" in html, "tampered token is rejected")
+forged = links.unsubscribe_url(TWO, "wrong-secret", SITE)
+s, _, _ = req(forged, data={"List-Unsubscribe": "One-Click"})
+check(s == 400, "token signed with another secret is rejected")
+
+print(f"\n{len(FAILS)} failure(s)")
+sys.exit(1 if FAILS else 0)

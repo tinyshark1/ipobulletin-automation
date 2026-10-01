@@ -9,6 +9,8 @@ yfinance==1.7.0
 matplotlib==3.11.2
 pytest==9.1.1
 rapidfuzz
+# Subscriber email templates (mailer/)
+jinja2==3.1.6
 # Company-name extraction fallback (research/entity_nlp.py). The model en_core_web_sm==3.8.0 is
 # installed and cached by the "Install spaCy model" step in .github/workflows/publish.yml;
 # without it the pipeline falls back to the regex rules.

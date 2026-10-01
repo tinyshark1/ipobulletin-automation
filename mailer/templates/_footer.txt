@@ -1,0 +1,7 @@
+--
+You are receiving this because you subscribed to IPO Bulletin updates at ipobulletin.com.
+Unsubscribe: {{ unsubscribe_url }}
+Manage preferences: {{ preferences_url }}
+
+{{ brand }} · {{ postal_address }} · Grievances: {{ grievance_email }}
+Grey market premium (GMP) figures are unofficial and indicative only. This email is for information and is not investment advice. IPO Bulletin is not registered with SEBI as an investment adviser or research analyst.

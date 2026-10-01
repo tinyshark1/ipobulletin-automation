@@ -12,4 +12,7 @@ php -S 127.0.0.1:8080 -t "$WP_DIR" "$HERE/router.php" >/tmp/ipob-wp.log 2>&1 &
 WEB=$!
 trap 'kill $MOCK $WEB 2>/dev/null || true' EXIT
 for i in $(seq 1 20); do curl -fs "$SITE_URL/" >/dev/null && break; sleep 1; done
-python3 "$HERE/check_hubs.py"
+rc=0
+python3 "$HERE/check_hubs.py" || rc=1
+WP_APP_PASSWORD="$(cat "$WP_DIR/.app-password")" python3 "$HERE/check_mail.py" || rc=1
+exit $rc

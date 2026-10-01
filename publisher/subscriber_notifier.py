@@ -1,14 +1,11 @@
 """
-Subscriber Email Notification Engine for IPO Bulletin.
-IPO Bulletin (ipobulletin.com)
+Legacy subscriber helpers for IPO Bulletin.
 
-Ensures that whenever a new post is published on ipobulletin.com, every
-subscriber who signed up via the homepage 'Get daily updates' box receives
-an instant, beautifully branded email notification with:
-- Full post title & category badge
-- Concise excerpt
-- Direct 'Read Full Analysis' link to the post
-- Official IPO Bulletin research masthead
+Per-post emails no longer go through the theme's /wp-json/ipob/v1/notify-subscribers broadcast (it sent
+one '[IPO Bulletin Alert]' email per post with an outdated template). Subscriber email now lives in the
+mailer package and is gated by EMAIL_MODE (off | digest | instant, default digest); see mailer/alerts.py.
+dispatch_post_notification() is kept for manual use only and refuses unless EMAIL_MODE=instant.
+Addresses are never printed.
 """
 
 import sys
@@ -53,7 +50,7 @@ def add_subscriber(email: str) -> bool:
     if email not in subs:
         subs.append(email)
         save_local_subscribers(subs)
-        print(f"[OK] Added subscriber: {email}")
+        print("[OK] Added 1 subscriber")
         return True
     return False
 
@@ -76,7 +73,11 @@ def sync_subscribers_from_wp() -> List[str]:
         return load_local_subscribers()
 
 def dispatch_post_notification(post_id: int, post_title: str, post_link: str, excerpt: str = ""):
-    """Notifies WordPress to broadcast email alerts to all subscribers for a given post."""
+    """Legacy: asks the WP theme to broadcast its own alert email. Refuses unless EMAIL_MODE=instant."""
+    from mailer.settings import email_mode
+    if email_mode() != "instant":
+        print(f"[NOTIFIER] EMAIL_MODE={email_mode()}: legacy WordPress broadcast not triggered")
+        return False
     print(f"[NOTIFIER] Triggering subscriber email notification for Post ID {post_id}: '{post_title[:50]}'...")
     url = f"{WP_URL}/wp-json/ipob/v1/notify-subscribers"
     headers = get_auth_header()
