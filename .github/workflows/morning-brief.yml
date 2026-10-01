@@ -1,0 +1,58 @@
+name: Morning Brief
+
+# Daily subscriber email at 07:30 IST (02:00 UTC). Safety rollout:
+#   DIGEST_LIVE (repo variable or secret) not "true" -> only DIGEST_PREVIEW_TO (secret, comma-separated) gets it;
+#   DIGEST_PREVIEW_TO unset -> nothing is sent. The rendered HTML is always uploaded as the "morning-brief" artifact.
+# Manual runs render only unless "send" is ticked.
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "Send (per DIGEST_LIVE / DIGEST_PREVIEW_TO). Unticked = render only."
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: morning-brief
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: pip install jinja2==3.1.6
+      - name: Build and send
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          IPOB_API_KEY: ${{ secrets.IPOB_API_KEY }}
+          MAIL_LINK_SECRET: ${{ secrets.MAIL_LINK_SECRET }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}
+          DIGEST_LIVE: ${{ vars.DIGEST_LIVE || secrets.DIGEST_LIVE || 'false' }}
+          SEND: ${{ github.event_name == 'schedule' || inputs.send }}
+        run: |
+          if [ "$SEND" = "true" ]; then FLAG=--send; else FLAG=; fi
+          python tools/morning_brief.py --out out/morning-brief $FLAG
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: morning-brief
+          path: out/morning-brief
+          retention-days: 14

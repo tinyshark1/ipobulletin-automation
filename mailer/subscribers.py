@@ -15,8 +15,7 @@ _EMAIL_RE = re.compile(r"^[^@\s<>\"',;]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 
 
 def _get_json(path: str):
-    from publisher.wp_client import get_auth_header
-    req = urllib.request.Request(f"{settings.SITE_URL}/wp-json/{path}", headers=get_auth_header())
+    req = urllib.request.Request(f"{settings.SITE_URL}/wp-json/{path}", headers=settings.wp_auth_header())
     with urllib.request.urlopen(req, timeout=20) as resp:
         return json.loads(resp.read().decode("utf-8"))
 

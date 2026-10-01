@@ -1,4 +1,5 @@
 """Email settings, all from the environment (GitHub secrets / variables). Nothing here is ever printed."""
+import base64
 import os
 
 EMAIL_MODES = ("off", "digest", "instant")
@@ -30,3 +31,12 @@ def email_mode() -> str:
 def link_secret() -> str:
     """Shared with the ipob-mail WordPress plugin (IPOB_MAIL_SECRET) to sign unsubscribe links."""
     return (os.getenv("MAIL_LINK_SECRET") or "")
+
+
+def wp_auth_header() -> dict:
+    """Basic auth with the WordPress application password (same secrets as the publisher)."""
+    user = os.getenv("WORDPRESS_USERNAME") or "Project2"
+    password = (os.getenv("WORDPRESS_APP_PASSWORD") or "").replace(" ", "")
+    if not password:
+        return {}
+    return {"Authorization": "Basic " + base64.b64encode(f"{user}:{password}".encode()).decode()}

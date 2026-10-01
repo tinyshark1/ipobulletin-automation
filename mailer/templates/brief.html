@@ -1,0 +1,76 @@
+{% extends "_layout.html" %}
+{% set event_label = {"Opens": "Opens", "Closes": "Closes", "Allotment": "Allotment", "Lists": "Listing"} %}
+{% macro h2(text) %}<h2 class="ipob-tx" style="margin:0 0 10px;font:700 13px/1.4 {{ font }};letter-spacing:.06em;text-transform:uppercase;color:#0369a1;">{{ text }}</h2>{% endmacro %}
+{% block body %}
+<tr><td class="ipob-px" style="padding:4px 32px 16px;">
+<h1 class="ipob-tx" style="margin:0;font:700 24px/1.25 {{ font }};color:#0f172a;">Morning Brief</h1>
+<p class="ipob-mu" style="margin:4px 0 0;font:14px/1.5 {{ font }};color:#475569;">{{ date_label }}</p>
+</td></tr>
+
+{% if events %}
+<tr><td class="ipob-px" style="padding:8px 32px 20px;">
+{{ h2("Today on Dalal Street") }}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font:15px/1.4 {{ font }};">
+{% for e in events %}
+<tr>
+<td class="ipob-bd" valign="top" style="width:96px;padding:8px 8px 8px 0;border-bottom:1px solid #e2e8f0;"><span class="ipob-tag" style="display:inline-block;padding:2px 8px;border-radius:4px;background:#e0f2fe;color:#075985;font:600 12px/1.5 {{ font }};">{{ event_label[e.event] }}</span></td>
+<td class="ipob-bd ipob-tx" valign="top" style="padding:8px 0;border-bottom:1px solid #e2e8f0;color:#0f172a;">{% if e.hub_url %}<a href="{{ e.hub_url }}" class="ipob-ln" style="color:#0369a1;text-decoration:none;font-weight:600;">{{ e.name }} IPO</a>{% else %}<strong>{{ e.name }} IPO</strong>{% endif %}{% if e.board %} <span class="ipob-mu" style="color:#475569;font-size:13px;">· {{ e.board }}</span>{% endif %}</td>
+</tr>
+{% endfor %}
+</table>
+<p style="margin:10px 0 0;font:13px/1.5 {{ font }};"><a href="{{ upcoming_url }}" class="ipob-ln" style="color:#0369a1;">Full IPO calendar</a></p>
+</td></tr>
+{% endif %}
+
+{% if gmp %}
+<tr><td class="ipob-px" style="padding:8px 32px 20px;">
+{{ h2("GMP snapshot (unofficial)") }}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font:14px/1.4 {{ font }};">
+<tr>
+<th class="ipob-th" align="left" style="padding:7px 8px;background:#f1f5f9;color:#334155;font-weight:600;">IPO</th>
+<th class="ipob-th" align="right" style="padding:7px 8px;background:#f1f5f9;color:#334155;font-weight:600;">Price</th>
+<th class="ipob-th" align="right" style="padding:7px 8px;background:#f1f5f9;color:#334155;font-weight:600;">GMP</th>
+<th class="ipob-th" align="right" style="padding:7px 8px;background:#f1f5f9;color:#334155;font-weight:600;">vs price</th>
+</tr>
+{% for r in gmp.rows %}
+<tr>
+<td class="ipob-bd ipob-tx" style="padding:7px 8px;border-bottom:1px solid #e2e8f0;color:#0f172a;">{% if r.hub_url %}<a href="{{ r.hub_url }}" class="ipob-ln" style="color:#0369a1;text-decoration:none;">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% if r.board == "SME" %} <span class="ipob-mu" style="color:#475569;font-size:12px;">SME</span>{% endif %}</td>
+<td class="ipob-bd ipob-tx" align="right" style="padding:7px 8px;border-bottom:1px solid #e2e8f0;color:#0f172a;white-space:nowrap;">{{ r.price|inr }}</td>
+<td class="ipob-bd ipob-tx" align="right" style="padding:7px 8px;border-bottom:1px solid #e2e8f0;color:#0f172a;white-space:nowrap;">{{ r.gmp|inr }}</td>
+<td class="ipob-bd ipob-tx" align="right" style="padding:7px 8px;border-bottom:1px solid #e2e8f0;color:#0f172a;white-space:nowrap;">{% if r.pct is not none %}{{ "{:+.1f}".format(r.pct) }}%{% endif %}</td>
+</tr>
+{% endfor %}
+</table>
+<p class="ipob-mu" style="margin:8px 0 0;font:12px/1.5 {{ font }};color:#475569;">Data as of {{ gmp.as_of }}{% if gmp.sources %} · Source: {{ gmp.sources }}{% endif %}. {{ gmp_note }}</p>
+</td></tr>
+{% endif %}
+
+<tr><td class="ipob-px" style="padding:8px 32px 12px;">
+{{ h2("Top stories") }}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+{% for s in stories %}
+<tr><td class="ipob-bd" style="padding:12px 0;border-bottom:1px solid #e2e8f0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+{% if s.thumb %}<td valign="top" style="width:120px;padding-right:14px;"><a href="{{ s.url }}"><img src="{{ s.thumb.url }}" width="120" alt="{{ s.thumb.alt }}" class="ipob-thumb" style="display:block;width:120px;height:auto;border-radius:6px;"></a></td>{% endif %}
+<td valign="top">
+<a href="{{ s.url }}" class="ipob-tx" style="font:700 16px/1.35 {{ font }};color:#0f172a;text-decoration:none;">{{ s.title }}</a>
+{% if s.summary %}<p class="ipob-tx" style="margin:4px 0 0;font:14px/1.5 {{ font }};color:#334155;">{{ s.summary }}</p>{% endif %}
+<p style="margin:6px 0 0;font:600 13px/1.4 {{ font }};"><a href="{{ s.url }}" class="ipob-ln" style="color:#0369a1;text-decoration:none;">Read &rarr;</a>{% if s.hub %} <span class="ipob-mu" style="color:#475569;font-weight:400;">&middot;</span> <a href="{{ s.hub.url }}" class="ipob-ln" style="color:#0369a1;text-decoration:none;font-weight:400;">All {{ s.hub.name }} updates</a>{% endif %}</p>
+</td>
+</tr></table>
+</td></tr>
+{% endfor %}
+</table>
+</td></tr>
+
+{% if learn %}
+<tr><td class="ipob-px" style="padding:8px 32px 24px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td class="ipob-tag" style="padding:14px 16px;border-radius:6px;background:#e0f2fe;color:#075985;">
+<p style="margin:0 0 4px;font:700 12px/1.4 {{ font }};letter-spacing:.06em;text-transform:uppercase;">Learn</p>
+<a href="{{ learn.url }}" class="ipob-tx" style="font:700 15px/1.4 {{ font }};color:#0f172a;text-decoration:none;">{{ learn.title }}</a>
+{% if learn.summary %}<p class="ipob-tx" style="margin:4px 0 0;font:14px/1.5 {{ font }};color:#334155;">{{ learn.summary }}</p>{% endif %}
+</td></tr></table>
+</td></tr>
+{% endif %}
+{% endblock %}

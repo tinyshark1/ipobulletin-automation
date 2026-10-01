@@ -1,0 +1,213 @@
+"""
+Morning Brief (daily, 07:30 IST): data collection and rendering.
+
+Sections (each omitted when it has nothing to show, never "N/A"):
+  TODAY ON DALAL STREET  issues opening / closing today, allotment out today, listing today
+                         (api.ipobulletin.com /api/v1/ipos/upcoming, then the NSE/BSE exchange feed the trackers use)
+  GMP SNAPSHOT           unofficial, with "Data as of <IST>" (research.live_tracker_data, same rules as the tracker page)
+  TOP STORIES            6-8 posts from the last 24 h via WP REST (thumbnail, headline, one-line summary, Read link)
+  LEARN                  one IPO Guides explainer
+Links to IPO hub pages (ipob-hubs) are added where the hub exists.
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import urllib.parse
+from typing import Callable, Dict, List, Optional
+
+from mailer import links, render, settings
+from research import live_tracker_data as ltd
+from research.entity_terms import clean_company, hub_slug
+
+IST = ltd.IST
+MIN_STORIES = 2
+MAX_STORIES = 8
+GUIDES_CATEGORY_SLUG = "ipo-guides"
+EVENT_ORDER = ("Opens", "Closes", "Allotment", "Lists")
+EVENT_FIELDS = {
+    "Opens": ("open_date", "issue_open_date", "openDate", "issueStartDate"),
+    "Closes": ("close_date", "issue_close_date", "closeDate", "issueEndDate"),
+    "Allotment": ("allotment_date", "basis_of_allotment_date", "allotmentDate"),
+    "Lists": ("listing_date", "listingDate"),
+}
+
+Fetch = Callable[[str, Dict[str, str]], object]
+
+
+def _wp_get(path: str, params: Dict, fetch: Fetch):
+    url = f"{settings.SITE_URL}/wp-json/{path}?" + urllib.parse.urlencode(params, doseq=True)
+    try:
+        return fetch(url, {})
+    except Exception as e:
+        print(f"[BRIEF] {path} unavailable ({type(e).__name__})")
+        return None
+
+
+# ---- TODAY ON DALAL STREET --------------------------------------------------------------------------------
+def todays_events(fetch: Fetch, today: _dt.date) -> List[Dict]:
+    api, _ = ltd.records(ltd._safe(fetch, ltd._api_base() + ltd.UPCOMING_PATH, ltd._api_headers()))
+    ipos, _, ok = ltd.exchange_feed(fetch)
+    exch = [i for i in ipos if any(str(e).upper() in ok for e in (i.get("exchanges") or []))]
+    seen, out = set(), []
+    for src in (api, exch):
+        for r in src:
+            name = clean_company(str(ltd.first(r, "ipo_name", "name", "company_name", "companyName") or ""))
+            name = name[:-4].strip() if name.lower().endswith(" ipo") else name
+            if not name:
+                continue
+            board = ltd.board_of(ltd.first(r, "board", "segment", "series", "exchange_segment", "category"))
+            for event, keys in EVENT_FIELDS.items():
+                if ltd.parse_date(ltd.first(r, *keys)) != today:
+                    continue
+                key = (ltd.norm_name(name), event)
+                if key in seen:
+                    continue
+                seen.add(key)
+                out.append({"event": event, "name": name, "board": board, "slug": f"{hub_slug(name)}-ipo"})
+    out.sort(key=lambda e: (EVENT_ORDER.index(e["event"]), e["name"].lower()))
+    return out
+
+
+# ---- GMP SNAPSHOT -----------------------------------------------------------------------------------------
+def gmp_snapshot(fetch: Fetch, now: _dt.datetime, limit: int = 8) -> Optional[Dict]:
+    tbl = ltd.collect(fetch, now).get("gmp") or {}
+    rows = []
+    for r in (tbl.get("rows") or [])[:limit]:
+        pct = (r["gmp"] / r["price"] * 100) if r.get("price") else None
+        rows.append({"name": clean_company(r["name"]), "board": r.get("board"), "price": r["price"], "gmp": r["gmp"],
+                     "pct": pct, "slug": f"{hub_slug(clean_company(r['name']))}-ipo"})
+    if not rows:
+        return None
+    return {"rows": rows, "as_of": ltd.fmt_ist(tbl["as_of"]), "sources": ", ".join(tbl.get("sources") or [])}
+
+
+# ---- TOP STORIES / LEARN ----------------------------------------------------------------------------------
+def _thumb(post: Dict) -> Optional[Dict]:
+    media = ((post.get("_embedded") or {}).get("wp:featuredmedia") or [None])[0]
+    if not isinstance(media, dict):
+        return None
+    sizes = (media.get("media_details") or {}).get("sizes") or {}
+    for size in ("thumbnail", "medium", "full"):
+        s = sizes.get(size)
+        if isinstance(s, dict) and s.get("source_url"):
+            w, h = s.get("width") or 0, s.get("height") or 0
+            return {"url": s["source_url"], "height": round(120 * h / w) if w and h else 120,
+                    "alt": render.clean_text(media.get("alt_text"), 200)}
+    return None
+
+
+def _ipo_hub(post: Dict) -> Optional[Dict]:
+    for group in (post.get("_embedded") or {}).get("wp:term") or []:
+        for t in group or []:
+            if isinstance(t, dict) and t.get("taxonomy") == "ipob_ipo" and t.get("link"):
+                return {"name": render.clean_text(t.get("name"), 80), "url": t["link"]}
+    return None
+
+
+def story(post: Dict, campaign: str) -> Dict:
+    title = render.clean_text((post.get("title") or {}).get("rendered"), 160)
+    thumb = _thumb(post)
+    if thumb and not thumb["alt"]:
+        thumb["alt"] = title
+    hub = _ipo_hub(post)
+    if hub:
+        hub["url"] = links.with_utm(hub["url"], campaign)
+    return {
+        "id": post.get("id"),
+        "title": title,
+        "summary": render.clean_text((post.get("excerpt") or {}).get("rendered"), 160),
+        "url": links.with_utm(post.get("link") or settings.SITE_URL, campaign),
+        "thumb": thumb,
+        "hub": hub,
+    }
+
+
+def top_stories(fetch: Fetch, now: _dt.datetime, campaign: str, exclude_category: Optional[int] = None) -> List[Dict]:
+    after = (now - _dt.timedelta(hours=24)).astimezone(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    params = {"after": after, "per_page": 20, "orderby": "date", "order": "desc", "status": "publish",
+              "_embed": "wp:featuredmedia,wp:term"}
+    if exclude_category:
+        params["categories_exclude"] = exclude_category
+    posts = _wp_get("wp/v2/posts", params, fetch) or []
+    out, seen = [], set()
+    for p in posts if isinstance(posts, list) else []:
+        s = story(p, campaign)
+        if s["title"] and s["title"].lower() not in seen:
+            seen.add(s["title"].lower())
+            out.append(s)
+    return out[:MAX_STORIES]
+
+
+def learn_link(fetch: Fetch, today: _dt.date, campaign: str, category_id: Optional[int]) -> Optional[Dict]:
+    if not category_id:
+        return None
+    guides = _wp_get("wp/v2/posts", {"categories": category_id, "per_page": 50, "_fields": "id,title,excerpt,link"}, fetch)
+    if not (isinstance(guides, list) and guides):
+        return None
+    g = guides[today.toordinal() % len(guides)]          # a different explainer each day
+    return {"title": render.clean_text((g.get("title") or {}).get("rendered"), 140),
+            "summary": render.clean_text((g.get("excerpt") or {}).get("rendered"), 160),
+            "url": links.with_utm(g.get("link") or settings.SITE_URL, campaign)}
+
+
+def guides_category_id(fetch: Fetch) -> Optional[int]:
+    cats = _wp_get("wp/v2/categories", {"slug": GUIDES_CATEGORY_SLUG}, fetch)
+    return cats[0]["id"] if isinstance(cats, list) and cats else None
+
+
+def existing_hubs(fetch: Fetch, slugs: List[str]) -> Dict[str, str]:
+    """slug -> hub URL for IPO hubs that exist (ipob-hubs REST base 'ipos'); {} if the plugin isn't there."""
+    slugs = sorted(set(slugs))
+    if not slugs:
+        return {}
+    terms = _wp_get("wp/v2/ipos", {"slug": slugs, "per_page": 100, "_fields": "slug,link,count"}, fetch)
+    return {t["slug"]: t["link"] for t in terms or [] if isinstance(t, dict) and t.get("link") and t.get("count")}
+
+
+# ---- assemble ---------------------------------------------------------------------------------------------
+def collect(now: Optional[_dt.datetime] = None, fetch: Fetch = None) -> Dict:
+    fetch = fetch or ltd.http_get_json
+    now = (now or _dt.datetime.now(IST)).astimezone(IST)
+    today = now.date()
+    campaign = "morning-brief-" + today.isoformat()
+    guides = guides_category_id(fetch)
+    stories = top_stories(fetch, now, campaign, exclude_category=guides)
+    events = todays_events(fetch, today)
+    gmp = gmp_snapshot(fetch, now)
+    hubs = existing_hubs(fetch, [e["slug"] for e in events] + [r["slug"] for r in (gmp or {}).get("rows", [])])
+    for row in events + (gmp or {}).get("rows", []):
+        row["hub_url"] = links.with_utm(hubs[row["slug"]], campaign) if row["slug"] in hubs else None
+    return {"date": today, "now": now, "campaign": campaign, "events": events, "gmp": gmp,
+            "stories": stories, "learn": learn_link(fetch, today, campaign, guides)}
+
+
+def preheader(brief: Dict) -> str:
+    counts = {}
+    for e in brief["events"]:
+        counts[e["event"]] = counts.get(e["event"], 0) + 1
+    phrases = {"Opens": ("IPO opens", "IPOs open"), "Closes": ("IPO closes", "IPOs close"),
+               "Allotment": ("allotment out", "allotments out"), "Lists": ("listing", "listings")}
+    parts = [f"{n} {phrases[k][n > 1]} today" for k, n in counts.items() if k in phrases][:2]
+    if brief["stories"]:
+        parts.append(brief["stories"][0]["title"])
+    return " · ".join(parts)
+
+
+def subject(brief: Dict) -> str:
+    lead = brief["stories"][0]["title"] if brief["stories"] else "Today's IPO news"
+    return f"Morning Brief · {brief['date'].strftime('%-d %b')} · {render.clean_text(lead, 70)}"
+
+
+def render_brief(brief: Dict, email: str, secret: str = None, site: str = None) -> tuple:
+    """(subject, html, text) for one recipient (the footer links are personal)."""
+    subj = subject(brief)
+    ctx = render.base_context(email, subj, preheader(brief), "Morning Brief", secret, site)
+    ctx.update({
+        "date_label": brief["date"].strftime("%A, %-d %B %Y"),
+        "events": brief["events"], "gmp": brief["gmp"], "stories": brief["stories"], "learn": brief["learn"],
+        "gmp_note": "GMP is an unofficial grey-market indication, not published by SEBI, NSE or BSE, and does not predict listing gains.",
+        "upcoming_url": links.with_utm(f"{site or settings.SITE_URL}/upcoming-ipos/", brief["campaign"]),
+    })
+    html_out, text_out = render.render("brief", ctx)
+    return subj, html_out, text_out
+
