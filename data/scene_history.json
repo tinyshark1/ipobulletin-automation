@@ -177,15 +177,31 @@
    "product_hint": "new cars rolling off a bright assembly line",
    "hint_source": "keyword",
    "hint_sector": "automobile"
+  },
+  {
+   "date": "2026-10-01T04:26:34",
+   "slug": "paramount-syntex-ipo-sme-debut-valuation-outlook-early-subscription-trends",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1909f59b8d81410d",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "product",
+   "setting": "in Kolkata",
+   "shot": "wide establishing shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "new cars rolling off a bright assembly line",
+   "hint_source": "keyword",
+   "hint_sector": "automobile"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 0.145
+  "2026-10": 0.212
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 3
+  "2026-10": 4
  },
- "provider_seq": 9
+ "provider_seq": 10
 }

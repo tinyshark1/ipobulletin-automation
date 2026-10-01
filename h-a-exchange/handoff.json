@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4464,
+      "title": "Vans Electroengineerings IPO: Issue Opens, Investor Demand & Listing Outlook",
+      "link": "https://ipobulletin.com/?p=4464",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 04:27:12 AM IST"
+    },
+    {
+      "id": 4441,
+      "title": "Paramount Syntex IPO: SME Debut, Valuation Outlook & Early Subscription Trends",
+      "link": "https://ipobulletin.com/ipo-news-analysis/paramount-syntex-ipo-sme-debut-valuation-outlook-early-subscription-trends/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 04:27:12 AM IST"
+    },
+    {
       "id": 3758,
       "title": "Robinhood: 24/7 Weekend Trading Reshapes US Stock Access & Investor Habits",
       "link": "https://ipobulletin.com/market-analysis/robinhood-24-7-weekend-trading-reshapes-us-stock-access-investor-habits/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/cremica-ipo-%e2%82%b92000-cr-valuation-expansion-plans-key-growth-drivers/",
       "environment": "localhost (pc)",
       "time": "2026-09-30 11:31:25 PM IST"
-    },
-    {
-      "id": 3682,
-      "title": "EverBrands India IPO: \u20b9600 Cr Issue, Valuation & QSR Sector Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/everbrands-india-ipo-%e2%82%b9600-cr-issue-valuation-qsr-sector-outlook/",
-      "environment": "localhost (pc)",
-      "time": "2026-09-30 11:31:25 PM IST"
-    },
-    {
-      "id": 3599,
-      "title": "GIFT Nifty Pre-Market Analysis: Cautious Sensex Open & Asian Rebound Cues",
-      "link": "https://ipobulletin.com/market-analysis/gift-nifty-pre-market-analysis-cautious-sensex-open-asian-rebound-cues/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 03:39:44 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 03:27:07 AM IST",
+  "last_updated_at": "2026-10-01 04:27:12 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 03:27:07 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 04:27:12 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
