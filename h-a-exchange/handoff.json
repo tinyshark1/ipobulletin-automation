@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4528,
+      "title": "SEBI: New Document Verification System Boosts Investor Trust & Market Integrity",
+      "link": "https://ipobulletin.com/market-analysis/sebi-new-document-verification-system-boosts-investor-trust-market-integrity/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 05:18:37 PM IST"
+    },
+    {
       "id": 4525,
       "title": "Shankar Sharma: Decoding Market Performance & Identifying Growth Opportunities",
       "link": "https://ipobulletin.com/expert-opinions/shankar-sharma-decoding-market-performance-identifying-growth-opportunities/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/acme-india-industries-post-ipo-trading-dynamics-valuation-benchmarks/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-01 05:27:01 AM IST"
-    },
-    {
-      "id": 4470,
-      "title": "R.K.Fashion IPO: Price Band, GMP Trends & Allotment Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/r-k-fashion-ipo-price-band-gmp-trends-allotment-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 05:27:01 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 01:33:20 PM IST",
+  "last_updated_at": "2026-10-01 05:18:37 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 01:33:20 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 05:18:37 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
