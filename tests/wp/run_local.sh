@@ -15,4 +15,13 @@ for i in $(seq 1 20); do curl -fs "$SITE_URL/" >/dev/null && break; sleep 1; don
 rc=0
 python3 "$HERE/check_hubs.py" || rc=1
 WP_APP_PASSWORD="$(cat "$WP_DIR/.app-password")" python3 "$HERE/check_mail.py" || rc=1
+# Browser checks for the ticker popover (needs Playwright + Chromium; skipped when unavailable locally, required in CI)
+export NODE_PATH="${NODE_PATH:-$HERE/node_modules:$(npm root -g 2>/dev/null)}"
+if node -e "require('playwright')" 2>/dev/null; then
+  node "$HERE/check_ticker.js" || rc=1
+elif [ -n "${CI:-}" ]; then
+  echo "FAIL playwright not installed in CI"; rc=1
+else
+  echo "SKIP ticker browser checks (playwright not installed)"
+fi
 exit $rc

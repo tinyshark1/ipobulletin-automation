@@ -1,0 +1,57 @@
+name: Index constituents sync (Nifty 50, Bank Nifty)
+
+# Keeps the Nifty 50 and Bank Nifty index hubs and their stock hubs in step with the official NSE Indices list
+# (tools/sync_index_constituents.py). The monthly run and manual runs are DRY RUNS: they change nothing and
+# upload the plan as an "index-sync-<index>" artifact. Choose "execute" only after the owner approves a plan.
+on:
+  schedule:
+    - cron: '20 4 1 * *'          # 1st of every month, 09:50 IST, dry run
+  workflow_dispatch:
+    inputs:
+      index:
+        description: "Index to sync (Sensex needs a CSV: run tools/sync_index_constituents.py --index sensex --csv locally)"
+        type: choice
+        options: [nifty-50, bank-nifty]
+        default: nifty-50
+      mode:
+        description: "dry-run (report only) or execute (create/update hub terms in WordPress)"
+        type: choice
+        options: [dry-run, execute]
+        default: dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: index-sync-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        index: ${{ fromJSON(github.event_name == 'schedule' && '["nifty-50","bank-nifty"]' || format('["{0}"]', inputs.index)) }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Sync ${{ matrix.index }} (${{ inputs.mode || 'dry-run' }})
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          MODE: ${{ inputs.mode || 'dry-run' }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          if [ "$MODE" = "execute" ]; then FLAG=--execute; else FLAG=; fi
+          python tools/sync_index_constituents.py --index "${{ matrix.index }}" --report "out/index_sync_${{ matrix.index }}.json" $FLAG
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: index-sync-${{ matrix.index }}
+          path: out/index_sync_${{ matrix.index }}.json
+          retention-days: 30

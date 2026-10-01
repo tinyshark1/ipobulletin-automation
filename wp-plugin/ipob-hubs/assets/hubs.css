@@ -46,3 +46,9 @@
 .ipob-hub-list li a { font-weight: 600; margin-right: auto; }
 .ipob-hub-count, .ipob-hub-list time { font-size: .8rem; opacity: .7; }
 @media (max-width: 600px) { .ipob-hub-facts { grid-template-columns: 1fr; } .ipob-hub-facts dd { margin-bottom: 8px; } }
+/* Phase 2: index constituents, stock indices */
+.ipob-const-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; }
+.ipob-const-list li { padding: 6px 0; border-bottom: 1px solid rgba(127, 127, 127, .2); min-width: 0; }
+.ipob-const-list a, .ipob-const-list span:first-child { font-weight: 600; }
+.ipob-const-meta { display: block; font-size: .85em; opacity: .75; }
+.ipob-hub-indices { margin: .25em 0 0; }
