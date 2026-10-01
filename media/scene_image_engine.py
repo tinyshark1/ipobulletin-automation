@@ -420,7 +420,7 @@ STORY_NP = {
 
 
 INDUSTRY_NAMES = {
-    "ev": "electric vehicle", "qsr": "quick-service restaurant", "fmcg": "FMCG", "it_services": "IT services",
+    "ev": "EV", "qsr": "quick-service restaurant", "fmcg": "FMCG", "it_services": "IT services",
     "it_software": "IT software", "ai_tech": "AI technology", "nbfc": "NBFC", "amc_broking": "asset management",
     "oil_gas_upstream": "oil and gas", "alcobev": "alcoholic beverage", "fintech_payments": "fintech",
     "power_steel": "power and steel", "construction_epc": "construction", "aluminium_copper": "metals",
@@ -430,8 +430,23 @@ INDUSTRY_NAMES = {
 }
 
 
+# Acronyms and proper casing kept in sector names whatever the source ("it software" -> "IT software").
+WORD_CASING = {
+    "it": "IT", "fmcg": "FMCG", "nbfc": "NBFC", "nbfcs": "NBFCs", "ev": "EV", "evs": "EVs", "sme": "SME",
+    "psu": "PSU", "psus": "PSUs", "bfsi": "BFSI", "ai": "AI", "qsr": "QSR", "epc": "EPC", "api": "API",
+    "ipo": "IPO", "ipos": "IPOs", "upi": "UPI", "lng": "LNG", "cgd": "CGD", "amc": "AMC", "ota": "OTA",
+    "ott": "OTT", "ems": "EMS", "pcb": "PCB", "pvc": "PVC", "reit": "REIT", "invit": "InvIT", "saas": "SaaS",
+    "fintech": "fintech", "india": "India", "indian": "Indian",
+}
+
+
+def fix_casing(text: str) -> str:
+    return re.sub(r"[A-Za-z]+", lambda m: WORD_CASING.get(m.group(0).lower(), m.group(0)), text or "")
+
+
 def industry_name(sector: Optional[str]) -> str:
-    return INDUSTRY_NAMES.get(sector or "", (sector or "").replace("_", " ")).strip()
+    name = INDUSTRY_NAMES.get(sector or "", (sector or "").replace("_", " ")).strip()
+    return fix_casing(name)
 
 
 def _a(phrase: str) -> str:
