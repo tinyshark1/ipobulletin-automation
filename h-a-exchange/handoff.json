@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4514,
+      "title": "SRIT India IPO Allotment: 36% Listing Gain Expected, What's Next?",
+      "link": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-allotment-36-listing-gain-expected-whats-next/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 11:27:11 AM IST"
+    },
+    {
       "id": 4510,
       "title": "Nifty & Sensex Crash: FII Selling & Bond Yields Trigger \u20b99.5 Lakh Cr Loss",
       "link": "https://ipobulletin.com/market-analysis/nifty-sensex-crash-fii-selling-bond-yields-trigger-%e2%82%b99-5-lakh-cr-loss/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/robinhood-24-7-weekend-trading-reshapes-us-stock-access-investor-habits/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-01 03:27:07 AM IST"
-    },
-    {
-      "id": 3756,
-      "title": "Tata Sons: S&P Global Affirms Ratings Amidst Leadership Transition & IPO Speculation",
-      "link": "https://ipobulletin.com/?p=3756",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 03:27:07 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 10:29:02 AM IST",
+  "last_updated_at": "2026-10-01 11:27:11 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 10:29:02 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 11:27:11 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
