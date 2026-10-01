@@ -7,7 +7,7 @@ EMAIL_MODES = ("off", "digest", "instant")
 DEFAULT_EMAIL_MODE = "digest"
 
 SITE_URL = (os.getenv("WORDPRESS_URL") or "https://ipobulletin.com").rstrip("/")
-LOGO_URL = (os.getenv("MAIL_LOGO_URL") or "https://ipobulletin.com/wp-content/uploads/2024/09/cropped-ipobulletin-logo.png")
+LOGO_URL = (os.getenv("MAIL_LOGO_URL") or "https://ipobulletin.com/wp-content/uploads/2026/09/cropped-logo-icon-180x180.png")
 
 # Sender: the news@ IONOS mailbox (SMTP login = the From address, as IONOS requires).
 DEFAULT_EMAIL_FROM = "IPO Bulletin <news@ipobulletin.com>"
