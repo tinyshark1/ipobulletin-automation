@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4530,
+      "title": "Indian Indices: Market Terminal Signals & Key Triggers for Investors",
+      "link": "https://ipobulletin.com/market-analysis/indian-indices-market-terminal-signals-key-triggers-for-investors/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 05:25:51 PM IST"
+    },
+    {
       "id": 4528,
       "title": "SEBI: New Document Verification System Boosts Investor Trust & Market Integrity",
       "link": "https://ipobulletin.com/market-analysis/sebi-new-document-verification-system-boosts-investor-trust-market-integrity/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/tna-solutions-ipo-sme-market-watch-as-subscription-window-opens/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-01 06:33:33 AM IST"
-    },
-    {
-      "id": 4473,
-      "title": "Acme India Industries: Post-IPO Trading Dynamics & Valuation Benchmarks",
-      "link": "https://ipobulletin.com/market-analysis/acme-india-industries-post-ipo-trading-dynamics-valuation-benchmarks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 05:27:01 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 05:18:37 PM IST",
+  "last_updated_at": "2026-10-01 05:25:51 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 05:18:37 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 05:25:51 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
