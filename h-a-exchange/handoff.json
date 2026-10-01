@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3738,
+      "title": "Fed Cools Rate Hikes: What Falling Yields Mean for Global Markets",
+      "link": "https://ipobulletin.com/market-analysis/fed-cools-rate-hikes-what-falling-yields-mean-for-global-markets/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 01:25:51 AM IST"
+    },
+    {
       "id": 3732,
       "title": "Accelevation IPO: $540M Capital Raise, AI Infra Valuation & Outlook",
       "link": "https://ipobulletin.com/ipo-news-analysis/accelevation-ipo-540m-capital-raise-ai-infra-valuation-outlook/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/why-japan-stocks-are-falling-higher-yields-oil-prices-yen-volatility/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-30 03:04:31 AM IST"
-    },
-    {
-      "id": 3579,
-      "title": "IGL and Natco Pharma Corporate Actions: Exact Record Dates and T+1 Rules",
-      "link": "https://ipobulletin.com/market-analysis/igl-and-natco-pharma-corporate-actions-exact-record-dates-and-t1-rules/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 02:38:35 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 12:34:12 AM IST",
+  "last_updated_at": "2026-10-01 01:25:51 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 12:34:12 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 01:25:51 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
