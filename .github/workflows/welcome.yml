@@ -1,0 +1,57 @@
+name: Welcome series
+
+# Day 0 / 2 / 5 welcome emails for new subscribers (tools/welcome_series.py), four times a day in IST daytime
+# (08:53, 12:53, 16:53, 20:53 IST). Nothing goes to subscribers until DIGEST_LIVE=true: before that, scheduled
+# runs only render the three emails (artifact "welcome"), and a manual run with "preview" ticked sends them to
+# DIGEST_PREVIEW_TO. The first live run records existing subscribers (no emails). Logs counts only.
+on:
+  schedule:
+    - cron: '23 3,7,11,15 * * *'
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: "Send the three welcome emails to DIGEST_PREVIEW_TO"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: welcome
+  cancel-in-progress: false
+
+jobs:
+  welcome:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: pip install jinja2==3.1.6
+      - name: Welcome series
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          MAIL_LINK_SECRET: ${{ secrets.MAIL_LINK_SECRET }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          EMAIL_REPLY_TO: ${{ vars.EMAIL_REPLY_TO }}
+          NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}
+          DIGEST_LIVE: ${{ vars.DIGEST_LIVE || secrets.DIGEST_LIVE || 'false' }}
+          PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.preview }}
+        run: |
+          if [ "$PREVIEW" = "true" ]; then FLAGS="--preview-send"; else FLAGS="--send"; fi
+          python3 tools/welcome_series.py --out out/welcome $FLAGS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: welcome
+          path: out/welcome
+          retention-days: 14

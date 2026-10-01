@@ -1,0 +1,27 @@
+IPO BULLETIN · WELCOME
+
+{{ subject }}
+
+{% if stage == 0 %}Thanks for subscribing. Here is what you'll get, and how to change it any time.{% elif stage == 2 %}Two things on the site that save time, and three short explainers our readers find most useful.{% else %}Only interested in a few IPOs? You can hear about just those.{% endif %}
+
+{% for it in items %}
+{{ it.title }}
+{{ it.summary }}{% if it.url %}
+
+{{ it.url }}{% endif %}
+
+
+{% endfor %}
+{% if guides %}
+WORTH A READ
+{% for g in guides %}
+- {{ g.title }}: {{ g.summary }}
+  {{ g.url }}
+{% endfor %}
+
+{% endif %}
+{{ cta.label }}: {{ cta.url }}
+
+This is {% if stage == 0 %}the first{% elif stage == 2 %}the second{% else %}the last{% endif %} of three short welcome emails. Change what you receive: {{ preferences_url }}
+
+{% include "_footer.txt" %}
