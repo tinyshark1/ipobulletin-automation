@@ -145,15 +145,31 @@
    "product_hint": "new cars rolling off a bright assembly line",
    "hint_source": "keyword",
    "hint_sector": "automobile"
+  },
+  {
+   "date": "2026-10-01T02:28:27",
+   "slug": "inside-the-anthropic-ipo-ai-doomsday-clause-key-risks-valuation-questions",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "0f8bc5cd15371f0f",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product",
+   "setting": "in Ahmedabad",
+   "shot": "wide establishing shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 0.067
+  "2026-10": 0.106
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 1
+  "2026-10": 2
  },
- "provider_seq": 7
+ "provider_seq": 8
 }

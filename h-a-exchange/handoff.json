@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 3749,
+      "title": "Inside the Anthropic IPO: AI 'Doomsday' Clause, Key Risks & Valuation Questions",
+      "link": "https://ipobulletin.com/ipo-news-analysis/inside-the-anthropic-ipo-ai-doomsday-clause-key-risks-valuation-questions/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 02:28:33 AM IST"
+    },
+    {
       "id": 3738,
       "title": "Fed Cools Rate Hikes: What Falling Yields Mean for Global Markets",
       "link": "https://ipobulletin.com/market-analysis/fed-cools-rate-hikes-what-falling-yields-mean-for-global-markets/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/listing-day-reviews/swastika-infra-debuts-listing-day-analysis-post-listing-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-30 03:04:31 AM IST"
-    },
-    {
-      "id": 3584,
-      "title": "Why Japan Stocks Are Falling: Higher Yields, Oil Prices & Yen Volatility",
-      "link": "https://ipobulletin.com/market-analysis/why-japan-stocks-are-falling-higher-yields-oil-prices-yen-volatility/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 03:04:31 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 01:25:51 AM IST",
+  "last_updated_at": "2026-10-01 02:28:33 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 01:25:51 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 02:28:33 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
