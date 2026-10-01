@@ -44,6 +44,11 @@ def preferences_url(email: str, secret: str = None, site: str = None) -> str:
     return _signed("preferences", email, secret or settings.link_secret(), site or settings.SITE_URL)
 
 
+def keep_url(email: str, secret: str = None, site: str = None) -> str:
+    """One-click "Keep me subscribed" (win-back email, ipob-mail >= 1.5.0)."""
+    return _signed("keep", email, secret or settings.link_secret(), site or settings.SITE_URL)
+
+
 def list_unsubscribe_headers(email: str, secret: str = None, site: str = None) -> dict:
     """RFC 2369 + RFC 8058 one-click headers (Gmail / Yahoo bulk-sender requirement)."""
     value = f"<{unsubscribe_url(email, secret, site)}>"

@@ -93,9 +93,12 @@ def main(argv=None) -> int:
     if sender is None:
         return finish("not sent: no mail transport (NEWS_SMTP_PASSWORD, SMTP_USER/SMTP_PASSWORD or BREVO_API_KEY)")
 
+    from mailer import track
+    tracked = track.enabled()
     messages = []
     for email, evs in per_reader.items():
         s, h, t = ea.render_alert(alert, evs, email, secret, followed=followers.get(email))
+        h = track.apply(h, email, alert["campaign"], secret) if tracked else h
         messages.append(Message(email, s, h, t, links.list_unsubscribe_headers(email, secret)))
     sent_hashes = []
     counts = send_all(messages, sender, label="ipo alert " + ("live" if live else "preview"),

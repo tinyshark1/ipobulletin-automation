@@ -313,5 +313,76 @@ check(st["rows"][h1]["sent"] == [0, 2, 5] and st["rows"][h3] == {"first": "2026-
       "seeded rows count as done; only valid stages are recorded")
 check("w1@example.com" not in json.dumps(st), "welcome state holds hashes only")
 
+# ---- click / open signals and win-back (1.5.0) ------------------------------------------------------------------
+from mailer import track  # noqa: E402
+
+READER = "quiet.reader@example.com"
+RID = links.email_hash(READER)[:24]
+target = SITE + "/ipo/delta-foods-ipo/?utm_source=newsletter&utm_campaign=brief-2026-10-01"
+
+
+def activity():
+    return json.loads(req("/wp-json/ipob/v1/mail-activity", auth=True)[2])
+
+
+def stats_today():
+    days = json.loads(req("/wp-json/ipob/v1/mail-stats", auth=True)[2])["days"]
+    return days[max(days)] if days else {}
+
+
+st = json.loads(req("/wp-json/ipob/v1/mail-status", auth=True)[2])
+check(st.get("tracking") is True, "mail-status advertises tracking (the pipeline switches link tracking on from this)")
+click = track.click_url(target, READER, "brief-2026-10-01", SECRET, SITE)
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def head(url):
+    opener = urllib.request.build_opener(_NoRedirect)
+    try:
+        r = opener.open(url, timeout=30)
+        return r.status, r.headers, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers, e.read()
+
+
+s, h, _ = head(click)
+check(s == 302 and h.get("Location") == target, "signed click redirects to the article (Python and PHP signatures agree)")
+check(activity()["last"].get(RID, 0) > 0 and READER not in json.dumps(activity()), "click recorded as last activity by rid only")
+check(stats_today().get("clicks", {}).get("brief") == 1, "click counted for the brief")
+bad = click[:-1] + ("0" if click[-1] != "0" else "1")
+s, h, _ = head(bad)
+check(s == 302 and h.get("Location", "").rstrip("/") == SITE and stats_today().get("clicks", {}).get("brief") == 1,
+      "tampered click link goes to the home page, not the target (no open redirect), and is not counted")
+pix = re.search(r'src="([^"]+)"', track.open_pixel(READER, "welcome-day2", SECRET, SITE)).group(1)
+s, h, body = head(htmllib.unescape(pix))
+check(s == 200 and h.get("Content-Type") == "image/gif" and body[:6] == b"GIF89a" and stats_today().get("opens", {}).get("welcome") == 1,
+      "open pixel returns a GIF and counts an approximate open")
+
+# win-back: sent -> pause refused before 14 days -> allowed after -> suppressed -> Keep link restores
+QUIET = "silent.reader@example.com"
+HQ = links.email_hash(QUIET)
+
+
+def winback_post(body, auth=True):
+    s, _, txt = req("/wp-json/ipob/v1/mail-winback", data=json.dumps(body).encode(), auth=auth, method="POST", ctype="application/json")
+    return s, (json.loads(txt) if s == 200 else {})
+
+
+check(winback_post({"sent": [HQ]}, auth=False)[0] == 401, "mail-winback writes need the pipeline's application password")
+check(winback_post({"sent": [HQ]})[1].get("sent") == 1, "win-back email recorded")
+check(winback_post({"pause": [HQ]})[1].get("refused") == 1, "no pause before the 14 days are up")
+req("/wp-json/ipob-test/v1/winback-backdate", data=json.dumps({"days": 15}).encode(), method="POST", ctype="application/json")
+check(winback_post({"pause": [HQ]})[1].get("paused") == 1, "no response in 14 days: paused")
+supp = json.loads(req("/wp-json/ipob/v1/mail-suppressions", auth=True)[2])
+check(HQ in supp["hashes"] and supp.get("paused") == 1, "paused readers are skipped by every email")
+s, _, html = req(links.keep_url(QUIET, SECRET, SITE))
+supp = json.loads(req("/wp-json/ipob/v1/mail-suppressions", auth=True)[2])
+check(s == 200 and "You are staying subscribed" in html and HQ not in supp["hashes"], "Keep me subscribed: one click restores emails")
+check(stats_today().get("keeps", {}).get("winback") == 1, "keep counted")
+
 print(f"\n{len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)

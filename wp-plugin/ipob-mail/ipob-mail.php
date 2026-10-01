@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: IPO Bulletin Mail
- * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup), "Follow this IPO" (double opt-in), welcome-series state, bounce suppression and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
- * Version: 1.4.0
+ * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup), "Follow this IPO" (double opt-in), welcome-series state, signed click / open signals and win-back pause, bounce suppression and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
+ * Version: 1.5.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IPOB_MAIL_VERSION       = '1.4.0';
+const IPOB_MAIL_VERSION       = '1.5.0';
 const IPOB_MAIL_ALERT_PREFIX  = '[IPO Bulletin Alert]';
 const IPOB_MAIL_OPT_SUPPRESS  = 'ipob_mail_suppressed';
 const IPOB_MAIL_OPT_BLOCKED   = 'ipob_mail_blocked_alerts';
@@ -137,6 +137,7 @@ function ipob_mail_set_suppressed( $email, $suppressed ) {
 	update_option( IPOB_MAIL_OPT_SUPPRESS, $list, false );
 	if ( ! $suppressed ) {
 		ipob_mail_clear_bounces( $email );                 // the reader asked to get emails again from a working inbox
+		ipob_mail_unpause( $email );
 	}
 	/** Lets the theme (or a later version of this plugin) drop or restore the address in its own list. */
 	do_action( $suppressed ? 'ipob_mail_unsubscribed' : 'ipob_mail_resubscribed', $email );
@@ -282,6 +283,7 @@ function ipob_mail_mask( $email ) {
 
 require_once __DIR__ . '/includes/follow.php';
 require_once __DIR__ . '/includes/welcome.php';
+require_once __DIR__ . '/includes/tracking.php';
 
 // ---- /email/unsubscribe/ and /email/preferences/ ----------------------------------------------------------
 add_action( 'parse_request', function ( $wp ) {
@@ -422,9 +424,10 @@ add_action( 'rest_api_init', function () {
 			'callback'            => function () {
 				$unsubscribed = array_keys( ipob_mail_suppressed() );
 				$bounced      = ipob_mail_bounced_hashes();
-				$hashes       = array_values( array_unique( array_merge( $unsubscribed, $bounced ) ) );
+				$paused       = ipob_mail_paused_hashes();
+				$hashes       = array_values( array_unique( array_merge( $unsubscribed, $bounced, $paused ) ) );
 				return new WP_REST_Response(
-					array( 'hashes' => $hashes, 'count' => count( $hashes ), 'unsubscribed' => count( $unsubscribed ), 'bounced' => count( $bounced ) ),
+					array( 'hashes' => $hashes, 'count' => count( $hashes ), 'unsubscribed' => count( $unsubscribed ), 'bounced' => count( $bounced ), 'paused' => count( $paused ) ),
 					200
 				);
 			},
@@ -549,6 +552,8 @@ add_action( 'rest_api_init', function () {
 					'blocked_alerts'       => (int) get_option( IPOB_MAIL_OPT_BLOCKED, 0 ),
 					'unsubscribed'         => count( ipob_mail_suppressed() ),
 					'bounced'              => count( ipob_mail_bounced_hashes() ),
+					'paused'               => count( ipob_mail_paused_hashes() ),
+					'tracking'             => true,
 					'saved_preferences'    => count( ipob_mail_all_prefs() ),
 				);
 			},

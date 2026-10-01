@@ -1,0 +1,56 @@
+name: Win-back
+
+# Daily at 10:41 IST (05:11 UTC): subscribers with no open, click or "Keep" in 60 days get one "Still want these?"
+# email; no response within 14 days -> paused (reversible, never deleted). Needs ipob-mail 1.5.0. Until
+# DIGEST_LIVE=true it only renders the email and logs counts. Manual run with "preview" sends it to DIGEST_PREVIEW_TO.
+on:
+  schedule:
+    - cron: '11 5 * * *'
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: "Send the win-back email to DIGEST_PREVIEW_TO"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: winback
+  cancel-in-progress: false
+
+jobs:
+  winback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: pip install jinja2==3.1.6
+      - name: Win-back
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          MAIL_LINK_SECRET: ${{ secrets.MAIL_LINK_SECRET }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          EMAIL_REPLY_TO: ${{ vars.EMAIL_REPLY_TO }}
+          NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}
+          DIGEST_LIVE: ${{ vars.DIGEST_LIVE || secrets.DIGEST_LIVE || 'false' }}
+          PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.preview }}
+        run: |
+          if [ "$PREVIEW" = "true" ]; then FLAGS="--preview-send"; else FLAGS="--send"; fi
+          python3 tools/winback.py --out out/winback $FLAGS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: winback
+          path: out/winback
+          retention-days: 14

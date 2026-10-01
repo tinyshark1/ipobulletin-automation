@@ -1,0 +1,12 @@
+IPO BULLETIN
+
+Still want these emails?
+
+We haven't seen you open or click an IPO Bulletin email for a couple of months. We'd rather send fewer emails to people who read them than fill an inbox nobody checks.
+
+If you'd like to keep getting them, one click is enough:
+Keep me subscribed: {{ keep_url }}
+
+If we don't hear from you in {{ grace_days }} days, we'll pause emails to this address. Nothing is deleted: you can restart any time from your preferences: {{ preferences_url }}
+
+{% include "_footer.txt" %}

@@ -26,3 +26,13 @@ add_action( 'rest_api_init', function () {
 	register_rest_route( 'ipob-test/v1', '/last-mail', array( 'methods' => 'GET', 'permission_callback' => '__return_true',
 		'callback' => function () { return get_option( 'ipob_test_last_mail', array( 'n' => 0 ) ); } ) );
 } );
+// Test-only: move win-back "sent" times back, so the 14-day pause rule can be checked without waiting.
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'ipob-test/v1', '/winback-backdate', array( 'methods' => 'POST', 'permission_callback' => '__return_true',
+		'callback' => function ( $r ) {
+			$w = get_option( 'ipob_mail_winback', array() );
+			foreach ( (array) ( $w['sent'] ?? array() ) as $h => $t ) { $w['sent'][ $h ] = $t - (int) $r['days'] * DAY_IN_SECONDS; }
+			update_option( 'ipob_mail_winback', $w, false );
+			return array( 'ok' => true );
+		} ) );
+} );

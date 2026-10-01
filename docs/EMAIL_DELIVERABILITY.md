@@ -95,6 +95,12 @@ then `p=quarantine`, and only later `p=reject`. A separate mailbox such as `dmar
   previews, explainers on allotment / unofficial GMP / SME vs Mainboard), day 5 (follow an IPO, Sunday roundup).
   Same template, footer and unsubscribe as the brief, sent from news@. Subscribers get it only when
   `DIGEST_LIVE=true`; the first live run records existing subscribers so only new sign-ups get the series.
+* Engagement signals and win-back (ipob-mail 1.5.0, `winback.yml`): links in the HTML part go through a signed
+  redirect on ipobulletin.com (`/email/c/`) and a 1x1 image (`/email/o/`) gives approximate opens; WordPress keeps only
+  the time of each reader's last click / open (by hash prefix) and per-day counts per email type. The pipeline turns
+  link rewriting on only after `/mail-status` reports `tracking` (1.5.0+); `MAIL_TRACKING=off` disables it. No
+  activity in 60 days → one "Still want these?" email with a one-click Keep link; no response in 14 days → paused
+  (reversible, never deleted). Proposed privacy-policy wording: `docs/PRIVACY_EMAIL.md`.
 * Bounces: `.github/workflows/bounces.yml` runs daily at 06:47 IST (before the Morning Brief). It reads bounce
   reports from the news@ and alerts@ mailboxes over IMAP (`imap.ionos.com:993`, same passwords as SMTP) and sends
   only SHA-256 hashes to ipob-mail (1.2.1+, `POST /wp-json/ipob/v1/mail-bounces`). A hard bounce (5.x.x, or IONOS
