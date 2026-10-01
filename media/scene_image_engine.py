@@ -398,16 +398,60 @@ STORY_TOPIC = {
 }
 
 
+def scene_text(scene_id: Optional[str]) -> Optional[str]:
+    """The pool scene behind a stored scene_id ("story:gmp:1", "sector:pharma:0"), shortened for alt text."""
+    m = re.fullmatch(r"(story|sector):([a-z_]+):(\d+)", scene_id or "")
+    if not m:
+        return None
+    pool = (STORY_SCENES if m.group(1) == "story" else SECTOR_SCENES).get(m.group(2), [])
+    i = int(m.group(3))
+    if i >= len(pool):
+        return None
+    return pool[i].split(", ")[0].strip()
+
+
+# Noun phrases for alt text ("for an article on <phrase>").
+STORY_NP = {
+    "merger": "a merger", "ipo_open": "an IPO", "listing_day": "a stock market listing",
+    "results": "quarterly results", "gmp": "IPO grey market premiums", "subscription": "IPO subscription",
+    "allotment": "IPO allotment", "sme": "an SME IPO", "stock_move": "a share price move",
+    "regulation": "a regulatory development", "market_wrap": "a market update",
+}
+
+
+INDUSTRY_NAMES = {
+    "ev": "electric vehicle", "qsr": "quick-service restaurant", "fmcg": "FMCG", "it_services": "IT services",
+    "it_software": "IT software", "ai_tech": "AI technology", "nbfc": "NBFC", "amc_broking": "asset management",
+    "oil_gas_upstream": "oil and gas", "alcobev": "alcoholic beverage", "fintech_payments": "fintech",
+    "power_steel": "power and steel", "construction_epc": "construction", "aluminium_copper": "metals",
+    "electronics_mfg": "electronics manufacturing", "plastics_pipes": "pipes and plastics",
+    "furniture_home": "home furnishing", "ports_shipping": "ports and shipping", "coal_mining": "mining",
+    "sugar_ethanol": "sugar and ethanol", "agri_inputs": "agri-inputs", "data_centre": "data centre",
+}
+
+
+def industry_name(sector: Optional[str]) -> str:
+    return INDUSTRY_NAMES.get(sector or "", (sector or "").replace("_", " ")).strip()
+
+
+def _a(phrase: str) -> str:
+    return ("an " if phrase[:1].lower() in "aeiou" else "a ") + phrase
+
+
 def describe_image(combo: Dict, hint_sector: Optional[str] = None) -> str:
     """Alt text: the generic scene plus the article topic. Never company or brand names."""
-    topic = STORY_TOPIC.get(combo.get("story"), "market news")
+    story = combo.get("story")
     if combo.get("product_hint"):
-        industry = (hint_sector or "").replace("_", " ").strip()
-        about = f"a {industry} company {topic}" if industry else f"a company {topic}"
+        industry = industry_name(hint_sector)
+        topic = STORY_TOPIC.get(story, "news")
+        about = _a(f"{industry} company {topic}") if industry else f"a company {topic}"
         return f"AI-generated illustration: {combo['product_hint']}, for an article on {about}."
-    sector = (combo.get("sector") or "").replace("_", " ")
-    return (f"AI-generated illustration for an article on {STORY_LABEL.get(combo.get('story'), 'market news')}"
-            + (f" in the {sector} sector" if sector else "") + ".")
+    sector = industry_name(combo.get("sector"))
+    about = STORY_NP.get(story, "market news") + (f" in the {sector} sector" if sector else "")
+    scene = scene_text(combo.get("scene_id"))
+    if scene:
+        return f"AI-generated illustration: {scene}, for an article on {about}."
+    return f"AI-generated illustration for an article on {about}."
 
 
 CAPTION = "AI-generated illustration · IPO Bulletin"

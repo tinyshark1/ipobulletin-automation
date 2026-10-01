@@ -82,11 +82,16 @@ def _slug_from_url(url: str) -> str:
 
 def alt_for(title: str, media: Dict, history_by_slug: Dict[str, Dict]) -> str:
     from media.scene_image_engine import classify_story, describe_image, detect_sector
+    # Story and sector are re-derived from the title with the current rules (old history entries may hold
+    # outdated labels); the history supplies what the picture actually shows (scene or product hint).
+    combo = {"story": classify_story(title), "sector": detect_sector(title)}
     item = history_by_slug.get(_slug_from_url(media.get("source_url", "")))
     if item:
-        combo = {k: item.get(k) for k in ("story", "sector", "product_hint")}
-        return describe_image(combo, item.get("hint_sector"))
-    return describe_image({"story": classify_story(title), "sector": detect_sector(title)})
+        combo.update(scene_id=item.get("scene_id"), product_hint=item.get("product_hint"))
+        if item.get("product_hint"):
+            return describe_image(combo, item.get("hint_sector"))
+        combo["sector"] = item.get("sector") or combo["sector"]
+    return describe_image(combo)
 
 
 def plan(days: int = 30, get: Callable[[str], Any] = None, base: Optional[str] = None,

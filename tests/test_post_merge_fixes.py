@@ -103,7 +103,7 @@ def test_image_alt_caption_uses_scene_meta_then_generic_fallback(tmp_path):
                             "caption": "AI-generated illustration · IPO Bulletin"}
     assert F.image_alt_caption(p, SHIVA)[0].startswith("AI-generated illustration: a cement plant")
     alt, cap = F.image_alt_caption(tmp_path / "other.jpg", SHIVA, "Market Analysis")
-    assert alt.startswith("AI-generated illustration for an article on merger") and cap.endswith("IPO Bulletin")
+    assert alt == "AI-generated illustration for an article on a merger in the infrastructure sector." and cap.endswith("IPO Bulletin")
     assert "shiva" not in alt.lower() and "jsw" not in alt.lower()
 
 
@@ -177,7 +177,7 @@ def test_backfill_plans_only_empty_alt(tmp_path, monkeypatch):
     assert [i["media_id"] for i in items] == [901, 902]
     assert items[0]["alt"] == ("AI-generated illustration: a cement plant with a tall kiln tower, "
                                "for an article on a cement company merger.")
-    assert items[1]["alt"].startswith("AI-generated illustration for an article on IPO")
+    assert items[1]["alt"] == "AI-generated illustration for an article on an IPO."
     assert all("shiva" not in i["alt"].lower() and "oura" not in i["alt"].lower() for i in items)
 
 
