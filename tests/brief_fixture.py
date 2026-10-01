@@ -90,7 +90,8 @@ def make_fetch(n_stories=8, events=True, gmp=True, hubs=True, learn=True):
         if path.endswith("/wp-json/wp/v2/ipos"):
             if not hubs:
                 raise OSError("404")
-            slugs = q.get("slug[]") or q.get("slug") or []
+            raw = q.get("slug") or []
+            slugs = raw[-1].split(",") if raw else []          # like WordPress: last "slug=" wins, comma-separated list
             known = {"delta-foods-ipo", "oura-technologies-ipo", "nimbus-cables-ipo"}
             return [{"slug": s, "link": f"{SITE}/ipo/{s}/", "count": 3} for s in slugs if s in known]
         raise OSError("unexpected " + url)

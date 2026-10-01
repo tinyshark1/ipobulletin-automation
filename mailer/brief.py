@@ -43,7 +43,8 @@ def _wp_get(path: str, params: Dict, fetch: Fetch):
     try:
         return fetch(url, {})
     except Exception as e:
-        print(f"[BRIEF] {path} unavailable ({type(e).__name__})")
+        code = getattr(e, "code", "")
+        print(f"[BRIEF] {path} unavailable ({type(e).__name__}{' ' + str(code) if code else ''})")
         return None
 
 
@@ -184,7 +185,8 @@ def existing_hubs(fetch: Fetch, slugs: List[str]) -> Dict[str, str]:
     slugs = sorted(set(slugs))
     if not slugs:
         return {}
-    terms = _wp_get("wp/v2/ipos", {"slug": slugs, "per_page": 100, "_fields": "slug,link,count"}, fetch)
+    # One comma-separated value: WordPress keeps only the last of repeated "slug=" parameters.
+    terms = _wp_get("wp/v2/ipos", {"slug": ",".join(slugs[:100]), "per_page": 100, "_fields": "slug,link,count"}, fetch)
     return {t["slug"]: t["link"] for t in terms or [] if isinstance(t, dict) and t.get("link") and t.get("count")}
 
 

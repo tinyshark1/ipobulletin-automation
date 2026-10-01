@@ -10,8 +10,8 @@ Source: the official NSE Indices constituent list (CSV: Company Name, Industry, 
 For every constituent it finds the stock hub term (by ISIN, then NSE symbol, then slug = lower-case symbol)
 and plans to create it (name, slug, nse_symbol, isin, sector) or fill missing / changed meta. The index term
 gets constituents (symbols), constituents_as_of (today, IST) and constituents_source.
-Safety: the list must have exactly the expected number of rows (Nifty 50: 50, Bank Nifty: 12, Sensex: 30) or
-nothing is planned;
+Safety: the list must have the expected number of rows (Nifty 50: exactly 50, Bank Nifty: 12-20, Sensex: exactly
+30) or nothing is planned;
 existing names and slugs are never changed; new stock hubs stay noindex until they have coverage
 (thin-page guard), and the index page links only to stock hubs that have posts.
 Writes data/index_sync_report.json (no secrets).
@@ -42,14 +42,14 @@ REPORT = ROOT / "data" / "index_sync_report.json"
 INDICES = {
     "nifty-50": {
         "name": "Nifty 50",
-        "size": 50,
+        "size": (50, 50),
         "urls": ["https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
                  "https://nsearchives.nseindia.com/content/indices/ind_nifty50list.csv",
                  "https://archives.nseindia.com/content/indices/ind_nifty50list.csv"],
     },
     "bank-nifty": {
         "name": "Bank Nifty",
-        "size": 12,
+        "size": (12, 20),          # 12 historically, 14 since the 2025 index rules; a range so the guard still holds
         "urls": ["https://www.niftyindices.com/IndexConstituent/ind_niftybanklist.csv",
                  "https://nsearchives.nseindia.com/content/indices/ind_niftybanklist.csv",
                  "https://archives.nseindia.com/content/indices/ind_niftybanklist.csv"],
@@ -58,7 +58,7 @@ INDICES = {
     # (Company Name, Industry, Symbol = NSE symbol, Series, ISIN Code), e.g. copied from bseindia.com.
     "sensex": {
         "name": "Sensex",
-        "size": 30,
+        "size": (30, 30),
         "urls": [],
         "source": "https://www.bseindia.com/sensex/code/16/",
     },
@@ -137,8 +137,10 @@ def plan(index_slug: str, rows: List[Dict], source_url: str, http: Http, base: s
     cfg = INDICES[index_slug]
     out = {"index": index_slug, "source": source_url, "rows": len(rows), "as_of": today.isoformat(),
            "actions": [], "errors": []}
-    if len(rows) != cfg["size"]:
-        out["errors"].append(f"expected {cfg['size']} constituents, got {len(rows)}; nothing planned")
+    lo, hi = cfg["size"]
+    if not lo <= len(rows) <= hi:
+        want = str(lo) if lo == hi else f"{lo}-{hi}"
+        out["errors"].append(f"expected {want} constituents, got {len(rows)}; nothing planned")
         return out
     for r in rows:
         slug = r["symbol"].lower()

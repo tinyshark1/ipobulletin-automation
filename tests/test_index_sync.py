@@ -98,3 +98,11 @@ def test_plugin_missing_is_reported(tmp_path):
     src.write_text(csv_text())
     assert sync.main(["--csv", str(src), "--report", str(tmp_path / "r.json")],
                      http=lambda m, u, b: {"status": 404, "data": None}) == 1
+
+
+def test_bank_nifty_accepts_its_current_size_but_not_nonsense():
+    wp = FakeWP()
+    ok = sync.plan("bank-nifty", sync.parse_list(csv_text(14)), "src", wp, BASE, TODAY)
+    assert not ok["errors"] and len([a for a in ok["actions"] if a["op"].endswith("_stock")]) == 14
+    bad = sync.plan("bank-nifty", sync.parse_list(csv_text(50)), "src", wp, BASE, TODAY)
+    assert bad["actions"] == [] and "expected 12-20" in bad["errors"][0]
