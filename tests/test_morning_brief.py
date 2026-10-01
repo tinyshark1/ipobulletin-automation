@@ -131,7 +131,7 @@ def test_no_secret_no_send(env, monkeypatch):
     monkeypatch.delenv("MAIL_LINK_SECRET")
     monkeypatch.setenv("DIGEST_PREVIEW_TO", "owner@example.com")
     assert runner.main(["--out", str(out), "--send"]) == 0 and box.sent == []
-    assert "MAIL_LINK_SECRET" in summary(out)["status"]
+    assert "no link secret" in summary(out)["status"]
 
 
 def test_render_only_without_send_flag(env, monkeypatch):

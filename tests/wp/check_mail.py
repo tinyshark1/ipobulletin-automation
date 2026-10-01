@@ -1,6 +1,7 @@
 """
 End-to-end checks for the ipob-mail plugin against the test WordPress from setup_wp.sh
-(IPOB_MAIL_SECRET=test-link-secret; tests/wp/mu/fake-theme-mail.php stands in for the theme's endpoints).
+(no IPOB_MAIL_SECRET constant: the plugin generates its secret; tests/wp/mu/fake-theme-mail.php stands in for the
+theme's endpoints).
 Links are built with the pipeline's own mailer.links, so Python and PHP signing must agree.
 
     SITE_URL=http://127.0.0.1:8080 WP_APP_PASSWORD=… python tests/wp/check_mail.py
@@ -14,17 +15,21 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from mailer import links, subscribers  # noqa: E402
-
 SITE = os.environ.get("SITE_URL", "http://127.0.0.1:8080").rstrip("/")
-SECRET = "test-link-secret"
+# The pipeline's own WordPress settings, pointed at the test site (mailer.settings reads them at import).
+os.environ.update({"WORDPRESS_URL": SITE, "WORDPRESS_USERNAME": "admin",
+                   "WORDPRESS_APP_PASSWORD": os.environ.get("WP_APP_PASSWORD", "")})
+os.environ.pop("MAIL_LINK_SECRET", None)
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from mailer import links, settings, subscribers  # noqa: E402
+
 AUTH = "Basic " + base64.b64encode(f"admin:{os.environ.get('WP_APP_PASSWORD', '').replace(' ', '')}".encode()).decode()
+READER_AUTH = "Basic " + base64.b64encode(f"reader:{os.environ.get('READER_APP_PASSWORD', '').replace(' ', '')}".encode()).decode()
 FAILS = []
 
 
 def req(url, data=None, auth=False, method=None, ctype=None):
-    headers = {"Authorization": AUTH} if auth else {}
+    headers = {"Authorization": auth if isinstance(auth, str) else AUTH} if auth else {}
     if ctype:
         headers["Content-Type"] = ctype
     if isinstance(data, (dict, list)):
@@ -43,6 +48,22 @@ def check(cond, msg):
     if not cond:
         FAILS.append(msg)
 
+
+# ---- generated link secret (1.2.0) -------------------------------------------------------------------------
+s, _, _ = req("/wp-json/ipob/v1/mail-secret")
+check(s == 401, "mail-secret refuses anonymous requests")
+s, _, _ = req("/wp-json/ipob/v1/mail-secret", auth=READER_AUTH)
+check(s == 403, "mail-secret refuses an application password without publish_posts")
+s, h, txt = req("/wp-json/ipob/v1/mail-secret", auth=True)
+SECRET = json.loads(txt).get("secret", "") if s == 200 else ""
+check(s == 200 and len(SECRET) == 64 and all(c in "0123456789abcdef" for c in SECRET), "secret generated: 64 hex chars")
+check("no-store" in (h.get("Cache-Control") or ""), "mail-secret response is no-store")
+s2, _, txt2 = req("/wp-json/ipob/v1/mail-secret", auth=True)
+check(json.loads(txt2).get("secret") == SECRET, "secret is stable across requests")
+s, _, txt = req("/wp-json/ipob/v1/mail-status", auth=True)
+st = json.loads(txt) if s == 200 else {}
+check(st.get("secret_source") == "option" and st.get("secret_autoloaded") is False, "secret stored as a non-autoloaded option")
+check(settings.link_secret() == SECRET, "pipeline fetches the same secret with its application password")
 
 ONE, TWO = "reader.one@example.com", "reader.two@example.com"
 unsub_one = links.unsubscribe_url(ONE, SECRET, SITE)
