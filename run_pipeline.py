@@ -408,7 +408,9 @@ def run():
         )
         featured_media_id = None
         if image_path:
-            featured_media_id = upload_featured_image(image_path, alt_text=title)
+            from media.featured_image import image_alt_caption
+            img_alt, img_caption = image_alt_caption(image_path, title, category)
+            featured_media_id = upload_featured_image(image_path, alt_text=img_alt, caption=img_caption)
             if featured_media_id:
                 print(f"[OK] Uploaded featured media (ID: {featured_media_id})")
 

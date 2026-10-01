@@ -90,7 +90,7 @@ PRODUCT_MAP: List[Tuple[str, List[str], str]] = [
     ("aluminium_copper", [r"alumin(i)?um", r"copper", r"zinc", r"non-ferrous"],
      "stacked aluminium ingots gleaming in a smelter warehouse"),
     ("cement", [r"cement", r"clinker", r"ready-?mix"],
-     "a cement plant with a tall kiln tower and trucks loading bags"),
+     "a cement plant with a tall kiln tower and stacks of bagged cement being loaded onto trucks"),
     ("paints", [r"paints?", r"coatings?"],
      "open paint cans in vivid colours with a roller on a freshly painted wall"),
     ("chemicals", [r"specialty chemicals?", r"chemicals?", r"\bapi\b", r"intermediates", r"pigments?", r"dyes?"],
@@ -249,6 +249,14 @@ def is_company(name: str) -> bool:
 
 _WORD = re.compile(r"[A-Za-z][A-Za-z'&.-]*")
 
+# Ordinary words that headline-derived company strings often contain ("X Cement Merger with Y Cement").
+NAME_STOPWORDS = {
+    "with", "and", "for", "from", "into", "after", "over", "under", "about", "its", "their", "this", "that",
+    "merger", "merges", "acquisition", "acquires", "demerger", "amalgamation", "takeover", "deal", "swap", "ratio",
+    "ipo", "ipos", "results", "shares", "share", "stock", "stocks", "listing", "debut", "gmp", "price", "today",
+    "board", "news", "update", "growth", "outlook", "analysis", "review", "plan", "plans", "order", "orders",
+}
+
 
 def _norm_tokens(text: str) -> List[str]:
     return [t.lower().strip("'.-&") for t in _WORD.findall(text or "") if t.strip("'.-&")]
@@ -256,7 +264,10 @@ def _norm_tokens(text: str) -> List[str]:
 
 def forbidden_tokens(company_name: str = "", extra: Iterable[str] = ()) -> set:
     """Lower-case tokens that must not appear: distinctive company-name words + denylist + extras."""
-    toks = {t for t in _norm_tokens(company_name) if len(t) >= 3 and t not in GENERIC_NAME_WORDS}
+    # Distinctive name words only: capitalised in the source string, not generic industry or stop words.
+    toks = {w.lower().strip("'.-&") for w in _WORD.findall(company_name or "")
+            if (w[0].isupper() or w.isupper()) and len(w.strip("'.-&")) >= 3}
+    toks -= GENERIC_NAME_WORDS | NAME_STOPWORDS
     toks |= {t.lower() for t in extra if t}
     return toks | DENYLIST
 

@@ -155,7 +155,9 @@ def run_single_publish():
 
     # 6. Upload featured image to WordPress
     print("\n[Step 6] Uploading featured image to WordPress media library...")
-    featured_media_id = upload_featured_image(image_path, alt_text=f"{title} - AI-generated illustration")
+    from media.featured_image import image_alt_caption
+    img_alt, img_caption = image_alt_caption(image_path, title, category)
+    featured_media_id = upload_featured_image(image_path, alt_text=img_alt, caption=img_caption)
     if not featured_media_id:
         print("[!] Featured media upload failed.")
         return False

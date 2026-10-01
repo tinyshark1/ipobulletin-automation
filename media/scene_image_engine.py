@@ -104,6 +104,10 @@ MAX_COST_USD = 0.07
 # --------------------------------------------------------------------------------------
 # Every scene is a *theme*, never a specific company, person or fact.
 STORY_SCENES: Dict[str, List[str]] = {
+    "merger": [
+        "two people shaking hands across a boardroom table, seen from behind and slightly out of focus",
+        "signed agreement folders and a fountain pen on a polished boardroom table, papers blank",
+    ],
     "listing_day": [
         "a young investor in a small home office watching a stock chart climb on a laptop, face turned away from camera",
         "a busy brokerage trading floor at market open, rows of monitors glowing with abstract green candlesticks, traders seen from behind",
@@ -279,6 +283,10 @@ def classify_story(title: str, category: str = "") -> str:
     t = f" {title.lower()} {category.lower()} "
     rules = [
         ("allotment", ["allotment", "basis of allotment", "allotted"]),
+        ("merger", ["merger", "merges", "amalgamation", "acquisition", "acquires", "takeover", "swap ratio",
+                    "demerger", "share swap"]),
+        # filings mention "listing" ("files for US listing") but are not listing-day stories
+        ("ipo_open", ["files for", "drhp", "draft papers", "draft red herring", "confidential filing", "ipo filing"]),
         ("listing_day", ["listing", "lists at", "debut", "debuts", "listed at", "day-1", "day 1"]),
         ("ipo_open", ["ipo opens", "opens today", "price band", "drhp", "files for ipo", "ipo launch"]),
         ("gmp", ["gmp", "grey market", "grey-market"]),
@@ -369,6 +377,42 @@ def _today_count(h: Dict) -> int:
 # --------------------------------------------------------------------------------------
 # Prompt building
 # --------------------------------------------------------------------------------------
+# With a product hint the product/industry is the subject; the story event is only small background context.
+STORY_CONTEXT = {
+    "merger": "a folder of signed agreement papers on a table in the foreground, small and out of focus",
+    "ipo_open": "a blank stock-market display far in the background, out of focus",
+    "listing_day": "a blank trading screen glowing far in the background, out of focus",
+    "results": "a blank printed financial report at the edge of the frame, out of focus",
+    "gmp": "a phone with a blank investing app at the edge of the frame, out of focus",
+    "subscription": "a phone with a blank investing app at the edge of the frame, out of focus",
+    "allotment": "a phone with a blank investing app at the edge of the frame, out of focus",
+    "sme": "a blank stock-market display far in the background, out of focus",
+    "stock_move": "a blank price-chart screen far in the background, out of focus",
+    "regulation": "a stack of blank official documents at the edge of the frame, out of focus",
+}
+STORY_TOPIC = {
+    "merger": "merger", "ipo_open": "IPO", "listing_day": "stock market listing", "results": "quarterly results",
+    "gmp": "IPO grey market premium", "subscription": "IPO subscription", "allotment": "IPO allotment",
+    "sme": "SME IPO", "stock_move": "share price move", "regulation": "regulatory development",
+    "market_wrap": "market update",
+}
+
+
+def describe_image(combo: Dict, hint_sector: Optional[str] = None) -> str:
+    """Alt text: the generic scene plus the article topic. Never company or brand names."""
+    topic = STORY_TOPIC.get(combo.get("story"), "market news")
+    if combo.get("product_hint"):
+        industry = (hint_sector or "").replace("_", " ").strip()
+        about = f"a {industry} company {topic}" if industry else f"a company {topic}"
+        return f"AI-generated illustration: {combo['product_hint']}, for an article on {about}."
+    sector = (combo.get("sector") or "").replace("_", " ")
+    return (f"AI-generated illustration for an article on {STORY_LABEL.get(combo.get('story'), 'market news')}"
+            + (f" in the {sector} sector" if sector else "") + ".")
+
+
+CAPTION = "AI-generated illustration · IPO Bulletin"
+
+
 def build_scene_prompt(title: str, category: str = "", slug: str = "", attempt: int = 0,
                        history: Optional[Dict] = None, sector_hint: str = "",
                        product_hint: Optional[str] = None) -> Tuple[str, Dict]:
@@ -414,8 +458,12 @@ def build_scene_prompt(title: str, category: str = "", slug: str = "", attempt: 
     if product_hint:
         place = " in India"            # a random city can contradict the product (a mine "in Ahmedabad")
     season = f" {combo['season']}" if combo["season"] else ""
-    subject = (" The product or industry is the clear main subject, large in frame and instantly recognisable,"
-               " generic and unbranded." if product_hint else "")
+    subject = ""
+    if product_hint:
+        subject = (" The product or industry is the clear main subject, large in frame and instantly recognisable,"
+                   " generic and unbranded.")
+        if STORY_CONTEXT.get(story):
+            subject += f" Secondary context only: {STORY_CONTEXT[story]}."
     prompt = (
         f"{combo['style'].capitalize()} for an Indian business news website. "
         f"Scene: {scene}{place}{season}.{subject} "
@@ -772,8 +820,7 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
         if not str(model).startswith("pollinations"):
             _add_spend(history, model)   # count every paid Gemini image, including rejected retries
         _save_history(history)
-        desc = (f"AI-generated illustration: {STORY_LABEL.get(combo['story'], 'market news')} theme"
-                + (f", {combo['sector'].replace('_', ' ')} sector" if combo.get("sector") else "") + ".")
+        desc = describe_image(combo, hint["sector"])
         try:
             jpeg, h = finish_image(raw, label, desc, logo_bytes=logo_bytes)
         except Exception as e:
@@ -791,9 +838,9 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
             "product_hint": hint["phrase"], "hint_source": hint["source"], "hint_sector": hint["sector"],
         })
         _save_history(history)
-        caption = f"{label}. Not an actual photograph of the company."
+        caption = CAPTION
         if logo_entry:
-            caption += f" Logo: {logo_entry.get('name')} ({logo_entry.get('license')})."
+            caption += f" · Logo: {logo_entry.get('name')} ({logo_entry.get('license')})"
         return {"path": str(path), "alt": desc, "caption": caption,
                 "prompt": prompt, "model": model, "combo": combo, "product_hint": hint,
                 "logo": ({"company": logo_entry.get("name"), "source_url": logo_entry.get("source_url"),
@@ -803,7 +850,7 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
 
 STORY_LABEL = {
     "listing_day": "IPO listing day", "gmp": "grey market premium", "subscription": "IPO subscription",
-    "allotment": "IPO allotment", "ipo_open": "IPO launch", "results": "quarterly results", "sme": "SME business",
+    "allotment": "IPO allotment", "ipo_open": "IPO launch", "merger": "merger or acquisition", "results": "quarterly results", "sme": "SME business",
     "market_wrap": "market update", "regulation": "market regulation", "stock_move": "stock market move",
 }
 
