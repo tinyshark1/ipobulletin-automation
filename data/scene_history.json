@@ -257,15 +257,31 @@
    "product_hint": "new cars rolling off a bright assembly line",
    "hint_source": "keyword",
    "hint_sector": "automobile"
+  },
+  {
+   "date": "2026-10-01T08:30:33",
+   "slug": "nityas-gems-jewellery-ipo-valuation-sector-benchmarks-grey-market-signals",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "1c1c1d8c0c1a383d",
+   "story": "gmp",
+   "sector": "jewellery",
+   "scene_id": "product",
+   "setting": "in Kolkata",
+   "shot": "low-angle shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "gold necklaces and diamond rings in a softly lit showroom case",
+   "hint_source": "keyword",
+   "hint_sector": "jewellery"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 0.424
+  "2026-10": 0.463
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 8
+  "2026-10": 9
  },
- "provider_seq": 14
+ "provider_seq": 15
 }

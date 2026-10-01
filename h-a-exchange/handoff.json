@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4495,
+      "title": "Nityas Gems & Jewellery IPO: Valuation, Sector Benchmarks & Grey Market Signals",
+      "link": "https://ipobulletin.com/ipo-news-analysis/nityas-gems-jewellery-ipo-valuation-sector-benchmarks-grey-market-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 08:30:39 AM IST"
+    },
+    {
+      "id": 4492,
+      "title": "Why Sensex Plunged 1,000 Points: \u20b99.5 Lakh Cr Investor Loss & Market Outlook",
+      "link": "https://ipobulletin.com/market-analysis/why-sensex-plunged-1000-points-%e2%82%b99-5-lakh-cr-investor-loss-market-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-01 08:30:39 AM IST"
+    },
+    {
       "id": 4487,
       "title": "Wadhwa Group Holdings IPO: Initial Valuation Analysis & Market Impact",
       "link": "https://ipobulletin.com/ipo-news-analysis/wadhwa-group-holdings-ipo-initial-valuation-analysis-market-impact/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/shiva-cement-merger-with-jsw-cement-541-swap-ratio-signals-growth/",
       "environment": "cloud (github-actions)",
       "time": "2026-09-30 11:23:07 PM IST"
-    },
-    {
-      "id": 3721,
-      "title": "Orient Cables IPO: GMP Signals 33% Premium Amid Strong Investor Demand",
-      "link": "https://ipobulletin.com/?p=3721",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 10:26:49 PM IST"
-    },
-    {
-      "id": 3715,
-      "title": "Adani Wilmar: Why Shares Fell Post-Adani Exit & Q4 Outlook",
-      "link": "https://ipobulletin.com/market-analysis/adani-wilmar-why-shares-fell-post-adani-exit-q4-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-09-30 09:25:44 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 07:28:55 AM IST",
+  "last_updated_at": "2026-10-01 08:30:39 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 07:28:55 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 08:30:39 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
