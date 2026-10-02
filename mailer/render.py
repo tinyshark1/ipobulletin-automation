@@ -83,10 +83,13 @@ def base_context(email: str, subject: str, preheader: str, kicker: str, secret: 
 
 
 def render(template: str, ctx: dict) -> tuple:
-    """(html, text) for templates/<template>.html and .txt."""
+    """(html, text) for templates/<template>.html and .txt. Every link to our site gets GA4 UTM tags for the mail
+    type (links.CAMPAIGNS); unsubscribe / preference links and the referral share link stay as they are."""
     html_out = _ENV_HTML.get_template(f"{template}.html").render(**ctx)
     text_out = _ENV_TEXT.get_template(f"{template}.txt").render(**ctx)
-    return html_out, text_out
+    campaign = links.CAMPAIGNS["weekly" if template == "brief" and ctx.get("weekly") else template]
+    site = ctx.get("home_url")
+    return links.tag_html(html_out, campaign, site), links.tag_text(text_out, campaign, site)
 
 
 def render_alert(post: dict, email: str, secret: str = None, site: str = None) -> tuple:

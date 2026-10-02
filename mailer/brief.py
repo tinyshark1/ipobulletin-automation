@@ -238,7 +238,7 @@ def render_brief(brief: Dict, email: str, secret: str = None, site: str = None) 
     ctx = render.base_context(email, subj, preheader(brief), title(brief), secret, site)
     week_start = brief["date"] - _dt.timedelta(days=6)
     ctx.update({
-        "title": title(brief),
+        "title": title(brief), "weekly": bool(brief.get("weekly")),
         "date_label": (f"{week_start.strftime('%-d %b')} – {brief['date'].strftime('%-d %B %Y')}" if brief.get("weekly")
                        else brief["date"].strftime("%A, %-d %B %Y")),
         "stories_heading": "This week's top stories" if brief.get("weekly") else "Top stories",

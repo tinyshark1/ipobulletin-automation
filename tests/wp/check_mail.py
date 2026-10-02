@@ -456,7 +456,7 @@ def welcome_rows():
 
 
 vers = json.loads(req("/wp-json/ipob-test/v1/versions")[2])
-check(vers.get("mail") == "1.8.0" and vers.get("hubs") == "1.1.3", "rewrite rules flushed once per plugin version (version stored)")
+check(vers.get("mail") == "1.8.1" and vers.get("hubs") == "1.1.3", "rewrite rules flushed once per plugin version (version stored)")
 st = json.loads(req("/wp-json/ipob/v1/mail-status", auth=True)[2])
 check(st.get("instant_welcome") is True and st.get("live") is True, "instant welcome on by default")
 
