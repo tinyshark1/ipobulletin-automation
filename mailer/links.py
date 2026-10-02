@@ -9,6 +9,8 @@ token = first 32 hex chars of HMAC-SHA256(secret, "ipob-mail:" + lower(email)).
 import base64
 import hashlib
 import hmac
+import html as htmllib
+import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from mailer import settings
@@ -78,12 +80,52 @@ def list_unsubscribe_headers(email: str, secret: str = None, site: str = None) -
     return {"List-Unsubscribe": value, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}
 
 
-def with_utm(url: str, campaign: str, source: str = "newsletter", medium: str = "email") -> str:
+def with_utm(url: str, campaign: str, source: str = "newsletter", medium: str = "email", site: str = None) -> str:
     """Adds utm_* to our own links (existing utm_* values are replaced); other hosts are left alone."""
     parts = urlsplit(url)
     host = (parts.hostname or "").removeprefix("www.")
-    if host and host != (urlsplit(settings.SITE_URL).hostname or "").removeprefix("www."):
+    if host and host != (urlsplit(site or settings.SITE_URL).hostname or "").removeprefix("www."):
         return url
     query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if not k.startswith("utm_")]
     query += [("utm_source", source), ("utm_medium", medium), ("utm_campaign", campaign)]
-    return urlunsplit(parts._replace(query=urlencode(query)))
+    return urlunsplit(parts._replace(path=parts.path or ("/" if host else ""), query=urlencode(query)))
+
+
+# GA4 campaign by mail type: clicks from our emails show as Email (utm_medium=email), not Direct.
+CAMPAIGNS = {"brief": "morning_brief", "weekly": "weekly", "welcome": "welcome", "alert": "ipo_alert",
+             "event_alert": "ipo_alert", "winback": "winback"}
+_HREF = re.compile(r'href="([^"]*)"')
+_TEXT_URL = re.compile(r"https?://[^\s<>\"')\]]+")
+
+
+def taggable(url: str, site: str = None) -> bool:
+    """Our own pages only. Never the signed /email/* links (unsubscribe, preferences, keep, click tracking) and
+    never the reader's referral share link (it keeps its own utm_source=referral)."""
+    parts = urlsplit(url)
+    if parts.scheme not in ("http", "https"):
+        return False
+    host = (parts.hostname or "").removeprefix("www.")
+    if host != (urlsplit(site or settings.SITE_URL).hostname or "").removeprefix("www."):
+        return False
+    if parts.path.startswith("/email/") or parts.path.startswith("/wp-content/"):
+        return False
+    return not any(k == "ref" for k, _ in parse_qsl(parts.query, keep_blank_values=True))
+
+
+def tag_html(body: str, campaign: str, site: str = None) -> str:
+    """utm_source=newsletter, utm_medium=email, utm_campaign=<campaign> on every taggable href."""
+    def sub(m):
+        url = htmllib.unescape(m.group(1))
+        if not taggable(url, site):
+            return m.group(0)
+        return 'href="' + htmllib.escape(with_utm(url, campaign, site=site), quote=True) + '"'
+    return _HREF.sub(sub, body)
+
+
+def tag_text(body: str, campaign: str, site: str = None) -> str:
+    """The same for bare URLs in the plain-text part."""
+    def sub(m):
+        url = m.group(0).rstrip(".,;:")
+        tail = m.group(0)[len(url):]
+        return (with_utm(url, campaign, site=site) if taggable(url, site) else url) + tail
+    return _TEXT_URL.sub(sub, body)

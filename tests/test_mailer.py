@@ -121,7 +121,7 @@ def test_light_default_with_dark_mode_and_size():
     assert "background:#ffffff" in html_out and "prefers-color-scheme: dark" in html_out
     assert 'name="color-scheme" content="light dark"' in html_out
     assert len(html_out.encode()) < 100_000
-    assert "utm_source=newsletter" in html_out and "utm_campaign=alert" in html_out
+    assert "utm_source=newsletter" in html_out and "utm_campaign=ipo_alert" in html_out
 
 
 # ---- links -------------------------------------------------------------------------------------------------

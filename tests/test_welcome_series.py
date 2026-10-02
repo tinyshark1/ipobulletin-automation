@@ -34,7 +34,7 @@ def test_content_and_rendering(monkeypatch):
     _, h2, _ = wl.render_welcome(c2, "new@example.com", SECRET, fx.SITE)
     urls = [g["url"].split("?")[0] for g in c2["guides"]]
     assert len(urls) == 3 and len(set(urls)) == 3                    # no explainer twice
-    assert "Hover or tap the ticker" in h2 and "utm_campaign=welcome-day2" in h2 and "Worth a read" in h2
+    assert "Hover or tap the ticker" in h2 and 'utm_campaign=welcome"' in h2 and "Worth a read" in h2
     _, h5, _ = wl.render_welcome(c5, "new@example.com", SECRET, fx.SITE)
     assert "Follow an IPO" in h5 and "/ipo/?status=open" in h5 and "Sunday roundup" in h5
     assert all(len(x.encode()) < 100_000 for x in (h, h2, h5))

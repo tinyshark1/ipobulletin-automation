@@ -139,7 +139,7 @@ def test_weekly_roundup_spreads_days_and_skips_daily_sections():
     assert ">Sunday Roundup</h1>" in html_out and "This week&#39;s top stories" in html_out
     assert "Today on Dalal Street" not in html_out and "GMP snapshot" not in html_out
     assert "25 Sep – 1 October 2026" in html_out and "IPO BULLETIN SUNDAY ROUNDUP" in text_out
-    assert "utm_campaign=weekly-roundup-2026-10-01" in html_out
+    assert "utm_campaign=weekly" in html_out and "weekly-roundup" not in html_out
 
 
 def test_weekly_runner_uses_weekly_audience(monkeypatch, tmp_path):
