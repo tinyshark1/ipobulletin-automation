@@ -1,7 +1,7 @@
 name: Email bounces
 
-# Daily at 06:47 IST (01:17 UTC), before the 07:30 Morning Brief: reads bounce reports from the news@ and alerts@
-# IONOS mailboxes (IMAP, imap.ionos.com:993) and marks bounced subscribers inactive in WordPress (ipob-mail 1.2.1+).
+# Daily at 06:47 IST (01:17 UTC), before the 07:30 Morning Brief: reads bounce reports from the news@
+# IONOS mailbox (IMAP, imap.ionos.com:993) and marks bounced subscribers inactive in WordPress (ipob-mail 1.2.1+).
 # Hard bounces (5.x.x) stop at once; soft bounces (4.x.x) after 3 in 30 days. Processed reports are moved to the
 # "Processed-bounces" folder, never deleted. Logs show counts only. Manual runs are a read-only dry run unless
 # "dry_run" is unticked. Stdlib only (no pip install), so a run takes well under a minute.
@@ -40,8 +40,6 @@ jobs:
           WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
           EMAIL_FROM: ${{ vars.EMAIL_FROM }}
           NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: |
           FLAGS=""

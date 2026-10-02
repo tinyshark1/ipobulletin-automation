@@ -94,7 +94,7 @@ def main(argv=None, now: float = None) -> int:
 
     sender = get_sender()
     if sender is None:
-        return finish("not sent: no mail transport (NEWS_SMTP_PASSWORD, SMTP_USER/SMTP_PASSWORD or BREVO_API_KEY)")
+        return finish("not sent: no mail transport (NEWS_SMTP_PASSWORD or BREVO_API_KEY)")
     tracked = track.enabled()
     messages = []
     for e in plan:
