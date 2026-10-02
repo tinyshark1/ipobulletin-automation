@@ -172,13 +172,14 @@ def run(monkeypatch, capsys, argv, boxes, post=None, subs=None):
     return rc, posted, capsys.readouterr().out
 
 
-def mailboxes():
-    news = FakeIMAP({"1": dsn(SUB_HARD, "5.1.1"), "2": ORDINARY, "3": DELAY})
-    alerts = FakeIMAP({"7": IONOS_TWO, "8": BACKSCATTER,
-                       "9": dsn(SUB_SOFT, "4.2.2", mid="<s2>", date="Mon, 28 Sep 2026 10:00:00 +0000"),
-                       "10": dsn(SUB_SOFT, "4.2.2", mid="<s3>", date="Tue, 29 Sep 2026 10:00:00 +0000")},
-                      move=False, folders=(b'(\\HasChildren) "." "INBOX"', b'(\\HasNoChildren) "." "INBOX.Sent"'))
-    return {"news@ipobulletin.com": news, "alerts@ipobulletin.com": alerts}
+def mailboxes(move=True):
+    """news@ is the only mailbox read (alerts@ is never used, even when its old secrets are still set)."""
+    folders = (b'(\\HasChildren) "." "INBOX"', b'(\\HasNoChildren) "." "INBOX.Sent"') if not move else None
+    kw = {"move": False, "folders": folders} if not move else {}
+    news = FakeIMAP({"1": dsn(SUB_HARD, "5.1.1"), "2": ORDINARY, "3": DELAY, "7": IONOS_TWO, "8": BACKSCATTER,
+                     "9": dsn(SUB_SOFT, "4.2.2", mid="<s2>", date="Mon, 28 Sep 2026 10:00:00 +0000"),
+                     "10": dsn(SUB_SOFT, "4.2.2", mid="<s3>", date="Tue, 29 Sep 2026 10:00:00 +0000")}, **kw)
+    return {"news@ipobulletin.com": news}
 
 
 def test_dry_run_reads_only_and_counts(monkeypatch, capsys):
@@ -201,11 +202,30 @@ def test_apply_posts_hashes_then_moves_processed_reports(monkeypatch, capsys):
     assert rc == 0 and body["dry_run"] is False
     assert {r["hash"] for r in body["bounces"]} == {links.email_hash(a) for a in (SUB_HARD, SUB_SOFT, SUB_FULL)}
     assert all(set(r) == {"hash", "type", "at", "id"} for r in body["bounces"])
-    news, alerts = boxes["news@ipobulletin.com"], boxes["alerts@ipobulletin.com"]
-    assert news.moved == ["1", "3"] and news.created == ['"Processed-bounces"']          # ordinary mail stays
-    assert alerts.copied == ["7", "8", "9", "10"] and alerts.flagged == alerts.copied     # no MOVE: copy + flag, never delete
-    assert alerts.created == ['"INBOX.Processed-bounces"']
+    news = boxes["news@ipobulletin.com"]
+    assert news.moved == ["1", "3", "7", "8", "9", "10"] and news.created == ['"Processed-bounces"']  # ordinary mail stays
     assert "moved 6 processed report(s)" in out
+
+
+def test_server_without_move_copies_and_flags_never_deletes(monkeypatch, capsys):
+    boxes = mailboxes(move=False)
+    rc, _, out = run(monkeypatch, capsys, [], boxes)
+    news = boxes["news@ipobulletin.com"]
+    assert rc == 0 and news.copied == ["1", "3", "7", "8", "9", "10"] and news.flagged == news.copied
+    assert news.created == ['"INBOX.Processed-bounces"']
+
+
+def test_alerts_mailbox_is_never_read(monkeypatch, capsys):
+    boxes = mailboxes()
+    logins = []
+
+    def connect(user, pw):
+        logins.append(user)
+        return boxes[user]
+    env(monkeypatch)
+    pb.main(["--dry-run"], connect_fn=connect, post_fn=lambda *a: {"received": 0}, now=NOW,
+            subs_fn=lambda: (set(), set()))
+    assert logins == ["news@ipobulletin.com"]
 
 
 def test_plugin_missing_means_nothing_moved(monkeypatch, capsys):
@@ -215,8 +235,8 @@ def test_plugin_missing_means_nothing_moved(monkeypatch, capsys):
         raise urllib.error.HTTPError(path, 404, "Not Found", {}, io.BytesIO(b""))
     rc, _, out = run(monkeypatch, capsys, [], boxes, post=refuse)
     assert rc == 0 and "is ipob-mail 1.2.1 active?" in out
-    news, alerts = boxes["news@ipobulletin.com"], boxes["alerts@ipobulletin.com"]
-    assert news.moved == [] and alerts.copied == ["8"]           # only the backscatter (not ours) is filed away
+    news = boxes["news@ipobulletin.com"]
+    assert news.moved == ["8"]                                   # only the backscatter (not ours) is filed away
 
 
 def test_unreachable_mailboxes_fail_the_run_without_leaking(monkeypatch, capsys):

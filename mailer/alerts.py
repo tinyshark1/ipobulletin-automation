@@ -30,7 +30,7 @@ def on_post_published(post_id, title: str, link: str, excerpt: str = "", categor
             return {"mode": mode, "sent": 0}
         sender = get_sender()
         if sender is None:
-            print("[MAIL] no mail transport configured (SMTP_USER/SMTP_PASSWORD or BREVO_API_KEY); sending nothing")
+            print("[MAIL] no mail transport configured (NEWS_SMTP_PASSWORD or BREVO_API_KEY); sending nothing")
             return {"mode": mode, "sent": 0}
         from mailer.subscribers import active_subscribers
         recipients = active_subscribers()

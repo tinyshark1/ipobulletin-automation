@@ -1,11 +1,11 @@
 """
 Sending. Transports:
   * SMTP (IONOS): SMTP_HOST (default smtp.ionos.com), SMTP_PORT (587, STARTTLS; 465 = SSL).
-    Primary login: the From mailbox (EMAIL_FROM, default news@ipobulletin.com) with NEWS_SMTP_PASSWORD.
-    Fallback: SMTP_USER / SMTP_PASSWORD (the older alerts@ mailbox), used when NEWS_SMTP_PASSWORD is missing
-    or its login fails; the From address then switches to that mailbox (IONOS only sends as the login).
+    Login: the From mailbox (EMAIL_FROM, default news@ipobulletin.com) with NEWS_SMTP_PASSWORD. Every email is
+    sent from news@ only; there is no fallback mailbox (owner decision, 2 Oct 2026). If the news@ login fails,
+    nothing is sent and the run reports the failure.
   * Brevo transactional API (free tier 300/day): BREVO_API_KEY.
-MAIL_TRANSPORT = auto (Brevo if BREVO_API_KEY is set, else SMTP if SMTP_USER/SMTP_PASSWORD are set) | smtp | brevo.
+MAIL_TRANSPORT = auto (Brevo if BREVO_API_KEY is set, else SMTP if NEWS_SMTP_PASSWORD is set) | smtp | brevo.
 
 send_all() throttles (1 message per MAIL_THROTTLE_SECONDS, default 2 s) and logs counts only: never an
 address, never a credential, and errors are reported by exception type only (SMTP errors can echo addresses).
@@ -60,13 +60,10 @@ class SmtpSender:
 
     @staticmethod
     def logins() -> list:
-        """[(user, password)] in order of preference: news@ (NEWS_SMTP_PASSWORD), then the alerts@ fallback."""
-        out = []
+        """[(user, password)]: the news@ mailbox (NEWS_SMTP_PASSWORD) only."""
         if os.getenv("NEWS_SMTP_PASSWORD"):
-            out.append((os.getenv("NEWS_SMTP_USER") or settings.FROM_ADDRESS, os.getenv("NEWS_SMTP_PASSWORD")))
-        if os.getenv("SMTP_USER") and os.getenv("SMTP_PASSWORD"):
-            out.append((os.getenv("SMTP_USER"), os.getenv("SMTP_PASSWORD")))
-        return out
+            return [(os.getenv("NEWS_SMTP_USER") or settings.FROM_ADDRESS, os.getenv("NEWS_SMTP_PASSWORD"))]
+        return []
 
     @staticmethod
     def configured() -> bool:
@@ -81,29 +78,22 @@ class SmtpSender:
         return conn
 
     def open(self):
-        if not os.getenv("NEWS_SMTP_PASSWORD"):
-            print("[MAIL] WARNING: NEWS_SMTP_PASSWORD not set; sending from the fallback mailbox")
-        last = None
-        for i, (user, password) in enumerate(self._logins):
-            conn = self._connect()
+        if not self._logins:
+            raise RuntimeError("NEWS_SMTP_PASSWORD not set")
+        user, password = self._logins[0]
+        conn = self._connect()
+        try:
+            conn.login(user, password)
+        except smtplib.SMTPAuthenticationError:
             try:
-                conn.login(user, password)
-            except smtplib.SMTPAuthenticationError as e:
-                last = e
-                try:
-                    conn.quit()
-                except Exception:
-                    pass
-                if i + 1 < len(self._logins):
-                    print("[MAIL] WARNING: SMTP login for the primary sender failed; trying the fallback mailbox")
-                continue
-            self._conn = conn
-            self.from_address = user if "@" in user else settings.FROM_ADDRESS
-            if i:
-                print(f"[MAIL] WARNING: using fallback sender {self.from_address}")
-            print(f"[MAIL] SMTP login OK ({self.host}:{self.port}); sending as {settings.FROM_NAME} <{self.from_address}>")
-            return
-        raise last or RuntimeError("no SMTP credentials")
+                conn.quit()
+            except Exception:
+                pass
+            print("[MAIL] ERROR: SMTP login for news@ failed; nothing sent (check NEWS_SMTP_PASSWORD)")
+            raise
+        self._conn = conn
+        self.from_address = user if "@" in user else settings.FROM_ADDRESS
+        print(f"[MAIL] SMTP login OK ({self.host}:{self.port}); sending as {settings.FROM_NAME} <{self.from_address}>")
 
     def send(self, msg: Message):
         if self._conn is None:

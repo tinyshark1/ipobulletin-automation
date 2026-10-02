@@ -89,9 +89,6 @@ jobs:
           EMAIL_FROM: ${{ vars.EMAIL_FROM }}
           EMAIL_REPLY_TO: ${{ vars.EMAIL_REPLY_TO }}
           NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
-          # Fallback mailbox (alerts@), used if NEWS_SMTP_PASSWORD is missing or its login fails
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           # Hard daily cap, spread over the hourly runs (content/publish_pace.py); skips are logged to
           # data/skipped_posts.jsonl (quality/publish_rules.py)

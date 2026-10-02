@@ -204,6 +204,8 @@ def test_transport_selection(monkeypatch):
     assert send.get_sender() is None
     monkeypatch.setenv("SMTP_USER", "u")
     monkeypatch.setenv("SMTP_PASSWORD", "p")
+    assert send.get_sender() is None                     # the old alerts@ secrets alone send nothing
+    monkeypatch.setenv("NEWS_SMTP_PASSWORD", "n")
     assert send.get_sender().name == "smtp"
     monkeypatch.setenv("SMTP_HOST", "")
     assert send.SmtpSender().host == "smtp.ionos.com"
@@ -220,7 +222,7 @@ def test_brevo_payload_carries_headers_and_text(monkeypatch):
     assert p["textContent"] and p["htmlContent"] and p["sender"]["email"] == "news@ipobulletin.com"
 
 
-# ---- sender: news@ with alerts@ fallback -------------------------------------------------------------------
+# ---- sender: news@ only (no fallback) ----------------------------------------------------------------------
 class FakeSMTP:
     accept = {}
     sent = []
@@ -270,25 +272,17 @@ def test_news_mailbox_is_primary(fake_smtp, monkeypatch, capsys):
     assert "SMTP login OK (smtp.ionos.com:587); sending as IPO Bulletin <news@ipobulletin.com>" in out
 
 
-def test_falls_back_to_alerts_when_news_secret_missing(fake_smtp, monkeypatch, capsys):
-    monkeypatch.setenv("SMTP_USER", "alerts@ipobulletin.com")
+def test_news_only_no_fallback_mailbox(fake_smtp, monkeypatch, capsys):
+    monkeypatch.setenv("SMTP_USER", "alerts@ipobulletin.com")                # old secrets are ignored
     monkeypatch.setenv("SMTP_PASSWORD", "a-secret")
     fake_smtp.accept = {"alerts@ipobulletin.com": "a-secret"}
-    res = send.send_all([_msg()], send.get_sender(), throttle=0)
-    assert res["sent"] == 1 and fake_smtp.sent == ["IPO Bulletin <alerts@ipobulletin.com>"]
-    out = capsys.readouterr().out
-    assert "NEWS_SMTP_PASSWORD not set" in out and "a-secret" not in out
-
-
-def test_falls_back_to_alerts_when_news_login_fails(fake_smtp, monkeypatch, capsys):
+    assert send.get_sender() is None                                        # no news@ password -> nothing sent
     monkeypatch.setenv("NEWS_SMTP_PASSWORD", "wrong")
-    monkeypatch.setenv("SMTP_USER", "alerts@ipobulletin.com")
-    monkeypatch.setenv("SMTP_PASSWORD", "a-secret")
     fake_smtp.accept = {"news@ipobulletin.com": "right", "alerts@ipobulletin.com": "a-secret"}
     res = send.send_all([_msg(), _msg("b@example.com")], send.get_sender(), throttle=0)
-    assert res["sent"] == 2 and set(fake_smtp.sent) == {"IPO Bulletin <alerts@ipobulletin.com>"}
+    assert res["sent"] == 0 and fake_smtp.sent == []
     out = capsys.readouterr().out
-    assert "login for the primary sender failed" in out and "wrong" not in out and "a-secret" not in out
+    assert "login for news@ failed; nothing sent" in out and "wrong" not in out and "a-secret" not in out
 
 
 def test_all_logins_fail_sends_nothing(fake_smtp, monkeypatch, capsys):

@@ -1,5 +1,5 @@
 """
-Bounce processing: reads non-delivery reports from the news@ and alerts@ IONOS mailboxes over IMAP and marks
+Bounce processing: reads non-delivery reports from the news@ IONOS mailbox over IMAP and marks
 bounced subscribers inactive in WordPress (ipob-mail >= 1.2.1, POST /wp-json/ipob/v1/mail-bounces).
 
   * Hard bounce (DSN Status 5.x.x, or "This is a permanent error" in IONOS / Exim reports): inactive at once.
@@ -14,7 +14,7 @@ deleted). With --dry-run the mailboxes are opened read-only, nothing is moved an
     python3 tools/process_bounces.py --dry-run      # counts only
     python3 tools/process_bounces.py                # apply + move processed reports
 
-Env: NEWS_SMTP_PASSWORD (+ optional NEWS_SMTP_USER / EMAIL_FROM), SMTP_USER / SMTP_PASSWORD (alerts@),
+Env: NEWS_SMTP_PASSWORD (+ optional NEWS_SMTP_USER / EMAIL_FROM),
 IMAP_HOST (imap.ionos.com), IMAP_PORT (993), WORDPRESS_URL / WORDPRESS_USERNAME / WORDPRESS_APP_PASSWORD.
 """
 from __future__ import annotations
@@ -44,18 +44,10 @@ _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
 
 
 def mailboxes() -> list:
-    """[(label, user, password)] for the configured mailboxes, without duplicates."""
-    out = []
+    """[(label, user, password)]: the news@ mailbox only (all email is sent from it)."""
     if os.getenv("NEWS_SMTP_PASSWORD"):
-        out.append(("news", os.getenv("NEWS_SMTP_USER") or settings.FROM_ADDRESS, os.getenv("NEWS_SMTP_PASSWORD")))
-    if os.getenv("SMTP_USER") and os.getenv("SMTP_PASSWORD"):
-        out.append(("alerts", os.getenv("SMTP_USER"), os.getenv("SMTP_PASSWORD")))
-    seen, uniq = set(), []
-    for label, user, pw in out:
-        if user.lower() not in seen:
-            seen.add(user.lower())
-            uniq.append((label, user, pw))
-    return uniq
+        return [("news", os.getenv("NEWS_SMTP_USER") or settings.FROM_ADDRESS, os.getenv("NEWS_SMTP_PASSWORD"))]
+    return []
 
 
 def connect(user: str, password: str):
@@ -202,7 +194,7 @@ def main(argv=None, connect_fn=connect, post_fn=wp_post, subs_fn=subscriber_hash
     now = now or _dt.datetime.now(_dt.timezone.utc)
     boxes = mailboxes()
     if not boxes:
-        print("[BOUNCES] no mailbox credentials (NEWS_SMTP_PASSWORD / SMTP_USER + SMTP_PASSWORD); nothing to do")
+        print("[BOUNCES] no mailbox credentials (NEWS_SMTP_PASSWORD); nothing to do")
         return 0
     mode = "DRY RUN (read-only)" if args.dry_run else "apply"
     print(f"[BOUNCES] {mode}: {len(boxes)} mailbox(es), reports from the last {args.days} days")
