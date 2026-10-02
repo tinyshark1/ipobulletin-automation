@@ -100,3 +100,28 @@ def test_workflow_is_manual_dry_run_by_default_and_gemini_only():
     wf = (R.ROOT / ".github" / "workflows" / "image-regen.yml").read_text()
     assert "workflow_dispatch" in wf and "schedule" not in wf and "default: dry-run" in wf
     assert "ubuntu-24.04" in wf and "group: publish" in wf and "POLLINATIONS" not in wf
+
+
+def test_unconfident_posts_keep_a_non_car_scene():
+    hist = history()
+    hist["items"].append({"slug": "srit-india-ipo-allotment", "product_hint": "computer servers", "hint_source": "llm",
+                          "hint_sector": "data_centre", "scene_id": "product"})
+    POSTS.append({"id": 4595, "title": {"rendered": "SRIT India IPO Allotment: 37% GMP Signals Robust Listing Prospects"},
+                  "content": {"rendered": "<p>Allotment out.</p>"}, "featured_media": 4594, "link": "u4"})
+    MEDIA[4594] = "srit-india-ipo-allotment-scene.jpg"
+    try:
+        assert 4595 not in [r["post_id"] for r in R.plan(48, [], fake_get, BASE, hist)]
+        assert 4595 in [r["post_id"] for r in R.plan(48, [4595], fake_get, BASE, hist)]   # unless requested
+    finally:
+        POSTS.pop()
+
+
+def test_requested_posts_are_fetched_with_drafts():
+    seen = []
+
+    def get(url):
+        seen.append(url)
+        return []
+    R.recent_posts(48, get, BASE, [4507])
+    assert "status=publish%2Cdraft" in seen[0] and "include=4507" in seen[0]
+    assert "status=publish&_fields" in seen[1]                           # the 48 h scan stays published-only

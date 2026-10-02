@@ -50,7 +50,7 @@ PRODUCT_MAP: List[Tuple[str, List[str], str]] = [
      "a new smartphone with a blank screen on a clean display table"),
     ("semiconductor", [r"semiconductors?", r"chip ?makers?", r"\bchips?\b", r"wafer", r"\bosat\b", r"fab\b"],
      "a silicon wafer under clean-room lights with technicians in white suits"),
-    ("electronics_mfg", [r"electronics manufactur\w*", r"\bems\b", r"pcb", r"circuit boards?"],
+    ("electronics_mfg", [r"electronics manufactur\w*", r"\bems\b", r"pcb", r"circuit boards?", r"\belectronics\b"],
      "a circuit-board assembly line with robotic pick-and-place arms"),
     ("soft_drinks", [r"soft[- ]drinks?", r"carbonated", r"\bcola\b", r"coca[- ]cola", r"pepsi\w*", r"bottler",
                      r"aerated drinks?", r"beverages?"],
@@ -164,7 +164,7 @@ PRODUCT_MAP: List[Tuple[str, List[str], str]] = [
     ("logistics", [r"logistics", r"freight", r"warehous\w*", r"courier", r"supply chain", r"express delivery",
                    r"cold chain"],
      "a busy warehouse with forklifts and parcels on conveyor belts"),
-    ("ports_shipping", [r"\bports?\b", r"shipping", r"containers?", r"terminals?"],
+    ("ports_shipping", [r"\bports?\b", r"shipping", r"containers?", r"(?:container|cargo|port|lng) terminals?"],
      "a container port with gantry cranes and stacked containers"),
     ("telecom", [r"telecom\w*", r"\b5g\b", r"mobile network", r"telecom towers?", r"mobile towers?", r"broadband",
                  r"optical fib(re|er)"],
@@ -252,6 +252,7 @@ GENERIC_NAME_WORDS = {
 MARKET_ENTITIES = {
     "nifty 50", "sensex", "gift nifty", "bank nifty", "sebi", "rbi", "crude oil", "gold", "indian rupee",
     "fii & dii flows", "asian markets", "stock market today", "primary market debuts", "us markets",
+    "indian indices", "indian markets", "top stocks",
 }
 
 
