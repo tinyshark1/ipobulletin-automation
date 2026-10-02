@@ -1,7 +1,9 @@
 """
 Publisher health: opens / updates / closes the GitHub issue "Publisher stalled" (GitHub emails the owner).
 
-Stalled when the 2 most recent publish runs failed, or the newest post on the site is older than 3 hours.
+Stalled when the 2 most recent publish runs failed, or the newest post on the site is older than max_age_hours():
+with the daily cap (DAILY_POST_CAP, default 10, spread over the day) gaps of several hours are normal, so the
+limit is 3 x the average gap (24 / cap), at least 3 h: 7.2 h at 10 posts/day. Override with PUBLISH_STALE_HOURS.
 Recovered (issue closed) when the latest run succeeded and the newest post is fresh.
 
     python3 tools/publisher_health.py --current success|failure   # end of each publish run (if: always())
@@ -22,7 +24,17 @@ import urllib.request
 
 TITLE = "Publisher stalled"
 WORKFLOW = "publish.yml"
-MAX_AGE_H = 3.0
+MAX_AGE_H = 3.0                 # floor
+
+
+def max_age_hours() -> float:
+    try:
+        if os.getenv("PUBLISH_STALE_HOURS"):
+            return max(1.0, float(os.getenv("PUBLISH_STALE_HOURS")))
+        cap = int(os.getenv("DAILY_POST_CAP") or 10)
+    except ValueError:
+        cap = 10
+    return max(MAX_AGE_H, 3 * 24 / cap) if cap > 0 else 48.0
 FAIL_CONCLUSIONS = {"failure", "timed_out", "startup_failure"}
 
 
@@ -86,12 +98,13 @@ def assess(runs: list, current: str = "", run_url: str = "", post=None) -> dict:
         elif r["conclusion"] == "success":
             break
     latest_ok = bool(seq) and seq[0]["conclusion"] == "success"
-    stale = post is not None and post[2] > MAX_AGE_H
+    limit = max_age_hours()
+    stale = post is not None and post[2] > limit
     reasons = []
     if fails >= 2:
         reasons.append(f"{fails} publish runs in a row failed")
     if stale:
-        reasons.append(f"newest post is {post[2]:.1f} h old (limit {MAX_AGE_H:.0f} h)")
+        reasons.append(f"newest post is {post[2]:.1f} h old (limit {limit:.1f} h at {os.getenv('DAILY_POST_CAP') or 10} posts/day)")
     return {"stalled": bool(reasons), "recovered": latest_ok and not stale, "reasons": reasons,
             "failed_runs": [r for r in seq[:fails] if r.get("url")], "fails": fails}
 

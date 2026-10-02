@@ -61,6 +61,9 @@ def run():
     print("=" * 60)
     print("  IPO BULLETIN AI CONTENT ENGINE - AUTOMATION PIPELINE")
     print("=" * 60)
+    if MAX_POSTS_PER_RUN <= 0:
+        print("[PACE] Nothing to publish this run (daily cap reached or not due yet; content/publish_pace.py).")
+        return
 
     # 0. Synchronize with Cloud
     print("\n[0/5] Synchronizing latest cloud state from GitHub...")
@@ -239,8 +242,15 @@ def run():
     attempts = 0
     consecutive_gen_failures = 0
 
+    import datetime as _dt
+    from content.publish_pace import daily_cap, posts_today
+    from quality import publish_rules as rules
     while published_count < MAX_POSTS_PER_RUN and attempts < max_attempts:
         attempts += 1
+        done_today = posts_today(_dt.datetime.now(rules.IST))
+        if done_today >= daily_cap():
+            print(f"[PACE] Daily cap reached ({done_today}/{daily_cap()} today). Stopping.")
+            break
         if not candidate_queue:
             shortfall = MAX_POSTS_PER_RUN - published_count
             print(f"\n[REPLENISH] Candidate queue empty ({published_count}/{MAX_POSTS_PER_RUN} published). Backfilling {shortfall} topic(s) from autonomous fallback engine...")
@@ -273,6 +283,7 @@ def run():
         if not article_data:
             consecutive_gen_failures += 1
             print("[!] Skipping: AI generation returned empty result.")
+            rules.log_skip(item.get("title", ""), "AI generation returned no article", source_url=item.get("url", ""))
             if consecutive_gen_failures >= 3:
                 print("[WARN] 3 consecutive AI generation failures across all providers. Aborting cycle to avoid retry storm.")
                 break
@@ -283,6 +294,7 @@ def run():
         is_valid, val_msg = validate_article_facts(article_data, dossier, source_item=item)
         if not is_valid:
             print(f"[!] Validation failed for {item.get('title')[:50]}: {val_msg}. Retrying with next topic.")
+            rules.log_skip(item.get("title", ""), f"fact validation failed: {val_msg}", source_url=item.get("url", ""))
             continue
 
         title = article_data.get("title", item.get("title"))
@@ -296,7 +308,18 @@ def run():
         # Pre-publish collision check: Ensure title or entity was not published by a concurrent process
         if is_duplicate(item.get("url", ""), title, entity=entity_name):
             print(f"[BLOCKED COLLISION] Title '{title[:50]}' was already published. Retrying with next topic.")
+            rules.log_skip(title, "duplicate of a post published in the last hours (title / company)", entity_name,
+                           source_url=item.get("url", ""))
             continue
+
+        # Same IPO / company in the last 48 h: only with a new milestone fact (quality/publish_rules.py)
+        ok, why, details = rules.check_same_company(title, content_html, entity_name,
+                                                    rules.recent_site_posts(rules.same_company_hours()))
+        if not ok:
+            rules.log_skip(title, why, entity_name, details, item.get("url", ""))
+            continue
+        if why:
+            print(f"[RULES] Same company covered recently, allowed: {why}")
 
         # 1. Detect stock ticker and inject real-time LTP snapshot card & historical price chart
         detected_sym = detect_ticker(title, item.get("summary", ""))
@@ -385,12 +408,27 @@ def run():
             print(f"[QUALITY] {gate.summary()}")
             if gate.status == "reject":
                 print(f"[QUALITY] Skipping '{title[:60]}' - blocked by quality gate.")
+                rules.log_skip(title, "quality gate: " + "; ".join(gate.blocks or gate.issues), entity_name,
+                               source_url=item.get("url", ""))
                 continue
             if gate.status == "draft":
                 post_status = "draft"
                 print(f"[QUALITY] Saving '{title[:60]}' as DRAFT for human review.")
         except Exception as e_gate:
             print(f"[WARN] Quality gate unavailable ({e_gate}) - publishing with default status")
+
+        # IPO articles need a primary source (NSE / BSE issue page, RHP / DRHP, SEBI); never invented
+        rule = rules.primary_source_rule()
+        if rule != "off":
+            content_html, ok, note = rules.ensure_primary_source(title, content_html, category, item, dossier)
+            if not ok and rule == "skip":
+                rules.log_skip(title, note, entity_name, source_url=item.get("url", ""))
+                continue
+            if not ok:
+                post_status = "draft"
+                print(f"[RULES] {note} - saving as DRAFT")
+            elif note.startswith("added"):
+                print(f"[RULES] {note}")
 
         # B. Media / Featured Graphic (NDTV-style 3D plinth strictly on every third post across the website)
         slug = slugify(title)

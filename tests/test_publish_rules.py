@@ -1,0 +1,87 @@
+"""quality/publish_rules.py: 48-hour same-company rule, primary-source rule, skip log (owner-approved gate)."""
+import json
+
+import pytest
+
+from quality import publish_rules as R
+
+EARLIER = [{"id": 4561, "title": "Shah Investor's Home IPO: Price Band ₹210-222, Opens 3 October",
+            "content": "<p>Price band ₹210 to ₹222. The issue opens on 3 October.</p>"},
+           {"id": 4400, "title": "Nifty ends higher", "content": "<p>Markets rose.</p>"}]
+
+
+@pytest.fixture(autouse=True)
+def tmp_log(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "SKIP_LOG", tmp_path / "skipped_posts.jsonl")
+    R._RECENT.clear()
+    return tmp_path
+
+
+def test_same_company_without_new_fact_is_skipped():
+    ok, why, d = R.check_same_company("Shah Investor's Home IPO: Key Dates and Price Band Explained",
+                                      "<p>The price band is ₹210 to ₹222 and it opens on 3 October.</p>",
+                                      "Shah Investor's Home", EARLIER)
+    assert not ok and "4561" in why and "no new" in why and d["earlier_posts"] == [4561]
+
+
+@pytest.mark.parametrize("body,fact", [
+    ("<p>The GMP is ₹35 today.</p>", "gmp"),
+    ("<p>The issue was subscribed 4.2 times on day 2.</p>", "subscription"),
+    ("<p>Allotment status is out.</p>", "allotment"),
+    ("<p>Shares listed at a premium of 12% on NSE.</p>", "listing"),
+])
+def test_same_company_with_new_fact_is_allowed(body, fact):
+    ok, why, d = R.check_same_company("Shah Investor's Home IPO update", body, "Shah Investor's Home", EARLIER)
+    assert ok and fact in d["new_facts"]
+
+
+def test_other_company_is_not_affected():
+    assert R.check_same_company("Acme Steel IPO opens", "<p>Price band ₹210 to ₹222.</p>", "Acme Steel", EARLIER)[0]
+
+
+def test_primary_source_kept_added_or_missing():
+    html = '<p>See the <a href="https://www.bseindia.com/markets/publicIssues/x.aspx">BSE issue page</a>.</p>'
+    assert R.ensure_primary_source("Acme IPO opens", html)[1:] == (True, "has primary-source link")
+    out, ok, note = R.ensure_primary_source("Acme IPO opens", "<p>Text.</p>",
+                                            item={"url": "https://www.moneycontrol.com/news/acme"},
+                                            dossier={"source_urls": ["https://www.sebi.gov.in/filings/acme-drhp.html"]})
+    assert ok and "SEBI" in note and 'href="https://www.sebi.gov.in/filings/acme-drhp.html"' in out
+    out, ok, note = R.ensure_primary_source("Acme IPO opens", "<p>Text.</p>",
+                                            item={"url": "https://cdn.example.com/docs/ACME_RHP.pdf"})
+    assert ok and "Offer document" in out
+    out, ok, note = R.ensure_primary_source("Acme IPO opens", '<p><a href="https://www.livemint.com/x">Mint</a></p>',
+                                            item={"url": "https://www.livemint.com/x"})
+    assert not ok and "no primary-source link" in note and out.endswith("</p>")
+    assert R.ensure_primary_source("Nifty ends higher", "<p>Text.</p>")[1:] == (True, "not an IPO article")
+
+
+def test_skip_log_has_reason(tmp_path):
+    R.log_skip("Acme IPO opens", "no primary-source link", "Acme", {"earlier_posts": [1]}, "https://x/y")
+    row = json.loads((tmp_path / "skipped_posts.jsonl").read_text().splitlines()[0])
+    assert row["reason"] == "no primary-source link" and row["entity"] == "Acme" and row["details"] == {"earlier_posts": [1]}
+
+
+def test_recent_posts_read_once_per_run():
+    calls = []
+
+    def get(url):
+        calls.append(url)
+        return [{"id": 1, "title": {"rendered": "A &amp; B IPO"}, "content": {"rendered": "<p>x</p>"}, "link": "l"}]
+    assert R.recent_site_posts(48, get)[0]["title"] == "A & B IPO"
+    R.recent_site_posts(48, get)
+    assert len(calls) == 1 and "after=" in calls[0]
+
+
+def test_rule_switch(monkeypatch):
+    monkeypatch.setenv("PRIMARY_SOURCE_RULE", "draft")
+    assert R.primary_source_rule() == "draft"
+    monkeypatch.setenv("PRIMARY_SOURCE_RULE", "nonsense")
+    assert R.primary_source_rule() == "skip"
+
+
+def test_publish_workflow_wires_the_gate():
+    from pathlib import Path
+    pub = (Path(__file__).resolve().parents[1] / ".github/workflows/publish.yml").read_text()
+    assert "DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '10' }}" in pub and 'if [ "$MAX_POSTS_PER_RUN" = "0" ]' in pub
+    src = (Path(__file__).resolve().parents[1] / "run_pipeline.py").read_text()
+    assert "rules.check_same_company(" in src and "rules.ensure_primary_source(" in src and src.count("rules.log_skip(") >= 5

@@ -21,24 +21,26 @@ def db_with(tmp_path, utc_times):
 
 
 # ---- pacing ------------------------------------------------------------------------------------------------
-def test_on_track_keeps_normal_pace(tmp_path, monkeypatch):
-    monkeypatch.delenv("DAILY_POST_TARGET", raising=False)
-    now = _dt.datetime(2026, 10, 1, 12, 7, tzinfo=IST)                   # 12:07 IST -> 12 expected
-    db = db_with(tmp_path, ["2026-10-01 05:00:00"] * 12)
-    assert pace.posts_for_run(now, db)[0] == 2
-    night = _dt.datetime(2026, 10, 1, 2, 7, tzinfo=IST)                 # 2 expected, 12 done -> 1 per run at night
-    assert pace.posts_for_run(night, db)[0] == 1
-
-
-def test_behind_after_outage_catches_up_but_never_more_than_3(tmp_path, monkeypatch):
-    monkeypatch.delenv("DAILY_POST_TARGET", raising=False)
-    now = _dt.datetime(2026, 10, 1, 21, 7, tzinfo=IST)                   # 21 expected, base 1 (after 20:59)
-    db = db_with(tmp_path, ["2026-10-01 10:00:00"] * 17)                 # 17 done -> behind by 4
-    n, why = pace.posts_for_run(now, db)
-    assert n == 3 and "catch-up 3" in why
+def test_cap_is_spread_over_the_day(tmp_path, monkeypatch):
+    monkeypatch.delenv("DAILY_POST_CAP", raising=False)
+    due = [pace.due_by_end_of_hour(_dt.datetime(2026, 10, 1, h, 7, tzinfo=IST), 10) for h in range(24)]
+    assert due[0] >= 1 and due == sorted(due) and due[20] == 10 and max(due) == 10
+    assert due[14] - due[8] >= due[7] - due[1]                          # daytime hours carry more posts
+    now = _dt.datetime(2026, 10, 1, 12, 7, tzinfo=IST)                   # 5 due by 12:59
+    assert pace.posts_for_run(now, db_with(tmp_path, ["2026-10-01 05:00:00"] * 5))[0] == 0
     (tmp_path / "b").mkdir()
-    slightly = db_with(tmp_path / "b", ["2026-10-01 10:00:00"] * 20)
-    assert pace.posts_for_run(now, slightly)[0] == 2                     # behind by 1 -> 1 + 1
+    assert pace.posts_for_run(now, db_with(tmp_path / "b", ["2026-10-01 05:00:00"] * 4))[0] == 1
+
+
+def test_cap_is_hard_and_catch_up_is_limited(tmp_path, monkeypatch):
+    monkeypatch.delenv("DAILY_POST_CAP", raising=False)
+    late = _dt.datetime(2026, 10, 1, 21, 7, tzinfo=IST)
+    n, why = pace.posts_for_run(late, db_with(tmp_path, ["2026-10-01 10:00:00"] * 10))
+    assert n == 0 and "daily cap reached" in why and "cap 10/day" in why
+    (tmp_path / "b").mkdir()
+    assert pace.posts_for_run(late, db_with(tmp_path / "b", ["2026-10-01 10:00:00"] * 2))[0] == 3   # behind: max 3
+    (tmp_path / "c").mkdir()
+    assert pace.posts_for_run(late, db_with(tmp_path / "c", ["2026-10-01 10:00:00"] * 8))[0] == 2   # never past 10
 
 
 def test_counts_only_today_in_ist(tmp_path):
@@ -52,10 +54,12 @@ def test_missing_db_means_normal_pace(tmp_path):
     assert n == 1 and "unavailable" in why
 
 
-def test_target_is_configurable(tmp_path, monkeypatch):
-    monkeypatch.setenv("DAILY_POST_TARGET", "36")
-    now = _dt.datetime(2026, 10, 1, 12, 7, tzinfo=IST)                   # 18 expected
-    assert pace.posts_for_run(now, db_with(tmp_path, ["2026-10-01 05:00:00"] * 15))[0] == 3
+def test_cap_is_configurable(tmp_path, monkeypatch):
+    monkeypatch.setenv("DAILY_POST_CAP", "4")
+    now = _dt.datetime(2026, 10, 1, 23, 7, tzinfo=IST)
+    assert pace.posts_for_run(now, db_with(tmp_path, ["2026-10-01 05:00:00"] * 4))[0] == 0
+    monkeypatch.setenv("DAILY_POST_CAP", "0")
+    assert pace.posts_for_run(now, tmp_path / "none.db")[0] == 0
 
 
 # ---- health ------------------------------------------------------------------------------------------------
@@ -71,9 +75,23 @@ def test_two_failures_in_a_row_is_stalled():
     assert not one["stalled"]
 
 
-def test_stale_site_is_stalled_even_without_failures():
-    a = health.assess(runs("success"), post=(1, "u", 3.4))
-    assert a["stalled"] and "3.4 h old" in a["reasons"][0] and not a["recovered"]
+def test_stale_site_is_stalled_even_without_failures(monkeypatch):
+    monkeypatch.delenv("PUBLISH_STALE_HOURS", raising=False)
+    monkeypatch.delenv("DAILY_POST_CAP", raising=False)
+    a = health.assess(runs("success"), post=(1, "u", 7.5))
+    assert a["stalled"] and "7.5 h old" in a["reasons"][0] and "10 posts/day" in a["reasons"][0] and not a["recovered"]
+
+
+def test_ten_posts_a_day_gaps_are_healthy(monkeypatch):
+    monkeypatch.delenv("PUBLISH_STALE_HOURS", raising=False)
+    monkeypatch.setenv("DAILY_POST_CAP", "10")
+    assert abs(health.max_age_hours() - 7.2) < 1e-9
+    a = health.assess(runs("success"), post=(1, "u", 4.5))             # normal gap at 10/day
+    assert not a["stalled"] and a["recovered"]
+    monkeypatch.setenv("DAILY_POST_CAP", "24")
+    assert health.max_age_hours() == 3.0
+    monkeypatch.setenv("PUBLISH_STALE_HOURS", "5")
+    assert health.max_age_hours() == 5.0
 
 
 def test_current_run_counts_first():
