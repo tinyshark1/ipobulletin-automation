@@ -82,6 +82,17 @@ def test_rule_switch(monkeypatch):
 def test_publish_workflow_wires_the_gate():
     from pathlib import Path
     pub = (Path(__file__).resolve().parents[1] / ".github/workflows/publish.yml").read_text()
-    assert "DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '10' }}" in pub and 'if [ "$MAX_POSTS_PER_RUN" = "0" ]' in pub
+    assert "DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '15' }}" in pub and 'if [ "$MAX_POSTS_PER_RUN" = "0" ]' in pub
+    assert "id: pace" in pub and pub.count("if: steps.pace.outputs.n != '0'") == 5     # no installs without a slot
     src = (Path(__file__).resolve().parents[1] / "run_pipeline.py").read_text()
     assert "rules.check_same_company(" in src and "rules.ensure_primary_source(" in src and src.count("rules.log_skip(") >= 5
+
+
+def test_cap_exempt_needs_a_new_hard_ipo_fact():
+    assert R.looks_like_hard_news({"title": "Acme IPO allotment status out"})
+    assert not R.looks_like_hard_news({"title": "Acme IPO: valuation and peer analysis"})
+    assert not R.looks_like_hard_news({"title": "Nifty ends higher", "summary": "listed stocks rose"})
+    assert R.hard_new_facts("Acme IPO lists", "<p>Shares listed at a premium of 12%.</p>", "Acme", []) == ["listing"]
+    assert R.hard_new_facts("Acme IPO GMP rises", "<p>The GMP is ₹40.</p>", "Acme", []) == []      # GMP is not hard
+    earlier = [{"id": 9, "title": "Acme IPO allotment status out", "content": "<p>Allotment status is out.</p>"}]
+    assert R.hard_new_facts("Acme IPO allotment out", "<p>Allotment status is out.</p>", "Acme", earlier) == []

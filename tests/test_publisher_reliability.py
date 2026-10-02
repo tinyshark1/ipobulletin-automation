@@ -3,6 +3,8 @@ import datetime as _dt
 import pathlib
 import sqlite3
 
+import pytest
+
 from content import publish_pace as pace
 from tools import publisher_health as health
 
@@ -21,26 +23,77 @@ def db_with(tmp_path, utc_times):
 
 
 # ---- pacing ------------------------------------------------------------------------------------------------
-def test_cap_is_spread_over_the_day(tmp_path, monkeypatch):
-    monkeypatch.delenv("DAILY_POST_CAP", raising=False)
-    due = [pace.due_by_end_of_hour(_dt.datetime(2026, 10, 1, h, 7, tzinfo=IST), 10) for h in range(24)]
-    assert due[0] >= 1 and due == sorted(due) and due[20] == 10 and max(due) == 10
-    assert due[14] - due[8] >= due[7] - due[1]                          # daytime hours carry more posts
-    now = _dt.datetime(2026, 10, 1, 12, 7, tzinfo=IST)                   # 5 due by 12:59
-    assert pace.posts_for_run(now, db_with(tmp_path, ["2026-10-01 05:00:00"] * 5))[0] == 0
-    (tmp_path / "b").mkdir()
-    assert pace.posts_for_run(now, db_with(tmp_path / "b", ["2026-10-01 05:00:00"] * 4))[0] == 1
+def at(h, m=7, day=2):
+    return _dt.datetime(2026, 10, day, h, m, tzinfo=IST)
 
 
-def test_cap_is_hard_and_catch_up_is_limited(tmp_path, monkeypatch):
-    monkeypatch.delenv("DAILY_POST_CAP", raising=False)
-    late = _dt.datetime(2026, 10, 1, 21, 7, tzinfo=IST)
-    n, why = pace.posts_for_run(late, db_with(tmp_path, ["2026-10-01 10:00:00"] * 10))
-    assert n == 0 and "daily cap reached" in why and "cap 10/day" in why
-    (tmp_path / "b").mkdir()
-    assert pace.posts_for_run(late, db_with(tmp_path / "b", ["2026-10-01 10:00:00"] * 2))[0] == 3   # behind: max 3
-    (tmp_path / "c").mkdir()
-    assert pace.posts_for_run(late, db_with(tmp_path / "c", ["2026-10-01 10:00:00"] * 8))[0] == 2   # never past 10
+def utc(dt):
+    return dt.astimezone(_dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+
+
+@pytest.fixture(autouse=True)
+def pace_env(monkeypatch, tmp_path):
+    for k in ("DAILY_POST_CAP", "CAP_EXEMPT_PER_DAY", "MIN_GAP_MINUTES", "PUBLISH_START_HOUR", "PUBLISH_END_HOUR",
+              "PUBLISH_STALE_HOURS"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(pace, "PUBLISH_LOG", tmp_path / "publish_log.jsonl")
+
+
+def test_only_inside_the_ist_window(tmp_path):
+    db = db_with(tmp_path, [])
+    assert pace.posts_for_run(at(6, 59), db)[0] == 0 and "outside the publishing window 07:00-23:00" in pace.posts_for_run(at(6, 59), db)[1]
+    assert pace.posts_for_run(at(7, 7), db)[0] == 1
+    assert pace.posts_for_run(at(22, 59), db)[0] == 1
+    assert pace.posts_for_run(at(23, 7), db)[0] == 0
+
+
+def test_about_an_hour_between_posts_one_per_run(tmp_path):
+    db = db_with(tmp_path, [utc(at(9, 7))])
+    n, why = pace.posts_for_run(at(9, 50), db)
+    assert n == 0 and "min gap 55" in why
+    assert pace.posts_for_run(at(10, 7), db)[0] == 1                      # the next hourly run (~60 min)
+    assert pace.posts_for_run(at(10, 2), db)[0] == 1                      # a slightly early run (55 min) too
+
+
+def test_fifteen_slots_spread_over_the_day_never_by_noon(tmp_path):
+    """Simulate the hourly runs at :07 from midnight: posts only 07:07-22:07, one per run, 15 in total."""
+    db = db_with(tmp_path, [])
+    times = []
+    for h in range(24):
+        now = at(h)
+        if pace.slot(now, db)[0] == "regular":
+            con = sqlite3.connect(str(db))
+            con.execute("INSERT INTO published_articles (published_at) VALUES (?)", (utc(now),))
+            con.commit()
+            con.close()
+            times.append(h)
+    assert len(times) == 15 and times[0] == 7 and times[-1] == 21
+    assert pace.slot(at(22), db)[0] == "cap-exempt"                       # after the cap: breaking news only
+    assert sum(1 for h in times if h < 12) == 5                           # not used up by noon
+
+
+def test_cap_is_per_ist_calendar_day_not_utc(tmp_path):
+    # 15 posts on 2 Oct IST, the last at 22:07 IST (16:37 UTC); IST midnight resets, UTC midnight (05:30 IST) does not
+    db = db_with(tmp_path, [utc(at(8))] * 14 + [utc(at(22))])
+    assert pace.posts_today(at(22, 59), db) == 15
+    assert pace.posts_today(at(7, 7, day=3), db) == 0
+    assert pace.posts_for_run(at(7, 7, day=3), db)[0] == 1
+
+
+def test_cap_then_two_cap_exempt_slots(tmp_path):
+    db = db_with(tmp_path, [utc(at(8))] * 15)
+    mode, why = pace.slot(at(15), db)
+    assert mode == "cap-exempt" and "daily cap 15 reached; breaking news only (0/2" in why
+    pace.log_published("Acme IPO allotment out", 1, "cap-exempt", "new hard fact: allotment", now=at(15))
+    pace.log_published("Beta IPO lists at 12% premium", 2, "cap-exempt", "new hard fact: listing", now=at(17))
+    pace.log_published("Gamma IPO preview", 3, "regular", now=at(17))
+    assert pace.exempt_today(at(18)) == 2 and pace.exempt_today(at(8, day=3)) == 0
+    con = sqlite3.connect(str(db))
+    con.executemany("INSERT INTO published_articles (published_at) VALUES (?)", [(utc(at(15)),), (utc(at(17)),)])
+    con.commit()
+    con.close()
+    mode, why = pace.slot(at(19), db)
+    assert mode == "" and "daily cap 15 + 2 cap-exempt reached" in why
 
 
 def test_counts_only_today_in_ist(tmp_path):
@@ -56,10 +109,9 @@ def test_missing_db_means_normal_pace(tmp_path):
 
 def test_cap_is_configurable(tmp_path, monkeypatch):
     monkeypatch.setenv("DAILY_POST_CAP", "4")
-    now = _dt.datetime(2026, 10, 1, 23, 7, tzinfo=IST)
-    assert pace.posts_for_run(now, db_with(tmp_path, ["2026-10-01 05:00:00"] * 4))[0] == 0
-    monkeypatch.setenv("DAILY_POST_CAP", "0")
-    assert pace.posts_for_run(now, tmp_path / "none.db")[0] == 0
+    monkeypatch.setenv("CAP_EXEMPT_PER_DAY", "0")
+    n, why = pace.posts_for_run(at(20), db_with(tmp_path, [utc(at(8))] * 4))
+    assert n == 0, why
 
 
 # ---- health ------------------------------------------------------------------------------------------------
@@ -75,23 +127,19 @@ def test_two_failures_in_a_row_is_stalled():
     assert not one["stalled"]
 
 
-def test_stale_site_is_stalled_even_without_failures(monkeypatch):
-    monkeypatch.delenv("PUBLISH_STALE_HOURS", raising=False)
-    monkeypatch.delenv("DAILY_POST_CAP", raising=False)
-    a = health.assess(runs("success"), post=(1, "u", 7.5))
-    assert a["stalled"] and "7.5 h old" in a["reasons"][0] and "10 posts/day" in a["reasons"][0] and not a["recovered"]
+def test_gap_over_three_hours_inside_the_window_is_stalled():
+    a = health.assess(runs("success"), post=(1, "u", 3.4), now=at(15))
+    assert a["stalled"] and "no post for 3.4 h inside 07:00-23:00 IST" in a["reasons"][0] and not a["recovered"]
 
 
-def test_ten_posts_a_day_gaps_are_healthy(monkeypatch):
-    monkeypatch.delenv("PUBLISH_STALE_HOURS", raising=False)
-    monkeypatch.setenv("DAILY_POST_CAP", "10")
-    assert abs(health.max_age_hours() - 7.2) < 1e-9
-    a = health.assess(runs("success"), post=(1, "u", 4.5))             # normal gap at 10/day
-    assert not a["stalled"] and a["recovered"]
-    monkeypatch.setenv("DAILY_POST_CAP", "24")
-    assert health.max_age_hours() == 3.0
-    monkeypatch.setenv("PUBLISH_STALE_HOURS", "5")
-    assert health.max_age_hours() == 5.0
+def test_night_gap_and_up_to_17_a_day_are_healthy():
+    assert not health.assess(runs("success"), post=(1, "u", 2.9), now=at(15))["stalled"]
+    assert not health.assess(runs("success"), post=(1, "u", 9.0), now=at(5))["stalled"]        # night: not counted
+    assert not health.assess(runs("success"), post=(1, "u", 9.5), now=at(8, 30))["stalled"]   # only 1.5 h of window
+    assert health.assess(runs("success"), post=(1, "u", 9.5), now=at(10, 30))["stalled"]
+    assert not health.assess(runs("success"), post=(1, "u", 0.5), now=at(15), today=17)["stalled"]
+    a = health.assess(runs("success"), post=(1, "u", 0.5), now=at(15), today=18)
+    assert a["stalled"] and "18 posts today (IST), more than the 17 allowed" in a["reasons"][0]
 
 
 def test_current_run_counts_first():
@@ -129,22 +177,22 @@ class FakeGH:
 def test_opens_once_then_updates_never_duplicates(monkeypatch, capsys):
     gh = FakeGH(runs("failure", "failure"))
     post = lambda site: (4525, "https://ipobulletin.com/p", 4.0)
-    assert health.main([], gh=gh, post_fn=post) == 0
+    assert health.main([], gh=gh, post_fn=post, count_fn=lambda s: None) == 0
     assert [c[0] for c in gh.calls] == ["create"] and "actions/runs/0" in gh.calls[0][1]
-    health.main([], gh=gh, post_fn=post)
+    health.main([], gh=gh, post_fn=post, count_fn=lambda s: None)
     assert [c[0] for c in gh.calls] == ["create", "update"]
 
 
 def test_closes_on_recovery(monkeypatch):
     monkeypatch.setenv("GITHUB_RUN_NUMBER", "999")
     gh = FakeGH(runs("failure", "failure"), issue={"number": 7})
-    health.main(["--current", "success"], gh=gh, post_fn=lambda s: (1, "u", 0.1))
+    health.main(["--current", "success"], gh=gh, post_fn=lambda s: (1, "u", 0.1), count_fn=lambda s: None)
     assert gh.calls == [("comment", 7), ("close", 7)]
 
 
 def test_nothing_to_do_when_healthy_and_no_issue():
     gh = FakeGH(runs("success", "failure"))
-    health.main([], gh=gh, post_fn=lambda s: (1, "u", 0.5))
+    health.main([], gh=gh, post_fn=lambda s: (1, "u", 0.5), count_fn=lambda s: None)
     assert gh.calls == []
 
 
@@ -152,7 +200,7 @@ def test_errors_never_fail_the_job():
     class Broken(FakeGH):
         def runs(self, n=5):
             raise RuntimeError("api down")
-    assert health.main([], gh=Broken([]), post_fn=lambda s: None) == 0
+    assert health.main([], gh=Broken([]), post_fn=lambda s: None, count_fn=lambda s: None) == 0
 
 
 # ---- workflows ---------------------------------------------------------------------------------------------
