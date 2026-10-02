@@ -1,9 +1,9 @@
 """
 Publisher health: opens / updates / closes the GitHub issue "Publisher stalled" (GitHub emails the owner).
 
-Stalled when the 2 most recent publish runs failed, or the newest post on the site is older than max_age_hours():
-with the daily cap (DAILY_POST_CAP, default 10, spread over the day) gaps of several hours are normal, so the
-limit is 3 x the average gap (24 / cap), at least 3 h: 7.2 h at 10 posts/day. Override with PUBLISH_STALE_HOURS.
+Unhealthy when the 2 most recent publish runs failed, when no post went out for more than 3 h inside the
+publishing window (07:00-23:00 IST; the night gap is normal; PUBLISH_STALE_HOURS overrides the 3 h), or when
+more than DAILY_POST_CAP + CAP_EXEMPT_PER_DAY (15 + 2 = 17) posts went out in one IST day.
 Recovered (issue closed) when the latest run succeeded and the newest post is fresh.
 
     python3 tools/publisher_health.py --current success|failure   # end of each publish run (if: always())
@@ -24,17 +24,34 @@ import urllib.request
 
 TITLE = "Publisher stalled"
 WORKFLOW = "publish.yml"
-MAX_AGE_H = 3.0                 # floor
+MAX_AGE_H = 3.0                 # max gap between posts inside the publishing window
+IST = _dt.timezone(_dt.timedelta(hours=5, minutes=30))
+WINDOW = (7, 23)                # IST hours, same as content/publish_pace.py
 
 
 def max_age_hours() -> float:
     try:
-        if os.getenv("PUBLISH_STALE_HOURS"):
-            return max(1.0, float(os.getenv("PUBLISH_STALE_HOURS")))
-        cap = int(os.getenv("DAILY_POST_CAP") or 10)
+        return max(1.0, float(os.getenv("PUBLISH_STALE_HOURS") or MAX_AGE_H))
     except ValueError:
-        cap = 10
-    return max(MAX_AGE_H, 3 * 24 / cap) if cap > 0 else 48.0
+        return MAX_AGE_H
+
+
+def max_per_day() -> int:
+    try:
+        return int(os.getenv("DAILY_POST_CAP") or 15) + int(os.getenv("CAP_EXEMPT_PER_DAY") or 2)
+    except ValueError:
+        return 17
+
+
+def window_age_hours(age_h: float, now: _dt.datetime = None) -> float:
+    """Hours without a post that count: only time inside today's 07:00-23:00 IST window."""
+    now = (now or _dt.datetime.now(IST)).astimezone(IST)
+    if not WINDOW[0] <= now.hour < WINDOW[1]:
+        return 0.0
+    since_open = (now - now.replace(hour=WINDOW[0], minute=0, second=0, microsecond=0)).total_seconds() / 3600
+    return min(age_h, since_open)
+
+
 FAIL_CONCLUSIONS = {"failure", "timed_out", "startup_failure"}
 
 
@@ -76,6 +93,19 @@ class GitHub:
         return _req("PATCH", f"{self.base}/issues/{num}", self.token, {"state": "closed", "state_reason": "completed"})
 
 
+def posts_today(site: str, now: _dt.datetime = None):
+    """Posts published since IST midnight (up to 100), or None when the site can't be read."""
+    now = (now or _dt.datetime.now(IST)).astimezone(IST)
+    after = now.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(_dt.timezone.utc)
+    try:
+        d = _req("GET", f"{site.rstrip('/')}/wp-json/wp/v2/posts?per_page=100&_fields=id"
+                        f"&after={after.strftime('%Y-%m-%dT%H:%M:%S')}")
+        return len(d)
+    except Exception as e:
+        print(f"[HEALTH] posts today unavailable ({type(e).__name__})")
+        return None
+
+
 def newest_post(site: str):
     """(post id, link, age in hours) of the newest published post, or None when the site can't be read."""
     try:
@@ -88,7 +118,8 @@ def newest_post(site: str):
         return None
 
 
-def assess(runs: list, current: str = "", run_url: str = "", post=None) -> dict:
+def assess(runs: list, current: str = "", run_url: str = "", post=None, now: _dt.datetime = None,
+           today: int = None) -> dict:
     """runs: newest first (completed runs, not including the current one)."""
     seq = ([{"conclusion": current, "url": run_url}] if current else []) + list(runs)
     fails = 0
@@ -99,13 +130,18 @@ def assess(runs: list, current: str = "", run_url: str = "", post=None) -> dict:
             break
     latest_ok = bool(seq) and seq[0]["conclusion"] == "success"
     limit = max_age_hours()
-    stale = post is not None and post[2] > limit
+    gap = window_age_hours(post[2], now) if post is not None else 0.0
+    stale = gap > limit
+    too_many = today is not None and today > max_per_day()
     reasons = []
     if fails >= 2:
         reasons.append(f"{fails} publish runs in a row failed")
     if stale:
-        reasons.append(f"newest post is {post[2]:.1f} h old (limit {limit:.1f} h at {os.getenv('DAILY_POST_CAP') or 10} posts/day)")
-    return {"stalled": bool(reasons), "recovered": latest_ok and not stale, "reasons": reasons,
+        reasons.append(f"no post for {gap:.1f} h inside 07:00-23:00 IST (limit {limit:.0f} h); newest post is "
+                       f"{post[2]:.1f} h old")
+    if too_many:
+        reasons.append(f"{today} posts today (IST), more than the {max_per_day()} allowed")
+    return {"stalled": bool(reasons), "recovered": latest_ok and not stale and not too_many, "reasons": reasons,
             "failed_runs": [r for r in seq[:fails] if r.get("url")], "fails": fails}
 
 
@@ -122,7 +158,7 @@ def body(a: dict, post) -> str:
     return "\n".join(lines)
 
 
-def main(argv=None, gh=None, post_fn=newest_post) -> int:
+def main(argv=None, gh=None, post_fn=newest_post, count_fn=posts_today) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--current", choices=["success", "failure", ""], default="",
                     help="status of the publish run calling this (end-of-run step)")
@@ -138,8 +174,9 @@ def main(argv=None, gh=None, post_fn=newest_post) -> int:
         if args.current:                               # the calling run is not completed yet: drop it if listed
             cur = os.getenv("GITHUB_RUN_NUMBER", "")
             runs = [r for r in runs if str(r.get("number")) != cur]
-        post = post_fn(os.getenv("WORDPRESS_URL") or "https://ipobulletin.com")
-        a = assess(runs, args.current, os.getenv("RUN_URL", ""), post)
+        site = os.getenv("WORDPRESS_URL") or "https://ipobulletin.com"
+        post = post_fn(site)
+        a = assess(runs, args.current, os.getenv("RUN_URL", ""), post, today=count_fn(site))
         issue = gh.open_issue()
         if a["stalled"]:
             text = body(a, post)

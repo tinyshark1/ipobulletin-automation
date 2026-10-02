@@ -242,14 +242,14 @@ def run():
     attempts = 0
     consecutive_gen_failures = 0
 
-    import datetime as _dt
-    from content.publish_pace import daily_cap, posts_today
+    from content import publish_pace as pace
     from quality import publish_rules as rules
+    pace_mode = ""
     while published_count < MAX_POSTS_PER_RUN and attempts < max_attempts:
         attempts += 1
-        done_today = posts_today(_dt.datetime.now(rules.IST))
-        if done_today >= daily_cap():
-            print(f"[PACE] Daily cap reached ({done_today}/{daily_cap()} today). Stopping.")
+        pace_mode, pace_why = pace.slot()
+        if not pace_mode:
+            print(f"[PACE] {pace_why}. Stopping.")
             break
         if not candidate_queue:
             shortfall = MAX_POSTS_PER_RUN - published_count
@@ -273,6 +273,9 @@ def run():
                 break
 
         item = candidate_queue.pop(0)
+        if pace_mode == "cap-exempt" and not rules.looks_like_hard_news(item):
+            print(f"[PACE] Daily cap reached: '{(item.get('title') or '')[:60]}' is not breaking IPO news; not generated.")
+            continue
         curr_story_num = published_count + 1
         print(f"\n--- Processing Story {curr_story_num}/{MAX_POSTS_PER_RUN} (Attempt {attempts}/{max_attempts}) ---")
         print(f"Source: {item.get('source')} | Title: {item.get('title')[:60]}...")
@@ -320,6 +323,16 @@ def run():
             continue
         if why:
             print(f"[RULES] Same company covered recently, allowed: {why}")
+        exempt_reason = ""
+        if pace_mode == "cap-exempt":
+            hard = rules.hard_new_facts(title, content_html, entity_name,
+                                        rules.recent_site_posts(rules.same_company_hours()), category)
+            if not hard:
+                rules.log_skip(title, "daily cap reached and no new hard IPO fact (allotment / listing / final "
+                               "subscription / price band) for a cap-exempt post", entity_name,
+                               source_url=item.get("url", ""))
+                continue
+            exempt_reason = "new hard fact: " + ", ".join(hard)
 
         # 1. Detect stock ticker and inject real-time LTP snapshot card & historical price chart
         detected_sym = detect_ticker(title, item.get("summary", ""))
@@ -468,6 +481,9 @@ def run():
             wp_link = post_result.get("link")
             print(f"[OK] SUCCESSFULLY PUBLISHED! WP ID: {wp_id} | Link: {wp_link}")
             record_published(item.get("url", ""), title, wp_id, category, entity=entity_name)
+            pace.log_published(title, wp_id, pace_mode or "regular", exempt_reason)
+            if pace_mode == "cap-exempt":
+                print(f"[PACE] Published as cap-exempt ({exempt_reason})")
             # Hub pages (ipob-hubs plugin): tag the post with its IPO / stock / index terms.
             if os.getenv("HUB_TERMS", "on").lower() not in ("off", "0", "false", "no"):
                 try:

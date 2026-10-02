@@ -10,7 +10,11 @@ priority 1). Every skip is logged to data/skipped_posts.jsonl with the reason.
    otherwise the article is skipped (PRIMARY_SOURCE_RULE=skip, default) or saved as a draft (=draft).
    Links are never invented.
 
-The daily cap (DAILY_POST_CAP) lives in content/publish_pace.py.
+3. Cap-exempt breaking news (only once the daily cap is reached; content/publish_pace.py): an IPO article whose
+   new facts include a hard fact (HARD_FACTS: allotment out, listing result, final subscription figures, price
+   band announced) may use one of the CAP_EXEMPT_PER_DAY extra slots.
+
+The daily cap, window and spacing (DAILY_POST_CAP, 07:00-23:00 IST) live in content/publish_pace.py.
 """
 from __future__ import annotations
 
@@ -166,3 +170,24 @@ def ensure_primary_source(title: str, content_html: str, category: str = "", ite
 def primary_source_rule() -> str:
     v = (os.getenv("PRIMARY_SOURCE_RULE") or "skip").lower()
     return v if v in ("skip", "draft", "off") else "skip"
+
+
+# ---- 3. cap-exempt breaking news ----------------------------------------------------------------------------
+HARD_FACTS = ("allotment", "listing", "subscription", "price_band")
+HARD_NEWS_WORDS = re.compile(r"\b(allot\w*|list(?:s|ed|ing)|debut\w*|subscri\w*|price band)\b", re.I)
+
+
+def looks_like_hard_news(item: Dict) -> bool:
+    """Cheap pre-check before generating anything: an IPO story whose headline / summary names a hard fact."""
+    text = f"{item.get('title') or ''} {item.get('summary') or ''}"
+    return is_ipo_article(text) and bool(HARD_NEWS_WORDS.search(text))
+
+
+def hard_new_facts(title: str, content_html: str, entity: str, recent: Iterable[Dict], category: str = "") -> List[str]:
+    """Hard-fact categories in the article that the last 48 h of coverage on the same company did not have."""
+    if not is_ipo_article(title, category):
+        return []
+    earlier = same_company_posts(entity, title, recent)
+    seen = fs.merge(*(fs.facts(p.get("title", "") + " " + p.get("content", "")) for p in earlier))
+    new = fs.new_facts(fs.facts(title + " " + content_html), seen)
+    return sorted(c for c in new if c in HARD_FACTS)
