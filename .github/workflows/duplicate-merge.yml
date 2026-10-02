@@ -1,0 +1,47 @@
+name: Duplicate-post merge (owner approved list)
+
+# Manual only. Applies data/duplicate_merges.json via ipob-hubs 1.2.1: each duplicate becomes a DRAFT (never
+# deleted) and its old URL 301-redirects to the kept post (tools/merge_duplicates.py). Default: dry run.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run (validate only) or execute (apply the approved list)"
+        type: choice
+        options: [dry-run, execute]
+        default: dry-run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Merge duplicates
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          pip install python-dotenv requests >/dev/null
+          FLAGS="--report merge_report.md"
+          if [ "$MODE" = "execute" ]; then FLAGS="$FLAGS --execute"; fi
+          python tools/merge_duplicates.py $FLAGS
+          cat merge_report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the merge log
+        if: always()
+        run: |
+          git config --global user.name 'IPO Bulletin Bot'
+          git config --global user.email 'bot@ipobulletin.com'
+          git add data/duplicate_merge_log.jsonl || true
+          git commit -m 'chore: duplicate-merge log [skip ci]' || echo 'Nothing to commit'
+          git pull --rebase origin main || true
+          git push origin main || echo 'Push skipped'

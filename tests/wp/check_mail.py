@@ -456,7 +456,7 @@ def welcome_rows():
 
 
 vers = json.loads(req("/wp-json/ipob-test/v1/versions")[2])
-check(vers.get("mail") == "1.8.1" and vers.get("hubs") == "1.2.0", "rewrite rules flushed once per plugin version (version stored)")
+check(vers.get("mail") == "1.8.1" and vers.get("hubs") == "1.2.1", "rewrite rules flushed once per plugin version (version stored)")
 st = json.loads(req("/wp-json/ipob/v1/mail-status", auth=True)[2])
 check(st.get("instant_welcome") is True and st.get("live") is True, "instant welcome on by default")
 
@@ -494,6 +494,47 @@ req("/wp-json/ipob/v1/mail-settings", data=json.dumps({"live": False}).encode(),
 theme_subscribe("while.off@example.com")
 check(last_mail().get("n") == n, "no instant welcome while DIGEST_LIVE is off")
 req("/wp-json/ipob/v1/mail-settings", data=json.dumps({"live": True}).encode(), auth=True, method="POST", ctype="application/json")
+
+# ---- ipob-hubs 1.2.1: duplicate-post merges (draft + 301, never delete) ---------------------------------------
+def new_post(title):
+    s, _, b = req("/wp-json/wp/v2/posts", data=json.dumps({"title": title, "content": "x", "status": "publish"}).encode(),
+                  auth=True, method="POST", ctype="application/json")
+    return json.loads(b)
+
+
+def merges(body, auth=True):
+    return req("/wp-json/ipob/v1/post-merges", data=json.dumps(body).encode(), auth=auth, method="POST",
+               ctype="application/json")
+
+
+keep, dup = new_post("Runwal Enterprises IPO: Price Band and Anchor Book"), new_post("Runwal Enterprises IPO: Valuation")
+check(merges({"merges": [{"keep": keep["id"], "from": [dup["id"]]}], "dry_run": True}, auth=False)[0] == 401
+      and merges({"merges": [], "dry_run": True}, auth=READER_AUTH)[0] == 403, "post-merges needs an editor's application password")
+s, _, b = merges({"merges": [{"keep": keep["id"], "from": [dup["id"]]}], "dry_run": True})
+g = json.loads(b)["groups"][0]
+_, _, pb = req(f"/wp-json/wp/v2/posts/{dup['id']}?context=edit", auth=True)
+check(s == 200 and [m["id"] for m in g["merged"]] == [dup["id"]] and json.loads(pb)["status"] == "publish",
+      "merge dry run reports the change and changes nothing")
+s, _, b = merges({"merges": [{"keep": keep["id"], "from": [dup["id"]]}], "dry_run": False})
+_, _, pb = req(f"/wp-json/wp/v2/posts/{dup['id']}?context=edit", auth=True)
+check(s == 200 and json.loads(pb)["status"] == "draft", "merged duplicate is a draft (not deleted)")
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+try:
+    urllib.request.build_opener(_NoRedirect).open(dup["link"], timeout=30)
+    code, loc = 200, ""
+except urllib.error.HTTPError as e:
+    code, loc = e.code, e.headers.get("Location", "")
+check(code == 301 and loc.rstrip("/") == keep["link"].rstrip("/"), "old URL of the merged post 301s to the kept post")
+s, _, b = merges({"merges": [{"keep": keep["id"], "from": [dup["id"]]}], "dry_run": False})
+check(json.loads(b)["groups"][0]["skipped"][0]["reason"] == "already merged", "merging again is a no-op")
+s, _, b = merges({"merges": [{"keep": dup["id"], "from": [keep["id"]]}], "dry_run": True})
+check("error" in json.loads(b)["groups"][0], "a draft cannot be the kept post")
 
 print(f"\n{len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)
