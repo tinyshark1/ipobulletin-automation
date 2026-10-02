@@ -71,7 +71,8 @@ def test_sector_cases(headline, company, sector, word):
 
 
 def test_body_is_used_when_headline_has_no_product_words():
-    body = "<p>The company makes smart rings. Its smart ring tracks sleep; the ring sells in 40 countries.</p>"
+    body = ("<p>The company makes smart rings. Its smart ring tracks sleep; the ring sells in 40 countries. "
+            "A new smart ring launches next year.</p>")
     h = _hint("Acme Health IPO: Price Band, GMP and Key Dates", "Acme Health", body=body)
     assert h["sector"] == "smart_ring"
 
@@ -125,10 +126,11 @@ def test_llm_used_once_when_no_keyword_and_spend_recorded():
 
     def caller(prompt):
         calls.append(prompt)
-        return "Cremica sauces and bakery goods on a food factory line", 120, 14
+        return "Cremica biscuits and snacks moving along a food packaging line", 120, 14
     h = _hint("Cremica IPO: ₹2,000 Cr Valuation, Expansion Plans & Key Growth Drivers", "Cremica", caller=caller)
     assert len(calls) == 1 and "Cremica IPO" in calls[0]
-    assert h == {"phrase": "sauces and bakery goods on a food factory line", "source": "llm", "sector": None}
+    assert h == {"phrase": "biscuits and snacks moving along a food packaging line", "source": "llm",
+                 "sector": "packaged_food", "confidence": "medium"}
     spend = json.loads(TG.TEXT_SPEND_FILE.read_text())
     assert sum(spend["calls"].values()) == 1
 
@@ -141,7 +143,13 @@ def test_llm_output_with_brand_is_rejected():
 def test_budget_exhausted_skips_llm_without_a_call():
     TG.TEXT_SPEND_FILE.write_text(json.dumps({"spend_usd": {TG._month_key(): 15.0}, "calls": {}, "tokens": {}}))
     h = _hint("Cremica IPO: Price Band and Dates", "Cremica", caller=no_llm)
-    assert h == {"phrase": None, "source": "none", "sector": None}
+    assert h == {"phrase": None, "source": "none", "sector": None, "confidence": "none"}
+
+
+def test_llm_phrase_without_a_known_sector_is_not_used():
+    """Relevance gate: a guess that names no known sector becomes a neutral finance scene."""
+    h = _hint("Cremica IPO: Price Band and Dates", "Cremica", caller=lambda p: ("workers in a bright modern factory hall", 50, 8))
+    assert h["phrase"] is None and h["confidence"] == "none"
 
 
 def test_llm_can_be_switched_off(monkeypatch):
@@ -174,7 +182,7 @@ def test_scene_prompt_features_product_and_history_logs_hint(tmp_path):
     assert "no words" in p and "logos" in p                        # guardrails kept
     item = json.loads(S.HISTORY_FILE.read_text())["items"][-1]
     assert item["product_hint"] == r["product_hint"]["phrase"] and item["hint_source"] == "keyword"
-    assert item["dhash"] and item["scene_id"] == "product"
+    assert item["dhash"] and item["scene_id"].startswith("product:")
     jpeg = Path(r["path"]).read_bytes()
     assert b"trainedAlgorithmicMedia" in jpeg and b"Team IPO Bulletin" in jpeg      # XMP kept
     assert r["caption"].startswith("AI-generated illustration")
@@ -183,7 +191,7 @@ def test_scene_prompt_features_product_and_history_logs_hint(tmp_path):
 def test_market_story_gets_no_hint_and_no_llm_call(tmp_path):
     r = S.generate_scene_image("Why Nifty 50 Is Falling: September Sell-Off", slug="nifty", out_dir=tmp_path,
                                generator=fake_image, company_name="Nifty 50", hint_llm_caller=no_llm)
-    assert r and r["product_hint"]["source"] == "none" and r["combo"]["scene_id"] != "product"
+    assert r and r["product_hint"]["source"] == "none" and not r["combo"]["scene_id"].startswith("product")
 
 
 def test_no_hint_when_image_caps_reached(tmp_path, monkeypatch):
@@ -196,4 +204,4 @@ def test_no_hint_when_image_caps_reached(tmp_path, monkeypatch):
 def test_build_scene_prompt_without_hint_is_unchanged():
     p1, c1 = S.build_scene_prompt("Tata Motors shares jump after Q2 results", "", "slug")
     p2, c2 = S.build_scene_prompt("Tata Motors shares jump after Q2 results", "", "slug", product_hint=None)
-    assert p1 == p2 and c1["scene_id"] != "product" and "main subject" not in p1
+    assert p1 == p2 and not c1["scene_id"].startswith("product") and "main subject" not in p1
