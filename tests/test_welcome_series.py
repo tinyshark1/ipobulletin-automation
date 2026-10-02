@@ -49,6 +49,11 @@ class WP:
     def __call__(self, path, payload=None):
         if payload is None:
             return self.state
+        if path.endswith("mail-settings"):
+            self.settings = payload
+            if getattr(self, "keep_settings", False):
+                self.writes.append(payload)
+            return payload
         self.writes.append(payload)
         return {"ok": True}
 
@@ -121,6 +126,30 @@ def test_live_stops_without_state(env, monkeypatch):
     assert runner.main(["--out", str(out), "--send"]) == 1 and box.sent == []
 
 
-def test_workflow_is_pinned_and_daytime_only():
+def test_workflow_is_pinned_and_hourly():
     wf = (runner.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "welcome.yml").read_text()
-    assert "ubuntu-24.04" in wf and "'23 3,7,11,15 * * *'" in wf and "DIGEST_LIVE" in wf
+    assert "ubuntu-24.04" in wf and "'23 * * * *'" in wf and "DIGEST_LIVE" in wf
+
+
+def test_bundled_day0_template_matches_the_pipeline_template():
+    """WordPress sends Day 0 from wp-plugin/ipob-mail/templates/welcome-day0.json: it must be today's rendering."""
+    from tools import build_welcome_template as b
+    bundled = b.OUT.read_text(encoding="utf-8")
+    assert bundled == b.build(), "run: python3 tools/build_welcome_template.py"
+    d = json.loads(bundled)
+    assert d["subject"] == wl.SUBJECTS[0] and "%%UNSUBSCRIBE_URL%%" in d["html"] and "%%PREFERENCES_URL%%" in d["text"]
+    import re
+    assert {a for a in re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", d["html"] + d["text"])} <= {"grievance@ipobulletin.com"}
+
+
+def test_send_runs_mirror_digest_live_to_wordpress(env, monkeypatch):
+    out, box = env
+    wp = WP(seeded=True)
+    wp.keep_settings = True
+    monkeypatch.setattr(runner, "_wp", wp)
+    runner.main(["--out", str(out), "--send"])
+    assert wp.writes[0] == {"live": False}
+    monkeypatch.setenv("DIGEST_LIVE", "true")
+    monkeypatch.setattr(subscribers, "active_subscribers", lambda: [])
+    runner.main(["--out", str(out), "--send"])
+    assert {"live": True} in wp.writes

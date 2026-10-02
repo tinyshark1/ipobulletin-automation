@@ -117,3 +117,25 @@ def render_welcome(c: Dict, email: str, secret: str = None, site: str = None) ->
     ctx.update({"stage": c["stage"], "items": items, "guides": c.get("guides", []), "cta": cta})
     html_out, text_out = render.render("welcome", ctx)
     return subj, html_out, text_out
+
+
+# Day 0 is also sent instantly by WordPress (ipob-mail 1.8.0) right after the homepage sign-up. It uses this exact
+# rendering with the personal links as placeholders, bundled in wp-plugin/ipob-mail/templates/welcome-day0.json
+# (tools/build_welcome_template.py; a test fails if the bundled copy differs from this).
+TOKENS = {
+    "unsubscribe_url": "%%UNSUBSCRIBE_URL%%",
+    "preferences_url": "%%PREFERENCES_URL%%",
+    "share_url": "%%SHARE_URL%%",
+    "forward_url": "%%FORWARD_URL%%",
+}
+
+
+def day0_template() -> Dict:
+    """{'subject', 'html', 'text'} for day 0 with %%…%% placeholders for the reader's signed links."""
+    c = content(0)
+    ctx = render.base_context("reader@example.invalid", c["subject"], c["preheader"], "Welcome", "x", settings.SITE_URL)
+    ctx.update(TOKENS)
+    cta = dict(c["cta"], url=TOKENS["preferences_url"])
+    ctx.update({"stage": 0, "items": [{"url": "", **it} for it in c["items"]], "guides": [], "cta": cta})
+    html_out, text_out = render.render("welcome", ctx)
+    return {"subject": c["subject"], "html": html_out, "text": text_out}

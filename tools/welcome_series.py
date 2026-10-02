@@ -1,5 +1,6 @@
 """
-Welcome series runner (.github/workflows/welcome.yml, 4 times a day in IST daytime). See mailer/welcome.py.
+Welcome series runner (.github/workflows/welcome.yml, hourly). Day 0 normally goes out instantly from WordPress
+(ipob-mail 1.8.0); this run sends Day 2 / Day 5 and is the fallback for Day 0. See mailer/welcome.py.
 
     python tools/welcome_series.py --out out/welcome                   # render the three emails only
     python tools/welcome_series.py --out out/welcome --send            # live: due stages to new subscribers
@@ -93,6 +94,11 @@ def main(argv=None) -> int:
     if not secret:
         return finish("not sent: no link secret (install ipob-mail 1.2.0+ or set MAIL_LINK_SECRET)")
     live = truthy(os.getenv("DIGEST_LIVE"))
+    if args.send:                                   # mirror DIGEST_LIVE to WordPress's instant Day-0 welcome (1.8.0)
+        try:
+            _wp("ipob/v1/mail-settings", {"live": live})
+        except Exception as e:
+            print(f"[WELCOME] could not set the instant-welcome switch ({type(e).__name__}; ipob-mail 1.8.0 needed)")
 
     plan = []                                       # (email, stage)
     if args.preview_send:

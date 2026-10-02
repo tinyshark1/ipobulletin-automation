@@ -1,12 +1,13 @@
 name: Welcome series
 
-# Day 0 / 2 / 5 welcome emails for new subscribers (tools/welcome_series.py), four times a day in IST daytime
-# (08:53, 12:53, 16:53, 20:53 IST). Nothing goes to subscribers until DIGEST_LIVE=true: before that, scheduled
+# Day 0 / 2 / 5 welcome emails for new subscribers (tools/welcome_series.py), hourly at :23. Day 0 normally goes
+# out from WordPress right after the sign-up (ipob-mail 1.8.0); this run sends Day 2 / Day 5, catches any Day 0 that
+# WordPress didn't send, and mirrors DIGEST_LIVE to WordPress's instant-welcome switch. Nothing goes to subscribers until DIGEST_LIVE=true: before that, scheduled
 # runs only render the three emails (artifact "welcome"), and a manual run with "preview" ticked sends them to
 # DIGEST_PREVIEW_TO. The first live run records existing subscribers (no emails). Logs counts only.
 on:
   schedule:
-    - cron: '23 3,7,11,15 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       preview:
