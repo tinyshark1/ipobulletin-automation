@@ -16,8 +16,10 @@ def test_plan_file_is_valid_and_has_no_post_twice():
     groups = M.load_plan()
     ids = [g["keep"] for g in groups] + [i for g in groups for i in g["from"]]
     assert len(ids) == len(set(ids)) and len(groups) == 26
-    runwal = next(g for g in groups if g["keep"] == 2705)
-    assert set(runwal["from"]) == {2590, 1769, 1971, 2399, 2634, 2741, 2884, 1880}
+    runwal = next(g for g in groups if g["keep"] == 2634)                   # Google's preferred Runwal URL
+    assert set(runwal["from"]) == {2705, 2590, 1769, 1971, 2399, 2741, 2884, 1880}
+    keeps = {g["keep"] for g in groups}
+    assert {2634, 1621, 2151, 1292, 2289, 310, 2112, 1248} <= keeps and not keeps & {2705, 815, 2478, 758, 1954, 283, 793, 581}
 
 
 def test_plan_with_a_post_twice_is_refused(tmp_path):
