@@ -433,15 +433,31 @@
    "product_hint": "new cars rolling off a bright assembly line",
    "hint_source": "keyword",
    "hint_sector": "automobile"
+  },
+  {
+   "date": "2026-10-02T03:25:54",
+   "slug": "inox-air-products-ipo-771-cr-share-ofs-key-business-drivers",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "75799317173b2f0d",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product",
+   "setting": "in Lucknow",
+   "shot": "low-angle shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "new cars rolling off a bright assembly line",
+   "hint_source": "keyword",
+   "hint_sector": "automobile"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 0.993
+  "2026-10": 1.032
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 19
+  "2026-10": 20
  },
- "provider_seq": 25
+ "provider_seq": 26
 }

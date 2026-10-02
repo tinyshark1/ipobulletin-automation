@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4568,
+      "title": "RBI FX Forward Book: $200 Billion Peak Signals Policy Shift",
+      "link": "https://ipobulletin.com/?p=4568",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-02 03:26:36 AM IST"
+    },
+    {
+      "id": 4565,
+      "title": "Inox Air Products IPO: 7.71 Cr Share OFS & Key Business Drivers",
+      "link": "https://ipobulletin.com/ipo-news-analysis/inox-air-products-ipo-7-71-cr-share-ofs-key-business-drivers/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-02 03:26:36 AM IST"
+    },
+    {
       "id": 4561,
       "title": "IPO Preview: Shah Investor\u2019s Home IPO: 1-in-17 Retail Outlook & 7.5% Grey Market Signal",
       "link": "https://ipobulletin.com/ipo-news-analysis/ipo-preview-shah-investors-home-ipo-1-in-17-retail-outlook-7-5-grey-market-signal/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/fintech-ipos-indias-%e2%82%b930000-cr-pipeline-faces-listing-volatility/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-01 12:33:18 PM IST"
-    },
-    {
-      "id": 4514,
-      "title": "SRIT India IPO Allotment: 36% Listing Gain Expected, What's Next?",
-      "link": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-allotment-36-listing-gain-expected-whats-next/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 11:27:11 AM IST"
-    },
-    {
-      "id": 4510,
-      "title": "Nifty & Sensex Crash: FII Selling & Bond Yields Trigger \u20b99.5 Lakh Cr Loss",
-      "link": "https://ipobulletin.com/market-analysis/nifty-sensex-crash-fii-selling-bond-yields-trigger-%e2%82%b99-5-lakh-cr-loss/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 10:29:02 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-02 02:25:59 AM IST",
+  "last_updated_at": "2026-10-02 03:26:36 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-02 02:25:59 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-02 03:26:36 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
