@@ -449,15 +449,47 @@
    "product_hint": "new cars rolling off a bright assembly line",
    "hint_source": "keyword",
    "hint_sector": "automobile"
+  },
+  {
+   "date": "2026-10-02T04:26:20",
+   "slug": "asian-markets-global-bond-volatility-triggers-sharp-sell-off-ahead-of-us-jobs-data",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c8d1474686373333",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:2",
+   "setting": "in Coimbatore",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null
+  },
+  {
+   "date": "2026-10-02T04:26:59",
+   "slug": "airtel-money-ipo-53-billion-valuation-196-share-price-lse-listing-dynamics",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b98d8f3b1bdac681",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "product",
+   "setting": "in Delhi NCR",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "new cars rolling off a bright assembly line",
+   "hint_source": "keyword",
+   "hint_sector": "automobile"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 1.032
+  "2026-10": 1.166
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 20
+  "2026-10": 22
  },
- "provider_seq": 26
+ "provider_seq": 28
 }
