@@ -187,3 +187,19 @@ def test_commons_lookup_needs_every_distinctive_name_word(monkeypatch):
     got = AI.fetch_company_logo("Airtel Money")
     entry = LP.get_recorded_logo("Airtel Money")
     assert got and "Airtel Money logo" in entry["source_url"] and entry["license"] == "CC BY-SA 4.0"
+
+
+# ---- 2 Oct follow-up: "Market Terminal" read as a container port; "Smart Electronics" not recognised ----------
+def test_market_terminal_is_not_a_port():
+    h = P.get_product_hint("Indian Indices: Market Terminal Signals & Key Triggers for Investors", "", "Acme Ltd",
+                           llm_caller=no_llm)
+    assert h["sector"] is None
+    assert not P.is_company("Indian Indices")
+    assert P.get_product_hint("Eastern Cargo Terminals IPO: Volumes Rise", "", "Eastern Cargo Terminals",
+                              llm_caller=no_llm)["sector"] == "ports_shipping"
+
+
+def test_electronics_company_name_gets_circuit_boards():
+    h = P.get_product_hint("Sollfege Smart Electronics IPO: Grey Market Signals & ₹21.7 Cr Issue Outlook", "",
+                           "Sollfege Smart Electronics", llm_caller=no_llm)
+    assert h["sector"] == "electronics_mfg" and h["confidence"] == "high"

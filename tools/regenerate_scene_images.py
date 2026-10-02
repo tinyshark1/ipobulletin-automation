@@ -36,6 +36,11 @@ from tools.backfill_alt_text import _slug_from_url, http_get_json  # noqa: E402
 LOG_FILE = ROOT / "data" / "image_regen_log.jsonl"
 THROTTLE_SECONDS = 2.0
 MAX_PER_RUN = 20
+FORCED_STATUSES = "publish,draft,pending,future,private"
+# The bug's signature: CSS "auto" read as the car industry. Other recorded sectors mostly came from the LLM hint,
+# which this tool runs without, so "no confident industry" alone does not make them wrong (e.g. servers for an
+# IT company); only these are redone to a neutral scene without being requested.
+BUG_SECTORS = {"automobile"}
 
 
 def _wp():
@@ -47,7 +52,8 @@ def _wp():
 def recent_posts(hours: int, get: Callable[[str], Any], base: str, post_ids: List[int]) -> List[Dict]:
     fields = "id,title,content,featured_media,date,link"
     if post_ids:
-        q = urllib.parse.urlencode({"include": ",".join(map(str, post_ids)), "per_page": 100, "_fields": fields})
+        q = urllib.parse.urlencode({"include": ",".join(map(str, post_ids)), "per_page": 100, "_fields": fields,
+                                    "status": FORCED_STATUSES})       # drafts too (e.g. "needs review" posts)
         forced = get(f"{base}/wp-json/wp/v2/posts?{q}") or []
     else:
         forced = []
@@ -110,6 +116,8 @@ def plan(hours: int = 48, post_ids: Optional[List[int]] = None, get: Callable[[s
         old_sector = (item or {}).get("hint_sector")
         if not forced and new.get("sector") == old_sector:
             continue                                    # the fixed logic agrees with the current image
+        if not forced and not new.get("sector") and old_sector not in BUG_SECTORS:
+            continue                                    # no keyword evidence either way: keep the current image
         out.append({
             "post_id": post.get("id"), "title": title, "link": post.get("link"), "media_id": mid,
             "old_scene": (item or {}).get("product_hint") or (item or {}).get("scene_id") or "(not a recorded scene)",
