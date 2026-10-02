@@ -385,15 +385,47 @@
    "product_hint": "a container port with gantry cranes and stacked containers",
    "hint_source": "keyword",
    "hint_sector": "ports_shipping"
+  },
+  {
+   "date": "2026-10-02T01:25:47",
+   "slug": "tcs-best-buy-india-gcc-acquisition-signals-ai-native-growth-strategic-shift",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4eccceca294c0c0d",
+   "story": "merger",
+   "sector": "it_software",
+   "scene_id": "product",
+   "setting": "in Mumbai",
+   "shot": "low-angle shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech"
+  },
+  {
+   "date": "2026-10-02T01:26:26",
+   "slug": "indian-rupee-crude-above-100-rising-us-yields-pressure-inr-bonds",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "050db31d4d6b733e",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:3",
+   "setting": "in Coimbatore",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 0.82
+  "2026-10": 0.954
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 16
+  "2026-10": 18
  },
- "provider_seq": 22
+ "provider_seq": 24
 }

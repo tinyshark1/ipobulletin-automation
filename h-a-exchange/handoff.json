@@ -4,6 +4,27 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4554,
+      "title": "Indian Rupee: Crude Above $100 & Rising US Yields Pressure INR & Bonds",
+      "link": "https://ipobulletin.com/market-analysis/indian-rupee-crude-above-100-rising-us-yields-pressure-inr-bonds/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-02 01:26:31 AM IST"
+    },
+    {
+      "id": 4552,
+      "title": "TCS: Best Buy India GCC Acquisition Signals AI-Native Growth & Strategic Shift",
+      "link": "https://ipobulletin.com/market-analysis/tcs-best-buy-india-gcc-acquisition-signals-ai-native-growth-strategic-shift/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-02 01:26:31 AM IST"
+    },
+    {
+      "id": 4549,
+      "title": "Broadcom: $42 Billion Loan to Anthropic \u2014 AI Chip Demand & Financial Impact",
+      "link": "https://ipobulletin.com/market-analysis/broadcom-42-billion-loan-to-anthropic-ai-chip-demand-financial-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-02 01:26:31 AM IST"
+    },
+    {
       "id": 4546,
       "title": "Anarock IPO: Inside the \u20b91,000 Cr Issue, Business Model & Growth Drivers",
       "link": "https://ipobulletin.com/ipo-news-analysis/anarock-ipo-inside-the-%e2%82%b91000-cr-issue-business-model-growth-drivers/",
@@ -86,32 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/mrpl-fire-incident-triggers-10-intraday-drop-outlook-for-mangaluru-refinery/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-01 09:27:51 AM IST"
-    },
-    {
-      "id": 4500,
-      "title": "Inox Air Products IPO: 7.71 Cr OFS Filed, Valuation & Industrial Gas Sector Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/inox-air-products-ipo-7-71-cr-ofs-filed-valuation-industrial-gas-sector-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 09:27:51 AM IST"
-    },
-    {
-      "id": 4495,
-      "title": "Nityas Gems & Jewellery IPO: Valuation, Sector Benchmarks & Grey Market Signals",
-      "link": "https://ipobulletin.com/ipo-news-analysis/nityas-gems-jewellery-ipo-valuation-sector-benchmarks-grey-market-signals/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 08:30:39 AM IST"
-    },
-    {
-      "id": 4492,
-      "title": "Why Sensex Plunged 1,000 Points: \u20b99.5 Lakh Cr Investor Loss & Market Outlook",
-      "link": "https://ipobulletin.com/market-analysis/why-sensex-plunged-1000-points-%e2%82%b99-5-lakh-cr-investor-loss-market-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 08:30:39 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-01 10:23:33 PM IST",
+  "last_updated_at": "2026-10-02 01:26:31 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-01 10:23:33 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-02 01:26:31 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
