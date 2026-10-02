@@ -62,6 +62,12 @@ def recent_posts(hours: int, get: Callable[[str], Any], base: str, post_ids: Lis
     return out
 
 
+def match_key(text: str) -> str:
+    """History <-> image matching key. Image files keep only the first 70 characters of the slug
+    ("<slug[:70]>-scene.jpg") while the history keeps the full slug, so compare a normalised prefix."""
+    return re.sub(r"[^a-z0-9]", "", (text or "").lower())[:40]
+
+
 def _title(post: Dict) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", (post.get("title") or {}).get("rendered", ""))).strip()
 
@@ -78,8 +84,11 @@ def plan(hours: int = 48, post_ids: Optional[List[int]] = None, get: Callable[[s
     if history is None:
         from media.scene_image_engine import _load_history
         history = _load_history()
-    by_slug = {it.get("slug", ""): it for it in history.get("items", []) if it.get("slug")}
-    out = []
+    by_key: Dict[str, Dict] = {}
+    for it in history.get("items", []):            # later entries win (the image currently in use)
+        if it.get("slug"):
+            by_key[match_key(it["slug"])] = it
+    out, unmatched = [], 0
     for post in recent_posts(hours, get, base, post_ids):
         mid = post.get("featured_media")
         title = _title(post)
@@ -87,10 +96,11 @@ def plan(hours: int = 48, post_ids: Optional[List[int]] = None, get: Callable[[s
         if mid:
             try:
                 media = get(f"{base}/wp-json/wp/v2/media/{int(mid)}?_fields=id,source_url")
-                item = by_slug.get(_slug_from_url(media.get("source_url", "")))
+                item = by_key.get(match_key(_slug_from_url(media.get("source_url", ""))))
             except Exception as e:
                 print(f"[SKIP] media {mid}: {type(e).__name__}")
         forced = post.get("id") in post_ids
+        unmatched += 0 if item else 1
         if not forced and not (item and item.get("product_hint")):
             continue                                    # not a product scene: nothing the bug could have caused
         company = extract_entity_name(title) or ""
@@ -108,6 +118,7 @@ def plan(hours: int = 48, post_ids: Optional[List[int]] = None, get: Callable[[s
             "reason": "requested" if forced else ("wrong industry" if new.get("sector") else "no confident industry"),
             "company": company, "slug": (item or {}).get("slug") or re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60],
         })
+    print(f"[REGEN] {unmatched} recent post(s) have a featured image that is not a recorded AI scene (left as is)")
     return out
 
 

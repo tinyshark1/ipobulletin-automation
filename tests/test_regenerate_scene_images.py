@@ -9,7 +9,8 @@ CSS = "<style>.x{height:auto !important;overflow-x:auto}.container{margin:0 auto
 
 def history():
     return {"items": [
-        {"slug": "airtel-money-ipo-53-billion", "product_hint": "new cars rolling off a bright assembly line",
+        {"slug": "airtel-money-ipo-53-billion-valuation-196-share-price-lse-listing-dynamics",
+         "product_hint": "new cars rolling off a bright assembly line",
          "hint_source": "keyword", "hint_sector": "automobile", "scene_id": "product"},
         {"slug": "oura-smart-ring-ipo", "product_hint": "a sleek titanium smart ring", "hint_source": "keyword",
          "hint_sector": "smart_ring", "scene_id": "product"},
@@ -24,7 +25,8 @@ POSTS = [
      "content": {"rendered": "<p>Smart rings.</p>"}, "featured_media": 4559, "link": "u2"},
     {"id": 4550, "title": {"rendered": "Nifty ends higher"}, "content": {"rendered": ""}, "featured_media": 4549, "link": "u3"},
 ]
-MEDIA = {4573: "airtel-money-ipo-53-billion-scene.jpg", 4559: "oura-smart-ring-ipo-scene-1024x576.jpg",
+# the real file name: the scene engine keeps only slug[:70] ("...lse-listing-dyna-scene.jpg")
+MEDIA = {4573: "airtel-money-ipo-53-billion-valuation-196-share-price-lse-listing-dyna-scene.jpg", 4559: "oura-smart-ring-ipo-scene-1024x576.jpg",
          4549: "nifty-wrap-scene.jpg"}
 
 
