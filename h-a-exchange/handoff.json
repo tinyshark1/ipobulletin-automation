@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4591,
+      "title": "Indian Equities: Nifty Dips, Kotak Mahindra Rises 2% \u2014 Sectoral Divergence",
+      "link": "https://ipobulletin.com/market-analysis/indian-equities-nifty-dips-kotak-mahindra-rises-2-sectoral-divergence/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-02 05:25:12 AM IST"
+    },
+    {
       "id": 4574,
       "title": "Airtel Money IPO: \u00a35.3 Billion Valuation, \u00a31.96 Share Price & LSE Listing Dynamics",
       "link": "https://ipobulletin.com/ipo-news-analysis/airtel-money-ipo-5-3-billion-valuation-1-96-share-price-lse-listing-dynamics/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/sebi-new-document-verification-system-boosts-investor-trust-market-integrity/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-01 05:18:37 PM IST"
-    },
-    {
-      "id": 4525,
-      "title": "Shankar Sharma: Decoding Market Performance & Identifying Growth Opportunities",
-      "link": "https://ipobulletin.com/expert-opinions/shankar-sharma-decoding-market-performance-identifying-growth-opportunities/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 01:33:20 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-02 04:27:07 AM IST",
+  "last_updated_at": "2026-10-02 05:25:12 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-02 04:27:07 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-02 05:25:12 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }

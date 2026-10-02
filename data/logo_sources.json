@@ -32,6 +32,22 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Robinhood_Markets_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "Public domain",
       "recorded": "2026-10-02"
+    },
+    "tata-motors": {
+      "name": "Tata Motors",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:TATA_Motors_logo.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/TATA_Motors_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "recorded": "2026-10-02"
+    },
+    "hyundai": {
+      "name": "Hyundai",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Logo_Hyundai_Electronics_(2021).png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Logo_Hyundai_Electronics_%282021%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "recorded": "2026-10-02"
     }
   }
 }
