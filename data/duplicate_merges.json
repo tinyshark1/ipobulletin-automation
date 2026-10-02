@@ -1,14 +1,14 @@
 {
- "source": "SEO audit run 36987293402 (2 Oct 2026); Runwal groups 1 and 9 combined into #2705 (recommended). Owner approval required before --execute.",
+ "source": "SEO audit run 36987293402 (2 Oct 2026); Runwal groups combined; keep posts swapped to the URL Google already shows (Search Console impressions, last 28 days) in 8 groups. Owner approved 'merge with swaps' on 2 Oct 2026.",
  "groups": [
   {
-   "keep": 2705,
+   "keep": 2634,
    "from": [
+    2705,
     2590,
     1769,
     1971,
     2399,
-    2634,
     2741,
     2884,
     1880
@@ -25,17 +25,17 @@
    ]
   },
   {
-   "keep": 815,
+   "keep": 1621,
    "from": [
-    1621,
+    815,
     1755,
     1996
    ]
   },
   {
-   "keep": 2478,
+   "keep": 2151,
    "from": [
-    2151,
+    2478,
     2263
    ]
   },
@@ -61,9 +61,9 @@
    ]
   },
   {
-   "keep": 758,
+   "keep": 1292,
    "from": [
-    1292
+    758
    ]
   },
   {
@@ -79,9 +79,9 @@
    ]
   },
   {
-   "keep": 1954,
+   "keep": 2289,
    "from": [
-    2289
+    1954
    ]
   },
   {
@@ -91,9 +91,9 @@
    ]
   },
   {
-   "keep": 283,
+   "keep": 310,
    "from": [
-    310
+    283
    ]
   },
   {
@@ -121,9 +121,9 @@
    ]
   },
   {
-   "keep": 793,
+   "keep": 2112,
    "from": [
-    2112
+    793
    ]
   },
   {
@@ -157,9 +157,9 @@
    ]
   },
   {
-   "keep": 581,
+   "keep": 1248,
    "from": [
-    1248
+    581
    ]
   },
   {
