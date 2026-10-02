@@ -1,10 +1,13 @@
 """
-Posts-per-run pacing with catch-up after missed runs (e.g. a GitHub Actions outage).
+Posts-per-run pacing under a hard daily cap (DAILY_POST_CAP, default 10 per IST day).
 
-Normal: 2 posts per run 08:00-20:59 IST, 1 otherwise. If the IST day is behind its pro-rata share of the daily
-target (DAILY_POST_TARGET, default 24), the run may publish up to MAX_CATCHUP_PER_RUN (3). Every post still goes
-through the quality gate, the near-duplicate check and the text / image budgets in run_pipeline.py; this only
-raises the ceiling, it never forces a post.
+The cap is spread across the hourly publish schedule: daytime hours (08:00-20:59 IST) carry twice the weight of
+night hours, and a run may publish what is due by the end of its hour minus what is already out today (at most
+MAX_CATCHUP_PER_RUN, so a missed run is caught up gently). Once the cap is reached the run publishes nothing
+(publish.yml then skips generation entirely). Every post still goes through the quality gate, the 48-hour
+same-company rule, the primary-source rule and the text / image budgets in run_pipeline.py; this only sets the
+ceiling, it never forces a post. There is no automatic breaking-news exception: publish_now.py (manual) is
+the only way past the cap.
 
 Today's count comes from data/published.db (published_at is UTC, written by content.dedup.record_published),
 which the publish workflow commits after every run.
@@ -25,21 +28,24 @@ DB = Path(__file__).resolve().parent.parent / "data" / "published.db"
 MAX_CATCHUP_PER_RUN = 3
 
 
-def daily_target() -> int:
+def daily_cap() -> int:
     try:
-        return max(1, int(os.getenv("DAILY_POST_TARGET") or 24))
+        return max(0, int(os.getenv("DAILY_POST_CAP") or 10))
     except ValueError:
-        return 24
+        return 10
 
 
-def base_posts(now_ist: _dt.datetime) -> int:
-    return 2 if 8 <= now_ist.hour <= 20 else 1
+def hour_weight(hour: int) -> int:
+    return 2 if 8 <= hour <= 20 else 1
 
 
-def expected_by_now(now_ist: _dt.datetime, target: int) -> int:
-    """Pro-rata share of the daily target for the time of day (rounded down: no catch-up for a few minutes)."""
-    minutes = now_ist.hour * 60 + now_ist.minute
-    return math.floor(target * minutes / 1440)
+DAY_WEIGHT = sum(hour_weight(h) for h in range(24))
+
+
+def due_by_end_of_hour(now_ist: _dt.datetime, cap: int) -> int:
+    """Share of the daily cap due by the end of the current IST hour (weighted, rounded up)."""
+    done_weight = sum(hour_weight(h) for h in range(now_ist.hour + 1))
+    return min(cap, math.ceil(cap * done_weight / DAY_WEIGHT))
 
 
 def posts_today(now_ist: _dt.datetime, db: Path = DB) -> int:
@@ -53,23 +59,21 @@ def posts_today(now_ist: _dt.datetime, db: Path = DB) -> int:
             con.close()
         return int(row[0] or 0)
     except Exception:
-        return -1                                     # unknown: no catch-up
+        return -1                                     # unknown
 
 
 def posts_for_run(now: _dt.datetime = None, db: Path = DB) -> tuple:
     """(posts allowed this run, explanation)."""
     now_ist = (now or _dt.datetime.now(IST)).astimezone(IST)
-    base = base_posts(now_ist)
+    cap = daily_cap()
     done = posts_today(now_ist, db)
-    target = daily_target()
-    want = expected_by_now(now_ist, target)
     if done < 0:
-        return base, f"IST {now_ist:%H:%M}: post count unavailable -> {base}"
-    behind = want - done
-    n = min(MAX_CATCHUP_PER_RUN, base + behind) if behind > 0 else base
-    n = max(base, n)
-    note = f"IST {now_ist:%H:%M}: {done} posted today, {want} expected by now (target {target}/day)"
-    return n, note + (f", behind by {behind} -> catch-up {n}" if n > base else f" -> {n}")
+        n = 1 if cap else 0
+        return n, f"IST {now_ist:%H:%M}: post count unavailable -> {n} (cap {cap}/day)"
+    due = due_by_end_of_hour(now_ist, cap)
+    n = max(0, min(MAX_CATCHUP_PER_RUN, due - done, cap - done))
+    note = f"IST {now_ist:%H:%M}: {done} posted today, {due} due by {now_ist.hour:02d}:59 (cap {cap}/day) -> {n}"
+    return n, note + (" (daily cap reached)" if done >= cap else "")
 
 
 if __name__ == "__main__":
