@@ -42,6 +42,17 @@ $b = $view['blocks'];
 		<?php endif; ?>
 	</header>
 
+	<?php if ( $view['latest'] ) : ?>
+		<section class="ipob-hub-latest" aria-labelledby="ipob-hub-latest-h">
+			<h2 id="ipob-hub-latest-h">Latest on <?php echo esc_html( $view['name'] ); ?></h2>
+			<ul>
+				<?php foreach ( $view['latest'] as $p ) : ?>
+					<li><a href="<?php echo esc_url( get_permalink( $p ) ); ?>"><?php echo esc_html( get_the_title( $p ) ); ?></a> <span class="ipob-hub-latest-date"><?php echo esc_html( get_the_date( 'j M Y', $p ) ); ?></span></li>
+				<?php endforeach; ?>
+			</ul>
+		</section>
+	<?php endif; ?>
+
 	<?php
 	/** "Follow this IPO" form (ipob-mail 1.3.0+). */
 	do_action( 'ipob_hubs_ipo_follow', $view['term'], $view );

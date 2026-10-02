@@ -60,4 +60,9 @@ post "Zeta Labs files draft papers" "2026-09-28 09:00:00" ipob_ipo "$ZETA" >/dev
 post "Nifty 50 ends higher on bank gains" "2026-09-29 16:00:00" ipob_index "$NIFTY" >/dev/null
 post "Nifty 50 weekly wrap" "2026-09-30 16:00:00" ipob_index "$NIFTY" >/dev/null
 post "Bank Nifty slips as lenders weigh on market" "2026-09-30 15:00:00" ipob_index "$BANKNIFTY" >/dev/null
+# hub linking (1.2.0): mentions of stock / index hubs in the body, and the "Full IPO details" box
+OMEGA=$(term ipob_ipo "Omega Steel IPO" omega-steel-ipo)
+OBODY='<h2>Nifty 50 outlook</h2><p>Omega Steel opens its issue as the Nifty 50 and Bank Nifty firm up. Acme Smart Rings shares were flat; the Sensex also rose.</p><p>The Nifty 50 closed higher again. See <a href="https://www.nseindia.com/">NSE</a> and <code>Bank Nifty</code>.</p>'
+OID=$(wp post create --post_title="Omega Steel IPO opens today" --post_name=omega-steel-ipo-opens-today --post_status=publish --post_date="2026-09-30 11:00:00" --post_content="$OBODY" --porcelain)
+wp post term set "$OID" ipob_ipo "$OMEGA" --by=id >/dev/null
 echo "seeded"

@@ -206,5 +206,22 @@ s, _, html = get("/")
 check("assets/ticker.js" in html and "window.ipobHubsTicker=" in html and "hub-preview" in html,
       "ticker script + config on front-end pages")
 
+# ---- hub linking (1.2.0) ----------------------------------------------------------------------------
+s, _, html = get("/ipo/acme-smart-rings-ipo/")
+b = main_html(html)
+latest = re.search(r'<section class="ipob-hub-latest".*?</section>', b, re.S)
+lt = re.findall(r'<li><a href="[^"]+">([^<]+)</a>', latest.group(0)) if latest else []
+check(lt[:1] == ["Acme Smart Rings shares list at 13% premium"] and len(lt) == 3, "IPO hub: latest posts, newest first (max 5)")
+s, _, html = get("/omega-steel-ipo-opens-today/")
+art = re.search(r"<article.*?</article>|<main.*?</main>|<body.*", html, re.S).group(0)
+check(s == 200 and 'href="' + SITE + '/ipo/omega-steel-ipo/">Full IPO details: Omega Steel IPO</a>' in art,
+      "IPO post ends with a Full IPO details link to its hub")
+mentions = re.findall(r'<a class="ipob-hub-mention" href="([^"]+)">([^<]+)</a>', art)
+check((SITE + "/index/nifty-50/", "Nifty 50") in mentions and (SITE + "/index/bank-nifty/", "Bank Nifty") in mentions
+      and (SITE + "/stock/acmerings/", "Acme Smart Rings") in mentions, "first stock / index mentions link to their hubs")
+check(len(mentions) == 3 and "<h2>Nifty 50 outlook</h2>" in art and "<code>Bank Nifty</code>" in art,
+      "each hub linked once; headings, code and existing links untouched")
+check(">Sensex</a>" not in art, "no link to a hub without posts")
+
 print(f"\n{len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)

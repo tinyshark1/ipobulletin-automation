@@ -157,6 +157,7 @@ function ipob_hubs_ipo_view( $term ) {
 		'blocks'          => $blocks,
 		'intro'           => ipob_hubs_ipo_intro( $term->name, $board, $dates, $confirmed_dates, $blocks ),
 		'posts'           => $posts,
+		'latest'          => array_slice( array_reverse( $posts ), 0, 5 ),
 		'stock_term'      => $stock_term,
 		'indexable'       => count( $posts ) >= 2 || $confirmed_dates,
 	);

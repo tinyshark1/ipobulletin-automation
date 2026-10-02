@@ -52,3 +52,7 @@
 .ipob-const-list a, .ipob-const-list span:first-child { font-weight: 600; }
 .ipob-const-meta { display: block; font-size: .85em; opacity: .75; }
 .ipob-hub-indices { margin: .25em 0 0; }
+.ipob-hub-latest { margin: 20px 0 8px; }
+.ipob-hub-latest h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.ipob-hub-latest ul { margin: 0; padding-left: 1.2em; }
+.ipob-hub-latest-date { opacity: .7; font-size: .9em; white-space: nowrap; }
