@@ -625,15 +625,51 @@
    "hint_sector": "electronics_mfg",
    "hint_confidence": "medium",
    "logo": false
+  },
+  {
+   "date": "2026-10-02T07:53:33",
+   "slug": "indian-indices-market-terminal-signals-key-triggers-for-inve-v2",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "2ce1470f0d0d0e06",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:ports_shipping",
+   "setting": "in Delhi NCR",
+   "shot": "over-the-shoulder shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a container port with gantry cranes and stacked containers",
+   "hint_source": "keyword",
+   "hint_sector": "ports_shipping",
+   "hint_confidence": "high",
+   "logo": false
+  },
+  {
+   "date": "2026-10-02T07:53:55",
+   "slug": "sollfege-smart-electronics-ipo-grey-market-signals-217-cr-is-v2",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "07060e0b8b4e4eb0",
+   "story": "gmp",
+   "sector": null,
+   "scene_id": "story:neutral:2",
+   "setting": "in Kolkata",
+   "shot": "wide establishing shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 1.702
+  "2026-10": 1.78
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 30
+  "2026-10": 32
  },
- "provider_seq": 36
+ "provider_seq": 38
 }
