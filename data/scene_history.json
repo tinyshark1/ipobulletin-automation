@@ -417,15 +417,31 @@
    "product_hint": null,
    "hint_source": "none",
    "hint_sector": null
+  },
+  {
+   "date": "2026-10-02T02:25:53",
+   "slug": "ipo-preview-shah-investors-home-ipo-1-in-17-retail-outlook-75-grey-market-signal",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "00fbfe3b69e90bd6",
+   "story": "gmp",
+   "sector": "retail",
+   "scene_id": "product",
+   "setting": "in Bengaluru",
+   "shot": "eye-level candid shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "new cars rolling off a bright assembly line",
+   "hint_source": "keyword",
+   "hint_sector": "automobile"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 0.954
+  "2026-10": 0.993
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 18
+  "2026-10": 19
  },
- "provider_seq": 24
+ "provider_seq": 25
 }
