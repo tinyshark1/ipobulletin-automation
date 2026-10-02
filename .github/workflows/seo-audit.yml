@@ -1,0 +1,48 @@
+name: SEO audit (duplicate posts, read only)
+
+# Manual only. Lists IPOs with 2+ near-identical posts and proposes keep -> redirect-from
+# (tools/find_duplicate_posts.py). Read only: nothing on the site is changed.
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Look back this many days"
+        default: "365"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-audit
+  cancel-in-progress: false
+
+jobs:
+  duplicates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Find duplicate posts (dry run)
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          DAYS: ${{ inputs.days }}
+        run: |
+          python tools/find_duplicate_posts.py --days "$DAYS" --report duplicate_report.md --json duplicate_groups.json
+          cat duplicate_report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: duplicate-report-${{ github.run_number }}
+          path: |
+            duplicate_report.md
+            duplicate_groups.json
+          retention-days: 30
