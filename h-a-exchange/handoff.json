@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4602,
+      "title": "Gold Prices: Why Yellow Metal Is Falling Despite Cooler Inflation Data",
+      "link": "https://ipobulletin.com/?p=4602",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-02 07:27:46 AM IST"
+    },
+    {
+      "id": 4599,
+      "title": "Sollfege Smart Electronics IPO: Grey Market Signals & \u20b921.7 Cr Issue Outlook",
+      "link": "https://ipobulletin.com/gmp-updates/sollfege-smart-electronics-ipo-grey-market-signals-%e2%82%b921-7-cr-issue-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-02 07:27:46 AM IST"
+    },
+    {
       "id": 4595,
       "title": "SRIT India IPO Allotment: 37% GMP Signals Robust Listing Prospects",
       "link": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-allotment-37-gmp-signals-robust-listing-prospects/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/listing-day-reviews/vinod-texworld-listing-sme-segment-performance-investor-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-01 09:25:44 PM IST"
-    },
-    {
-      "id": 4538,
-      "title": "Why HDFC Bank ADRs Surged: Anup Bagchi's MD & CEO Appointment & Future Outlook",
-      "link": "https://ipobulletin.com/?p=4538",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 07:25:12 PM IST"
-    },
-    {
-      "id": 4530,
-      "title": "Indian Indices: Market Terminal Signals & Key Triggers for Investors",
-      "link": "https://ipobulletin.com/market-analysis/indian-indices-market-terminal-signals-key-triggers-for-investors/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 05:25:51 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-02 06:30:59 AM IST",
+  "last_updated_at": "2026-10-02 07:27:46 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-02 06:30:59 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-02 07:27:46 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
