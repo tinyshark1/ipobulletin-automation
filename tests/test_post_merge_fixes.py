@@ -79,7 +79,7 @@ def test_event_stories_keep_product_as_subject(story):
     title = {"merger": "Acme Cement merger approved", "ipo_open": "Acme Cement IPO opens, price band set",
              "results": "Acme Cement Q2 results", "listing_day": "Acme Cement lists at 10% premium"}[story]
     p, combo = S.build_scene_prompt(title, "", "s", product_hint="a cement plant with a tall kiln tower")
-    assert combo["story"] == story and combo["scene_id"] == "product"
+    assert combo["story"] == story and combo["scene_id"].startswith("product:")
     assert p.index("cement plant") < p.index("Secondary context only")
 
 

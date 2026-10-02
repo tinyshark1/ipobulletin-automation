@@ -1,0 +1,100 @@
+"""tools/regenerate_scene_images.py: finds posts whose scene shows the wrong industry, replaces only the featured image."""
+import json
+
+from tools import regenerate_scene_images as R
+
+BASE = "https://ipobulletin.com"
+CSS = "<style>.x{height:auto !important;overflow-x:auto}.container{margin:0 auto}</style>"
+
+
+def history():
+    return {"items": [
+        {"slug": "airtel-money-ipo-53-billion", "product_hint": "new cars rolling off a bright assembly line",
+         "hint_source": "keyword", "hint_sector": "automobile", "scene_id": "product"},
+        {"slug": "oura-smart-ring-ipo", "product_hint": "a sleek titanium smart ring", "hint_source": "keyword",
+         "hint_sector": "smart_ring", "scene_id": "product"},
+        {"slug": "nifty-wrap", "scene_id": "story:market_wrap:1", "hint_source": "none"},
+    ]}
+
+
+POSTS = [
+    {"id": 4574, "title": {"rendered": "Airtel Money IPO: £5.3 Billion Valuation, £1.96 Share Price &#038; LSE Listing Dynamics"},
+     "content": {"rendered": CSS + "<p>Mobile money arm lists in London.</p>"}, "featured_media": 4573, "link": "u1"},
+    {"id": 4560, "title": {"rendered": "Oura IPO: Smart Ring Maker Files for US Listing"},
+     "content": {"rendered": "<p>Smart rings.</p>"}, "featured_media": 4559, "link": "u2"},
+    {"id": 4550, "title": {"rendered": "Nifty ends higher"}, "content": {"rendered": ""}, "featured_media": 4549, "link": "u3"},
+]
+MEDIA = {4573: "airtel-money-ipo-53-billion-scene.jpg", 4559: "oura-smart-ring-ipo-scene-1024x576.jpg",
+         4549: "nifty-wrap-scene.jpg"}
+
+
+def fake_get(url):
+    if "/media/" in url:
+        mid = int(url.split("/media/")[1].split("?")[0])
+        return {"id": mid, "source_url": f"{BASE}/wp-content/uploads/2026/10/{MEDIA[mid]}"}
+    if "include=" in url:
+        return [p for p in POSTS if str(p["id"]) in url]
+    return POSTS
+
+
+def test_plan_picks_only_wrong_industry_scenes():
+    rows = R.plan(48, [], fake_get, BASE, history())
+    assert [r["post_id"] for r in rows] == [4574]
+    r = rows[0]
+    assert r["old_sector"] == "automobile" and r["new_sector"] == "fintech_payments" and "UPI" in r["new_scene"]
+    assert r["title"].startswith("Airtel Money IPO: £5.3 Billion") and "&#038;" not in r["title"]
+
+
+def test_requested_posts_are_always_redone():
+    rows = R.plan(48, [4560], fake_get, BASE, history())
+    assert {r["post_id"] for r in rows} == {4574, 4560} and next(r for r in rows if r["post_id"] == 4560)["reason"] == "requested"
+
+
+def test_regenerate_replaces_only_the_featured_image(tmp_path):
+    img = tmp_path / "x.jpg"
+    img.write_bytes(b"jpg")
+    calls = {}
+
+    def gen(title, category, slug, company_name="", article_text=""):
+        calls["gen"] = (title, slug, company_name, article_text)
+        return {"path": str(img), "alt": "AI-generated illustration: a phone", "caption": "AI-generated illustration · IPO Bulletin",
+                "combo": {"scene_id": "product:fintech_payments", "product_hint": "a phone making a UPI payment"}, "logo": None}
+
+    def upload(path, alt_text="", caption=""):
+        calls["upload"] = (path.name, alt_text, caption)
+        return {"id": 9001, "url": f"{BASE}/x.jpg"}
+
+    def set_fm(pid, mid):
+        calls["set"] = (pid, mid)
+        return True
+    row = R.plan(48, [], fake_get, BASE, history())[0]
+    res = R.regenerate(row, lambda pid: "<p>body</p>", generate=gen, upload=upload, set_fm=set_fm)
+    assert res == {"media_id": 9001, "url": f"{BASE}/x.jpg", "scene_id": "product:fintech_payments",
+                   "new_scene": "a phone making a UPI payment", "logo": False}
+    assert calls["set"] == (4574, 9001) and calls["gen"][1].endswith("-v2") and calls["gen"][2] == "Airtel Money"
+    assert calls["upload"][1].startswith("AI-generated illustration")
+
+
+def test_dry_run_logs_and_reports_without_writing(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "LOG_FILE", tmp_path / "log.jsonl")
+    monkeypatch.setattr(R, "plan", lambda hours, ids: R.__dict__["_plan_orig"](hours, ids, fake_get, BASE, history()))
+    monkeypatch.setattr(R, "regenerate", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no writes in a dry run")))
+    out = tmp_path / "report.md"
+    assert R.main(["--report", str(out)]) == 0
+    text = out.read_text()
+    assert "dry run" in text and "| 4574 |" in text and "new cars rolling off" in text and "UPI payment" in text
+    log = [json.loads(line) for line in (tmp_path / "log.jsonl").read_text().splitlines()]
+    assert log[0]["mode"] == "dry-run" and log[0]["post_id"] == 4574
+
+
+def test_bad_post_ids_rejected():
+    assert R.main(["--post-ids", "12;rm"]) == 2
+
+
+R._plan_orig = R.plan
+
+
+def test_workflow_is_manual_dry_run_by_default_and_gemini_only():
+    wf = (R.ROOT / ".github" / "workflows" / "image-regen.yml").read_text()
+    assert "workflow_dispatch" in wf and "schedule" not in wf and "default: dry-run" in wf
+    assert "ubuntu-24.04" in wf and "group: publish" in wf and "POLLINATIONS" not in wf

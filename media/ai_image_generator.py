@@ -71,6 +71,10 @@ TARGET_W, TARGET_H = 1200, 675
 # Tier 1: Real company logo (Wikimedia Commons, logo/wordmark filtered)
 # ==============================================================================
 
+LOGO_GENERIC_WORDS = {"india", "indian", "limited", "ltd", "pvt", "private", "the", "and", "company", "corporation",
+                      "corp", "inc", "plc", "group"}
+
+
 def fetch_company_logo(company_name: str) -> Optional[Tuple[bytes, str]]:
     """
     Official, unmodified company logo under media/logo_policy.py rules:
@@ -94,7 +98,7 @@ def fetch_company_logo(company_name: str) -> Optional[Tuple[bytes, str]]:
 
     # Strip corporate fluff and event keywords so query targets the core company name
     clean_name = re.sub(
-        r"\b(ltd|limited|ipo|shares?|stock|commercial vehicle|demerger|merger|ofs|fpo|debut|listing|credit upgrade|results|q[1-4]|dividend|bonus|analysis|preview)\b",
+        r"\b(ltd|limited|ipo|shares?|stock|commercial vehicle|demerger|merger|ofs|fpo|debut|listing|credit upgrade|results|q[1-4]|dividend|bonus|analysis|preview|review)\b|['’]s\b|:",
         "", company_name, flags=re.I
     ).strip()
     if not clean_name:
@@ -120,7 +124,11 @@ def fetch_company_logo(company_name: str) -> Optional[Tuple[bytes, str]]:
     if not pages:
         return None
 
-    name_tokens = [t.lower() for t in re.findall(r"[a-zA-Z]{3,}", clean_name)]
+    # Every distinctive word of the name must be in the file name ("Airtel Money" never gets the plain
+    # "Airtel" logo, "Inox Air Products" never a different "Inox" company's logo).
+    name_tokens = [t.lower() for t in re.findall(r"[a-zA-Z]{3,}", clean_name) if t.lower() not in LOGO_GENERIC_WORDS]
+    if not name_tokens:
+        return None
     candidates = []
     for page in pages.values():
         title = page.get("title", "").lower()
@@ -142,7 +150,7 @@ def fetch_company_logo(company_name: str) -> Optional[Tuple[bytes, str]]:
         if width and width < 120:
             continue
         token_hits = sum(1 for t in name_tokens if t in title)
-        if token_hits == 0:
+        if token_hits < len(name_tokens):
             continue
         license_name = ((imageinfo.get("extmetadata") or {}).get("LicenseShortName") or {}).get("value", "")
         if not LP.license_is_known(license_name):

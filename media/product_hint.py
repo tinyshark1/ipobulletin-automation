@@ -4,11 +4,18 @@ Product / industry visual hint for AI scene images.
 Readers should recognise what a company makes from the picture alone (a smart-ring company gets a
 smart ring, a refiner gets a refinery), without the image ever naming or depicting the company.
 
-get_product_hint(headline, article_text, company_name) -> {"phrase", "source", "sector"}
-  1. keyword map over the headline, then the article body (free, instant, ~60 sectors);
-  2. if nothing matches: ONE cheap Gemini text call (gemini-2.5-flash, <= 60 output tokens), only
-     while the monthly text budget guard (GEMINI_TEXT_MONTHLY_BUDGET_USD) allows it;
-  3. otherwise phrase=None and the scene engine keeps its current story/sector scene.
+get_product_hint(headline, article_text, company_name) -> {"phrase", "source", "sector", "confidence"}
+  1. keyword map over the headline and company name ("high" confidence);
+  2. else the article body, visible text only (CSS / scripts stripped), and only with strong evidence:
+     >= 3 keyword hits of one sector ("medium"; sectors whose words appear in every IPO story need the headline);
+  3. else ONE cheap Gemini text call (gemini-2.5-flash, <= 60 output tokens), only while the monthly text
+     budget guard allows it, and only kept when the phrase itself names a known sector ("medium");
+  4. otherwise phrase=None (relevance gate): the scene engine uses a neutral finance / IPO scene instead
+     of guessing a product.
+
+Root cause of the 1-2 Oct 2026 "car factory on every post" bug: the body scan read the article's inline
+<style> block as text, and CSS such as "height: auto" / "overflow-x: auto" matched the automobile keyword
+"auto" (and ".container" matched ports). Fixed by stripping CSS / scripts and by the relevance gate.
 
 Hard rule, enforced by sanitize(): a phrase never contains the company name, a ticker, a brand or
 trademark, a product model name or a real person. Such words are stripped, and a phrase that still
@@ -26,11 +33,11 @@ HINT_MODEL = "gemini-2.5-flash"
 HINT_MAX_TOKENS = 60
 HINT_EST_COST = 0.0005          # generous estimate for one short call, used for the budget check
 BODY_CHARS = 4000
-BODY_MIN_HITS = 2
+BODY_MIN_HITS = 3               # body evidence: at least this many keyword hits of one sector in visible text
 # Sectors whose words turn up in almost every IPO article body (ASBA banks, loan repayment from proceeds,
 # "power" to raise funds...). They only count when the headline names them.
 HEADLINE_ONLY = {"bank", "nbfc", "amc_broking", "insurance", "fintech_payments", "ai_tech", "power", "travel",
-                 "construction_epc", "agri", "entertainment"}
+                 "construction_epc", "agri", "entertainment", "ports_shipping", "data_centre", "it_services"}
 
 # (sector, keyword patterns, generic visual phrase). Order matters: specific before general.
 # Keywords may include brand names (input only); phrases never do.
@@ -118,7 +125,7 @@ PRODUCT_MAP: List[Tuple[str, List[str], str]] = [
     ("commercial_vehicles", [r"commercial vehicles?", r"\btrucks?\b", r"\bbuses\b", r"\bcv\b"],
      "a line of new trucks parked at a plant yard"),
     ("automobile", [r"automobiles?", r"automakers?", r"car ?makers?", r"passenger vehicles?", r"\bcars?\b", r"\bsuvs?\b",
-                    r"\bauto\b"],
+                    r"auto (?:sector|stocks?|makers?|industry|companies|majors|maker|company|dealers?)"],
      "new cars rolling off a bright assembly line"),
     ("solar", [r"solar", r"photovoltaic", r"\bpv modules?\b", r"solar cells?", r"rooftop solar"],
      "solar panels on a rooftop under bright sun"),
@@ -131,12 +138,16 @@ PRODUCT_MAP: List[Tuple[str, List[str], str]] = [
      "high-voltage transmission towers across fields at sunrise"),
     ("cables_wires", [r"cables?", r"\bwires?\b", r"conductors?"],
      "large drums of coiled electrical cable in a factory"),
+    ("industrial_gases", [r"industrial gas(?:es)?", r"air products", r"oxygen", r"nitrogen", r"argon", r"air separation",
+                          r"medical gas(?:es)?", r"speciality gas(?:es)?", r"specialty gas(?:es)?", r"gas cylinders?"],
+     "rows of steel industrial gas cylinders beside a tall air separation plant"),
     ("consumer_durables", [r"air ?conditioners?", r"\bacs?\b", r"refrigerators?", r"washing machines?", r"appliances?",
                            r"consumer durables?", r"televisions?", r"\bfans?\b"],
      "modern home appliances in a bright showroom"),
     ("real_estate", [r"real estate", r"realty", r"housing projects?", r"residential projects?", r"apartments?",
-                     r"(?:real estate|property) developers?"],
-     "a new residential tower with balconies against a blue sky"),
+                     r"(?:real estate|property) developers?", r"homes? (?:ipo|limited|ltd)", r"home builders?",
+                     r"housing (?:ipo|limited|ltd|developers?)"],
+     "a hand holding new house keys in front of a modern residential apartment building"),
     ("construction_epc", [r"\bepc\b", r"infrastructure", r"\binfra\b", r"construction", r"highways?", r"bridges?",
                           r"metro rail", r"roads?"],
      "a highway flyover under construction with cranes"),
@@ -166,7 +177,7 @@ PRODUCT_MAP: List[Tuple[str, List[str], str]] = [
     ("ai_tech", [r"artificial intelligence", r"\bai\b", r"generative", r"machine learning"],
      "a glowing neural-network visual on a large screen in a dark office"),
     ("fintech_payments", [r"fintech", r"payments?", r"\bupi\b", r"wallets?", r"digital lending", r"lending app",
-                          r"payment gateway"],
+                          r"payment gateway", r"mobile money", r"money (?:ipo|app|limited|ltd)", r"pay (?:ipo|app)"],
      "a phone making a UPI payment at a shop counter"),
     ("nbfc", [r"\bnbfcs?\b", r"non-banking", r"microfinance", r"gold loans?", r"vehicle finance", r"housing finance",
               r"loans?"],
@@ -233,7 +244,8 @@ GENERIC_NAME_WORDS = {
     "capital", "pharma", "pharmaceuticals", "chemicals", "foods", "food", "motors", "auto", "textiles", "infra",
     "infrastructure", "realty", "housing", "logistics", "retail", "healthcare", "hospitals", "life", "sciences",
     "engineering", "electricals", "electronics", "cables", "wires", "metals", "minerals", "mining", "agro", "dairy",
-    "beverages", "jewellers", "jewellery", "home", "smart", "ring", "rings", "and", "of", "the", "new", "first",
+    "beverages", "jewellers", "jewellery", "home", "homes", "smart", "ring", "rings", "and", "of", "the", "new", "first",
+    "air", "products", "gas", "gases", "money", "pay", "payments", "investor", "investors", "preview", "review",
 }
 
 # Entities research/verifier.extract_entity_name() returns for market / macro stories: no product to show.
@@ -306,32 +318,38 @@ def sanitize(phrase: Optional[str], company_name: str = "", extra_forbidden: Ite
 
 
 def _plain(html_or_text: str) -> str:
-    t = re.sub(r"<[^>]+>", " ", html_or_text or "")
+    """Visible text only: <style> / <script> blocks, comments and tags removed (CSS like "height: auto" once
+    matched the automobile keyword)."""
+    t = re.sub(r"(?is)<(style|script|noscript|svg)\b.*?</\1\s*>", " ", html_or_text or "")
+    t = re.sub(r"(?s)<!--.*?-->", " ", t)
+    t = re.sub(r"<[^>]+>", " ", t)
     return re.sub(r"\s+", " ", t)
 
 
-def _match_patterns(text: str) -> List[Tuple[int, int, str, str]]:
-    """[(hits, order, sector, phrase)] for every sector with at least one keyword hit."""
+def _match_patterns(text: str) -> List[Tuple[int, int, str, str, int]]:
+    """[(hits, order, sector, phrase, distinct keywords hit)] for every sector with at least one keyword hit."""
     low = f" {text.lower()} "
     out = []
     for order, (sector, patterns, phrase) in enumerate(PRODUCT_MAP):
-        hits = sum(len(re.findall(r"(?<![a-z0-9])(?:" + p + r")(?![a-z0-9])", low)) for p in patterns)
+        counts = [len(re.findall(r"(?<![a-z0-9])(?:" + p + r")(?![a-z0-9])", low)) for p in patterns]
+        hits = sum(counts)
         if hits:
-            out.append((hits, order, sector, phrase))
+            out.append((hits, order, sector, phrase, sum(1 for c in counts if c)))
     return out
 
 
-def keyword_hint(headline: str, article_text: str = "") -> Optional[Tuple[str, str]]:
-    """(sector, phrase) from the keyword map: first map entry matching the headline, else the body's best."""
-    head = _match_patterns(headline or "")
+def keyword_hint(headline: str, article_text: str = "", company_name: str = "") -> Optional[Tuple[str, str, str]]:
+    """(sector, phrase, confidence): first map entry matching the headline / company name ("high"), else the
+    body's best match with strong evidence ("medium"), else None."""
+    head = _match_patterns(f"{headline or ''} . {company_name or ''}")
     if head:
         head.sort(key=lambda m: m[1])                         # map order: specific before general
-        return head[0][2], head[0][3]
+        return head[0][2], head[0][3], "high"
     body = [m for m in _match_patterns(_plain(article_text)[:BODY_CHARS])
             if m[0] >= BODY_MIN_HITS and m[2] not in HEADLINE_ONLY]
     if body:
         body.sort(key=lambda m: (-m[0], m[1]))
-        return body[0][2], body[0][3]
+        return body[0][2], body[0][3], "medium"
     return None
 
 
@@ -392,17 +410,22 @@ def llm_hint(headline: str, article_text: str, company_name: str,
 
 def get_product_hint(headline: str, article_text: str = "", company_name: str = "",
                      llm_caller: Optional[Callable[[str], Tuple[Optional[str], int, int]]] = None) -> Dict:
-    """{"phrase": str|None, "source": "keyword"|"llm"|"none", "sector": str|None}"""
-    kw = keyword_hint(headline, article_text)
+    """{"phrase": str|None, "source": "keyword"|"llm"|"none", "sector": str|None,
+        "confidence": "high"|"medium"|"none"}. phrase=None means: use a neutral finance / IPO scene."""
+    kw = keyword_hint(headline, article_text, company_name)
     if kw:
         phrase = sanitize(kw[1], company_name)
         if phrase:
-            return {"phrase": phrase, "source": "keyword", "sector": kw[0]}
+            return {"phrase": phrase, "source": "keyword", "sector": kw[0], "confidence": kw[2]}
     try:
         phrase = llm_hint(headline, article_text, company_name, llm_caller)
     except Exception as e:
         print(f"[PRODUCT HINT] LLM hint failed: {type(e).__name__}")
         phrase = None
     if phrase:
-        return {"phrase": phrase, "source": "llm", "sector": None}
-    return {"phrase": None, "source": "none", "sector": None}
+        # Relevance gate: an LLM phrase is kept only when it clearly shows a known sector.
+        known = sorted(_match_patterns(phrase), key=lambda m: m[1])
+        if known:
+            return {"phrase": phrase, "source": "llm", "sector": known[0][2], "confidence": "medium"}
+        print("[PRODUCT HINT] LLM phrase names no known sector; using a neutral scene")
+    return {"phrase": None, "source": "none", "sector": None, "confidence": "none"}

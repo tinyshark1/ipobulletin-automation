@@ -27,9 +27,14 @@ What this engine does differently
    it; India's IT Amendment Rules 2026 ask for labelling of synthetic images),
    plus the IPO BULLETIN brand pill / tile and brand rights metadata (media/branding.py).
 5. Makes the company's product / industry the main subject when media/product_hint.py finds a
-   generic, name-free visual for it (keyword map, then one budget-guarded Gemini text call).
-6. Optionally adds the company's official logo, unmodified, as a small top-left inset,
-   only when data/logo_sources.json records it with a known licence (media/logo_policy.py).
+   generic, name-free visual for it with confidence (headline / company name, or strong body evidence).
+   Otherwise (relevance gate) a company story gets a neutral finance / IPO scene ("story:neutral:*",
+   exchange board, offer documents), never a guessed product. The same product scene type is not used
+   for two consecutive posts unless both are clearly about that industry.
+6. Adds the company's official logo, unmodified, as a small top-left inset for identification, only from
+   a verified source with a known licence: data/logo_sources.json, else the licence-checked Wikimedia
+   Commons lookup (every distinctive word of the name must be in the file name), which records it
+   (media/logo_policy.py). LOGO_LOOKUP=off disables the lookup.
 
 Hard rules (legal and editorial)
 --------------------------------
@@ -162,6 +167,16 @@ STORY_SCENES: Dict[str, List[str]] = {
         "a gavel and a thick blank rulebook on a wooden table, dramatic side light",
         "a government office corridor with files stacked on shelves, soft daylight",
         "a close-up of a fountain pen signing a blank document on a desk",
+    ],
+    # Neutral finance / IPO scenes: used when the company's product or industry can't be identified with
+    # confidence (media/product_hint.py relevance gate), instead of guessing a product.
+    "neutral": [
+        "a large electronic stock exchange board with abstract green and red figures glowing in a quiet trading hall, no readable text",
+        "a stack of printed IPO offer documents with blank covers on a desk beside reading glasses and a pen",
+        "an investor's desk with a laptop showing an abstract rising chart next to a blank prospectus and a cup of tea",
+        "a close-up of a hand turning the pages of a thick blank offer document, soft window light",
+        "rows of trading monitors with abstract candlestick charts in a dim brokerage office, no people in focus",
+        "a smartphone showing an abstract IPO application screen with blank fields, resting on a blank prospectus",
     ],
     "stock_move": [
         "a trader leaning back in a chair in front of several monitors with abstract red and green charts, seen from behind",
@@ -475,7 +490,8 @@ CAPTION = "AI-generated illustration · IPO Bulletin"
 
 def build_scene_prompt(title: str, category: str = "", slug: str = "", attempt: int = 0,
                        history: Optional[Dict] = None, sector_hint: str = "",
-                       product_hint: Optional[str] = None) -> Tuple[str, Dict]:
+                       product_hint: Optional[str] = None, neutral: bool = False,
+                       hint_sector: Optional[str] = None) -> Tuple[str, Dict]:
     """Returns (prompt, combo). Deterministic for (slug, attempt); avoids recent combos.
 
     `product_hint` (media/product_hint.py): a generic, name-free product/industry phrase. When given it
@@ -488,7 +504,11 @@ def build_scene_prompt(title: str, category: str = "", slug: str = "", attempt: 
     rng = random.Random(seed)
 
     pool: List[Tuple[str, str]] = [(f"story:{story}:{i}", s) for i, s in enumerate(STORY_SCENES[story])]
-    if sector and sector in SECTOR_SCENES:
+    if neutral:
+        # company story without a confident product / industry: neutral finance / IPO scene, no sector guess
+        pool = [(f"story:neutral:{i}", s) for i, s in enumerate(STORY_SCENES["neutral"])]
+        sector = None
+    elif sector and sector in SECTOR_SCENES:
         # sector scenes are weighted up for company-specific stories
         pool += [(f"sector:{sector}:{i}", s) for i, s in enumerate(SECTOR_SCENES[sector])] * 2
 
@@ -504,7 +524,7 @@ def build_scene_prompt(title: str, category: str = "", slug: str = "", attempt: 
         best = best or (scene_id, scene, setting)
     scene_id, scene, setting = best  # type: ignore[misc]
     if product_hint:
-        scene_id, scene = "product", product_hint
+        scene_id, scene = f"product:{hint_sector or 'other'}", product_hint
 
     combo = {
         "story": story, "sector": sector, "sentiment": sentiment,
@@ -808,9 +828,39 @@ def finish_image(raw: bytes, label: str, description: str, logo_bytes: Optional[
 # --------------------------------------------------------------------------------------
 # Public entry point
 # --------------------------------------------------------------------------------------
+def logo_company_name(name: str) -> str:
+    """Company name for the logo lookup: "IPO Preview: Shah Investor's Home" -> "Shah Investor's Home"."""
+    n = re.sub(r"^\s*(?:ipo|sme ipo)?\s*(?:preview|review|analysis|update|explainer)\s*:\s*", "", name or "", flags=re.I)
+    return re.sub(r"\s+ipo\s*$", "", n, flags=re.I).strip()
+
+
+def company_logo(company_name: str, lookup=None):
+    """(logo bytes, source entry) for an official, unmodified logo with a known licence, or (None, None).
+    Recorded logos (data/logo_sources.json) first, then the licence-checked Wikimedia Commons lookup
+    (media/ai_image_generator.fetch_company_logo), which records what it finds."""
+    from media import logo_policy as LP
+    name = logo_company_name(company_name)
+    if len(name) < 3 or LP.is_blocked(name):
+        return None, None
+    rec = LP.recorded_logo_bytes(name)
+    if rec:
+        return rec
+    if lookup is None:
+        if os.getenv("LOGO_LOOKUP", "on").lower() in ("off", "0", "false", "no"):
+            return None, None
+        from media.ai_image_generator import fetch_company_logo as lookup
+    found = lookup(name)
+    if not found:
+        return None, None
+    entry = LP.get_recorded_logo(name) or {}
+    if not entry:                  # the lookup must have recorded a licence; otherwise no logo
+        return None, None
+    return found[0], entry
+
+
 def generate_scene_image(title: str, category: str = "", slug: str = "", sector_hint: str = "",
                          out_dir: Optional[Path] = None, generator=None, company_name: str = "",
-                         article_text: str = "", hint_llm_caller=None) -> Optional[Dict]:
+                         article_text: str = "", hint_llm_caller=None, logo_lookup=None) -> Optional[Dict]:
     """
     Returns {"path", "alt", "caption", "prompt", "model", "combo", "logo", "product_hint"} or None.
     `article_text` + `company_name` feed media/product_hint.py (keyword map, then one budget-guarded
@@ -839,30 +889,38 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
     out_dir.mkdir(parents=True, exist_ok=True)
     slug = slug or re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60]
     logo_bytes, logo_entry = None, None
-    if company_name:
+    if company_name and logo_lookup is not False:
         try:
-            from media.logo_policy import recorded_logo_bytes
-            rec = recorded_logo_bytes(company_name)
-            if rec:
-                logo_bytes, logo_entry = rec
+            logo_bytes, logo_entry = company_logo(company_name, logo_lookup)
         except Exception as e:
-            print(f"[SCENE] logo lookup skipped: {e}")
+            print(f"[SCENE] logo lookup skipped: {type(e).__name__}")
 
-    hint = {"phrase": None, "source": "none", "sector": None}
+    hint = {"phrase": None, "source": "none", "sector": None, "confidence": "none"}
+    company_story = False
     try:
         from media.product_hint import get_product_hint, is_company
-        if is_company(company_name):
+        company_story = is_company(company_name)
+        if company_story:
             hint = get_product_hint(title, article_text, company_name, llm_caller=hint_llm_caller)
     except Exception as e:
         print(f"[SCENE] product hint skipped: {type(e).__name__}")
+    # Scene-type de-dup: the same product scene type twice in a row only when both posts are clearly
+    # about that industry (headline / company-name match), never for unrelated posts.
+    last = (history.get("items") or [{}])[-1]
+    if hint["phrase"] and hint.get("confidence") != "high" and hint["sector"] and hint["sector"] == last.get("hint_sector"):
+        print(f"[SCENE] {hint['sector']} scene was used for the previous post and this match is not certain; neutral scene")
+        hint = {"phrase": None, "source": "none", "sector": None, "confidence": "none"}
+    neutral = company_story and not hint["phrase"]
     if hint["phrase"]:
-        print(f"[SCENE] product hint ({hint['source']}): {hint['phrase']}")
+        print(f"[SCENE] product hint ({hint['source']}, {hint.get('confidence')}): {hint['phrase']}")
+    elif neutral:
+        print("[SCENE] no confident product / industry match: neutral finance / IPO scene")
 
     history["provider_seq"] = int(history.get("provider_seq", 0)) + 1   # flips the alternation per post
     provider_idx = 0
     for attempt in range(2):
         prompt, combo = build_scene_prompt(title, category, slug, attempt, history, sector_hint,
-                                           product_hint=hint["phrase"])
+                                           product_hint=hint["phrase"], neutral=neutral, hint_sector=hint["sector"])
         raw, model = None, ""
         while provider_idx < len(plan):
             prov = plan[provider_idx]
@@ -896,6 +954,7 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
             "date": _dt.datetime.now().isoformat(timespec="seconds"), "slug": slug, "model": model,
             "dhash": h, **{k: combo[k] for k in ("story", "sector", "scene_id", "setting", "shot", "light", "style")},
             "product_hint": hint["phrase"], "hint_source": hint["source"], "hint_sector": hint["sector"],
+            "hint_confidence": hint.get("confidence"), "logo": bool(logo_entry),
         })
         _save_history(history)
         caption = CAPTION
