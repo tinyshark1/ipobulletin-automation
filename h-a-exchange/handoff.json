@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4672,
+      "title": "Carlsberg India IPO: SEBI Nod, Market Entry & Valuation Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/carlsberg-india-ipo-sebi-nod-market-entry-valuation-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-03 05:56:30 PM IST"
+    },
+    {
+      "id": 4669,
+      "title": "Anthropic IPO: $2 Trillion Valuation Target & AI Sector Implications",
+      "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-2-trillion-valuation-target-ai-sector-implications/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-03 05:56:30 PM IST"
+    },
+    {
       "id": 4667,
       "title": "Vedanta Group: Unpacking Dividend Strategies & Shareholder Payouts",
       "link": "https://ipobulletin.com/market-analysis/vedanta-group-unpacking-dividend-strategies-shareholder-payouts/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/airtel-money-ipo-5-3-billion-valuation-1-96-share-price-lse-listing-dynamics/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-02 04:27:07 AM IST"
-    },
-    {
-      "id": 4572,
-      "title": "Asian Markets: Global Bond Volatility Triggers Sharp Sell-Off Ahead of US Jobs Data",
-      "link": "https://ipobulletin.com/?p=4572",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-02 04:27:07 AM IST"
-    },
-    {
-      "id": 4568,
-      "title": "RBI FX Forward Book: $200 Billion Peak Signals Policy Shift",
-      "link": "https://ipobulletin.com/?p=4568",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-02 03:26:36 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-03 05:48:25 PM IST",
+  "last_updated_at": "2026-10-03 05:56:30 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-03 05:48:25 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-03 05:56:30 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }

@@ -48,6 +48,30 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Logo_Hyundai_Electronics_%282021%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "Public domain",
       "recorded": "2026-10-02"
+    },
+    "tcs": {
+      "name": "TCS",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jaguar_TCS_Racing_Logo_2024.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Jaguar_TCS_Racing_Logo_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "recorded": "2026-10-03"
+    },
+    "infosys": {
+      "name": "Infosys",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Infosys_XD_LOGO_HORIZ.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Infosys_XD_LOGO_HORIZ.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY-SA 4.0",
+      "recorded": "2026-10-03"
+    },
+    "wipro": {
+      "name": "Wipro",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wipro-logo-edited.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Wipro-logo-edited.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY-SA 4.0",
+      "recorded": "2026-10-03"
     }
   }
 }
