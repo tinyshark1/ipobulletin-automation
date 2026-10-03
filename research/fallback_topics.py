@@ -772,7 +772,8 @@ def get_dynamic_fallback_topics(count_needed: int, excluded_entities: List[str] 
         for angle in DYNAMIC_ANGLES:
             title = angle["title_fmt"].format(entity=ent)
             slug = ent.lower().replace(" ", "-").replace("&", "and") + "-" + angle["slug_suffix"]
-            url = f"https://ipobulletin.com/research-desk/{slug}"
+            date_str = current_date.strftime("%Y%m%d")
+            url = f"https://ipobulletin.com/research-desk/{slug}-{date_str}"
             
             if is_duplicate(url, title, entity=ent):
                 continue
@@ -825,7 +826,8 @@ def get_fallback_topics(count_needed: int = 1) -> List[Dict[str, Any]]:
         entity = item.get("entity", "")
         title = item.get("title", "")
         slug = entity.lower().replace(" ", "-").replace("&", "and")
-        url = f"https://ipobulletin.com/research-desk/{slug}"
+        date_str = current_date.strftime("%Y%m%d")
+        url = f"https://ipobulletin.com/research-desk/{slug}-{date_str}"
 
         # Deduplication check against published database and live WP
         if is_duplicate(url, title, entity=entity):

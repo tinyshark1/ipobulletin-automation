@@ -125,7 +125,7 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
           FORCE_TOPIC: ${{ github.event.inputs.topic || '' }}
-          SAME_COMPANY_HOURS: ${{ vars.SAME_COMPANY_HOURS || '48' }}
+          SAME_COMPANY_HOURS: ${{ (github.event_name == 'workflow_dispatch') && '0' || (vars.SAME_COMPANY_HOURS || '12') }}
           PRIMARY_SOURCE_RULE: ${{ vars.PRIMARY_SOURCE_RULE || 'off' }}
         run: |
           # 0, 1 or 2 posts this run (window, spacing, daily cap; content/publish_pace.py)

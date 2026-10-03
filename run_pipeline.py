@@ -39,6 +39,7 @@ from media.featured_image import get_or_generate_image, get_inline_reference_htm
 from research.market_data import detect_ticker, fetch_live_quote, generate_live_ticker_card_html
 from publisher.wp_client import test_connection, upload_featured_image, upload_media_asset, publish_post, wait_for_pending_notifications, sync_author_profile
 from seo.ai_schema_builder import AUTHOR_NAME, AUTHOR_DESCRIPTION
+from quality import publish_rules as rules
 
 def slugify(text: str) -> str:
     cleaned = re.sub(r"[^\w\s-]", "", text.lower())
@@ -195,6 +196,13 @@ def run():
         if entity and is_duplicate(url, title, entity=entity):
             print(f"[SKIP RECENT DUPE] Entity '{entity}' was already covered recently.")
             continue
+
+        # Check if entity was already covered within same_company_hours window (prevent wasting AI tokens)
+        if entity and rules.same_company_hours() > 0 and not (os.getenv("FORCE_PUBLISH") == "1" or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"):
+            earlier = rules.same_company_posts(entity, title, rules.recent_site_posts(rules.same_company_hours()))
+            if earlier and not rules.looks_like_hard_news(item):
+                print(f"[SKIP SAME COMPANY WINDOW] Entity '{entity}' already covered in last {rules.same_company_hours()}h.")
+                continue
 
         print(f"[VERIFIED] '{dossier.get('entity')}' corroborated across primary sources")
         item["verified_dossier"] = dossier
