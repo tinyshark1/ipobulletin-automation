@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4631,
+      "title": "Sarva Foam Industries IPO: DRHP Filed, \u20b990 Cr Capex & Debt Reduction Strategy",
+      "link": "https://ipobulletin.com/ipo-news-analysis/sarva-foam-industries-ipo-drhp-filed-%e2%82%b990-cr-capex-debt-reduction-strategy/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-03 03:29:33 AM IST"
+    },
+    {
       "id": 4602,
       "title": "Gold Prices: Why Yellow Metal Is Falling Despite Cooler Inflation Data",
       "link": "https://ipobulletin.com/?p=4602",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/anarock-ipo-inside-the-%e2%82%b91000-cr-issue-business-model-growth-drivers/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-01 10:23:33 PM IST"
-    },
-    {
-      "id": 4543,
-      "title": "VINOD TEXWORLD Listing: SME Segment Performance & Investor Outlook",
-      "link": "https://ipobulletin.com/listing-day-reviews/vinod-texworld-listing-sme-segment-performance-investor-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-01 09:25:44 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-02 07:27:46 AM IST",
+  "last_updated_at": "2026-10-03 03:29:33 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-02 07:27:46 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-03 03:29:33 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }

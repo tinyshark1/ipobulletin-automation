@@ -1,0 +1,394 @@
+{
+ "abhhealthcare": {
+  "name": "ABH Healthcare Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ABH&series=SME&type=Past"
+ },
+ "acevector": {
+  "name": "AceVector Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ACEVECTOR&series=EQ&type=Past"
+ },
+ "adroit": {
+  "name": "Adroit Industries (India) Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ADROITIND&series=EQ&type=Past"
+ },
+ "alpinetexworld": {
+  "name": "Alpine Texworld Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ALPINETEX&series=EQ&type=Past"
+ },
+ "anawilwireandengineering": {
+  "name": "Anawil Wire and Engineering Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ANAWIL&series=SME&type=Past"
+ },
+ "annuprojects": {
+  "name": "Annu Projects Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ANNU&series=EQ&type=Past"
+ },
+ "aonesteels": {
+  "name": "A-One Steels India Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AONESTEELS&series=EQ&type=Past"
+ },
+ "ardee": {
+  "name": "Ardee Industries Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ARDEE&series=EQ&type=Past"
+ },
+ "armeeinfotech": {
+  "name": "ArMee Infotech Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ARMEE&series=EQ&type=Past"
+ },
+ "ashutoshfibre": {
+  "name": "Ashutosh Fibre Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ASHUTOSH&series=SME&type=Past"
+ },
+ "assetreconstruction": {
+  "name": "Asset Reconstruction Company (India) Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ARCIL&series=EQ&type=Past"
+ },
+ "augmontenterprises": {
+  "name": "Augmont Enterprises Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AUGMONT&series=EQ&type=Past"
+ },
+ "axiomgasengineering": {
+  "name": "Axiom Gas Engineering Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AXIOMGAS&series=SME&type=Past"
+ },
+ "beharilalengineering": {
+  "name": "Behari Lal Engineering Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BLEL&series=EQ&type=Past"
+ },
+ "benchmarkinfotechservices": {
+  "name": "Bench Mark Infotech Services Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BMISL&series=SME&type=Past"
+ },
+ "caliberminingandlogistics": {
+  "name": "Caliber Mining and Logistics Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CMLL&series=EQ&type=Past"
+ },
+ "coreintegraconsultingservices": {
+  "name": "Coreintegra Consulting Services Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=COREIN&series=SME&type=Past"
+ },
+ "credentconnectncare": {
+  "name": "Credent Connect N Care Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CREDENT&series=SME&type=Past"
+ },
+ "cubehighwaystrust": {
+  "name": "Cube Highways Trust",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CUBEINVIT&series=IV&type=Past"
+ },
+ "deepajewellers": {
+  "name": "Deepa Jewellers Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=DEEPA&series=EQ&type=Past"
+ },
+ "dhoottransmission": {
+  "name": "Dhoot Transmission Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=DHOOTTRANS&series=EQ&type=Past"
+ },
+ "elevatecampuses": {
+  "name": "Elevate Campuses Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ELEVATE&series=EQ&type=Past"
+ },
+ "esdssoftwaresolution": {
+  "name": "ESDS Software Solution Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ESDS&series=EQ&type=Past"
+ },
+ "eventions": {
+  "name": "Eventions Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=EVENTIONS&series=SME&type=Active"
+ },
+ "fascinatetextiles": {
+  "name": "Fascinate Textiles Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FASCINATE&series=SME&type=Past"
+ },
+ "gajaalternativeassetmanagement": {
+  "name": "Gaja Alternative Asset Management Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GAJA&series=EQ&type=Past"
+ },
+ "germangreensteelandpower": {
+  "name": "German Green Steel and Power Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GERMAN&series=EQ&type=Past"
+ },
+ "glasswallsystems": {
+  "name": "Glass Wall Systems (India) Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GLASSWALL&series=EQ&type=Past"
+ },
+ "greenasiaimpex": {
+  "name": "Green Asia Impex Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GREENASIA&series=SME&type=Past"
+ },
+ "happysteels": {
+  "name": "Happy Steels Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HAPPY&series=SME&type=Past"
+ },
+ "heromotors": {
+  "name": "Hero Motors Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HEROMOTORS&series=EQ&type=Past"
+ },
+ "himalayansolar": {
+  "name": "Himalayan Solar Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HIMALAYAN&series=SME&type=Past"
+ },
+ "horizonindustrialparks": {
+  "name": "Horizon Industrial Parks Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HORIZONIND&series=EQ&type=Past"
+ },
+ "hytechengineers": {
+  "name": "Hy-Tech Engineers Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HTEL&series=EQ&type=Past"
+ },
+ "icelectricals": {
+  "name": "IC Electricals Company Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ICELCO&series=SME&type=Past"
+ },
+ "indomim": {
+  "name": "INDO-MIM Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INDOMIM&series=EQ&type=Past"
+ },
+ "jindalsupreme": {
+  "name": "Jindal Supreme (India) Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JSIPL&series=EQ&type=Past"
+ },
+ "junipergreenenergy": {
+  "name": "Juniper Green Energy Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JNPR&series=EQ&type=Past"
+ },
+ "kanoharelectricals": {
+  "name": "Kanohar Electricals Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=KANOHAR&series=EQ&type=Past"
+ },
+ "karamtaraengineering": {
+  "name": "Karamtara Engineering Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=KARAMTARA&series=EQ&type=Past"
+ },
+ "kheriaautocomp": {
+  "name": "Kheria Autocomp Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=KHERIAAUTO&series=SME&type=Past"
+ },
+ "kusumgar": {
+  "name": "Kusumgar Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=KUSUMGAR&series=EQ&type=Past"
+ },
+ "lalithaajewellerymart": {
+  "name": "Lalithaa Jewellery Mart Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LALITHAA&series=EQ&type=Past"
+ },
+ "laserpowerandinfra": {
+  "name": "Laser Power & Infra Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LASERPOWER&series=EQ&type=Past"
+ },
+ "lccprojects": {
+  "name": "LCC Projects Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LCCPROJECT&series=EQ&type=Past"
+ },
+ "leap": {
+  "name": "Leap India Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LEAP&series=EQ&type=Past"
+ },
+ "lohiacorp": {
+  "name": "Lohia Corp Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LCL&series=EQ&type=Past"
+ },
+ "lumino": {
+  "name": "Lumino Industries Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LUMINO&series=EQ&type=Past"
+ },
+ "madhurknitcrafts": {
+  "name": "Madhur Knit Crafts Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MADHURKNIT&series=SME&type=Past"
+ },
+ "manikaplastech": {
+  "name": "Manika Plastech Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MANIKA&series=EQ&type=Past"
+ },
+ "manipalhealthenterprises": {
+  "name": "Manipal Health Enterprises Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MANIPALHOS&series=EQ&type=Past"
+ },
+ "manipalpaymentandidentitysolutions": {
+  "name": "Manipal Payment and Identity Solutions Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MPIMANIPAL&series=EQ&type=Past"
+ },
+ "metalictechnoforge": {
+  "name": "Metalic Technoforge Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=METALIC&series=SME&type=Past"
+ },
+ "milkymistdairyfood": {
+  "name": "Milky Mist Dairy Food Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MILKYMIST&series=EQ&type=Past"
+ },
+ "molbiodiagnostics": {
+  "name": "Molbio Diagnostics Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MOLBIO&series=EQ&type=Past"
+ },
+ "moneyview": {
+  "name": "Moneyview Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MONEYVIEW&series=EQ&type=Past"
+ },
+ "mvelectrosystems": {
+  "name": "MV Electrosystems Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MVELECTRO&series=EQ&type=Past"
+ },
+ "nationalstockexchangeof": {
+  "name": "National Stock Exchange of India Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NSE&series=EQ&type=Past"
+ },
+ "nityasgemsandjewellery": {
+  "name": "Nityas Gems and Jewellery Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NITYAS&series=EQ&type=Active"
+ },
+ "optimystixentertainment": {
+  "name": "Optimystix Entertainment India Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=OPTIMYSTIX&series=SME&type=Past"
+ },
+ "orientcables": {
+  "name": "Orient Cables (India) Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ORIENTCABL&series=EQ&type=Past"
+ },
+ "papadmaljiagrofoods": {
+  "name": "Papadmalji Agro Foods Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PAPADMALJI&series=SME&type=Past"
+ },
+ "poojalogistics": {
+  "name": "Pooja Logistics Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=POOJALOGIS&series=SME&type=Past"
+ },
+ "pramodinimedicare": {
+  "name": "Pramodini Medicare Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PRAMODINI&series=SME&type=Past"
+ },
+ "pranavconstructions": {
+  "name": "Pranav Constructions Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PRANAV&series=EQ&type=Past"
+ },
+ "prasolchemicals": {
+  "name": "Prasol Chemicals Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PRASOLCHEM&series=EQ&type=Past"
+ },
+ "priorityjewels": {
+  "name": "Priority Jewels Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PRIORITY&series=EQ&type=Past"
+ },
+ "propshopeventsandexhibitions": {
+  "name": "Propshop Events and Exhibitions Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PROPSHOP&series=SME&type=Past"
+ },
+ "purplestylelabs": {
+  "name": "Purple Style Labs Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PERNIASPOP&series=EQ&type=Past"
+ },
+ "qualianceinternational": {
+  "name": "Qualiance International Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=QUALIANCE&series=SME&type=Past"
+ },
+ "raysofbeliefforprofitsocialenterprisefpse": {
+  "name": "Rays of Belief Limited- For Profit Social Enterprise (FPSE)",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MOMSBELIEF&series=EQ&type=Past"
+ },
+ "rentomojo": {
+  "name": "Rentomojo Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RENTOMOJO&series=EQ&type=Past"
+ },
+ "rkfashionaccessories": {
+  "name": "R.K. Fashion Accessories Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RKFAL&series=SME&type=Upcoming"
+ },
+ "runwalenterprises": {
+  "name": "Runwal Enterprises Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RUNWALENTR&series=EQ&type=Past"
+ },
+ "sbifundsmanagement": {
+  "name": "SBI Funds Management Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SBIFUNDS&series=EQ&type=Past"
+ },
+ "shahinvestorshome": {
+  "name": "Shah Investor's Home Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHAHINVEST&series=EQ&type=Past"
+ },
+ "shankeshjewellers": {
+  "name": "Shankesh Jewellers Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHANKESH&series=EQ&type=Past"
+ },
+ "shantiinorganics": {
+  "name": "Shanti Inorganics Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHANTIINOR&series=SME&type=Past"
+ },
+ "shiprocket": {
+  "name": "Shiprocket Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHIPROCKET&series=EQ&type=Past"
+ },
+ "skytechinfiniteplatform": {
+  "name": "Skytech Infinite Platform Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SKYTECH&series=SME&type=Past"
+ },
+ "skywaysairservices": {
+  "name": "Skyways Air Services Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SKYWAYS&series=EQ&type=Past"
+ },
+ "smcglobalsecurities": {
+  "name": "SMC Global Securities Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMCG04&series=DEBT&type=Upcoming"
+ },
+ "sonaselection": {
+  "name": "Sonaselection India Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SONA&series=EQ&type=Past"
+ },
+ "spectraatechnologysolutions": {
+  "name": "SpectraA Technology Solutions Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SPECTRAA&series=SME&type=Past"
+ },
+ "srit": {
+  "name": "Srit India Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SRIT&series=EQ&type=Past"
+ },
+ "ssretail": {
+  "name": "SS Retail Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SSRETAIL&series=EQ&type=Past"
+ },
+ "steamhouse": {
+  "name": "Steamhouse India Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=STEAMHOUSE&series=EQ&type=Past"
+ },
+ "sumaxengineering": {
+  "name": "Sumax Engineering Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SUMAX&series=SME&type=Past"
+ },
+ "sunshinepictures": {
+  "name": "Sunshine Pictures Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SUNSHINE&series=EQ&type=Past"
+ },
+ "swastikainfra": {
+  "name": "Swastika Infra Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SWASTIKAIN&series=EQ&type=Past"
+ },
+ "symbiotecpharmalab": {
+  "name": "Symbiotec Pharmalab Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SYMBIOTEC&series=EQ&type=Past"
+ },
+ "technocraftventures": {
+  "name": "Technocraft Ventures Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TECHNOCRAF&series=EQ&type=Past"
+ },
+ "tempsensinstruments": {
+  "name": "Tempsens Instruments (India) Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TEMPSENS&series=EQ&type=Past"
+ },
+ "varmoragranito": {
+  "name": "Varmora Granito Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VARMORA&series=EQ&type=Past"
+ },
+ "veegalanddevelopers": {
+  "name": "Veegaland Developers Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VEEGALAND&series=EQ&type=Past"
+ },
+ "vinodtexworld": {
+  "name": "Vinod Texworld Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VINOD&series=SME&type=Past"
+ },
+ "vishalnirmiti": {
+  "name": "Vishal Nirmiti Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VNL&series=EQ&type=Active"
+ },
+ "xtranettechnologies": {
+  "name": "Xtranet Technologies Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=XTRANET&series=EQ&type=Past"
+ }
+}

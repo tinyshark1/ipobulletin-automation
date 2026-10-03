@@ -787,15 +787,33 @@
    "hint_sector": "textiles",
    "hint_confidence": "medium",
    "logo": false
+  },
+  {
+   "date": "2026-10-03T03:29:27",
+   "slug": "sarva-foam-industries-ipo-drhp-filed-90-cr-capex-debt-reduction-strategy",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3f373c4f4de2c647",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:logistics",
+   "setting": "in Coimbatore",
+   "shot": "high-angle overhead shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "stacked sheets in a warehouse, ready for shipping",
+   "hint_source": "llm",
+   "hint_sector": "logistics",
+   "hint_confidence": "medium",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 2.053
+  "2026-10": 2.12
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 39
+  "2026-10": 40
  },
- "provider_seq": 45
+ "provider_seq": 46
 }
