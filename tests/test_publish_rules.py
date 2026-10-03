@@ -13,7 +13,9 @@ EARLIER = [{"id": 4561, "title": "Shah Investor's Home IPO: Price Band ₹210-22
 @pytest.fixture(autouse=True)
 def tmp_log(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "SKIP_LOG", tmp_path / "skipped_posts.jsonl")
+    monkeypatch.setattr(R, "EXCHANGE_LINKS_FILE", tmp_path / "exchange_links.json")
     R._RECENT.clear()
+    R._EXCHANGE.clear()
     return tmp_path
 
 
@@ -50,7 +52,7 @@ def test_primary_source_kept_added_or_missing():
                                             item={"url": "https://cdn.example.com/docs/ACME_RHP.pdf"})
     assert ok and "Offer document" in out
     out, ok, note = R.ensure_primary_source("Acme IPO opens", '<p><a href="https://www.livemint.com/x">Mint</a></p>',
-                                            item={"url": "https://www.livemint.com/x"})
+                                            item={"url": "https://www.livemint.com/x"}, links={})
     assert not ok and "no primary-source link" in note and out.endswith("</p>")
     assert R.ensure_primary_source("Nifty ends higher", "<p>Text.</p>")[1:] == (True, "not an IPO article")
 
@@ -96,3 +98,37 @@ def test_cap_exempt_needs_a_new_hard_ipo_fact():
     assert R.hard_new_facts("Acme IPO GMP rises", "<p>The GMP is ₹40.</p>", "Acme", []) == []      # GMP is not hard
     earlier = [{"id": 9, "title": "Acme IPO allotment status out", "content": "<p>Allotment status is out.</p>"}]
     assert R.hard_new_facts("Acme IPO allotment out", "<p>Allotment status is out.</p>", "Acme", earlier) == []
+
+
+FEED = [
+    {"companyName": "Eventions Limited", "urls": {"nse": "https://www.nseindia.com/market-data/issue-information?symbol=EVENTIONS&series=SME&type=Active", "bse": None}},
+    {"companyName": "Nityas Gems and Jewellery Limited", "urls": {"nse": "https://www.nseindia.com/market-data/issue-information?symbol=NITYAS&series=EQ&type=Active"}},
+    {"companyName": "Bad Link Ltd", "urls": {"nse": "https://example.com/fake"}},
+]
+
+
+def test_exchange_issue_page_is_added_from_the_feed(tmp_path):
+    links = R.exchange_links(fetch=lambda: FEED)
+    assert "badlink" not in links                                     # only real nseindia / bseindia URLs
+    out, ok, note = R.ensure_primary_source("Eventions SME IPO: ₹112-₹118 Price Band, ₹38.12 Cr Issue",
+                                            "<p>Text.</p>", entity="Eventions")
+    assert ok and note == "added primary-source link (NSE issue page)"
+    assert 'href="https://www.nseindia.com/market-data/issue-information?symbol=EVENTIONS&amp;series=SME&amp;type=Active"' in out
+    assert R.exchange_link_for("", "Nityas Gems IPO GMP today")[1] == "NSE"           # name from the headline
+    assert R.exchange_link_for("Sarva Foam Industries", "Sarva Foam Industries IPO") is None
+    assert json.loads((tmp_path / "exchange_links.json").read_text())                # last good copy saved
+
+
+def test_exchange_feed_down_uses_last_good_copy(tmp_path):
+    (tmp_path / "exchange_links.json").write_text(json.dumps(
+        {"eventions": {"name": "Eventions Limited", "nse": "https://www.nseindia.com/x?symbol=EVENTIONS"}}))
+    def boom():
+        raise OSError("down")
+    assert R.exchange_links(fetch=boom)["eventions"]["nse"].startswith("https://www.nseindia.com/")
+
+
+def test_pipeline_always_tries_to_add_a_link_and_off_still_publishes():
+    from pathlib import Path
+    src = (Path(__file__).resolve().parents[1] / "run_pipeline.py").read_text()
+    i = src.index("rules.ensure_primary_source(")
+    assert 'if rule != "off"' not in src[i - 300:i] and "published anyway (PRIMARY_SOURCE_RULE=off)" in src

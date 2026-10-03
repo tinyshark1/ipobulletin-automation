@@ -431,17 +431,20 @@ def run():
             print(f"[WARN] Quality gate unavailable ({e_gate}) - publishing with default status")
 
         # IPO articles need a primary source (NSE / BSE issue page, RHP / DRHP, SEBI); never invented
+        # A primary link is always added when one is known; PRIMARY_SOURCE_RULE decides what happens without one.
         rule = rules.primary_source_rule()
-        if rule != "off":
-            content_html, ok, note = rules.ensure_primary_source(title, content_html, category, item, dossier)
-            if not ok and rule == "skip":
-                rules.log_skip(title, note, entity_name, source_url=item.get("url", ""))
-                continue
-            if not ok:
-                post_status = "draft"
-                print(f"[RULES] {note} - saving as DRAFT")
-            elif note.startswith("added"):
-                print(f"[RULES] {note}")
+        content_html, ok, note = rules.ensure_primary_source(title, content_html, category, item, dossier,
+                                                             entity=entity_name)
+        if not ok and rule == "skip":
+            rules.log_skip(title, note, entity_name, source_url=item.get("url", ""))
+            continue
+        if not ok and rule == "draft":
+            post_status = "draft"
+            print(f"[RULES] {note} - saving as DRAFT")
+        elif not ok:
+            print(f"[RULES] {note} - published anyway (PRIMARY_SOURCE_RULE=off)")
+        elif note.startswith("added"):
+            print(f"[RULES] {note}")
 
         # B. Media / Featured Graphic (NDTV-style 3D plinth strictly on every third post across the website)
         slug = slugify(title)
