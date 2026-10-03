@@ -36,6 +36,9 @@ jobs:
         id: pace
         env:
           DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '15' }}
+          MIN_GAP_MINUTES: ${{ vars.MIN_GAP_MINUTES || '25' }}
+          CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'on' }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: |
           N=$(python3 -m content.publish_pace) || N=1
           echo "n=$N" >> "$GITHUB_OUTPUT"
@@ -108,10 +111,13 @@ jobs:
           # Daily cap per IST day + cap-exempt breaking news (content/publish_pace.py); skips are logged to
           # data/skipped_posts.jsonl, published posts to data/publish_log.jsonl
           DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '15' }}
+          MIN_GAP_MINUTES: ${{ vars.MIN_GAP_MINUTES || '25' }}
+          CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'on' }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
           SAME_COMPANY_HOURS: ${{ vars.SAME_COMPANY_HOURS || '48' }}
-          PRIMARY_SOURCE_RULE: ${{ vars.PRIMARY_SOURCE_RULE || 'skip' }}
+          PRIMARY_SOURCE_RULE: ${{ vars.PRIMARY_SOURCE_RULE || 'off' }}
         run: |
-          # 0 or 1 post this run (window, spacing, daily cap; content/publish_pace.py)
+          # 0, 1 or 2 posts this run (window, spacing, daily cap; content/publish_pace.py)
           MAX_POSTS_PER_RUN=$(python -m content.publish_pace) || MAX_POSTS_PER_RUN=1
           export MAX_POSTS_PER_RUN
           echo "MAX_POSTS_PER_RUN=$MAX_POSTS_PER_RUN"

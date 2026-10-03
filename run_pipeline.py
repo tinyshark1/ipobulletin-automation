@@ -247,7 +247,7 @@ def run():
     pace_mode = ""
     while published_count < MAX_POSTS_PER_RUN and attempts < max_attempts:
         attempts += 1
-        pace_mode, pace_why = pace.slot()
+        pace_mode, pace_why = pace.slot(current_batch_count=published_count)
         if not pace_mode:
             print(f"[PACE] {pace_why}. Stopping.")
             break

@@ -125,18 +125,25 @@ def log_published(title: str, wp_id, status: str, reason: str = "", log: Path = 
         print(f"[PACE] could not write publish log: {type(e).__name__}")
 
 
-def slot(now: _dt.datetime = None, db: Path = None, log: Path = None) -> tuple:
+def catchup_enabled() -> bool:
+    return os.getenv("CATCHUP_POSTS", "off").lower() in ("1", "on", "true", "yes")
+
+
+def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_batch_count: int = 0) -> tuple:
     """(mode, explanation): mode is "regular", "cap-exempt" (breaking news only) or "" (nothing this run)."""
     now_ist = (now or _dt.datetime.now(IST)).astimezone(IST)
     db = db or DB
     start, end = window()
     if not in_window(now_ist):
         return "", f"IST {now_ist:%H:%M}: outside the publishing window {start:02d}:00-{end:02d}:00"
-    last = last_post_at(db)
-    if last is not None:
-        gap = (now_ist - last).total_seconds() / 60
-        if gap < min_gap_minutes():
-            return "", f"IST {now_ist:%H:%M}: last post {gap:.0f} min ago (min gap {min_gap_minutes()} min)"
+    if current_batch_count == 0:
+        last = last_post_at(db)
+        if last is not None:
+            gap = (now_ist - last).total_seconds() / 60
+            is_manual = (os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" or os.getenv("FORCE_PUBLISH") == "1")
+            gap_threshold = 5 if is_manual else min_gap_minutes()
+            if gap < gap_threshold:
+                return "", f"IST {now_ist:%H:%M}: last post {gap:.0f} min ago (min gap {gap_threshold} min)"
     done = posts_today(now_ist, db)
     if done < 0:
         return "regular", f"IST {now_ist:%H:%M}: post count unavailable -> 1"
@@ -152,9 +159,24 @@ def slot(now: _dt.datetime = None, db: Path = None, log: Path = None) -> tuple:
 
 
 def posts_for_run(now: _dt.datetime = None, db: Path = None, log: Path = None) -> tuple:
-    """(posts allowed this run: 0 or 1, explanation)."""
-    mode, why = slot(now, db, log)
-    return (1 if mode else 0), why + (f" [{mode}]" if mode else "")
+    """(posts allowed this run: 0, 1, or 2, explanation)."""
+    now_ist = (now or _dt.datetime.now(IST)).astimezone(IST)
+    mode, why = slot(now_ist, db, log)
+    if not mode:
+        return 0, why + (f" [{mode}]" if mode else "")
+    if catchup_enabled():
+        cap = daily_cap()
+        done = posts_today(now_ist, db or DB)
+        exempt = exempt_today(now_ist, log or PUBLISH_LOG)
+        regular = max(0, done - exempt)
+        remaining = max(0, cap - regular)
+        start, end = window()
+        hours_elapsed = max(1, now_ist.hour - start + 1)
+        total_hours = max(1, end - start + 1)
+        target_by_now = min(cap, int((hours_elapsed / total_hours) * cap) + 1)
+        if remaining >= 2 and regular < target_by_now:
+            return 2, why.replace("-> 1", f"-> 2 (catch-up: {regular}/{target_by_now} by hour {now_ist.hour:02d})") + f" [{mode}]"
+    return 1, why + (f" [{mode}]" if mode else "")
 
 
 if __name__ == "__main__":
