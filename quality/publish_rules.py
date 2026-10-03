@@ -148,9 +148,83 @@ def _candidate_urls(item: Dict, dossier: Dict) -> List[str]:
     return out
 
 
+# Official NSE / BSE issue pages from the exchange feed the IPO calendar already uses
+# (research/ipo_calendar_updater.get_exchange_data: urls.nse / urls.bse per issue). Cached per run and in
+# data/exchange_links.json (last good copy, used when the feed is down).
+EXCHANGE_LINKS_FILE = ROOT / "data" / "exchange_links.json"
+_EXCHANGE: Dict[str, Dict[str, str]] = {}
+_NAME_NOISE = re.compile(r"\b(limited|ltd|ipo|sme|private|pvt|the|india|industries|company|co)\b")
+
+
+def name_key(name: str) -> str:
+    name = _html.unescape(name or "").lower().replace("&", " and ")
+    return re.sub(r"[^a-z0-9]", "", _NAME_NOISE.sub(" ", name))
+
+
+def exchange_links(fetch=None) -> Dict[str, Dict[str, str]]:
+    """{name key: {"name", "nse", "bse"}} for issues with an official exchange URL."""
+    if _EXCHANGE:
+        return _EXCHANGE
+    ipos = []
+    try:
+        if fetch is None:
+            from research.ipo_calendar_updater import get_exchange_data as fetch
+        ipos = fetch() or []
+    except Exception as e:
+        print(f"[RULES] exchange feed unavailable ({type(e).__name__})")
+    out = {}
+    for i in ipos:
+        urls = i.get("urls") or {}
+        links = {k: urls.get(k) for k in ("nse", "bse") if urls.get(k) and is_primary_url(urls.get(k))}
+        key = name_key(i.get("companyName", ""))
+        if links and len(key) >= 4:
+            out[key] = {"name": i.get("companyName", ""), **links}
+    if out:
+        try:
+            EXCHANGE_LINKS_FILE.parent.mkdir(parents=True, exist_ok=True)
+            EXCHANGE_LINKS_FILE.write_text(json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
+        except OSError:
+            pass
+    else:
+        try:
+            out = json.loads(EXCHANGE_LINKS_FILE.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            out = {}
+    _EXCHANGE.update(out)
+    return _EXCHANGE
+
+
+def exchange_link_for(entity: str, title: str = "", links: Optional[Dict] = None) -> Optional[Tuple[str, str]]:
+    """(url, "NSE"/"BSE") of the issue page for the company, matched on the normalised name."""
+    links = exchange_links() if links is None else links
+    from content.dedup import extract_entity_from_title
+    for cand in (entity, extract_entity_from_title(title or "")):
+        k = name_key(cand)
+        if len(k) < 4:
+            continue
+        hit = links.get(k) or next((v for key, v in links.items()
+                                    if len(key) >= 6 and (key.startswith(k) or k.startswith(key))), None)
+        if hit:
+            if hit.get("nse"):
+                return hit["nse"], "NSE"
+            if hit.get("bse"):
+                return hit["bse"], "BSE"
+    return None
+
+
+def _source_line(url: str, label: str) -> str:
+    return (f'<p class="ipob-primary-source"><small>Primary source: <a href="{_html.escape(url, quote=True)}" '
+            f'rel="nofollow noopener" target="_blank">{label} issue page</a></small></p>'
+            if label in ("NSE", "BSE") else
+            f'<p class="ipob-primary-source"><small>Primary source: <a href="{_html.escape(url, quote=True)}" '
+            f'rel="nofollow noopener" target="_blank">{label}</a></small></p>')
+
+
 def ensure_primary_source(title: str, content_html: str, category: str = "", item: Optional[Dict] = None,
-                          dossier: Optional[Dict] = None) -> Tuple[str, bool, str]:
-    """(html, ok, note). Adds a verified primary link from the source story / dossier when the article has none."""
+                          dossier: Optional[Dict] = None, entity: str = "",
+                          links: Optional[Dict] = None) -> Tuple[str, bool, str]:
+    """(html, ok, note). Adds a verified primary link when the article has none: first from the source story /
+    dossier, then the official NSE / BSE issue page from the exchange feed. Never invents a link."""
     if not is_ipo_article(title, category, content_html):
         return content_html, True, "not an IPO article"
     if primary_links(content_html):
@@ -161,9 +235,10 @@ def ensure_primary_source(title: str, content_html: str, category: str = "", ite
         host = urllib.parse.urlsplit(u).hostname or ""
         label = {"nseindia.com": "NSE", "bseindia.com": "BSE", "sebi.gov.in": "SEBI"}.get(
             next((h for h in PRIMARY_HOSTS if host.endswith(h)), ""), "Offer document")
-        line = (f'<p class="ipob-primary-source"><small>Primary source: <a href="{_html.escape(u, quote=True)}" '
-                f'rel="nofollow noopener" target="_blank">{label}</a></small></p>')
-        return content_html + "\n" + line, True, f"added primary-source link ({label})"
+        return content_html + "\n" + _source_line(u, label), True, f"added primary-source link ({label})"
+    hit = exchange_link_for(entity or (item or {}).get("company", ""), title, links)
+    if hit:
+        return content_html + "\n" + _source_line(*hit), True, f"added primary-source link ({hit[1]} issue page)"
     return content_html, False, "no primary-source link (NSE / BSE issue page, RHP / DRHP or SEBI)"
 
 
