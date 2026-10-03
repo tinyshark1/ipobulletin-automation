@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4639,
+      "title": "Dudani Retail IPO: 0.28x Subscription Signals Weak Demand & Listing Concerns",
+      "link": "https://ipobulletin.com/ipo-news-analysis/dudani-retail-ipo-0-28x-subscription-signals-weak-demand-listing-concerns/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-03 06:31:44 AM IST"
+    },
+    {
       "id": 4635,
       "title": "Madhavaa Crafts IPO: Issue Size, Business Focus & Growth Strategy",
       "link": "https://ipobulletin.com/ipo-news-analysis/madhavaa-crafts-ipo-issue-size-business-focus-growth-strategy/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/tcs-best-buy-india-gcc-acquisition-signals-ai-native-growth-strategic-shift/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-02 01:26:31 AM IST"
-    },
-    {
-      "id": 4549,
-      "title": "Broadcom: $42 Billion Loan to Anthropic \u2014 AI Chip Demand & Financial Impact",
-      "link": "https://ipobulletin.com/market-analysis/broadcom-42-billion-loan-to-anthropic-ai-chip-demand-financial-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-02 01:26:31 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-03 05:31:23 AM IST",
+  "last_updated_at": "2026-10-03 06:31:44 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-03 05:31:23 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-03 06:31:44 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
