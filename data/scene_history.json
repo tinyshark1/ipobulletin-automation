@@ -859,15 +859,51 @@
    "hint_sector": "electronics_mfg",
    "hint_confidence": "medium",
    "logo": false
+  },
+  {
+   "date": "2026-10-03T17:47:24",
+   "slug": "nifty-50-downturn-why-50-of-stocks-are-in-bear-territory-investor-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2e27276b6b6f632b",
+   "story": "market_wrap",
+   "sector": null,
+   "scene_id": "story:market_wrap:3",
+   "setting": "in Bengaluru",
+   "shot": "low-angle shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
+  },
+  {
+   "date": "2026-10-03T17:48:20",
+   "slug": "vedanta-group-unpacking-dividend-strategies-shareholder-payouts",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "55561e16c6c4cdc3",
+   "story": "ipo_open",
+   "sector": "power_steel",
+   "scene_id": "product:aluminium_copper",
+   "setting": "in Bengaluru",
+   "shot": "wide establishing shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "stacked aluminium ingots gleaming in a smelter warehouse",
+   "hint_source": "keyword",
+   "hint_sector": "aluminium_copper",
+   "hint_confidence": "medium",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 2.293
+  "2026-10": 2.427
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 43
+  "2026-10": 45
  },
- "provider_seq": 49
+ "provider_seq": 51
 }
