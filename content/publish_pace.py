@@ -134,13 +134,13 @@ def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_ba
     now_ist = (now or _dt.datetime.now(IST)).astimezone(IST)
     db = db or DB
     start, end = window()
-    if not in_window(now_ist):
+    is_manual = (os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" or os.getenv("FORCE_PUBLISH") == "1")
+    if not is_manual and not in_window(now_ist):
         return "", f"IST {now_ist:%H:%M}: outside the publishing window {start:02d}:00-{end:02d}:00"
     if current_batch_count == 0:
         last = last_post_at(db)
         if last is not None:
             gap = (now_ist - last).total_seconds() / 60
-            is_manual = (os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" or os.getenv("FORCE_PUBLISH") == "1")
             gap_threshold = 5 if is_manual else min_gap_minutes()
             if gap < gap_threshold:
                 return "", f"IST {now_ist:%H:%M}: last post {gap:.0f} min ago (min gap {gap_threshold} min)"

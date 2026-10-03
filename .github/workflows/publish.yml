@@ -48,6 +48,7 @@ jobs:
           CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'on' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          PUBLISH_END_HOUR: ${{ vars.PUBLISH_END_HOUR || '24' }}
         run: |
           N=$(python3 -m content.publish_pace) || N=1
           echo "n=$N" >> "$GITHUB_OUTPUT"
@@ -125,6 +126,7 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
           FORCE_TOPIC: ${{ github.event.inputs.topic || '' }}
+          PUBLISH_END_HOUR: ${{ vars.PUBLISH_END_HOUR || '24' }}
           SAME_COMPANY_HOURS: ${{ (github.event_name == 'workflow_dispatch') && '0' || (vars.SAME_COMPANY_HOURS || '12') }}
           PRIMARY_SOURCE_RULE: ${{ vars.PRIMARY_SOURCE_RULE || 'off' }}
         run: |
