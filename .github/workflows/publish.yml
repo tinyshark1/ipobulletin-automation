@@ -8,7 +8,15 @@ on:
     # and quality gate can only lower it (quality/publish_rules.py).
     - cron: '7 * * * *'
   workflow_dispatch:
-    # Allows manual trigger anytime from GitHub UI
+    inputs:
+      topic:
+        description: 'Optional custom topic or IPO focus'
+        required: false
+        default: ''
+      force:
+        description: 'Force publish (bypass cooldown)'
+        required: false
+        default: 'true'
 
 permissions:
   contents: write
@@ -39,6 +47,7 @@ jobs:
           MIN_GAP_MINUTES: ${{ vars.MIN_GAP_MINUTES || '25' }}
           CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'on' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
+          FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: |
           N=$(python3 -m content.publish_pace) || N=1
           echo "n=$N" >> "$GITHUB_OUTPUT"
@@ -114,6 +123,8 @@ jobs:
           MIN_GAP_MINUTES: ${{ vars.MIN_GAP_MINUTES || '25' }}
           CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'on' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
+          FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          FORCE_TOPIC: ${{ github.event.inputs.topic || '' }}
           SAME_COMPANY_HOURS: ${{ vars.SAME_COMPANY_HOURS || '48' }}
           PRIMARY_SOURCE_RULE: ${{ vars.PRIMARY_SOURCE_RULE || 'off' }}
         run: |

@@ -206,6 +206,25 @@ def run():
         if len(fresh_items) >= MAX_POSTS_PER_RUN:
             break
 
+    # Prioritize manual custom topic if dispatched via Mobile App or GitHub Action
+    force_topic = os.getenv("FORCE_TOPIC", "").strip()
+    if force_topic:
+        import urllib.parse
+        from datetime import datetime, timezone
+        print(f"\n[MANUAL DISPATCH] Injecting custom mobile-requested topic: '{force_topic}'")
+        fresh_items.insert(0, {
+            "title": force_topic,
+            "url": f"https://ipobulletin.com/?s={urllib.parse.quote(force_topic)}",
+            "source": "Mobile Dispatch",
+            "published_at": datetime.now(timezone.utc).isoformat(),
+            "verified_dossier": {
+                "entity": force_topic,
+                "corroborated": True,
+                "sources": ["Mobile Admin Dispatch"],
+                "facts": [f"Custom user-requested post on {force_topic}"],
+            }
+        })
+
     # 3.5 Backfill with high-conviction fallback topics if quota not reached
     if len(fresh_items) < MAX_POSTS_PER_RUN:
         shortfall = MAX_POSTS_PER_RUN - len(fresh_items)

@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       IPO Bulletin Publisher Controller
+ * Plugin Name:       IPO Bulletin Publisher Controller & Mobile App
  * Plugin URI:        https://ipobulletin.com
- * Description:       Live publishing control dashboard and on-demand cloud dispatcher for IPO Bulletin. Monitors the 15-post daily schedule, tracks publishing window (07:00–23:00 IST), and triggers cloud article generation runs on GitHub Actions.
- * Version:           1.0.0
+ * Description:       Live publishing control dashboard, mobile iOS web app, and on-demand cloud dispatcher for IPO Bulletin. Monitors the 15-post daily schedule, tracks publishing window (07:00–23:00 IST), and triggers cloud article generation runs on GitHub Actions from phone or desktop.
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Team IPO Bulletin
@@ -14,9 +14,35 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IPOB_PUBLISHER_VERSION', '1.0.0' );
+define( 'IPOB_PUBLISHER_VERSION', '1.1.0' );
 define( 'IPOB_PUBLISHER_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IPOB_PUBLISHER_URL', plugin_dir_url( __FILE__ ) );
+
+/**
+ * Helper: Get or initialize Secret API Key for mobile / webhook access
+ */
+function ipob_publisher_get_api_key() {
+    $key = get_option( 'ipob_publisher_api_key', '' );
+    if ( empty( $key ) ) {
+        $key = wp_generate_password( 32, false );
+        update_option( 'ipob_publisher_api_key', $key );
+    }
+    return $key;
+}
+
+/**
+ * Helper: Validate API Key or Admin user
+ */
+function ipob_publisher_is_authorized( $provided_key = '' ) {
+    if ( current_user_can( 'manage_options' ) ) {
+        return true;
+    }
+    $valid_key = ipob_publisher_get_api_key();
+    if ( ! empty( $provided_key ) && hash_equals( $valid_key, trim( $provided_key ) ) ) {
+        return true;
+    }
+    return false;
+}
 
 /**
  * Helper: Get current IST DateTime object
@@ -82,23 +108,32 @@ function ipob_publisher_get_latest_post() {
 /**
  * Dispatch GitHub Actions publish workflow
  */
-function ipob_publisher_dispatch_github() {
+function ipob_publisher_dispatch_github( $custom_topic = '' ) {
     $token = defined( 'IPOB_GITHUB_TOKEN' ) ? IPOB_GITHUB_TOKEN : get_option( 'ipob_publisher_gh_token', '' );
     $repo  = get_option( 'ipob_publisher_gh_repo', 'tinyshark1/ipobulletin-automation' );
     $wf    = 'publish.yml';
 
     if ( empty( $token ) ) {
-        return new WP_Error( 'missing_token', 'GitHub Personal Access Token is not configured. Please enter it in the plugin settings below.' );
+        return new WP_Error( 'missing_token', 'GitHub Personal Access Token is not configured. Please enter it in the plugin settings.' );
     }
 
     $url = "https://api.github.com/repos/{$repo}/actions/workflows/{$wf}/dispatches";
+    $payload = array(
+        'ref'    => 'main',
+        'inputs' => array(
+            'force' => 'true',
+            'topic' => sanitize_text_field( $custom_topic ),
+        ),
+    );
+
     $response = wp_remote_post( $url, array(
         'headers' => array(
             'Authorization' => 'Bearer ' . trim( $token ),
             'Accept'        => 'application/vnd.github.v3+json',
-            'User-Agent'    => 'IPOBulletin-PublisherController/1.0',
+            'User-Agent'    => 'IPOBulletin-PublisherController/1.1',
+            'Content-Type'  => 'application/json',
         ),
-        'body'    => json_encode( array( 'ref' => 'main' ) ),
+        'body'    => json_encode( $payload ),
         'timeout' => 20,
     ) );
 
@@ -112,8 +147,24 @@ function ipob_publisher_dispatch_github() {
     }
 
     $body = wp_remote_retrieve_body( $response );
-    return new WP_Error( 'github_error', "GitHub API responded with HTTP {$code}: " . substr( $body, 0, 200 ) );
+    return new WP_Error( 'github_error', "GitHub API responded with HTTP {$code}: " . substr( $body, 0, 250 ) );
 }
+
+/**
+ * Intercept Mobile App URL: https://ipobulletin.com/?ipob_app=1
+ */
+add_action( 'template_redirect', function () {
+    if ( ! isset( $_GET['ipob_app'] ) ) {
+        return;
+    }
+
+    $provided_key = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : '';
+    $authorized   = ipob_publisher_is_authorized( $provided_key );
+
+    // Render standalone mobile iOS web app
+    ipob_publisher_render_mobile_app( $authorized, $provided_key );
+    exit;
+} );
 
 /**
  * Register Admin Menu
@@ -137,15 +188,16 @@ add_action( 'admin_init', function () {
     register_setting( 'ipob_publisher_group', 'ipob_publisher_gh_token' );
     register_setting( 'ipob_publisher_group', 'ipob_publisher_gh_repo' );
     register_setting( 'ipob_publisher_group', 'ipob_publisher_daily_cap' );
+    register_setting( 'ipob_publisher_group', 'ipob_publisher_api_key' );
 } );
 
 /**
- * Add Dashboard Widget
+ * Register Dashboard Widget
  */
 add_action( 'wp_dashboard_setup', function () {
     wp_add_dashboard_widget(
-        'ipob_publisher_dashboard_widget',
-        '⚡ IPO Bulletin Publication Monitor',
+        'ipob_publisher_widget',
+        'IPO Bulletin Publisher Status',
         'ipob_publisher_render_dashboard_widget'
     );
 } );
@@ -163,7 +215,7 @@ function ipob_publisher_render_dashboard_widget() {
     $latest    = ipob_publisher_get_latest_post();
 
     ?>
-    <div style="font-family: -apple-system, BlinkMacSystemFont, sans-serif;">
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
             <div>
                 <span style="font-size: 24px; font-weight: 700; color: #0f172a;"><?php echo esc_html( $count ); ?></span>
@@ -171,7 +223,7 @@ function ipob_publisher_render_dashboard_widget() {
             </div>
             <div>
                 <?php if ( $in_window ) : ?>
-                    <span style="background: #ecfdf5; color: #047857; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 9999px;">● Publishing Window Active</span>
+                    <span style="background: #ecfdf5; color: #047857; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 9999px;">● Window Active</span>
                 <?php else : ?>
                     <span style="background: #f1f5f9; color: #64748b; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 9999px;">🌙 Night Rest (07:00-23:00 IST)</span>
                 <?php endif; ?>
@@ -209,12 +261,13 @@ function ipob_publisher_render_admin_page() {
 
     // Handle Manual Trigger
     if ( isset( $_POST['ipob_trigger_publish'] ) && check_admin_referer( 'ipob_trigger_publish_action', 'ipob_trigger_nonce' ) ) {
-        $result = ipob_publisher_dispatch_github();
+        $custom_topic = isset( $_POST['ipob_custom_topic'] ) ? sanitize_text_field( wp_unslash( $_POST['ipob_custom_topic'] ) ) : '';
+        $result = ipob_publisher_dispatch_github( $custom_topic );
         if ( is_wp_error( $result ) ) {
             $message  = 'Trigger Failed: ' . $result->get_error_message();
             $msg_type = 'error';
         } else {
-            $message  = 'Success! Cloud publishing workflow has been triggered on GitHub Actions. Article will be generated and published in 2-3 minutes.';
+            $message  = 'Success! Cloud publishing workflow has been triggered on GitHub Actions. Article will be generated by Vertex AI & published in 2-3 minutes.';
             $msg_type = 'success';
         }
     }
@@ -228,9 +281,13 @@ function ipob_publisher_render_admin_page() {
     $latest    = ipob_publisher_get_latest_post();
     $repo      = get_option( 'ipob_publisher_gh_repo', 'tinyshark1/ipobulletin-automation' );
     $token     = get_option( 'ipob_publisher_gh_token', '' );
+    $api_key   = ipob_publisher_get_api_key();
+
+    $mobile_url = home_url( '/?ipob_app=1&key=' . rawurlencode( $api_key ) );
+    $qr_code_url = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . rawurlencode( $mobile_url );
 
     ?>
-    <div class="wrap" style="max-width: 900px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <div class="wrap" style="max-width: 960px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
         <h1 style="display: flex; align-items: center; gap: 10px;">
             <span class="dashicons dashicons-cloud-saved" style="font-size: 32px; width: 32px; height: 32px; color: #2563eb;"></span>
             IPO Bulletin Publisher Controller
@@ -246,117 +303,132 @@ function ipob_publisher_render_admin_page() {
         <?php endif; ?>
 
         <!-- METRICS CARDS -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0;">
             <!-- CARD 1: TODAY'S POSTS -->
             <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-                <div style="color: #64748b; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Today's Output</div>
-                <div style="font-size: 32px; font-weight: 700; color: #0f172a; margin: 8px 0 4px;">
-                    <?php echo esc_html( $count ); ?> <span style="font-size: 16px; color: #94a3b8; font-weight: 400;">/ <?php echo esc_html( $cap ); ?></span>
+                <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px;">Today's Output (IST)</div>
+                <div style="margin: 10px 0; display: flex; align-items: baseline; gap: 8px;">
+                    <span style="font-size: 36px; font-weight: 800; color: #0f172a; line-height: 1;"><?php echo esc_html( $count ); ?></span>
+                    <span style="font-size: 16px; color: #64748b;">/ <?php echo esc_html( $cap ); ?> posts</span>
                 </div>
-                <div style="background: #f1f5f9; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 10px;">
+                <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 8px;">
                     <div style="background: <?php echo ( $count >= $cap ) ? '#10b981' : '#3b82f6'; ?>; width: <?php echo esc_attr( $pct ); ?>%; height: 100%;"></div>
                 </div>
-                <div style="color: #64748b; font-size: 12px; margin-top: 8px;">
-                    <?php echo esc_html( $pct ); ?>% of daily target reached
-                </div>
+                <div style="font-size: 11px; color: #94a3b8; margin-top: 6px;"><?php echo esc_html( $pct ); ?>% of daily quota completed</div>
             </div>
 
-            <!-- CARD 2: PUBLISHING WINDOW -->
+            <!-- CARD 2: SCHEDULE WINDOW -->
             <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-                <div style="color: #64748b; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Window Status</div>
+                <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px;">Publishing Window</div>
                 <div style="margin: 12px 0;">
                     <?php if ( $in_window ) : ?>
-                        <span style="background: #ecfdf5; color: #047857; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 9999px; border: 1px solid #a7f3d0;">
-                            ● ACTIVE (07:00 – 23:00 IST)
+                        <span style="background: #ecfdf5; color: #047857; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 6px;">
+                            <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span> ACTIVE (07:00 – 23:00 IST)
                         </span>
                     <?php else : ?>
-                        <span style="background: #f8fafc; color: #64748b; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 9999px; border: 1px solid #e2e8f0;">
-                            🌙 RESTING (Resumes at 07:00 IST)
+                        <span style="background: #f1f5f9; color: #64748b; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 6px;">
+                            🌙 NIGHT REST (Resumes 07:00 IST)
                         </span>
                     <?php endif; ?>
                 </div>
-                <div style="color: #64748b; font-size: 12px; margin-top: 14px;">
-                    Current Time: <strong><?php echo esc_html( $now_ist->format( 'h:i A' ) ); ?> IST</strong>
-                </div>
+                <div style="font-size: 12px; color: #64748b; margin-top: 8px;">Current IST Time: <strong><?php echo esc_html( $now_ist->format( 'h:i A' ) ); ?></strong></div>
             </div>
 
-            <!-- CARD 3: SCHEDULE CADENCE -->
+            <!-- CARD 3: LATEST ARTICLE -->
             <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-                <div style="color: #64748b; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Cloud Schedule</div>
-                <div style="font-size: 20px; font-weight: 700; color: #0f172a; margin: 8px 0 4px;">
-                    Hourly at :07 UTC
-                </div>
-                <p style="color: #64748b; font-size: 12px; margin: 4px 0 0;">
-                    Automatic catch-up enabled (up to 2 posts/run when behind pace). Cooldown: 25 mins.
-                </p>
+                <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px;">Latest Publication</div>
+                <?php if ( $latest ) : ?>
+                    <div style="margin: 8px 0 4px; font-size: 13px; font-weight: 600; line-height: 1.4;">
+                        <a href="<?php echo esc_url( $latest['url'] ); ?>" target="_blank" style="color: #2563eb; text-decoration: none;">
+                            <?php echo esc_html( wp_trim_words( $latest['title'], 8 ) ); ?>
+                        </a>
+                    </div>
+                    <div style="font-size: 11px; color: #94a3b8;">
+                        Published at <?php echo esc_html( $latest['time_ist'] ); ?> IST today
+                    </div>
+                <?php else : ?>
+                    <div style="margin: 10px 0; color: #94a3b8; font-size: 13px;">No posts published today yet.</div>
+                <?php endif; ?>
             </div>
         </div>
 
-        <!-- ACTION BOX: PUBLISH NOW -->
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-            <h2 style="margin-top: 0; font-size: 18px; color: #0f172a;">⚡ On-Demand Publishing Dispatch</h2>
-            <p style="color: #475569; font-size: 13px;">
-                Trigger an immediate cloud generation run right now. GitHub Actions will pick the top verified trending financial topic, generate the article via Vertex AI, produce a scene image, and publish it live to WordPress.
+        <!-- ON-DEMAND DISPATCH CONTROLLER -->
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; margin-bottom: 24px;">
+            <h2 style="margin-top: 0; font-size: 18px; color: #0f172a;">Trigger Cloud Article Generation</h2>
+            <p style="color: #64748b; font-size: 13px;">
+                Manually start a publish run immediately on GitHub Actions. It bypasses cooldown timers and initiates research, Vertex AI writing, scene image generation, and WordPress publication.
             </p>
-            <form method="post" action="" style="margin-top: 16px;">
+
+            <form method="post" action="">
                 <?php wp_nonce_field( 'ipob_trigger_publish_action', 'ipob_trigger_nonce' ); ?>
-                <button type="submit" name="ipob_trigger_publish" class="button button-primary button-hero" style="font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
-                    <span class="dashicons dashicons-update"></span>
-                    Trigger Publish Run Now
-                </button>
-                <a href="https://github.com/<?php echo esc_attr( $repo ); ?>/actions/workflows/publish.yml" target="_blank" class="button button-secondary" style="margin-left: 12px; padding: 0 14px; height: 46px; line-height: 44px;">
-                    View Live GitHub Actions Runs ↗
-                </a>
+                
+                <div style="margin-bottom: 16px;">
+                    <label for="ipob_custom_topic" style="display: block; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: #334155;">
+                        Custom Topic or IPO Focus (Optional)
+                    </label>
+                    <input type="text" id="ipob_custom_topic" name="ipob_custom_topic" placeholder="e.g. Tata Capital IPO allotment or leave blank for auto-breaking news" style="width: 100%; max-width: 500px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px;" />
+                    <p style="font-size: 11px; color: #94a3b8; margin: 4px 0 0;">Leave empty to let the engine auto-discover the highest-priority trending IPO from Google Trends and BSE/NSE wire.</p>
+                </div>
+
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <button type="submit" name="ipob_trigger_publish" value="1" class="button button-primary button-hero" style="background: #2563eb; border-color: #1d4ed8; font-weight: 600; height: 42px; line-height: 40px; padding: 0 20px;">
+                        🚀 Trigger Publish Run Now
+                    </button>
+                    <?php if ( empty( $token ) ) : ?>
+                        <span style="color: #ef4444; font-size: 12px;">⚠️ Requires GitHub PAT configured below.</span>
+                    <?php endif; ?>
+                </div>
             </form>
         </div>
 
-        <!-- LATEST POSTS LIST -->
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; margin-bottom: 24px;">
-            <h2 style="margin-top: 0; font-size: 18px; color: #0f172a;">Recent Publications Today</h2>
-            <?php
-            $recent = get_posts( array(
-                'numberposts' => 5,
-                'post_status' => 'publish',
-                'post_type'   => 'post',
-                'orderby'     => 'date',
-                'order'       => 'DESC',
-            ) );
-            ?>
-            <?php if ( ! empty( $recent ) ) : ?>
-                <table class="wp-list-table widefat fixed striped">
-                    <thead>
-                        <tr>
-                            <th style="width: 80px;">ID</th>
-                            <th>Headline</th>
-                            <th style="width: 140px;">Published (IST)</th>
-                            <th style="width: 100px;">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ( $recent as $r ) : ?>
-                            <?php
-                            $dt = new DateTime( $r->post_date_gmt, new DateTimeZone( 'UTC' ) );
-                            $dt->setTimezone( new DateTimeZone( 'Asia/Kolkata' ) );
-                            ?>
-                            <tr>
-                                <td>#<?php echo esc_html( $r->ID ); ?></td>
-                                <td><strong><a href="<?php echo esc_url( get_permalink( $r->ID ) ); ?>" target="_blank"><?php echo esc_html( get_the_title( $r->ID ) ); ?></a></strong></td>
-                                <td><?php echo esc_html( $dt->format( 'd M, h:i A' ) ); ?></td>
-                                <td><a href="<?php echo esc_url( get_edit_post_link( $r->ID ) ); ?>" class="button button-small">Edit</a></td>
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
-            <?php else : ?>
-                <p style="color: #64748b;">No posts published yet today.</p>
-            <?php endif; ?>
+        <!-- MOBILE & IPHONE ACCESS CARD -->
+        <div style="background: linear-gradient(135deg, #0f172a, #1e293b); color: #ffffff; border-radius: 12px; padding: 24px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(15,23,42,0.15);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px;">
+                <div style="max-width: 580px;">
+                    <div style="display: inline-block; background: #3b82f6; color: #fff; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;">
+                        📱 Mobile App & Remote Access
+                    </div>
+                    <h2 style="color: #ffffff; margin: 0 0 10px; font-size: 20px;">Publish from Your iPhone Anytime, Anywhere</h2>
+                    <p style="color: #94a3b8; font-size: 13px; line-height: 1.5; margin-bottom: 16px;">
+                        You don't need to log into WordPress on your phone! Open this standalone mobile app link in Safari on your iPhone, tap <strong>Share</strong> ⎋ and choose <strong>"Add to Home Screen"</strong>. It installs as an app on your phone with a 1-tap publish button!
+                    </p>
+
+                    <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 12px; margin-bottom: 14px;">
+                        <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; margin-bottom: 4px; font-weight: 600;">Your Private Mobile App URL:</div>
+                        <input type="text" readonly value="<?php echo esc_url( $mobile_url ); ?>" style="width: 100%; background: transparent; color: #38bdf8; border: none; font-family: monospace; font-size: 12px;" onclick="this.select();" />
+                    </div>
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="<?php echo esc_url( $mobile_url ); ?>" target="_blank" class="button" style="background: #38bdf8; color: #0f172a; font-weight: 700; border: none; padding: 6px 16px; border-radius: 6px; text-decoration: none;">
+                            Open Mobile App Preview ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div style="text-align: center; background: #ffffff; padding: 12px; border-radius: 8px; display: inline-block;">
+                    <img src="<?php echo esc_url( $qr_code_url ); ?>" alt="Scan with iPhone" width="160" height="160" style="display: block; border-radius: 4px;" />
+                    <span style="display: block; color: #0f172a; font-size: 11px; font-weight: 600; margin-top: 6px;">📷 Scan with iPhone Camera</span>
+                </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;" />
+
+            <div>
+                <h3 style="color: #ffffff; font-size: 14px; margin: 0 0 6px;">🍎 Apple iOS Shortcut (1-Tap Widget / Siri / Action Button)</h3>
+                <p style="color: #94a3b8; font-size: 12px; margin: 0 0 10px;">
+                    Want to publish via Siri voice or an iPhone Action Button? Create an iOS Shortcut with <strong>Get Contents of URL</strong> pointing to:
+                </p>
+                <code style="background: rgba(0,0,0,0.3); color: #a5f3fc; padding: 4px 8px; border-radius: 4px; font-size: 12px; word-break: break-all;">
+                    <?php echo esc_html( home_url( '/wp-json/ipob-publisher/v1/trigger?key=' . $api_key ) ); ?>
+                </code>
+            </div>
         </div>
 
         <!-- CONFIGURATION SETTINGS -->
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px;">
             <h2 style="margin-top: 0; font-size: 18px; color: #0f172a;">GitHub Dispatch Credentials</h2>
             <p style="color: #64748b; font-size: 13px;">
-                Required only to enable the "Trigger Publish Run Now" button above. Stored securely in your WordPress database.
+                Required to enable the cloud dispatcher from WordPress and your phone. Stored securely in your WordPress database.
             </p>
             <form method="post" action="options.php">
                 <?php settings_fields( 'ipob_publisher_group' ); ?>
@@ -372,7 +444,7 @@ function ipob_publisher_render_admin_page() {
                         <th scope="row"><label for="ipob_publisher_gh_token">GitHub Personal Access Token (PAT)</label></th>
                         <td>
                             <input name="ipob_publisher_gh_token" type="password" id="ipob_publisher_gh_token" value="<?php echo esc_attr( $token ); ?>" class="regular-text" autocomplete="off" />
-                            <p class="description">Requires <code>repo</code> or <code>workflow</code> permissions to dispatch the publishing workflow.</p>
+                            <p class="description">Requires <code>repo</code> and <code>workflow</code> permissions to dispatch GitHub Actions.</p>
                         </td>
                     </tr>
                     <tr>
@@ -380,6 +452,13 @@ function ipob_publisher_render_admin_page() {
                         <td>
                             <input name="ipob_publisher_daily_cap" type="number" id="ipob_publisher_daily_cap" value="<?php echo esc_attr( $cap ); ?>" class="small-text" min="1" max="50" />
                             <p class="description">Target post quota per IST calendar day (Default: 15).</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="ipob_publisher_api_key">Secret Mobile API Key</label></th>
+                        <td>
+                            <input name="ipob_publisher_api_key" type="text" id="ipob_publisher_api_key" value="<?php echo esc_attr( $api_key ); ?>" class="regular-text" />
+                            <p class="description">Protects your mobile app URL and Apple iOS Shortcuts from unauthorized use.</p>
                         </td>
                     </tr>
                 </table>
@@ -391,9 +470,381 @@ function ipob_publisher_render_admin_page() {
 }
 
 /**
+ * Render Standalone Mobile iOS PWA App
+ */
+function ipob_publisher_render_mobile_app( $authorized, $key ) {
+    $now_ist   = ipob_publisher_get_ist_time();
+    $hour      = intval( $now_ist->format( 'G' ) );
+    $in_window = ( $hour >= 7 && $hour <= 23 );
+    $count     = ipob_publisher_get_today_count();
+    $cap       = intval( get_option( 'ipob_publisher_daily_cap', 15 ) );
+    $pct       = min( 100, round( ( $count / max( 1, $cap ) ) * 100 ) );
+    $latest    = ipob_publisher_get_latest_post();
+    $trigger_url = home_url( '/wp-json/ipob-publisher/v1/trigger' );
+    $status_url  = home_url( '/wp-json/ipob-publisher/v1/status' );
+
+    header( 'Content-Type: text/html; charset=UTF-8' );
+    ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>IPO Publisher</title>
+    <!-- iOS PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="IPO Publisher">
+    <meta name="theme-color" content="#090d16">
+    <link rel="apple-touch-icon" href="https://ipobulletin.com/wp-content/uploads/2026/09/cropped-ipobulletin-favicon-192x192.png">
+    
+    <style>
+        :root {
+            --bg: #090d16;
+            --card-bg: #111827;
+            --card-border: #1f2937;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-green: #10b981;
+            --accent-glow: rgba(56, 189, 248, 0.25);
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            padding: env(safe-area-inset-top, 20px) 16px env(safe-area-inset-bottom, 24px);
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0 16px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+        }
+        .brand-text h1 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .brand-text span {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .status-pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 9999px;
+            background: <?php echo $in_window ? 'rgba(16, 185, 129, 0.15)' : 'rgba(148, 163, 184, 0.15)'; ?>;
+            color: <?php echo $in_window ? '#34d399' : '#94a3b8'; ?>;
+            border: 1px solid <?php echo $in_window ? 'rgba(16, 185, 129, 0.3)' : 'rgba(148, 163, 184, 0.3)'; ?>;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+        .progress-count {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+        .progress-count small {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        .progress-bar-bg {
+            background: #1e293b;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #3b82f6, #38bdf8);
+            height: 100%;
+            width: <?php echo esc_attr( $pct ); ?>%;
+            transition: width 0.5s ease;
+        }
+        .input-group {
+            margin-bottom: 16px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .input-field {
+            width: 100%;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-field:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .btn-publish {
+            width: 100%;
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(37,99,235,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+        .btn-publish:active {
+            transform: scale(0.98);
+        }
+        .btn-publish:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .alert-box {
+            display: none;
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .alert-box.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid #10b981;
+            color: #a7f3d0;
+        }
+        .alert-box.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+        }
+        .latest-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 6px 0;
+            line-height: 1.4;
+        }
+        .latest-title a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: #64748b;
+            padding-top: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="header">
+            <div class="brand">
+                <div class="brand-icon">🚀</div>
+                <div class="brand-text">
+                    <h1>IPO Publisher</h1>
+                    <span>Cloud Article Dispatcher</span>
+                </div>
+            </div>
+            <div class="status-pill">
+                <?php echo $in_window ? '● ACTIVE' : '🌙 RESTING'; ?>
+            </div>
+        </div>
+
+        <div id="alertMsg" class="alert-box"></div>
+
+        <!-- PROGRESS CARD -->
+        <div class="card">
+            <div class="progress-header">
+                <div>
+                    <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Today's Published</div>
+                    <div class="progress-count" id="countDisplay"><?php echo esc_html( $count ); ?> <small>/ <?php echo esc_html( $cap ); ?> posts</small></div>
+                </div>
+                <div style="text-align: right; font-size: 12px; color: var(--accent-blue); font-weight: 600;" id="pctDisplay">
+                    <?php echo esc_html( $pct ); ?>% target
+                </div>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted);">
+                <span>07:00 – 23:00 IST</span>
+                <span id="istClock"><?php echo esc_html( $now_ist->format( 'h:i A' ) ); ?> IST</span>
+            </div>
+        </div>
+
+        <!-- ACTION CARD -->
+        <div class="card">
+            <div class="input-group">
+                <label for="customTopic">Custom Topic / IPO Focus (Optional)</label>
+                <input type="text" id="customTopic" class="input-field" placeholder="e.g. Swiggy IPO, Tata Capital allotment..." autocomplete="off">
+            </div>
+
+            <button id="btnPublish" class="btn-publish" onclick="triggerPublish()">
+                <span>🚀</span>
+                <span id="btnText">Publish Post Now</span>
+            </button>
+        </div>
+
+        <!-- LATEST POST CARD -->
+        <div class="card" style="padding: 14px 18px;">
+            <div style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-muted);">Latest Live Post</div>
+            <div class="latest-title" id="latestPostTitle">
+                <?php if ( $latest ) : ?>
+                    <a href="<?php echo esc_url( $latest['url'] ); ?>" target="_blank"><?php echo esc_html( $latest['title'] ); ?> ↗</a>
+                <?php else : ?>
+                    <span style="color: var(--text-muted);">No posts published today yet</span>
+                <?php endif; ?>
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted);" id="latestPostTime">
+                <?php if ( $latest ) : ?>
+                    Published at <?php echo esc_html( $latest['time_ist'] ); ?> IST
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        💡 To install on iPhone: Tap <strong>Share</strong> ⎋ → <strong>Add to Home Screen</strong>.<br>
+        Autonomous 24/7 AI Engine • Team IPO Bulletin
+    </div>
+
+    <script>
+        const KEY = "<?php echo esc_js( $key ); ?>";
+        const TRIGGER_URL = "<?php echo esc_url( $trigger_url ); ?>";
+        const STATUS_URL  = "<?php echo esc_url( $status_url ); ?>";
+
+        function showAlert(msg, isSuccess) {
+            const el = document.getElementById('alertMsg');
+            el.className = 'alert-box ' + (isSuccess ? 'success' : 'error');
+            el.innerHTML = msg;
+            el.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function triggerPublish() {
+            const btn = document.getElementById('btnPublish');
+            const btnText = document.getElementById('btnText');
+            const topic = document.getElementById('customTopic').value.trim();
+
+            btn.disabled = true;
+            btnText.innerText = '⚡ Dispatching Cloud Engine...';
+
+            if (navigator.vibrate) {
+                navigator.vibrate([40, 60, 40]);
+            }
+
+            try {
+                const response = await fetch(TRIGGER_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ key: KEY, topic: topic })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showAlert('🎉 <strong>Dispatched successfully!</strong> Vertex AI is drafting your post in the cloud. It will publish to the live site in ~2-3 minutes.', true);
+                    document.getElementById('customTopic').value = '';
+                } else {
+                    showAlert('⚠️ <strong>Dispatch Failed:</strong> ' + (data.message || 'Unknown error'), false);
+                }
+            } catch (err) {
+                showAlert('⚠️ <strong>Network Error:</strong> Could not connect to WordPress API.', false);
+            } finally {
+                btn.disabled = false;
+                btnText.innerText = 'Publish Post Now';
+            }
+        }
+
+        // Auto-refresh metrics every 30 seconds
+        async function refreshStatus() {
+            try {
+                const res = await fetch(STATUS_URL);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.success) {
+                        const count = data.today_count;
+                        const target = data.target;
+                        const pct = Math.min(100, Math.round((count / Math.max(1, target)) * 100));
+                        document.getElementById('countDisplay').innerHTML = count + ' <small>/ ' + target + ' posts</small>';
+                        document.getElementById('pctDisplay').innerText = pct + '% target';
+                        document.getElementById('progressFill').style.width = pct + '%';
+                        if (data.latest_post) {
+                            document.getElementById('latestPostTitle').innerHTML = '<a href="' + data.latest_post.url + '" target="_blank">' + data.latest_post.title + ' ↗</a>';
+                            document.getElementById('latestPostTime').innerText = 'Published at ' + data.latest_post.time_ist + ' IST';
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+        setInterval(refreshStatus, 30000);
+    </script>
+</body>
+</html>
+    <?php
+}
+
+/**
  * REST API Endpoints for Headless Monitoring & Dispatch
  */
 add_action( 'rest_api_init', function () {
+    // GET /wp-json/ipob-publisher/v1/status
     register_rest_route( 'ipob-publisher/v1', '/status', array(
         'methods'             => 'GET',
         'callback'            => function () {
@@ -410,6 +861,41 @@ add_action( 'rest_api_init', function () {
                 'in_window'    => ( $hour >= 7 && $hour <= 23 ),
                 'ist_time'     => $now_ist->format( 'Y-m-d H:i:s' ),
                 'latest_post'  => $latest,
+            ) );
+        },
+        'permission_callback' => '__return_true',
+    ) );
+
+    // POST or GET /wp-json/ipob-publisher/v1/trigger
+    register_rest_route( 'ipob-publisher/v1', '/trigger', array(
+        'methods'             => array( 'GET', 'POST' ),
+        'callback'            => function ( WP_REST_Request $request ) {
+            $provided_key = $request->get_param( 'key' );
+            if ( empty( $provided_key ) ) {
+                $auth_header = $request->get_header( 'Authorization' );
+                if ( $auth_header && preg_match( '/Bearer\s+(.*)$/i', $auth_header, $matches ) ) {
+                    $provided_key = $matches[1];
+                }
+            }
+
+            if ( ! ipob_publisher_is_authorized( $provided_key ) ) {
+                return new WP_Error( 'unauthorized', 'Invalid or missing Secret API Key.', array( 'status' => 403 ) );
+            }
+
+            $topic = $request->get_param( 'topic' );
+            $result = ipob_publisher_dispatch_github( $topic );
+
+            if ( is_wp_error( $result ) ) {
+                return rest_ensure_response( array(
+                    'success' => false,
+                    'message' => $result->get_error_message(),
+                ) );
+            }
+
+            return rest_ensure_response( array(
+                'success' => true,
+                'message' => 'Publish run dispatched successfully on GitHub Actions.',
+                'topic'   => $topic ? sanitize_text_field( $topic ) : 'Auto-curated breaking news',
             ) );
         },
         'permission_callback' => '__return_true',
