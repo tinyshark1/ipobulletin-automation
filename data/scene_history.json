@@ -823,15 +823,33 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": false
+  },
+  {
+   "date": "2026-10-03T08:25:48",
+   "slug": "itwings-infosystem-ipo-business-model-key-risks-what-investors-must-watch",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "969656498bcd2c0c",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:data_centre",
+   "setting": "in Pune",
+   "shot": "low-angle shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "server racks humming in a cool, dark room",
+   "hint_source": "llm",
+   "hint_sector": "data_centre",
+   "hint_confidence": "medium",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 2.187
+  "2026-10": 2.254
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 41
+  "2026-10": 42
  },
- "provider_seq": 47
+ "provider_seq": 48
 }

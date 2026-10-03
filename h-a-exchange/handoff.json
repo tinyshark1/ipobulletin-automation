@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4643,
+      "title": "Itwings Infosystem IPO: Business Model, Key Risks & What Investors Must Watch",
+      "link": "https://ipobulletin.com/ipo-news-analysis/itwings-infosystem-ipo-business-model-key-risks-what-investors-must-watch/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-03 08:25:54 AM IST"
+    },
+    {
       "id": 4639,
       "title": "Dudani Retail IPO: 0.28x Subscription Signals Weak Demand & Listing Concerns",
       "link": "https://ipobulletin.com/ipo-news-analysis/dudani-retail-ipo-0-28x-subscription-signals-weak-demand-listing-concerns/",
@@ -100,18 +107,11 @@
       "link": "https://ipobulletin.com/market-analysis/indian-rupee-crude-above-100-rising-us-yields-pressure-inr-bonds/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-02 01:26:31 AM IST"
-    },
-    {
-      "id": 4552,
-      "title": "TCS: Best Buy India GCC Acquisition Signals AI-Native Growth & Strategic Shift",
-      "link": "https://ipobulletin.com/market-analysis/tcs-best-buy-india-gcc-acquisition-signals-ai-native-growth-strategic-shift/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-02 01:26:31 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-03 06:31:44 AM IST",
+  "last_updated_at": "2026-10-03 08:25:54 AM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-03 06:31:44 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-03 08:25:54 AM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
