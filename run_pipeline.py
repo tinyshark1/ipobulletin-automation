@@ -40,6 +40,7 @@ from research.market_data import detect_ticker, fetch_live_quote, generate_live_
 from publisher.wp_client import test_connection, upload_featured_image, upload_media_asset, publish_post, wait_for_pending_notifications, sync_author_profile
 from seo.ai_schema_builder import AUTHOR_NAME, AUTHOR_DESCRIPTION
 from quality import publish_rules as rules
+from content import publish_pace as pace
 
 def slugify(text: str) -> str:
     cleaned = re.sub(r"[^\w\s-]", "", text.lower())
@@ -269,8 +270,6 @@ def run():
     attempts = 0
     consecutive_gen_failures = 0
 
-    from content import publish_pace as pace
-    from quality import publish_rules as rules
     pace_mode = ""
     while published_count < MAX_POSTS_PER_RUN and attempts < max_attempts:
         attempts += 1
