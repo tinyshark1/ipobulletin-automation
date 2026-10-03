@@ -72,6 +72,14 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Wipro-logo-edited.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "CC BY-SA 4.0",
       "recorded": "2026-10-03"
+    },
+    "gold": {
+      "name": "Gold",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sat.1_Gold_Alternative_Logo_2019.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Sat.1_Gold_Alternative_Logo_2019.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "recorded": "2026-10-03"
     }
   }
 }

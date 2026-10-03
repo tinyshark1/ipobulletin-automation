@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4676,
+      "title": "NTPC Green Energy IPO: Valuing Growth, Peer Comparison & Grey Market Buzz",
+      "link": "https://ipobulletin.com/ipo-news-analysis/ntpc-green-energy-ipo-valuing-growth-peer-comparison-grey-market-buzz/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-03 06:26:44 PM IST"
+    },
+    {
+      "id": 4674,
+      "title": "Gold: Retail Price Trends & Global Market Influences on Oct 3",
+      "link": "https://ipobulletin.com/?p=4674",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-03 06:26:44 PM IST"
+    },
+    {
       "id": 4672,
       "title": "Carlsberg India IPO: SEBI Nod, Market Entry & Valuation Outlook",
       "link": "https://ipobulletin.com/ipo-news-analysis/carlsberg-india-ipo-sebi-nod-market-entry-valuation-outlook/",
@@ -93,25 +107,11 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-allotment-37-gmp-signals-robust-listing-prospects/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-02 06:30:59 AM IST"
-    },
-    {
-      "id": 4591,
-      "title": "Indian Equities: Nifty Dips, Kotak Mahindra Rises 2% \u2014 Sectoral Divergence",
-      "link": "https://ipobulletin.com/market-analysis/indian-equities-nifty-dips-kotak-mahindra-rises-2-sectoral-divergence/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-02 05:25:12 AM IST"
-    },
-    {
-      "id": 4574,
-      "title": "Airtel Money IPO: \u00a35.3 Billion Valuation, \u00a31.96 Share Price & LSE Listing Dynamics",
-      "link": "https://ipobulletin.com/ipo-news-analysis/airtel-money-ipo-5-3-billion-valuation-1-96-share-price-lse-listing-dynamics/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-02 04:27:07 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-03 05:56:30 PM IST",
+  "last_updated_at": "2026-10-03 06:26:44 PM IST",
   "last_environment": "cloud (github-actions)",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-03 05:56:30 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-03 06:26:44 PM IST",
   "last_action": "Synced Tri-Agent research & directives at 2026-09-30 11:52:57 PM IST"
 }
