@@ -134,7 +134,7 @@ def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_ba
     now_ist = (now or _dt.datetime.now(IST)).astimezone(IST)
     db = db or DB
     start, end = window()
-    is_manual = (os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" or os.getenv("FORCE_PUBLISH") == "1")
+    is_manual = (os.getenv("FORCE_PUBLISH") == "1" or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch") and os.getenv("WATCHDOG_TRIGGER") != "1" and os.getenv("FORCE_PUBLISH") != "0"
     if not is_manual and not in_window(now_ist):
         return "", f"IST {now_ist:%H:%M}: outside the publishing window {start:02d}:00-{end:02d}:00"
     if current_batch_count == 0:
@@ -151,6 +151,10 @@ def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_ba
     regular = done - exempt
     cap = daily_cap()
     if regular < cap:
+        if not is_manual:
+            max_allowed_by_hour = min(cap, max(0, now_ist.hour - start) + 1)
+            if regular >= max_allowed_by_hour:
+                return "", f"IST {now_ist:%H:%M}: on pace for hour {now_ist.hour:02d} ({regular}/{max_allowed_by_hour} allowed by this hour)"
         return "regular", f"IST {now_ist:%H:%M}: {regular}/{cap} regular posts today -> 1"
     if exempt < cap_exempt_per_day():
         return "cap-exempt", (f"IST {now_ist:%H:%M}: daily cap {cap} reached; breaking news only "
@@ -171,11 +175,9 @@ def posts_for_run(now: _dt.datetime = None, db: Path = None, log: Path = None) -
         regular = max(0, done - exempt)
         remaining = max(0, cap - regular)
         start, end = window()
-        hours_elapsed = max(1, now_ist.hour - start + 1)
-        total_hours = max(1, end - start + 1)
-        target_by_now = min(cap, int((hours_elapsed / total_hours) * cap) + 1)
-        if remaining >= 2 and regular < target_by_now:
-            return 2, why.replace("-> 1", f"-> 2 (catch-up: {regular}/{target_by_now} by hour {now_ist.hour:02d})") + f" [{mode}]"
+        max_allowed_by_hour = min(cap, max(0, now_ist.hour - start) + 1)
+        if remaining >= 2 and regular < max_allowed_by_hour - 1:
+            return 2, why.replace("-> 1", f"-> 2 (catch-up: {regular}/{max_allowed_by_hour} by hour {now_ist.hour:02d})") + f" [{mode}]"
     return 1, why + (f" [{mode}]" if mode else "")
 
 

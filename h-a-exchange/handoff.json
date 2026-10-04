@@ -1,6 +1,6 @@
 {
   "protocol_version": 1,
-  "pipeline_version": "cron */30 cloud + continuous_daemon.py local",
+  "pipeline_version": "cron 7,37 * * * * (30m insurance) + hourly governor + WP watchdog fallback",
   "open_items": [],
   "recent_publishes": [
     {

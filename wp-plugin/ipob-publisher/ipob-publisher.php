@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       IPO Bulletin Publisher Controller & Mobile App
  * Plugin URI:        https://ipobulletin.com
- * Description:       Live publishing control dashboard, mobile iOS web app, and on-demand cloud dispatcher for IPO Bulletin. Monitors the 15-post daily schedule, tracks publishing window (07:00–23:00 IST), and triggers cloud article generation runs on GitHub Actions from phone or desktop.
- * Version:           1.1.0
+ * Description:       Live publishing control dashboard, mobile iOS web app, and autonomous fallback watchdog for IPO Bulletin. Monitors the 15-post daily schedule, governs hourly pacing (07:00–23:00 IST), auto-recovers missed or delayed GitHub Actions slots, and triggers cloud article generation on-demand.
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Team IPO Bulletin
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IPOB_PUBLISHER_VERSION', '1.1.0' );
+define( 'IPOB_PUBLISHER_VERSION', '1.2.0' );
 define( 'IPOB_PUBLISHER_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IPOB_PUBLISHER_URL', plugin_dir_url( __FILE__ ) );
 
@@ -108,7 +108,7 @@ function ipob_publisher_get_latest_post() {
 /**
  * Dispatch GitHub Actions publish workflow
  */
-function ipob_publisher_dispatch_github( $custom_topic = '' ) {
+function ipob_publisher_dispatch_github( $custom_topic = '', $force = true ) {
     $token = defined( 'IPOB_GITHUB_TOKEN' ) ? IPOB_GITHUB_TOKEN : get_option( 'ipob_publisher_gh_token', '' );
     $repo  = get_option( 'ipob_publisher_gh_repo', 'tinyshark1/ipobulletin-automation' );
     $wf    = 'publish.yml';
@@ -121,7 +121,7 @@ function ipob_publisher_dispatch_github( $custom_topic = '' ) {
     $payload = array(
         'ref'    => 'main',
         'inputs' => array(
-            'force' => 'true',
+            'force' => $force ? 'true' : 'false',
             'topic' => sanitize_text_field( $custom_topic ),
         ),
     );
@@ -130,7 +130,7 @@ function ipob_publisher_dispatch_github( $custom_topic = '' ) {
         'headers' => array(
             'Authorization' => 'Bearer ' . trim( $token ),
             'Accept'        => 'application/vnd.github.v3+json',
-            'User-Agent'    => 'IPOBulletin-PublisherController/1.1',
+            'User-Agent'    => 'IPOBulletin-PublisherController/1.2',
             'Content-Type'  => 'application/json',
         ),
         'body'    => json_encode( $payload ),
@@ -148,6 +148,92 @@ function ipob_publisher_dispatch_github( $custom_topic = '' ) {
 
     $body = wp_remote_retrieve_body( $response );
     return new WP_Error( 'github_error', "GitHub API responded with HTTP {$code}: " . substr( $body, 0, 250 ) );
+}
+
+/**
+ * Register 30-minute cron schedule for autonomous fallback watchdog
+ */
+add_filter( 'cron_schedules', function ( $schedules ) {
+    if ( ! isset( $schedules['ipob_every_30_minutes'] ) ) {
+        $schedules['ipob_every_30_minutes'] = array(
+            'interval' => 1800,
+            'display'  => __( 'Every 30 Minutes (IPO Watchdog)', 'ipob-publisher' ),
+        );
+    }
+    return $schedules;
+} );
+
+/**
+ * Schedule watchdog cron if not already scheduled
+ */
+add_action( 'init', function () {
+    if ( ! wp_next_scheduled( 'ipob_publisher_watchdog_cron' ) ) {
+        wp_schedule_event( time(), 'ipob_every_30_minutes', 'ipob_publisher_watchdog_cron' );
+    }
+} );
+
+/**
+ * Autonomous Watchdog Worker
+ * Monitors publishing pacing. If GitHub Actions drops or delays a scheduled run > 65 min during 07:00-23:00 IST,
+ * WordPress autonomously dispatches the GitHub Actions pipeline with force=false so it respects the hourly governor.
+ */
+add_action( 'ipob_publisher_watchdog_cron', 'ipob_publisher_run_watchdog' );
+
+function ipob_publisher_run_watchdog() {
+    $enabled = get_option( 'ipob_publisher_watchdog_enabled', '1' );
+    if ( $enabled !== '1' && $enabled !== true && $enabled !== 'yes' && $enabled !== 1 ) {
+        return;
+    }
+
+    $now_ist   = ipob_publisher_get_ist_time();
+    $hour      = intval( $now_ist->format( 'G' ) );
+    $in_window = ( $hour >= 7 && $hour <= 23 );
+    if ( ! $in_window ) {
+        update_option( 'ipob_publisher_last_watchdog_status', sprintf( 'Idle (Night Rest): Current IST %s is outside 07:00–23:00 window', $now_ist->format( 'h:i A' ) ) );
+        return;
+    }
+
+    $cap = intval( get_option( 'ipob_publisher_daily_cap', 15 ) );
+    $today_count = ipob_publisher_get_today_count();
+    if ( $today_count >= $cap ) {
+        update_option( 'ipob_publisher_last_watchdog_status', sprintf( 'Cap Met: %d/%d posts completed today', $today_count, $cap ) );
+        return;
+    }
+
+    // Hourly pacing governor check:
+    // Window starts at 07:00 IST. Hour 7 allows 1 post, Hour 8 allows 2 posts, etc.
+    $max_allowed_by_hour = min( $cap, max( 0, $hour - 7 ) + 1 );
+    if ( $today_count >= $max_allowed_by_hour ) {
+        update_option( 'ipob_publisher_last_watchdog_status', sprintf( 'On Pace: %d/%d posts completed by hour %02d:00 IST (hourly limit: %d)', $today_count, $cap, $hour, $max_allowed_by_hour ) );
+        return;
+    }
+
+    // Check time elapsed since newest post
+    $latest = ipob_publisher_get_latest_post();
+    $gap_mins = 999;
+    if ( $latest && ! empty( $latest['id'] ) ) {
+        $p = get_post( $latest['id'] );
+        if ( $p ) {
+            $post_time = strtotime( $p->post_date_gmt . ' UTC' );
+            $gap_mins  = round( ( time() - $post_time ) / 60 );
+        }
+    }
+
+    $threshold = intval( get_option( 'ipob_publisher_watchdog_gap', 65 ) );
+    if ( $gap_mins < $threshold ) {
+        update_option( 'ipob_publisher_last_watchdog_status', sprintf( 'Healthy: Latest post was %d mins ago (< threshold %d mins)', $gap_mins, $threshold ) );
+        return;
+    }
+
+    // GitHub dropped or delayed scheduled run!
+    // Trigger dispatch with force=false so publisher runs under governed pacing rules
+    $res = ipob_publisher_dispatch_github( 'Watchdog Auto-Recovery: missed hourly slot', false );
+    $status_msg = is_wp_error( $res ) 
+        ? 'Watchdog Trigger Error: ' . $res->get_error_message()
+        : sprintf( 'Watchdog Triggered: No post in %d mins (%d/%d posts, allowed %d). Dispatched GitHub Actions.', $gap_mins, $today_count, $cap, $max_allowed_by_hour );
+
+    update_option( 'ipob_publisher_last_watchdog_status', $status_msg );
+    update_option( 'ipob_publisher_last_watchdog_run', $now_ist->format( 'Y-m-d h:i A' ) );
 }
 
 /**
@@ -189,6 +275,8 @@ add_action( 'admin_init', function () {
     register_setting( 'ipob_publisher_group', 'ipob_publisher_gh_repo' );
     register_setting( 'ipob_publisher_group', 'ipob_publisher_daily_cap' );
     register_setting( 'ipob_publisher_group', 'ipob_publisher_api_key' );
+    register_setting( 'ipob_publisher_group', 'ipob_publisher_watchdog_enabled' );
+    register_setting( 'ipob_publisher_group', 'ipob_publisher_watchdog_gap' );
 } );
 
 /**
@@ -272,6 +360,13 @@ function ipob_publisher_render_admin_page() {
         }
     }
 
+    // Handle Manual Watchdog Run
+    if ( isset( $_POST['ipob_run_watchdog'] ) && check_admin_referer( 'ipob_watchdog_action', 'ipob_watchdog_nonce' ) ) {
+        ipob_publisher_run_watchdog();
+        $message  = 'Watchdog status: ' . get_option( 'ipob_publisher_last_watchdog_status', 'Check completed.' );
+        $msg_type = 'info';
+    }
+
     $now_ist   = ipob_publisher_get_ist_time();
     $hour      = intval( $now_ist->format( 'G' ) );
     $in_window = ( $hour >= 7 && $hour <= 23 );
@@ -282,6 +377,11 @@ function ipob_publisher_render_admin_page() {
     $repo      = get_option( 'ipob_publisher_gh_repo', 'tinyshark1/ipobulletin-automation' );
     $token     = get_option( 'ipob_publisher_gh_token', '' );
     $api_key   = ipob_publisher_get_api_key();
+
+    $watchdog_enabled = get_option( 'ipob_publisher_watchdog_enabled', '1' );
+    $watchdog_gap     = intval( get_option( 'ipob_publisher_watchdog_gap', 65 ) );
+    $watchdog_status  = get_option( 'ipob_publisher_last_watchdog_status', 'Active — monitoring 30-min heartbeat' );
+    $watchdog_run     = get_option( 'ipob_publisher_last_watchdog_run', '' );
 
     $mobile_url = home_url( '/?ipob_app=1&key=' . rawurlencode( $api_key ) );
     $qr_code_url = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . rawurlencode( $mobile_url );
@@ -349,6 +449,32 @@ function ipob_publisher_render_admin_page() {
                 <?php else : ?>
                     <div style="margin: 10px 0; color: #94a3b8; font-size: 13px;">No posts published today yet.</div>
                 <?php endif; ?>
+            </div>
+
+            <!-- CARD 4: FALLBACK WATCHDOG -->
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px;">Fallback Watchdog</div>
+                <div style="margin: 10px 0;">
+                    <?php if ( $watchdog_enabled === '1' || $watchdog_enabled === true || $watchdog_enabled === 'yes' || $watchdog_enabled === 1 ) : ?>
+                        <span style="background: #ecfdf5; color: #047857; font-weight: 700; font-size: 13px; padding: 5px 10px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 5px;">
+                            <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span> ACTIVE
+                        </span>
+                    <?php else : ?>
+                        <span style="background: #fef2f2; color: #b91c1c; font-weight: 700; font-size: 13px; padding: 5px 10px; border-radius: 9999px;">
+                            PAUSED
+                        </span>
+                    <?php endif; ?>
+                </div>
+                <div style="font-size: 12px; color: #475569; margin-top: 4px; line-height: 1.4;">
+                    <strong>Status:</strong> <?php echo esc_html( $watchdog_status ); ?>
+                </div>
+                <?php if ( $watchdog_run ) : ?>
+                    <div style="font-size: 11px; color: #94a3b8; margin-top: 4px;">Last Trigger: <?php echo esc_html( $watchdog_run ); ?></div>
+                <?php endif; ?>
+                <form method="post" style="margin-top: 10px;">
+                    <?php wp_nonce_field( 'ipob_watchdog_action', 'ipob_watchdog_nonce' ); ?>
+                    <button type="submit" name="ipob_run_watchdog" class="button button-secondary button-small" style="font-size: 11px;">Run Watchdog Check Now</button>
+                </form>
             </div>
         </div>
 
@@ -452,6 +578,23 @@ function ipob_publisher_render_admin_page() {
                         <td>
                             <input name="ipob_publisher_daily_cap" type="number" id="ipob_publisher_daily_cap" value="<?php echo esc_attr( $cap ); ?>" class="small-text" min="1" max="50" />
                             <p class="description">Target post quota per IST calendar day (Default: 15).</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="ipob_publisher_watchdog_enabled">Automated Fallback Watchdog</label></th>
+                        <td>
+                            <label>
+                                <input name="ipob_publisher_watchdog_enabled" type="checkbox" id="ipob_publisher_watchdog_enabled" value="1" <?php checked( '1', $watchdog_enabled ); ?> />
+                                Automatically dispatch GitHub Actions if scheduled cron is dropped or delayed > 65 minutes
+                            </label>
+                            <p class="description">Guarantees posts stay distributed across 07:00–23:00 IST even during GitHub runner delays.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="ipob_publisher_watchdog_gap">Watchdog Inactivity Threshold</label></th>
+                        <td>
+                            <input name="ipob_publisher_watchdog_gap" type="number" id="ipob_publisher_watchdog_gap" value="<?php echo esc_attr( $watchdog_gap ); ?>" class="small-text" min="30" max="180" /> minutes
+                            <p class="description">Max minutes without a published post during active hours before watchdog triggers (Default: 65).</p>
                         </td>
                     </tr>
                     <tr>
@@ -896,6 +1039,27 @@ add_action( 'rest_api_init', function () {
                 'success' => true,
                 'message' => 'Publish run dispatched successfully on GitHub Actions.',
                 'topic'   => $topic ? sanitize_text_field( $topic ) : 'Auto-curated breaking news',
+            ) );
+        },
+        'permission_callback' => '__return_true',
+    ) );
+
+    // GET /wp-json/ipob-publisher/v1/watchdog
+    register_rest_route( 'ipob-publisher/v1', '/watchdog', array(
+        'methods'             => array( 'GET', 'POST' ),
+        'callback'            => function ( WP_REST_Request $request ) {
+            $provided_key = $request->get_param( 'key' );
+            if ( ! ipob_publisher_is_authorized( $provided_key ) ) {
+                return new WP_Error( 'unauthorized', 'Invalid or missing Secret API Key.', array( 'status' => 403 ) );
+            }
+            if ( $request->get_param( 'run' ) === '1' ) {
+                ipob_publisher_run_watchdog();
+            }
+            return rest_ensure_response( array(
+                'success'  => true,
+                'status'   => get_option( 'ipob_publisher_last_watchdog_status', 'No run logged' ),
+                'last_run' => get_option( 'ipob_publisher_last_watchdog_run', '' ),
+                'enabled'  => get_option( 'ipob_publisher_watchdog_enabled', '1' ),
             ) );
         },
         'permission_callback' => '__return_true',

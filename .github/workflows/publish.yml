@@ -2,11 +2,11 @@ name: Autonomous 24/7 IPO Bulletin Publisher
 
 on:
   schedule:
-    # Every hour at :07. At most 1 post per run, only 07:00-23:00 IST and >= ~1 h after the last post; cap
-    # DAILY_POST_CAP (default 15) per IST day + up to 2 cap-exempt breaking IPO posts (content/publish_pace.py).
-    # Runs with no slot stop right after checkout (no installs). The 48 h same-company rule, primary-source rule
-    # and quality gate can only lower it (quality/publish_rules.py).
-    - cron: '7 * * * *'
+    # Runs every 30 minutes at :07 and :37 UTC (06:37, 07:07, 07:37, 08:07... IST).
+    # The Hourly Governor in content/publish_pace.py strictly limits regular posts to 1 per hour
+    # from 07:00 to 23:00 IST (max 15/day). Running twice an hour ensures that even if GitHub Actions
+    # runner queues delay or drop an hourly cron trigger, the very next half-hour tick catches it immediately.
+    - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:
       topic:
@@ -17,6 +17,8 @@ on:
         description: 'Force publish (bypass cooldown)'
         required: false
         default: 'true'
+  repository_dispatch:
+    types: [watchdog, publish_watchdog]
 
 permissions:
   contents: write
@@ -47,7 +49,8 @@ jobs:
           MIN_GAP_MINUTES: ${{ vars.MIN_GAP_MINUTES || '25' }}
           CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'on' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
-          FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          FORCE_PUBLISH: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.force != 'false') && '1' || '' }}
+          WATCHDOG_TRIGGER: ${{ (github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && github.event.inputs.force == 'false')) && '1' || '0' }}
           PUBLISH_END_HOUR: ${{ vars.PUBLISH_END_HOUR || '24' }}
         run: |
           N=$(python3 -m content.publish_pace) || N=1
@@ -124,10 +127,11 @@ jobs:
           MIN_GAP_MINUTES: ${{ vars.MIN_GAP_MINUTES || '25' }}
           CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'on' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
-          FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          FORCE_PUBLISH: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.force != 'false') && '1' || '' }}
+          WATCHDOG_TRIGGER: ${{ (github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && github.event.inputs.force == 'false')) && '1' || '0' }}
           FORCE_TOPIC: ${{ github.event.inputs.topic || '' }}
           PUBLISH_END_HOUR: ${{ vars.PUBLISH_END_HOUR || '24' }}
-          SAME_COMPANY_HOURS: ${{ (github.event_name == 'workflow_dispatch') && '0' || (vars.SAME_COMPANY_HOURS || '12') }}
+          SAME_COMPANY_HOURS: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.force != 'false') && '0' || (vars.SAME_COMPANY_HOURS || '12') }}
           PRIMARY_SOURCE_RULE: ${{ vars.PRIMARY_SOURCE_RULE || 'off' }}
         run: |
           # 0, 1 or 2 posts this run (window, spacing, daily cap; content/publish_pace.py)
