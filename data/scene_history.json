@@ -985,15 +985,33 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": false
+  },
+  {
+   "date": "2026-10-04T09:28:06",
+   "slug": "odisha-patnaiks-mismanagement-claim-majhi-govts-economic-focus",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9f1e3631a6667000",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:education",
+   "setting": "in Mumbai",
+   "shot": "medium shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "students in a bright classroom with laptops",
+   "hint_source": "keyword",
+   "hint_sector": "education",
+   "hint_confidence": "medium",
+   "logo": true
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 2.734
+  "2026-10": 2.801
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 50
+  "2026-10": 51
  },
- "provider_seq": 56
+ "provider_seq": 57
 }

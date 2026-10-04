@@ -4,6 +4,20 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4695,
+      "title": "Afcons Infrastructure IPO: \u20b97,000 Cr Issue, Order Book & L&T Peer Valuation",
+      "link": "https://ipobulletin.com/ipo-news-analysis/afcons-infrastructure-ipo-%e2%82%b97000-cr-issue-order-book-lt-peer-valuation/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-04 09:29:16 AM IST"
+    },
+    {
+      "id": 4693,
+      "title": "Odisha: Patnaik's Mismanagement Claim & Majhi Govt's Economic Focus",
+      "link": "https://ipobulletin.com/market-analysis/odisha-patnaiks-mismanagement-claim-majhi-govts-economic-focus/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-04 09:29:16 AM IST"
+    },
+    {
       "id": 4690,
       "title": "Investor Watch: Key Ex-Record Dates for Bonus, Splits & Dividends This Week",
       "link": "https://ipobulletin.com/market-analysis/investor-watch-key-ex-record-dates-for-bonus-splits-dividends-this-week/",
@@ -93,26 +107,12 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/itwings-infosystem-ipo-business-model-key-risks-what-investors-must-watch/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-03 08:25:54 AM IST"
-    },
-    {
-      "id": 4639,
-      "title": "Dudani Retail IPO: 0.28x Subscription Signals Weak Demand & Listing Concerns",
-      "link": "https://ipobulletin.com/ipo-news-analysis/dudani-retail-ipo-0-28x-subscription-signals-weak-demand-listing-concerns/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-03 06:31:44 AM IST"
-    },
-    {
-      "id": 4635,
-      "title": "Madhavaa Crafts IPO: Issue Size, Business Focus & Growth Strategy",
-      "link": "https://ipobulletin.com/ipo-news-analysis/madhavaa-crafts-ipo-issue-size-business-focus-growth-strategy/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-03 05:31:23 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-04 05:15:04 AM IST",
+  "last_updated_at": "2026-10-04 09:29:16 AM IST",
   "last_environment": "cloud (github-actions)",
   "latest_memo": "h-a-exchange/antigravity-notes/2026-10-03-publishing-engine-fix-and-mobile-pwa-handoff-to-claude.md",
   "last_action": "Fixed 48h same-company rule, restored dynamic fallbacks, updated 24h pace window, built WP plugin v1.1.0 and mobile iOS PWA; published Posts #4663 and #4667.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-04 05:15:04 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-04 09:29:16 AM IST"
 }
