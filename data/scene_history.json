@@ -1039,15 +1039,33 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": false
+  },
+  {
+   "date": "2026-10-04T17:40:19",
+   "slug": "moneyview-debuts-strong-what-upi-volume-slip-means-for-fintech-sector",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "cb8f876faf5b95f5",
+   "story": "listing_day",
+   "sector": "it_software",
+   "scene_id": "product:fintech_payments",
+   "setting": "in Bengaluru",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a phone making a UPI payment at a shop counter",
+   "hint_source": "keyword",
+   "hint_sector": "fintech_payments",
+   "hint_confidence": "high",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 2.935
+  "2026-10": 3.002
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 53
+  "2026-10": 54
  },
- "provider_seq": 59
+ "provider_seq": 60
 }
