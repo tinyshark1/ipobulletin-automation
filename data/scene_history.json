@@ -967,15 +967,33 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": false
+  },
+  {
+   "date": "2026-10-04T05:14:58",
+   "slug": "investor-watch-key-ex-record-dates-for-bonus-splits-dividends-this-week",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "3e1ebc3c07373e3e",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:neutral:1",
+   "setting": "in Ahmedabad",
+   "shot": "medium shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 2.695
+  "2026-10": 2.734
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 49
+  "2026-10": 50
  },
- "provider_seq": 55
+ "provider_seq": 56
 }
