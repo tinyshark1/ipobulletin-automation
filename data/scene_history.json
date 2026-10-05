@@ -1147,15 +1147,33 @@
    "hint_sector": "ai_tech",
    "hint_confidence": "high",
    "logo": false
+  },
+  {
+   "date": "2026-10-05T09:53:17",
+   "slug": "ather-energy-ipo-ev-market-share-gross-margins-3100-cr-issue-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "747664363d753414",
+   "story": "ipo_open",
+   "sector": "ev",
+   "scene_id": "product:ev",
+   "setting": "in Delhi NCR",
+   "shot": "low-angle shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "an electric car charging at a modern charging bay",
+   "hint_source": "keyword",
+   "hint_sector": "ev",
+   "hint_confidence": "high",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 3.281
+  "2026-10": 3.348
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 59
+  "2026-10": 60
  },
- "provider_seq": 65
+ "provider_seq": 66
 }
