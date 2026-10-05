@@ -1183,15 +1183,33 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": true
+  },
+  {
+   "date": "2026-10-05T12:57:23",
+   "slug": "eventions-ipo-sme-debut-awaits-listing-grey-market-signals-pending",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "435b53564f1b11cb",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "story:neutral:5",
+   "setting": "in Jaipur",
+   "shot": "medium shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 3.415
+  "2026-10": 3.482
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 61
+  "2026-10": 62
  },
- "provider_seq": 67
+ "provider_seq": 68
 }
