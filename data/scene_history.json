@@ -1129,15 +1129,33 @@
    "hint_sector": "retail",
    "hint_confidence": "high",
    "logo": true
+  },
+  {
+   "date": "2026-10-05T07:52:39",
+   "slug": "dove-soft-ipo-sme-market-entry-ai-led-engagement-strategy",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "071b4565673f0f0f",
+   "story": "sme",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Jaipur",
+   "shot": "over-the-shoulder shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 3.242
+  "2026-10": 3.281
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 58
+  "2026-10": 59
  },
- "provider_seq": 64
+ "provider_seq": 65
 }
