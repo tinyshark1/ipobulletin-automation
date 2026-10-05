@@ -104,6 +104,14 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Odisha_Story_Logo_with_Name.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "CC BY-SA 4.0",
       "recorded": "2026-10-04"
+    },
+    "swiggy": {
+      "name": "Swiggy",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Swiggy_Logo_2024.webp",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Swiggy_Logo_2024.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC0",
+      "recorded": "2026-10-05"
     }
   }
 }
