@@ -1057,15 +1057,33 @@
    "hint_sector": "fintech_payments",
    "hint_confidence": "high",
    "logo": false
+  },
+  {
+   "date": "2026-10-05T01:40:22",
+   "slug": "paramount-syntex-ipo-qib-book-hits-119x-subscription-closes-today",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "7f7b5f7f1d4f371b",
+   "story": "subscription",
+   "sector": null,
+   "scene_id": "product:textiles",
+   "setting": "in Indore",
+   "shot": "low-angle shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "threads of fabric being woven into textiles",
+   "hint_source": "llm",
+   "hint_sector": "textiles",
+   "hint_confidence": "medium",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 3.002
+  "2026-10": 3.041
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 54
+  "2026-10": 55
  },
- "provider_seq": 60
+ "provider_seq": 61
 }

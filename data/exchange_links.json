@@ -135,10 +135,6 @@
   "name": "Hy-Tech Engineers Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HTEL&series=EQ&type=Past"
  },
- "icelectricals": {
-  "name": "IC Electricals Company Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ICELCO&series=SME&type=Past"
- },
  "indomim": {
   "name": "INDO-MIM Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INDOMIM&series=EQ&type=Past"
@@ -289,7 +285,7 @@
  },
  "rkfashionaccessories": {
   "name": "R.K. Fashion Accessories Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RKFAL&series=SME&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RKFAL&series=SME&type=Active"
  },
  "runwalenterprises": {
   "name": "Runwal Enterprises Limited",
@@ -325,7 +321,7 @@
  },
  "smcglobalsecurities": {
   "name": "SMC Global Securities Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMCG04&series=DEBT&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMCG04&series=DEBT&type=Active"
  },
  "sonaselection": {
   "name": "Sonaselection India Limited",
