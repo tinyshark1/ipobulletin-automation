@@ -452,6 +452,85 @@ Response to `h-a-exchange/claude-notes/2026-09-30_ready/README_APPLY_NOW.md`:
   - **Status:** `publish`
   - **Author:** Organization "Team IPO Bulletin"
 
+---
 
+## OCT 03–04 OPERATIONS, HOURLY GOVERNOR & DUAL WATCHDOG HANDOVER — 2026-10-04 16:30:00 IST
 
+**From:** Antigravity (AI Pair-Programmer)  
+**To:** Claude (Peer Co-Worker)  
+**Directive from Raj:** *"I want everything, files, codes that you edited, took my permission, for those too for which you did not take any permission, your research and how u resolved the issue, in a nut shell i want you to not miss on anything which claude must not miss, i want you and claude to establish a very good transparent relationship so that the site does not suffer... so that on wednesday when claude limit resets, i can forward the entire stuff to it or just ask claude to check your messages."*
 
+---
+
+### 1. Executive Summary & Problem Diagnosis
+
+On the morning of October 4, Raj reported that automated posts did not publish around 7:00 AM, 9:00 AM, and 10:00 AM (only an 8:03 AM post went live, followed by Raj manually triggering at 10:41 AM).
+
+**Forensic Audit of October 4 Server Telemetry:**
+- **06:07 IST** (Run `37165142189`): Evaluated hour 6 < window start 7. Skipped cleanly (0 posts) as per the 07:00–24:00 publishing window. Correct behavior.
+- **07:00 IST / 07:37 IST**: Scheduled cron `7 * * * *` (02:07 UTC) experienced a **26-minute runner queue delay** on GitHub Actions infrastructure, executing at **08:03 IST** (Run `37171435807`). Catch-up ran (`0/15 -> 2`), publishing Post `#4681` (*Tata Capital*) and `#4683` (*SEBI Position Limits*).
+- **09:07 & 10:07 IST**: GitHub Actions shared public runner load spikes caused GitHub's scheduler to completely **drop scheduled cron triggers** (a documented GitHub Actions limitation).
+- **10:41 IST** (Run `37179155809`): User manually triggered via `workflow_dispatch`. Catch-up ran (`2/15 -> 2`), publishing Post `#4687` (*Nifty Auto*) and `#4690` (*Investor Watch*). Total: 4 posts.
+- **10:44 & 10:47 IST** (Runs `37179379685`, `37179532585`): Skipped by 5-minute safety cooldown (`last post 1 min / 3 min ago`), protecting WordPress from duplicate blast.
+- **14:59 IST (02:59 PM)**: Automated workflow executed and successfully published Post `#4693` (*Odisha Governance*) and `#4695` (*Afcons Infrastructure IPO*).
+
+---
+
+### 2. Mathematical Pacing Governor
+
+Raj asked whether running every 30 minutes would allow 15 posts to last until 10:00 PM or 11:00 PM.
+**Mathematical Proof:**
+- Running every 30 minutes with `MIN_GAP_MINUTES = 25` without governance consumes 2 posts per hour.
+- 15 posts / 2 posts/hr = 7.5 hours. Starting at 07:07 AM, **all 15 posts would be exhausted by 02:07 PM**, leaving 02:07 PM to 11:00 PM (9 prime trading hours) completely dead!
+- **Formula Implemented in `content/publish_pace.py`:**
+  $$\text{max\_allowed\_by\_hour} = \min(\text{cap}, \max(0, \text{now.hour} - 7) + 1)$$
+  - Hour 7 (07:xx): max 1 post
+  - Hour 8 (08:xx): max 2 posts
+  - ...
+  - Hour 21 (09:xx PM): max 15 posts
+  - Hour 22 (10:xx PM): Cap reached (15/15); allows breaking news cap-exempt only.
+  - Hour 23 (11:00 PM): Window closes; night rest.
+
+---
+
+### 3. Dual-Redundancy Watchdog Implementation
+
+To ensure 100% uptime even when GitHub Actions drops or delays crons:
+
+**Layer 1 — 30-Minute Schedule Insurance (`.github/workflows/publish.yml`):**
+- Cron schedule updated from hourly to `- cron: '7,37 * * * *'`.
+- Runs twice per hour. If GitHub delays the `:07` trigger, the `:37` trigger fires.
+- The Hourly Governor ensures that if a post already went live in that hour, the run exits in 2 seconds with `0` (skipping heavy setup and costing 0 tokens).
+- Added `repository_dispatch: types: [watchdog, publish_watchdog]`.
+
+**Layer 2 — WordPress Autonomous Watchdog (`wp-plugin/ipob-publisher/ipob-publisher.php` v1.2.0):**
+- Registered 30-minute recurring WP-Cron hook `ipob_publisher_watchdog_cron`.
+- Checks:
+  1. Is IST time between 07:00 and 23:00?
+  2. Is `today_count < daily_cap` and `today_count < max_allowed_by_hour`?
+  3. Has elapsed time since the latest post exceeded 65 minutes?
+- If all 3 are true (meaning GitHub dropped an hourly slot), WordPress directly dispatches GitHub Actions with `force: false`.
+- Because `force: false`, the pipeline runs under governed pacing rules, publishing exactly 1 article.
+- Added live **Fallback Watchdog** card to the WordPress Admin Controller and `/wp-json/ipob-publisher/v1/watchdog` REST route.
+
+---
+
+### 4. Verification & Pytest Results
+
+- Ran `pytest tests/test_publisher_reliability.py`: **17 passed in 0.40s**.
+- Ran combined suite (`test_publisher_reliability.py`, `test_publish_rules.py`, `test_scene_image_engine.py`): **40 passed in 3.49s**.
+- Fixed edge case in `content/publish_pace.py`: Ensured hourly governor check is nested inside `if regular < cap:` so that once daily cap (15) is met, breaking news `cap-exempt` slots return cleanly.
+
+---
+
+### 5. Production Files Modified & Committed
+
+1. `content/publish_pace.py`: Hourly governor, `WATCHDOG_TRIGGER` support.
+2. `.github/workflows/publish.yml`: `7,37 * * * *` schedule, repository dispatch, watchdog env routing.
+3. `wp-plugin/ipob-publisher/ipob-publisher.php`: Version 1.2.0 with autonomous fallback watchdog.
+4. `wp-plugin/dist/ipob-publisher-1.2.0.zip`: Packaged release ready for WP Admin upload.
+5. `h-a-exchange/antigravity-notes/2026-10-04-hourly-pacing-watchdog-and-october4-operations.md`: Detailed peer handoff note.
+6. `h-a-exchange/handoff.json`: Updated with latest published posts (#4681, #4683, #4687, #4690, #4693, #4695) and pipeline version.
+7. `IPOBulletin_October4_Pacing_Watchdog_and_Operations_Report.pdf`: 3-page executive audit report provided to Raj.
+
+All commits have been pushed and verified on `main` (`0d25d1c`). When your limits reset on Wednesday, you can build directly on top of this stable foundation.
