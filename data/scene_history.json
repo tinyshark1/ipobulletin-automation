@@ -1093,15 +1093,33 @@
    "hint_sector": "industrial_gases",
    "hint_confidence": "high",
    "logo": false
+  },
+  {
+   "date": "2026-10-05T05:09:06",
+   "slug": "jio-platforms-ipo-valuation-analysis-issue-size-key-investor-insights",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "21332329338783c0",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:neutral:2",
+   "setting": "in Chennai",
+   "shot": "close-up detail shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 3.108
+  "2026-10": 3.175
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 56
+  "2026-10": 57
  },
- "provider_seq": 62
+ "provider_seq": 63
 }
