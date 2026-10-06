@@ -1327,15 +1327,33 @@
    "hint_sector": "nbfc",
    "hint_confidence": "high",
    "logo": false
+  },
+  {
+   "date": "2026-10-06T08:51:20",
+   "slug": "everbrands-india-ipo-600-cr-issue-subway-operations-drhp-insights",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9d8dbc9c176eaeec",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:qsr",
+   "setting": "in Indore",
+   "shot": "over-the-shoulder shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "freshly made burgers and fries on a counter in a busy quick-service restaurant",
+   "hint_source": "keyword",
+   "hint_sector": "qsr",
+   "hint_confidence": "medium",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 3.895
+  "2026-10": 3.962
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 69
+  "2026-10": 70
  },
- "provider_seq": 75
+ "provider_seq": 76
 }
