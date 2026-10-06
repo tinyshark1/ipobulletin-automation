@@ -1417,15 +1417,33 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": false
+  },
+  {
+   "date": "2026-10-06T16:09:19",
+   "slug": "sebi-dilatory-tactic-remark-in-jane-street-case-highlights-regulatory-focus",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3179bb1aca8fac1d",
+   "story": "regulation",
+   "sector": "exchanges",
+   "scene_id": "sector:exchanges:0",
+   "setting": "in Lucknow",
+   "shot": "low-angle shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 4.202
+  "2026-10": 4.269
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 74
+  "2026-10": 75
  },
- "provider_seq": 80
+ "provider_seq": 81
 }

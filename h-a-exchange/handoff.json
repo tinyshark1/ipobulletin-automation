@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4850,
+      "title": "SEBI: 'Dilatory Tactic' Remark in Jane Street Case Highlights Regulatory Focus",
+      "link": "https://ipobulletin.com/market-analysis/sebi-dilatory-tactic-remark-in-jane-street-case-highlights-regulatory-focus/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-06 04:09:26 PM IST"
+    },
+    {
       "id": 4846,
       "title": "Indian Market: Key Stocks Surge, IPOs Debut Amid Global Cues",
       "link": "https://ipobulletin.com/market-analysis/indian-market-key-stocks-surge-ipos-debut-amid-global-cues/",
@@ -100,19 +107,12 @@
       "link": "https://ipobulletin.com/market-analysis/ipo-gold-rush-valuation-trends-investor-sentiment-in-jewellery-sector/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-06 01:39:50 AM IST"
-    },
-    {
-      "id": 4781,
-      "title": "Black Opal Consultants IPO Subscribed 68.71x: Allotment Status & Listing Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/black-opal-consultants-ipo-subscribed-68-71x-allotment-status-listing-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-05 04:40:03 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-06 02:39:22 PM IST",
+  "last_updated_at": "2026-10-06 04:09:26 PM IST",
   "last_environment": "cloud (github-actions)",
   "latest_memo": "h-a-exchange/antigravity-notes/2026-10-03-publishing-engine-fix-and-mobile-pwa-handoff-to-claude.md",
   "last_action": "Fixed 48h same-company rule, restored dynamic fallbacks, updated 24h pace window, built WP plugin v1.1.0 and mobile iOS PWA; published Posts #4663 and #4667.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-06 02:39:22 PM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-06 04:09:26 PM IST"
 }
