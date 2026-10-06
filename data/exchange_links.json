@@ -93,7 +93,7 @@
  },
  "eventions": {
   "name": "Eventions Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=EVENTIONS&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=EVENTIONS&series=SME&type=Past"
  },
  "fascinatetextiles": {
   "name": "Fascinate Textiles Limited",
@@ -229,7 +229,7 @@
  },
  "nityasgemsandjewellery": {
   "name": "Nityas Gems and Jewellery Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NITYAS&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NITYAS&series=EQ&type=Past"
  },
  "optimystixentertainment": {
   "name": "Optimystix Entertainment India Limited",
@@ -381,7 +381,7 @@
  },
  "vishalnirmiti": {
   "name": "Vishal Nirmiti Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VNL&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VNL&series=EQ&type=Past"
  },
  "xtranettechnologies": {
   "name": "Xtranet Technologies Limited",
