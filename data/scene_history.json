@@ -1291,15 +1291,33 @@
    "hint_sector": "smartphone",
    "hint_confidence": "medium",
    "logo": false
+  },
+  {
+   "date": "2026-10-06T06:09:17",
+   "slug": "india-vix-what-volatility-trends-signal-for-indian-equity-markets",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1b923269870e4b1b",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:neutral:4",
+   "setting": "in Pune",
+   "shot": "wide establishing shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 3.761
+  "2026-10": 3.828
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 67
+  "2026-10": 68
  },
- "provider_seq": 73
+ "provider_seq": 74
 }
