@@ -1255,15 +1255,33 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": false
+  },
+  {
+   "date": "2026-10-06T02:50:28",
+   "slug": "indian-ipos-fpis-pump-1-billion-in-september-amidst-secondary-market-exits",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9f9f96968d1e1e1f",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:neutral:5",
+   "setting": "in Ahmedabad",
+   "shot": "medium shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 3.627
+  "2026-10": 3.694
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 65
+  "2026-10": 66
  },
- "provider_seq": 71
+ "provider_seq": 72
 }
