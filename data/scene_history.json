@@ -1345,15 +1345,33 @@
    "hint_sector": "qsr",
    "hint_confidence": "medium",
    "logo": false
+  },
+  {
+   "date": "2026-10-06T09:51:28",
+   "slug": "srit-india-debuts-strong-at-14-premium-hits-upper-circuit",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3131231919999949",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "product:data_centre",
+   "setting": "in Pune",
+   "shot": "medium shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "server racks humming in a data center, glowing lights on network equipment",
+   "hint_source": "llm",
+   "hint_sector": "data_centre",
+   "hint_confidence": "medium",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 3.962
+  "2026-10": 4.029
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 70
+  "2026-10": 71
  },
- "provider_seq": 76
+ "provider_seq": 77
 }
