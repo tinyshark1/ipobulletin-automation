@@ -1309,15 +1309,33 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": false
+  },
+  {
+   "date": "2026-10-06T06:57:05",
+   "slug": "bajaj-housing-finance-debuts-at-114-premium-listing-day-lessons-valuation-multiple",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9393b3b38b0f173f",
+   "story": "listing_day",
+   "sector": "nbfc",
+   "scene_id": "product:nbfc",
+   "setting": "in Ahmedabad",
+   "shot": "medium shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a loan officer handing over papers across a desk in a small finance office",
+   "hint_source": "keyword",
+   "hint_sector": "nbfc",
+   "hint_confidence": "high",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 3.828
+  "2026-10": 3.895
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 68
+  "2026-10": 69
  },
- "provider_seq": 74
+ "provider_seq": 75
 }

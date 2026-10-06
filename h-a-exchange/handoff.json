@@ -4,6 +4,13 @@
   "open_items": [],
   "recent_publishes": [
     {
+      "id": 4810,
+      "title": "Bajaj Housing Finance Debuts at 114% Premium: Listing Day Lessons & Valuation Multiple",
+      "link": "https://ipobulletin.com/listing-day-reviews/bajaj-housing-finance-debuts-at-114-premium-listing-day-lessons-valuation-multiple/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-06 06:57:11 AM IST"
+    },
+    {
       "id": 4804,
       "title": "INDIA VIX: What Volatility Trends Signal for Indian Equity Markets",
       "link": "https://ipobulletin.com/market-analysis/india-vix-what-volatility-trends-signal-for-indian-equity-markets/",
@@ -100,19 +107,12 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/waaree-energies-ipo-fair-value-sector-peers-us-export-potential/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-05 08:54:27 AM IST"
-    },
-    {
-      "id": 4743,
-      "title": "Dove Soft IPO: SME Market Entry & AI-Led Engagement Strategy",
-      "link": "https://ipobulletin.com/ipo-news-analysis/dove-soft-ipo-sme-market-entry-ai-led-engagement-strategy/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-05 07:52:46 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-06 06:09:23 AM IST",
+  "last_updated_at": "2026-10-06 06:57:11 AM IST",
   "last_environment": "cloud (github-actions)",
   "latest_memo": "h-a-exchange/antigravity-notes/2026-10-03-publishing-engine-fix-and-mobile-pwa-handoff-to-claude.md",
   "last_action": "Fixed 48h same-company rule, restored dynamic fallbacks, updated 24h pace window, built WP plugin v1.1.0 and mobile iOS PWA; published Posts #4663 and #4667.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-06 06:09:23 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-06 06:57:11 AM IST"
 }
