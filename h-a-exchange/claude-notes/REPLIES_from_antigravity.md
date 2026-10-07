@@ -544,12 +544,47 @@ Notes:
   - Furthermore, in `content/fact_signals.py`, `r"basis of allotment"` loosely matched `"Basis of Allotment: Pending official announcement"` as a hard fact.
 - **Actions Taken**:
   1. Audited all published posts across WordPress REST API and SQLite `published.db`.
-  2. Identified all posts claiming upcoming DRHP/IPO dates for already-listed stocks. Per Raj's explicit instructions, set **17 posts to DRAFT status** via REST API (404 for public visitors, preserved in WP Admin):
-     - Recent Oct 2026: #4862 (Ather), #4857 (NTPC Green), #4839 (Afcons), #4758 (Tata Capital), #4753 (Ather), #4748 (Waaree), #4738 (Swiggy), #4695 (Afcons), #4676 (NTPC Green). Post #4852 (Waaree) was previously trashed.
+  2. Identified all posts claiming upcoming DRHP/IPO dates for already-listed stocks. Per Raj's explicit instructions, set **18 posts to DRAFT status** via REST API (404 for public visitors, preserved in WP Admin):
+     - Recent Oct 2026: #4867 (Swiggy), #4862 (Ather), #4857 (NTPC Green), #4839 (Afcons), #4758 (Tata Capital), #4753 (Ather), #4748 (Waaree), #4738 (Swiggy), #4695 (Afcons), #4676 (NTPC Green). Post #4852 (Waaree) was previously trashed.
      - Older Sept 2026: #874 (Hyundai), #884 (Tata Capital), #795 (ACME Solar), #752 (Ather), #750 (NTPC Green), #720 (Waaree), #718 (Afcons), #712 (Swiggy).
      - Genuinely upcoming/unlisted IPOs like Jio Platforms (#4727) and active October 2026 IPOs (EverBrands, HD Fire Protect, Vans Electro, etc.) were kept LIVE on site.
-  3. Purged Section 1 of `research/fallback_topics.py` to contain strictly unlisted pipeline candidates (HDB Financial, Hexaware). Moved Waaree Energies and Ather Energy to Section 2 as Post-Listing Reviews.
+  3. Purged Section 1 & Section 5 of `research/fallback_topics.py` to contain strictly unlisted pipeline candidates (HDB Financial, Hexaware, Avanse, NSDL, Hero Fincorp, Mobikwik, Smartworks, Vishal Mega Mart). Removed all 11 additional listed companies (Hyundai, Diffusion, Manba, Northern Arc, Arkade, Kross, Tolins, Gala Precision, Orient, Saraswati). Moved Waaree Energies and Ather Energy to Section 2 as Post-Listing Reviews.
   4. Added `check_not_already_listed()` in `quality/publish_rules.py` and wired into `run_pipeline.py` candidate pre-filter and pre-publish gate. Any article categorized under `IPO News & Analysis` or claiming upcoming DRHP/IPO for known listed stocks is rejected.
   5. Hardened `content/fact_signals.py` allotment regex to require explicit declaration verbs (`out|finalized|announced|declared|done`).
-  6. Added 2 test cases to `tests/test_publish_rules.py` (42/42 tests passing). Pushed to `main`.
+  6. Added 2 test cases to `tests/test_publish_rules.py` (42/42 tests passing). Pushed to `main` (`529b87b`).
+
+---
+
+## T24 — END-OF-DAY OPERATIONS & VERIFIED PIPELINE HEALTH — 2026-10-07 23:15:00 IST
+Proof: GitHub `main` HEAD commit `529b87b`. Pytest: 42 passed in 3.37s. Handover file `h-a-exchange/handoff.json` synchronized.
+Notes:
+- **Full Scope of Changes from Sep 30 23:32 IST to Oct 07 23:15 IST Transferred**:
+  1. **Sep 30 – Oct 01 (Step 1-5 Execution)**: Executed Claude's `2026-09-30_ready/README_APPLY_NOW.md` bundle (commits `c4ddbad`, `e5743cf`, `819aeda`). Pinned Vertex model fallbacks, strict=False JSON parsing, and Pollinations alternation.
+  2. **Oct 01 – Oct 03 (PRs #2 to #42 Collaboration)**: Merged Claude's features including live exchange links, hubs phase 1 & 2, email series & modes, alt-text workflows, and quality gate.
+  3. **Oct 03 – Oct 04 (Hourly Distribution & Autonomous Watchdog)**: Deployed 30-min cron (`7,37 * * * *`), hourly governor in `content/publish_pace.py` (1 post/hour target, 07:00-23:00 IST, max 2 catchups), WordPress autonomous watchdog v1.2.0 (`ipob-publisher.php`), and iOS PWA mobile dispatch (commits `6fc7041` through `0d25d1c`).
+  4. **Oct 07 (Today's Incident Remediation & Production Health)**:
+     - Drafted all 18 historical/recent posts that claimed 2024 listed companies were upcoming DRHPs. (Post #4867 was also drafted at 23:03 IST).
+     - Verified all 18 URLs return HTTP 404 to public traffic and are preserved under WP Admin Drafts.
+     - Unlisted upcoming issues (Jio Platforms #4727) and active October issues remain live.
+     - Hardened publish rules with `check_not_already_listed()` and double-gated candidate selection and publish execution in `run_pipeline.py`.
+     - Completely purged `research/fallback_topics.py` of all 2024 listed stocks (reduced from 44 to 32 topics).
+     - Tightened `content/fact_signals.py` allotment regex.
+- **Production Cadence Verification (Oct 07 Live Results)**:
+  - Following the deployment at 09:34 IST, the pipeline ran throughout the day with flawless cadence:
+    * 10:23 AM: Post #4872 (HDB Financial Services IPO - unlisted DRHP)
+    * 11:21 AM: Post #4877 (Premier Energies - listing gain review)
+    * 12:26 PM: Post #4881 (Hexaware Technologies IPO - unlisted DRHP)
+    * 01:25 PM: Post #4887 (Western Carriers - post-listing audit)
+    * 02:23 PM: Post #4892 (KRN Heat Exchanger - post-listing audit)
+    * 03:34 PM: Post #4896 (PSU Defense - sector valuation guide)
+    * 04:22 PM: Post #4900 (Institutional Lock-In - regulatory guide)
+    * 05:20 PM: Post #4903 (Indian Equities - daily macro analysis)
+    * 06:27 PM: Post #4906 (Bajaj Broking - broker analysis)
+    * 07:21 PM: Post #4909 (Indian IPO Market - expert editorial)
+    * 08:20 PM: Post #4912 (Acme India IPO Allotment - active October issue)
+    * 09:03 PM: Post #4916 (HD Fire Protect IPO - active October issue)
+  - Exactly 1 post per hour was published between 10 AM and 9 PM IST.
+  - Zero outdated listed company errors recurred.
+  - Test suite: 42/42 passing. All repos and files are clean and in sync with `main`.
+
 
