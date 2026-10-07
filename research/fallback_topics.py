@@ -21,103 +21,33 @@ if hasattr(sys.stderr, "reconfigure"):
 from content.dedup import is_duplicate, is_entity_match
 
 FALLBACK_REGISTRY: List[Dict[str, Any]] = [
-    # 1. UPCOMING & FILED MAINBOARD IPO DOSSIERS
+    # 1. UPCOMING & FILED MAINBOARD IPO DOSSIERS (STRICTLY UNLISTED PIPELINE)
     {
-        "entity": "NTPC Green Energy",
+        "entity": "HDB Financial Services",
         "category": "IPO News & Analysis",
-        "title": "NTPC Green Energy IPO: Valuation Analysis, Portfolio Capacity & What Investors Must Watch",
-        "tags": ["NTPC Green Energy", "Green Energy IPO", "Renewable Energy", "PSU IPO", "Valuation"],
-        "summary": "NTPC Green Energy has filed its DRHP with SEBI for a massive ₹10,000 crore primary market issue. Comprehensive review of renewable assets, operational capacity, capex roadmap, and comparative valuation vs Adani Green and Tata Power.",
-        "sources": ["SEBI DRHP Filing", "BSE India", "NSE India", "Moneycontrol", "Chittorgarh"],
+        "title": "HDB Financial Services IPO: ₹12,500 Cr Mega Issue, HDFC Bank Stake & Retail Loan Health",
+        "tags": ["HDB Financial Services", "HDFC Bank", "NBFC IPO", "Mega IPO", "Valuation"],
+        "summary": "HDB Financial Services, the non-banking retail lending arm of HDFC Bank, files DRHP with SEBI for a landmark ₹12,500 crore initial public offering comprising ₹2,500 crore fresh capital and ₹10,000 crore OFS. Detailed analysis of vehicle loans, consumer credit, and gross NPA metrics.",
+        "sources": ["SEBI DRHP Filing", "BSE India", "NSE India", "Moneycontrol", "Livemint"],
         "snippets": [
-            "NTPC Green Energy files draft red herring prospectus (DRHP) for ₹10,000 crore initial public offer.",
-            "Entire issue consists of fresh equity shares with zero offer for sale (OFS) component.",
-            "Proceeds targeted toward debt repayment of subsidiary NTPC Renewable Energy and green project expansion.",
-            "Operational renewable capacity stands at over 3.5 GW with an active pipeline exceeding 12 GW.",
+            "HDB Financial Services files draft red herring prospectus for ₹12,500 crore public issue.",
+            "Issue comprises fresh equity issue of ₹2,500 crore and offer for sale of ₹10,000 crore by parent HDFC Bank.",
+            "HDFC Bank currently holds 94.6% equity stake in the retail-focused Upper Layer NBFC.",
+            "Listing complies with RBI Scale-Based Regulation mandate requiring Upper-Layer NBFCs to list.",
         ]
     },
     {
-        "entity": "Swiggy",
+        "entity": "Hexaware Technologies",
         "category": "IPO News & Analysis",
-        "title": "Inside the Swiggy IPO: Quick Commerce Surge, Unit Economics & Key Risks Ahead of Launch",
-        "tags": ["Swiggy", "Swiggy IPO", "Quick Commerce", "Instamart", "Zomato Peer"],
-        "summary": "Swiggy prepares for its landmark Dalal Street debut targeting an issue size of over ₹10,000 crore. In-depth analysis of Instamart quick commerce metrics, food delivery contribution margins, and valuation multiples benchmarked against listed peer Zomato.",
-        "sources": ["SEBI DRHP Filing", "Moneycontrol", "Livemint", "The Economic Times", "Screener.in"],
+        "title": "Hexaware Technologies IPO: Carlyle Group Re-Listing, IT Services Growth & Margin Teardown",
+        "tags": ["Hexaware", "IT Services", "Tech IPO", "Carlyle Group", "Re-Listing"],
+        "summary": "Hexaware Technologies plans return to Dalal Street with a ₹9,950 crore public issue backed by private equity sponsor Carlyle Group. Comprehensive review of generative AI services, BFSI client concentration, and valuation multiples vs Persistent Systems and LTIMindtree.",
+        "sources": ["SEBI DRHP Filing", "BSE India", "NSE India", "Moneycontrol", "Livemint"],
         "snippets": [
-            "Swiggy files updated confidential DRHP documents with market regulator SEBI.",
-            "Quick commerce arm Instamart dark store network expands across top 20 metropolitan hubs.",
-            "Food delivery adjusted EBITDA turns positive while quick commerce investments continue.",
-            "Key competition with Zomato Blinkit and Zepto driving unit economics and dark store throughput.",
-        ]
-    },
-    {
-        "entity": "Afcons Infrastructure",
-        "category": "IPO News & Analysis",
-        "title": "Afcons Infrastructure IPO: Order Book Health, Shapoorji Pallonji Group Disinvestment & Valuation",
-        "tags": ["Afcons Infrastructure", "Shapoorji Pallonji", "Infra IPO", "Construction", "Valuation"],
-        "summary": "Afcons Infrastructure, the flagship engineering and construction arm of Shapoorji Pallonji Group, approaches bourses for a ₹7,000 crore public issue. Teardown of global marine, tunnel, and metro order book, debt profile, and peer multiples vs L&T.",
-        "sources": ["SEBI DRHP Filing", "BSE India", "Livemint", "Business Standard", "Chittorgarh"],
-        "snippets": [
-            "Afcons Infrastructure receives SEBI approval for ₹7,000 crore IPO comprising fresh issue and OFS.",
-            "Order book stands well over ₹34,000 crore across marine, transport, hydro, and underground infrastructure.",
-            "Proceeds to fund capital expenditure for construction equipment purchase and long-term working capital.",
-            "Shapoorji Pallonji Group deleveraging strategy supported by the primary disinvestment.",
-        ]
-    },
-    {
-        "entity": "Waaree Energies",
-        "category": "IPO News & Analysis",
-        "title": "Waaree Energies IPO: Solar Module Manufacturing Scale, US Export Growth & Peer Multiples",
-        "tags": ["Waaree Energies", "Solar IPO", "Renewable Energy", "Manufacturing", "Export"],
-        "summary": "Waaree Energies, India's largest solar PV module manufacturer, plans public listing to fund aggressive capacity expansions in Gujarat and the US. Teardown of order book, PLI scheme tailwinds, and valuation multiples vs Premier Energies.",
-        "sources": ["SEBI DRHP Filing", "BSE India", "Moneycontrol", "Livemint", "Trendlyne"],
-        "snippets": [
-            "Waaree Energies files DRHP with SEBI to raise ₹3,000 crore via fresh issue alongside promoter OFS.",
-            "Module manufacturing capacity reaches 12 GW making it India's largest solar equipment maker.",
-            "Significant revenue share derived from overseas exports, particularly utility-scale buyers in the United States.",
-            "Recent listing of peer Premier Energies at over 120% premium highlights strong institutional appetite.",
-        ]
-    },
-    {
-        "entity": "Ather Energy",
-        "category": "IPO News & Analysis",
-        "title": "Ather Energy IPO: EV Two-Wheeler Market Share, Gross Margins & What Grey Market Signals",
-        "tags": ["Ather Energy", "EV IPO", "Electric Vehicles", "Hero MotoCorp", "Ola Electric Peer"],
-        "summary": "Ather Energy files for a ₹4,500 crore Dalal Street debut backed by Hero MotoCorp and GIC. Detailed breakdown of fast-charging grid economics, battery pack localization, production ramp at Aurangabad facility, and comparison with Ola Electric.",
-        "sources": ["SEBI DRHP Filing", "NSE India", "Livemint", "The Economic Times", "Chittorgarh"],
-        "snippets": [
-            "Ather Energy submits DRHP to SEBI for ₹3,100 crore fresh issue plus promoter offer for sale.",
-            "Hero MotoCorp holds over 38% equity stake in the electric two-wheeler manufacturer.",
-            "Proceeds earmarked for establishment of an EV manufacturing facility in Maharashtra (E2W plant).",
-            "Gross margins show steady improvement driven by PLI incentives and supply chain localization.",
-        ]
-    },
-    {
-        "entity": "Tata Capital",
-        "category": "IPO News & Analysis",
-        "title": "Tata Capital IPO: Upper Layer NBFC Mandate, Asset Quality & Valuation Framework",
-        "tags": ["Tata Capital", "Tata Group IPO", "NBFC", "SEBI Mandate", "Valuation"],
-        "summary": "Tata Capital prepares for mandatory listing under RBI Upper Layer NBFC guidelines. Deep-dive into loan book diversification across retail, SME, and corporate lending, gross NPA metrics, and valuation comparison against Bajaj Finance.",
-        "sources": ["RBI Scale Based Regulations", "BSE India", "Moneycontrol", "Livemint", "Screener.in"],
-        "snippets": [
-            "RBI Scale-Based Regulatory (SBR) framework mandates Upper-Layer NBFCs to list within three years.",
-            "Tata Capital merges Tata Cleantech Capital and Tata Capital Financial Services to streamline structure.",
-            "Consolidated loan book surpasses ₹1.4 lakh crore with strong retail and housing loan growth.",
-            "Net NPAs remain well contained below 0.5% demonstrating pristine credit underwriting standards.",
-        ]
-    },
-    {
-        "entity": "ACME Solar Holdings",
-        "category": "IPO News & Analysis",
-        "title": "ACME Solar Holdings IPO: Green Power Pipeline, Debt Refinancing & P/E Comparison",
-        "tags": ["ACME Solar", "Solar Energy", "Renewable IPO", "Debt Refinancing", "Peer Review"],
-        "summary": "ACME Solar Holdings files prospectus for a ₹3,000 crore issue to fund utility-scale solar and hybrid projects. Financial breakdown of operational PPA tariffs, SECI power purchase agreements, and balance sheet deleveraging roadmap.",
-        "sources": ["SEBI DRHP Filing", "BSE India", "Livemint", "Business Standard", "Chittorgarh"],
-        "snippets": [
-            "ACME Solar Holdings targets ₹3,000 crore primary raise including ₹2,000 crore in fresh capital.",
-            "Substantial portion of fresh proceeds allocated to repay outstanding term loans of operational SPVs.",
-            "Long-term 25-year Power Purchase Agreements (PPAs) signed with central agencies including SECI and NTPC.",
-            "Operational portfolio diversified across Rajasthan, Punjab, and Andhra Pradesh utility sites.",
+            "Hexaware Technologies files DRHP for public listing comprising ₹9,950 crore offer for sale by Carlyle.",
+            "Company was previously delisted in 2020 before being acquired by global PE giant Carlyle.",
+            "Revenue mix driven heavily by banking, financial services, healthcare, and insurance verticals.",
+            "EBITDA margins remain resilient above 15% supported by automation and offshore delivery mix.",
         ]
     },
 
@@ -176,6 +106,34 @@ FALLBACK_REGISTRY: List[Dict[str, Any]] = [
             "Client base comprises leading metal and mining giants including Tata Steel, JSW, and Vedanta.",
             "Proceeds utilized to prepay commercial vehicle loans and purchase specialized containers.",
             "Operating margins hover between 8% and 10% supported by dedicated railway siding access.",
+        ]
+    },
+    {
+        "entity": "Waaree Energies",
+        "category": "Listing Day Reviews",
+        "title": "Waaree Energies Reality Check: Post-Listing Export Growth, US Factory Ramp & Valuation Multiples",
+        "tags": ["Waaree Energies", "Solar Stocks", "Post-IPO Review", "Manufacturing", "Valuation"],
+        "summary": "Following its blockbuster ₹4,321 crore IPO listing at ₹2,500 (66% premium over ₹1,503 issue price), Waaree Energies consolidates. Comprehensive analysis of US module facility investments, order backlog execution, and P/E comparison against Premier Energies.",
+        "sources": ["BSE India", "NSE India", "Moneycontrol", "Trendlyne", "Screener.in"],
+        "snippets": [
+            "Waaree Energies debuted on bourses at ₹2,500 compared to issue price of ₹1,503 per equity share.",
+            "Issue raised ₹4,321.44 crore comprising ₹3,600 crore fresh capital and ₹721.44 crore promoter OFS.",
+            "Operational module capacity stands at 13.3 GW with ongoing expansion into cell manufacturing.",
+            "Export revenues to North American utility clients anchor forward EBITDA margin visibility.",
+        ]
+    },
+    {
+        "entity": "Ather Energy",
+        "category": "Listing Day Reviews",
+        "title": "Ather Energy Post-Listing Audit: EV Market Share, Gross Margins & Valuation vs Ola Electric",
+        "tags": ["Ather Energy", "EV Stocks", "Post-IPO Review", "Electric Two-Wheeler", "Valuation"],
+        "summary": "Following its Dalal Street debut, Ather Energy undergoes operational scrutiny. Detailed analysis of fast-charging grid network monetization, battery pack localization, production scale at Aurangabad, and comparative multiples vs Ola Electric.",
+        "sources": ["BSE India", "NSE India", "Moneycontrol", "Trendlyne", "Screener.in"],
+        "snippets": [
+            "Ather Energy trades on exchanges following completion of its public market debut.",
+            "Hero MotoCorp maintains substantial strategic equity stake in the electric two-wheeler pioneer.",
+            "Proceeds targeted toward establishing state-of-the-art E2W manufacturing facility in Maharashtra.",
+            "Gross margin expansion driven by supply chain localization and PLI subsidy compliance.",
         ]
     },
 

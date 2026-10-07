@@ -31,7 +31,7 @@ PATTERNS = {
     "dates": [rf"\b(open|close|list|allot)\w*\s+(?:on\s+)?(?:\w+day,?\s+)?(\d{{1,2}})\s+{MONTH}"],
     "allotment": [
         r"allotment\s+(?:status\s+)?(?:is\s+)?(out|finali[sz]ed|announced|declared)",
-        r"basis of allotment",
+        r"basis of allotment\s+(?:is\s+)?(out|finali[sz]ed|announced|declared|done)",
         r"\b1[- ]in[- ](\d+)\b",
     ],
     "listing": [

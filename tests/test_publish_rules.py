@@ -132,3 +132,32 @@ def test_pipeline_always_tries_to_add_a_link_and_off_still_publishes():
     src = (Path(__file__).resolve().parents[1] / "run_pipeline.py").read_text()
     i = src.index("rules.ensure_primary_source(")
     assert 'if rule != "off"' not in src[i - 300:i] and "published anyway (PRIMARY_SOURCE_RULE=off)" in src
+
+
+def test_already_listed_companies_are_blocked_from_upcoming_ipo_articles():
+    # Listed companies must be blocked if claiming upcoming IPO / DRHP
+    ok, why = R.check_not_already_listed("Ather Energy IPO: Decoding Valuation", "", "Ather Energy", "IPO News & Analysis")
+    assert not ok and "already listed" in why
+
+    ok, why = R.check_not_already_listed("NTPC Green Energy files DRHP with SEBI", "", "NTPC Green Energy", "Market Analysis")
+    assert not ok and "already listed" in why
+
+    # Listed companies ARE allowed for listing day reviews or general market performance
+    ok, why = R.check_not_already_listed("Ather Energy Post-Listing Audit: EV Market Share", "", "Ather Energy", "Listing Day Reviews")
+    assert ok and why == ""
+
+    # Genuine unlisted pipeline companies are allowed
+    ok, why = R.check_not_already_listed("HDB Financial Services IPO: ₹12,500 Cr Issue", "", "HDB Financial Services", "IPO News & Analysis")
+    assert ok and why == ""
+
+
+def test_tightened_allotment_fact_signal_rejects_pending_placeholders():
+    from content import fact_signals as fs
+    # Placeholder table row must NOT trigger allotment fact
+    placeholder_text = "Basis of Allotment: Pending official announcement"
+    assert "allotment" not in fs.facts(placeholder_text)
+
+    # Actual declaration MUST trigger allotment fact
+    actual_text = "Basis of Allotment is finalized by Link Intime"
+    assert "allotment" in fs.facts(actual_text)
+

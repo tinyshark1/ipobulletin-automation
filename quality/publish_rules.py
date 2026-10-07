@@ -114,6 +114,46 @@ def check_same_company(title: str, content_html: str, entity: str, recent: Itera
                    "allotment / listing fact"), {"earlier_posts": ids}
 
 
+# ---- 1b. already listed companies guard ---------------------------------------------------------------------
+ALREADY_LISTED_ENTITIES = {
+    "ntpc green energy", "ntpc green",
+    "afcons infrastructure", "afcons",
+    "waaree energies", "waaree",
+    "ather energy", "ather",
+    "swiggy",
+    "acme solar holdings", "acme solar",
+    "hyundai motor india", "hyundai",
+    "tata capital",
+    "bajaj housing finance",
+    "premier energies",
+    "krn heat exchanger", "krn heat",
+    "western carriers",
+    "ola electric",
+    "brainbees solutions", "firstcry",
+}
+UPCOMING_CLAIM_WORDS = re.compile(
+    r"\b(drhp|rhp|upcoming ipo|public issue|debuts soon|files drhp|ipo opens|ipo open|ipo closes|ipo close|bidding begins|ipo dates)\b",
+    re.I
+)
+
+
+def check_not_already_listed(title: str, content_html: str = "", entity: str = "", category: str = "") -> Tuple[bool, str]:
+    """Ensures an already-listed company is never published as an upcoming IPO or DRHP filing."""
+    ent = (entity or "").strip().lower()
+    from content.dedup import extract_entity_from_title
+    if not ent:
+        ent = (extract_entity_from_title(title) or "").strip().lower()
+    
+    is_listed_company = any(
+        listed in ent or ent == listed
+        for listed in ALREADY_LISTED_ENTITIES
+    )
+    if is_listed_company:
+        if category == "IPO News & Analysis" or bool(UPCOMING_CLAIM_WORDS.search(title or "")):
+            return False, f"company '{ent}' is already listed on BSE/NSE; cannot publish as upcoming IPO / DRHP"
+    return True, ""
+
+
 # ---- 2. primary source ------------------------------------------------------------------------------------------
 def is_ipo_article(title: str, category: str = "", content_html: str = "") -> bool:
     return bool(IPO_WORDS.search(title or "") or re.search(r"\bipo\b", category or "", re.I))

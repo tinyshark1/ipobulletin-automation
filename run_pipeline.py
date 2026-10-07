@@ -198,6 +198,12 @@ def run():
             print(f"[SKIP RECENT DUPE] Entity '{entity}' was already covered recently.")
             continue
 
+        # Check if entity is already listed on BSE/NSE and being proposed as upcoming IPO
+        ok_not_listed, listed_why = rules.check_not_already_listed(title, "", entity, item.get("category", ""))
+        if not ok_not_listed:
+            print(f"[SKIP ALREADY LISTED] {listed_why}")
+            continue
+
         # Check if entity was already covered within same_company_hours window (prevent wasting AI tokens)
         if entity and rules.same_company_hours() > 0 and not (os.getenv("FORCE_PUBLISH") == "1" or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"):
             earlier = rules.same_company_posts(entity, title, rules.recent_site_posts(rules.same_company_hours()))
@@ -339,6 +345,13 @@ def run():
             print(f"[BLOCKED COLLISION] Title '{title[:50]}' was already published. Retrying with next topic.")
             rules.log_skip(title, "duplicate of a post published in the last hours (title / company)", entity_name,
                            source_url=item.get("url", ""))
+            continue
+
+        # Already-listed check: Prevent already listed companies from being published as upcoming IPOs
+        ok_not_listed, listed_why = rules.check_not_already_listed(title, content_html, entity_name, category)
+        if not ok_not_listed:
+            print(f"[BLOCKED ALREADY LISTED] {listed_why}")
+            rules.log_skip(title, listed_why, entity_name, source_url=item.get("url", ""))
             continue
 
         # Same IPO / company in the last 48 h: only with a new milestone fact (quality/publish_rules.py)
