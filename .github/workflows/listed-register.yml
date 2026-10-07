@@ -1,0 +1,59 @@
+name: Listed-company register + audit
+
+# Daily 06:20 IST (00:50 UTC): download the official NSE / BSE listed-company lists (research/listed_register.py),
+# commit data/listed_register.json, then re-check every published IPO post against it and move any
+# already-listed-as-upcoming / stale listing-day post to DRAFT (never deleted), emailing the owner the list
+# (tools/audit_listed_posts.py). Manual runs are a dry run unless mode=execute.
+on:
+  schedule:
+    - cron: '50 0 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run (report only) or execute (move mismatches to draft)"
+        type: choice
+        options: [dry-run, execute]
+        default: dry-run
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install rapidfuzz python-dotenv requests >/dev/null
+      - name: Refresh register and audit published posts
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
+          DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODE: ${{ github.event_name == 'schedule' && 'execute' || inputs.mode }}
+        run: |
+          FLAGS="--report audit_report.md"
+          if [ "$MODE" != "execute" ]; then FLAGS="$FLAGS --dry-run"; fi
+          python tools/audit_listed_posts.py $FLAGS
+          cat audit_report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit register and audit log
+        if: always()
+        run: |
+          git config --global user.name 'IPO Bulletin Bot'
+          git config --global user.email 'bot@ipobulletin.com'
+          git add data/listed_register.json data/listed_audit_log.jsonl || true
+          git commit -m 'chore: listed-company register and audit log [skip ci]' || echo 'Nothing to commit'
+          git pull --rebase origin main || true
+          git push origin main || echo 'Push skipped'

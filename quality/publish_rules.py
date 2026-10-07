@@ -114,60 +114,62 @@ def check_same_company(title: str, content_html: str, entity: str, recent: Itera
                    "allotment / listing fact"), {"earlier_posts": ids}
 
 
-# ---- 1b. already listed companies guard ---------------------------------------------------------------------
+# ---- 1b. already listed companies guard (work order A) ---------------------------------------------------------
+# Decided by the official exchange register (research/listed_register.py: NSE main + SME, BSE equity + SME, with
+# listing dates). This hand-typed list is only an extra safety net for long-listed names (no listing date).
 ALREADY_LISTED_ENTITIES = {
-    "ntpc green energy", "ntpc green",
-    "afcons infrastructure", "afcons",
-    "waaree energies", "waaree",
-    "ather energy", "ather",
-    "swiggy",
-    "acme solar holdings", "acme solar",
-    "hyundai motor india", "hyundai",
-    "tata capital",
-    "bajaj housing finance",
-    "premier energies",
-    "krn heat exchanger", "krn heat",
-    "western carriers",
-    "ola electric", "ola electric mobility",
-    "brainbees solutions", "firstcry",
-    "diffusion engineers",
-    "manba finance",
-    "northern arc capital", "northern arc",
-    "arkade developers", "arkade",
-    "kross limited", "kross",
-    "tolins tyres",
-    "gala precision engineering", "gala precision",
-    "orient technologies",
-    "saraswati saree depot", "saraswati saree",
-    "unicommerce esolutions", "unicommerce",
-    "ceigall india", "ceigall",
-    "akums drugs and pharmaceuticals", "akums drugs",
-    "tata technologies",
-    "mankind pharma",
-    "jio financial services",
-    "ireda",
-    "zomato", "paytm", "lic", "life insurance corporation",
+    "ntpc green energy", "afcons infrastructure", "waaree energies", "ather energy", "swiggy",
+    "acme solar holdings", "hyundai motor india", "bajaj housing finance", "premier energies",
+    "krn heat exchanger", "western carriers", "ola electric mobility", "brainbees solutions", "firstcry",
+    "diffusion engineers", "manba finance", "northern arc capital", "arkade developers", "kross",
+    "tolins tyres", "gala precision engineering", "orient technologies", "saraswati saree depot",
+    "unicommerce esolutions", "ceigall", "akums drugs and pharmaceuticals", "tata technologies",
+    "mankind pharma", "jio financial services", "ireda", "zomato", "eternal", "paytm", "one 97 communications",
+    "life insurance corporation", "hdb financial services", "hexaware technologies", "nsdl",
+    "national securities depository",
 }
-UPCOMING_CLAIM_WORDS = re.compile(
-    r"\b(drhp|rhp|upcoming ipo|public issue|debuts soon|files drhp|ipo opens|ipo open|ipo closes|ipo close|bidding begins|ipo dates)\b",
-    re.I
-)
+LISTING_WINDOW_DAYS = 7
+# An article that presents the company as a coming / open IPO
+# ("opens" as in an issue opening; "Tata Motors opens 2% higher" is market news, not an IPO claim)
+IPO_CLAIM_RE = re.compile(r"\b(ipo|drhp|rhp|upcoming|price band|public issue|files? (?:for|draft)|opens?\b(?!\s+(?:\d|higher|lower|flat|"
+                          r"up\b|down\b|gap|in the (?:green|red)|positive|negative|strong|weak)))", re.I)
+LISTING_DAY_RE = re.compile(r"\b(debut\w*|listing[- ]day|listing gains?|lists? at|listed at|shares list)\b", re.I)
 
 
-def check_not_already_listed(title: str, content_html: str = "", entity: str = "", category: str = "") -> Tuple[bool, str]:
-    """Ensures an already-listed company is never published as an upcoming IPO or DRHP filing."""
-    ent = (entity or "").strip().lower()
+def _register_match(name: str, reg: Optional[Dict] = None) -> Optional[Dict]:
+    from research import listed_register as L
+    hit = L.lookup(name, reg)
+    if hit:
+        return hit
+    n = L.norm(name)
+    if n and any(n == L.norm(x) or (len(n) >= 5 and L.norm(x).startswith(n + " ")) for x in ALREADY_LISTED_ENTITIES):
+        return {"name": name, "symbol": "", "exchange": "NSE/BSE", "date": None, "exact_date": False}
+    return None
+
+
+def check_not_already_listed(title: str, content_html: str = "", entity: str = "", category: str = "",
+                             today: Optional[_dt.date] = None, reg: Optional[Dict] = None) -> Tuple[bool, str]:
+    """(ok, reason). Blocks an IPO / DRHP / "upcoming" / "price band" / "opens" story (or anything filed under IPO
+    News & Analysis) about a company the register lists more than 7 days ago, and a listing-day story outside the
+    7 days after the real listing date. Used before generating and again before publishing."""
     from content.dedup import extract_entity_from_title
-    if not ent:
-        ent = (extract_entity_from_title(title) or "").strip().lower()
-    
-    is_listed_company = any(
-        listed in ent or ent == listed
-        for listed in ALREADY_LISTED_ENTITIES
-    )
-    if is_listed_company:
-        if category == "IPO News & Analysis" or bool(UPCOMING_CLAIM_WORDS.search(title or "")):
-            return False, f"company '{ent}' is already listed on BSE/NSE; cannot publish as upcoming IPO / DRHP"
+    today = today or _dt.datetime.now(IST).date()
+    names = [n for n in ((entity or "").strip(), (extract_entity_from_title(title or "") or "").strip()) if n]
+    hit = next((h for h in (_register_match(n, reg) for n in names) if h), None)
+    if not hit:
+        return True, ""
+    listed = _dt.date.fromisoformat(hit["date"]) if hit.get("date") else None
+    when = f"on {listed:%d %b %Y}" if listed else "(listing date not in the register)"
+    days = (today - listed).days if listed else None
+    label = f"'{hit['name']}' is listed on {hit['exchange']} {when}"
+    if LISTING_DAY_RE.search(title or ""):
+        if days is not None and 0 <= days <= LISTING_WINDOW_DAYS:
+            return True, ""
+        return False, f"{label}; listing-day stories only run in the {LISTING_WINDOW_DAYS} days after listing"
+    if category == "IPO News & Analysis" or IPO_CLAIM_RE.search(title or ""):
+        if days is not None and days <= LISTING_WINDOW_DAYS:
+            return True, ""                                     # just listed: IPO follow-ups still current
+        return False, f"{label}; cannot publish it as an upcoming IPO / DRHP story (already listed)"
     return True, ""
 
 
@@ -237,7 +239,8 @@ def exchange_links(fetch=None) -> Dict[str, Dict[str, str]]:
         links = {k: urls.get(k) for k in ("nse", "bse") if urls.get(k) and is_primary_url(urls.get(k))}
         key = name_key(i.get("companyName", ""))
         if links and len(key) >= 4:
-            out[key] = {"name": i.get("companyName", ""), **links}
+            dates = [i.get(k) for k in ("issueStartDate", "issueEndDate", "listingDate") if i.get(k)]
+            out[key] = {"name": i.get("companyName", ""), **links, "dates": dates}
     if out:
         try:
             EXCHANGE_LINKS_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -325,3 +328,36 @@ def hard_new_facts(title: str, content_html: str, entity: str, recent: Iterable[
     seen = fs.merge(*(fs.facts(p.get("title", "") + " " + p.get("content", "")) for p in earlier))
     new = fs.new_facts(fs.facts(title + " " + content_html), seen)
     return sorted(c for c in new if c in HARD_FACTS)
+
+
+# ---- 4. date grounding (work order A4) ----------------------------------------------------------------------
+def feed_dates_for(entity: str, title: str = "", links: Optional[Dict] = None) -> List[str]:
+    """Open / close / listing dates of the company's issue in the exchange feed (ISO strings)."""
+    links = exchange_links() if links is None else links
+    from content.dedup import extract_entity_from_title
+    for cand in (entity, extract_entity_from_title(title or "")):
+        k = name_key(cand)
+        if len(k) < 4:
+            continue
+        hit = links.get(k) or next((v for key, v in links.items()
+                                    if len(key) >= 6 and (key.startswith(k) or k.startswith(key))), None)
+        if hit:
+            return list(hit.get("dates") or [])
+    return []
+
+
+def check_dates_grounded(title: str, content_html: str, category: str = "", item: Optional[Dict] = None,
+                         dossier: Optional[Dict] = None, entity: str = "",
+                         links: Optional[Dict] = None) -> Tuple[bool, str]:
+    """(ok, reason). Every IPO date in an IPO article must appear in the dossier / source story or exchange feed."""
+    if os.getenv("DATE_GROUNDING", "hold").lower() == "off" or not is_ipo_article(title, category, content_html):
+        return True, ""
+    from content.date_grounding import ungrounded
+    item, dossier = item or {}, dossier or {}
+    sources = [item.get("title", ""), item.get("summary", ""), dossier.get("original_title", "")]
+    sources += [str(s) for s in dossier.get("ground_truth_snippets") or []]
+    missing = ungrounded(content_html, sources, feed_dates_for(entity or item.get("company", ""), title, links))
+    if missing:
+        return False, ("IPO date(s) not found in the source dossier or exchange feed: " + ", ".join(missing)
+                       + " (held as draft for review)")
+    return True, ""
