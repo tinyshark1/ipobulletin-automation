@@ -205,7 +205,7 @@ def run():
             continue
 
         # Check if entity was already covered within same_company_hours window (prevent wasting AI tokens)
-        if entity and rules.same_company_hours() > 0 and not (os.getenv("FORCE_PUBLISH") == "1" or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"):
+        if entity and rules.same_company_hours() > 0:     # manual / phone runs follow the same rule (B8)
             earlier = rules.same_company_posts(entity, title, rules.recent_site_posts(rules.same_company_hours()))
             if earlier and not rules.looks_like_hard_news(item):
                 print(f"[SKIP SAME COMPANY WINDOW] Entity '{entity}' already covered in last {rules.same_company_hours()}h.")

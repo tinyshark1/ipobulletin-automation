@@ -99,7 +99,7 @@ def same_company_posts(entity: str, title: str, recent: Iterable[Dict]) -> List[
 
 def check_same_company(title: str, content_html: str, entity: str, recent: Iterable[Dict]) -> Tuple[bool, str, Dict]:
     """(allowed, reason, details). Allowed when no post on the company in the window, or the article adds a fact."""
-    if os.getenv("FORCE_PUBLISH") == "1" or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" or same_company_hours() == 0:
+    if same_company_hours() == 0:                      # only an explicit SAME_COMPANY_HOURS=0 turns the rule off
         return True, "", {}
     earlier = same_company_posts(entity, title, recent)
     if not earlier:

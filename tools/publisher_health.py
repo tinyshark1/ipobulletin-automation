@@ -27,6 +27,21 @@ WORKFLOW = "publish.yml"
 MAX_AGE_H = 3.0                 # max gap between posts inside the publishing window
 IST = _dt.timezone(_dt.timedelta(hours=5, minutes=30))
 WINDOW = (7, 23)                # IST hours, same as content/publish_pace.py
+MISSED_SLOT_MINUTES = 75        # work order B11: no post for 75 min inside the window while under the cap
+
+
+def missed_slot_minutes() -> int:
+    try:
+        return max(30, int(os.getenv("MISSED_SLOT_MINUTES") or MISSED_SLOT_MINUTES))
+    except ValueError:
+        return MISSED_SLOT_MINUTES
+
+
+def daily_cap() -> int:
+    try:
+        return int(os.getenv("DAILY_POST_CAP") or 15)
+    except ValueError:
+        return 15
 
 
 def max_age_hours() -> float:
@@ -133,15 +148,21 @@ def assess(runs: list, current: str = "", run_url: str = "", post=None, now: _dt
     gap = window_age_hours(post[2], now) if post is not None else 0.0
     stale = gap > limit
     too_many = today is not None and today > max_per_day()
+    missed = (not stale and post is not None and gap * 60 > missed_slot_minutes()
+              and (today is None or today < daily_cap()))
     reasons = []
     if fails >= 2:
         reasons.append(f"{fails} publish runs in a row failed")
     if stale:
         reasons.append(f"no post for {gap:.1f} h inside 07:00-23:00 IST (limit {limit:.0f} h); newest post is "
                        f"{post[2]:.1f} h old")
+    if missed:
+        reasons.append(f"missed slot: no post for {gap * 60:.0f} min inside 07:00-23:00 IST while today's count "
+                       f"({today if today is not None else 'unknown'}) is below the cap of {daily_cap()}")
     if too_many:
         reasons.append(f"{today} posts today (IST), more than the {max_per_day()} allowed")
-    return {"stalled": bool(reasons), "recovered": latest_ok and not stale and not too_many, "reasons": reasons,
+    return {"stalled": bool(reasons), "recovered": latest_ok and not stale and not too_many and not missed,
+            "reasons": reasons,
             "failed_runs": [r for r in seq[:fails] if r.get("url")], "fails": fails}
 
 
