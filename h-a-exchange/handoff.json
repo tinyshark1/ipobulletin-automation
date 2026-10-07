@@ -5,13 +5,41 @@
   "incident_remediation": {
     "date": "2026-10-07",
     "summary": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in quality/publish_rules.py and run_pipeline.py, drafted 18 erroneous historical/recent posts, and tightened fact signals.",
-    "drafted_post_ids": [4867, 4862, 4857, 4839, 4758, 4753, 4748, 4738, 4695, 4676, 874, 884, 795, 752, 750, 720, 718, 712],
-    "trashed_post_ids": [4852]
+    "drafted_post_ids": [
+      4867,
+      4862,
+      4857,
+      4839,
+      4758,
+      4753,
+      4748,
+      4738,
+      4695,
+      4676,
+      874,
+      884,
+      795,
+      752,
+      750,
+      720,
+      718,
+      712
+    ],
+    "trashed_post_ids": [
+      4852
+    ]
   },
   "recent_publishes": [
     {
+      "id": 4920,
+      "title": "SEBI T+3: Faster Allotment & Listing Boosts Investor Liquidity",
+      "link": "https://ipobulletin.com/ipo-guides/sebi-t3-faster-allotment-listing-boosts-investor-liquidity/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 05:50:56 PM IST"
+    },
+    {
       "id": 4916,
-      "title": "HD Fire Protect IPO: ₹712 Cr Issue, Valuation & Fire Safety Sector Outlook",
+      "title": "HD Fire Protect IPO: \u20b9712 Cr Issue, Valuation & Fire Safety Sector Outlook",
       "link": "https://ipobulletin.com/ipo-news-analysis/hd-fire-protect-ipo-%e2%82%b9712-cr-issue-valuation-fire-safety-sector-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-07 09:03:51 PM IST",
@@ -83,7 +111,7 @@
     },
     {
       "id": 4881,
-      "title": "Hexaware Technologies IPO: ₹9,950 Cr Offer, Valuation & IT Peer Benchmarks",
+      "title": "Hexaware Technologies IPO: \u20b99,950 Cr Offer, Valuation & IT Peer Benchmarks",
       "link": "https://ipobulletin.com/ipo-news-analysis/hexaware-technologies-ipo-%e2%82%b99950-cr-offer-valuation-it-peer-benchmarks/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-07 12:26:19 PM IST",
@@ -99,7 +127,7 @@
     },
     {
       "id": 4872,
-      "title": "HDB Financial Services IPO: Valuation, Peers & Grey Market Signals for ₹12,500 Cr",
+      "title": "HDB Financial Services IPO: Valuation, Peers & Grey Market Signals for \u20b912,500 Cr",
       "link": "https://ipobulletin.com/ipo-news-analysis/hdb-financial-services-ipo-valuation-peers-grey-market-signals-for-%e2%82%b912500-cr/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-07 10:23:44 AM IST",
@@ -107,8 +135,9 @@
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-07 11:05:00 PM IST",
-  "last_environment": "localhost (pc)",
+  "last_updated_at": "2026-10-07 05:50:56 PM IST",
+  "last_environment": "cloud (github-actions)",
   "latest_memo": "h-a-exchange/claude-notes/REPLIES_from_antigravity.md",
-  "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md."
+  "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-07 05:50:56 PM IST"
 }
