@@ -48,6 +48,26 @@ def _wp_get(path: str, params: Dict, fetch: Fetch):
         return None
 
 
+def live_only(stories: List[Dict], fetch: Fetch = None) -> List[Dict]:
+    """Keeps only stories whose post is still published right now (work order C12: a post moved to draft after
+    the brief was collected must not be sent). The public REST API returns published posts only. If the check
+    itself fails, nothing is dropped silently: the stories are returned unchanged and a warning is printed."""
+    fetch = fetch or ltd.http_get_json
+    ids = [s["id"] for s in stories if s.get("id")]
+    if not ids:
+        return stories
+    got = _wp_get("wp/v2/posts", {"include": ",".join(map(str, ids)), "per_page": 100, "status": "publish",
+                                  "_fields": "id"}, fetch)
+    if not isinstance(got, list):
+        print("[BRIEF] live check unavailable; sending the collected stories")
+        return stories
+    live = {p.get("id") for p in got if isinstance(p, dict)}
+    dropped = [s["id"] for s in stories if s.get("id") and s["id"] not in live]
+    if dropped:
+        print(f"[BRIEF] {len(dropped)} story/stories no longer published, left out: {dropped}")
+    return [s for s in stories if not s.get("id") or s["id"] in live]
+
+
 # ---- TODAY ON DALAL STREET --------------------------------------------------------------------------------
 def todays_events(fetch: Fetch, today: _dt.date) -> List[Dict]:
     api, _ = ltd.records(ltd._safe(fetch, ltd._api_base() + ltd.UPCOMING_PATH, ltd._api_headers()))

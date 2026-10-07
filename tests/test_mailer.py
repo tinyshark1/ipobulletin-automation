@@ -59,18 +59,65 @@ def test_instant_needs_secret_and_transport(monkeypatch, capsys):
     assert "no mail transport" in capsys.readouterr().out
 
 
-def test_instant_sends_to_active_only_and_logs_counts(monkeypatch, capsys):
+def _instant(monkeypatch, tmp_path, readers=("a.reader@example.com", "b.reader@example.com"), live=True):
     monkeypatch.setenv("EMAIL_MODE", "instant")
     monkeypatch.setenv("MAIL_LINK_SECRET", SECRET)
+    monkeypatch.delenv("ALERTS_PER_DAY", raising=False)
+    monkeypatch.setattr(alerts, "SENT_FILE", tmp_path / "alert_sends.json")
     box = send.OutboxSender()
     monkeypatch.setattr(alerts, "get_sender", lambda: box)
-    monkeypatch.setattr(subscribers, "active_subscribers", lambda: ["a.reader@example.com", "b.reader@example.com"])
+    asked = []
+    monkeypatch.setattr(subscribers, "audience", lambda kind: asked.append(kind) or list(readers))
+    monkeypatch.setattr(alerts, "post_is_live", lambda pid: live)
     monkeypatch.setattr(send.time, "sleep", lambda s: None)
+    return box, asked
+
+
+def test_instant_sends_only_to_opted_in_readers_and_logs_counts(monkeypatch, capsys, tmp_path):
+    box, asked = _instant(monkeypatch, tmp_path)
     res = alerts.on_post_published(7, POST["title"], POST["link"], POST["excerpt"], POST["category"])
-    assert res["sent"] == 2 and len(box.sent) == 2
+    assert asked == ["alerts"] and res["sent"] == 2 and len(box.sent) == 2      # opt-in audience, not everyone
     assert box.sent[0].headers["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
     out = capsys.readouterr().out
     assert "@example.com" not in out and "sent 2, failed 0" in out
+    assert "@" not in (tmp_path / "alert_sends.json").read_text()                  # hashes only
+
+
+def test_instant_alerts_capped_at_3_per_reader_per_day(monkeypatch, tmp_path):
+    box, _ = _instant(monkeypatch, tmp_path, readers=("a.reader@example.com",))
+    sent = [alerts.on_post_published(i, POST["title"], POST["link"])["sent"] for i in range(5)]
+    assert sent == [1, 1, 1, 0, 0] and len(box.sent) == 3
+
+
+def test_no_alert_for_a_post_that_is_no_longer_published(monkeypatch, tmp_path):
+    box, _ = _instant(monkeypatch, tmp_path, live=False)
+    assert alerts.on_post_published(7, POST["title"], POST["link"])["sent"] == 0 and box.sent == []
+
+
+def test_failed_sends_never_touch_subscribers(monkeypatch):
+    """A failed send (auth error, refused recipient, 5xx at send time) only counts as failed; it never
+    unsubscribes, suppresses or deactivates anyone. Only process_bounces (hard-bounce DSN) may do that."""
+    import smtplib
+    for name in ("active_subscribers", "audience"):
+        monkeypatch.setattr(subscribers, name, lambda *a, **k: pytest.fail("send path touched the subscriber list"))
+
+    class Failing:
+        name = "smtp"
+
+        def open(self):
+            pass
+
+        def send(self, m):
+            raise smtplib.SMTPRecipientsRefused({m.to: (550, b"mailbox unavailable")})
+
+        def close(self):
+            pass
+    monkeypatch.setattr(send.time, "sleep", lambda s: None)
+    res = send.send_all([send.Message("x@example.com", "s", "<p>h</p>", "t")], Failing(), throttle=0)
+    assert res["sent"] == 0 and res["failed"] == 1
+    import inspect
+    src = inspect.getsource(send)
+    assert "suppress" not in src and "mail-bounces" not in src and "unsubscribe(" not in src
 
 
 # ---- template ----------------------------------------------------------------------------------------------
