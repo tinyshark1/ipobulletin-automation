@@ -50,3 +50,22 @@ def test_execute_only_with_the_flag_and_errors_fail_the_run(capsys):
                                                          "merged": [], "skipped": []}]}
     assert M.main(["--execute"], post=post) == 1
     assert "executed" in capsys.readouterr().out
+
+
+def test_proposed_plan_cannot_execute(tmp_path):
+    import json as _json
+    from tools import merge_duplicates as md
+    plan = tmp_path / "duplicate_merges_proposed.json"
+    plan.write_text(_json.dumps({"status": "proposed", "groups": [{"keep": 3080, "from": [3225]}]}))
+    calls = []
+    assert md.main(["--plan", str(plan), "--execute"], post=lambda b: calls.append(b)) == 1 and calls == []
+
+
+def test_october_proposal_is_valid_and_keeps_older_posts():
+    import json as _json
+    import pathlib
+    from tools import merge_duplicates as md
+    path = pathlib.Path(__file__).resolve().parents[1] / "data" / "duplicate_merges_proposed_2026-10-08.json"
+    assert _json.loads(path.read_text())["status"] == "proposed"
+    groups = md.load_plan(path)
+    assert len(groups) == 11 and all(g["keep"] < g["from"][0] for g in groups)

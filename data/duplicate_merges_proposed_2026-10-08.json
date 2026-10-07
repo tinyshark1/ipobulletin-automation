@@ -1,0 +1,72 @@
+{
+ "source": "Work order 8 Oct 2026, item 20. PROPOSAL ONLY - not applied. Keep the older post (its URL is the one already indexed; 2668 and 451 are already kept URLs from the 2 Oct merge), draft the newer one and 301-redirect it. Owner approves before execute.",
+ "status": "proposed",
+ "groups": [
+  {
+   "keep": 3080,
+   "from": [
+    3225
+   ]
+  },
+  {
+   "keep": 2668,
+   "from": [
+    2782
+   ]
+  },
+  {
+   "keep": 1258,
+   "from": [
+    1986
+   ]
+  },
+  {
+   "keep": 1266,
+   "from": [
+    1269
+   ]
+  },
+  {
+   "keep": 1032,
+   "from": [
+    1197
+   ]
+  },
+  {
+   "keep": 1043,
+   "from": [
+    1193
+   ]
+  },
+  {
+   "keep": 974,
+   "from": [
+    1128
+   ]
+  },
+  {
+   "keep": 439,
+   "from": [
+    870
+   ]
+  },
+  {
+   "keep": 435,
+   "from": [
+    732
+   ]
+  },
+  {
+   "keep": 451,
+   "from": [
+    617
+   ]
+  },
+  {
+   "keep": 418,
+   "from": [
+    595
+   ]
+  }
+ ]
+}

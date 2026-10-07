@@ -227,6 +227,7 @@ Verified Ground Truth Intelligence:
 CRITICAL ANTI-HALLUCINATION & FACT GROUNDING INSTRUCTIONS:
 1. ZERO INVENTED DATES: You are strictly forbidden from guessing, inventing, or projecting calendar dates. Only use dates explicitly stated in the Verified Ground Truth Intelligence above.
 2. UNCONFIRMED MILESTONES: If an allotment, listing, or anchor date is not confirmed in the verified snippets, you MUST write "Pending official announcement upon RHP filing / SEBI clearance" in the timeline table. Never invent a specific calendar day or month!
+   If a financial or issue-detail value is not in the dossier, OMIT that row entirely. Never write "N/A", "Not provided" or "Data not available" in a table cell.
 3. VERIFIED FINANCIALS: Use only the corroborated price bands (e.g. ₹79–₹84, ₹403–₹424, ₹1,700–₹1,785), lot sizes, and issue sizes. Never invent price numbers.
 4. HISTORICAL ACCURACY: Never frame an already closed/listed IPO as upcoming.
 ========================================================================================
@@ -427,6 +428,7 @@ Verified Ground Truth Intelligence:
 CRITICAL ANTI-HALLUCINATION & FACT GROUNDING INSTRUCTIONS:
 1. ZERO INVENTED DATES: You are strictly forbidden from guessing, inventing, or projecting calendar dates. Only use dates explicitly stated in the Verified Ground Truth Intelligence above.
 2. UNCONFIRMED MILESTONES: If an allotment, listing, or anchor date is not confirmed in the verified snippets, write "Pending official announcement upon RHP filing / SEBI clearance" in the timeline table. Never invent a specific calendar day or month!
+   If a financial or issue-detail value is not in the dossier, OMIT that row entirely. Never write "N/A", "Not provided" or "Data not available" in a table cell.
 3. VERIFIED FINANCIALS: Use only corroborated price bands, lot sizes, and issue sizes. Never invent price numbers.
 4. HISTORICAL ACCURACY: Never frame an already closed/listed IPO as upcoming.
 ========================================================================================
@@ -954,6 +956,11 @@ def generate_article(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any
         html_val = article.get("content_html") or article.get("content") or article.get("html") or article.get("article_html") or article.get("body")
         if html_val:
             cleaned_html = sanitize_html_for_dark_mode(html_val)
+            # Omit table rows with no data ("N/A (Specific data not provided)" etc.) instead of publishing them.
+            from content.empty_rows import drop_empty_rows
+            cleaned_html, n_empty = drop_empty_rows(cleaned_html)
+            if n_empty:
+                print(f"[CLEAN] Dropped {n_empty} table row(s) with no data")
             # Inject Schema.org JSON-LD (NewsArticle, FAQPage, BreadcrumbList, FinancialProduct)
             try:
                 from seo.ai_schema_builder import inject_schema_into_html

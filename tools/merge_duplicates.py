@@ -68,6 +68,9 @@ def main(argv=None, post=None) -> int:
     ap.add_argument("--plan", default=str(PLAN))
     ap.add_argument("--report", default="")
     args = ap.parse_args(argv)
+    if args.execute and json.loads(Path(args.plan).read_text(encoding="utf-8")).get("status") == "proposed":
+        print(f"[REFUSED] {args.plan} is a proposal (status: proposed). Owner approval first: set status to 'approved'.")
+        return 1
     groups = load_plan(Path(args.plan))
     res = post_merges(groups, not args.execute, post)
     LOG.parent.mkdir(parents=True, exist_ok=True)
