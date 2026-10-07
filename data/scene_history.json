@@ -1507,15 +1507,33 @@
    "hint_sector": "solar",
    "hint_confidence": "medium",
    "logo": false
+  },
+  {
+   "date": "2026-10-07T07:55:41",
+   "slug": "western-carriers-post-listing-audit-reveals-robust-multi-modal-margins",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "f7b7ab6f3b2232e0",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "product:logistics",
+   "setting": "in Kochi",
+   "shot": "medium shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a busy warehouse with forklifts and parcels on conveyor belts",
+   "hint_source": "keyword",
+   "hint_sector": "logistics",
+   "hint_confidence": "medium",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 4.537
+  "2026-10": 4.576
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 79
+  "2026-10": 80
  },
- "provider_seq": 85
+ "provider_seq": 86
 }
