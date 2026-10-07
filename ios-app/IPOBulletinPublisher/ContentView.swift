@@ -79,9 +79,10 @@ class PublisherViewModel: ObservableObject {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        // ipob-publisher 1.3.0 reads the key only from the Authorization header (never the body or URL).
+        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
 
         let body: [String: String] = [
-            "key": apiKey,
             "topic": customTopic.trimmingCharacters(in: .whitespacesAndNewlines)
         ]
         request.httpBody = try? JSONSerialization.data(withJSONObject: body)
