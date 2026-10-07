@@ -534,3 +534,22 @@ To ensure 100% uptime even when GitHub Actions drops or delays crons:
 7. `IPOBulletin_October4_Pacing_Watchdog_and_Operations_Report.pdf`: 3-page executive audit report provided to Raj.
 
 All commits have been pushed and verified on `main` (`0d25d1c`). When your limits reset on Wednesday, you can build directly on top of this stable foundation.
+
+## T23 — DONE — 2026-10-07 09:25:00 IST
+Proof: Commits `f9c3435` and `d6eb48f` on GitHub `main`. Pytest: 42 passed in 3.32s.
+Notes:
+- **Incident Remediated**:
+  - The Autonomous Fallback Engine (`research/fallback_topics.py`) had legacy 2024 DRHP snippets in Section 1 (NTPC Green, Afcons, Waaree, Ather, Swiggy, ACME Solar).
+  - During quiet RSS wire hours over Oct 5-7, the fallback queue was selected and the LLM synthesized articles claiming they filed DRHPs in October 2026 with tentative dates.
+  - Furthermore, in `content/fact_signals.py`, `r"basis of allotment"` loosely matched `"Basis of Allotment: Pending official announcement"` as a hard fact.
+- **Actions Taken**:
+  1. Audited all published posts across WordPress REST API and SQLite `published.db`.
+  2. Identified all posts claiming upcoming DRHP/IPO dates for already-listed stocks. Per Raj's explicit instructions, set **17 posts to DRAFT status** via REST API (404 for public visitors, preserved in WP Admin):
+     - Recent Oct 2026: #4862 (Ather), #4857 (NTPC Green), #4839 (Afcons), #4758 (Tata Capital), #4753 (Ather), #4748 (Waaree), #4738 (Swiggy), #4695 (Afcons), #4676 (NTPC Green). Post #4852 (Waaree) was previously trashed.
+     - Older Sept 2026: #874 (Hyundai), #884 (Tata Capital), #795 (ACME Solar), #752 (Ather), #750 (NTPC Green), #720 (Waaree), #718 (Afcons), #712 (Swiggy).
+     - Genuinely upcoming/unlisted IPOs like Jio Platforms (#4727) and active October 2026 IPOs (EverBrands, HD Fire Protect, Vans Electro, etc.) were kept LIVE on site.
+  3. Purged Section 1 of `research/fallback_topics.py` to contain strictly unlisted pipeline candidates (HDB Financial, Hexaware). Moved Waaree Energies and Ather Energy to Section 2 as Post-Listing Reviews.
+  4. Added `check_not_already_listed()` in `quality/publish_rules.py` and wired into `run_pipeline.py` candidate pre-filter and pre-publish gate. Any article categorized under `IPO News & Analysis` or claiming upcoming DRHP/IPO for known listed stocks is rejected.
+  5. Hardened `content/fact_signals.py` allotment regex to require explicit declaration verbs (`out|finalized|announced|declared|done`).
+  6. Added 2 test cases to `tests/test_publish_rules.py` (42/42 tests passing). Pushed to `main`.
+
