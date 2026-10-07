@@ -100,7 +100,7 @@ def main(argv=None) -> int:
         except Exception as e:
             print(f"[WELCOME] could not set the instant-welcome switch ({type(e).__name__}; ipob-mail 1.8.0 needed)")
 
-    plan = []                                       # (email, stage)
+    plan, late = [], {}                             # (email, stage); hash -> stages closed by a late Day 0
     if args.preview_send:
         recips = preview_recipients()
         if not recips:
@@ -131,12 +131,17 @@ def main(argv=None) -> int:
                 summary["referrals_confirmed"] = int(_wp("ipob/v1/mail-referrals", {"confirm": sorted(new)}).get("confirmed", 0))
             except Exception as e:
                 print(f"[WELCOME] referral counts not updated ({type(e).__name__})")
-        plan = []
+        plan, late = [], {}
         for e, h in hashes.items():
             row = rows.get(h) or {"first": new.get(h, ""), "sent": []}
-            st = wl.due_stage(row.get("first", ""), [int(x) for x in row.get("sent") or []], today)
+            sent = [int(x) for x in row.get("sent") or []]
+            st = wl.due_stage(row.get("first", ""), sent, today)
             if st is not None:
                 plan.append((e, st))
+                if st == 0:
+                    late[h] = wl.skipped_with_late_day0(row.get("first", ""), today)
+        summary["tracked_active"] = len(hashes) - len(new)
+        summary["awaiting_day0"] = sum(1 for _, s in plan if s == 0)
     summary["due"] = {f"day{st}": sum(1 for _, s in plan if s == st) for st in wl.STAGES}
     if not plan:
         return finish("nothing due")
@@ -156,6 +161,9 @@ def main(argv=None) -> int:
     counts = send_all(messages, sender, label="welcome " + ("preview" if args.preview_send else "live"),
                       on_sent=lambda m: done.setdefault(links.email_hash(m.to), []).append(stage_of[id(m)]))
     if done and not args.preview_send:
+        for h, stages in done.items():          # a late Day 0 also closes the windows that already started
+            if 0 in stages:
+                stages.extend(st for st in late.get(h, []) if st not in stages)
         write_state({"sent": done})
     if not args.preview_send:
         from mailer import stats

@@ -18,9 +18,12 @@ def test_due_stage_windows_and_skips():
     assert wl.due_stage(first(0), [], D) == 0 and wl.due_stage(first(1), [], D) == 0
     assert wl.due_stage(first(0), [0], D) is None
     assert wl.due_stage(first(3), [0], D) == 2
-    assert wl.due_stage(first(3), [], D) == 2                       # day 0 missed: skipped, never sent late
+    assert wl.due_stage(first(3), [], D) == 0                       # no welcome yet: Day 0 always goes out, even late
     assert wl.due_stage(first(6), [0], D) == 5 and wl.due_stage(first(6), [0, 2, 5], D) is None
-    assert wl.due_stage(first(12), [], D) is None and wl.due_stage("", [], D) is None
+    assert wl.due_stage(first(12), [], D) == 0 and wl.due_stage("", [], D) is None   # "" = subscribed before the series
+    assert wl.due_stage(first(3), [0, 2], D) is None and wl.due_stage(first(12), [0], D) is None
+    assert wl.skipped_with_late_day0(first(0), D) == [] and wl.skipped_with_late_day0(first(3), D) == [2]
+    assert wl.skipped_with_late_day0(first(6), D) == [2, 5]
 
 
 def test_content_and_rendering(monkeypatch):
@@ -114,6 +117,26 @@ def test_live_sends_due_stage_once_and_records_it(env, monkeypatch, capsys):
     s = summary(out)
     assert s["sent"] == 3 and s["due"] == {"day0": 1, "day2": 1, "day5": 1} and s["new_subscribers"] == 1
     assert "@example.com" not in capsys.readouterr().out
+
+
+def test_fallback_sends_day0_to_any_active_subscriber_never_welcomed(env, monkeypatch):
+    """8 Oct live test: a sign-up whose instant welcome did not go out (row tracked, nothing sent) must get Day 0
+    from the hourly run, even after the 0-1 day window; a reactivated address (row reset by ipob-mail 1.9.0) too.
+    A late Day 0 also closes the Day 2 window that already started, so Day 2 doesn't follow within the hour."""
+    out, box = env
+    monkeypatch.setenv("DIGEST_LIVE", "true")
+    h = links.email_hash
+    missed, revived, seeded = "missed@example.com", "revived@example.com", "seeded@example.com"
+    wp = WP(rows={h(missed): {"first": "2026-10-07", "sent": []},
+                  h(revived): {"first": "2026-10-10", "sent": []},
+                  h(seeded): {"first": "", "sent": [0, 2, 5]}})
+    monkeypatch.setattr(runner, "_wp", wp)
+    monkeypatch.setattr(subscribers, "active_subscribers", lambda: [missed, revived, seeded])
+    assert runner.main(["--out", str(out), "--send", "--now", "2026-10-10T09:23"]) == 0
+    assert sorted(m.to for m in box.sent) == [missed, revived] and all(m.subject == wl.SUBJECTS[0] for m in box.sent)
+    assert wp.writes[-1] == {"sent": {h(missed): [0, 2], h(revived): [0]}}
+    s = summary(out)
+    assert s["new_subscribers"] == 0 and s["awaiting_day0"] == 2 and s["tracked_active"] == 3
 
 
 def test_live_stops_without_state(env, monkeypatch):

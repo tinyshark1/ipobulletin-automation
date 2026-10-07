@@ -134,7 +134,7 @@ function ipob_mail_send_welcome_now( $email ) {
 }
 
 // ---- sign-up detection --------------------------------------------------------------------------------------------
-$GLOBALS['ipob_mail_signup'] = array( 'email' => '', 'confirmed' => false, 'done' => false );
+$GLOBALS['ipob_mail_signup'] = array( 'email' => '', 'confirmed' => false, 'done' => false, 'before' => null );
 
 add_action( 'init', function () {
 	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST && is_user_logged_in() ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
@@ -147,6 +147,11 @@ add_action( 'init', function () {
 		}
 	} );
 	$GLOBALS['ipob_mail_signup']['email'] = $found;
+	if ( $found && function_exists( 'ipob_mail_subscriber_records' ) ) {   // before the theme handles the form
+		$GLOBALS['ipob_mail_signup']['before'] = array_map( function ( $p ) {
+			return (int) $p->ID;
+		}, ipob_mail_subscriber_records( $found ) );
+	}
 }, 2 );
 
 add_filter( 'wp_redirect', function ( $location ) {
@@ -182,7 +187,12 @@ add_action( 'shutdown', function () {
 	} elseif ( function_exists( 'litespeed_finish_request' ) ) {
 		litespeed_finish_request();
 	}
-	ipob_mail_send_welcome_now( $s['email'] );
+	$re     = function_exists( 'ipob_mail_reactivate_on_signup' ) ? ipob_mail_reactivate_on_signup( $s['email'], $s['before'] ) : array();
+	$reason = ipob_mail_welcome_skip_reason( ipob_mail_normalise( $s['email'] ) );
+	$sent   = '' === $reason && ipob_mail_send_welcome_now( $s['email'] );
+	if ( function_exists( 'ipob_mail_note_signup' ) ) {
+		ipob_mail_note_signup( array_merge( $re, array( 'welcome' => $sent ? 'sent' : ( $reason ? 'skipped: ' . $reason : 'send failed' ) ) ) );
+	}
 }, 1 );
 
 // ---- REST: the pipeline mirrors DIGEST_LIVE here; status for checks --------------------------------------------------
@@ -194,7 +204,7 @@ add_action( 'rest_api_init', function () {
 				return current_user_can( 'edit_posts' );
 			},
 			'callback'            => function () {
-				return array( 'live' => ipob_mail_live() );
+				return array( 'live' => ipob_mail_live(), 'last_signup' => function_exists( 'ipob_mail_last_signup' ) ? (object) ipob_mail_last_signup() : null );
 			},
 		),
 		array(
