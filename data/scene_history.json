@@ -1579,15 +1579,33 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": true
+  },
+  {
+   "date": "2026-10-07T13:51:57",
+   "slug": "indian-ipo-market-why-demand-remains-robust-amidst-broader-weakness",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "26f6465f17373213",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:neutral:0",
+   "setting": "in Kolkata",
+   "shot": "low-angle shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 4.721
+  "2026-10": 4.788
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 83
+  "2026-10": 84
  },
- "provider_seq": 89
+ "provider_seq": 90
 }
