@@ -1,0 +1,113 @@
+{
+  "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
+  "recent_publishes": [
+    {
+      "id": 4920,
+      "title": "SEBI T+3: Faster Allotment & Listing Boosts Investor Liquidity",
+      "link": "https://ipobulletin.com/ipo-guides/sebi-t3-faster-allotment-listing-boosts-investor-liquidity/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 05:50:56 PM IST"
+    },
+    {
+      "id": 4916,
+      "title": "HD Fire Protect IPO: \u20b9712 Cr Issue, Valuation & Fire Safety Sector Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hd-fire-protect-ipo-%e2%82%b9712-cr-issue-valuation-fire-safety-sector-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 09:03:51 PM IST",
+      "status": "publish"
+    },
+    {
+      "id": 4912,
+      "title": "Acme India IPO Allotment: How to Check Status & Listing Day Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/acme-india-ipo-allotment-how-to-check-status-listing-day-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 08:20:48 PM IST",
+      "status": "publish"
+    },
+    {
+      "id": 4909,
+      "title": "Indian IPO Market: Why Demand Remains Robust Amidst Broader Weakness",
+      "link": "https://ipobulletin.com/expert-opinions/indian-ipo-market-why-demand-remains-robust-amidst-broader-weakness/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 07:21:58 PM IST",
+      "status": "publish"
+    },
+    {
+      "id": 4906,
+      "title": "Bajaj Broking: TradingView Charts Boost Trader Analysis, Cut Market Noise",
+      "link": "https://ipobulletin.com/market-analysis/bajaj-broking-tradingview-charts-boost-trader-analysis-cut-market-noise/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 06:27:42 PM IST",
+      "status": "publish"
+    },
+    {
+      "id": 4903,
+      "title": "Indian Equities: Global Cues, RBI Hike & Key Factors Driving Today's Volatility",
+      "link": "https://ipobulletin.com/market-analysis/indian-equities-global-cues-rbi-hike-key-factors-driving-todays-volatility/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 05:20:23 PM IST",
+      "status": "publish"
+    },
+    {
+      "id": 4900,
+      "title": "Institutional Lock-In: SEBI's Dual Rule & Post-Listing Volatility Impact",
+      "link": "https://ipobulletin.com/market-analysis/institutional-lock-in-sebis-dual-rule-post-listing-volatility-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 04:22:23 PM IST",
+      "status": "publish"
+    },
+    {
+      "id": 4896,
+      "title": "PSU Defense: Valuation Multiples Surge on Order Book & Indigenization Drive",
+      "link": "https://ipobulletin.com/market-analysis/psu-defense-valuation-multiples-surge-on-order-book-indigenization-drive/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 03:34:37 PM IST",
+      "status": "publish"
+    },
+    {
+      "id": 4892,
+      "title": "KRN Heat Exchanger: HVAC Expansion Signals Strong Export Growth",
+      "link": "https://ipobulletin.com/market-analysis/krn-heat-exchanger-hvac-expansion-signals-strong-export-growth/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 02:23:00 PM IST",
+      "status": "publish"
+    },
+    {
+      "id": 4887,
+      "title": "Western Carriers: Post-Listing Audit Reveals Robust Multi-Modal Margins",
+      "link": "https://ipobulletin.com/market-analysis/western-carriers-post-listing-audit-reveals-robust-multi-modal-margins/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 01:25:42 PM IST",
+      "status": "publish"
+    },
+    {
+      "id": 4881,
+      "title": "Hexaware Technologies IPO: \u20b99,950 Cr Offer, Valuation & IT Peer Benchmarks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hexaware-technologies-ipo-%e2%82%b99950-cr-offer-valuation-it-peer-benchmarks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 12:26:19 PM IST",
+      "status": "publish"
+    },
+    {
+      "id": 4877,
+      "title": "Premier Energies: 120% Listing Gain, 2 GW Expansion & Margin Durability",
+      "link": "https://ipobulletin.com/listing-day-reviews/premier-energies-120-listing-gain-2-gw-expansion-margin-durability/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 11:21:48 AM IST",
+      "status": "publish"
+    },
+    {
+      "id": 4872,
+      "title": "HDB Financial Services IPO: Valuation, Peers & Grey Market Signals for \u20b912,500 Cr",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hdb-financial-services-ipo-valuation-peers-grey-market-signals-for-%e2%82%b912500-cr/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-07 10:23:44 AM IST",
+      "status": "publish"
+    }
+  ],
+  "last_updated_by": "antigravity",
+  "last_updated_at": "2026-10-07 05:50:56 PM IST",
+  "last_environment": "cloud (github-actions)",
+  "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-07 05:50:56 PM IST"
+}

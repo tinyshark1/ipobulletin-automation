@@ -130,8 +130,8 @@ def mark_hermes_directive_completed(company_or_title: str, wp_id: int, wp_link: 
                 print(f"[WARN] Failed writing to {hib.name}: {e}")
             print(f"[WARN] Failed appending to hermes_inbox.md: {e}")
 
-    # 3. Also update h-a-exchange/handoff.json if present
-    handoff_path = BASE_DIR / "h-a-exchange" / "handoff.json"
+    # 3. Also update the automatic tracker h-a-exchange/tracker.json (handoff.json is hand-maintained)
+    handoff_path = BASE_DIR / "h-a-exchange" / "tracker.json"
     if handoff_path.exists():
         try:
             import json
@@ -149,4 +149,4 @@ def mark_hermes_directive_completed(company_or_title: str, wp_id: int, wp_link: 
             h_data["recent_publishes"] = h_data["recent_publishes"][:10]
             handoff_path.write_text(json.dumps(h_data, indent=2), encoding="utf-8")
         except Exception as e:
-            print(f"[WARN] Failed updating handoff.json: {e}")
+            print(f"[WARN] Failed updating tracker.json: {e}")

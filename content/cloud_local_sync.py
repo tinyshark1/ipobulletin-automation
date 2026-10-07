@@ -15,7 +15,8 @@ from typing import Dict, Any, Optional, List
 BASE_DIR = Path(__file__).resolve().parent.parent
 COLLAB_DIR = BASE_DIR / "collaboration"
 EXCHANGE_DIR = BASE_DIR / "h-a-exchange"
-HANDOFF_FILE = EXCHANGE_DIR / "handoff.json"
+HANDOFF_FILE = EXCHANGE_DIR / "handoff.json"   # hand-edited: open_items (id, owner, status, ack)
+TRACKER_FILE = EXCHANGE_DIR / "tracker.json"   # automatic: last run, environment, recent publishes
 
 def get_git_cmd() -> str:
     """Finds git executable on Windows or Linux."""
@@ -111,17 +112,22 @@ def get_handoff_state() -> Dict[str, Any]:
         print(f"[SYNC] Error reading handoff.json: {e}")
         return {}
 
+def get_tracker_state() -> Dict[str, Any]:
+    """Reads the automatic run tracker (h-a-exchange/tracker.json)."""
+    if not TRACKER_FILE.exists():
+        return {}
+    try:
+        return json.loads(TRACKER_FILE.read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"[SYNC] Error reading tracker.json: {e}")
+        return {}
+
+
 def update_handoff_state(env_label: str, new_publishes: Optional[List[Dict[str, Any]]] = None) -> bool:
-    """Updates handoff.json with exact run details, environment, and recent publishes."""
+    """Records run details, environment and recent publishes in tracker.json (never in handoff.json,
+    which holds only the hand-maintained open_items)."""
     now_str = datetime.now().strftime("%Y-%m-%d %I:%M:%S %p IST")
-    data = get_handoff_state()
-    if not data:
-        data = {
-            "protocol_version": 1,
-            "pipeline_version": "cron */30 cloud + continuous_daemon.py local",
-            "open_items": [],
-            "recent_publishes": []
-        }
+    data = get_tracker_state() or {"recent_publishes": []}
 
     data["last_updated_by"] = "antigravity"
     data["last_updated_at"] = now_str
@@ -142,11 +148,11 @@ def update_handoff_state(env_label: str, new_publishes: Optional[List[Dict[str, 
         data["recent_publishes"] = data["recent_publishes"][:15]
 
     try:
-        HANDOFF_FILE.parent.mkdir(parents=True, exist_ok=True)
-        HANDOFF_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        TRACKER_FILE.parent.mkdir(parents=True, exist_ok=True)
+        TRACKER_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
         return True
     except Exception as e:
-        print(f"[SYNC] Error saving handoff.json: {e}")
+        print(f"[SYNC] Error saving tracker.json: {e}")
         return False
 
 def git_commit_and_push(env_label: str, commit_msg: Optional[str] = None) -> bool:
