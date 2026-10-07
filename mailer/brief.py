@@ -48,11 +48,14 @@ def _wp_get(path: str, params: Dict, fetch: Fetch):
         return None
 
 
+LIVE_FETCH: Fetch = None     # fetch used by live_only() when none is passed (tests stub it; default: WordPress)
+
+
 def live_only(stories: List[Dict], fetch: Fetch = None) -> List[Dict]:
     """Keeps only stories whose post is still published right now (work order C12: a post moved to draft after
     the brief was collected must not be sent). The public REST API returns published posts only. If the check
     itself fails, nothing is dropped silently: the stories are returned unchanged and a warning is printed."""
-    fetch = fetch or ltd.http_get_json
+    fetch = fetch or LIVE_FETCH or ltd.http_get_json
     ids = [s["id"] for s in stories if s.get("id")]
     if not ids:
         return stories
