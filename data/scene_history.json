@@ -1597,15 +1597,33 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": false
+  },
+  {
+   "date": "2026-10-07T14:50:47",
+   "slug": "acme-india-ipo-allotment-how-to-check-status-listing-day-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3131712119110118",
+   "story": "allotment",
+   "sector": null,
+   "scene_id": "story:neutral:3",
+   "setting": "in Kochi",
+   "shot": "high-angle overhead shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 4.788
+  "2026-10": 4.855
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 84
+  "2026-10": 85
  },
- "provider_seq": 90
+ "provider_seq": 91
 }
