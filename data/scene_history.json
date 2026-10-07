@@ -1525,15 +1525,33 @@
    "hint_sector": "logistics",
    "hint_confidence": "medium",
    "logo": false
+  },
+  {
+   "date": "2026-10-07T08:52:59",
+   "slug": "krn-heat-exchanger-hvac-expansion-signals-strong-export-growth",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "0f2323a3af2fafad",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:aluminium_copper",
+   "setting": "in Lucknow",
+   "shot": "medium shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "stacked aluminium ingots gleaming in a smelter warehouse",
+   "hint_source": "keyword",
+   "hint_sector": "aluminium_copper",
+   "hint_confidence": "medium",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 4.576
+  "2026-10": 4.615
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 80
+  "2026-10": 81
  },
- "provider_seq": 86
+ "provider_seq": 87
 }
