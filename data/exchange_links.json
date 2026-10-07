@@ -111,6 +111,10 @@
   "name": "Glass Wall Systems (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GLASSWALL&series=EQ&type=Past"
  },
+ "gracecancerfoundationzczp": {
+  "name": "Grace Cancer Foundation - ZCZP",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GCFZCZP&series=DEBT&type=Active"
+ },
  "greenasiaimpex": {
   "name": "Green Asia Impex Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GREENASIA&series=SME&type=Past"
