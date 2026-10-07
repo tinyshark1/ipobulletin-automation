@@ -1489,15 +1489,33 @@
    "hint_sector": "nbfc",
    "hint_confidence": "medium",
    "logo": false
+  },
+  {
+   "date": "2026-10-07T05:51:47",
+   "slug": "premier-energies-120-listing-gain-2-gw-expansion-margin-durability",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4d2d4dcf5fcfcfc4",
+   "story": "listing_day",
+   "sector": "renewable",
+   "scene_id": "product:solar",
+   "setting": "in Bengaluru",
+   "shot": "over-the-shoulder shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "solar panels on a rooftop under bright sun",
+   "hint_source": "keyword",
+   "hint_sector": "solar",
+   "hint_confidence": "medium",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 4.47
+  "2026-10": 4.537
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 78
+  "2026-10": 79
  },
- "provider_seq": 84
+ "provider_seq": 85
 }
