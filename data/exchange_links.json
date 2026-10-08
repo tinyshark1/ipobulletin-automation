@@ -209,7 +209,8 @@
  "eventions": {
   "dates": [
    "2026-09-30",
-   "2026-10-05"
+   "2026-10-05",
+   "2026-10-08"
   ],
   "name": "Eventions Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=EVENTIONS&series=SME&type=Past"
@@ -521,7 +522,8 @@
  "nityasgemsandjewellery": {
   "dates": [
    "2026-09-30",
-   "2026-10-05"
+   "2026-10-05",
+   "2026-10-08"
   ],
   "name": "Nityas Gems and Jewellery Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NITYAS&series=EQ&type=Past"
@@ -860,7 +862,8 @@
  "vishalnirmiti": {
   "dates": [
    "2026-09-30",
-   "2026-10-05"
+   "2026-10-05",
+   "2026-10-08"
   ],
   "name": "Vishal Nirmiti Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VNL&series=EQ&type=Past"

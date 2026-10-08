@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 4969,
+      "title": "OpenAI: Trust Rebuilding After Hack Amidst $1.2 Trillion IPO Delay",
+      "link": "https://ipobulletin.com/?p=4969",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-08 07:43:01 AM IST"
+    },
+    {
       "id": 4965,
       "title": "Global Markets: Treasury Yields Climb, US Stocks Retreat from Record Highs",
       "link": "https://ipobulletin.com/?p=4965",
@@ -105,19 +112,11 @@
       "environment": "cloud (github-actions)",
       "time": "2026-10-07 03:34:37 PM IST",
       "status": "publish"
-    },
-    {
-      "id": 4892,
-      "title": "KRN Heat Exchanger: HVAC Expansion Signals Strong Export Growth",
-      "link": "https://ipobulletin.com/market-analysis/krn-heat-exchanger-hvac-expansion-signals-strong-export-growth/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-07 02:23:00 PM IST",
-      "status": "publish"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-08 06:58:29 AM IST",
+  "last_updated_at": "2026-10-08 07:43:01 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-08 06:58:29 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-08 07:43:01 AM IST"
 }
