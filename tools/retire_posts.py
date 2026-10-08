@@ -89,11 +89,11 @@ def main(argv=None, wp: Callable = None) -> int:
         res = {"items": [{"id": i["id"], "skipped": "ipob-hubs 1.3.0 not active"} for i in items]}
     by_id = {r.get("id"): r for r in res.get("items", [])}
     lines = [f"## Retire posts ({'executed' if a.execute else 'dry run'})", "",
-             "| Post | Status | Published | Title | Register match | Audit | Redirect |", "|---:|---|---|---|---|---|---|"]
+             "| Post | Status | Published | Category | Title | Register match | Audit | Redirect |", "|---:|---|---|---|---|---|---|---|"]
     for d in rows:
         r = by_id.get(d["id"], {})
         to = r.get("to") or f"skipped: {r.get('skipped', 'n/a')}"
-        lines.append(f"| {d['id']} | {d.get('status', '')} | {d.get('date', '')} | {d.get('title', '')[:70]} | "
+        lines.append(f"| {d['id']} | {d.get('status', '')} | {d.get('date', '')} | {d.get('category', '')} | {d.get('title', '')[:70]} | "
                      f"{d.get('match') or '-'} {('(' + d['symbol'] + ')') if d.get('symbol') else ''} | {d.get('audit', '')} | "
                      f"{r.get('path', '')} → {to} |")
     text = "\n".join(lines) + "\n"
