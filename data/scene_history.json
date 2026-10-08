@@ -1759,15 +1759,33 @@
    "hint_sector": "ai_tech",
    "hint_confidence": "high",
    "logo": false
+  },
+  {
+   "date": "2026-10-08T01:39:01",
+   "slug": "nifty-50-global-cues-key-levels-october-8-market-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4fcf74ed6d4c5858",
+   "story": "market_wrap",
+   "sector": null,
+   "scene_id": "story:market_wrap:2",
+   "setting": "in Bengaluru",
+   "shot": "over-the-shoulder shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 5.335
+  "2026-10": 5.402
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 93
+  "2026-10": 94
  },
- "provider_seq": 99
+ "provider_seq": 100
 }
