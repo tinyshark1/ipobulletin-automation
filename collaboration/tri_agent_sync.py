@@ -113,10 +113,12 @@ def sync_tri_agent_directives() -> Dict[str, Any]:
     # Acknowledge open items and record implementation
     synced_items = []
     for item in open_items:
-        sender = item.get("from")
+        if item.get("status") in ("done", "closed"):
+            continue
+        sender = item.get("owner") or item.get("from")
         what = item.get("what", "")
         status = item.get("status", "")
-        synced_items.append({"from": sender, "what": what[:80] + "...", "status": status})
+        synced_items.append({"id": item.get("id", ""), "from": sender, "what": what[:80] + "...", "status": status})
 
     # Mark scanned notes as acknowledged
     for f in findings:

@@ -15,6 +15,7 @@ BASE_DIR = Path(__file__).resolve().parent
 COLLAB_DIR = BASE_DIR / "collaboration"
 EXCHANGE_DIR = BASE_DIR / "h-a-exchange"
 HANDOFF_FILE = EXCHANGE_DIR / "handoff.json"
+TRACKER_FILE = EXCHANGE_DIR / "tracker.json"   # automatic state; handoff.json holds open_items only
 
 AGENTS = ["hermes", "claude", "antigravity"]
 
@@ -113,15 +114,13 @@ def read_inbox(agent: str):
     print(content[-2500:] if len(content) > 2500 else content)
 
 def update_bus_state(agent: str, action: str):
-    """Updates handoff.json state tracking."""
-    if not HANDOFF_FILE.exists():
-        return
+    """Updates the automatic tracker (tracker.json); never rewrites handoff.json."""
     try:
-        data = json.loads(HANDOFF_FILE.read_text(encoding="utf-8"))
+        data = json.loads(TRACKER_FILE.read_text(encoding="utf-8")) if TRACKER_FILE.exists() else {}
         data["last_updated_by"] = agent
         data["last_updated_at"] = get_now_ist()
         data["last_action"] = action
-        HANDOFF_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        TRACKER_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
     except Exception:
         pass
 

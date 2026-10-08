@@ -71,7 +71,7 @@ def generate_hermes_proposal() -> Optional[Dict[str, Any]]:
 
     # Gather context on recently published posts to avoid duplication
     recent_titles = []
-    handoff_path = EXCHANGE_DIR / "handoff.json"
+    handoff_path = EXCHANGE_DIR / "tracker.json"   # recent_publishes live in the automatic tracker
     if handoff_path.exists():
         try:
             h_data = json.loads(handoff_path.read_text(encoding="utf-8"))
