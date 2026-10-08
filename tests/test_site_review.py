@@ -57,3 +57,13 @@ def test_menu_points_redirecting_links_at_final_url():
     S.main(["menu", "--execute"], get=get, post=lambda p, b: posts.append((p, b)), resolve=lambda u: finals[u])
     assert posts == [("wp/v2/menu-items/10", {"url": "https://ipobulletin.com/indian-indices/"}),
                      ("wp/v2/menu-items/12", {"type": "custom", "url": "https://ipobulletin.com/listing-performance/"})]
+
+
+def test_find_in_sources_reports_which_feed_lists_a_company():
+    pages = {S.FREE_IPO_SOURCES[0][2]: (200, '{"data":[{"companyName":"HD FIRE PROTECT LIMITED"}]}'),
+             S.FREE_IPO_SOURCES[3][2]: (200, '{"ipos":[{"companyName":"Ever-Brands Ltd"}]}')}
+    rows = S.find_in_sources(["HD Fire Protect", "EverBrands"], fetch=lambda u, w="": pages.get(u, (403, "")))
+    by = {r["source"]: r for r in rows}
+    assert by["NSE current issues"]["found"] == ["HD Fire Protect"]
+    assert by["exchange feed (krupashree)"]["found"] == ["EverBrands"]
+    assert by["IPOFetch"]["status"] == 403 and by["IPOFetch"]["found"] == []

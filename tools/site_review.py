@@ -144,11 +144,60 @@ def menu_review(get: Callable, resolve: Callable = final_url) -> List[Dict]:
     return out
 
 
-def ipo_sources_report() -> str:
+FREE_IPO_SOURCES = [   # (label, warm-up URL or "", URL); all free, read-only
+    ("NSE current issues", "https://www.nseindia.com/market-data/all-upcoming-issues-ipo", "https://www.nseindia.com/api/ipo-current-issue"),
+    ("NSE upcoming issues", "https://www.nseindia.com/market-data/all-upcoming-issues-ipo", "https://www.nseindia.com/api/all-upcoming-issues?category=ipo"),
+    ("BSE public issues", "https://www.bseindia.com/", "https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w?flag=1&status=&exchange=&ir_flag=IPO"),
+    ("exchange feed (krupashree)", "", "https://raw.githubusercontent.com/krupashree1996/ipo-exchange-scrape/main/data/ipos.json"),
+    ("IPOFetch", "", "https://raw.githubusercontent.com/awesome-et/IPOFetch/main/data/ipos.json"),
+    ("ipoalerts.in upcoming", "", "https://api.ipoalerts.in/ipos?status=upcoming"),
+    ("ipoalerts.in open", "", "https://api.ipoalerts.in/ipos?status=open"),
+    ("Chittorgarh mainboard list (HTML)", "", "https://www.chittorgarh.com/report/mainboard-ipo-list-in-india-bse-nse/83/"),
+    ("Chittorgarh SME list (HTML)", "", "https://www.chittorgarh.com/report/sme-ipo-list-in-india-bse-nse/84/"),
+    ("InvestorGain live GMP (HTML)", "", "https://www.investorgain.com/report/live-ipo-gmp/331/"),
+]
+
+
+def _fetch_text(url: str, warm: str = "") -> Tuple[int, str]:
+    import http.cookiejar
+    jar = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"
+    site = "{0.scheme}://{0.netloc}/".format(urllib.parse.urlsplit(warm or url))
+    hdr = {"User-Agent": ua, "Accept": "application/json, text/html, */*", "Accept-Language": "en-IN,en;q=0.9", "Referer": site}
+    try:
+        if warm:
+            op.open(urllib.request.Request(warm, headers=hdr), timeout=25).read()
+        with op.open(urllib.request.Request(url, headers=hdr), timeout=30) as r:
+            return r.status, r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, ""
+    except Exception as e:
+        return 0, type(e).__name__
+
+
+def find_in_sources(names: List[str], fetch=_fetch_text) -> List[Dict]:
+    """Which free source lists each named company (case / punctuation insensitive)."""
+    key = lambda t: re.sub(r"[^a-z0-9]", "", (t or "").lower())          # noqa: E731
+    out = []
+    for label, warm, url in FREE_IPO_SOURCES:
+        code, text = fetch(url, warm)
+        flat = key(text)
+        out.append({"source": label, "url": url, "status": code, "bytes": len(text),
+                    "found": [n for n in names if key(n) and key(n) in flat]})
+    return out
+
+
+def ipo_sources_report(names: Optional[List[str]] = None) -> str:
     import datetime as _dt
     from research import live_tracker_data as LT
     today = _dt.datetime.now(LT.IST).date()
     lines = ["## IPO data sources: upcoming / open issues", ""]
+    if names:
+        lines += [f"### Which free source lists {', '.join(names)}", "", "| Source | HTTP | Size | Lists |", "|---|---|---|---|"]
+        for r in find_in_sources(names):
+            lines.append(f"| {r['source']} | {r['status']} | {r['bytes']} | {', '.join(r['found']) or '-'} |")
+        lines.append("")
     try:
         paths = LT.discover_api_paths()
         lines.append(f"api.ipobulletin.com OpenAPI GET paths (no required params): {json.dumps(paths)}")
@@ -191,13 +240,14 @@ def main(argv=None, get=None, post=None, resolve=None) -> int:
     ap.add_argument("what", choices=["topics", "menu", "ipo-sources"])
     ap.add_argument("--execute", action="store_true")
     ap.add_argument("--report", default="")
+    ap.add_argument("--find", default="HD Fire Protect,EverBrands", help="ipo-sources: company names to look for")
     a = ap.parse_args(argv)
     get = get or (lambda p: _wp_request(p))
     post = post or (lambda p, b: _wp_request(p, b))
     from config import WP_URL
     site_host = (urllib.parse.urlsplit(WP_URL).hostname or "").lower().replace("www.", "")
     if a.what == "ipo-sources":
-        text = ipo_sources_report()
+        text = ipo_sources_report([n.strip() for n in (a.find or "").split(",") if n.strip()])
     elif a.what == "topics":
         rows = find_topic_posts(get, site_host)
         drafted = []

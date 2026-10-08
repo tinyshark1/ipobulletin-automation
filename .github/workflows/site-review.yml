@@ -16,6 +16,9 @@ on:
         type: choice
         options: [dry-run, execute]
         default: dry-run
+      find:
+        description: "ipo-sources: company names to look for (comma-separated)"
+        default: "HD Fire Protect,EverBrands"
 
 permissions:
   contents: read
@@ -39,8 +42,10 @@ jobs:
           IPOB_API_KEY: ${{ secrets.IPOB_API_KEY }}
           WHAT: ${{ inputs.what }}
           MODE: ${{ inputs.mode }}
+          FIND: ${{ inputs.find }}
         run: |
           FLAGS="$WHAT --report review.md"
+          if [ "$WHAT" = "ipo-sources" ]; then FLAGS="$FLAGS --find"; fi
           if [ "$MODE" = "execute" ]; then FLAGS="$FLAGS --execute"; fi
-          python tools/site_review.py $FLAGS
+          if [ "$WHAT" = "ipo-sources" ]; then python tools/site_review.py $FLAGS "$FIND"; else python tools/site_review.py $FLAGS; fi
           cat review.md >> "$GITHUB_STEP_SUMMARY"
