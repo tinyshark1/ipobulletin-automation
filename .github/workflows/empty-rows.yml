@@ -1,0 +1,42 @@
+name: Remove empty table rows (listed posts)
+
+# Manual only. Removes table rows with no data ("N/A (Specific data not provided)", "Not available", "—") from the
+# listed post ids (tools/clean_empty_rows.py). Default: dry run. Old content stays in WordPress revisions.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run (report only) or execute (update the posts)"
+        type: choice
+        options: [dry-run, execute]
+        default: dry-run
+      post_ids:
+        description: "Comma-separated post IDs"
+        default: "4667"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clean empty rows (${{ inputs.mode }})
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          MODE: ${{ inputs.mode }}
+          IDS: ${{ inputs.post_ids }}
+        run: |
+          case "$IDS" in ''|*[!0-9,]*) echo "post_ids must be comma-separated numbers"; exit 1;; esac
+          pip install python-dotenv requests >/dev/null
+          FLAGS="--post-ids $IDS"
+          if [ "$MODE" = "execute" ]; then FLAGS="$FLAGS --execute"; fi
+          python tools/clean_empty_rows.py $FLAGS | tee -a "$GITHUB_STEP_SUMMARY"

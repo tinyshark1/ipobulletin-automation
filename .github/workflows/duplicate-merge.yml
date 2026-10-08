@@ -10,6 +10,9 @@ on:
         type: choice
         options: [dry-run, execute]
         default: dry-run
+      plan:
+        description: "Plan file under data/ (a plan with status 'proposed' can only be dry-run)"
+        default: "data/duplicate_merges.json"
 
 permissions:
   contents: write
@@ -30,9 +33,11 @@ jobs:
           WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
           WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
           MODE: ${{ inputs.mode }}
+          PLAN: ${{ inputs.plan || 'data/duplicate_merges.json' }}
         run: |
+          case "$PLAN" in *..*) echo "plan must be data/duplicate_merges*.json"; exit 1;; data/duplicate_merges*.json) ;; *) echo "plan must be data/duplicate_merges*.json"; exit 1;; esac
           pip install python-dotenv requests >/dev/null
-          FLAGS="--report merge_report.md"
+          FLAGS="--plan $PLAN --report merge_report.md"
           if [ "$MODE" = "execute" ]; then FLAGS="$FLAGS --execute"; fi
           python tools/merge_duplicates.py $FLAGS
           cat merge_report.md >> "$GITHUB_STEP_SUMMARY"
