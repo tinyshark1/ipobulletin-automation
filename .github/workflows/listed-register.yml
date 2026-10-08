@@ -18,6 +18,9 @@ on:
       max_age_days:
         description: "Only posts published in the last N days are drafted automatically; older ones are reported"
         default: "3"
+      explain_ids:
+        description: "Optional: comma-separated post IDs to explain (title, register match, verdict, redirect); never changes them"
+        default: ""
 
 permissions:
   contents: write
@@ -54,6 +57,18 @@ jobs:
           if [ "$MODE" != "execute" ]; then FLAGS="$FLAGS --dry-run"; fi
           python tools/audit_listed_posts.py $FLAGS
           cat audit_report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Explain listed post IDs (dry run)
+        if: inputs.explain_ids != ''
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          IDS: ${{ inputs.explain_ids }}
+        run: |
+          IDS=$(echo "$IDS" | tr -d ' ')
+          case "$IDS" in *[!0-9,]*) echo "explain_ids must be comma-separated numbers"; exit 1;; esac
+          python tools/retire_posts.py --ids "$IDS" --report explain_report.md || true
+          cat explain_report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit register and audit log
         if: always()
         run: |
