@@ -136,18 +136,24 @@ def test_pipeline_always_tries_to_add_a_link_and_off_still_publishes():
 
 def test_already_listed_companies_are_blocked_from_upcoming_ipo_articles():
     # Listed companies must be blocked if claiming upcoming IPO / DRHP
-    ok, why = R.check_not_already_listed("Ather Energy IPO: Decoding Valuation", "", "Ather Energy", "IPO News & Analysis")
+    ok, why = R.check_not_already_listed("Ather Energy IPO: Decoding Valuation", "", "Ather Energy", "IPO News & Analysis", reg={"companies": []})
     assert not ok and "already listed" in why
 
-    ok, why = R.check_not_already_listed("NTPC Green Energy files DRHP with SEBI", "", "NTPC Green Energy", "Market Analysis")
+    ok, why = R.check_not_already_listed("NTPC Green Energy files DRHP with SEBI", "", "NTPC Green Energy", "Market Analysis", reg={"companies": []})
     assert not ok and "already listed" in why
 
     # Listed companies ARE allowed for listing day reviews or general market performance
-    ok, why = R.check_not_already_listed("Ather Energy Post-Listing Audit: EV Market Share", "", "Ather Energy", "Listing Day Reviews")
+    ok, why = R.check_not_already_listed("Ather Energy Post-Listing Audit: EV Market Share", "", "Ather Energy", "Listing Day Reviews", reg={"companies": []})
     assert ok and why == ""
 
+    # HDB Financial listed on 2 Jul 2025 (the old hand list wrongly treated it as unlisted)
+    ok, why = R.check_not_already_listed("HDB Financial Services IPO: ₹12,500 Cr Issue", "", "HDB Financial Services",
+                                         "IPO News & Analysis", reg={"companies": []})
+    assert not ok and "already listed" in why
+
     # Genuine unlisted pipeline companies are allowed
-    ok, why = R.check_not_already_listed("HDB Financial Services IPO: ₹12,500 Cr Issue", "", "HDB Financial Services", "IPO News & Analysis")
+    ok, why = R.check_not_already_listed("Sarva Foam Industries IPO: Price Band", "", "Sarva Foam Industries",
+                                         "IPO News & Analysis", reg={"companies": []})
     assert ok and why == ""
 
 

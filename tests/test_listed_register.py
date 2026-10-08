@@ -1,0 +1,195 @@
+"""Work order A: listed-company register, IPO / listing-day gate, date grounding, fallback, daily audit."""
+import datetime as _dt
+import json
+
+import pytest
+
+from content import date_grounding as DG
+from quality import publish_rules as R
+from research import fallback_topics as F
+from research import listed_register as L
+from tools import audit_listed_posts as A
+
+TODAY = _dt.date(2026, 10, 8)
+
+
+def co(name, symbol, exchange, listed, board="main", first_seen=None):
+    return {"name": name, "symbol": symbol, "exchange": exchange, "board": board, "listed": listed,
+            "source": f"{exchange.lower()}_{board}", "first_seen": first_seen}
+
+
+REG = {"updated": "2026-10-08", "sources": {}, "companies": [
+    co("Ather Energy Limited", "ATHERENERG", "NSE", "2025-05-06"),
+    co("Swiggy Limited", "SWIGGY", "NSE", "2024-11-13"),
+    co("NTPC Green Energy Limited", "NTPCGREEN", "NSE", "2024-11-27"),
+    co("HDB Financial Services Limited", "HDBFS", "NSE", "2025-07-02"),
+    co("Hexaware Technologies Limited", "HEXT", "NSE", "2025-02-19"),
+    co("National Securities Depository Limited", "NSDL", "BSE", None),          # BSE only, no date in BSE list
+    co("Bajaj Housing Finance Limited", "BAJAJHFL", "NSE", "2024-09-16"),
+    co("Premier Energies Limited", "PREMIERENE", "NSE", "2024-09-03"),
+    co("Fresh Listing Industries Limited", "FRESHLIST", "NSE", "2026-10-06"),
+    co("Tata Steel Limited", "TATASTEEL", "NSE", "1998-08-17"),
+    co("Tata Motors Limited", "TATAMOTORS", "NSE", "1998-07-22"),
+]}
+
+
+def gate(title, entity="", category="", today=TODAY):
+    return R.check_not_already_listed(title, "", entity, category, today=today, reg=REG)
+
+
+@pytest.mark.parametrize("title,entity,category", [
+    ("Ather Energy IPO: Decoding Valuation & Price Band", "Ather Energy", "IPO News & Analysis"),
+    ("Swiggy IPO Opens: Price Band, GMP & Key Dates", "Swiggy", "IPO News & Analysis"),
+    ("NTPC Green Energy files DRHP with SEBI", "NTPC Green Energy", "Market Analysis"),
+    ("HDB Financial Services IPO: ₹12,500 Cr Mega Issue", "HDB Financial Services", "IPO News & Analysis"),
+    ("Hexaware Technologies IPO: Carlyle Re-Listing", "Hexaware", "IPO News & Analysis"),
+    ("NSDL IPO: 3.5 Crore Demat Accounts & Valuation", "NSDL", "IPO News & Analysis"),
+    ("Premier Energies IPO: Upcoming Solar Issue", "Premier Energies", "IPO News & Analysis"),
+])
+def test_listed_companies_never_published_as_upcoming_ipo(title, entity, category):
+    ok, why = gate(title, entity, category)
+    assert not ok and "already listed" in why
+
+
+def test_listing_day_story_only_in_the_7_days_after_listing():
+    ok, why = gate("Bajaj Housing Finance Debuts at 114% Listing Gain", "Bajaj Housing Finance", "Listing Day Reviews")
+    assert not ok and "listing-day stories only run in the 7 days" in why and "16 Sep 2024" in why
+    assert gate("Fresh Listing Industries Debuts at 12% Premium", "Fresh Listing Industries", "Listing Day Reviews")[0]
+    assert gate("Fresh Listing Industries IPO allotment and listing", "Fresh Listing Industries", "IPO News & Analysis")[0]
+    later = TODAY + _dt.timedelta(days=10)
+    assert not gate("Fresh Listing Industries Debuts at 12% Premium", "Fresh Listing Industries", today=later)[0]
+
+
+def test_new_ipos_and_non_ipo_stories_pass():
+    assert gate("Sarva Foam Industries IPO Opens: Price Band ₹110", "Sarva Foam Industries", "IPO News & Analysis") == (True, "")
+    assert gate("Ather Energy Q2 results: EV volumes rise", "Ather Energy", "Market Analysis") == (True, "")
+    assert gate("Ather Energy Post-Listing Audit: EV Market Share", "Ather Energy", "Listing Day Reviews") == (True, "")
+
+
+def test_matching_names_symbols_and_no_false_hits():
+    assert L.lookup("Ather", REG)["symbol"] == "ATHERENERG"                  # single word naming one company
+    assert L.lookup("HDB Financial", REG)["symbol"] == "HDBFS"                # prefix with 2+ words
+    assert L.lookup("NSDL", REG)["exchange"] == "BSE"                         # symbol
+    assert L.lookup("Tata", REG) is None                                      # ambiguous: several Tata companies
+    assert L.lookup("Hexaware Technologies Ltd.", REG)["symbol"] == "HEXT"
+    assert L.lookup("HDB Financials Service", REG)["symbol"] == "HDBFS"       # fuzzy (rapidfuzz)
+    assert L.lookup("Sarva Foam Industries", REG) is None
+
+
+def test_hand_typed_list_is_only_an_extra_net():
+    assert not R.check_not_already_listed("Zomato IPO: price band", "", "Zomato", "IPO News & Analysis",
+                                          today=TODAY, reg={"companies": []})[0]
+
+
+# ---- register download / cache ------------------------------------------------------------------------------
+NSE_CSV = (b"SYMBOL,NAME OF COMPANY, SERIES, DATE OF LISTING, PAID UP VALUE\n"
+           + b"".join(f"SYM{i},Company {i} Limited,EQ,0{1 + i % 9}-MAY-2025,10\n".encode() for i in range(12))
+           + b"ATHERENERG,Ather Energy Limited,EQ,06-MAY-2025,1\n")
+SME_CSV = (b"SYMBOL,NAME_OF_COMPANY,SERIES,DATE_OF_LISTING\n"
+           + b"".join(f"SME{i},Small Co {i} Limited,SM,10-01-2025\n".encode() for i in range(11)))
+BSE_JSON = json.dumps([{"SCRIP_CD": str(500000 + i), "Issuer_Name": f"Bse Co {i} Ltd", "scrip_id": f"BSE{i}",
+                        "Status": "Active"} for i in range(11)]).encode()
+
+
+def fake_get(fail=()):
+    def get(url):
+        for f in fail:
+            if f in url:
+                raise OSError("down")
+        if "SME_EQUITY_L" in url:
+            return SME_CSV
+        if "EQUITY_L" in url:
+            return NSE_CSV
+        return BSE_JSON
+    return get
+
+
+def test_refresh_parses_sources_and_keeps_last_good_copy(tmp_path):
+    path = tmp_path / "reg.json"
+    reg = L.refresh(path, fake_get(), _dt.date(2026, 10, 7))
+    assert all(s["ok"] for s in reg["sources"].values())
+    ather = L.lookup("Ather Energy", L.load(path))
+    assert ather["date"] == "2025-05-06" and ather["exact_date"]
+    reg2 = L.refresh(path, fake_get(fail=("nsearchives",)), _dt.date(2026, 10, 11))
+    assert not reg2["sources"]["nse_main"]["ok"] and L.lookup("Ather Energy", reg2)       # kept
+    assert L.stale_days(reg2, _dt.date(2026, 10, 11)) == 4                                # alert after 3 days
+    assert json.loads(path.read_text())["companies"]                                      # valid JSON on disk
+
+
+def test_new_bse_scrip_gets_first_seen_as_listing_date(tmp_path):
+    path = tmp_path / "reg.json"
+    L.refresh(path, fake_get(), _dt.date(2026, 10, 7))
+    more = json.dumps(json.loads(BSE_JSON) + [{"SCRIP_CD": "544999", "Issuer_Name": "Brand New Ltd",
+                                               "scrip_id": "BRANDNEW", "Status": "Active"}]).encode()
+    get = lambda url: more if "bseindia" in url else fake_get()(url)                      # noqa: E731
+    reg = L.refresh(path, get, _dt.date(2026, 10, 8))
+    assert L.lookup("Brand New", reg)["date"] == "2026-10-08"
+    assert L.lookup("Bse Co 3", reg)["date"] is None                                      # existed before
+
+
+# ---- date grounding ---------------------------------------------------------------------------------------------
+ARTICLE = ("<p>Mumbai, October 7, 2026. The issue opens on October 8 and closes on 10 Oct.</p>"
+           "<table><tr><td>Listing date</td><td>2026-10-15</td></tr><tr><td>Refund</td><td>14-Oct-2026</td></tr></table>")
+
+
+def test_every_ipo_date_must_be_in_the_dossier_or_feed():
+    assert DG.ungrounded(ARTICLE, ["Issue opens Oct 8, closes October 10"], ["2026-10-15"]) == ["14 Oct"]
+    assert DG.ungrounded(ARTICLE, ["opens 8 October, closes 10/10/2026, refunds on 14 October"], ["2026-10-15"]) == []
+    ok, why = R.check_dates_grounded("Acme IPO opens", ARTICLE, "IPO News & Analysis",
+                                     {"title": "Acme IPO", "summary": "opens Oct 8"}, {}, "Acme", links={})
+    assert not ok and "10 Oct" in why and "held as draft" in why
+    assert R.check_dates_grounded("Nifty ends higher", ARTICLE, "Market Analysis", {}, {}, "", links={}) == (True, "")
+
+
+# ---- fallback --------------------------------------------------------------------------------------------------
+def test_fallback_never_returns_ipo_or_drhp_items(monkeypatch):
+    monkeypatch.setattr(F, "is_duplicate", lambda *a, **k: False)
+    got = F.get_fallback_topics(10)
+    assert got and all("ipo news" not in t["category"].lower() for t in got)
+    assert not any(w in t["title"].lower() for t in got for w in ("hdb financial", "hexaware", "nsdl", "ather"))
+    assert F.fallback_allowed({"category": "Market Analysis", "title": "Banks", "source_date": "2026-10-08T06:00:00"},
+                              _dt.datetime(2026, 10, 8, 12))
+    assert not F.fallback_allowed({"category": "Market Analysis", "title": "Banks"}, _dt.datetime(2026, 10, 8))
+
+
+# ---- daily audit ---------------------------------------------------------------------------------------------------
+def post(i, title, date, cat="IPO News & Analysis"):
+    return {"id": i, "title": {"rendered": title}, "date": date + "T10:00:00", "link": f"https://x/p{i}/",
+            "category_names": [cat]}
+
+
+def test_audit_drafts_only_mismatches_judged_at_their_own_publish_date():
+    posts = [
+        post(1, "Ather Energy IPO opens: price band", "2026-10-05"),                         # listed 2025: wrong
+        post(2, "Bajaj Housing Finance Debuts at 114% Premium", "2026-10-06", "Listing Day Reviews"),
+        post(3, "Fresh Listing Industries IPO allotment status", "2026-10-02"),               # before listing: fine
+        post(4, "Sarva Foam Industries IPO opens", "2026-10-03"),                             # not listed
+        post(5, "Nifty ends higher", "2026-10-03", "Market Analysis"),
+    ]
+    assert [m["id"] for m in A.mismatches(posts, REG)] == [1, 2]
+
+
+def test_audit_run_moves_to_draft_and_logs(tmp_path, monkeypatch):
+    monkeypatch.setattr(A, "LOG", tmp_path / "audit.jsonl")
+    monkeypatch.setattr(A.L, "load", lambda path=None: REG)
+    monkeypatch.setattr(A, "notify", lambda *a, **k: None)
+    pages = {"wp/v2/categories?per_page=100&_fields=id,name": [{"id": 7, "name": "IPO News & Analysis"}]}
+
+    def get(path):
+        if path in pages:
+            return pages[path]
+        return [{"id": 1, "title": {"rendered": "Ather Energy IPO opens"}, "date": "2026-10-05T10:00:00",
+                 "link": "u", "categories": [7]}] if "page=1" in path else []
+    drafted = []
+    assert A.main(["--skip-refresh"], get=get, draft=lambda pid: drafted.append(pid) or True) == 0
+    assert drafted == [1]
+    row = json.loads((tmp_path / "audit.jsonl").read_text().splitlines()[0])
+    assert row["drafted"] == [1] and not row["dry_run"]
+    drafted.clear()
+    A.main(["--skip-refresh", "--dry-run"], get=get, draft=lambda pid: drafted.append(pid) or True)
+    assert drafted == []
+
+
+def test_market_news_with_opens_is_not_an_ipo_claim():
+    assert gate("Tata Steel opens 2% higher on metal rally", "Tata Steel", "Market Analysis") == (True, "")
+    assert not gate("Tata Steel opens for subscription: rights issue price band", "Tata Steel", "Market Analysis")[0]

@@ -126,6 +126,16 @@ def run():
         print(f"[WARN] IPO Calendar/GMP/Subscription tracker sync encountered an issue: {e_cal}")
 
     # 2. Gather Research Data (Hermes Directives, Google Trends, Social Buzz, Breaking News & RSS)
+    # Official NSE / BSE listed-company register (work order A): refreshed daily by listed-register.yml; refresh
+    # here too when the committed copy is missing or more than 2 days old.
+    try:
+        from research import listed_register as _reg
+        _age = _reg.stale_days()
+        if _age is None or _age > 2:
+            _reg.refresh()
+    except Exception as e_reg:
+        print(f"[REGISTER] refresh skipped ({type(e_reg).__name__}); using the last good copy")
+
     print("\n[2/5] Scanning trending topics, social buzz, financial media & Hermes inbox...")
     from content.hermes_connector import fetch_hermes_pending_directives, mark_hermes_directive_completed
     # Hermes directives are a local file read (fast); Trends/Google News/RSS/Social Pulse are
@@ -470,6 +480,15 @@ def run():
             print(f"[WARN] Quality gate unavailable ({e_gate}) - publishing with default status")
 
         # IPO articles need a primary source (NSE / BSE issue page, RHP / DRHP, SEBI); never invented
+        # Every IPO date (open / close / allotment / listing / refund) must come from the dossier or exchange feed;
+        # otherwise the article is held as a draft and the reason logged (work order A4).
+        ok_dates, dates_why = rules.check_dates_grounded(title, content_html, category, item, dossier,
+                                                         entity=entity_name)
+        if not ok_dates:
+            post_status = "draft"
+            rules.log_skip(title, dates_why, entity_name, source_url=item.get("url", ""))
+            print(f"[RULES] {dates_why}")
+
         # A primary link is always added when one is known; PRIMARY_SOURCE_RULE decides what happens without one.
         rule = rules.primary_source_rule()
         content_html, ok, note = rules.ensure_primary_source(title, content_html, category, item, dossier,
