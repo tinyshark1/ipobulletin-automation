@@ -133,13 +133,22 @@ def test_gap_over_three_hours_inside_the_window_is_stalled():
 
 
 def test_night_gap_and_up_to_17_a_day_are_healthy():
-    assert not health.assess(runs("success"), post=(1, "u", 2.9), now=at(15))["stalled"]
+    assert not health.assess(runs("success"), post=(1, "u", 1.0), now=at(15), today=8)["stalled"]
+    assert not health.assess(runs("success"), post=(1, "u", 2.9), now=at(15), today=15)["stalled"]  # cap reached
     assert not health.assess(runs("success"), post=(1, "u", 9.0), now=at(5))["stalled"]        # night: not counted
-    assert not health.assess(runs("success"), post=(1, "u", 9.5), now=at(8, 30))["stalled"]   # only 1.5 h of window
+    assert not health.assess(runs("success"), post=(1, "u", 9.5), now=at(8, 10))["stalled"]   # only 70 min of window
     assert health.assess(runs("success"), post=(1, "u", 9.5), now=at(10, 30))["stalled"]
     assert not health.assess(runs("success"), post=(1, "u", 0.5), now=at(15), today=17)["stalled"]
     a = health.assess(runs("success"), post=(1, "u", 0.5), now=at(15), today=18)
     assert a["stalled"] and "18 posts today (IST), more than the 17 allowed" in a["reasons"][0]
+
+
+def test_missed_slot_alert_after_75_minutes_under_the_cap(monkeypatch):
+    monkeypatch.delenv("MISSED_SLOT_MINUTES", raising=False)
+    a = health.assess(runs("success"), post=(1, "u", 1.4), now=at(15), today=6)
+    assert a["stalled"] and "missed slot: no post for 84 min" in a["reasons"][0] and not a["recovered"]
+    assert not health.assess(runs("success"), post=(1, "u", 1.2), now=at(15), today=6)["stalled"]
+    assert not health.assess(runs("success"), post=(1, "u", 1.4), now=at(23, 30), today=6)["stalled"]  # after 23:00
 
 
 def test_current_run_counts_first():
