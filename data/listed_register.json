@@ -1,4 +1,4 @@
-{"updated":"2026-10-08","sources":{"nse_main":{"ok":true,"fetched":"2026-10-08","rows":2601},"nse_sme":{"ok":true,"fetched":"2026-10-08","rows":579},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-10-08","sources":{"nse_main":{"ok":true,"fetched":"2026-10-08","rows":2601},"nse_sme":{"ok":true,"fetched":"2026-10-08","rows":580},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -2768,6 +2768,7 @@
 {"name":"Esprit Stones Limited","symbol":"ESPRIT","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Emkay Tools Limited","symbol":"ETL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Emerald Tyre Manufacturers Limited","symbol":"ETML","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
+{"name":"Eventions Limited","symbol":"EVENTIONS","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Excellent Wires and Packaging Limited","symbol":"EXCELLENT","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Exim Routes Limited","symbol":"EXIMROUTES","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Falcon Technoprojects India Limited","symbol":"FALCONTECH","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
