@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 4979,
+      "title": "Kalyan Jewellers: Q2 Revenue in Focus 26%, India Business Fuels Festive Outlook",
+      "link": "https://ipobulletin.com/market-analysis/kalyan-jewellers-q2-revenue-in-focus-26-india-business-fuels-festive-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-08 09:41:37 AM IST"
+    },
+    {
       "id": 4974,
       "title": "Kalshi: Perpetual Futures Launch Signals Product Suite Expansion & Market Strategy",
       "link": "https://ipobulletin.com/?p=4974",
@@ -103,19 +110,11 @@
       "environment": "cloud (github-actions)",
       "time": "2026-10-07 05:20:23 PM IST",
       "status": "publish"
-    },
-    {
-      "id": 4900,
-      "title": "Institutional Lock-In: SEBI's Dual Rule & Post-Listing Volatility Impact",
-      "link": "https://ipobulletin.com/market-analysis/institutional-lock-in-sebis-dual-rule-post-listing-volatility-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-07 04:22:23 PM IST",
-      "status": "publish"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-08 08:38:42 AM IST",
+  "last_updated_at": "2026-10-08 09:41:37 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-08 08:38:42 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-08 09:41:37 AM IST"
 }
