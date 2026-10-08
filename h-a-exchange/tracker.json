@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 4999,
+      "title": "RBI: Rate Hike Signals 'Calibrated Tightening' for Economy & EMIs",
+      "link": "https://ipobulletin.com/market-analysis/rbi-rate-hike-signals-calibrated-tightening-for-economy-emis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-08 02:38:58 PM IST"
+    },
+    {
       "id": 4996,
       "title": "Grey Market Premium: Navigating Informal IPO Market Risks",
       "link": "https://ipobulletin.com/?p=4996",
@@ -98,19 +105,11 @@
       "link": "https://ipobulletin.com/ipo-guides/sebi-t3-faster-allotment-listing-boosts-investor-liquidity/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-07 05:50:56 PM IST"
-    },
-    {
-      "id": 4916,
-      "title": "HD Fire Protect IPO: \u20b9712 Cr Issue, Valuation & Fire Safety Sector Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/hd-fire-protect-ipo-%e2%82%b9712-cr-issue-valuation-fire-safety-sector-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-07 09:03:51 PM IST",
-      "status": "publish"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-08 02:10:15 PM IST",
+  "last_updated_at": "2026-10-08 02:38:58 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-08 02:10:15 PM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-08 02:38:58 PM IST"
 }
