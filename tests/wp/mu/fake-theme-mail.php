@@ -8,7 +8,13 @@
 add_action( 'rest_api_init', function () {
 	$admin = function () { return current_user_can( 'edit_posts' ); };
 	register_rest_route( 'ipob/v1', '/subscribers', array( 'methods' => 'GET', 'permission_callback' => $admin,
-		'callback' => function () { return array( 'subscribers' => array( array( 'email' => 'reader.one@example.com' ), array( 'email' => 'Reader.Two@example.com' ) ) ); } ) );
+		'callback' => function () {
+			$rows = array( array( 'email' => 'reader.one@example.com' ), array( 'email' => 'Reader.Two@example.com' ) );
+			foreach ( get_posts( array( 'post_type' => 'ipob_subscriber', 'post_status' => 'publish', 'numberposts' => -1 ) ) as $p ) {
+				$rows[] = array( 'email' => $p->post_title );   // like the live theme: published records only
+			}
+			return array( 'subscribers' => $rows );
+		} ) );
 	register_rest_route( 'ipob/v1', '/notify-subscribers', array( 'methods' => 'POST', 'permission_callback' => $admin,
 		'callback' => function () { return array( 'message' => 'theme broadcast sent', 'sent' => 2 ); } ) );
 	register_rest_route( 'ipob-test/v1', '/mail-probe', array( 'methods' => 'GET', 'permission_callback' => '__return_true',
@@ -38,9 +44,39 @@ add_action( 'rest_api_init', function () {
 } );
 // Test-only stand-in for the theme's homepage "Get daily updates" form: admin-post.php?action=ipob_theme_subscribe
 // redirects to /?subscribed=1 with wp_safe_redirect; ipob_theme_subscribe_raw does it with a raw header().
+// Like the live theme: a new address gets a published "ipob_subscriber" record; an existing record (even a draft or
+// trashed one) is left as it is, and the page still says "You're subscribed".
+add_action( 'init', function () {
+	register_post_type( 'ipob_subscriber', array( 'public' => false, 'show_ui' => true, 'supports' => array( 'title' ) ) );
+} );
+function ipob_test_subscriber_record( $email ) {
+	$found = get_posts( array( 'post_type' => 'ipob_subscriber', 'post_status' => 'any,trash', 'title' => $email, 'numberposts' => 1 ) );
+	return $found ? $found[0] : null;
+}
 add_action( 'admin_post_nopriv_ipob_theme_subscribe', function () {
+	$email = sanitize_email( wp_unslash( $_POST['subscriber_email'] ?? '' ) ); // phpcs:ignore
+	if ( $email && ! ipob_test_subscriber_record( $email ) ) {
+		update_post_meta( wp_insert_post( array( 'post_type' => 'ipob_subscriber', 'post_status' => 'publish', 'post_title' => $email ) ), 'subscriber_email', $email );
+	}
 	wp_safe_redirect( home_url( '/?subscribed=1' ) );
 	exit;
+} );
+// Test-only: create a subscriber record in a given state, and read its state back.
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'ipob-test/v1', '/subscriber-record', array(
+		array( 'methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => function ( $r ) {
+			$id = wp_insert_post( array( 'post_type' => 'ipob_subscriber', 'post_status' => 'publish', 'post_title' => (string) $r['email'] ) );
+			foreach ( (array) ( $r['meta'] ?? array() ) as $k => $v ) { update_post_meta( $id, $k, $v ); }
+			if ( 'trash' === $r['status'] ) { wp_trash_post( $id ); } elseif ( $r['status'] ) { wp_update_post( array( 'ID' => $id, 'post_status' => (string) $r['status'] ) ); }
+			return array( 'id' => $id );
+		} ),
+		array( 'methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function ( $r ) {
+			$p = ipob_test_subscriber_record( (string) $r['email'] );
+			return $p ? array( 'id' => $p->ID, 'status' => $p->post_status, 'meta' => array_keys( get_post_meta( $p->ID ) ) ) : array( 'id' => 0 );
+		} ),
+	) );
+	register_rest_route( 'ipob-test/v1', '/subscriber-delete', array( 'methods' => 'POST', 'permission_callback' => '__return_true',
+		'callback' => function ( $r ) { $p = ipob_test_subscriber_record( (string) $r['email'] ); return array( 'deleted' => $p ? (bool) wp_delete_post( $p->ID, true ) : false ); } ) );
 } );
 add_action( 'admin_post_nopriv_ipob_theme_subscribe_raw', function () {
 	header( 'Location: ' . home_url( '/?subscribed=1' ), true, 302 );

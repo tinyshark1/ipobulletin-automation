@@ -3,7 +3,7 @@
  * Plugin Name:       IPO Bulletin Publisher Controller & Mobile App
  * Plugin URI:        https://ipobulletin.com
  * Description:       Live publishing control dashboard, mobile iOS web app, and autonomous fallback watchdog for IPO Bulletin. Monitors the 15-post daily schedule, governs hourly pacing (07:00–23:00 IST), auto-recovers missed or delayed GitHub Actions slots, and triggers cloud article generation on-demand.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Team IPO Bulletin
@@ -14,7 +14,19 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IPOB_PUBLISHER_VERSION', '1.2.0' );
+define( 'IPOB_PUBLISHER_VERSION', '1.3.0' );
+
+/*
+ * Security (1.3.0, work order D):
+ *  - The secret key never travels in a URL. The phone page (/?ipob_app=1) needs a logged-in administrator
+ *    (WordPress login cookie) and calls the REST API with a WordPress nonce.
+ *  - POST /trigger accepts the secret key only in the "Authorization: Bearer <key>" header (iOS Shortcuts),
+ *    or a logged-in administrator; never GET, never ?key= or a body field.
+ *  - /status and /watchdog need manage_options.
+ *  - Every dispatch runs governed (force=false): a topic from the phone cannot bypass the publishing rules.
+ *  - GitHub token: use a fine-grained personal access token for this repository only, permission
+ *    "Actions: Read and write", expiring in 90 days or less (see README.md).
+ */
 define( 'IPOB_PUBLISHER_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IPOB_PUBLISHER_URL', plugin_dir_url( __FILE__ ) );
 
@@ -42,6 +54,16 @@ function ipob_publisher_is_authorized( $provided_key = '' ) {
         return true;
     }
     return false;
+}
+
+/** Secret key from the Authorization: Bearer header only ('' when absent). */
+function ipob_publisher_header_key( WP_REST_Request $request ) {
+    $auth = (string) $request->get_header( 'Authorization' );
+    return preg_match( '/^Bearer\s+(\S+)$/i', trim( $auth ), $m ) ? $m[1] : '';
+}
+
+function ipob_publisher_admin_only() {
+    return current_user_can( 'manage_options' );
 }
 
 /**
@@ -108,7 +130,8 @@ function ipob_publisher_get_latest_post() {
 /**
  * Dispatch GitHub Actions publish workflow
  */
-function ipob_publisher_dispatch_github( $custom_topic = '', $force = true ) {
+function ipob_publisher_dispatch_github( $custom_topic = '', $force = false ) {
+    $force = false;   // 1.3.0: never bypass the publishing rules (pacing, same-company, listed-company gates)
     $token = defined( 'IPOB_GITHUB_TOKEN' ) ? IPOB_GITHUB_TOKEN : get_option( 'ipob_publisher_gh_token', '' );
     $repo  = get_option( 'ipob_publisher_gh_repo', 'tinyshark1/ipobulletin-automation' );
     $wf    = 'publish.yml';
@@ -130,7 +153,7 @@ function ipob_publisher_dispatch_github( $custom_topic = '', $force = true ) {
         'headers' => array(
             'Authorization' => 'Bearer ' . trim( $token ),
             'Accept'        => 'application/vnd.github.v3+json',
-            'User-Agent'    => 'IPOBulletin-PublisherController/1.2',
+            'User-Agent'    => 'IPOBulletin-PublisherController/1.3',
             'Content-Type'  => 'application/json',
         ),
         'body'    => json_encode( $payload ),
@@ -244,11 +267,13 @@ add_action( 'template_redirect', function () {
         return;
     }
 
-    $provided_key = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : '';
-    $authorized   = ipob_publisher_is_authorized( $provided_key );
-
-    // Render standalone mobile iOS web app
-    ipob_publisher_render_mobile_app( $authorized, $provided_key );
+    // 1.3.0: logged-in administrators only (WordPress login cookie); a ?key= in the URL is ignored.
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_safe_redirect( wp_login_url( home_url( '/?ipob_app=1' ) ) );
+        exit;
+    }
+    nocache_headers();
+    ipob_publisher_render_mobile_app( true, '' );
     exit;
 } );
 
@@ -383,7 +408,7 @@ function ipob_publisher_render_admin_page() {
     $watchdog_status  = get_option( 'ipob_publisher_last_watchdog_status', 'Active — monitoring 30-min heartbeat' );
     $watchdog_run     = get_option( 'ipob_publisher_last_watchdog_run', '' );
 
-    $mobile_url = home_url( '/?ipob_app=1&key=' . rawurlencode( $api_key ) );
+    $mobile_url = home_url( '/?ipob_app=1' );   // no key in the URL (1.3.0): log in to WordPress on the phone
     $qr_code_url = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . rawurlencode( $mobile_url );
 
     ?>
@@ -545,7 +570,8 @@ function ipob_publisher_render_admin_page() {
                     Want to publish via Siri voice or an iPhone Action Button? Create an iOS Shortcut with <strong>Get Contents of URL</strong> pointing to:
                 </p>
                 <code style="background: rgba(0,0,0,0.3); color: #a5f3fc; padding: 4px 8px; border-radius: 4px; font-size: 12px; word-break: break-all;">
-                    <?php echo esc_html( home_url( '/wp-json/ipob-publisher/v1/trigger?key=' . $api_key ) ); ?>
+                    POST <?php echo esc_html( home_url( '/wp-json/ipob-publisher/v1/trigger' ) ); ?> with header
+                    Authorization: Bearer &lt;Secret Mobile API Key&gt; (never put the key in the URL)
                 </code>
             </div>
         </div>
@@ -601,7 +627,7 @@ function ipob_publisher_render_admin_page() {
                         <th scope="row"><label for="ipob_publisher_api_key">Secret Mobile API Key</label></th>
                         <td>
                             <input name="ipob_publisher_api_key" type="text" id="ipob_publisher_api_key" value="<?php echo esc_attr( $api_key ); ?>" class="regular-text" />
-                            <p class="description">Protects your mobile app URL and Apple iOS Shortcuts from unauthorized use.</p>
+                            <p class="description">Only for Apple iOS Shortcuts, sent as the header <code>Authorization: Bearer &lt;key&gt;</code> with a POST. Never put it in a URL. The phone page itself needs a WordPress admin login.</p>
                         </td>
                     </tr>
                 </table>
@@ -909,7 +935,7 @@ function ipob_publisher_render_mobile_app( $authorized, $key ) {
     </div>
 
     <script>
-        const KEY = "<?php echo esc_js( $key ); ?>";
+        const NONCE = "<?php echo esc_js( wp_create_nonce( 'wp_rest' ) ); ?>";
         const TRIGGER_URL = "<?php echo esc_url( $trigger_url ); ?>";
         const STATUS_URL  = "<?php echo esc_url( $status_url ); ?>";
 
@@ -936,8 +962,9 @@ function ipob_publisher_render_mobile_app( $authorized, $key ) {
             try {
                 const response = await fetch(TRIGGER_URL, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ key: KEY, topic: topic })
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': NONCE },
+                    body: JSON.stringify({ topic: topic })
                 });
 
                 const data = await response.json();
@@ -958,7 +985,7 @@ function ipob_publisher_render_mobile_app( $authorized, $key ) {
         // Auto-refresh metrics every 30 seconds
         async function refreshStatus() {
             try {
-                const res = await fetch(STATUS_URL);
+                const res = await fetch(STATUS_URL, { credentials: 'same-origin', headers: { 'X-WP-Nonce': NONCE } });
                 if (res.ok) {
                     const data = await res.json();
                     if (data.success) {
@@ -1006,27 +1033,19 @@ add_action( 'rest_api_init', function () {
                 'latest_post'  => $latest,
             ) );
         },
-        'permission_callback' => '__return_true',
+        'permission_callback' => 'ipob_publisher_admin_only',
     ) );
 
-    // POST or GET /wp-json/ipob-publisher/v1/trigger
+    // POST /wp-json/ipob-publisher/v1/trigger  (admin cookie + nonce, or Authorization: Bearer <key>)
     register_rest_route( 'ipob-publisher/v1', '/trigger', array(
-        'methods'             => array( 'GET', 'POST' ),
+        'methods'             => 'POST',
         'callback'            => function ( WP_REST_Request $request ) {
-            $provided_key = $request->get_param( 'key' );
-            if ( empty( $provided_key ) ) {
-                $auth_header = $request->get_header( 'Authorization' );
-                if ( $auth_header && preg_match( '/Bearer\s+(.*)$/i', $auth_header, $matches ) ) {
-                    $provided_key = $matches[1];
-                }
+            if ( ! ipob_publisher_is_authorized( ipob_publisher_header_key( $request ) ) ) {
+                return new WP_Error( 'unauthorized', 'Log in as an administrator, or send the key as Authorization: Bearer <key>.', array( 'status' => 403 ) );
             }
 
-            if ( ! ipob_publisher_is_authorized( $provided_key ) ) {
-                return new WP_Error( 'unauthorized', 'Invalid or missing Secret API Key.', array( 'status' => 403 ) );
-            }
-
-            $topic = $request->get_param( 'topic' );
-            $result = ipob_publisher_dispatch_github( $topic );
+            $topic = sanitize_text_field( (string) $request->get_param( 'topic' ) );
+            $result = ipob_publisher_dispatch_github( $topic, false );
 
             if ( is_wp_error( $result ) ) {
                 return rest_ensure_response( array(
@@ -1044,15 +1063,11 @@ add_action( 'rest_api_init', function () {
         'permission_callback' => '__return_true',
     ) );
 
-    // GET /wp-json/ipob-publisher/v1/watchdog
+    // GET /wp-json/ipob-publisher/v1/watchdog (status) / POST with run=1 (administrators only)
     register_rest_route( 'ipob-publisher/v1', '/watchdog', array(
         'methods'             => array( 'GET', 'POST' ),
         'callback'            => function ( WP_REST_Request $request ) {
-            $provided_key = $request->get_param( 'key' );
-            if ( ! ipob_publisher_is_authorized( $provided_key ) ) {
-                return new WP_Error( 'unauthorized', 'Invalid or missing Secret API Key.', array( 'status' => 403 ) );
-            }
-            if ( $request->get_param( 'run' ) === '1' ) {
+            if ( 'POST' === $request->get_method() && $request->get_param( 'run' ) === '1' ) {
                 ipob_publisher_run_watchdog();
             }
             return rest_ensure_response( array(
@@ -1062,6 +1077,6 @@ add_action( 'rest_api_init', function () {
                 'enabled'  => get_option( 'ipob_publisher_watchdog_enabled', '1' ),
             ) );
         },
-        'permission_callback' => '__return_true',
+        'permission_callback' => 'ipob_publisher_admin_only',
     ) );
 } );

@@ -126,6 +126,16 @@ def run():
         print(f"[WARN] IPO Calendar/GMP/Subscription tracker sync encountered an issue: {e_cal}")
 
     # 2. Gather Research Data (Hermes Directives, Google Trends, Social Buzz, Breaking News & RSS)
+    # Official NSE / BSE listed-company register (work order A): refreshed daily by listed-register.yml; refresh
+    # here too when the committed copy is missing or more than 2 days old.
+    try:
+        from research import listed_register as _reg
+        _age = _reg.stale_days()
+        if _age is None or _age > 2:
+            _reg.refresh()
+    except Exception as e_reg:
+        print(f"[REGISTER] refresh skipped ({type(e_reg).__name__}); using the last good copy")
+
     print("\n[2/5] Scanning trending topics, social buzz, financial media & Hermes inbox...")
     from content.hermes_connector import fetch_hermes_pending_directives, mark_hermes_directive_completed
     # Hermes directives are a local file read (fast); Trends/Google News/RSS/Social Pulse are
@@ -205,7 +215,7 @@ def run():
             continue
 
         # Check if entity was already covered within same_company_hours window (prevent wasting AI tokens)
-        if entity and rules.same_company_hours() > 0 and not (os.getenv("FORCE_PUBLISH") == "1" or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"):
+        if entity and rules.same_company_hours() > 0:     # manual / phone runs follow the same rule (B8)
             earlier = rules.same_company_posts(entity, title, rules.recent_site_posts(rules.same_company_hours()))
             if earlier and not rules.looks_like_hard_news(item):
                 print(f"[SKIP SAME COMPANY WINDOW] Entity '{entity}' already covered in last {rules.same_company_hours()}h.")
@@ -223,6 +233,16 @@ def run():
 
     # Prioritize manual custom topic if dispatched via Mobile App or GitHub Action
     force_topic = os.getenv("FORCE_TOPIC", "").strip()
+    if force_topic:
+        # A phone/manual topic follows the same rules as any other topic (no force).
+        ok_topic, topic_why = rules.check_not_already_listed(force_topic, "", force_topic, "")
+        if not ok_topic:
+            print(f"[SKIP MANUAL TOPIC] {topic_why}")
+            force_topic = ""
+        elif rules.same_company_hours() > 0 and rules.same_company_posts(
+                force_topic, force_topic, rules.recent_site_posts(rules.same_company_hours())):
+            print(f"[SKIP MANUAL TOPIC] '{force_topic}' already covered in last {rules.same_company_hours()}h.")
+            force_topic = ""
     if force_topic:
         import urllib.parse
         from datetime import datetime, timezone
@@ -470,6 +490,15 @@ def run():
             print(f"[WARN] Quality gate unavailable ({e_gate}) - publishing with default status")
 
         # IPO articles need a primary source (NSE / BSE issue page, RHP / DRHP, SEBI); never invented
+        # Every IPO date (open / close / allotment / listing / refund) must come from the dossier or exchange feed;
+        # otherwise the article is held as a draft and the reason logged (work order A4).
+        ok_dates, dates_why = rules.check_dates_grounded(title, content_html, category, item, dossier,
+                                                         entity=entity_name)
+        if not ok_dates:
+            post_status = "draft"
+            rules.log_skip(title, dates_why, entity_name, source_url=item.get("url", ""))
+            print(f"[RULES] {dates_why}")
+
         # A primary link is always added when one is known; PRIMARY_SOURCE_RULE decides what happens without one.
         rule = rules.primary_source_rule()
         content_html, ok, note = rules.ensure_primary_source(title, content_html, category, item, dossier,

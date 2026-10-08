@@ -39,3 +39,12 @@ def _no_remote_logo_lookup(monkeypatch):
     """No Wikimedia Commons search in tests unless a test injects its own lookup."""
     monkeypatch.setenv("LOGO_LOOKUP", "off")
     yield
+
+
+@pytest.fixture(autouse=True)
+def _no_remote_live_check(monkeypatch):
+    """The send-time "still published?" check (mailer.brief.live_only) does not reach WordPress in tests: the stub
+    answers "unavailable", so the collected stories are kept. Tests of live_only pass their own fetch."""
+    from mailer import brief
+    monkeypatch.setattr(brief, "LIVE_FETCH", lambda url: None)
+    yield

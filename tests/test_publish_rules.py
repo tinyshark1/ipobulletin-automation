@@ -136,18 +136,24 @@ def test_pipeline_always_tries_to_add_a_link_and_off_still_publishes():
 
 def test_already_listed_companies_are_blocked_from_upcoming_ipo_articles():
     # Listed companies must be blocked if claiming upcoming IPO / DRHP
-    ok, why = R.check_not_already_listed("Ather Energy IPO: Decoding Valuation", "", "Ather Energy", "IPO News & Analysis")
+    ok, why = R.check_not_already_listed("Ather Energy IPO: Decoding Valuation", "", "Ather Energy", "IPO News & Analysis", reg={"companies": []})
     assert not ok and "already listed" in why
 
-    ok, why = R.check_not_already_listed("NTPC Green Energy files DRHP with SEBI", "", "NTPC Green Energy", "Market Analysis")
+    ok, why = R.check_not_already_listed("NTPC Green Energy files DRHP with SEBI", "", "NTPC Green Energy", "Market Analysis", reg={"companies": []})
     assert not ok and "already listed" in why
 
     # Listed companies ARE allowed for listing day reviews or general market performance
-    ok, why = R.check_not_already_listed("Ather Energy Post-Listing Audit: EV Market Share", "", "Ather Energy", "Listing Day Reviews")
+    ok, why = R.check_not_already_listed("Ather Energy Post-Listing Audit: EV Market Share", "", "Ather Energy", "Listing Day Reviews", reg={"companies": []})
     assert ok and why == ""
 
+    # HDB Financial listed on 2 Jul 2025 (the old hand list wrongly treated it as unlisted)
+    ok, why = R.check_not_already_listed("HDB Financial Services IPO: ₹12,500 Cr Issue", "", "HDB Financial Services",
+                                         "IPO News & Analysis", reg={"companies": []})
+    assert not ok and "already listed" in why
+
     # Genuine unlisted pipeline companies are allowed
-    ok, why = R.check_not_already_listed("HDB Financial Services IPO: ₹12,500 Cr Issue", "", "HDB Financial Services", "IPO News & Analysis")
+    ok, why = R.check_not_already_listed("Sarva Foam Industries IPO: Price Band", "", "Sarva Foam Industries",
+                                         "IPO News & Analysis", reg={"companies": []})
     assert ok and why == ""
 
 
@@ -161,3 +167,20 @@ def test_tightened_allotment_fact_signal_rejects_pending_placeholders():
     actual_text = "Basis of Allotment is finalized by Link Intime"
     assert "allotment" in fs.facts(actual_text)
 
+
+
+def test_manual_runs_follow_the_same_company_rule(monkeypatch):
+    monkeypatch.setenv("FORCE_PUBLISH", "1")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    monkeypatch.delenv("SAME_COMPANY_HOURS", raising=False)
+    ok, why, _ = R.check_same_company("Shah Investor's Home IPO: Key Dates and Price Band Explained",
+                                      "<p>The price band is ₹210 to ₹222 and it opens on 3 October.</p>",
+                                      "Shah Investor's Home", EARLIER)
+    assert not ok and "no new" in why
+
+
+def test_publish_workflow_safe_defaults():
+    from pathlib import Path
+    pub = (Path(__file__).resolve().parents[1] / ".github/workflows/publish.yml").read_text()
+    assert "SAME_COMPANY_HOURS: ${{ vars.SAME_COMPANY_HOURS || '48' }}" in pub and "&& '0' ||" not in pub
+    assert "CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'on' }}" not in pub and pub.count("|| 'off' }}") >= 2

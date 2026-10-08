@@ -185,6 +185,7 @@ FALLBACK_REGISTRY: List[Dict[str, Any]] = [
     {
         "entity": "SEBI T+3 Listing Cycle",
         "category": "IPO Guides",
+        "evergreen": True,
         "title": "SEBI T+3 IPO Listing Cycle Explained: Allotment Timelines, Demat Credit & Refund Rules",
         "tags": ["T+3 Listing", "SEBI Regulations", "IPO Allotment", "ASBA", "Demat Credit"],
         "summary": "SEBI's mandatory T+3 listing timeline has transformed the primary market process. Step-by-step breakdown of how the 3-day settlement works from issue close to bourse listing, UPI mandate revocation mechanics, and what retail investors must check.",
@@ -199,6 +200,7 @@ FALLBACK_REGISTRY: List[Dict[str, Any]] = [
     {
         "entity": "Anchor Investor Lock-In",
         "category": "Expert Opinions",
+        "evergreen": True,
         "title": "Anchor Investor Lock-In Rules: 30-Day vs 90-Day Expiry & Impact on Post-Listing Volatility",
         "tags": ["Anchor Investors", "Lock-In Expiry", "Institutional Selling", "SEBI Rules", "IPO Volatility"],
         "summary": "Understanding the structural selling pressure when institutional anchor lock-ins expire. Examination of SEBI's dual 50% 30-day and 50% 90-day lock-in rule, historical stock price volatility patterns, and how smart money navigates the supply overhang.",
@@ -213,6 +215,7 @@ FALLBACK_REGISTRY: List[Dict[str, Any]] = [
     {
         "entity": "Grey Market Premium Mechanics",
         "category": "GMP Updates",
+        "evergreen": True,
         "title": "How Grey Market Premium (GMP) Works: Kostak, Subject to Sauda & Counterparty Risks",
         "tags": ["GMP Explained", "Grey Market Premium", "Kostak Rate", "Subject to Sauda", "IPO Guide"],
         "summary": "Comprehensive guide into the unofficial grey market that operates ahead of Indian IPO debuts. Detailed explanation of Kostak rates, Subject to Sauda contracts, price discovery limitations, and why GMP is not an official guarantee of listing gains.",
@@ -611,8 +614,12 @@ def get_fallback_topics(count_needed: int = 1) -> List[Dict[str, Any]]:
     selected = []
     current_date = datetime.now()
 
-    # 1. Search static FALLBACK_REGISTRY
+    # Work order A5 (8 Oct 2026): no IPO / DRHP fallback items (they went stale and republished already-listed
+    # companies as "upcoming"). Fallback may only use evergreen guides, or market analysis that carries a source
+    # dated within the last 48 hours; with no such topic the slot is skipped.
     for item in FALLBACK_REGISTRY:
+        if not fallback_allowed(item, current_date):
+            continue
         entity = item.get("entity", "")
         title = item.get("title", "")
         slug = entity.lower().replace(" ", "-").replace("&", "and")
@@ -653,12 +660,28 @@ def get_fallback_topics(count_needed: int = 1) -> List[Dict[str, Any]]:
         if len(selected) >= count_needed:
             return selected
 
-    # 2. If shortfall remains, invoke dynamic topic synthesis engine
-    shortfall = count_needed - len(selected)
-    if shortfall > 0:
-        print(f"[FALLBACK QUEUE] Static library yielded {len(selected)}/{count_needed}. Invoking dynamic synthesis engine for {shortfall} topic(s)...")
-        existing_ents = [s.get("company", "") for s in selected]
-        dynamic_topics = get_dynamic_fallback_topics(shortfall, excluded_entities=existing_ents)
-        selected.extend(dynamic_topics)
-
+    # 2. The dynamic synthesis engine wrote company analysis from canned snippets with no dated source, so it is
+    # no longer used (work order A5): a slot without a fresh topic stays empty.
+    if len(selected) < count_needed:
+        print(f"[FALLBACK QUEUE] {len(selected)}/{count_needed} evergreen / fresh topic(s); empty slots are skipped.")
     return selected
+
+
+EVERGREEN_CATEGORIES = ("IPO Guides", "Guides", "Education", "Investor Education")
+IPO_ITEM_WORDS = ("ipo", "drhp", "rhp", "listing", "debut", "post-listing", "post listing")
+
+
+def fallback_allowed(item: Dict[str, Any], now: Optional[datetime] = None) -> bool:
+    """Evergreen guide, or market analysis with a source dated within 48 h; never an IPO / DRHP / listing item."""
+    now = now or datetime.now()
+    cat = (item.get("category") or "").strip()
+    if item.get("evergreen") or cat in EVERGREEN_CATEGORIES:
+        return True
+    text = f"{item.get('title', '')} {cat}".lower()
+    if any(w in text for w in IPO_ITEM_WORDS):
+        return False
+    when = item.get("source_date")                       # ISO date of the newest cited source, if any
+    try:
+        return bool(when) and (now - datetime.fromisoformat(str(when)[:19])).total_seconds() <= 48 * 3600
+    except ValueError:
+        return False

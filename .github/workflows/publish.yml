@@ -14,9 +14,9 @@ on:
         required: false
         default: ''
       force:
-        description: 'Force publish (bypass cooldown)'
+        description: 'Force publish (bypass cooldown). Default false: manual runs follow the publishing rules.'
         required: false
-        default: 'true'
+        default: 'false'
   repository_dispatch:
     types: [watchdog, publish_watchdog]
 
@@ -47,7 +47,7 @@ jobs:
         env:
           DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '15' }}
           MIN_GAP_MINUTES: ${{ vars.MIN_GAP_MINUTES || '25' }}
-          CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'on' }}
+          CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'off' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           FORCE_PUBLISH: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.force != 'false') && '1' || '' }}
           WATCHDOG_TRIGGER: ${{ (github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && github.event.inputs.force == 'false')) && '1' || '0' }}
@@ -125,13 +125,14 @@ jobs:
           # data/skipped_posts.jsonl, published posts to data/publish_log.jsonl
           DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '15' }}
           MIN_GAP_MINUTES: ${{ vars.MIN_GAP_MINUTES || '25' }}
-          CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'on' }}
+          CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'off' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           FORCE_PUBLISH: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.force != 'false') && '1' || '' }}
           WATCHDOG_TRIGGER: ${{ (github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && github.event.inputs.force == 'false')) && '1' || '0' }}
           FORCE_TOPIC: ${{ github.event.inputs.topic || '' }}
           PUBLISH_END_HOUR: ${{ vars.PUBLISH_END_HOUR || '24' }}
-          SAME_COMPANY_HOURS: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.force != 'false') && '0' || (vars.SAME_COMPANY_HOURS || '12') }}
+          # Same rule for scheduled, manual, phone and watchdog runs (work order B8: no force -> 0 override)
+          SAME_COMPANY_HOURS: ${{ vars.SAME_COMPANY_HOURS || '48' }}
           PRIMARY_SOURCE_RULE: ${{ vars.PRIMARY_SOURCE_RULE || 'off' }}
         run: |
           # 0, 1 or 2 posts this run (window, spacing, daily cap; content/publish_pace.py)

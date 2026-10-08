@@ -110,6 +110,12 @@ def main(argv=None) -> int:
     if sender is None:
         return finish("not sent: no mail transport (NEWS_SMTP_PASSWORD or BREVO_API_KEY)")
 
+    # Re-check right before sending: only posts that are live now (work order C12)
+    brief["stories"] = mb.live_only(brief["stories"])
+    summary["stories"] = len(brief["stories"])
+    if len(brief["stories"]) < mb.MIN_STORIES:
+        return finish(f"skipped: only {len(brief['stories'])} live stories at send time (need {mb.MIN_STORIES})")
+
     from mailer import track
     tracked = track.enabled()
     campaign = brief.get("campaign") or kind
