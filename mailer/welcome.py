@@ -7,8 +7,9 @@ Welcome series for new subscribers (tools/welcome_series.py, .github/workflows/w
   Day 5  Follow an IPO you care about, and opt in to the Sunday roundup.
 
 "New" = first seen on the subscriber list after the series went live (the first live run records everyone
-already subscribed as done). Each stage has a window (day 0: 0-1 days after sign-up, day 2: 2-4, day 5: 5-9);
-a missed window is skipped, never sent late, and a reader gets at most one welcome email per run.
+already subscribed as done). Each stage has a window (day 0: 0-1 days after sign-up, day 2: 2-4, day 5: 5-9).
+Day 0 is never skipped: an active subscriber with no welcome yet gets it on the next run, and stages whose window
+already started are then marked done. A missed Day 2 / Day 5 window is skipped. At most one welcome email per run.
 State (first-seen date + stages sent, by SHA-256 hash only) lives in ipob-mail 1.4.0 (/ipob/v1/mail-welcome).
 """
 from __future__ import annotations
@@ -34,11 +35,14 @@ SUBJECTS = {
 
 
 def due_stage(first: str, sent: List[int], today: _dt.date) -> Optional[int]:
-    """The welcome stage to send today, or None. Earlier unsent stages whose window has passed are skipped."""
+    """The welcome stage to send today, or None. An active subscriber who has had no welcome at all always gets Day 0
+    (the fallback for a missed instant welcome, however late); after that, a stage whose window has passed is skipped."""
     try:
         age = (today - _dt.date.fromisoformat(first)).days
     except (TypeError, ValueError):
         return None
+    if not sent and age >= 0:
+        return 0
     for stage in STAGES:
         lo, hi = WINDOWS[stage]
         if stage not in sent and lo <= age <= hi:
@@ -117,6 +121,15 @@ def render_welcome(c: Dict, email: str, secret: str = None, site: str = None) ->
     ctx.update({"stage": c["stage"], "items": items, "guides": c.get("guides", []), "cta": cta})
     html_out, text_out = render.render("welcome", ctx)
     return subj, html_out, text_out
+
+
+def skipped_with_late_day0(first: str, today: _dt.date) -> List[int]:
+    """Stages to mark as done when Day 0 goes out late, so Day 2 / Day 5 don't follow it within the hour."""
+    try:
+        age = (today - _dt.date.fromisoformat(first)).days
+    except (TypeError, ValueError):
+        return []
+    return [st for st in STAGES if st and age >= WINDOWS[st][0]]
 
 
 # Day 0 is also sent instantly by WordPress (ipob-mail 1.8.0) right after the homepage sign-up. It uses this exact

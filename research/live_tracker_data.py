@@ -168,12 +168,18 @@ def discover_api_paths(fetch: Fetcher = None) -> Dict[str, List[str]]:
         for p, ops in spec["paths"].items():
             if "{" in p or not isinstance(ops, dict) or "get" not in ops:
                 continue
+            params = (ops.get("get") or {}).get("parameters") or [] if isinstance(ops.get("get"), dict) else []
+            if any(isinstance(x, dict) and x.get("required") for x in params):
+                continue                       # e.g. /ipos/subscription?ipo_name= (422 without it; work order C15)
             if "gmp" in p.lower():
                 found["gmp"].append(p)
             elif "subscri" in p.lower():
                 found["subscription"].append(p)
-    return {"gmp": found["gmp"] or CANDIDATE_GMP_PATHS,
-            "subscription": found["subscription"] or CANDIDATE_SUB_PATHS}
+    if isinstance(spec, dict) and isinstance(spec.get("paths"), dict):
+        # The API documents its paths: use only those that work without parameters (none = no API call; the
+        # exchange feed still carries subscription figures).
+        return {"gmp": found["gmp"] or CANDIDATE_GMP_PATHS, "subscription": found["subscription"]}
+    return {"gmp": CANDIDATE_GMP_PATHS, "subscription": [p for p in CANDIDATE_SUB_PATHS if "/ipos/" not in p]}
 
 
 def _api_first_hit(paths: Iterable[str], fetch: Fetcher, now: _dt.datetime) -> Tuple[List[Dict], _dt.datetime]:

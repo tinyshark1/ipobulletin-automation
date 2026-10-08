@@ -95,6 +95,13 @@ then `p=quarantine`, and only later `p=reject`. A separate mailbox such as `dmar
   Skipped when the pipeline has set the switch off (DIGEST_LIVE false), for unsubscribed / bounced / paused
   addresses, for addresses already welcomed, and more than once per address per 24 h. `welcome.yml` runs hourly for
   Day 2 / Day 5 and as the Day-0 fallback.
+* Signing up again (ipob-mail 1.9.0): the homepage form reactivates an address that exists but is inactive. Its
+  subscriber record (draft, trash, pending or private; WordPress restores trashed posts as Draft) goes back to
+  "publish", unsubscribed / bounced flags in the record's meta and our unsubscribe / bounce / win-back pause entries
+  are cleared, and its welcome state is reset so Day 0 goes out again. A subscriber who was deleted and signs up anew
+  is welcomed again too; an address that was already active gets no second welcome. The last sign-up outcome (no
+  address) is at `GET /wp-json/ipob/v1/mail-settings` → `last_signup`. The hourly `welcome.yml` sends Day 0 to any
+  active subscriber who has had no welcome yet, however late (then Day 2 / Day 5 windows already started are closed).
 * Welcome series (`welcome.yml`, ipob-mail 1.4.0): day 0 (what to expect, preferences), day 2 (IPO pages, ticker
   previews, explainers on allotment / unofficial GMP / SME vs Mainboard), day 5 (follow an IPO, Sunday roundup).
   Same template, footer and unsubscribe as the brief, sent from news@. Subscribers get it only when

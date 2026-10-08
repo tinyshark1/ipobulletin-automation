@@ -456,7 +456,7 @@ def welcome_rows():
 
 
 vers = json.loads(req("/wp-json/ipob-test/v1/versions")[2])
-check(vers.get("mail") == "1.8.1" and vers.get("hubs") == "1.2.1", "rewrite rules flushed once per plugin version (version stored)")
+check(vers.get("mail") == "1.9.0" and vers.get("hubs") == "1.2.1", "rewrite rules flushed once per plugin version (version stored)")
 st = json.loads(req("/wp-json/ipob/v1/mail-status", auth=True)[2])
 check(st.get("instant_welcome") is True and st.get("live") is True, "instant welcome on by default")
 
@@ -485,9 +485,61 @@ n = last_mail().get("n")
 req("/email/follow/", data={"email": "follow.only@example.com", "ipo": "delta-foods-ipo", "consent": "1"})
 check(last_mail().get("subject", "").startswith("Confirm: follow"), "other forms with an address don't trigger a welcome")
 n = last_mail().get("n")
-req(links.unsubscribe_url("gone.before@example.com", SECRET, SITE), data={"List-Unsubscribe": "One-Click"})
-theme_subscribe("gone.before@example.com")
-check(last_mail().get("n") == n, "unsubscribed addresses get no welcome")
+
+# ---- 1.9.0: signing up again reactivates an inactive address and sends Day 0 -----------------------------------
+def record(email):
+    return json.loads(req("/wp-json/ipob-test/v1/subscriber-record?email=" + urllib.parse.quote(email))[2])
+
+
+def make_record(email, status, meta=None):
+    req("/wp-json/ipob-test/v1/subscriber-record", data=json.dumps({"email": email, "status": status, "meta": meta or {}}).encode(),
+        method="POST", ctype="application/json")
+
+
+def suppressed(email):
+    return links.email_hash(email) in json.loads(req("/wp-json/ipob/v1/mail-suppressions", auth=True)[2]).get("hashes", [])
+
+
+def last_signup():
+    return json.loads(req("/wp-json/ipob/v1/mail-settings", auth=True)[2]).get("last_signup") or {}
+
+
+GONE = "gone.before@example.com"
+theme_subscribe(GONE)
+n = last_mail().get("n")
+req(links.unsubscribe_url(GONE, SECRET, SITE), data={"List-Unsubscribe": "One-Click"})
+check(suppressed(GONE), "one-click unsubscribe suppresses the address")
+theme_subscribe(GONE)
+check(not suppressed(GONE) and GONE in subscribers.active_subscribers(), "signing up again after unsubscribing makes the address active")
+check(last_mail().get("n") == n + 1 and last_mail().get("to") == GONE, "and sends Day 0 again")
+check(last_signup().get("reactivated") is True and last_signup().get("welcome") == "sent" and "@" not in json.dumps(last_signup()),
+      "last sign-up outcome recorded without the address")
+
+for email, status in (("restored.draft@example.com", "draft"), ("in.trash@example.com", "trash")):
+    make_record(email, status, {"subscriber_email": email, "unsubscribed": "1", "bounced_at": "2026-10-01"})
+    n = last_mail().get("n")
+    s, h = theme_subscribe(email)
+    rec = record(email)
+    check(s == 302 and rec.get("status") == "publish", f"{status} subscriber record set back to publish on sign-up")
+    check(not any(k in rec.get("meta", []) for k in ("unsubscribed", "bounced_at")) and "subscriber_email" in rec.get("meta", []),
+          f"{status} record: unsubscribed / bounced flags removed, other fields kept")
+    check(email in subscribers.active_subscribers(), f"{status} record is in the subscriber export again")
+    check(last_mail().get("n") == n + 1 and last_mail().get("to") == email, f"{status} record: Day-0 welcome sent")
+    check(welcome_rows().get(links.email_hash(email), {}).get("sent") == [0], f"{status} record: Day 0 recorded")
+
+ACTIVE = "already.active@example.com"
+theme_subscribe(ACTIVE)
+n = last_mail().get("n")
+theme_subscribe(ACTIVE)
+check(last_mail().get("n") == n and record(ACTIVE).get("status") == "publish", "an active subscriber submitting again gets no second welcome")
+
+AGAIN = "deleted.then.back@example.com"
+theme_subscribe(AGAIN)
+req("/wp-json/ipob-test/v1/subscriber-delete", data=json.dumps({"email": AGAIN}).encode(), method="POST", ctype="application/json")
+n = last_mail().get("n")
+theme_subscribe(AGAIN)
+check(last_mail().get("n") == n + 1 and last_mail().get("to") == AGAIN, "a deleted subscriber who signs up anew is welcomed again")
+n = last_mail().get("n")
 s, _, _ = req("/wp-json/ipob/v1/mail-settings", data=json.dumps({"live": False}).encode(), method="POST", ctype="application/json")
 check(s == 401, "live switch needs the pipeline's application password")
 req("/wp-json/ipob/v1/mail-settings", data=json.dumps({"live": False}).encode(), auth=True, method="POST", ctype="application/json")
