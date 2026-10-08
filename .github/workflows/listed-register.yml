@@ -2,7 +2,8 @@ name: Listed-company register + audit
 
 # Daily 06:20 IST (00:50 UTC): download the official NSE / BSE listed-company lists (research/listed_register.py),
 # commit data/listed_register.json, then re-check every published IPO post against it and move any
-# already-listed-as-upcoming / stale listing-day post to DRAFT (never deleted), emailing the owner the list
+# already-listed-as-upcoming / stale listing-day post from the last 3 days to DRAFT with a 301 to its stock hub or
+# /ipo/ (never deleted); older mismatches are listed for the owner (tools/retire_posts.py). Emails the owner the list
 # (tools/audit_listed_posts.py). Manual runs are a dry run unless mode=execute.
 on:
   schedule:
@@ -14,6 +15,9 @@ on:
         type: choice
         options: [dry-run, execute]
         default: dry-run
+      max_age_days:
+        description: "Only posts published in the last N days are drafted automatically; older ones are reported"
+        default: "3"
 
 permissions:
   contents: write
@@ -43,8 +47,10 @@ jobs:
           DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MODE: ${{ github.event_name == 'schedule' && 'execute' || inputs.mode }}
+          MAX_AGE: ${{ inputs.max_age_days || '3' }}
         run: |
-          FLAGS="--report audit_report.md"
+          case "$MAX_AGE" in ''|*[!0-9]*) echo "max_age_days must be a whole number"; exit 1;; esac
+          FLAGS="--report audit_report.md --max-age-days $MAX_AGE"
           if [ "$MODE" != "execute" ]; then FLAGS="$FLAGS --dry-run"; fi
           python tools/audit_listed_posts.py $FLAGS
           cat audit_report.md >> "$GITHUB_STEP_SUMMARY"

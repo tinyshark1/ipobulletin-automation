@@ -34,7 +34,8 @@ SOURCES = {
     "bse_sme": "https://api.bseindia.com/BseIndiaAPI/api/ListofScripData/w?Group=&Scripcode=&industry=&segment=SME&status=Active",
 }
 STALE_ALERT_DAYS = 3
-NOISE = re.compile(r"\b(limited|ltd|the|pvt|private|co|company|corporation|corp|inc|india|ipo|sme)\b")
+NOISE = re.compile(r"\b(limited|ltd|the|pvt|private|co|company|corporation|corp|inc|india|ipo|sme|of|and)\b")
+_SOFT_NOISE = re.compile(r"\b(limited|ltd|the|pvt|private|co|company|corporation|corp|inc|ipo|sme|of|and)\b")   # keeps "india"
 FUZZY_MIN = 93
 
 
@@ -192,9 +193,15 @@ def lookup(name: str, reg: Dict = None) -> Optional[Dict]:
     cands = by_first.get(first, set())
     if not cands:
         return None
-    # "ntpc green" vs "ntpc green energy": a prefix with 2+ words, or a single word that names only one company
-    pref = [c for c in cands if c.startswith(n + " ") or n.startswith(c + " ")]
-    if pref and (len(n.split()) >= 2 or len(cands) == 1):
+    # "ntpc green" vs "ntpc green energy": the name is the start of a register name, with 2+ words, or a single word
+    # that names only one company ("Ather"). A single word left after dropping "India" is not enough
+    # ("Acme India" is not Acme Solar). A short register name is never the start of a longer, different name
+    # ("INOX India" -> "inox" does not cover Inox Air Products; "Bank of India" does not cover Bank of Baroda).
+    soft = re.sub(r"\s+", " ", _SOFT_NOISE.sub(" ", re.sub(r"[^a-z0-9 ]", " ", (name or "").lower().replace("&", " and ")))).strip()
+    single_ok = len(cands) == 1 and len(soft.split()) == 1
+    pref = [c for c in cands if c.startswith(n + " ") and (len(n.split()) >= 2 or single_ok)]
+    pref += [c for c in cands if n.startswith(c + " ") and len(c.split()) >= 2]
+    if pref:
         return by_norm[sorted(pref, key=len)[0]]
     try:
         from rapidfuzz import fuzz, process

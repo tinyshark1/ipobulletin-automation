@@ -30,6 +30,13 @@ REG = {"updated": "2026-10-08", "sources": {}, "companies": [
     co("Fresh Listing Industries Limited", "FRESHLIST", "NSE", "2026-10-06"),
     co("Tata Steel Limited", "TATASTEEL", "NSE", "1998-08-17"),
     co("Tata Motors Limited", "TATAMOTORS", "NSE", "1998-07-22"),
+    # 8 Oct audit false positives: a short or generic register name must not cover a different company
+    co("Acme Solar Holdings Limited", "ACMESOLAR", "NSE", "2024-11-13"),
+    co("INOX India Limited", "INOXINDIA", "NSE", "2023-12-21"),
+    co("Anmol India Limited", "ANMOL", "NSE", "2021-06-04"),
+    co("Bank of India", "BANKINDIA", "NSE", "1997-04-30"),
+    co("SRIT India Limited", "SRIT", "NSE", "2026-10-06"),
+    co("Green Asia Impex Limited", "GREENASIA", "NSE", None, board="sme"),     # SME list: no listing date
 ]}
 
 
@@ -181,15 +188,78 @@ def test_audit_run_moves_to_draft_and_logs(tmp_path, monkeypatch):
         return [{"id": 1, "title": {"rendered": "Ather Energy IPO opens"}, "date": "2026-10-05T10:00:00",
                  "link": "u", "categories": [7]}] if "page=1" in path else []
     drafted = []
-    assert A.main(["--skip-refresh"], get=get, draft=lambda pid: drafted.append(pid) or True) == 0
+    retire = lambda items: [i["id"] for i in items if drafted.append(i["id"]) is None]   # noqa: E731
+    assert A.main(["--skip-refresh", "--max-age-days", "100000"], get=get, draft=retire) == 0
     assert drafted == [1]
     row = json.loads((tmp_path / "audit.jsonl").read_text().splitlines()[0])
     assert row["drafted"] == [1] and not row["dry_run"]
     drafted.clear()
-    A.main(["--skip-refresh", "--dry-run"], get=get, draft=lambda pid: drafted.append(pid) or True)
+    A.main(["--skip-refresh", "--dry-run"], get=get, draft=retire)
+    assert drafted == []
+    A.main(["--skip-refresh", "--max-age-days", "0"], get=get, draft=retire)     # older than the window: report only
     assert drafted == []
 
 
 def test_market_news_with_opens_is_not_an_ipo_claim():
     assert gate("Tata Steel opens 2% higher on metal rally", "Tata Steel", "Market Analysis") == (True, "")
     assert not gate("Tata Steel opens for subscription: rights issue price band", "Tata Steel", "Market Analysis")[0]
+
+
+@pytest.mark.parametrize("title,day", [
+    ("Acme India IPO Allotment: How to Check Status & Listing Day Outlook", "2026-10-07"),   # not Acme Solar
+    ("Inox Air Products IPO: 7.71 Cr Share OFS & Key Business Drivers", "2026-10-02"),       # not INOX India
+    ("Inox Clean Energy IPO: ₹10,000 Cr Filing, Valuation Analysis", "2026-09-30"),
+    ("Anmol Industries IPO: Valuation Analysis & $188M Draft Filing Details", "2026-09-30"),  # not Anmol India
+    ("Bank of Baroda Report: Large IPO Pipeline to Boost Corporate Capex", "2026-09-18"),    # not Bank of India
+    ("SRIT India IPO Allotment: 36% Listing Gain Expected, What's Next?", "2026-10-01"),     # before its listing
+    ("Green Asia Impex IPO: Price Band ₹85–₹90, Issue Size", "2026-09-24"),                  # SME, listing date unknown
+])
+def test_audit_false_positives_from_8_oct_stay_live(title, day):
+    assert A.mismatches([post(1, title, day)], REG) == []
+
+
+def test_lookup_needs_more_than_a_shared_first_word():
+    assert L.lookup("Acme India", REG) is None and L.lookup("Inox Air Products", REG) is None
+    assert L.lookup("Anmol Industries", REG) is None and L.lookup("Bank of Baroda", REG) is None
+    assert L.lookup("INOX India", REG)["symbol"] == "INOXINDIA" and L.lookup("Bank of India", REG)["symbol"] == "BANKINDIA"
+
+
+def test_audit_still_flags_confirmed_listed_posts_from_8_oct():
+    posts = [post(892, "HDB Financial Services IPO: Valuation Analysis, Sector Peer Benchmarks", "2026-09-18"),
+             post(896, "Hexaware Technologies IPO: Valuation Analysis, Sector Peer Benchmarks", "2026-09-18"),
+             post(1011, "National Securities Depository Limited IPO: Valuation, Peer Benchmarks", "2026-09-19"),
+             post(4810, "Bajaj Housing Finance Debuts at 114% Premium: Listing Day Lessons", "2026-10-06"),
+             post(833, "Premier Energies Debuts at 120% Premium: Listing Analysis & Growth Outlook", "2026-09-18")]
+    assert [m["id"] for m in A.mismatches(posts, REG)] == [892, 896, 1011, 4810, 833]
+
+
+def test_publish_gate_still_blocks_unknown_date_listed_company_today():
+    assert not gate("Green Asia Impex IPO opens: price band", "Green Asia Impex", "IPO News & Analysis")[0]
+
+
+def test_retire_tool_dry_run_lists_targets_and_execute_sends_symbols(tmp_path, monkeypatch):
+    from tools import retire_posts as RP
+    monkeypatch.setattr(RP, "LOG", tmp_path / "retire.jsonl")
+    monkeypatch.setattr(RP.L, "load", lambda path=None: REG)
+    calls = []
+
+    def wp(path, body=None):
+        if path.startswith("wp/v2/categories"):
+            return [{"id": 7, "name": "IPO News & Analysis"}]
+        if path.startswith("wp/v2/posts/892"):
+            return {"id": 892, "status": "publish", "date": "2026-09-18T10:00:00", "categories": [7],
+                    "title": {"raw": "HDB Financial Services IPO: Valuation Analysis"}}
+        if path.startswith("wp/v2/posts/750"):
+            return {"id": 750, "status": "draft", "date": "2026-09-18T10:00:00", "categories": [7],
+                    "title": {"raw": "Some Draft Already IPO"}}
+        if path == "ipob/v1/post-retirements":
+            calls.append(body)
+            return {"items": [{"id": i["id"], "path": f"/p{i['id']}/", "to": "/stock/hdbfs/" if i["symbol"] else "/ipo/"}
+                              for i in body["items"]]}
+        raise AssertionError(path)
+    assert RP.main(["--ids", "892, 750", "--report", str(tmp_path / "r.md")], wp=wp) == 0
+    assert calls[0] == {"items": [{"id": 892, "symbol": "HDBFS"}, {"id": 750, "symbol": ""}], "dry_run": True}
+    rep = (tmp_path / "r.md").read_text()
+    assert "flags it" in rep and "/stock/hdbfs/" in rep and "/ipo/" in rep
+    RP.main(["--ids", "892", "--execute"], wp=wp)
+    assert calls[-1]["dry_run"] is False

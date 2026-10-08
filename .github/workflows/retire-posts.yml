@@ -1,0 +1,59 @@
+name: Retire posts (draft + 301)
+
+# Manual only. Owner-confirmed post IDs become DRAFTS (never deleted) and their old URLs 301 to the company's stock
+# hub, or to /ipo/ when there is none (tools/retire_posts.py, ipob-hubs 1.3.0). Already-draft posts only get the
+# redirect. Default: dry run, which lists title, register match, audit verdict and redirect for each ID.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run (report only) or execute (draft + 301)"
+        type: choice
+        options: [dry-run, execute]
+        default: dry-run
+      ids:
+        description: "Comma-separated post IDs"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  retire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install rapidfuzz python-dotenv requests >/dev/null
+      - name: Retire posts (${{ inputs.mode }})
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          MODE: ${{ inputs.mode }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          IDS=$(echo "$IDS" | tr -d ' ')
+          case "$IDS" in ''|*[!0-9,]*) echo "ids must be comma-separated numbers"; exit 1;; esac
+          FLAGS="--ids $IDS --report retire_report.md"
+          if [ "$MODE" = "execute" ]; then FLAGS="$FLAGS --execute"; fi
+          python tools/retire_posts.py $FLAGS || rc=$?
+          cat retire_report.md >> "$GITHUB_STEP_SUMMARY"
+          exit ${rc:-0}
+      - name: Commit the retire log
+        if: inputs.mode == 'execute'
+        run: |
+          git config --global user.name 'IPO Bulletin Bot'
+          git config --global user.email 'bot@ipobulletin.com'
+          git add data/retire_log.jsonl || true
+          git commit -m 'chore: retired posts log [skip ci]' || echo 'Nothing to commit'
+          git pull --rebase origin main || true
+          git push origin main || echo 'Push skipped'
