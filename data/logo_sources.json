@@ -120,6 +120,14 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Acme_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "CC BY-SA 4.0",
       "recorded": "2026-10-07"
+    },
+    "small": {
+      "name": "Small",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Svoboda_small_logo_new.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Svoboda_small_logo_new.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "recorded": "2026-10-08"
     }
   }
 }

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 4957,
+      "title": "Small-Cap Investors: Market Correction Triggers Losses & Valuation Reset",
+      "link": "https://ipobulletin.com/market-analysis/small-cap-investors-market-correction-triggers-losses-valuation-reset/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-08 04:39:01 AM IST"
+    },
+    {
       "id": 4953,
       "title": "Angel One, Groww: Why Shares Are Surging 38% Amidst Market Sell-Off",
       "link": "https://ipobulletin.com/?p=4953",
@@ -108,19 +115,11 @@
       "environment": "cloud (github-actions)",
       "time": "2026-10-07 12:26:19 PM IST",
       "status": "publish"
-    },
-    {
-      "id": 4877,
-      "title": "Premier Energies: 120% Listing Gain, 2 GW Expansion & Margin Durability",
-      "link": "https://ipobulletin.com/listing-day-reviews/premier-energies-120-listing-gain-2-gw-expansion-margin-durability/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-07 11:21:48 AM IST",
-      "status": "publish"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-08 03:52:32 AM IST",
+  "last_updated_at": "2026-10-08 04:39:01 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-08 03:52:32 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-08 04:39:01 AM IST"
 }
