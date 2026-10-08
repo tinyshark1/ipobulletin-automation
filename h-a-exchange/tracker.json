@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 4953,
+      "title": "Angel One, Groww: Why Shares Are Surging 38% Amidst Market Sell-Off",
+      "link": "https://ipobulletin.com/?p=4953",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-08 03:52:32 AM IST"
+    },
+    {
       "id": 4947,
       "title": "Jio Platforms IPO: India's Largest Listing & Grey Market Premium Signals",
       "link": "https://ipobulletin.com/ipo-news-analysis/jio-platforms-ipo-indias-largest-listing-grey-market-premium-signals/",
@@ -109,19 +116,11 @@
       "environment": "cloud (github-actions)",
       "time": "2026-10-07 11:21:48 AM IST",
       "status": "publish"
-    },
-    {
-      "id": 4872,
-      "title": "HDB Financial Services IPO: Valuation, Peers & Grey Market Signals for \u20b912,500 Cr",
-      "link": "https://ipobulletin.com/ipo-news-analysis/hdb-financial-services-ipo-valuation-peers-grey-market-signals-for-%e2%82%b912500-cr/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-07 10:23:44 AM IST",
-      "status": "publish"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-08 02:48:54 AM IST",
+  "last_updated_at": "2026-10-08 03:52:32 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-08 02:48:54 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-08 03:52:32 AM IST"
 }

@@ -1777,15 +1777,33 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": false
+  },
+  {
+   "date": "2026-10-08T03:52:30",
+   "slug": "angel-one-groww-why-shares-are-surging-38-amidst-market-sell-off",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "c74f0f5b696cce8e",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "story:neutral:4",
+   "setting": "in Kolkata",
+   "shot": "low-angle shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 5.402
+  "2026-10": 5.441
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 94
+  "2026-10": 95
  },
- "provider_seq": 100
+ "provider_seq": 101
 }
