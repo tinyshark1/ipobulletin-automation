@@ -80,7 +80,13 @@ def main(argv=None, wp: Callable = None) -> int:
         d = describe(post, reg, cats)
         rows.append(d)
         items.append({"id": pid, "symbol": d["symbol"]})
-    res = wp("ipob/v1/post-retirements", {"items": items, "dry_run": not a.execute}) if items else {"items": []}
+    try:
+        res = wp("ipob/v1/post-retirements", {"items": items, "dry_run": not a.execute}) if items else {"items": []}
+    except Exception as e:                       # ipob-hubs 1.3.0 not uploaded yet: report only
+        if a.execute:
+            raise
+        print(f"[RETIRE] redirect endpoint unavailable ({type(e).__name__}; upload ipob-hubs 1.3.0); listing posts only")
+        res = {"items": [{"id": i["id"], "skipped": "ipob-hubs 1.3.0 not active"} for i in items]}
     by_id = {r.get("id"): r for r in res.get("items", [])}
     lines = [f"## Retire posts ({'executed' if a.execute else 'dry run'})", "",
              "| Post | Status | Published | Title | Register match | Audit | Redirect |", "|---:|---|---|---|---|---|---|"]
