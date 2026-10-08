@@ -13,10 +13,10 @@
     {
       "id": "R5",
       "owner": "antigravity",
-      "status": "in_progress",
+      "status": "done",
       "ack": "claude 2026-10-08",
       "what": "Data blocks without N/A rows (T5.2); explainers as drafts (T5.3); gate tests stay green",
-      "resolution": "T5.2 was not actually enforced (post 4667 shipped N/A rows). Fixed in code by PR #48 (content/empty_rows.py drops no-data rows on every article; #4667 cleanup via empty-rows.yml). Close when #48 is merged and #4667 is cleaned."
+      "resolution": "PR #48 merged: content/empty_rows.py drops no-data rows on every article; #4667 cleaned 8 Oct (4 rows, empty-rows.yml run 37716844028). Antigravity to confirm its generators don't write N/A rows (AG-SYNC note)."
     },
     {
       "id": "SYNC-2026-09-29",
@@ -29,10 +29,34 @@
     {
       "id": "WO-2026-10-08",
       "owner": "claude",
-      "status": "in_progress",
+      "status": "done",
       "ack": "claude 2026-10-08",
       "what": "Work order 8 Oct sections A-F",
-      "resolution": "PRs #44 (A), #45 (B), #46 (C), #47 (D), #48 (E 20/22), this PR (F). Item 19 waits on the owner saying where the stock-history code lives."
+      "resolution": "PRs #44-#49 merged 8 Oct. Item 19 waits on the theme / IPO Bulletin API plugin code from the live site."
+    },
+    {
+      "id": "AG-RULES-ACK",
+      "owner": "antigravity",
+      "status": "open",
+      "ack": "",
+      "what": "Acknowledge the 8 Oct rules: PRs only, own author name, dry run first, nothing deleted (claude-notes/2026-10-08_rules-and-open-items-for-antigravity.md)",
+      "resolution": ""
+    },
+    {
+      "id": "AG-SYNC",
+      "owner": "antigravity",
+      "status": "open",
+      "ack": "",
+      "what": "Local runs: code changes via antigravity/* branches + PR; cloud_local_sync.py pushes data files only",
+      "resolution": ""
+    },
+    {
+      "id": "B2-2026-10-08",
+      "owner": "claude",
+      "status": "in_progress",
+      "ack": "claude 2026-10-08",
+      "what": "Batch 2: audit precision + draft/301 (PR #51), site review tools (PR #52), Upcoming IPOs data source, signup re-check after ipob-mail 1.9.0 upload",
+      "resolution": ""
     }
   ],
   "incident_remediation": {
