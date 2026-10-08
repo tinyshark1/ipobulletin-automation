@@ -37,6 +37,7 @@ REG = {"updated": "2026-10-08", "sources": {}, "companies": [
     co("Bank of India", "BANKINDIA", "NSE", "1997-04-30"),
     co("SRIT India Limited", "SRIT", "NSE", "2026-10-06"),
     co("Green Asia Impex Limited", "GREENASIA", "NSE", None, board="sme"),     # SME list: no listing date
+    co("Akums Drugs and Pharmaceuticals Limited", "AKUMS", "NSE", "2024-08-06"),
 ]}
 
 
@@ -263,3 +264,80 @@ def test_retire_tool_dry_run_lists_targets_and_execute_sends_symbols(tmp_path, m
     assert "flags it" in rep and "/stock/hdbfs/" in rep and "/ipo/" in rep
     RP.main(["--ids", "892", "--execute"], wp=wp)
     assert calls[-1]["dry_run"] is False
+
+
+def test_headline_subject_with_extra_words_still_matches():
+    assert L.lookup("Akums Drugs CDMO Scale", REG)["symbol"] == "AKUMS"
+    assert L.lookup("Bank Baroda Report", REG) is None          # no register company starts with "bank baroda"
+
+
+def _src(ok, fetched, rows=100):
+    return {"ok": ok, "fetched": fetched, "rows": rows}
+
+
+def test_staleness_is_per_source_and_bse_alone_is_reported_not_alerted():
+    today = _dt.date(2026, 10, 8)
+    only_bse = {"sources": {"nse_main": _src(True, "2026-10-08"), "nse_sme": _src(True, "2026-10-08"),
+                            "bse_equity": _src(False, None, 0), "bse_sme": _src(False, "2026-10-01")}}
+    st = L.staleness(only_bse, today)
+    assert not st["alert"] and "Only the BSE lists" in st["message"]
+    assert "bse_equity never downloaded" in st["message"] and "bse_sme 7 day(s) old" in st["message"]
+    nse_old = {"sources": {**only_bse["sources"], "nse_sme": _src(False, "2026-10-01")}}
+    st = L.staleness(nse_old, today)
+    assert st["alert"] and "nse_sme 7 day(s) old" in st["message"]
+    fresh = {"sources": {k: _src(True, "2026-10-08") for k in ("nse_main", "nse_sme", "bse_equity", "bse_sme")}}
+    assert L.staleness(fresh, today) == {"alert": False, "ages": {k: 0 for k in fresh["sources"]}, "message": "All sources current."}
+
+
+def test_bse_retries_then_csv_route_then_keeps_last_good_copy(tmp_path):
+    path = tmp_path / "reg.json"
+    nse = ("Symbol,NAME OF COMPANY,DATE OF LISTING\n" + "".join(f"S{i},Nse Co {i} Limited,01-JAN-2020\n" for i in range(12))).encode()
+    bse_csv = ("Security Code,Issuer Name,Security Id,Status\n"
+               + "".join(f"5{i:05d},Bse Only Co {i} Limited,BSEO{i},Active\n" for i in range(12))
+               + "543000,National Securities Depository Limited,NSDL,Active\n").encode()
+
+    def get_csv_route(url):
+        if "nseindia" in url:
+            return nse
+        if "LitsOfScripCSVDownload" in url:
+            return bse_csv
+        raise OSError("403")
+    reg = L.refresh(path, get_csv_route, _dt.date(2026, 10, 7))
+    assert reg["sources"]["bse_equity"]["ok"] and L.lookup("NSDL", reg)["exchange"] == "BSE"
+
+    def get_blocked(url):
+        if "nseindia" in url:
+            return nse
+        raise OSError("403")
+    reg2 = L.refresh(path, get_blocked, _dt.date(2026, 10, 8))
+    assert not reg2["sources"]["bse_equity"]["ok"] and reg2["sources"]["bse_equity"]["fetched"] == "2026-10-07"
+    assert L.lookup("NSDL", reg2)["exchange"] == "BSE"                    # BSE-only listing still covered
+    assert not R.check_not_already_listed("NSDL IPO: price band", "", "NSDL", "IPO News & Analysis",
+                                          today=_dt.date(2026, 10, 8), reg=reg2)[0]
+
+
+def test_bse_never_downloaded_uses_hand_saved_csv(tmp_path):
+    (tmp_path / "bse_scrips_equity.csv").write_text(
+        "Security Code,Issuer Name,Security Id,Status\n" + "".join(f"5{i:05d},Saved Co {i} Ltd,SAV{i},Active\n" for i in range(12)))
+
+    def get(url):
+        if "nseindia" in url:
+            return ("Symbol,NAME OF COMPANY,DATE OF LISTING\n" + "".join(f"S{i},Nse Co {i} Limited,01-JAN-2020\n" for i in range(12))).encode()
+        raise OSError("403")
+    reg = L.refresh(tmp_path / "reg.json", get, _dt.date(2026, 10, 8))
+    assert reg["sources"]["bse_equity"]["rows"] == 12 and reg["sources"]["bse_equity"]["fetched"] is None
+    assert L.lookup("Saved Co 3", reg)["exchange"] == "BSE"
+
+
+def test_get_retries_with_backoff(monkeypatch):
+    calls, waits = [], []
+
+    def boom(req, timeout=0):
+        calls.append(req.full_url)
+        raise OSError("403")
+    monkeypatch.setattr(L.urllib.request, "urlopen", boom)
+    with pytest.raises(OSError):
+        L._get("https://api.bseindia.com/x", sleep=waits.append)
+    assert len(calls) == 3 and waits == [2, 4]
+    h = L._headers("https://api.bseindia.com/x")
+    assert h["Referer"] == "https://www.bseindia.com/" and h["Origin"] == "https://www.bseindia.com" and "Mozilla" in h["User-Agent"]

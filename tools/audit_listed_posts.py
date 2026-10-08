@@ -173,11 +173,10 @@ def main(argv=None, get=None, draft=None) -> int:
                     help="only posts published in the last N days are drafted automatically; older ones are reported")
     args = ap.parse_args(argv)
     reg = L.load() if args.skip_refresh else L.refresh()
-    age = L.stale_days(reg)
-    print(f"[AUDIT] register: {len(reg.get('companies', []))} companies, oldest source {age} day(s) old")
-    if age is None or age > L.STALE_ALERT_DAYS:
-        notify("IPO Bulletin: listed-company register is stale",
-               f"The NSE / BSE listed-company register could not be refreshed for {age if age is not None else 'an unknown number of'} day(s).\n\n"
+    st = L.staleness(reg)
+    print(f"[AUDIT] register: {len(reg.get('companies', []))} companies; {st['message']}")
+    if st["alert"] and not args.dry_run:
+        notify("IPO Bulletin: listed-company register is stale", st["message"] + "\n\n"
                + json.dumps(reg.get("sources", {}), indent=1), "Listed-company register stale")
     posts = fetch_posts(get or _wp_get)
     found = mismatches(posts, reg)
