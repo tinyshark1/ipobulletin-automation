@@ -38,6 +38,7 @@ REG = {"updated": "2026-10-08", "sources": {}, "companies": [
     co("SRIT India Limited", "SRIT", "NSE", "2026-10-06"),
     co("Green Asia Impex Limited", "GREENASIA", "NSE", None, board="sme"),     # SME list: no listing date
     co("Akums Drugs and Pharmaceuticals Limited", "AKUMS", "NSE", "2024-08-06"),
+    co("R K Swamy Limited", "RKSWAMY", "NSE", "2024-03-12"),
 ]}
 
 
@@ -214,6 +215,7 @@ def test_market_news_with_opens_is_not_an_ipo_claim():
     ("Bank of Baroda Report: Large IPO Pipeline to Boost Corporate Capex", "2026-09-18"),    # not Bank of India
     ("SRIT India IPO Allotment: 36% Listing Gain Expected, What's Next?", "2026-10-01"),     # before its listing
     ("Green Asia Impex IPO: Price Band ₹85–₹90, Issue Size", "2026-09-24"),                  # SME, listing date unknown
+    ("R.K.Fashion IPO: Price Band, GMP Trends & Allotment Outlook", "2026-10-01"),          # not R K Swamy
 ])
 def test_audit_false_positives_from_8_oct_stay_live(title, day):
     assert A.mismatches([post(1, title, day)], REG) == []

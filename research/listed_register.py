@@ -282,7 +282,7 @@ def lookup(name: str, reg: Dict = None) -> Optional[Dict]:
     # A headline subject with extra words ("Akums Drugs CDMO Scale"): its first 3, then 2 words, as the start of a name
     words = n.split()
     for k in (3, 2):
-        if len(words) > k:
+        if len(words) > k and all(len(w) >= 3 for w in words[:k]):     # "r k fashion" is not "R K Swamy"
             sub = " ".join(words[:k])
             pref = [c for c in cands if c == sub or c.startswith(sub + " ")]
             if len(pref) == 1:
