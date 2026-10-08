@@ -67,13 +67,15 @@ def init_db():
             wp_post_id INTEGER,
             category TEXT,
             entity TEXT,
-            published_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            published_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            status TEXT DEFAULT 'publish'
         )
     """)
-    try:
-        cursor.execute("ALTER TABLE published_articles ADD COLUMN entity TEXT")
-    except sqlite3.OperationalError:
-        pass
+    for col in ("entity TEXT", "status TEXT DEFAULT 'publish'"):
+        try:
+            cursor.execute(f"ALTER TABLE published_articles ADD COLUMN {col}")
+        except sqlite3.OperationalError:
+            pass
     conn.commit()
     conn.close()
 
@@ -225,8 +227,10 @@ def is_duplicate(url: str, title: str, entity: Optional[str] = None) -> bool:
 
     return False
 
-def record_published(url: str, title: str, wp_post_id: int, category: str, entity: Optional[str] = None):
-    """Records a newly published post in the database and updates cache."""
+def record_published(url: str, title: str, wp_post_id: int, category: str, entity: Optional[str] = None,
+                     status: str = "publish"):
+    """Records a newly published post (or a draft held for review: status "draft") and updates the cache.
+    Drafts count for duplicate checks, not for the publishing pace (content/publish_pace.py)."""
     global _WP_RECENT_TITLES_CACHE
     init_db()
     conn = sqlite3.connect(DB_PATH)
@@ -234,9 +238,9 @@ def record_published(url: str, title: str, wp_post_id: int, category: str, entit
     t_hash = compute_hash(title)
     
     cursor.execute("""
-        INSERT OR IGNORE INTO published_articles (source_url, title_hash, title, wp_post_id, category, entity)
-        VALUES (?, ?, ?, ?, ?, ?)
-    """, (url, t_hash, title, wp_post_id, category, entity or ""))
+        INSERT OR IGNORE INTO published_articles (source_url, title_hash, title, wp_post_id, category, entity, status)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+    """, (url, t_hash, title, wp_post_id, category, entity or "", status))
     conn.commit()
     conn.close()
 
