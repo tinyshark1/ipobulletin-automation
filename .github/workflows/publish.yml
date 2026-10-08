@@ -14,9 +14,9 @@ on:
         required: false
         default: ''
       force:
-        description: 'Force publish (bypass cooldown)'
+        description: 'Force publish (bypass cooldown). Default false: manual runs follow the publishing rules.'
         required: false
-        default: 'true'
+        default: 'false'
   repository_dispatch:
     types: [watchdog, publish_watchdog]
 

@@ -234,6 +234,16 @@ def run():
     # Prioritize manual custom topic if dispatched via Mobile App or GitHub Action
     force_topic = os.getenv("FORCE_TOPIC", "").strip()
     if force_topic:
+        # A phone/manual topic follows the same rules as any other topic (no force).
+        ok_topic, topic_why = rules.check_not_already_listed(force_topic, "", force_topic, "")
+        if not ok_topic:
+            print(f"[SKIP MANUAL TOPIC] {topic_why}")
+            force_topic = ""
+        elif rules.same_company_hours() > 0 and rules.same_company_posts(
+                force_topic, force_topic, rules.recent_site_posts(rules.same_company_hours())):
+            print(f"[SKIP MANUAL TOPIC] '{force_topic}' already covered in last {rules.same_company_hours()}h.")
+            force_topic = ""
+    if force_topic:
         import urllib.parse
         from datetime import datetime, timezone
         print(f"\n[MANUAL DISPATCH] Injecting custom mobile-requested topic: '{force_topic}'")
