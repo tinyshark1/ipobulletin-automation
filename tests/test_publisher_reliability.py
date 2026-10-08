@@ -254,3 +254,13 @@ def test_pipeline_skips_stale_stories_before_generating_and_drafts_dont_end_the_
     assert "[SKIP STALE]" in src and src.index("[SKIP STALE]") < src.index("article_data = generate_article(item")
     draft = src.index('if post_result and post_status == "draft":')
     assert 'status="draft")' in src[draft:draft + 600] and "continue" in src[draft:draft + 600]
+
+
+def test_watchdog_never_sends_a_topic_and_pipeline_ignores_the_old_one():
+    php = (ROOT / "wp-plugin" / "ipob-publisher" / "ipob-publisher.php").read_text()
+    assert "Watchdog Auto-Recovery" not in php
+    src = (ROOT / "run_pipeline.py").read_text()
+    assert "Ignoring watchdog status text as a topic" in src
+    import re as _re
+    rx = _re.compile(r"(?i)watchdog\b|auto-?recovery\b")
+    assert rx.match("Watchdog Auto-Recovery: missed hourly slot") and not rx.match("HD Fire Protect IPO")

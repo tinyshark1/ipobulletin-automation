@@ -233,6 +233,10 @@ def run():
 
     # Prioritize manual custom topic if dispatched via Mobile App or GitHub Action
     force_topic = os.getenv("FORCE_TOPIC", "").strip()
+    # ipob-publisher <= 1.3.0's watchdog sent its status line as a "topic"; it is not news (it produced #4706).
+    if re.match(r"(?i)watchdog\b|auto-?recovery\b", force_topic):
+        print(f"[MANUAL DISPATCH] Ignoring watchdog status text as a topic: '{force_topic}'")
+        force_topic = ""
     if force_topic:
         # A phone/manual topic follows the same rules as any other topic (no force).
         ok_topic, topic_why = rules.check_not_already_listed(force_topic, "", force_topic, "")
