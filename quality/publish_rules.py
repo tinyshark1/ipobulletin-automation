@@ -139,16 +139,18 @@ LISTING_DAY_RE = re.compile(r"\b(debut\w*|listing[- ]day|listing gains?|lists? a
 def _register_match(name: str, reg: Optional[Dict] = None) -> Optional[Dict]:
     from research import listed_register as L
     hit = L.lookup(name, reg)
-    if hit:
-        return hit
     n = L.norm(name)
-    if n and any(n == L.norm(x) or (len(n) >= 5 and L.norm(x).startswith(n + " ")) for x in ALREADY_LISTED_ENTITIES):
-        return {"name": name, "symbol": "", "exchange": "NSE/BSE", "date": None, "exact_date": False}
+    known = bool(n) and any(n == L.norm(x) or (len(n) >= 5 and L.norm(x).startswith(n + " ")) for x in ALREADY_LISTED_ENTITIES)
+    if hit:
+        return {**hit, "known_listed": True} if known and not hit.get("date") else hit
+    if known:
+        return {"name": name, "symbol": "", "exchange": "NSE/BSE", "date": None, "exact_date": False, "known_listed": True}
     return None
 
 
 def check_not_already_listed(title: str, content_html: str = "", entity: str = "", category: str = "",
-                             today: Optional[_dt.date] = None, reg: Optional[Dict] = None) -> Tuple[bool, str]:
+                             today: Optional[_dt.date] = None, reg: Optional[Dict] = None,
+                             unknown_date_blocks: bool = True) -> Tuple[bool, str]:
     """(ok, reason). Blocks an IPO / DRHP / "upcoming" / "price band" / "opens" story (or anything filed under IPO
     News & Analysis) about a company the register lists more than 7 days ago, and a listing-day story outside the
     7 days after the real listing date. Used before generating and again before publishing."""
@@ -159,11 +161,13 @@ def check_not_already_listed(title: str, content_html: str = "", entity: str = "
     if not hit:
         return True, ""
     listed = _dt.date.fromisoformat(hit["date"]) if hit.get("date") else None
+    if listed is None and not unknown_date_blocks and not hit.get("known_listed"):
+        return True, ""                       # audit of an older post: can't show it was listed before the post
     when = f"on {listed:%d %b %Y}" if listed else "(listing date not in the register)"
     days = (today - listed).days if listed else None
     label = f"'{hit['name']}' is listed on {hit['exchange']} {when}"
     if LISTING_DAY_RE.search(title or ""):
-        if days is not None and 0 <= days <= LISTING_WINDOW_DAYS:
+        if days is not None and days <= LISTING_WINDOW_DAYS:   # before listing (allotment, expected gains) or within 7 days
             return True, ""
         return False, f"{label}; listing-day stories only run in the {LISTING_WINDOW_DAYS} days after listing"
     if category == "IPO News & Analysis" or IPO_CLAIM_RE.search(title or ""):

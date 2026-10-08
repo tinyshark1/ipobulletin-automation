@@ -456,7 +456,7 @@ def welcome_rows():
 
 
 vers = json.loads(req("/wp-json/ipob-test/v1/versions")[2])
-check(vers.get("mail") == "1.9.0" and vers.get("hubs") == "1.2.1", "rewrite rules flushed once per plugin version (version stored)")
+check(vers.get("mail") == "1.9.0" and vers.get("hubs") == "1.3.0", "rewrite rules flushed once per plugin version (version stored)")
 st = json.loads(req("/wp-json/ipob/v1/mail-status", auth=True)[2])
 check(st.get("instant_welcome") is True and st.get("live") is True, "instant welcome on by default")
 
@@ -587,6 +587,56 @@ s, _, b = merges({"merges": [{"keep": keep["id"], "from": [dup["id"]]}], "dry_ru
 check(json.loads(b)["groups"][0]["skipped"][0]["reason"] == "already merged", "merging again is a no-op")
 s, _, b = merges({"merges": [{"keep": dup["id"], "from": [keep["id"]]}], "dry_run": True})
 check("error" in json.loads(b)["groups"][0], "a draft cannot be the kept post")
+
+
+# ---- ipob-hubs 1.3.0: retired posts (draft + 301 to the stock hub or /ipo/, never delete) ---------------------------
+def retire(body, auth=True):
+    return req("/wp-json/ipob/v1/post-retirements", data=json.dumps(body).encode(), auth=auth, method="POST",
+               ctype="application/json")
+
+
+def status_of(pid):
+    return json.loads(req(f"/wp-json/wp/v2/posts/{pid}?context=edit", auth=True)[2])["status"]
+
+
+def first_hop(url):
+    try:
+        urllib.request.build_opener(_NoRedirect).open(url, timeout=30)
+        return 200, ""
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get("Location", "")
+
+
+stock_slug = "acmerings"                         # the stock hub created by setup_wp.sh
+old_ipo, old_listed, gone_before = (new_post("HDB Financial Services IPO: Valuation"), new_post("Bajaj Housing Finance Debuts"),
+                                    new_post("Swiggy IPO: Price Band"))
+req(f"/wp-json/wp/v2/posts/{gone_before['id']}", data=json.dumps({"status": "draft"}).encode(), auth=True, method="POST",
+    ctype="application/json")
+check(retire({"items": [{"id": old_ipo["id"]}], "dry_run": True}, auth=False)[0] == 401
+      and retire({"items": [], "dry_run": True}, auth=READER_AUTH)[0] == 403, "post-retirements needs an editor's application password")
+items = [{"id": old_ipo["id"], "symbol": stock_slug or "nosuchhub"}, {"id": old_listed["id"], "symbol": "nosuchhub"},
+         {"id": gone_before["id"]}, {"id": old_ipo["id"] + 99999}, {"id": old_listed["id"], "to": "https://evil.example/x"}]
+s, _, b = retire({"items": items, "dry_run": True})
+plan = json.loads(b)["items"]
+check(s == 200 and status_of(old_ipo["id"]) == "publish" and plan[0].get("path") and plan[0].get("to"),
+      "retirement dry run reports the change and changes nothing")
+check(plan[1].get("to") == "/ipo/" and plan[2].get("was") == "draft" and plan[2].get("to") == "/ipo/",
+      "no stock hub -> /ipo/; an already-draft post gets a redirect too")
+check(plan[3].get("skipped") == "not a post" and plan[4].get("skipped") == "invalid target path",
+      "unknown posts and off-site targets are refused")
+if stock_slug:
+    check(plan[0].get("to") == f"/stock/{stock_slug}/", "a company with a stock hub redirects to /stock/<symbol>/")
+s, _, b = retire({"items": items[:3], "dry_run": False})
+check(all(status_of(p["id"]) == "draft" for p in (old_ipo, old_listed, gone_before)), "retired posts are drafts (not deleted)")
+code, loc = first_hop(old_listed["link"])
+check(code == 301 and loc.rstrip("/").endswith("/ipo"), "old URL of a retired post 301s to /ipo/")
+code, loc = first_hop(gone_before["link"])
+check(code == 301 and loc.rstrip("/").endswith("/ipo"), "an already-draft post's old URL 301s too")
+if stock_slug:
+    code, loc = first_hop(old_ipo["link"])
+    check(code == 301 and loc.rstrip("/").endswith(f"/stock/{stock_slug}"), "old URL 301s to the stock hub")
+m = json.loads(req("/wp-json/ipob/v1/post-retirements", auth=True)[2])["retired"]
+check(len(m) >= 3 and "@" not in json.dumps(m), "retirement map readable by editors")
 
 print(f"\n{len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)

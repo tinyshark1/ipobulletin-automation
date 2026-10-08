@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -31,6 +32,7 @@ from research import listed_register as L  # noqa: E402
 
 LOG = ROOT / "data" / "listed_audit_log.jsonl"
 MAX_PER_RUN = 60
+MAX_AGE_DAYS = 3          # older mismatches are listed for the owner instead of drafted automatically
 IPO_CATEGORY_RE = re.compile(r"ipo|listing|gmp|allotment|sme", re.I)
 
 
@@ -44,6 +46,24 @@ def _wp_get(path: str):
     req = urllib.request.Request(f"{WP_URL.rstrip('/')}/wp-json/{path}", headers={**get_auth_header(), "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=40) as r:
         return json.loads(r.read().decode("utf-8"))
+
+
+def _wp_retire(items: List[Dict]) -> List[int]:
+    """Draft + 301 to the stock hub or /ipo/ (ipob-hubs 1.3.0). Falls back to a plain draft on an older plugin."""
+    from config import WP_URL
+    from publisher.wp_client import get_auth_header
+    req = urllib.request.Request(f"{WP_URL.rstrip('/')}/wp-json/ipob/v1/post-retirements", method="POST",
+                                 data=json.dumps({"items": items, "dry_run": False}).encode(),
+                                 headers={**get_auth_header(), "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            res = json.loads(r.read().decode("utf-8"))
+        return [int(i["id"]) for i in res.get("items", []) if i.get("to") and "skipped" not in i]
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        print("[AUDIT] ipob-hubs 1.3.0 not active: drafting without a redirect")
+        return [i["id"] for i in items if _wp_draft(i["id"])]
 
 
 def _wp_draft(post_id: int) -> bool:
@@ -88,21 +108,28 @@ def mismatches(posts: List[Dict], reg: Optional[Dict] = None) -> List[Dict]:
             continue
         day = _dt.date.fromisoformat(str(p.get("date", ""))[:10])
         cat = "IPO News & Analysis" if "IPO News & Analysis" in cats else (cats[0] if cats else "")
-        ok, why = rules.check_not_already_listed(title, "", "", cat, today=day, reg=reg)
+        ok, why = rules.check_not_already_listed(title, "", "", cat, today=day, reg=reg, unknown_date_blocks=False)
         if not ok:
+            from content.dedup import extract_entity_from_title
+            hit = L.lookup(extract_entity_from_title(title) or "", reg) or {}
             found.append({"id": p["id"], "title": title, "link": p.get("link", ""), "date": str(p.get("date", ""))[:10],
-                          "reason": why})
+                          "reason": why, "symbol": hit.get("symbol", "")})
     return found
 
 
-def report(found: List[Dict], drafted: List[int], dry: bool) -> str:
+def report(found: List[Dict], drafted: List[int], dry: bool, auto_ids=None) -> str:
+    auto_ids = set(auto_ids if auto_ids is not None else [f["id"] for f in found])
     verb = "would be moved" if dry else "moved"
+    n_auto = len(auto_ids) if dry else len(drafted)
     lines = [f"## Listed-company audit ({'dry run' if dry else 'executed'})", "",
-             f"{len(found)} published post(s) break the listed-company rule; {len(drafted) if not dry else len(found)} {verb} to draft (nothing deleted).", ""]
+             f"{len(found)} published post(s) break the listed-company rule; {n_auto} {verb} to draft with a 301 to the "
+             f"stock hub or /ipo/ (nothing deleted); {len(found) - len(auto_ids)} older one(s) need the owner's OK "
+             "(tools/retire_posts.py --ids …).", ""]
     if found:
-        lines += ["| Post | Published | Title | Why |", "|---:|---|---|---|"]
+        lines += ["| Post | Published | Title | Why | Action |", "|---:|---|---|---|---|"]
         for f in found:
-            lines.append(f"| #{f['id']} | {f['date']} | {f['title'][:80]} | {f['reason'][:140]} |")
+            act = ("drafted" if f["id"] in drafted else "would draft") if f["id"] in auto_ids else "owner to confirm"
+            lines.append(f"| #{f['id']} | {f['date']} | {f['title'][:80]} | {f['reason'][:140]} | {act} |")
     return "\n".join(lines) + "\n"
 
 
@@ -142,35 +169,36 @@ def main(argv=None, get=None, draft=None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--skip-refresh", action="store_true")
     ap.add_argument("--report", default="")
+    ap.add_argument("--max-age-days", type=int, default=MAX_AGE_DAYS,
+                    help="only posts published in the last N days are drafted automatically; older ones are reported")
     args = ap.parse_args(argv)
     reg = L.load() if args.skip_refresh else L.refresh()
-    age = L.stale_days(reg)
-    print(f"[AUDIT] register: {len(reg.get('companies', []))} companies, oldest source {age} day(s) old")
-    if age is None or age > L.STALE_ALERT_DAYS:
-        notify("IPO Bulletin: listed-company register is stale",
-               f"The NSE / BSE listed-company register could not be refreshed for {age if age is not None else 'an unknown number of'} day(s).\n\n"
+    st = L.staleness(reg)
+    print(f"[AUDIT] register: {len(reg.get('companies', []))} companies; {st['message']}")
+    if st["alert"] and not args.dry_run:
+        notify("IPO Bulletin: listed-company register is stale", st["message"] + "\n\n"
                + json.dumps(reg.get("sources", {}), indent=1), "Listed-company register stale")
     posts = fetch_posts(get or _wp_get)
     found = mismatches(posts, reg)
+    cutoff = _dt.datetime.now(rules.IST).date() - _dt.timedelta(days=max(0, args.max_age_days))
+    auto = [f for f in found if _dt.date.fromisoformat(f["date"]) >= cutoff][:MAX_PER_RUN]
     drafted = []
-    if not args.dry_run:
-        for f in found[:MAX_PER_RUN]:
-            try:
-                if (draft or _wp_draft)(f["id"]):
-                    drafted.append(f["id"])
-            except Exception as e:
-                print(f"[AUDIT] post {f['id']}: not moved ({type(e).__name__})")
+    if not args.dry_run and auto:
+        try:
+            drafted = (draft or _wp_retire)([{"id": f["id"], "symbol": f.get("symbol", "")} for f in auto])
+        except Exception as e:
+            print(f"[AUDIT] posts not moved ({type(e).__name__})")
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps({"at": _dt.datetime.now(rules.IST).isoformat(timespec="seconds"), "checked": len(posts),
                              "mismatches": [{"id": f["id"], "reason": f["reason"]} for f in found],
                              "drafted": drafted, "dry_run": args.dry_run}, ensure_ascii=False) + "\n")
-    text = report(found, drafted, args.dry_run)
+    text = report(found, drafted, args.dry_run, [f["id"] for f in auto])
     print(f"[AUDIT] checked {len(posts)} published post(s); {len(found)} mismatch(es); {len(drafted)} moved to draft")
     print(text)
     if args.report:
         Path(args.report).write_text(text, encoding="utf-8")
-    if found and not args.dry_run:
+    if found and not args.dry_run and (drafted or len(found) > len(auto)):
         notify(f"IPO Bulletin: {len(drafted)} post(s) moved to draft by the listed-company audit", text,
                "Listed-company audit")
     return 0

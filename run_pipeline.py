@@ -130,8 +130,8 @@ def run():
     # here too when the committed copy is missing or more than 2 days old.
     try:
         from research import listed_register as _reg
-        _age = _reg.stale_days()
-        if _age is None or _age > 2:
+        _nse = [a for s, a in _reg.source_ages().items() if s.startswith("nse")]   # BSE may be blocked: don't retry it every run
+        if not _nse or any(a is None or a > 2 for a in _nse):
             _reg.refresh()
     except Exception as e_reg:
         print(f"[REGISTER] refresh skipped ({type(e_reg).__name__}); using the last good copy")

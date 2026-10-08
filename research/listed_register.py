@@ -20,6 +20,7 @@ import datetime as _dt
 import io
 import json
 import re
+import time
 import urllib.request
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional
@@ -34,7 +35,15 @@ SOURCES = {
     "bse_sme": "https://api.bseindia.com/BseIndiaAPI/api/ListofScripData/w?Group=&Scripcode=&industry=&segment=SME&status=Active",
 }
 STALE_ALERT_DAYS = 3
-NOISE = re.compile(r"\b(limited|ltd|the|pvt|private|co|company|corporation|corp|inc|india|ipo|sme)\b")
+# Second route for BSE: the CSV behind bseindia.com "List of Scrips" (Download). Last resort: a copy saved by hand
+# from that page into data/bse_scrips_<segment>.csv (BSE blocks some cloud IPs), used until a download works.
+BSE_CSV_URLS = {
+    "bse_equity": "https://api.bseindia.com/BseIndiaAPI/api/LitsOfScripCSVDownload/w?segment=Equity&status=Active&industry=&Group=&Scripcode=",
+    "bse_sme": "https://api.bseindia.com/BseIndiaAPI/api/LitsOfScripCSVDownload/w?segment=SME&status=Active&industry=&Group=&Scripcode=",
+}
+SEGMENTS = {"main": ("nse_main", "bse_equity"), "sme": ("nse_sme", "bse_sme")}
+NOISE = re.compile(r"\b(limited|ltd|the|pvt|private|co|company|corporation|corp|inc|india|ipo|sme|of|and)\b")
+_SOFT_NOISE = re.compile(r"\b(limited|ltd|the|pvt|private|co|company|corporation|corp|inc|ipo|sme|of|and)\b")   # keeps "india"
 FUZZY_MIN = 93
 
 
@@ -55,11 +64,23 @@ def _date(s: str) -> Optional[str]:
     return None
 
 
-def _get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*", "Referer": "https://www.bseindia.com/"
-                                               if "bseindia" in url else "https://www.nseindia.com/"})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        return r.read()
+def _headers(url: str) -> Dict[str, str]:
+    """Browser-like headers; BSE's API refuses requests without its own Referer / Origin."""
+    site = "https://www.bseindia.com" if "bseindia" in url else "https://www.nseindia.com"
+    return {"User-Agent": UA, "Accept": "application/json, text/plain, text/csv, */*", "Accept-Language": "en-IN,en;q=0.9",
+            "Referer": site + "/", "Origin": site}
+
+
+def _get(url: str, tries: int = 3, sleep=time.sleep) -> bytes:
+    """GET with retries and backoff (2 s, 4 s)."""
+    for n in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=_headers(url)), timeout=40) as r:
+                return r.read()
+        except Exception:
+            if n == tries - 1:
+                raise
+            sleep(2 ** (n + 1))
 
 
 def parse_nse_csv(raw: bytes, board: str) -> List[Dict]:
@@ -73,6 +94,21 @@ def parse_nse_csv(raw: bytes, board: str) -> List[Dict]:
             continue
         out.append({"name": name, "symbol": r.get("SYMBOL", ""), "exchange": "NSE", "board": board,
                     "listed": _date(r.get("DATEOFLISTING", ""))})
+    return out
+
+
+def parse_bse(raw: bytes, board: str) -> List[Dict]:
+    """BSE list of scrips, either the API's JSON or the "List of Scrips" CSV download."""
+    text = raw.decode("utf-8-sig", "replace").lstrip()
+    if text[:1] in "[{":
+        return parse_bse_json(raw, board)
+    out = []
+    for row in csv.DictReader(io.StringIO(text)):
+        r = {re.sub(r"[^A-Z]", "", (k or "").upper()): (v or "").strip() for k, v in row.items()}
+        name = r.get("ISSUERNAME") or r.get("SECURITYNAME") or r.get("COMPANYNAME") or ""
+        if name and r.get("STATUS", "Active").lower().startswith("active"):
+            out.append({"name": name, "symbol": r.get("SECURITYID") or r.get("SCRIPID") or r.get("SECURITYCODE", ""),
+                        "exchange": "BSE", "board": board, "listed": None})
     return out
 
 
@@ -107,17 +143,31 @@ def refresh(path: Path = None, get: Callable[[str], bytes] = None, today: _dt.da
     had_bse = {k for k in first_seen if k[0] == "BSE"}
     sources, companies = dict(old.get("sources", {})), []
     for src, url in SOURCES.items():
-        try:
-            raw = get(url)
-            rows = parse_nse_csv(raw, src.split("_")[1]) if src.startswith("nse") else parse_bse_json(raw, src.split("_")[1])
-            if len(rows) < 10:
-                raise ValueError(f"only {len(rows)} rows")
+        board = "main" if src.endswith("equity") else src.split("_")[1]
+        urls = [url] + ([BSE_CSV_URLS[src]] if src in BSE_CSV_URLS else [])
+        rows, err = [], None
+        for u in urls:
+            try:
+                raw = get(u)
+                rows = parse_nse_csv(raw, board) if src.startswith("nse") else parse_bse(raw, board)
+                if len(rows) < 10:
+                    raise ValueError(f"only {len(rows)} rows")
+                break
+            except Exception as e:
+                rows, err = [], e
+        if rows:
             sources[src] = {"ok": True, "fetched": today.isoformat(), "rows": len(rows)}
-        except Exception as e:
+        else:
             rows = old_by_src.get(src, [])
             prev = sources.get(src, {})
-            sources[src] = {"ok": False, "error": type(e).__name__, "fetched": prev.get("fetched"), "rows": len(rows)}
-            print(f"[REGISTER] {src}: download failed ({type(e).__name__}); keeping {len(rows)} cached row(s)")
+            via = "cached"
+            saved = (path.parent if path else CACHE.parent) / f"bse_scrips_{src.split('_')[1]}.csv"
+            if not rows and src.startswith("bse") and saved.exists():          # never downloaded: hand-saved copy
+                rows = parse_bse(saved.read_bytes(), board)
+                via = f"saved copy {saved.name}"
+            sources[src] = {"ok": False, "error": type(err).__name__ if err else "Error", "fetched": prev.get("fetched"),
+                            "rows": len(rows)}
+            print(f"[REGISTER] {src}: download failed ({type(err).__name__ if err else 'Error'}); keeping {len(rows)} {via} row(s)")
         for r in rows:
             key = (r["exchange"], r["symbol"] or norm(r["name"]))
             fs = first_seen.get(key)
@@ -138,6 +188,33 @@ def save(reg: Dict, path: Path = None) -> None:
     lines = ",\n".join(json.dumps(c, ensure_ascii=False, separators=(",", ":")) for c in reg["companies"])
     head = json.dumps({"updated": reg["updated"], "sources": reg["sources"]}, separators=(",", ":"))[:-1]
     path.write_text(head + ',"companies":[\n' + lines + "\n]}\n", encoding="utf-8")
+
+
+def source_ages(reg: Dict = None, today: _dt.date = None) -> Dict[str, Optional[int]]:
+    """Days since each source's last good download (None = never downloaded)."""
+    reg, today = reg or load(), today or _dt.date.today()
+    return {src: ((today - _dt.date.fromisoformat(s["fetched"])).days if s.get("fetched") else None)
+            for src, s in reg.get("sources", {}).items()}
+
+
+def staleness(reg: Dict = None, today: _dt.date = None) -> Dict:
+    """{"alert": bool, "message": str, "ages": {...}}. Alert when NSE is stale, or when every source of a segment is.
+    BSE alone failing is reported, not alerted: NSE still covers the segment."""
+    ages = source_ages(reg, today)
+    old = lambda a: a is None or a > STALE_ALERT_DAYS      # noqa: E731
+    say = lambda src: f"{src} {'never downloaded' if ages.get(src) is None else str(ages[src]) + ' day(s) old'}"  # noqa: E731
+    nse_stale = [s for s in ("nse_main", "nse_sme") if old(ages.get(s))]
+    seg_stale = [seg for seg, srcs in SEGMENTS.items() if all(old(ages.get(s)) for s in srcs)]
+    bse_stale = [s for s in ("bse_equity", "bse_sme") if old(ages.get(s))]
+    if nse_stale or seg_stale:
+        parts = [say(s) for s in sorted(set(nse_stale) | {x for seg in seg_stale for x in SEGMENTS[seg]})]
+        return {"alert": True, "ages": ages, "message": "Register stale: " + "; ".join(parts) + "."}
+    if bse_stale:
+        return {"alert": False, "ages": ages,
+                "message": "Only the BSE lists are not refreshed (" + "; ".join(say(s) for s in bse_stale)
+                           + "); NSE lists are current, so the gate still works. BSE-only companies rely on the last "
+                             "good BSE copy and the hand-kept list of known listings."}
+    return {"alert": False, "ages": ages, "message": "All sources current."}
 
 
 def stale_days(reg: Dict = None, today: _dt.date = None) -> Optional[int]:
@@ -192,10 +269,24 @@ def lookup(name: str, reg: Dict = None) -> Optional[Dict]:
     cands = by_first.get(first, set())
     if not cands:
         return None
-    # "ntpc green" vs "ntpc green energy": a prefix with 2+ words, or a single word that names only one company
-    pref = [c for c in cands if c.startswith(n + " ") or n.startswith(c + " ")]
-    if pref and (len(n.split()) >= 2 or len(cands) == 1):
+    # "ntpc green" vs "ntpc green energy": the name is the start of a register name, with 2+ words, or a single word
+    # that names only one company ("Ather"). A single word left after dropping "India" is not enough
+    # ("Acme India" is not Acme Solar). A short register name is never the start of a longer, different name
+    # ("INOX India" -> "inox" does not cover Inox Air Products; "Bank of India" does not cover Bank of Baroda).
+    soft = re.sub(r"\s+", " ", _SOFT_NOISE.sub(" ", re.sub(r"[^a-z0-9 ]", " ", (name or "").lower().replace("&", " and ")))).strip()
+    single_ok = len(cands) == 1 and len(soft.split()) == 1
+    pref = [c for c in cands if c.startswith(n + " ") and (len(n.split()) >= 2 or single_ok)]
+    pref += [c for c in cands if n.startswith(c + " ") and len(c.split()) >= 2]
+    if pref:
         return by_norm[sorted(pref, key=len)[0]]
+    # A headline subject with extra words ("Akums Drugs CDMO Scale"): its first 3, then 2 words, as the start of a name
+    words = n.split()
+    for k in (3, 2):
+        if len(words) > k and all(len(w) >= 3 for w in words[:k]):     # "r k fashion" is not "R K Swamy"
+            sub = " ".join(words[:k])
+            pref = [c for c in cands if c == sub or c.startswith(sub + " ")]
+            if len(pref) == 1:
+                return by_norm[pref[0]]
     try:
         from rapidfuzz import fuzz, process
         best = process.extractOne(n, list(cands), scorer=fuzz.token_sort_ratio)
