@@ -64,13 +64,22 @@ def ist_day_start_utc(now_ist: _dt.datetime) -> str:
     return start.astimezone(_dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
 
+def _query(con, sql: str, args: tuple):
+    """Runs sql over published posts only: drafts held for review (status "draft") don't count."""
+    try:
+        where = " AND " if " WHERE " in sql else " WHERE "
+        return con.execute(sql + where + "COALESCE(status, 'publish') = 'publish'", args).fetchone()
+    except sqlite3.OperationalError:                       # older database without the status column
+        return con.execute(sql, args).fetchone()
+
+
 def posts_today(now_ist: _dt.datetime, db: Path = DB) -> int:
     """Posts published since IST midnight (all of them, cap-exempt included); -1 when unknown."""
     try:
         con = sqlite3.connect(str(db))
         try:
-            row = con.execute("SELECT COUNT(*) FROM published_articles WHERE published_at >= ?",
-                              (ist_day_start_utc(now_ist),)).fetchone()
+            row = _query(con, "SELECT COUNT(*) FROM published_articles WHERE published_at >= ?",
+                         (ist_day_start_utc(now_ist),))
         finally:
             con.close()
         return int(row[0] or 0)
@@ -83,7 +92,7 @@ def last_post_at(db: Path = DB):
     try:
         con = sqlite3.connect(str(db))
         try:
-            row = con.execute("SELECT MAX(published_at) FROM published_articles").fetchone()
+            row = _query(con, "SELECT MAX(published_at) FROM published_articles", ())
         finally:
             con.close()
         if row and row[0]:

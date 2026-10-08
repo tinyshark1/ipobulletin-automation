@@ -233,6 +233,10 @@ def run():
 
     # Prioritize manual custom topic if dispatched via Mobile App or GitHub Action
     force_topic = os.getenv("FORCE_TOPIC", "").strip()
+    # ipob-publisher <= 1.3.0's watchdog sent its status line as a "topic"; it is not news (it produced #4706).
+    if re.match(r"(?i)watchdog\b|auto-?recovery\b", force_topic):
+        print(f"[MANUAL DISPATCH] Ignoring watchdog status text as a topic: '{force_topic}'")
+        force_topic = ""
     if force_topic:
         # A phone/manual topic follows the same rules as any other topic (no force).
         ok_topic, topic_why = rules.check_not_already_listed(force_topic, "", force_topic, "")
@@ -331,6 +335,18 @@ def run():
         curr_story_num = published_count + 1
         print(f"\n--- Processing Story {curr_story_num}/{MAX_POSTS_PER_RUN} (Attempt {attempts}/{max_attempts}) ---")
         print(f"Source: {item.get('source')} | Title: {item.get('title')[:60]}...")
+
+        # Stale source story: the quality gate would hold the article as a draft, so don't spend tokens on it.
+        try:
+            from datetime import datetime as _dtm
+            from quality.prepublish_gate import check_freshness, IST as _GIST
+            stale = [i for i in check_freshness(item.get("title", ""), "", item, _dtm.now(_GIST)) if "source story" in i]
+        except Exception:
+            stale = []
+        if stale:
+            print(f"[SKIP STALE] {stale[0]}: '{(item.get('title') or '')[:60]}' not generated.")
+            rules.log_skip(item.get("title", ""), stale[0], source_url=item.get("url", ""))
+            continue
 
         # A. AI Content Generation Grounded in Verified Dossier
         dossier = item.get("verified_dossier")
@@ -547,6 +563,13 @@ def run():
             status=post_status,
         )
 
+        if post_result and post_status == "draft":
+            # Held for review: recorded (so the same story isn't regenerated) but not a published post, so it
+            # doesn't use this run's slot or the hourly pace; the loop moves on to the next candidate.
+            wp_id = post_result.get("id")
+            print(f"[DRAFT] Saved for review, not published: WP ID {wp_id}. Trying the next candidate.")
+            record_published(item.get("url", ""), title, wp_id, category, entity=entity_name, status="draft")
+            continue
         if post_result:
             wp_id = post_result.get("id")
             wp_link = post_result.get("link")

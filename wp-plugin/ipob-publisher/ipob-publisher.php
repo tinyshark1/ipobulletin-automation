@@ -3,7 +3,7 @@
  * Plugin Name:       IPO Bulletin Publisher Controller & Mobile App
  * Plugin URI:        https://ipobulletin.com
  * Description:       Live publishing control dashboard, mobile iOS web app, and autonomous fallback watchdog for IPO Bulletin. Monitors the 15-post daily schedule, governs hourly pacing (07:00–23:00 IST), auto-recovers missed or delayed GitHub Actions slots, and triggers cloud article generation on-demand.
- * Version:           1.3.0
+ * Version:           1.3.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Team IPO Bulletin
@@ -250,7 +250,7 @@ function ipob_publisher_run_watchdog() {
 
     // GitHub dropped or delayed scheduled run!
     // Trigger dispatch with force=false so publisher runs under governed pacing rules
-    $res = ipob_publisher_dispatch_github( 'Watchdog Auto-Recovery: missed hourly slot', false );
+    $res = ipob_publisher_dispatch_github( '', false );   // 1.3.1: no topic (the old status-line topic became an article)
     $status_msg = is_wp_error( $res ) 
         ? 'Watchdog Trigger Error: ' . $res->get_error_message()
         : sprintf( 'Watchdog Triggered: No post in %d mins (%d/%d posts, allowed %d). Dispatched GitHub Actions.', $gap_mins, $today_count, $cap, $max_allowed_by_hour );

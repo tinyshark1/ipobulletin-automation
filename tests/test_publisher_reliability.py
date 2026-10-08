@@ -222,3 +222,45 @@ def test_workflows_pin_ubuntu_and_publish_does_not_stack():
     assert "python -m content.publish_pace" in pub and "tools/publisher_health.py" in pub
     mon = (wf / "publish-monitor.yml").read_text()
     assert "ubuntu-24.04" in mon and "*/2" in mon and "issues: write" in mon
+
+
+def test_drafts_held_for_review_dont_use_a_slot(tmp_path):
+    """8 Oct: a draft held by the quality gate at 09:21 IST counted as the hour's post, so 09:51 skipped."""
+    db = tmp_path / "published.db"
+    con = sqlite3.connect(str(db))
+    con.execute("CREATE TABLE published_articles (id INTEGER PRIMARY KEY, published_at TIMESTAMP, status TEXT DEFAULT 'publish')")
+    con.executemany("INSERT INTO published_articles (published_at, status) VALUES (?, ?)",
+                    [(utc(at(7, 9)), "publish"), (utc(at(8, 18)), "publish"), (utc(at(9, 21)), "draft")])
+    con.commit()
+    con.close()
+    assert pace.posts_today(at(9, 51), db) == 2
+    assert pace.last_post_at(db) == at(8, 18).astimezone(_dt.timezone.utc).replace(second=0)
+    assert pace.posts_for_run(at(9, 51), db)[0] == 1
+
+
+def test_record_published_marks_drafts(tmp_path, monkeypatch):
+    from content import dedup
+    monkeypatch.setattr(dedup, "DB_PATH", tmp_path / "p.db")
+    dedup.record_published("https://x/a", "A real story", 1, "IPO News & Analysis")
+    dedup.record_published("https://x/b", "A held story", 2, "IPO News & Analysis", status="draft")
+    con = sqlite3.connect(str(tmp_path / "p.db"))
+    assert con.execute("SELECT wp_post_id, status FROM published_articles ORDER BY id").fetchall() == [(1, "publish"), (2, "draft")]
+    con.close()
+    assert pace.posts_today(_dt.datetime.now(IST), tmp_path / "p.db") == 1
+
+
+def test_pipeline_skips_stale_stories_before_generating_and_drafts_dont_end_the_run():
+    src = (ROOT / "run_pipeline.py").read_text()
+    assert "[SKIP STALE]" in src and src.index("[SKIP STALE]") < src.index("article_data = generate_article(item")
+    draft = src.index('if post_result and post_status == "draft":')
+    assert 'status="draft")' in src[draft:draft + 600] and "continue" in src[draft:draft + 600]
+
+
+def test_watchdog_never_sends_a_topic_and_pipeline_ignores_the_old_one():
+    php = (ROOT / "wp-plugin" / "ipob-publisher" / "ipob-publisher.php").read_text()
+    assert "Watchdog Auto-Recovery" not in php
+    src = (ROOT / "run_pipeline.py").read_text()
+    assert "Ignoring watchdog status text as a topic" in src
+    import re as _re
+    rx = _re.compile(r"(?i)watchdog\b|auto-?recovery\b")
+    assert rx.match("Watchdog Auto-Recovery: missed hourly slot") and not rx.match("HD Fire Protect IPO")
