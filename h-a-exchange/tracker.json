@@ -114,6 +114,15 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 01:27:15 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-09T19:21:37+05:30",
+      "outcome": "not_due",
+      "reason": "IST 19:21: last post 24 min ago (min gap 25 min)",
+      "run_id": "37939862254",
+      "run_number": "1156",
+      "event": "schedule",
+      "source": "schedule"
+    },
+    {
       "at": "2026-10-09T18:57:15+05:30",
       "outcome": "published",
       "reason": "#5109",
