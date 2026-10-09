@@ -2219,23 +2219,42 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "MADHAVAA CRAFTS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-09T10:51:51",
+   "slug": "openai-revenue-gap-signals-ai-sector-volatility-ipo-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "fbd9d5c6dfa981c9",
+   "story": "results",
+   "sector": "data_centre",
+   "scene_id": "product:ai_tech",
+   "setting": "in Jaipur",
+   "shot": "close-up detail shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "OPENAI \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 6.909
+  "2026-10": 6.976
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 119
+  "2026-10": 120
  },
- "provider_seq": 128,
+ "provider_seq": 129,
  "spend": {
-  "2026-10": 0.0108
+  "2026-10": 0.0112
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 9,
+   "vision": 10,
    "profile": 12
   }
  }

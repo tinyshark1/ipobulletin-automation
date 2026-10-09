@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5089,
+      "title": "OpenAI: Revenue Gap Signals AI Sector Volatility & IPO Outlook",
+      "link": "https://ipobulletin.com/market-analysis/openai-revenue-gap-signals-ai-sector-volatility-ipo-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-09 10:51:57 AM IST"
+    },
+    {
       "id": 5083,
       "title": "ITC: Block Deal Catalyzes 5% Rally, What's Next for Investors?",
       "link": "https://ipobulletin.com/market-analysis/itc-block-deal-catalyzes-5-rally-whats-next-for-investors/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/?p=4974",
       "environment": "cloud (github-actions)",
       "time": "2026-10-08 08:38:42 AM IST"
-    },
-    {
-      "id": 4969,
-      "title": "OpenAI: Trust Rebuilding After Hack Amidst $1.2 Trillion IPO Delay",
-      "link": "https://ipobulletin.com/?p=4969",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-08 07:43:01 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-09 09:39:54 AM IST",
+  "last_updated_at": "2026-10-09 10:51:57 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 09:39:54 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 10:51:57 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-09T16:21:57+05:30",
+      "outcome": "published",
+      "reason": "#5089",
+      "run_id": "37920029887",
+      "run_number": "1150",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 105,
+        "posts": [
+          5089
+        ]
+      }
+    },
     {
       "at": "2026-10-09T15:54:23+05:30",
       "outcome": "no_candidate",
