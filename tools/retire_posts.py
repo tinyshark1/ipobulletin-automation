@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT))
 
 from quality import publish_rules as rules  # noqa: E402
 from research import listed_register as L  # noqa: E402
+from tools.audit_listed_posts import KEEP_IDS  # noqa: E402
 
 LOG = ROOT / "data" / "retire_log.jsonl"
 
@@ -68,6 +69,10 @@ def main(argv=None, wp: Callable = None) -> int:
     a = ap.parse_args(argv)
     wp = wp or _wp
     ids = [int(x) for x in re.split(r"[,\s]+", a.ids.strip()) if x]
+    kept = [i for i in ids if i in KEEP_IDS]
+    if kept:
+        print(f"[RETIRE] {', '.join(map(str, kept))} stay live (owner keep-list); left out")
+        ids = [i for i in ids if i not in KEEP_IDS]
     reg = L.load()
     cats = {c["id"]: c.get("name", "") for c in (wp("wp/v2/categories?per_page=100&_fields=id,name") or [])}
     rows, items = [], []

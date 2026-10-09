@@ -131,6 +131,23 @@ def final_url(url: str, opener=None, hops: int = 5) -> Tuple[int, str]:
     return first or 0, cur
 
 
+def check_urls(paths: List[str], base: str, resolve: Callable = final_url) -> str:
+    """Logged-out check of site URLs (no cookies, no auth): first status, where it points, and that page's status."""
+    host = (urllib.parse.urlsplit(base).hostname or "").lower()
+    path = lambda u: urllib.parse.urlsplit(u).path              # noqa: E731
+    lines = ["## URL check (logged out)", "", "| URL | First response | Redirects to | Target status |", "|---|---|---|---|"]
+    for raw in paths:
+        url = urllib.parse.urljoin(base.rstrip("/") + "/", raw.strip().lstrip("/"))
+        if (urllib.parse.urlsplit(url).hostname or "").lower() != host:
+            lines.append(f"| {raw.strip()} | skipped: not on this site | | |")
+            continue
+        first, to = resolve(url, hops=1)
+        moved = to != url
+        target = resolve(to, hops=1)[0] if moved else ""
+        lines.append(f"| {path(url)} | {first} | {path(to) if moved else '-'} | {target} |")
+    return "\n".join(lines) + "\n"
+
+
 def menu_review(get: Callable, resolve: Callable = final_url) -> List[Dict]:
     out = []
     for m in get("wp/v2/menu-items?per_page=100&_fields=id,title,url,menus,type,object") or []:
@@ -237,16 +254,18 @@ def ipo_sources_report(names: Optional[List[str]] = None) -> str:
 
 def main(argv=None, get=None, post=None, resolve=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("what", choices=["topics", "menu", "ipo-sources"])
+    ap.add_argument("what", choices=["topics", "menu", "ipo-sources", "urls"])
     ap.add_argument("--execute", action="store_true")
     ap.add_argument("--report", default="")
-    ap.add_argument("--find", default="HD Fire Protect,EverBrands", help="ipo-sources: company names to look for")
+    ap.add_argument("--find", default="HD Fire Protect,EverBrands", help="ipo-sources: company names to look for; urls: site paths to check")
     a = ap.parse_args(argv)
     get = get or (lambda p: _wp_request(p))
     post = post or (lambda p, b: _wp_request(p, b))
     from config import WP_URL
     site_host = (urllib.parse.urlsplit(WP_URL).hostname or "").lower().replace("www.", "")
-    if a.what == "ipo-sources":
+    if a.what == "urls":
+        text = check_urls([u for u in (a.find or "").split(",") if u.strip()], WP_URL, resolve or final_url)
+    elif a.what == "ipo-sources":
         text = ipo_sources_report([n.strip() for n in (a.find or "").split(",") if n.strip()])
     elif a.what == "topics":
         rows = find_topic_posts(get, site_host)
