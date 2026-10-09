@@ -2124,24 +2124,119 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INDIAN \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-09T09:18:25",
+   "slug": "black-opal-consultants-ipo-subscribed-6871x-allotment-status-v2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "07f8bddcdccc689c",
+   "story": "allotment",
+   "sector": null,
+   "scene_id": "product:consulting",
+   "setting": "in Surat",
+   "shot": "medium shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "provides expert advice and solutions to businesses and organizations",
+   "hint_source": "profile",
+   "hint_sector": "consulting",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "BLACK OPAL CONSULTANTS \u00b7 IPO ALLOTMENT"
+  },
+  {
+   "date": "2026-10-09T09:18:48",
+   "slug": "eventions-ipo-sme-debut-awaits-listing-grey-market-signals-p-v2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "543039b893b8199b",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "product:event_management",
+   "setting": "in Jaipur",
+   "shot": "close-up detail shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a group of people setting up a stage, decorations, and audio-visual equipment for a gathering",
+   "hint_source": "profile",
+   "hint_sector": "event_management",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "EVENTIONS \u00b7 LISTING"
+  },
+  {
+   "date": "2026-10-09T09:19:10",
+   "slug": "jio-platforms-ipo-valuation-analysis-issue-size-key-investor-v2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3b17d74736362c3a",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:telecom",
+   "setting": "in Lucknow",
+   "shot": "eye-level candid shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "provides digital services and telecommunications to consumers and businesses",
+   "hint_source": "profile",
+   "hint_sector": "telecom",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "JIO PLATFORMS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-09T09:19:33",
+   "slug": "acme-universal-ipo-market-debut-anticipation-investor-readin-v2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "67b1684c4242610a",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "story:listing_day:4",
+   "setting": "in Hyderabad",
+   "shot": "low-angle shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "ACME UNIVERSAL \u00b7 LISTING"
+  },
+  {
+   "date": "2026-10-09T09:19:54",
+   "slug": "madhavaa-crafts-ipo-issue-size-business-focus-growth-strateg-v2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c9d9dc9d99919998",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:crafts_manufacturing",
+   "setting": "in Hyderabad",
+   "shot": "over-the-shoulder shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a variety of handcrafted items, possibly decorative or utilitarian, made with traditional techniques",
+   "hint_source": "profile",
+   "hint_sector": "crafts_manufacturing",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "MADHAVAA CRAFTS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 6.574
+  "2026-10": 6.909
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 114
+  "2026-10": 119
  },
- "provider_seq": 119,
+ "provider_seq": 128,
  "spend": {
-  "2026-10": 0.0044
+  "2026-10": 0.0108
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 5,
-   "profile": 4
+   "vision": 9,
+   "profile": 12
   }
  }
 }

@@ -1,9 +1,51 @@
 {
+ "acme india industries": {
+  "confidence": "medium",
+  "sector": "manufacturing",
+  "updated": "2026-10-09",
+  "what_it_does": "a factory or industrial complex producing various goods for a large domestic market"
+ },
+ "black opal consultants": {
+  "confidence": "medium",
+  "sector": "consulting",
+  "updated": "2026-10-09",
+  "what_it_does": "provides expert advice and solutions to businesses and organizations"
+ },
+ "eventions": {
+  "confidence": "high",
+  "sector": "event_management",
+  "updated": "2026-10-09",
+  "what_it_does": "a group of people setting up a stage, decorations, and audio-visual equipment for a gathering"
+ },
  "indian": {
   "confidence": "high",
   "sector": "financial_services",
   "updated": "2026-10-09",
   "what_it_does": "facilitates the buying and selling of newly issued company shares to the public"
+ },
+ "jio platforms": {
+  "confidence": "high",
+  "sector": "telecommunications",
+  "updated": "2026-10-09",
+  "what_it_does": "provides digital services and telecommunications to consumers and businesses"
+ },
+ "madhavaa crafts": {
+  "confidence": "medium",
+  "sector": "crafts_manufacturing",
+  "updated": "2026-10-09",
+  "what_it_does": "a variety of handcrafted items, possibly decorative or utilitarian, made with traditional techniques"
+ },
+ "pci infraprojects": {
+  "confidence": "medium",
+  "sector": "infrastructure",
+  "updated": "2026-10-09",
+  "what_it_does": "large-scale construction projects like roads, bridges, and buildings"
+ },
+ "robinhood": {
+  "confidence": "high",
+  "sector": "fintech",
+  "updated": "2026-10-09",
+  "what_it_does": "a digital platform for buying and selling financial assets"
  },
  "small": {
   "confidence": "high",
