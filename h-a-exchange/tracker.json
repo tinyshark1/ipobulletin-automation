@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5054,
+      "title": "S&P 500, Nasdaq Decline: Crude Surge & Chip Stocks Weigh on US Markets",
+      "link": "https://ipobulletin.com/market-analysis/sp-500-nasdaq-decline-crude-surge-chip-stocks-weigh-on-us-markets/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-09 06:57:55 AM IST"
+    },
+    {
       "id": 5049,
       "title": "Fusion CX IPO: Price Band ₹275-₹289, ₹702 Cr Issue & Valuation Outlook",
       "link": "https://ipobulletin.com/ipo-news-analysis/fusion-cx-ipo-price-band-%e2%82%b9275-%e2%82%b9289-%e2%82%b9702-cr-issue-valuation-outlook/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/aragen-life-sciences-new-hyderabad-platform-boosts-cdmo-capacity/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-08 05:51:19 AM IST"
-    },
-    {
-      "id": 4957,
-      "title": "Small-Cap Investors: Market Correction Triggers Losses & Valuation Reset",
-      "link": "https://ipobulletin.com/market-analysis/small-cap-investors-market-correction-triggers-losses-valuation-reset/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-08 04:39:01 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-09 06:28:20 AM IST",
+  "last_updated_at": "2026-10-09 06:57:55 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 06:28:20 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 06:57:55 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-09T12:27:55+05:30",
+      "outcome": "published",
+      "reason": "#5054",
+      "run_id": "37896196288",
+      "run_number": "1140",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 106,
+        "posts": [
+          5054
+        ]
+      }
+    },
     {
       "at": "2026-10-09T11:58:20+05:30",
       "outcome": "published",
