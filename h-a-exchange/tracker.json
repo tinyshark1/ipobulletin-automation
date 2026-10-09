@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5101,
+      "title": "Zetwerk IPO: Targeting $525M Issue, Price Band & Key Investor Metrics",
+      "link": "https://ipobulletin.com/ipo-news-analysis/zetwerk-ipo-targeting-525m-issue-price-band-key-investor-metrics/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-09 12:27:45 PM IST"
+    },
+    {
       "id": 5098,
       "title": "Health Insurance Co-pay: 10% Proposal Could Hike Patient Burden to 19%",
       "link": "https://ipobulletin.com/market-analysis/health-insurance-co-pay-10-proposal-could-hike-patient-burden-to-19/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/vaibhav-vyapaar-ipo-price-band-%e2%82%b950-%e2%82%b952-issue-size-investor-watchpoints/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-08 11:51:18 AM IST"
-    },
-    {
-      "id": 4984,
-      "title": "TCS: Q2 Profit Hits ₹13,884 Cr, Declares ₹12/Share Dividend",
-      "link": "https://ipobulletin.com/market-analysis/tcs-q2-profit-hits-%e2%82%b913884-cr-declares-%e2%82%b912-share-dividend/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-08 10:52:09 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-09 11:50:02 AM IST",
+  "last_updated_at": "2026-10-09 12:27:45 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 11:50:02 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 12:27:45 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-09T17:57:45+05:30",
+      "outcome": "published",
+      "reason": "#5101",
+      "run_id": "37929853614",
+      "run_number": "1153",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 2,
+        "recovery": false,
+        "candidates": 112,
+        "posts": [
+          5101
+        ]
+      }
+    },
     {
       "at": "2026-10-09T17:20:02+05:30",
       "outcome": "published",
