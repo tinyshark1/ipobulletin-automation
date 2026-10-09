@@ -360,6 +360,9 @@ def check_dates_grounded(title: str, content_html: str, category: str = "", item
     item, dossier = item or {}, dossier or {}
     sources = [item.get("title", ""), item.get("summary", ""), dossier.get("original_title", "")]
     sources += [str(s) for s in dossier.get("ground_truth_snippets") or []]
+    if item.get("source") == "IPO Bulletin Research Bureau":
+        # Evergreen explainers (no single issue) date themselves "as of" today; that is not an IPO date claim.
+        sources.append(_dt.datetime.now(IST).date().isoformat())
     missing = ungrounded(content_html, sources, feed_dates_for(entity or item.get("company", ""), title, links))
     if missing:
         return False, ("IPO date(s) not found in the source dossier or exchange feed: " + ", ".join(missing)

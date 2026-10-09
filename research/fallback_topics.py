@@ -634,6 +634,11 @@ def get_fallback_topics(count_needed: int = 1) -> List[Dict[str, Any]]:
         if any(is_entity_match(entity, s.get("company", "")) for s in selected):
             continue
 
+        # Same topic on the site within the same-company window: the 48 h rule would reject it after generation.
+        if covered_recently(entity, title):
+            print(f"[FALLBACK QUEUE] '{entity}' already covered in the last {_window_hours()} h; not offered.")
+            continue
+
         dossier = {
             "entity": entity,
             "original_title": title,
@@ -665,6 +670,44 @@ def get_fallback_topics(count_needed: int = 1) -> List[Dict[str, Any]]:
     if len(selected) < count_needed:
         print(f"[FALLBACK QUEUE] {len(selected)}/{count_needed} evergreen / fresh topic(s); empty slots are skipped.")
     return selected
+
+
+def _window_hours() -> int:
+    try:
+        from quality import publish_rules as rules
+        return rules.same_company_hours()
+    except Exception:
+        return 0
+
+
+def covered_recently(entity: str, title: str) -> bool:
+    """True when a site post on this topic falls inside the same-company window (quality/publish_rules.py)."""
+    hours = _window_hours()
+    if not entity or hours <= 0:
+        return False
+    try:
+        from quality import publish_rules as rules
+        recent = rules.recent_site_posts(hours)
+    except Exception:
+        return False
+    if rules.same_company_posts(entity, title, recent):
+        return True
+    # Topic names ("SEBI T+3 Listing Cycle") are not company names, so also match their distinctive words:
+    # every one of them in a recent title means the near-duplicate gate would block the new article.
+    words = topic_words(entity)
+    return bool(words) and any(words <= set(_tokens(p.get("title", ""))) for p in recent)
+
+
+_GENERIC = {"mechanics", "cycle", "rules", "explained", "guide", "the", "and", "of", "for"}
+
+
+def _tokens(text: str) -> List[str]:
+    import re
+    return re.findall(r"[a-z0-9+]+(?:-[a-z0-9+]+)*", (text or "").lower())
+
+
+def topic_words(entity: str) -> set:
+    return {w for w in _tokens(entity) if w not in _GENERIC}
 
 
 EVERGREEN_CATEGORIES = ("IPO Guides", "Guides", "Education", "Investor Education")

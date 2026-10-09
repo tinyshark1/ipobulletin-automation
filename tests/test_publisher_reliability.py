@@ -264,3 +264,57 @@ def test_watchdog_never_sends_a_topic_and_pipeline_ignores_the_old_one():
     import re as _re
     rx = _re.compile(r"(?i)watchdog\b|auto-?recovery\b")
     assert rx.match("Watchdog Auto-Recovery: missed hourly slot") and not rx.match("HD Fire Protect IPO")
+
+
+# ---- 9 Oct stall: stale first story, evergreen topics retried, today's date held as an IPO date ----------------
+def test_stale_stories_are_dropped_while_the_queue_is_built():
+    """A stale first story must not fill the run's only slot (the 9 Oct 07:09-09:xx IST stall)."""
+    src = (ROOT / "run_pipeline.py").read_text()
+    loop = src[src.index("for item in all_items:"):src.index("print(f\"[VERIFIED]")]
+    assert "stale_reason(item)" in loop and loop.index("stale_reason(item)") < loop.index("verify_and_ground_topic")
+
+
+def test_stale_reason(monkeypatch):
+    import run_pipeline as rp
+    old = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=43)).isoformat()
+    new = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=2)).isoformat()
+    assert "43 hours old" in rp.stale_reason({"title": "SEBI pauses Inox Clean Energy IPO", "published_at": old})
+    assert rp.stale_reason({"title": "HD Fire Protect IPO opens", "published_at": new}) == ""
+
+
+def test_cap_exempt_slot_never_writes_a_fallback_topic():
+    import run_pipeline as rp
+    item = {"source": "IPO Bulletin Research Bureau", "title": "SEBI T+3 IPO Listing Cycle Explained: Allotment Timelines",
+            "url": "https://ipobulletin.com/research-desk/sebi-t+3-listing-cycle-20261009"}
+    assert rp.is_fallback_item(item) and not rp.is_fallback_item({"source": "Livemint", "url": "https://x.example/a"})
+    src = (ROOT / "run_pipeline.py").read_text()
+    assert 'pace_mode == "cap-exempt" and (is_fallback_item(item)' in src
+
+
+def test_fallback_skips_topics_covered_in_the_window(monkeypatch):
+    from research import fallback_topics as fb
+    from quality import publish_rules as rules
+    monkeypatch.setattr(rules, "same_company_hours", lambda: 48)
+    monkeypatch.setattr(rules, "recent_site_posts", lambda hours, get=None: [
+        {"id": 5001, "title": "SEBI T+3: Faster Allotment & Listing Boosts Investor Liquidity"},
+        {"id": 4996, "title": "Grey Market Premium: Navigating Informal IPO Market Risks"},
+        {"id": 4900, "title": "Anchor Investor Lock-In Expiry: What Changes for Post-IPO Shares"},
+    ])
+    assert fb.covered_recently("SEBI T+3 Listing Cycle", "SEBI T+3 IPO Listing Cycle Explained")
+    assert fb.covered_recently("Grey Market Premium Mechanics", "How Grey Market Premium (GMP) Works")
+    assert fb.covered_recently("Anchor Investor Lock-In", "Anchor Investor Lock-In Rules: 30-Day vs 90-Day")
+    assert not fb.covered_recently("SME IPO Migration Rules", "SME to Mainboard Migration Explained")
+    monkeypatch.setattr(fb, "is_duplicate", lambda *a, **k: False)
+    assert fb.get_fallback_topics(3) == []
+
+
+def test_evergreen_explainer_may_state_todays_date():
+    from quality import publish_rules as rules
+    today = _dt.datetime.now(rules.IST).date()
+    html = f"<p>As of {today.day} {today.strftime('%b')}, SEBI's T+3 rule means listing happens three days after closing.</p>"
+    title = "SEBI T+3 IPO Listing Cycle Explained"
+    ok, why = rules.check_dates_grounded(title, html, "IPO Guides", item={"source": "IPO Bulletin Research Bureau"})
+    assert ok, why
+    ok, why = rules.check_dates_grounded("HD Fire Protect IPO opens", html.replace("SEBI's T+3 rule means", "HD Fire Protect IPO"),
+                                         "IPO News & Analysis", item={"source": "Livemint"}, links={})
+    assert not ok and "not found" in why
