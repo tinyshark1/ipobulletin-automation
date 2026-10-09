@@ -26,11 +26,16 @@ What this engine does differently
    DigitalSourceType = trainedAlgorithmicMedia metadata (Google Images reads
    it; India's IT Amendment Rules 2026 ask for labelling of synthetic images),
    plus the IPO BULLETIN brand pill / tile and brand rights metadata (media/branding.py).
-5. Makes the company's product / industry the main subject when media/product_hint.py finds a
-   generic, name-free visual for it with confidence (headline / company name, or strong body evidence).
-   Otherwise (relevance gate) a company story gets a neutral finance / IPO scene ("story:neutral:*",
-   exchange board, offer documents), never a guessed product. The same product scene type is not used
-   for two consecutive posts unless both are clearly about that industry.
+5. Owner rule (9 Oct 2026): the thumbnail shows what the company makes or does (the hero) AND tells the
+   story (a small cue: exchange board / bell for IPO and listing, a chart for results, a phone ticker for GMP,
+   mood and colour for rises and falls). The hero comes from media/product_hint.py when the headline names the
+   industry, else from the company profile (media/company_profile.py: one cheap Gemini call over the article,
+   cached per company, trusted from "medium" confidence). A Gemini vision call then scores the image against
+   the hero and the cue; below the threshold it is regenerated (max 2), then the curated product scene for the
+   sector is used. A company story without any evidence gets its story scene, never the neutral IPO scene
+   ("story:neutral:*" stays for market-wide / regulation stories only).
+5b. A composited (PIL, not AI) bottom-left label names the company and the story ("BLUE ORIGIN · IPO",
+   "TCS · Q2 RESULTS"; market stories get a topic label, "NIFTY · MARKET OUTLOOK") in house fonts and colours.
 6. Adds the company's official logo, unmodified, as a small top-left inset for identification, only from
    a verified source with a known licence: data/logo_sources.json, else the licence-checked Wikimedia
    Commons lookup (every distinctive word of the name must be in the file name), which records it
@@ -224,16 +229,55 @@ SECTOR_SCENES: Dict[str, List[str]] = {
     "jewellery": ["gold jewellery displayed under warm light in a showroom, no brand names"],
     "consumer_durables": ["a living room with modern unbranded appliances and a family seen from behind"],
     "exchanges": ["a modern stock exchange control room with many screens showing abstract charts"],
+    # 9 Oct 2026 (owner rule: show what the company does): sectors the old map lacked
+    "space_aerospace": ["a reusable rocket lifting off from a coastal launch pad at dawn, bright exhaust plume",
+                        "a rocket standing on a launch pad under floodlights at night, service tower beside it"],
+    "semiconductor": ["a silicon wafer under clean-room lights with technicians in white suits",
+                      "a macro view of a microchip on a circuit board with glowing traces"],
+    "data_centre": ["long rows of server racks with blue status lights in a cool data centre aisle"],
+    "quick_commerce": ["a delivery rider on a scooter leaving a brightly lit dark store with grocery bags",
+                       "packed grocery shelves in a small dark store with pickers filling delivery bags"],
+    "fintech_payments": ["a hand scanning a QR code with a phone to pay at a busy street food stall",
+                         "a phone showing an abstract payment confirmation screen over a shop counter"],
+    "crypto_prediction": ["an abstract glowing network of digital coin symbols and price nodes on a dark trading screen"],
+    "gaming": ["a gamer's desk with a glowing controller and a large screen showing an abstract game world"],
+    "battery": ["rows of lithium battery cells moving on an automated assembly line",
+                "an electric vehicle battery pack being assembled by robotic arms"],
+    "drones": ["a quadcopter drone hovering over green farmland at sunrise"],
+    "ports_shipping": ["a large container ship leaving port at dusk with cranes behind it"],
+    "it_services": ["a bright open-plan IT services office with engineers at screens, faces not visible"],
+}
+
+# Profile sectors (free text from media/company_profile.py) -> scene sectors above
+SECTOR_ALIASES = {
+    "space": "space_aerospace", "aerospace": "space_aerospace", "space_aerospace": "space_aerospace",
+    "rockets": "space_aerospace", "semiconductors": "semiconductor", "chips": "semiconductor",
+    "data_centres": "data_centre", "data_centers": "data_centre", "ai": "data_centre", "ai_data_centres": "data_centre",
+    "quick_commerce": "quick_commerce", "fintech": "fintech_payments", "payments": "fintech_payments",
+    "crypto": "crypto_prediction", "prediction_markets": "crypto_prediction", "gaming": "gaming",
+    "ev_batteries": "battery", "batteries": "battery", "drones": "drones", "shipping": "ports_shipping",
+    "it": "it_software", "it_services": "it_services", "software": "it_software", "jewellery": "jewellery",
 }
 
 SECTOR_KEYWORDS: Dict[str, List[str]] = {
+    # specific first (dict order is the match order)
+    "space_aerospace": ["space sector", "space company", "spacecraft", "rocket", "launch vehicle", "satellite", "aerospace"],
+    "drones": ["drone", "uav"],
+    "semiconductor": ["semiconductor", "chipmaker", "chip maker", "wafer"],
+    "data_centre": ["data centre", "data center", "hyperscale"],
+    "quick_commerce": ["quick commerce", "quick-commerce", "dark store", "10-minute delivery"],
+    "crypto_prediction": ["crypto", "bitcoin", "prediction market", "event contract"],
+    "fintech_payments": ["fintech", "payments", "upi"],
+    "gaming": ["gaming", "esports", "video game"],
+    "battery": ["battery", "lithium", "cell manufacturing"],
+    "ports_shipping": ["shipping", "container ship", "port operator"],
     "pharma": ["pharma", "drug", "api ", "formulation", "biotech"],
     "healthcare": ["hospital", "health", "diagnostic", "clinic", "medical"],
     "banking": ["bank", "lender"],
     "nbfc": ["nbfc", "finance ltd", "financial services", "microfinance", "housing finance", "credit"],
     "insurance": ["insurance", "insurer"],
     "it_software": ["software", " it ", "technology", "tech ", "saas", "digital", "infotech", "ai "],
-    "ev": ["ev ", "electric vehicle", "battery", "charging"],
+    "ev": ["ev ", "electric vehicle", "charging"],
     "automotive": ["auto", "motor", "vehicle", "tyre", "two-wheeler", "tractor"],
     "renewable": ["solar", "renewable", "wind", "green energy"],
     "power_steel": ["steel", "power", "transmission", "metal", "alloy", "aluminium"],
@@ -249,7 +293,7 @@ SECTOR_KEYWORDS: Dict[str, List[str]] = {
     "food": ["food", "snack", "beverage", "restaurant", "qsr"],
     "hospitality": ["hotel", "hospitality", "travel", "tourism"],
     "aviation": ["airline", "aviation", "airport"],
-    "defence": ["defence", "defense", "aerospace", "drone"],
+    "defence": ["defence", "defense"],
     "education": ["education", "edtech", "school", "learning"],
     "media": ["media", "entertainment", "film", "studio", "broadcast"],
     "jewellery": ["jewel", "gold", "diamond"],
@@ -393,18 +437,22 @@ def _today_count(h: Dict) -> int:
 # Prompt building
 # --------------------------------------------------------------------------------------
 # With a product hint the product/industry is the subject; the story event is only small background context.
+# The story cue (owner rule): small, secondary to the product / service hero.
 STORY_CONTEXT = {
     "merger": "a folder of signed agreement papers on a table in the foreground, small and out of focus",
-    "ipo_open": "a blank stock-market display far in the background, out of focus",
-    "listing_day": "a blank trading screen glowing far in the background, out of focus",
-    "results": "a blank printed financial report at the edge of the frame, out of focus",
-    "gmp": "a phone with a blank investing app at the edge of the frame, out of focus",
-    "subscription": "a phone with a blank investing app at the edge of the frame, out of focus",
-    "allotment": "a phone with a blank investing app at the edge of the frame, out of focus",
-    "sme": "a blank stock-market display far in the background, out of focus",
+    "ipo_open": "a subtle stock-exchange board with abstract glowing figures or a small ceremonial bell in the background",
+    "listing_day": "a subtle stock-exchange board with abstract green figures or a small ceremonial bell in the background",
+    "results": "a small abstract rising bar chart on a screen or printed report at the edge of the frame",
+    "gmp": "a phone at the edge of the frame showing an abstract price ticker",
+    "subscription": "a phone at the edge of the frame showing an abstract progress bar filling up",
+    "allotment": "a phone at the edge of the frame showing an abstract result screen",
+    "sme": "a subtle stock-exchange board with abstract glowing figures in the background",
     "stock_move": "a blank price-chart screen far in the background, out of focus",
     "regulation": "a stack of blank official documents at the edge of the frame, out of focus",
 }
+# Rise / fall stories tell the story with mood and colour.
+SENTIMENT_LOOK = {"POSITIVE": "warm, upbeat golden light", "NEGATIVE": "cool, muted blue-grey light under an overcast sky",
+                  "NEUTRAL": ""}
 STORY_TOPIC = {
     "merger": "merger", "ipo_open": "IPO", "listing_day": "stock market listing", "results": "quarterly results",
     "gmp": "IPO grey market premium", "subscription": "IPO subscription", "allotment": "IPO allotment",
@@ -540,10 +588,12 @@ def build_scene_prompt(title: str, category: str = "", slug: str = "", attempt: 
     season = f" {combo['season']}" if combo["season"] else ""
     subject = ""
     if product_hint:
-        subject = (" The product or industry is the clear main subject, large in frame and instantly recognisable,"
-                   " generic and unbranded.")
+        subject = (" The company's product or service is the hero: the clear main subject, large in frame and"
+                   " instantly recognisable, generic and unbranded.")
         if STORY_CONTEXT.get(story):
-            subject += f" Secondary context only: {STORY_CONTEXT[story]}."
+            subject += f" Secondary context only: {STORY_CONTEXT[story]} (the story cue, kept small)."
+        if SENTIMENT_LOOK.get(sentiment):
+            subject += f" Overall mood: {SENTIMENT_LOOK[sentiment]}."
     prompt = (
         f"{combo['style'].capitalize()} for an Indian business news website. "
         f"Scene: {scene}{place}{season}.{subject} "
@@ -804,7 +854,7 @@ def embed_xmp(jpeg: bytes, description: str, ai_generated: bool = True) -> bytes
 
 
 def finish_image_with_layout(raw: bytes, label: str, description: str,
-                             logo_bytes: Optional[bytes] = None) -> Tuple[bytes, str, Dict]:
+                             logo_bytes: Optional[bytes] = None, story_tag: str = "") -> Tuple[bytes, str, Dict]:
     """Fit to 16:9, optional official logo inset (top-left), AI label, brand pill/tile, XMP."""
     from media.branding import add_logo_inset, apply_branding
     img = Image.open(io.BytesIO(raw))
@@ -813,15 +863,16 @@ def finish_image_with_layout(raw: bytes, label: str, description: str,
     logo_box = None
     if logo_bytes:
         img, logo_box = add_logo_inset(img, logo_bytes)
-    img, layout = apply_branding(img, ai_label=label, logo_boxes=[logo_box] if logo_box else [])
+    img, layout = apply_branding(img, ai_label=label, logo_boxes=[logo_box] if logo_box else [], story_tag=story_tag)
     layout["logo"] = logo_box
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=86, optimize=True, progressive=True)
     return embed_xmp(buf.getvalue(), description), h, layout
 
 
-def finish_image(raw: bytes, label: str, description: str, logo_bytes: Optional[bytes] = None) -> Tuple[bytes, str]:
-    jpeg, h, _ = finish_image_with_layout(raw, label, description, logo_bytes)
+def finish_image(raw: bytes, label: str, description: str, logo_bytes: Optional[bytes] = None,
+                 story_tag: str = "") -> Tuple[bytes, str]:
+    jpeg, h, _ = finish_image_with_layout(raw, label, description, logo_bytes, story_tag)
     return jpeg, h
 
 
@@ -860,7 +911,8 @@ def company_logo(company_name: str, lookup=None):
 
 def generate_scene_image(title: str, category: str = "", slug: str = "", sector_hint: str = "",
                          out_dir: Optional[Path] = None, generator=None, company_name: str = "",
-                         article_text: str = "", hint_llm_caller=None, logo_lookup=None) -> Optional[Dict]:
+                         article_text: str = "", hint_llm_caller=None, logo_lookup=None,
+                         profile_caller=None, vision_caller=None) -> Optional[Dict]:
     """
     Returns {"path", "alt", "caption", "prompt", "model", "combo", "logo", "product_hint"} or None.
     `article_text` + `company_name` feed media/product_hint.py (keyword map, then one budget-guarded
@@ -901,26 +953,54 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
         from media.product_hint import get_product_hint, is_company
         company_story = is_company(company_name)
         if company_story:
-            hint = get_product_hint(title, article_text, company_name, llm_caller=hint_llm_caller)
+            hint = get_product_hint(title, article_text, company_name,
+                                    llm_caller=hint_llm_caller or (lambda prompt: (None, 0, 0)))
     except Exception as e:
         print(f"[SCENE] product hint skipped: {type(e).__name__}")
-    # Scene-type de-dup: the same product scene type twice in a row only when both posts are clearly
-    # about that industry (headline / company-name match), never for unrelated posts.
+    # Owner rule (9 Oct): show what the company does. Unless the headline names the industry ("high"), the company
+    # profile (one cheap Gemini call over the article, cached per company) decides: the article is strong evidence.
+    if company_story and hint.get("confidence") != "high":
+        try:
+            from media import company_profile
+            prof = company_profile.profile(company_name, title, article_text, caller=profile_caller,
+                                           spend=lambda what, usd: _add_cost(history, usd, what))
+            if prof.get("what_it_does") and prof.get("confidence") in company_profile.TRUSTED:
+                hint = {"phrase": prof["what_it_does"], "source": "profile",
+                        "sector": scene_sector(prof.get("sector"), prof["what_it_does"]),
+                        "confidence": prof["confidence"]}
+        except Exception as e:
+            print(f"[SCENE] company profile skipped: {type(e).__name__}")
+    # Scene-type de-dup: the same product scene type twice in a row only when both posts are clearly about that
+    # industry; a body-only keyword match then uses the story scene instead.
     last = (history.get("items") or [{}])[-1]
-    if hint["phrase"] and hint.get("confidence") != "high" and hint["sector"] and hint["sector"] == last.get("hint_sector"):
-        print(f"[SCENE] {hint['sector']} scene was used for the previous post and this match is not certain; neutral scene")
+    if (hint["phrase"] and hint.get("source") == "keyword" and hint.get("confidence") != "high"
+            and hint["sector"] and hint["sector"] == last.get("hint_sector")):
+        print(f"[SCENE] {hint['sector']} scene was used for the previous post and this match is not certain; story scene")
         hint = {"phrase": None, "source": "none", "sector": None, "confidence": "none"}
-    neutral = company_story and not hint["phrase"]
     if hint["phrase"]:
-        print(f"[SCENE] product hint ({hint['source']}, {hint.get('confidence')}): {hint['phrase']}")
-    elif neutral:
-        print("[SCENE] no confident product / industry match: neutral finance / IPO scene")
+        print(f"[SCENE] product / service hero ({hint['source']}, {hint.get('confidence')}): {hint['phrase']}")
+    elif company_story:
+        print("[SCENE] no confident product / service: story scene with the company label")
+    story = classify_story(title, category)
+    tag = story_tag(company_name if company_story else "", title, story, detect_sentiment(title))
 
     history["provider_seq"] = int(history.get("provider_seq", 0)) + 1   # flips the alternation per post
     provider_idx = 0
-    for attempt in range(2):
+    best = None                 # (score, raw, model, prompt, combo) of the best image that failed the vision check
+    attempts = 1 + (MAX_VISION_REGENS if hint["phrase"] else 0)
+    for attempt in range(attempts + 1):
+        curated = attempt == attempts            # last resort: the curated product scene for the sector
+        phrase = hint["phrase"]
+        if curated:
+            if not (hint["phrase"] and best):
+                break
+            pool = SECTOR_SCENES.get(hint.get("sector") or "", [])
+            if not pool:
+                break
+            phrase = pool[int(hashlib.sha256(slug.encode()).hexdigest(), 16) % len(pool)]
+            print(f"[SCENE] vision check failed {attempts}x: curated {hint['sector']} scene")
         prompt, combo = build_scene_prompt(title, category, slug, attempt, history, sector_hint,
-                                           product_hint=hint["phrase"], neutral=neutral, hint_sector=hint["sector"])
+                                           product_hint=phrase, neutral=False, hint_sector=hint["sector"])
         raw, model = None, ""
         while provider_idx < len(plan):
             prov = plan[provider_idx]
@@ -933,38 +1013,152 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
             print(f"[SCENE] {prov} failed: {model}")
             provider_idx += 1
         if not raw:
-            _save_history(history)
-            return None
+            break
         if not str(model).startswith("pollinations"):
             _add_spend(history, model)   # count every paid Gemini image, including rejected retries
         _save_history(history)
-        desc = describe_image(combo, hint["sector"])
-        try:
-            jpeg, h = finish_image(raw, label, desc, logo_bytes=logo_bytes)
-        except Exception as e:
-            print(f"[SCENE] could not process image: {e}")
-            return None
-        closest = min((hamming(h, r) for r in recent_hashes), default=64)
-        if closest <= DHASH_MIN_DISTANCE and attempt == 0:
-            print(f"[SCENE] image too similar to a recent one (distance {closest}), retrying with a new scene")
+        if hint["phrase"] and not curated:
+            verdict = vision_check(raw, phrase, STORY_CONTEXT.get(story, ""), caller=vision_caller,
+                                   spend=lambda usd: _add_cost(history, usd, "vision"))
+            if verdict and not verdict["ok"]:
+                print(f"[SCENE] vision check: hero {verdict['subject']}/10, cue {verdict['cue']}/10 - regenerating")
+                if not best or verdict["subject"] > best[0]:
+                    best = (verdict["subject"], raw, model, prompt, combo)
+                continue
+        result = _finish_scene(raw, model, prompt, combo, hint, tag, label, logo_bytes, logo_entry, out_dir, slug,
+                               history, recent_hashes, retry_ok=attempt == 0)
+        if result == "retry":
             continue
-        path = out_dir / f"{slug[:70]}-scene.jpg"
-        path.write_bytes(jpeg)
-        history.setdefault("items", []).append({
-            "date": _dt.datetime.now().isoformat(timespec="seconds"), "slug": slug, "model": model,
-            "dhash": h, **{k: combo[k] for k in ("story", "sector", "scene_id", "setting", "shot", "light", "style")},
-            "product_hint": hint["phrase"], "hint_source": hint["source"], "hint_sector": hint["sector"],
-            "hint_confidence": hint.get("confidence"), "logo": bool(logo_entry),
-        })
-        _save_history(history)
-        caption = CAPTION
-        if logo_entry:
-            caption += f" · Logo: {logo_entry.get('name')} ({logo_entry.get('license')})"
-        return {"path": str(path), "alt": desc, "caption": caption,
-                "prompt": prompt, "model": model, "combo": combo, "product_hint": hint,
-                "logo": ({"company": logo_entry.get("name"), "source_url": logo_entry.get("source_url"),
-                          "license": logo_entry.get("license")} if logo_entry else None)}
+        return result
+    if best:                                      # nothing passed: keep the closest product image
+        _, raw, model, prompt, combo = best
+        return _finish_scene(raw, model, prompt, combo, hint, tag, label, logo_bytes, logo_entry, out_dir, slug,
+                             history, recent_hashes, retry_ok=False)
+    _save_history(history)
     return None
+
+
+MAX_VISION_REGENS = 2
+VISION_MODEL = "gemini-2.5-flash"
+VISION_EST_COST = 0.0004
+VISION_MIN_SUBJECT = 6
+VISION_MIN_CUE = 4
+
+
+def _add_cost(h: Dict, usd: float, what: str) -> None:
+    """Extra text / vision calls count against SCENE_MONTHLY_BUDGET_USD too (logged)."""
+    sp = h.setdefault("spend", {})
+    k = _month_key()
+    sp[k] = round(float(sp.get(k, 0.0)) + float(usd), 5)
+    extra = h.setdefault("extra_calls", {}).setdefault(k, {})
+    extra[what] = int(extra.get(what, 0)) + 1
+    print(f"[SCENE] {what} call ~${usd:.4f}; image budget used this month ${month_spend(h):.2f}")
+
+
+def scene_sector(profile_sector: Optional[str], phrase: str = "") -> Optional[str]:
+    """Scene sector for a profile: alias of its free-text sector, else the keyword map over the phrase."""
+    s = (profile_sector or "").lower()
+    if s in SECTOR_SCENES:
+        return s
+    if s in SECTOR_ALIASES:
+        return SECTOR_ALIASES[s]
+    for part in s.split("_"):
+        if part in SECTOR_ALIASES:
+            return SECTOR_ALIASES[part]
+    try:
+        from media.product_hint import _match_patterns
+        found = sorted(_match_patterns(phrase), key=lambda m: m[1])
+        return found[0][2] if found else (s or None)
+    except Exception:
+        return s or None
+
+
+def vision_check(jpeg: bytes, what: str, cue: str = "", caller=None, spend=None) -> Optional[Dict]:
+    """{"ok", "subject", "cue"} from one Gemini vision call, or None when no score is available (no key, error)."""
+    if os.getenv("SCENE_VISION_CHECK", "on").lower() in ("off", "0", "false", "no"):
+        return None
+    prompt = ("Rate this photo from 0 to 10 on two questions. subject: does it clearly show " + what + "? "
+              + ("cue: does it also show " + cue + "? " if cue else "")
+              + 'Reply with JSON only: {"subject": n, "cue": n}')
+    try:
+        if caller is None:
+            from media.product_hint import _gemini_text_client
+            text, _, _ = _gemini_text_client(prompt, VISION_MODEL, 30, json_mode=True, image=jpeg)
+        else:
+            text = caller(prompt, jpeg)
+    except Exception as e:
+        print(f"[SCENE] vision check unavailable ({type(e).__name__})")
+        return None
+    if spend and text is not None:
+        spend(VISION_EST_COST)
+    m = re.search(r"\{.*\}", text or "", re.S)
+    try:
+        d = json.loads(m.group(0)) if m else None
+        sub, cu = float(d["subject"]), float(d.get("cue", 10 if not cue else 0))
+    except (TypeError, ValueError, KeyError):
+        return None
+    return {"ok": sub >= VISION_MIN_SUBJECT and (not cue or cu >= VISION_MIN_CUE), "subject": sub, "cue": cu}
+
+
+def display_name(company: str) -> str:
+    n = logo_company_name(company)
+    n = re.sub(r"(?i)\b(limited|ltd|pvt|private)\.?$", "", n).strip(" .,&-")
+    return re.sub(r"\s+", " ", n)[:30].strip()
+
+
+STORY_TAG = {"ipo_open": "IPO", "listing_day": "LISTING", "gmp": "GMP", "subscription": "IPO SUBSCRIPTION",
+             "allotment": "IPO ALLOTMENT", "merger": "MERGER", "sme": "SME IPO", "regulation": "REGULATION",
+             "market_wrap": "MARKET OUTLOOK"}
+MARKET_TOPICS = [("nifty", "NIFTY"), ("sensex", "SENSEX"), ("bank nifty", "BANK NIFTY"), ("rupee", "RUPEE"),
+                 ("gold", "GOLD"), ("crude", "CRUDE OIL"), ("sebi", "SEBI"), ("rbi", "RBI")]
+
+
+def story_tag(company: str, title: str, story: str, sentiment: str) -> str:
+    """Composited label text: 'BLUE ORIGIN · IPO', 'TCS · Q2 RESULTS', 'NIFTY · MARKET OUTLOOK'."""
+    if story == "results":
+        q = re.search(r"\b(q[1-4])\b", title, re.I)
+        tag = f"{q.group(1).upper()} RESULTS" if q else "RESULTS"
+    elif story == "stock_move":
+        tag = {"POSITIVE": "SHARES UP", "NEGATIVE": "SHARES DOWN"}.get(sentiment, "SHARES")
+    else:
+        tag = STORY_TAG.get(story, "NEWS")
+    name = display_name(company).upper() if company else ""
+    if not name:
+        low = title.lower()
+        name = next((t for k, t in sorted(MARKET_TOPICS, key=lambda kv: -len(kv[0])) if k in low), "MARKETS")
+        if story not in ("market_wrap", "regulation"):
+            tag = "MARKET OUTLOOK" if story in ("stock_move", "ipo_open") else tag
+    return f"{name} · {tag}"
+
+
+def _finish_scene(raw, model, prompt, combo, hint, tag, label, logo_bytes, logo_entry, out_dir, slug, history,
+                  recent_hashes, retry_ok):
+    desc = describe_image(combo, hint["sector"])
+    try:
+        jpeg, h = finish_image(raw, label, desc, logo_bytes=logo_bytes, story_tag=tag)
+    except Exception as e:
+        print(f"[SCENE] could not process image: {e}")
+        return None
+    closest = min((hamming(h, r) for r in recent_hashes), default=64)
+    if closest <= DHASH_MIN_DISTANCE and retry_ok:
+        print(f"[SCENE] image too similar to a recent one (distance {closest}), retrying with a new scene")
+        return "retry"
+    path = out_dir / f"{slug[:70]}-scene.jpg"
+    path.write_bytes(jpeg)
+    history.setdefault("items", []).append({
+        "date": _dt.datetime.now().isoformat(timespec="seconds"), "slug": slug, "model": model,
+        "dhash": h, **{k: combo[k] for k in ("story", "sector", "scene_id", "setting", "shot", "light", "style")},
+        "product_hint": combo.get("product_hint"), "hint_source": hint["source"], "hint_sector": hint["sector"],
+        "hint_confidence": hint.get("confidence"), "logo": bool(logo_entry), "story_tag": tag,
+    })
+    _save_history(history)
+    caption = CAPTION
+    if logo_entry:
+        caption += f" · Logo: {logo_entry.get('name')} ({logo_entry.get('license')})"
+    return {"path": str(path), "alt": desc, "caption": caption, "story_tag": tag,
+            "prompt": prompt, "model": model, "combo": combo, "product_hint": hint,
+            "logo": ({"company": logo_entry.get("name"), "source_url": logo_entry.get("source_url"),
+                      "license": logo_entry.get("license")} if logo_entry else None)}
 
 
 STORY_LABEL = {
