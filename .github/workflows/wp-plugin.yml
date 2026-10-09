@@ -1,10 +1,10 @@
-name: WP plugins (ipob-hubs, ipob-mail)
+name: WP plugins (ipob-hubs, ipob-mail, ipob-publisher)
 
 # Lint + end-to-end test (HTTP and Playwright browser checks) of the ipob-hubs and ipob-mail plugins on a throwaway WordPress (MariaDB service, PHP built-in
 # server, tests/wp/mock_api.php standing in for api.ipobulletin.com), then the installable zip as an artifact.
 on:
   pull_request:
-    paths: ["wp-plugin/**", "tests/wp/**", "mailer/**", ".github/workflows/wp-plugin.yml"]
+    paths: ["wp-plugin/**", "tests/wp/**", "mailer/**", "content/slot_control.py", ".github/workflows/wp-plugin.yml"]
   workflow_dispatch:
 
 permissions:
@@ -32,12 +32,12 @@ jobs:
           extensions: mysqli, gd, zip
           tools: composer
       - name: PHP lint
-        run: find wp-plugin/ipob-hubs wp-plugin/ipob-mail tests/wp -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find wp-plugin/ipob-hubs wp-plugin/ipob-mail wp-plugin/ipob-publisher tests/wp -path tests/wp/vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: WordPress core + WP-CLI
         working-directory: tests/wp
         run: composer install --no-interaction --no-progress
-      - name: Python deps for the mail checks
-        run: pip install jinja2==3.1.6
+      - name: Python deps for the mail and publisher checks
+        run: pip install jinja2==3.1.6 python-dotenv==1.2.3
       - uses: actions/setup-node@v4
         with:
           node-version: '20'

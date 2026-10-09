@@ -1,0 +1,337 @@
+{
+ "repeat_days": 7,
+ "category": "IPO Guides",
+ "brief": "Evergreen investor-education explainer for Indian retail investors. It is not about any single IPO or company: do not name a live issue, do not quote a GMP, price band, subscription figure or listing gain, and do not state calendar dates (describe timelines as T+1, T+3 and so on). Explain the rule or process, how it works step by step, a worked example with round illustrative numbers clearly labelled as illustrative, common mistakes and a short FAQ. Cite SEBI, NSE and BSE as the rule-makers where relevant.",
+ "topics": [
+  {
+   "id": "ipo-application-via-upi",
+   "topic": "IPO Application via UPI",
+   "title": "How to Apply for an IPO with UPI: Mandate, Blocking & Common Errors"
+  },
+  {
+   "id": "asba-process",
+   "topic": "ASBA Process",
+   "title": "ASBA Explained: How Your Bank Blocks Funds for an IPO Application"
+  },
+  {
+   "id": "ipo-allotment-status-check",
+   "topic": "IPO Allotment Status Check",
+   "title": "How to Check IPO Allotment Status on Registrar, NSE and BSE Sites"
+  },
+  {
+   "id": "retail-lottery-allotment",
+   "topic": "Retail Lottery Allotment",
+   "title": "Why Retail IPO Allotment Is a Lottery: The Minimum-Lot Rule Explained"
+  },
+  {
+   "id": "ipo-lot-size-basics",
+   "topic": "IPO Lot Size Basics",
+   "title": "IPO Lot Size and Minimum Investment: How the Numbers Are Set"
+  },
+  {
+   "id": "price-band-and-cut-off-price",
+   "topic": "Price Band and Cut-off Price",
+   "title": "Price Band vs Cut-off Price: What Ticking 'Cut-off' Really Means"
+  },
+  {
+   "id": "book-building-process",
+   "topic": "Book Building Process",
+   "title": "Book Building in IPOs: How Demand Discovers the Final Issue Price"
+  },
+  {
+   "id": "fixed-price-vs-book-built-issues",
+   "topic": "Fixed Price vs Book Built Issues",
+   "title": "Fixed-Price vs Book-Built IPOs: Key Differences for Investors"
+  },
+  {
+   "id": "anchor-investor-portion",
+   "topic": "Anchor Investor Portion",
+   "title": "Anchor Investors in IPOs: Allocation Rules and Why They Matter"
+  },
+  {
+   "id": "qib-nii-retail-quotas",
+   "topic": "QIB NII Retail Quotas",
+   "title": "QIB, NII and Retail Quotas: How an IPO Is Split Between Investor Classes"
+  },
+  {
+   "id": "small-and-big-nii-categories",
+   "topic": "Small and Big NII Categories",
+   "title": "sNII vs bNII: The Two HNI Categories in Indian IPOs Explained"
+  },
+  {
+   "id": "employee-reservation-quota",
+   "topic": "Employee Reservation Quota",
+   "title": "Employee Quota in IPOs: Discounts, Limits and Eligibility"
+  },
+  {
+   "id": "shareholder-reservation-quota",
+   "topic": "Shareholder Reservation Quota",
+   "title": "Shareholder Quota in IPOs: How Parent-Company Investors Get a Separate Pool"
+  },
+  {
+   "id": "offer-for-sale-vs-fresh-issue",
+   "topic": "Offer for Sale vs Fresh Issue",
+   "title": "Offer for Sale vs Fresh Issue: Where Your IPO Money Actually Goes"
+  },
+  {
+   "id": "drhp-vs-rhp",
+   "topic": "DRHP vs RHP",
+   "title": "DRHP vs RHP: What Changes Between the Draft and the Final Prospectus"
+  },
+  {
+   "id": "reading-an-rhp",
+   "topic": "Reading an RHP",
+   "title": "How to Read an RHP: The 10 Sections Every IPO Investor Should Check"
+  },
+  {
+   "id": "objects-of-the-issue",
+   "topic": "Objects of the Issue",
+   "title": "'Objects of the Issue': Reading How a Company Plans to Use IPO Funds"
+  },
+  {
+   "id": "risk-factors-section",
+   "topic": "Risk Factors Section",
+   "title": "IPO Risk Factors Section: Separating Boilerplate from Real Warnings"
+  },
+  {
+   "id": "promoter-lock-in-rules",
+   "topic": "Promoter Lock-in Rules",
+   "title": "Promoter Lock-in After an IPO: SEBI's Minimum Contribution Rules"
+  },
+  {
+   "id": "pre-ipo-shareholder-lock-in",
+   "topic": "Pre-IPO Shareholder Lock-in",
+   "title": "Pre-IPO Shareholder Lock-in: Why Supply Can Rise Months After Listing"
+  },
+  {
+   "id": "t-3-listing-timeline",
+   "topic": "T+3 Listing Timeline",
+   "title": "The T+3 IPO Timeline Day by Day: Close, Allotment, Refund, Listing"
+  },
+  {
+   "id": "ipo-refund-and-unblocking",
+   "topic": "IPO Refund and Unblocking",
+   "title": "IPO Refunds and UPI Unblocking: When Your Money Comes Back"
+  },
+  {
+   "id": "special-pre-open-session",
+   "topic": "Special Pre-open Session",
+   "title": "Listing-Day Special Pre-open Session: How the Opening Price Is Found"
+  },
+  {
+   "id": "listing-day-price-bands",
+   "topic": "Listing Day Price Bands",
+   "title": "Listing-Day Price Bands and Circuit Limits for New Shares"
+  },
+  {
+   "id": "sme-ipo-basics",
+   "topic": "SME IPO Basics",
+   "title": "SME IPOs Explained: NSE Emerge, BSE SME and How They Differ from Mainboard"
+  },
+  {
+   "id": "sme-migration-to-mainboard",
+   "topic": "SME Migration to Mainboard",
+   "title": "How SME-Listed Companies Migrate to the Mainboard"
+  },
+  {
+   "id": "market-maker-in-sme-ipos",
+   "topic": "Market Maker in SME IPOs",
+   "title": "Market Makers in SME IPOs: What They Do and Why It Matters"
+  },
+  {
+   "id": "grey-market-basics",
+   "topic": "Grey Market Basics",
+   "title": "What the Grey Market Is, and Why It Is Unofficial and Unregulated"
+  },
+  {
+   "id": "subscription-data-reading",
+   "topic": "Subscription Data Reading",
+   "title": "How to Read IPO Subscription Data by Category and Day"
+  },
+  {
+   "id": "oversubscription-meaning",
+   "topic": "Oversubscription Meaning",
+   "title": "What 'Oversubscribed 50 Times' Means for Your Chance of Allotment"
+  },
+  {
+   "id": "valuation-with-pe-ratio",
+   "topic": "Valuation with PE Ratio",
+   "title": "Valuing an IPO with P/E: Comparing an Issue Price to Listed Peers"
+  },
+  {
+   "id": "ev-to-ebitda-in-ipos",
+   "topic": "EV to EBITDA in IPOs",
+   "title": "EV/EBITDA for IPO Investors: A Plain-English Guide"
+  },
+  {
+   "id": "price-to-book-for-lenders",
+   "topic": "Price to Book for Lenders",
+   "title": "Price-to-Book for Bank and NBFC IPOs: Why Lenders Are Valued Differently"
+  },
+  {
+   "id": "return-on-net-worth",
+   "topic": "Return on Net Worth",
+   "title": "RoNW and RoE in a Prospectus: Reading Return Ratios Correctly"
+  },
+  {
+   "id": "restated-financials",
+   "topic": "Restated Financials",
+   "title": "Restated Financial Statements in an RHP: What 'Restated' Means"
+  },
+  {
+   "id": "key-performance-indicators-disclosure",
+   "topic": "Key Performance Indicators Disclosure",
+   "title": "KPIs in IPO Documents: How SEBI Makes Companies Disclose Them"
+  },
+  {
+   "id": "weighted-average-cost-of-acquisition",
+   "topic": "Weighted Average Cost of Acquisition",
+   "title": "WACA in IPOs: What Pre-IPO Investors Paid vs the Issue Price"
+  },
+  {
+   "id": "basis-for-issue-price",
+   "topic": "Basis for Issue Price",
+   "title": "'Basis for Issue Price' Section: How Companies Justify Their Valuation"
+  },
+  {
+   "id": "related-party-transactions",
+   "topic": "Related Party Transactions",
+   "title": "Related-Party Transactions in an IPO Prospectus: What to Look For"
+  },
+  {
+   "id": "contingent-liabilities",
+   "topic": "Contingent Liabilities",
+   "title": "Contingent Liabilities in an RHP: Hidden Risks on the Balance Sheet"
+  },
+  {
+   "id": "litigation-disclosures",
+   "topic": "Litigation Disclosures",
+   "title": "Outstanding Litigation in IPO Documents: When It Matters"
+  },
+  {
+   "id": "promoter-holding-after-ipo",
+   "topic": "Promoter Holding After IPO",
+   "title": "Promoter Holding After an IPO: Why the Post-Issue Stake Matters"
+  },
+  {
+   "id": "minimum-public-shareholding",
+   "topic": "Minimum Public Shareholding",
+   "title": "Minimum Public Shareholding Rules: The 25% Requirement Explained"
+  },
+  {
+   "id": "demat-account-for-ipos",
+   "topic": "Demat Account for IPOs",
+   "title": "Demat and Trading Accounts for IPOs: What You Need Before You Apply"
+  },
+  {
+   "id": "pan-and-multiple-applications",
+   "topic": "PAN and Multiple Applications",
+   "title": "One PAN, One Application: SEBI's Rule on Multiple IPO Bids"
+  },
+  {
+   "id": "bid-modification-and-cancellation",
+   "topic": "Bid Modification and Cancellation",
+   "title": "Modifying or Cancelling an IPO Bid Before the Issue Closes"
+  },
+  {
+   "id": "upi-mandate-expiry",
+   "topic": "UPI Mandate Expiry",
+   "title": "UPI Mandate Expired? Common IPO Payment Failures and Fixes"
+  },
+  {
+   "id": "applying-in-family-accounts",
+   "topic": "Applying in Family Accounts",
+   "title": "Applying for an IPO from Family Members' Accounts: Rules and Limits"
+  },
+  {
+   "id": "tax-on-listing-gains",
+   "topic": "Tax on Listing Gains",
+   "title": "Tax on IPO Listing Gains: Short-Term vs Long-Term Capital Gains"
+  },
+  {
+   "id": "tax-on-selling-ipo-shares-later",
+   "topic": "Tax on Selling IPO Shares Later",
+   "title": "Holding IPO Shares Longer: How the Tax Treatment Changes"
+  },
+  {
+   "id": "ipo-vs-fpo",
+   "topic": "IPO vs FPO",
+   "title": "IPO vs FPO: How a Follow-on Public Offer Differs"
+  },
+  {
+   "id": "rights-issue-basics",
+   "topic": "Rights Issue Basics",
+   "title": "Rights Issues Explained: How They Differ from IPOs"
+  },
+  {
+   "id": "ofs-through-stock-exchange",
+   "topic": "OFS Through Stock Exchange",
+   "title": "Offer for Sale via the Stock Exchange: The OFS Window Explained"
+  },
+  {
+   "id": "reit-and-invit-ipos",
+   "topic": "REIT and InvIT IPOs",
+   "title": "REIT and InvIT IPOs: How Unit Offers Differ from Share IPOs"
+  },
+  {
+   "id": "merchant-bankers-role",
+   "topic": "Merchant Bankers Role",
+   "title": "Book-Running Lead Managers: What Merchant Bankers Do in an IPO"
+  },
+  {
+   "id": "registrar-to-the-issue",
+   "topic": "Registrar to the Issue",
+   "title": "The IPO Registrar's Job: Allotment, Refunds and Investor Queries"
+  },
+  {
+   "id": "sebi-observation-letter",
+   "topic": "SEBI Observation Letter",
+   "title": "SEBI Observations on a DRHP: What the Approval Step Means"
+  },
+  {
+   "id": "draft-paper-validity",
+   "topic": "Draft Paper Validity",
+   "title": "How Long a SEBI Nod Lasts and What Happens If a Company Waits"
+  },
+  {
+   "id": "confidential-pre-filing-route",
+   "topic": "Confidential Pre-filing Route",
+   "title": "Confidential Pre-filing of IPO Papers: How the Route Works"
+  },
+  {
+   "id": "retail-investor-checklist",
+   "topic": "Retail Investor Checklist",
+   "title": "An IPO Checklist for Retail Investors Before Applying"
+  },
+  {
+   "id": "listing-gain-vs-long-term-holding",
+   "topic": "Listing Gain vs Long-Term Holding",
+   "title": "Listing Gains vs Long-Term Holding: Two Ways to Approach IPOs"
+  },
+  {
+   "id": "post-listing-lock-in-expiry-effects",
+   "topic": "Post-Listing Lock-in Expiry Effects",
+   "title": "What Happens to a Stock When IPO Lock-ins Expire"
+  },
+  {
+   "id": "ipo-grading-history",
+   "topic": "IPO Grading History",
+   "title": "IPO Grading in India: Why It Was Made Optional"
+  },
+  {
+   "id": "price-band-revision",
+   "topic": "Price Band Revision",
+   "title": "Why Companies Revise an IPO Price Band, and What It Signals"
+  },
+  {
+   "id": "issue-extension-and-withdrawal",
+   "topic": "Issue Extension and Withdrawal",
+   "title": "When an IPO Is Extended or Withdrawn: Investor Rights"
+  },
+  {
+   "id": "minimum-subscription-rule",
+   "topic": "Minimum Subscription Rule",
+   "title": "The 90% Minimum Subscription Rule and What Happens If It Is Missed"
+  }
+ ]
+}
