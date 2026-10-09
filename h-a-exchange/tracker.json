@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5083,
+      "title": "ITC: Block Deal Catalyzes 5% Rally, What's Next for Investors?",
+      "link": "https://ipobulletin.com/market-analysis/itc-block-deal-catalyzes-5-rally-whats-next-for-investors/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-09 09:39:54 AM IST"
+    },
+    {
       "id": 5060,
       "title": "US Markets: Five Charts Signal Stretched Valuations, Prompting Investor Caution",
       "link": "https://ipobulletin.com/market-analysis/us-markets-five-charts-signal-stretched-valuations-prompting-investor-caution/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/?p=4969",
       "environment": "cloud (github-actions)",
       "time": "2026-10-08 07:43:01 AM IST"
-    },
-    {
-      "id": 4965,
-      "title": "Global Markets: Treasury Yields Climb, US Stocks Retreat from Record Highs",
-      "link": "https://ipobulletin.com/?p=4965",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-08 06:58:29 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-09 08:08:27 AM IST",
+  "last_updated_at": "2026-10-09 09:39:54 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 08:08:27 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 09:39:54 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-09T15:09:54+05:30",
+      "outcome": "published",
+      "reason": "#5083",
+      "run_id": "37912505993",
+      "run_number": "1147",
+      "event": "workflow_dispatch",
+      "source": "manual",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 163,
+        "posts": [
+          5083
+        ]
+      }
+    },
     {
       "at": "2026-10-09T14:54:59+05:30",
       "outcome": "api_error",
