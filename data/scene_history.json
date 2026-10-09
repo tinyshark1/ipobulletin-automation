@@ -1975,15 +1975,33 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": false
+  },
+  {
+   "date": "2026-10-09T05:47:12",
+   "slug": "anthropic-claude-55-launch-signals-ai-ambition-ahead-of-ipo-filing",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "030b394919090d09",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "story:ipo_open:2",
+   "setting": "in Lucknow",
+   "shot": "low-angle shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 5.999
+  "2026-10": 6.038
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 105
+  "2026-10": 106
  },
- "provider_seq": 111
+ "provider_seq": 112
 }
