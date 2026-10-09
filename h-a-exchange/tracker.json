@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 09:39:54 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-09T15:54:23+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'Airtel Money IPO: £5.3 Billion Valuation, £1.96 Share Price & LSE List'",
+      "run_id": "37917209933",
+      "run_number": "1149",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 105
+      }
+    },
+    {
       "at": "2026-10-09T15:20:45+05:30",
       "outcome": "not_due",
       "reason": "IST 15:20: last post 11 min ago (min gap 25 min)",
