@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 02:24:41 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-09T20:52:36+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'Vishal Nirmiti IPO: Day 3 Nears 85% Subscription; GMP Hints at 9-16% L'",
+      "run_id": "37951005206",
+      "run_number": "1159",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 110
+      }
+    },
+    {
       "at": "2026-10-09T20:23:52+05:30",
       "outcome": "no_candidate",
       "reason": "quality gate: near-duplicate of recent post 'Vishal Nirmiti IPO: Day 3 Nears 85% Subscription; GMP Hints at 9-16% L'",
