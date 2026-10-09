@@ -1,4 +1,4 @@
-{"updated":"2026-10-08","sources":{"nse_main":{"ok":true,"fetched":"2026-10-08","rows":2601},"nse_sme":{"ok":true,"fetched":"2026-10-08","rows":580},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-10-09","sources":{"nse_main":{"ok":true,"fetched":"2026-10-09","rows":2603},"nse_sme":{"ok":true,"fetched":"2026-10-09","rows":580},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -87,6 +87,7 @@
 {"name":"AGI Greenpac Limited","symbol":"AGI","exchange":"NSE","board":"main","listed":"2000-05-31","source":"nse_main","first_seen":null},
 {"name":"Agi Infra Limited","symbol":"AGIIL","exchange":"NSE","board":"main","listed":"2024-07-15","source":"nse_main","first_seen":null},
 {"name":"Allcargo Global Limited","symbol":"AGL","exchange":"NSE","board":"main","listed":"2026-07-03","source":"nse_main","first_seen":null},
+{"name":"Ashapuri Gold Ornament Limited","symbol":"AGOL","exchange":"NSE","board":"main","listed":"2026-10-12","source":"nse_main","first_seen":null},
 {"name":"Agri-Tech (India) Limited","symbol":"AGRITECH","exchange":"NSE","board":"main","listed":"2014-01-28","source":"nse_main","first_seen":null},
 {"name":"Agro Phos India Limited","symbol":"AGROPHOS","exchange":"NSE","board":"main","listed":"2019-03-08","source":"nse_main","first_seen":null},
 {"name":"AGS Transact Technologies Limited","symbol":"AGSTRA","exchange":"NSE","board":"main","listed":"2022-01-31","source":"nse_main","first_seen":null},
@@ -327,6 +328,7 @@
 {"name":"Bedmutha Industries Limited","symbol":"BEDMUTHA","exchange":"NSE","board":"main","listed":"2010-10-14","source":"nse_main","first_seen":null},
 {"name":"Beekay Steel Industries Limited","symbol":"BEEKAY","exchange":"NSE","board":"main","listed":"2026-04-20","source":"nse_main","first_seen":null},
 {"name":"Bharat Electronics Limited","symbol":"BEL","exchange":"NSE","board":"main","listed":"2000-07-19","source":"nse_main","first_seen":null},
+{"name":"Belding India Limited","symbol":"BELDING","exchange":"NSE","board":"main","listed":"2026-10-12","source":"nse_main","first_seen":null},
 {"name":"Bella Casa Fashion & Retail Limited","symbol":"BELLACASA","exchange":"NSE","board":"main","listed":"2025-07-18","source":"nse_main","first_seen":null},
 {"name":"Belrise Industries Limited","symbol":"BELRISE","exchange":"NSE","board":"main","listed":"2025-05-28","source":"nse_main","first_seen":null},
 {"name":"BEML Limited","symbol":"BEML","exchange":"NSE","board":"main","listed":"2003-11-05","source":"nse_main","first_seen":null},
@@ -448,7 +450,6 @@
 {"name":"Cemindia Projects Limited","symbol":"CEMPRO","exchange":"NSE","board":"main","listed":"1999-02-10","source":"nse_main","first_seen":null},
 {"name":"Century Enka Limited","symbol":"CENTENKA","exchange":"NSE","board":"main","listed":"1995-05-10","source":"nse_main","first_seen":null},
 {"name":"Century Extrusions Limited","symbol":"CENTEXT","exchange":"NSE","board":"main","listed":"2004-07-20","source":"nse_main","first_seen":null},
-{"name":"Century Extrusions Limited-RE","symbol":"CENTEXT-RE","exchange":"NSE","board":"main","listed":"2026-09-23","source":"nse_main","first_seen":null},
 {"name":"Central Bank of India","symbol":"CENTRALBK","exchange":"NSE","board":"main","listed":"2007-08-21","source":"nse_main","first_seen":null},
 {"name":"Centrum Capital Limited","symbol":"CENTRUM","exchange":"NSE","board":"main","listed":"2018-04-04","source":"nse_main","first_seen":null},
 {"name":"Centum Electronics Limited","symbol":"CENTUM","exchange":"NSE","board":"main","listed":"2007-10-05","source":"nse_main","first_seen":null},
@@ -1538,6 +1539,7 @@
 {"name":"Nippon Life India Asset Management Limited","symbol":"NAM-INDIA","exchange":"NSE","board":"main","listed":"2017-11-06","source":"nse_main","first_seen":null},
 {"name":"Narmada Agrobase Limited","symbol":"NARMADA","exchange":"NSE","board":"main","listed":"2022-10-27","source":"nse_main","first_seen":null},
 {"name":"Natural Capsules Limited","symbol":"NATCAPSUQ","exchange":"NSE","board":"main","listed":"2025-02-14","source":"nse_main","first_seen":null},
+{"name":"Natco Pharma Limited-RE","symbol":"NATCO-RE","exchange":"NSE","board":"main","listed":"2026-10-12","source":"nse_main","first_seen":null},
 {"name":"Natco Pharma Limited","symbol":"NATCOPHARM","exchange":"NSE","board":"main","listed":"1995-12-27","source":"nse_main","first_seen":null},
 {"name":"Nath Bio-Genes (India) Limited","symbol":"NATHBIOGEN","exchange":"NSE","board":"main","listed":"2014-01-28","source":"nse_main","first_seen":null},
 {"name":"National Aluminium Company Limited","symbol":"NATIONALUM","exchange":"NSE","board":"main","listed":"1999-04-28","source":"nse_main","first_seen":null},
