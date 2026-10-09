@@ -213,9 +213,14 @@ STYLE:
 - High data density, factual accuracy, readable sentence structures.
 """
 
+def vertex_project() -> str:
+    """Google Cloud project for Vertex AI with the runtime service account (Cloud Run layer L3; no API key)."""
+    return os.getenv("VERTEX_PROJECT", "")
+
+
 def generate_article_gemini(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
     """Generates an SEO & GEO optimized article using Gemini 3.6 Flash with verified ground truth."""
-    if not GEMINI_API_KEY:
+    if not GEMINI_API_KEY and not vertex_project():
         print("[ERROR] GEMINI_API_KEY is not set.")
         return None
 
@@ -296,16 +301,20 @@ Return strictly valid JSON format with these exact keys:
 
     # 1. Try modern google.genai Client (Vertex AI mode or direct API)
     key = os.getenv("GEMINI_IMAGE_API_KEY", "") or os.getenv("GEMINI_API_KEY", "") or GEMINI_API_KEY
-    if key:
+    if key or vertex_project():
         try:
             from google import genai
             from google.genai import types
             force_vertex = any(os.getenv(v, "").lower() in ("1", "on", "true", "yes") for v in ("GEMINI_IMAGE_VERTEX", "GEMINI_USE_VERTEX"))
-            modes = [True] if force_vertex else ([True, False] if key.startswith("AQ.") else [False, True])
+            modes = [True] if (force_vertex or not key) else ([True, False] if key.startswith("AQ.") else [False, True])
 
             for vertex in modes:
                 try:
-                    client = genai.Client(vertexai=True, api_key=key) if vertex else genai.Client(api_key=key)
+                    if vertex and not key:      # Cloud Run: Vertex AI with the service account (no key at all)
+                        client = genai.Client(vertexai=True, project=vertex_project(),
+                                              location=os.getenv("VERTEX_LOCATION", "asia-south1"))
+                    else:
+                        client = genai.Client(vertexai=True, api_key=key) if vertex else genai.Client(api_key=key)
                     models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-pro"] if vertex else ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-pro"]
                     models_to_try = backup_first(models_to_try)
                     for m_name in models_to_try:
@@ -371,7 +380,10 @@ Return strictly valid JSON format with these exact keys:
         except Exception as e:
             print(f"[WARN] GenAI engine error: {e}")
 
-    # 2. Legacy REST Fallback
+    # 2. Legacy REST Fallback (needs an API key; the service-account Vertex mode has none)
+    if not GEMINI_API_KEY:
+        print("[ERROR] Vertex AI generation failed and no API key is set for the REST fallback.")
+        return None
     payload = {
         "contents": [
             {
@@ -715,7 +727,7 @@ RULES:
 - Respond ONLY with valid JSON: {{"title": "Differentiated Institutional Headline"}}
 """
     key = os.getenv("GEMINI_IMAGE_API_KEY", "") or os.getenv("GEMINI_API_KEY", "") or GEMINI_API_KEY
-    if key:
+    if key or vertex_project():
         try:
             from google import genai
             from google.genai import types
@@ -961,7 +973,7 @@ def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[
 def generate_article(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
     """Generates an article using Gemini first, falling back to Claude if configured, grounded with verified dossier."""
     article = None
-    if GEMINI_API_KEY:
+    if GEMINI_API_KEY or vertex_project():
         article = generate_article_gemini(topic_info, dossier=dossier)
 
     if not article and ANTHROPIC_API_KEY and claude_fallback_enabled():
