@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 08:08:27 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-09T14:22:50+05:30",
+      "outcome": "no_candidate",
+      "reason": "fact validation failed: Rejected: contains filler phrase",
+      "run_id": "37907555607",
+      "run_number": "1145",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 103
+      }
+    },
+    {
       "at": "2026-10-09T13:52:42+05:30",
       "outcome": "not_due",
       "reason": "IST 13:52: last post 14 min ago (min gap 25 min)",
