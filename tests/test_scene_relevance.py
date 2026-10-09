@@ -38,6 +38,9 @@ def isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(LP, "SOURCES_FILE", tmp_path / "logo_sources.json")
     monkeypatch.setattr(LP, "BLOCKLIST_FILE", tmp_path / "logo_blocklist.json")
     monkeypatch.setattr(P, "_gemini_text", lambda prompt: pytest.fail("unmocked Gemini call"))
+    import media.company_profile as CP
+    monkeypatch.setattr(CP, "CACHE", tmp_path / "company_profiles.json")
+    monkeypatch.setenv("COMPANY_PROFILE_LLM", "off")      # profile behaviour: tests/test_thumbnail_relevance.py
     return tmp_path
 
 
@@ -94,7 +97,7 @@ def test_css_and_scripts_are_not_article_text():
                               "Acme Ltd", llm_caller=no_llm)["phrase"] is None
 
 
-def test_weak_body_evidence_gives_a_neutral_finance_scene(tmp_path):
+def test_weak_body_evidence_gives_the_story_scene_never_the_neutral_ipo_scene(tmp_path):
     body = ARTICLE_CSS + "<p>The firm also sells a few cars through a dealer partner.</p><p>Shares list on NSE.</p>"
     prompts = []
 
@@ -103,9 +106,10 @@ def test_weak_body_evidence_gives_a_neutral_finance_scene(tmp_path):
         return fake_image(p)
     r = S.generate_scene_image("Acme Ltd IPO: Price Band and Key Dates", slug="acme", out_dir=tmp_path, generator=gen,
                                company_name="Acme Ltd", article_text=body, hint_llm_caller=no_llm, logo_lookup=False)
-    assert r["product_hint"]["phrase"] is None and r["combo"]["scene_id"].startswith("story:neutral:")
-    assert any(k in prompts[-1] for k in ("stock exchange board", "offer document", "prospectus", "trading monitors",
-                                          "IPO application"))
+    # owner rule (9 Oct): the neutral IPO scene is only for market-wide stories; a company story gets its story
+    # scene plus the composited company label
+    assert r["product_hint"]["phrase"] is None and r["combo"]["scene_id"].startswith("story:ipo_open:")
+    assert "car" not in prompts[-1].split() and r["story_tag"] == "ACME · IPO"
     item = json.loads(S.HISTORY_FILE.read_text())["items"][-1]
     assert item["hint_confidence"] == "none"
 
@@ -124,21 +128,21 @@ def test_same_scene_type_not_reused_for_consecutive_unrelated_posts(tmp_path):
     r = S.generate_scene_image("Beta Ltd IPO: Price Band and Key Dates", slug="beta", out_dir=tmp_path,
                                generator=fake_image, company_name="Beta Ltd", article_text=body,
                                hint_llm_caller=no_llm, logo_lookup=False)
-    assert r["combo"]["scene_id"].startswith("story:neutral:")          # body-only match, same type as last post
+    assert r["combo"]["scene_id"].startswith("story:ipo_open:")         # body-only match, same type as last post
     r2 = S.generate_scene_image("Gamma Tractors IPO: Farm Equipment Maker Opens Issue", slug="gamma", out_dir=tmp_path,
                                 generator=fake_image, company_name="Gamma Tractors", hint_llm_caller=no_llm,
                                 logo_lookup=False)
     assert r2["combo"]["scene_id"] == "product:tractors"                # clearly a tractor company: allowed
 
 
-def test_neutral_scenes_vary_between_posts(tmp_path):
+def test_story_scenes_vary_between_posts(tmp_path):
     ids = []
     for i in range(4):
         r = S.generate_scene_image(f"Company{i} Ltd IPO: Price Band and Key Dates", slug=f"co-{i}", out_dir=tmp_path,
                                    generator=fake_image, company_name=f"Company{i} Ltd", hint_llm_caller=no_llm,
                                    logo_lookup=False)
         ids.append(r["combo"]["scene_id"])
-    assert all(i.startswith("story:neutral:") for i in ids) and len(set(ids)) == 4
+    assert all(i.startswith("story:ipo_open:") for i in ids) and len(set(ids)) == 4
 
 
 # ---- logo insets -------------------------------------------------------------------------------------------

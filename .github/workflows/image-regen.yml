@@ -19,6 +19,11 @@ on:
       post_ids:
         description: "Optional: comma-separated post IDs to redo regardless of the check"
         default: ""
+      check:
+        description: "wrong-industry (default) or generic-scenes (company stories with a neutral / generic image; use hours 336 for 14 days)"
+        type: choice
+        options: [wrong-industry, generic-scenes]
+        default: wrong-industry
 
 permissions:
   contents: write
@@ -58,12 +63,14 @@ jobs:
           MODE: ${{ inputs.mode }}
           HOURS: ${{ inputs.hours }}
           POST_IDS: ${{ inputs.post_ids }}
+          CHECK: ${{ inputs.check }}
         run: |
           case "$HOURS" in ''|*[!0-9]*) echo "hours must be a whole number"; exit 1;; esac
           case "$POST_IDS" in '') ;; *[!0-9,]*) echo "post_ids must be numbers separated by commas"; exit 1;; esac
           FLAGS="--hours $HOURS --report image_regen_report.md"
           if [ -n "$POST_IDS" ]; then FLAGS="$FLAGS --post-ids $POST_IDS"; fi
           if [ "$MODE" = "execute" ]; then FLAGS="$FLAGS --execute"; fi
+          if [ "$CHECK" = "generic-scenes" ]; then FLAGS="$FLAGS --generic-scenes"; fi
           python tools/regenerate_scene_images.py $FLAGS
           cat image_regen_report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit image spend and change log
@@ -71,7 +78,7 @@ jobs:
         run: |
           git config --global user.name 'IPO Bulletin Bot'
           git config --global user.email 'bot@ipobulletin.com'
-          git add data/scene_history.json data/image_regen_log.jsonl data/logo_sources.json || true
+          git add data/scene_history.json data/image_regen_log.jsonl data/logo_sources.json data/company_profiles.json || true
           git commit -m 'chore: featured-image regeneration log and image spend [skip ci]' || echo 'Nothing to commit'
           git pull --rebase origin main || true
           git push origin main || echo 'Push skipped'

@@ -150,8 +150,45 @@ def tiled_layer(size: Tuple[int, int], opacity: float) -> Image.Image:
     return big.crop((left, top, left + W, top + H))
 
 
+TAG_BG = (15, 23, 42, 230)          # house navy (#0f172a), as on the IPO calendar pages
+TAG_NAME = (255, 255, 255, 255)
+TAG_ACCENT = (56, 189, 248, 255)    # house sky blue (#38bdf8)
+
+
+def _tag_parts(text: str):
+    name, _, tag = (text or "").partition(" · ")
+    return name.strip(), tag.strip()
+
+
+def story_tag_box(size: Tuple[int, int], text: str, above: Optional[Box]) -> Optional[Box]:
+    """Bottom-left, just above the AI label: the company / topic and the story ('BLUE ORIGIN · IPO')."""
+    if not text:
+        return None
+    s = _scale(size)
+    font = _font(max(12, int(30 * s)))
+    tw, th = _text_size(text, font)
+    pad_x, pad_y = int(18 * s), int(10 * s)
+    m = _margin(size)
+    y1 = (above[1] - int(8 * s)) if above else size[1] - m
+    return (m, y1 - th - 2 * pad_y, m + tw + 2 * pad_x, y1)
+
+
+def draw_story_tag(layer: Image.Image, box: Box, text: str) -> None:
+    """Accurate, readable text composited with PIL (never drawn by the image model): name in white, story in accent."""
+    s = _scale(layer.size)
+    font = _font(max(12, int(30 * s)))
+    d = ImageDraw.Draw(layer)
+    d.rounded_rectangle(box, radius=int(10 * s), fill=TAG_BG)
+    name, tag = _tag_parts(text)
+    x, y = box[0] + int(18 * s), box[1] + int(10 * s) - int(3 * s)
+    for part, fill in ((name, TAG_NAME), (" · " + tag if tag else "", TAG_ACCENT)):
+        if part:
+            d.text((x, y), part, font=font, fill=fill)
+            x += _text_size(part, font)[0]
+
+
 def apply_branding(img: Image.Image, ai_label: Optional[str] = None, logo_boxes: Sequence[Box] = (),
-                   bottom_margin: int = 0, tile: bool = True) -> Tuple[Image.Image, Dict]:
+                   bottom_margin: int = 0, tile: bool = True, story_tag: str = "") -> Tuple[Image.Image, Dict]:
     """
     Draws tile (optional) + AI label + brand pill. Returns (RGB image, layout).
     logo_boxes: every area holding a company logo. When non-empty the tile is skipped and the
@@ -172,7 +209,12 @@ def apply_branding(img: Image.Image, ai_label: Optional[str] = None, logo_boxes:
         _draw_pill(layer, lbox, ai_label, LABEL_BG_ALPHA, (255, 255, 255, 235))
         layout["label"] = lbox
 
-    corner, pbox = choose_pill_box(size, [lbox, *logo_boxes], bottom_margin)
+    tbox = story_tag_box(size, story_tag, lbox)
+    if tbox:
+        draw_story_tag(layer, tbox, story_tag)
+        layout["story_tag"] = tbox
+
+    corner, pbox = choose_pill_box(size, [lbox, tbox, *logo_boxes], bottom_margin)
     if pbox:
         _draw_pill(layer, pbox, BRAND_TEXT, PILL_BG_ALPHA, PILL_TEXT)
         layout["pill"], layout["pill_corner"] = pbox, corner

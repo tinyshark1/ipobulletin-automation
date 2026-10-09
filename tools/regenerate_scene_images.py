@@ -13,6 +13,11 @@ through the scene engine's monthly budget ($20) and daily cap like any other ima
     python tools/regenerate_scene_images.py                          # dry run: report only
     python tools/regenerate_scene_images.py --execute                # apply (owner approved)
     python tools/regenerate_scene_images.py --post-ids 4574,4560 --execute
+    python tools/regenerate_scene_images.py --generic-scenes --hours 336     # 9 Oct owner rule, last 14 days
+
+--generic-scenes (owner rule, 9 Oct 2026: the thumbnail shows what the company does): company stories whose
+featured image is a neutral / generic scene (no product or service hero, e.g. #4991 Blue Origin's smartphone IPO
+screen) are listed, and in execute mode regenerated with the company profile, the story cue and the label.
 """
 from __future__ import annotations
 
@@ -79,7 +84,7 @@ def _title(post: Dict) -> str:
 
 
 def plan(hours: int = 48, post_ids: Optional[List[int]] = None, get: Callable[[str], Any] = None,
-         base: Optional[str] = None, history: Optional[Dict] = None) -> List[Dict]:
+         base: Optional[str] = None, history: Optional[Dict] = None, generic: bool = False) -> List[Dict]:
     """[{post_id, title, media_id, old_scene, old_sector, new_sector, new_scene, reason}] for posts to redo."""
     from media.product_hint import get_product_hint, is_company
     from research.verifier import extract_entity_name
@@ -107,6 +112,17 @@ def plan(hours: int = 48, post_ids: Optional[List[int]] = None, get: Callable[[s
                 print(f"[SKIP] media {mid}: {type(e).__name__}")
         forced = post.get("id") in post_ids
         unmatched += 0 if item else 1
+        if generic and not forced:
+            company = extract_entity_name(title) or ""
+            if item and not item.get("product_hint") and is_company(company):
+                out.append({
+                    "post_id": post.get("id"), "title": title, "link": post.get("link"), "media_id": mid,
+                    "old_scene": item.get("scene_id") or "(generic scene)", "old_sector": item.get("hint_sector"),
+                    "new_sector": None, "new_scene": "company profile: product / service + story cue + label",
+                    "reason": "generic scene for a company story", "company": company,
+                    "slug": item.get("slug") or re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60],
+                })
+            continue
         if not forced and not (item and item.get("product_hint")):
             continue                                    # not a product scene: nothing the bug could have caused
         company = extract_entity_name(title) or ""
@@ -181,13 +197,15 @@ def main(argv=None) -> int:
     ap.add_argument("--post-ids", default="", help="comma-separated post IDs to redo regardless of the check")
     ap.add_argument("--execute", action="store_true")
     ap.add_argument("--limit", type=int, default=MAX_PER_RUN)
+    ap.add_argument("--generic-scenes", action="store_true",
+                    help="company stories whose image is a neutral / generic scene (owner rule, 9 Oct)")
     ap.add_argument("--report", default="")
     args = ap.parse_args(argv)
     if args.post_ids and not re.fullmatch(r"\d+(,\d+)*", args.post_ids):
         print("--post-ids must be numbers separated by commas")
         return 2
     ids = [int(x) for x in args.post_ids.split(",") if x]
-    rows = plan(args.hours, ids)[: max(0, args.limit)]
+    rows = (plan(args.hours, ids, generic=True) if args.generic_scenes else plan(args.hours, ids))[: max(0, args.limit)]
     print(f"[REGEN] {len(rows)} post(s) to redo ({'execute' if args.execute else 'dry run'})")
     done: Dict[int, Dict] = {}
     for r in rows:

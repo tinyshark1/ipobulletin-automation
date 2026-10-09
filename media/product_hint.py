@@ -42,6 +42,18 @@ HEADLINE_ONLY = {"bank", "nbfc", "amc_broking", "insurance", "fintech_payments",
 # (sector, keyword patterns, generic visual phrase). Order matters: specific before general.
 # Keywords may include brand names (input only); phrases never do.
 PRODUCT_MAP: List[Tuple[str, List[str], str]] = [
+    ("space_aerospace", [r"space ?(?:craft|flight|tech|sector|company|launch(?:es)?|tourism)", r"rockets?",
+                         r"launch vehicles?", r"satellites?", r"orbital", r"blue origin", r"spacex",
+                         r"skyroot", r"agnikul", r"aerospace"],
+     "a reusable rocket lifting off from a coastal launch pad at dawn, bright exhaust plume"),
+    ("drones", [r"drones?", r"\buavs?\b", r"unmanned aerial"],
+     "a quadcopter drone hovering over green farmland at sunrise"),
+    ("quick_commerce", [r"quick[- ]commerce", r"q-?commerce", r"10[- ]minute deliver\w*", r"dark stores?",
+                        r"instant deliver\w*", r"blinkit", r"zepto", r"instamart"],
+     "a delivery rider on a scooter leaving a brightly lit dark store with grocery bags"),
+    ("crypto_prediction", [r"crypto\w*", r"bitcoin", r"blockchain", r"prediction markets?", r"event contracts?",
+                           r"kalshi", r"polymarket", r"digital assets?"],
+     "an abstract glowing network of digital coin symbols and price nodes on a dark trading screen"),
     ("smart_ring", [r"smart ?rings?", r"oura", r"health[- ]tracking ring", r"wearable ring"],
      "a sleek titanium smart ring on a finger with a soft health-tracking glow"),
     ("smartwatch", [r"smart ?watch(es)?", r"fitness band", r"fitness tracker", r"wearables?"],
@@ -364,6 +376,12 @@ LLM_PROMPT = (
 
 def _gemini_text(prompt: str) -> Tuple[Optional[str], int, int]:
     """One gemini-2.5-flash call via the same google-genai client the article generator uses."""
+    return _gemini_text_client(prompt, HINT_MODEL, HINT_MAX_TOKENS)
+
+
+def _gemini_text_client(prompt: str, model: str, max_tokens: int, json_mode: bool = False,
+                        image: Optional[bytes] = None) -> Tuple[Optional[str], int, int]:
+    """(text, prompt tokens, output tokens) from one short Gemini call (optionally with a JPEG image)."""
     key = os.getenv("GEMINI_IMAGE_API_KEY", "") or os.getenv("GEMINI_API_KEY", "")
     if not key:
         return None, 0, 0
@@ -371,13 +389,16 @@ def _gemini_text(prompt: str) -> Tuple[Optional[str], int, int]:
     from google.genai import types
     force_vertex = any(os.getenv(v, "").lower() in ("1", "on", "true", "yes") for v in ("GEMINI_IMAGE_VERTEX", "GEMINI_USE_VERTEX"))
     modes = [True] if force_vertex else ([True, False] if key.startswith("AQ.") else [False, True])
+    contents = [types.Part.from_bytes(data=image, mime_type="image/jpeg"), prompt] if image else prompt
     for vertex in modes:
         try:
             client = genai.Client(vertexai=True, api_key=key) if vertex else genai.Client(api_key=key)
-            resp = client.models.generate_content(
-                model=HINT_MODEL, contents=prompt,
-                config=types.GenerateContentConfig(temperature=0.3, max_output_tokens=HINT_MAX_TOKENS,
-                                                   thinking_config=types.ThinkingConfig(thinking_budget=0)))
+            cfg = dict(temperature=0.2 if json_mode else 0.3, max_output_tokens=max_tokens,
+                       thinking_config=types.ThinkingConfig(thinking_budget=0))
+            if json_mode:
+                cfg["response_mime_type"] = "application/json"
+            resp = client.models.generate_content(model=model, contents=contents,
+                                                  config=types.GenerateContentConfig(**cfg))
             usage = getattr(resp, "usage_metadata", None)
             return ((resp.text or "").strip() if resp else None,
                     int(getattr(usage, "prompt_token_count", 0) or 0),

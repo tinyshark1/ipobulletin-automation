@@ -125,3 +125,24 @@ def test_requested_posts_are_fetched_with_drafts():
     R.recent_posts(48, get, BASE, [4507])
     assert "status=publish%2Cdraft" in seen[0] and "include=4507" in seen[0]
     assert "status=publish&_fields" in seen[1]                           # the 48 h scan stays published-only
+
+
+def test_generic_scene_backfill_lists_company_stories_only():
+    """Owner rule (9 Oct): #4991 Blue Origin got a neutral smartphone IPO screen; it is listed for regeneration."""
+    hist = history()
+    hist["items"].append({"slug": "blue-origin-ipo-what-bezos-s-signal-means-for-space-sector-investors",
+                          "scene_id": "story:neutral:5", "hint_source": "none", "product_hint": None})
+    posts = POSTS + [{"id": 4991, "title": {"rendered": "Blue Origin IPO: What Bezos&#8217;s Signal Means for Space Sector Investors"},
+                      "content": {"rendered": "<p>Rockets.</p>"}, "featured_media": 4990, "link": "u4"}]
+    media = {**MEDIA, 4990: "blue-origin-ipo-what-bezos-s-signal-means-for-space-sector-investors-scene.jpg"}
+
+    def get(url):
+        if "/media/" in url:
+            mid = int(url.split("/media/")[1].split("?")[0])
+            return {"id": mid, "source_url": f"{BASE}/wp-content/uploads/2026/10/{media[mid]}"}
+        return posts
+    rows = R.plan(336, [], get, BASE, hist, generic=True)
+    assert [r["post_id"] for r in rows] == [4991]                       # not the Nifty wrap, not product scenes
+    assert rows[0]["old_scene"] == "story:neutral:5" and rows[0]["reason"] == "generic scene for a company story"
+    wf = (R.ROOT / ".github" / "workflows" / "image-regen.yml").read_text()
+    assert "generic-scenes" in wf and "--generic-scenes" in wf
