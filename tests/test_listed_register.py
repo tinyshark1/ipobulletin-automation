@@ -344,3 +344,32 @@ def test_get_retries_with_backoff(monkeypatch):
     assert len(calls) == 3 and waits == [2, 4]
     h = L._headers("https://api.bseindia.com/x")
     assert h["Referer"] == "https://www.bseindia.com/" and h["Origin"] == "https://www.bseindia.com" and "Mozilla" in h["User-Agent"]
+
+
+def test_keep_list_posts_are_never_flagged_or_retired(tmp_path, monkeypatch):
+    """447, 754 and 2471 stay live (owner decision, 9 Oct): the audit skips them and the retire tool leaves them out."""
+    posts = [{"id": pid, "title": {"rendered": "HDB Financial Services IPO: Valuation Analysis"},
+              "date": "2026-09-18T10:00:00", "category_names": ["IPO News & Analysis"]} for pid in (754, 892)]
+    assert [f["id"] for f in A.mismatches(posts, REG)] == [892]
+    from tools import retire_posts as RP
+    monkeypatch.setattr(RP, "LOG", tmp_path / "retire.jsonl")
+    monkeypatch.setattr(RP.L, "load", lambda path=None: REG)
+    asked = []
+
+    def wp(path, body=None):
+        asked.append(path)
+        if path.startswith("wp/v2/categories"):
+            return []
+        if path == "ipob/v1/post-retirements":
+            return {"items": [{"id": i["id"], "path": "/p/", "to": "/ipo/"} for i in body["items"]]}
+        return {"id": int(path.split("/")[3].split("?")[0]), "status": "publish", "date": "2026-09-18T10:00:00",
+                "categories": [], "title": {"raw": "HDB Financial Services IPO"}}
+    RP.main(["--ids", "447,892,754,2471"], wp=wp)
+    assert not any(f"posts/{i}" in p for p in asked for i in (447, 754, 2471)) and any("posts/892" in p for p in asked)
+
+
+def test_report_says_when_posts_were_drafted_without_a_redirect():
+    found = [{"id": 1, "title": "t", "date": "2026-10-07", "reason": "r"}]
+    assert "with a 301" in A.report(found, [1], False)
+    plain = A.report(found, [1], False, redirects=False)
+    assert "WITHOUT a redirect" in plain and "with a 301" not in plain

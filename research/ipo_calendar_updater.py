@@ -58,6 +58,64 @@ def get_exchange_data() -> List[Dict[str, Any]]:
     data = fetch_json(url)
     return data.get("ipos", []) if isinstance(data, dict) else []
 
+NSE_WARM_URL = "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
+NSE_UPCOMING_URL = "https://www.nseindia.com/api/all-upcoming-issues?category=ipo"
+
+
+def fetch_nse_json(url: str = NSE_UPCOMING_URL, warm: str = NSE_WARM_URL, timeout: int = 20) -> Optional[Any]:
+    """NSE answers its API only with the cookies its web page sets, so the page is opened first."""
+    import http.cookiejar
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    hdr = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                         "Chrome/128.0 Safari/537.36",
+           "Accept": "application/json, text/plain, */*", "Accept-Language": "en-IN,en;q=0.9",
+           "Referer": "https://www.nseindia.com/"}
+    try:
+        op.open(urllib.request.Request(warm, headers=hdr), timeout=timeout).read()
+        with op.open(urllib.request.Request(url, headers=hdr), timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except Exception as e:
+        print(f"[WARN] NSE upcoming issues unavailable ({type(e).__name__})")
+        return None
+
+
+def _band(text: Any) -> Any:
+    nums = [float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", str(text or ""))]
+    if len(nums) >= 2:
+        return {"min": min(nums[:2]), "max": max(nums[:2])}
+    return {"max": nums[0]} if nums else None
+
+
+def parse_nse_upcoming(payload: Any) -> List[Dict[str, Any]]:
+    """NSE 'all upcoming issues' (official, free) in the exchange-feed shape the calendar renders."""
+    rows = payload.get("data", []) if isinstance(payload, dict) else payload
+    out = []
+    for r in rows if isinstance(rows, list) else []:
+        if not isinstance(r, dict):
+            continue
+        name = (r.get("companyName") or r.get("company") or "").strip()
+        if not name:
+            continue
+        out.append({"companyName": name, "symbol": r.get("symbol", ""),
+                    "series": "SME" if str(r.get("series", "")).upper() in ("SME", "ST", "SM") else "EQ",
+                    "priceBand": _band(r.get("issuePrice") or r.get("priceBand")),
+                    "issueStartDate": r.get("issueStartDate") or "TBA", "issueEndDate": r.get("issueEndDate") or "TBA",
+                    "status": "upcoming", "source": "NSE"})
+    return out
+
+
+def _name_key(name: str) -> str:
+    k = re.sub(r"[^a-z0-9]", "", (name or "").lower())
+    return re.sub(r"(limited|ltd)$", "", k)
+
+
+def merge_upcoming(upcoming: List[Dict], nse: List[Dict], known: List[Dict]) -> List[Dict]:
+    """Exchange-feed upcoming issues plus NSE ones the feed doesn't have (any status) yet."""
+    seen = {_name_key(i.get("companyName") or i.get("name", "")) for i in known}
+    extra = [i for i in nse if _name_key(i["companyName"]) not in seen]
+    return list(upcoming) + extra
+
+
 def get_ipoalerts_data(status: str = "open") -> List[Dict[str, Any]]:
     """Fetches secondary BSE API feed."""
     url = f"https://api.ipoalerts.in/ipos?status={status}"
@@ -182,7 +240,7 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
   <!-- SECTION 2: UPCOMING IPOS -->
   <h2 style="font-size: 1.35rem; margin: 32px 0 14px 0; display: flex; align-items: center; gap: 8px;">
     <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#38bdf8;"></span>
-    2. Upcoming Issues Opening This Week (Late September 2026)
+    2. Upcoming Issues
   </h2>
   <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
     <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
@@ -548,6 +606,10 @@ def update_all_utility_trackers():
 
     open_list = [i for i in raw_ipos if i.get("status") == "open"]
     upcoming_list = [i for i in raw_ipos if i.get("status") == "upcoming"]
+    # Second free source: NSE's own upcoming-issues list (the feed above has BSE blocked and often no upcoming rows).
+    nse_upcoming = parse_nse_upcoming(fetch_nse_json())
+    upcoming_list = merge_upcoming(upcoming_list, nse_upcoming, raw_ipos)
+    print(f"      upcoming: {len(upcoming_list)} ({len(nse_upcoming)} listed by NSE upcoming issues)")
     closed_list = [i for i in raw_ipos if i.get("status") == "closed"]
 
     # Filter closed into awaiting listing vs listed

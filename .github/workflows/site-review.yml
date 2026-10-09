@@ -2,14 +2,15 @@ name: Site review (read-only by default)
 
 # Manual only (tools/site_review.py). topics: live posts on unverified stories with their source links (execute:
 # posts without a primary source become drafts, never deleted). menu: menu links that redirect (execute: point them at
-# the final URL). ipo-sources: what each IPO data source lists as upcoming / open. Default: dry run.
+# the final URL). ipo-sources: what each IPO data source lists as upcoming / open. urls: logged-out status of given
+# site paths (read-only). Default: dry run.
 on:
   workflow_dispatch:
     inputs:
       what:
-        description: "topics | menu | ipo-sources"
+        description: "topics | menu | ipo-sources | urls"
         type: choice
-        options: [topics, menu, ipo-sources]
+        options: [topics, menu, ipo-sources, urls]
         default: topics
       mode:
         description: "dry-run (report only) or execute"
@@ -17,7 +18,7 @@ on:
         options: [dry-run, execute]
         default: dry-run
       find:
-        description: "ipo-sources: company names to look for (comma-separated)"
+        description: "ipo-sources: company names to look for; urls: site paths to check (comma-separated)"
         default: "HD Fire Protect,EverBrands"
 
 permissions:
@@ -45,7 +46,7 @@ jobs:
           FIND: ${{ inputs.find }}
         run: |
           FLAGS="$WHAT --report review.md"
-          if [ "$WHAT" = "ipo-sources" ]; then FLAGS="$FLAGS --find"; fi
+          if [ "$WHAT" = "ipo-sources" ] || [ "$WHAT" = "urls" ]; then FLAGS="$FLAGS --find"; fi
           if [ "$MODE" = "execute" ]; then FLAGS="$FLAGS --execute"; fi
-          if [ "$WHAT" = "ipo-sources" ]; then python tools/site_review.py $FLAGS "$FIND"; else python tools/site_review.py $FLAGS; fi
+          if [ "$WHAT" = "ipo-sources" ] || [ "$WHAT" = "urls" ]; then python tools/site_review.py $FLAGS "$FIND"; else python tools/site_review.py $FLAGS; fi
           cat review.md >> "$GITHUB_STEP_SUMMARY"

@@ -67,3 +67,14 @@ def test_find_in_sources_reports_which_feed_lists_a_company():
     assert by["NSE current issues"]["found"] == ["HD Fire Protect"]
     assert by["exchange feed (krupashree)"]["found"] == ["EverBrands"]
     assert by["IPOFetch"]["status"] == 403 and by["IPOFetch"]["found"] == []
+
+
+def test_url_check_reports_first_response_and_target_logged_out():
+    hops = {"https://ipobulletin.com/old-post/": (301, "https://ipobulletin.com/stock/krn/"),
+            "https://ipobulletin.com/stock/krn/": (200, "https://ipobulletin.com/stock/krn/")}
+    seen = []
+    resolve = lambda url, hops_=None, **k: seen.append(url) or hops.get(url, (404, url))   # noqa: E731
+    text = S.check_urls(["/old-post/", "https://evil.example/x", "gone/"], "https://ipobulletin.com", resolve)
+    assert "| /old-post/ | 301 | /stock/krn/ | 200 |" in text
+    assert "evil.example/x | skipped" in text and "| /gone/ | 404 | - |  |" in text
+    assert not any("evil" in u for u in seen)

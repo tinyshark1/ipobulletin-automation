@@ -1,5 +1,5 @@
 {
- "source": "Work order 8 Oct 2026, item 20. PROPOSAL ONLY - not applied. Keep the older post (its URL is the one already indexed; 2668 and 451 are already kept URLs from the 2 Oct merge), draft the newer one and 301-redirect it. Owner approves before execute.",
+ "source": "Work order 8 Oct 2026, item 20. PROPOSAL ONLY - not applied. Keep the older post (its URL is the one already indexed; 2668 and 451 are already kept URLs from the 2 Oct merge), draft the newer one and 301-redirect it. Owner approves before execute. 9 Oct: Cowork added 3440 <- 3494 (both 'Why Tata Group Shares Are Falling: Trusts' Move ...', 29 / 30 Sep).",
  "status": "proposed",
  "groups": [
   {
@@ -66,6 +66,12 @@
    "keep": 418,
    "from": [
     595
+   ]
+  },
+  {
+   "keep": 3440,
+   "from": [
+    3494
    ]
   }
  ]

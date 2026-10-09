@@ -68,4 +68,5 @@ def test_october_proposal_is_valid_and_keeps_older_posts():
     path = pathlib.Path(__file__).resolve().parents[1] / "data" / "duplicate_merges_proposed_2026-10-08.json"
     assert _json.loads(path.read_text())["status"] == "proposed"
     groups = md.load_plan(path)
-    assert len(groups) == 11 and all(g["keep"] < g["from"][0] for g in groups)
+    assert len(groups) == 12 and all(g["keep"] < g["from"][0] for g in groups)
+    assert {"keep": 3440, "from": [3494]} in groups          # Tata Group near-duplicate pair (Cowork, 9 Oct)

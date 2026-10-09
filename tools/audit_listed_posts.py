@@ -34,6 +34,10 @@ LOG = ROOT / "data" / "listed_audit_log.jsonl"
 MAX_PER_RUN = 60
 MAX_AGE_DAYS = 3          # older mismatches are listed for the owner instead of drafted automatically
 IPO_CATEGORY_RE = re.compile(r"ipo|listing|gmp|allotment|sme", re.I)
+# Owner-reviewed posts that stay live although the rule matches them (Cowork, 8-9 Oct 2026): 447 MV Electrosystems
+# listing review, 754 Bank of Baroda IPO-pipeline report, 2471 BSE Ltd shares analysis. Never flagged or retired.
+KEEP_IDS = frozenset({447, 754, 2471})
+REDIRECTS = {"set": True}  # False after a run where ipob-hubs 1.3.0 was missing and posts were drafted without a 301
 
 
 def _title(p: Dict) -> str:
@@ -63,6 +67,7 @@ def _wp_retire(items: List[Dict]) -> List[int]:
         if e.code != 404:
             raise
         print("[AUDIT] ipob-hubs 1.3.0 not active: drafting without a redirect")
+        REDIRECTS["set"] = False
         return [i["id"] for i in items if _wp_draft(i["id"])]
 
 
@@ -101,6 +106,8 @@ def mismatches(posts: List[Dict], reg: Optional[Dict] = None) -> List[Dict]:
     """Posts that break the listed-company rules as of their own publish date."""
     found = []
     for p in posts:
+        if p.get("id") in KEEP_IDS:
+            continue
         title = _title(p)
         cats = p.get("category_names") or []
         if not (any(IPO_CATEGORY_RE.search(c) for c in cats) or rules.IPO_CLAIM_RE.search(title)
@@ -117,13 +124,15 @@ def mismatches(posts: List[Dict], reg: Optional[Dict] = None) -> List[Dict]:
     return found
 
 
-def report(found: List[Dict], drafted: List[int], dry: bool, auto_ids=None) -> str:
+def report(found: List[Dict], drafted: List[int], dry: bool, auto_ids=None, redirects: bool = True) -> str:
     auto_ids = set(auto_ids if auto_ids is not None else [f["id"] for f in found])
     verb = "would be moved" if dry else "moved"
     n_auto = len(auto_ids) if dry else len(drafted)
+    how = ("with a 301 to the stock hub or /ipo/" if redirects else
+           "WITHOUT a redirect (ipob-hubs 1.3.0 not active; their URLs 404 until tools/retire_posts.py adds the 301)")
     lines = [f"## Listed-company audit ({'dry run' if dry else 'executed'})", "",
-             f"{len(found)} published post(s) break the listed-company rule; {n_auto} {verb} to draft with a 301 to the "
-             f"stock hub or /ipo/ (nothing deleted); {len(found) - len(auto_ids)} older one(s) need the owner's OK "
+             f"{len(found)} published post(s) break the listed-company rule; {n_auto} {verb} to draft {how} "
+             f"(nothing deleted); {len(found) - len(auto_ids)} older one(s) need the owner's OK "
              "(tools/retire_posts.py --ids …).", ""]
     if found:
         lines += ["| Post | Published | Title | Why | Action |", "|---:|---|---|---|---|"]
@@ -192,8 +201,8 @@ def main(argv=None, get=None, draft=None) -> int:
     with LOG.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps({"at": _dt.datetime.now(rules.IST).isoformat(timespec="seconds"), "checked": len(posts),
                              "mismatches": [{"id": f["id"], "reason": f["reason"]} for f in found],
-                             "drafted": drafted, "dry_run": args.dry_run}, ensure_ascii=False) + "\n")
-    text = report(found, drafted, args.dry_run, [f["id"] for f in auto])
+                             "drafted": drafted, "redirects": REDIRECTS["set"], "dry_run": args.dry_run}, ensure_ascii=False) + "\n")
+    text = report(found, drafted, args.dry_run, [f["id"] for f in auto], redirects=REDIRECTS["set"])
     print(f"[AUDIT] checked {len(posts)} published post(s); {len(found)} mismatch(es); {len(drafted)} moved to draft")
     print(text)
     if args.report:
