@@ -46,6 +46,22 @@ def slugify(text: str) -> str:
     cleaned = re.sub(r"[^\w\s-]", "", text.lower())
     return re.sub(r"[-\s]+", "-", cleaned).strip("-")
 
+def stale_reason(item) -> str:
+    """'source story is N hours old (limit M)' when the item's source is too old to write up, else ''."""
+    try:
+        from datetime import datetime as _dtm
+        from quality.prepublish_gate import check_freshness, IST as _GIST
+        stale = [i for i in check_freshness(item.get("title", ""), "", item, _dtm.now(_GIST)) if "source story" in i]
+    except Exception:
+        stale = []
+    return stale[0] if stale else ""
+
+
+def is_fallback_item(item) -> bool:
+    """Evergreen / research-desk topics from research/fallback_topics.py (never breaking news)."""
+    return item.get("source") == "IPO Bulletin Research Bureau" or "/research-desk/" in str(item.get("url", ""))
+
+
 def get_site_total_published_count() -> int:
     """Returns total published articles recorded in database to ensure seamless cadence across runs."""
     try:
@@ -183,6 +199,13 @@ def run():
         url = item.get("url", "")
         title = item.get("title", "")
         if is_duplicate(url, title):
+            continue
+
+        # A stale story would only be held at generation time; drop it here so the next fresh story takes the slot
+        # (a stale first story used to fill the run's only slot, leaving nothing but fallback topics).
+        stale = stale_reason(item)
+        if stale:
+            print(f"[SKIP STALE] {stale}: '{title[:50]}'")
             continue
 
         cand_kw = extract_core_keywords(title)
@@ -329,7 +352,7 @@ def run():
                 break
 
         item = candidate_queue.pop(0)
-        if pace_mode == "cap-exempt" and not rules.looks_like_hard_news(item):
+        if pace_mode == "cap-exempt" and (is_fallback_item(item) or not rules.looks_like_hard_news(item)):
             print(f"[PACE] Daily cap reached: '{(item.get('title') or '')[:60]}' is not breaking IPO news; not generated.")
             continue
         curr_story_num = published_count + 1
@@ -337,15 +360,10 @@ def run():
         print(f"Source: {item.get('source')} | Title: {item.get('title')[:60]}...")
 
         # Stale source story: the quality gate would hold the article as a draft, so don't spend tokens on it.
-        try:
-            from datetime import datetime as _dtm
-            from quality.prepublish_gate import check_freshness, IST as _GIST
-            stale = [i for i in check_freshness(item.get("title", ""), "", item, _dtm.now(_GIST)) if "source story" in i]
-        except Exception:
-            stale = []
+        stale = stale_reason(item)
         if stale:
-            print(f"[SKIP STALE] {stale[0]}: '{(item.get('title') or '')[:60]}' not generated.")
-            rules.log_skip(item.get("title", ""), stale[0], source_url=item.get("url", ""))
+            print(f"[SKIP STALE] {stale}: '{(item.get('title') or '')[:60]}' not generated.")
+            rules.log_skip(item.get("title", ""), stale, source_url=item.get("url", ""))
             continue
 
         # A. AI Content Generation Grounded in Verified Dossier
