@@ -1939,15 +1939,33 @@
    "hint_sector": "ai_tech",
    "hint_confidence": "medium",
    "logo": false
+  },
+  {
+   "date": "2026-10-09T01:39:54",
+   "slug": "physical-store-comeback-indias-retail-sector-rebound-investor-implications",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "fc78b73d9e327223",
+   "story": "ipo_open",
+   "sector": "retail",
+   "scene_id": "product:retail",
+   "setting": "in Pune",
+   "shot": "medium shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "shoppers with trolleys in a bright supermarket aisle",
+   "hint_source": "keyword",
+   "hint_sector": "retail",
+   "hint_confidence": "medium",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 5.865
+  "2026-10": 5.932
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 103
+  "2026-10": 104
  },
- "provider_seq": 109
+ "provider_seq": 110
 }
