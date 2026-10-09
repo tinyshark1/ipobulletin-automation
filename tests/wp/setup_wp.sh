@@ -11,16 +11,19 @@ wp config create --dbname="$DB_NAME" --dbuser="$DB_USER" --dbpass="$DB_PASS" --d
 wp config set IPOB_API_URL "$API_URL"
 wp config set IPOB_HUBS_CACHE_TTL 1 --raw
 wp config set WP_ENVIRONMENT_TYPE local
+wp config set DISABLE_WP_CRON true --raw          # the publisher observer is driven by check_publisher.py, not by cron
 php -r '[$h,$p]=array_pad(explode(":",getenv("DB_HOST")),2,3306); $m=new mysqli($h,getenv("DB_USER"),getenv("DB_PASS"),"",(int)$p);
   $d=getenv("DB_NAME"); $m->query("DROP DATABASE IF EXISTS `$d`"); $m->query("CREATE DATABASE `$d`") or exit(1);'
 wp core install --url="$SITE_URL" --title="IPO Bulletin (test)" --admin_user=admin --admin_password=admin --admin_email=test@example.com --skip-email
 wp rewrite structure '/%postname%/' --hard
 ln -sfn "$REPO/wp-plugin/ipob-hubs" "$WP_DIR/wp-content/plugins/ipob-hubs"
 ln -sfn "$REPO/wp-plugin/ipob-mail" "$WP_DIR/wp-content/plugins/ipob-mail"
+ln -sfn "$REPO/wp-plugin/ipob-publisher" "$WP_DIR/wp-content/plugins/ipob-publisher"
 mkdir -p "$WP_DIR/wp-content/mu-plugins" && ln -sfn "$REPO/tests/wp/mu/fake-theme-mail.php" "$WP_DIR/wp-content/mu-plugins/fake-theme-mail.php"
 ln -sfn "$REPO/tests/wp/mu/fake-ticker.php" "$WP_DIR/wp-content/mu-plugins/fake-ticker.php"
 ln -sfn "$REPO/tests/wp/mu/fake-aioseo.php" "$WP_DIR/wp-content/mu-plugins/fake-aioseo.php"
-wp plugin activate ipob-hubs ipob-mail
+ln -sfn "$REPO/tests/wp/mu/fake-publisher-http.php" "$WP_DIR/wp-content/mu-plugins/fake-publisher-http.php"
+wp plugin activate ipob-hubs ipob-mail ipob-publisher
 wp user application-password create admin tests --porcelain > "$WP_DIR/.app-password"
 wp user create reader reader@example.com --role=subscriber --user_pass=reader >/dev/null
 wp user application-password create reader tests --porcelain > "$WP_DIR/.app-password-reader"

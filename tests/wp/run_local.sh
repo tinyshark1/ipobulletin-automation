@@ -16,6 +16,8 @@ rc=0
 python3 "$HERE/check_hubs.py" || rc=1
 WP_APP_PASSWORD="$(cat "$WP_DIR/.app-password")" READER_APP_PASSWORD="$(cat "$WP_DIR/.app-password-reader")" \
   python3 "$HERE/check_mail.py" || rc=1
+WP_APP_PASSWORD="$(cat "$WP_DIR/.app-password")" READER_APP_PASSWORD="$(cat "$WP_DIR/.app-password-reader")" \
+  python3 "$HERE/check_publisher.py" || rc=1
 # Browser checks for the ticker popover (needs Playwright + Chromium; skipped when unavailable locally, required in CI)
 export NODE_PATH="${NODE_PATH:-$HERE/node_modules:$(npm root -g 2>/dev/null)}"
 if node -e "require('playwright')" 2>/dev/null; then

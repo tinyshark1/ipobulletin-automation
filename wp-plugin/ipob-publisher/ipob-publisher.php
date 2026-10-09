@@ -3,7 +3,7 @@
  * Plugin Name:       IPO Bulletin Publisher Controller & Mobile App
  * Plugin URI:        https://ipobulletin.com
  * Description:       Live publishing control dashboard, mobile iOS web app, and autonomous fallback watchdog for IPO Bulletin. Monitors the 15-post daily schedule, governs hourly pacing (07:00–23:00 IST), auto-recovers missed or delayed GitHub Actions slots, and triggers cloud article generation on-demand.
- * Version:           1.3.1
+ * Version:           1.4.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Team IPO Bulletin
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IPOB_PUBLISHER_VERSION', '1.3.0' );
+define( 'IPOB_PUBLISHER_VERSION', '1.4.0' );
 
 /*
  * Security (1.3.0, work order D):
@@ -29,6 +29,9 @@ define( 'IPOB_PUBLISHER_VERSION', '1.3.0' );
  */
 define( 'IPOB_PUBLISHER_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IPOB_PUBLISHER_URL', plugin_dir_url( __FILE__ ) );
+
+// 1.4.0: publishing guarantee layer L2 (slot lock, outcomes, observer, evergreen fallback publisher)
+require_once IPOB_PUBLISHER_DIR . 'includes/guarantee.php';
 
 /**
  * Helper: Get or initialize Secret API Key for mobile / webhook access
@@ -130,7 +133,7 @@ function ipob_publisher_get_latest_post() {
 /**
  * Dispatch GitHub Actions publish workflow
  */
-function ipob_publisher_dispatch_github( $custom_topic = '', $force = false ) {
+function ipob_publisher_dispatch_github( $custom_topic = '', $force = false, $extra_inputs = array() ) {
     $force = false;   // 1.3.0: never bypass the publishing rules (pacing, same-company, listed-company gates)
     $token = defined( 'IPOB_GITHUB_TOKEN' ) ? IPOB_GITHUB_TOKEN : get_option( 'ipob_publisher_gh_token', '' );
     $repo  = get_option( 'ipob_publisher_gh_repo', 'tinyshark1/ipobulletin-automation' );
@@ -141,24 +144,33 @@ function ipob_publisher_dispatch_github( $custom_topic = '', $force = false ) {
     }
 
     $url = "https://api.github.com/repos/{$repo}/actions/workflows/{$wf}/dispatches";
-    $payload = array(
-        'ref'    => 'main',
-        'inputs' => array(
-            'force' => $force ? 'true' : 'false',
-            'topic' => sanitize_text_field( $custom_topic ),
-        ),
+    $inputs = array(
+        'force' => $force ? 'true' : 'false',
+        'topic' => sanitize_text_field( $custom_topic ),
     );
-
-    $response = wp_remote_post( $url, array(
-        'headers' => array(
-            'Authorization' => 'Bearer ' . trim( $token ),
-            'Accept'        => 'application/vnd.github.v3+json',
-            'User-Agent'    => 'IPOBulletin-PublisherController/1.3',
-            'Content-Type'  => 'application/json',
-        ),
-        'body'    => json_encode( $payload ),
-        'timeout' => 20,
-    ) );
+    // 1.4.0: recovery / model / source (publish.yml inputs); only these keys, only plain values.
+    foreach ( array( 'recovery', 'model', 'source' ) as $k ) {
+        if ( isset( $extra_inputs[ $k ] ) ) {
+            $inputs[ $k ] = sanitize_key( $extra_inputs[ $k ] );
+        }
+    }
+    $send = function ( $inputs ) use ( $url, $token ) {
+        return wp_remote_post( $url, array(
+            'headers' => array(
+                'Authorization' => 'Bearer ' . trim( $token ),
+                'Accept'        => 'application/vnd.github.v3+json',
+                'User-Agent'    => 'IPOBulletin-PublisherController/1.4',
+                'Content-Type'  => 'application/json',
+            ),
+            'body'    => wp_json_encode( array( 'ref' => 'main', 'inputs' => $inputs ) ),
+            'timeout' => 20,
+        ) );
+    };
+    $response = $send( $inputs );
+    // An older publish.yml without the 1.4.0 inputs answers 422: send the original two inputs instead.
+    if ( ! is_wp_error( $response ) && 422 === (int) wp_remote_retrieve_response_code( $response ) && count( $inputs ) > 2 ) {
+        $response = $send( array( 'force' => $inputs['force'], 'topic' => $inputs['topic'] ) );
+    }
 
     if ( is_wp_error( $response ) ) {
         return $response;
@@ -203,6 +215,13 @@ add_action( 'init', function () {
 add_action( 'ipob_publisher_watchdog_cron', 'ipob_publisher_run_watchdog' );
 
 function ipob_publisher_run_watchdog() {
+    if ( ipob_publisher_observer_enabled() ) {
+        // 1.4.0: the 5-minute observer (includes/guarantee.php) replaces the 65-minute watchdog.
+        $r = ipob_publisher_observe();
+        update_option( 'ipob_publisher_last_watchdog_status', 'Observer: ' . $r['action'] . ' - ' . $r['detail'] );
+        update_option( 'ipob_publisher_last_watchdog_run', ipob_publisher_get_ist_time()->format( 'Y-m-d h:i A' ) );
+        return;
+    }
     $enabled = get_option( 'ipob_publisher_watchdog_enabled', '1' );
     if ( $enabled !== '1' && $enabled !== true && $enabled !== 'yes' && $enabled !== 1 ) {
         return;
@@ -250,7 +269,7 @@ function ipob_publisher_run_watchdog() {
 
     // GitHub dropped or delayed scheduled run!
     // Trigger dispatch with force=false so publisher runs under governed pacing rules
-    $res = ipob_publisher_dispatch_github( '', false );   // 1.3.1: no topic (the old status-line topic became an article)
+    $res = ipob_publisher_dispatch_github( '', false, array( 'source' => 'wp-watchdog' ) );   // 1.3.1: no topic
     $status_msg = is_wp_error( $res ) 
         ? 'Watchdog Trigger Error: ' . $res->get_error_message()
         : sprintf( 'Watchdog Triggered: No post in %d mins (%d/%d posts, allowed %d). Dispatched GitHub Actions.', $gap_mins, $today_count, $cap, $max_allowed_by_hour );
@@ -302,6 +321,15 @@ add_action( 'admin_init', function () {
     register_setting( 'ipob_publisher_group', 'ipob_publisher_api_key' );
     register_setting( 'ipob_publisher_group', 'ipob_publisher_watchdog_enabled' );
     register_setting( 'ipob_publisher_group', 'ipob_publisher_watchdog_gap' );
+    register_setting( 'ipob_publisher_group', 'ipob_publisher_observer_enabled' );
+    register_setting( 'ipob_publisher_group', 'ipob_publisher_alert_email', array( 'sanitize_callback' => 'sanitize_email' ) );
+    // The Gemini key is write-only in the form: an empty field keeps the saved key.
+    register_setting( 'ipob_publisher_group', 'ipob_publisher_gemini_key', array(
+        'sanitize_callback' => function ( $v ) {
+            $v = trim( (string) $v );
+            return '' === $v ? (string) get_option( 'ipob_publisher_gemini_key', '' ) : sanitize_text_field( $v );
+        },
+    ) );
 } );
 
 /**
@@ -375,7 +403,7 @@ function ipob_publisher_render_admin_page() {
     // Handle Manual Trigger
     if ( isset( $_POST['ipob_trigger_publish'] ) && check_admin_referer( 'ipob_trigger_publish_action', 'ipob_trigger_nonce' ) ) {
         $custom_topic = isset( $_POST['ipob_custom_topic'] ) ? sanitize_text_field( wp_unslash( $_POST['ipob_custom_topic'] ) ) : '';
-        $result = ipob_publisher_dispatch_github( $custom_topic );
+        $result = ipob_publisher_dispatch_github( $custom_topic, false, array( 'source' => 'wp-admin' ) );
         if ( is_wp_error( $result ) ) {
             $message  = 'Trigger Failed: ' . $result->get_error_message();
             $msg_type = 'error';
@@ -426,6 +454,8 @@ function ipob_publisher_render_admin_page() {
                 <p><strong><?php echo esc_html( $message ); ?></strong></p>
             </div>
         <?php endif; ?>
+
+        <?php ipob_publisher_render_layers_table(); ?>
 
         <!-- METRICS CARDS -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0;">
@@ -621,6 +651,29 @@ function ipob_publisher_render_admin_page() {
                         <td>
                             <input name="ipob_publisher_watchdog_gap" type="number" id="ipob_publisher_watchdog_gap" value="<?php echo esc_attr( $watchdog_gap ); ?>" class="small-text" min="30" max="180" /> minutes
                             <p class="description">Max minutes without a published post during active hours before watchdog triggers (Default: 65).</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="ipob_publisher_observer_enabled">Publishing observer (L2)</label></th>
+                        <td>
+                            <label>
+                                <input name="ipob_publisher_observer_enabled" type="checkbox" id="ipob_publisher_observer_enabled" value="1" <?php checked( '1', get_option( 'ipob_publisher_observer_enabled', '1' ) ); ?> />
+                                Every 5 min: re-dispatch GitHub at :25 with the fix, publish an evergreen IPO guide itself at :40 if the slot is still empty
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="ipob_publisher_gemini_key">Gemini API key</label></th>
+                        <td>
+                            <input name="ipob_publisher_gemini_key" type="password" id="ipob_publisher_gemini_key" value="" autocomplete="off" class="regular-text" placeholder="<?php echo ipob_publisher_gemini_key() ? 'saved (leave empty to keep)' : 'paste key from Google AI Studio'; ?>" />
+                            <p class="description">Used only by the observer's evergreen fallback post. Never shown again after saving.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="ipob_publisher_alert_email">Alert email</label></th>
+                        <td>
+                            <input name="ipob_publisher_alert_email" type="email" id="ipob_publisher_alert_email" value="<?php echo esc_attr( get_option( 'ipob_publisher_alert_email', get_option( 'admin_email' ) ) ); ?>" class="regular-text" />
+                            <p class="description">One email per gap when a slot ends with no post from any publisher.</p>
                         </td>
                     </tr>
                     <tr>
@@ -1045,7 +1098,7 @@ add_action( 'rest_api_init', function () {
             }
 
             $topic = sanitize_text_field( (string) $request->get_param( 'topic' ) );
-            $result = ipob_publisher_dispatch_github( $topic, false );
+            $result = ipob_publisher_dispatch_github( $topic, false, array( 'source' => 'wp-phone' ) );
 
             if ( is_wp_error( $result ) ) {
                 return rest_ensure_response( array(
