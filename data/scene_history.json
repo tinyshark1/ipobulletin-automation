@@ -2029,15 +2029,119 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": false
+  },
+  {
+   "date": "2026-10-09T09:13:12",
+   "slug": "blue-origin-ipo-what-bezoss-signal-means-for-space-sector-in-v2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "101010900c0e5c6d",
+   "story": "ipo_open",
+   "sector": "space_aerospace",
+   "scene_id": "product:space_aerospace",
+   "setting": "in Indore",
+   "shot": "low-angle shot",
+   "light": "bright midday light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a reusable rocket lifting off from a coastal launch pad at dawn, bright exhaust plume",
+   "hint_source": "keyword",
+   "hint_sector": "space_aerospace",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BLUE ORIGIN \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-09T09:13:36",
+   "slug": "tcs-q2-profit-hits-13884-cr-declares-12share-dividend-v2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "544c4c656727374d",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:it_services",
+   "setting": "in Delhi NCR",
+   "shot": "close-up detail shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "people working on computers, developing software and providing technology services",
+   "hint_source": "profile",
+   "hint_sector": "it_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "TCS: Q2 PROFIT HITS \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-09T09:13:58",
+   "slug": "small-cap-investors-market-correction-triggers-losses-valuat-v2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c6cdcd46670e2a2a",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Mumbai",
+   "shot": "wide establishing shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a financial institution that provides services for buying and selling shares of companies",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "SMALL \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-09T09:14:16",
+   "slug": "acme-india-ipo-allotment-how-to-check-status-listing-day-out-v2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "e4a4e59486160c1e",
+   "story": "allotment",
+   "sector": null,
+   "scene_id": "story:allotment:2",
+   "setting": "in Lucknow",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "ACME INDIA \u00b7 IPO ALLOTMENT"
+  },
+  {
+   "date": "2026-10-09T09:14:59",
+   "slug": "indian-ipo-market-why-demand-remains-robust-amidst-broader-w-v2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "64648e7207066571",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Coimbatore",
+   "shot": "high-angle overhead shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "facilitates the buying and selling of newly issued company shares to the public",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INDIAN \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 6.172
+  "2026-10": 6.574
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 108
+  "2026-10": 114
  },
- "provider_seq": 114
+ "provider_seq": 119,
+ "spend": {
+  "2026-10": 0.0044
+ },
+ "extra_calls": {
+  "2026-10": {
+   "vision": 5,
+   "profile": 4
+  }
+ }
 }

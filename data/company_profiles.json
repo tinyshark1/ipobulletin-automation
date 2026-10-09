@@ -1,0 +1,20 @@
+{
+ "indian": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-10-09",
+  "what_it_does": "facilitates the buying and selling of newly issued company shares to the public"
+ },
+ "small": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-10-09",
+  "what_it_does": "a financial institution that provides services for buying and selling shares of companies"
+ },
+ "tcs q2 profit hits": {
+  "confidence": "high",
+  "sector": "information_technology",
+  "updated": "2026-10-09",
+  "what_it_does": "people working on computers, developing software and providing technology services"
+ }
+}
