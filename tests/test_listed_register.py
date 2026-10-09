@@ -153,6 +153,7 @@ def test_every_ipo_date_must_be_in_the_dossier_or_feed():
 # ---- fallback --------------------------------------------------------------------------------------------------
 def test_fallback_never_returns_ipo_or_drhp_items(monkeypatch):
     monkeypatch.setattr(F, "is_duplicate", lambda *a, **k: False)
+    monkeypatch.setattr(F, "covered_recently", lambda *a, **k: False)   # no live-site lookup in tests
     got = F.get_fallback_topics(10)
     assert got and all("ipo news" not in t["category"].lower() for t in got)
     assert not any(w in t["title"].lower() for t in got for w in ("hdb financial", "hexaware", "nsdl", "ather"))
