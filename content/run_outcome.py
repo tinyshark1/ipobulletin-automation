@@ -159,7 +159,13 @@ def finish(path: Path = None, now: _dt.datetime = None) -> Dict:
     if outcome not in NEUTRAL and os.getenv("SLOT_REPORTS", "on").lower() != "off":
         try:
             from content import slot_control
-            slot_control.report(outcome, reason, extra={"posts": details.get("posts", []),
+            try:
+                from content.text_spend_guard import RUN_TOKENS
+                tokens = int(RUN_TOKENS.get("total", 0))
+            except Exception:
+                tokens = 0
+            reported = f"[tokens={tokens}] {reason}" if tokens else reason      # first: reasons are cut at 300 chars
+            slot_control.report(outcome, reported, extra={"posts": details.get("posts", []),
                                                         "run": os.getenv("GITHUB_RUN_NUMBER", "")})
         except Exception:
             pass

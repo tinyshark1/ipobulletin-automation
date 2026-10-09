@@ -1,0 +1,9 @@
+.git
+**/__pycache__
+.pytest_cache
+tests/
+wp-plugin/
+node_modules/
+docs/
+*.zip
+.env

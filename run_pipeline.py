@@ -171,7 +171,8 @@ def _run():
     # 0. Synchronize with Cloud
     print("\n[0/5] Synchronizing latest cloud state from GitHub...")
     from content.cloud_local_sync import git_pull_latest, update_handoff_state, git_commit_and_push
-    git_pull_latest()
+    if os.getenv("SKIP_GIT_SYNC") != "1":           # Cloud Run (L3) has no checkout and must not need GitHub
+        git_pull_latest()
 
     # 1. Test WordPress Connection
     print("\n[1/5] Testing WordPress API connection...")
@@ -741,7 +742,8 @@ def _run():
         env_label = "cloud (github-actions)" if os.getenv("GITHUB_ACTIONS") else "localhost (pc)"
         print(f"\n[SYNC] Updating exchange handoff and synchronizing state to GitHub ({env_label})...")
         update_handoff_state(env_label, new_publishes=newly_published)
-        git_commit_and_push(env_label)
+        if os.getenv("SKIP_GIT_SYNC") != "1":
+            git_commit_and_push(env_label)
 
 if __name__ == "__main__":
     run()
