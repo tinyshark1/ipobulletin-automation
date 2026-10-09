@@ -1957,15 +1957,33 @@
    "hint_sector": "retail",
    "hint_confidence": "medium",
    "logo": false
+  },
+  {
+   "date": "2026-10-09T03:09:10",
+   "slug": "grey-market-premium-unofficial-ipo-price-discovery-hidden-risks-for-investors",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c2c2c29292525218",
+   "story": "gmp",
+   "sector": null,
+   "scene_id": "story:neutral:2",
+   "setting": "in Mumbai",
+   "shot": "wide establishing shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 5.932
+  "2026-10": 5.999
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 104
+  "2026-10": 105
  },
- "provider_seq": 110
+ "provider_seq": 111
 }

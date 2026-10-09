@@ -251,14 +251,6 @@
   "name": "Glass Wall Systems (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GLASSWALL&series=EQ&type=Past"
  },
- "gracecancerfoundationzczp": {
-  "dates": [
-   "2026-10-07",
-   "2026-10-09"
-  ],
-  "name": "Grace Cancer Foundation - ZCZP",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GCFZCZP&series=DEBT&type=Active"
- },
  "greenasiaimpex": {
   "dates": [
    "2026-09-24",
@@ -276,6 +268,14 @@
   ],
   "name": "Happy Steels Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HAPPY&series=SME&type=Past"
+ },
+ "hdfireprotect": {
+  "dates": [
+   "2026-10-13",
+   "2026-10-15"
+  ],
+  "name": "HD Fire Protect Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HDFIRE&series=EQ&type=Upcoming"
  },
  "heromotors": {
   "dates": [
@@ -627,6 +627,14 @@
   "name": "Qualiance International Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=QUALIANCE&series=SME&type=Past"
  },
+ "ravitaengineeringservices": {
+  "dates": [
+   "2026-10-13",
+   "2026-10-15"
+  ],
+  "name": "Ravita Engineering Services Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RAVITA&series=SME&type=Upcoming"
+ },
  "raysofbeliefforprofitsocialenterprisefpse": {
   "dates": [
    "2026-09-01",
@@ -728,7 +736,7 @@
  "smcglobalsecurities": {
   "dates": [
    "2026-10-05",
-   "2026-10-16"
+   "2026-10-09"
   ],
   "name": "SMC Global Securities Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMCG04&series=DEBT&type=Active"
