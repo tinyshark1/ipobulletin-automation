@@ -8,6 +8,8 @@ on:
   push:
     branches: [main]
     paths: ["**.py", "requirements.txt", "cloud/**", "config/**", ".github/workflows/cloud-image.yml"]
+  pull_request:
+    paths: ["cloud/**", "requirements.txt", ".dockerignore", ".github/workflows/cloud-image.yml"]
   workflow_dispatch:
 
 permissions:
@@ -19,8 +21,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # PRs: prove the image builds and the entrypoint starts (no push, no GCP access needed)
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -f cloud/Dockerfile -t ipob-publisher-check .
+      - name: Entrypoint starts (cheap check only)
+        run: docker run --rm -e WORDPRESS_URL=http://127.0.0.1:9 ipob-publisher-check python -m cloud.run_job --check-only
+
   build:
-    if: vars.GCP_PROJECT_ID != ''
+    if: github.event_name != 'pull_request' && vars.GCP_PROJECT_ID != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
