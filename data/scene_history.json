@@ -1993,15 +1993,51 @@
    "hint_sector": null,
    "hint_confidence": "none",
    "logo": false
+  },
+  {
+   "date": "2026-10-09T06:57:46",
+   "slug": "sp-500-nasdaq-decline-crude-surge-chip-stocks-weigh-on-us-markets",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "978f9fadad8f9f3b",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "story:stock_move:2",
+   "setting": "in Ahmedabad",
+   "shot": "low-angle shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
+  },
+  {
+   "date": "2026-10-09T08:08:21",
+   "slug": "us-markets-five-charts-signal-stretched-valuations-prompting-investor-caution",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c1878507161241f3",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:3",
+   "setting": "in Jaipur",
+   "shot": "wide establishing shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 6.038
+  "2026-10": 6.172
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 106
+  "2026-10": 108
  },
- "provider_seq": 112
+ "provider_seq": 114
 }
