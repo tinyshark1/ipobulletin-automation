@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5112,
+      "title": "Indian Markets: Recovery Tested by Oil Prices & Q2 Earnings Season",
+      "link": "https://ipobulletin.com/market-analysis/indian-markets-recovery-tested-by-oil-prices-q2-earnings-season/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-09 02:24:41 PM IST"
+    },
+    {
       "id": 5109,
       "title": "Microsoft's AI Push vs. Headwinds: New Surface & H-1B Impact on MSFT Stock",
       "link": "https://ipobulletin.com/market-analysis/microsofts-ai-push-vs-headwinds-new-surface-h-1b-impact-on-msft-stock/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/?p=4996",
       "environment": "cloud (github-actions)",
       "time": "2026-10-08 02:10:15 PM IST"
-    },
-    {
-      "id": 4991,
-      "title": "Blue Origin IPO: What Bezos's Signal Means for Space Sector Investors",
-      "link": "https://ipobulletin.com/ipo-news-analysis/blue-origin-ipo-what-bezoss-signal-means-for-space-sector-investors/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-08 12:57:58 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-09 01:27:15 PM IST",
+  "last_updated_at": "2026-10-09 02:24:41 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 01:27:15 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 02:24:41 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-09T19:54:41+05:30",
+      "outcome": "published",
+      "reason": "#5112",
+      "run_id": "37943794875",
+      "run_number": "1157",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 111,
+        "posts": [
+          5112
+        ]
+      }
+    },
     {
       "at": "2026-10-09T19:21:37+05:30",
       "outcome": "not_due",
