@@ -9,8 +9,13 @@ Recovered (issue closed) when the latest run succeeded and the newest post is fr
     python3 tools/publisher_health.py --current success|failure   # end of each publish run (if: always())
     python3 tools/publisher_health.py                              # scheduled monitor (publish-monitor.yml)
 
-Env: GITHUB_TOKEN (issues: write, actions: read), GITHUB_REPOSITORY, WORDPRESS_URL, optional RUN_URL.
-Stdlib only, so the monitor needs no pip install. Never prints secrets.
+Escalation (publishing guarantee, item 4): the first time a gap is seen (keyed by the newest post's ID) the owner
+also gets one email from news@ (mailer/, stdlib) with the reasons and the last 3 run outcomes
+(h-a-exchange/tracker.json); the issue body carries the marker, so later checks of the same gap don't email again.
+
+Env: GITHUB_TOKEN (issues: write, actions: read), GITHUB_REPOSITORY, WORDPRESS_URL, optional RUN_URL;
+email: NEWS_SMTP_PASSWORD and OWNER_ALERT_TO (falls back to DIGEST_PREVIEW_TO).
+Stdlib only, so the monitor needs no pip install. Never prints secrets or addresses.
 """
 from __future__ import annotations
 
@@ -27,7 +32,7 @@ WORKFLOW = "publish.yml"
 MAX_AGE_H = 3.0                 # max gap between posts inside the publishing window
 IST = _dt.timezone(_dt.timedelta(hours=5, minutes=30))
 WINDOW = (7, 23)                # IST hours, same as content/publish_pace.py
-MISSED_SLOT_MINUTES = 75        # work order B11: no post for 75 min inside the window while under the cap
+MISSED_SLOT_MINUTES = 90        # publishing guarantee: no post for 90 min inside the window while under the cap
 
 
 def missed_slot_minutes() -> int:
@@ -166,6 +171,43 @@ def assess(runs: list, current: str = "", run_url: str = "", post=None, now: _dt
             "failed_runs": [r for r in seq[:fails] if r.get("url")], "fails": fails}
 
 
+def gap_key(post) -> str:
+    return str(post[0]) if post else "unknown"
+
+
+def marker(key: str) -> str:
+    return f"<!-- ipob-alert-gap:{key} -->"
+
+
+def last_outcomes(n: int = 3) -> list:
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+        from content.run_outcome import summary_lines
+        return summary_lines(n)
+    except Exception:
+        return []
+
+
+def send_owner_email(subject: str, text: str) -> bool:
+    """One email to the owner from news@; False when not configured or not sent (never raises)."""
+    to = [a.strip() for a in (os.getenv("OWNER_ALERT_TO") or os.getenv("DIGEST_PREVIEW_TO") or "").split(",")
+          if a.strip()]
+    if not to or not os.getenv("NEWS_SMTP_PASSWORD"):
+        print("[HEALTH] owner email not configured; issue only")
+        return False
+    try:
+        import html as _html
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+        from mailer.send import Message, get_sender, send_all
+        sender = get_sender()
+        html_body = "<pre style='font-family:monospace;white-space:pre-wrap'>" + _html.escape(text) + "</pre>"
+        res = send_all([Message(a, subject, html_body, text) for a in to], sender, label="publisher alert")
+        return bool((res or {}).get("sent"))
+    except Exception as e:
+        print(f"[HEALTH] owner email not sent ({type(e).__name__})")
+        return False
+
+
 def body(a: dict, post) -> str:
     now = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).strftime("%d %b %Y, %H:%M IST")
     lines = [f"**The publisher looks stalled** (checked {now}).", ""]
@@ -174,6 +216,9 @@ def body(a: dict, post) -> str:
         lines += ["", "Failed runs:"] + [f"- {r['url']}" for r in a["failed_runs"]]
     if post:
         lines += ["", f"Newest post: {post[1]} (ID {post[0]}, {post[2]:.1f} h ago)"]
+    outs = last_outcomes(3)
+    if outs:
+        lines += ["", "Last 3 publish runs:"] + [f"- {o}" for o in outs]
     lines += ["", "This issue updates itself and closes automatically after the next successful run.",
               "Check https://www.githubstatus.com if the runs failed before starting (runner not acquired)."]
     return "\n".join(lines)
@@ -201,6 +246,12 @@ def main(argv=None, gh=None, post_fn=newest_post, count_fn=posts_today) -> int:
         issue = gh.open_issue()
         if a["stalled"]:
             text = body(a, post)
+            key = gap_key(post)
+            alerted = bool(issue) and marker(key) in (issue.get("body") or "")
+            if not alerted:
+                sent = send_owner_email("IPO Bulletin: publishing has stopped", text)
+                print(f"[HEALTH] owner alert for gap after post {key}: {'emailed' if sent else 'issue only'}")
+            text += "\n\n" + marker(key)
             if issue:
                 gh.update(issue["number"], text)
                 print(f"[HEALTH] stalled: updated issue #{issue['number']}")

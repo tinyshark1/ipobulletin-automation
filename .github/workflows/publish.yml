@@ -17,6 +17,18 @@ on:
         description: 'Force publish (bypass cooldown). Default false: manual runs follow the publishing rules.'
         required: false
         default: 'false'
+      recovery:
+        description: 'Recovery mode: widen the search (all news, NSE upcoming issues, evergreen bank). Gates unchanged.'
+        required: false
+        default: 'false'
+      model:
+        description: 'primary | backup (start with the backup Gemini model, e.g. after a model error)'
+        required: false
+        default: 'primary'
+      source:
+        description: 'Who dispatched the run (recorded in the run outcome): manual | wp-watchdog | backstop | ...'
+        required: false
+        default: 'manual'
   repository_dispatch:
     types: [watchdog, publish_watchdog]
 
@@ -52,10 +64,15 @@ jobs:
           FORCE_PUBLISH: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.force != 'false') && '1' || '' }}
           WATCHDOG_TRIGGER: ${{ (github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && github.event.inputs.force == 'false')) && '1' || '0' }}
           PUBLISH_END_HOUR: ${{ vars.PUBLISH_END_HOUR || '24' }}
+          PUBLISH_SOURCE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.source || github.event_name }}
         run: |
-          N=$(python3 -m content.publish_pace) || N=1
+          N=$(python3 -m content.publish_pace 2>pace_why.txt) || N=1
+          cat pace_why.txt
           echo "n=$N" >> "$GITHUB_OUTPUT"
-          [ "$N" = "0" ] && echo "No publishing slot this run; skipping installs and generation." || true
+          if [ "$N" = "0" ]; then
+            echo "No publishing slot this run; skipping installs and generation."
+            python3 -m content.run_outcome record --from-pace --outcome not_due --reason "$(head -c 300 pace_why.txt)" || true
+          fi
 
       - name: Set up Python 3.12
         if: steps.pace.outputs.n != '0'
@@ -98,7 +115,6 @@ jobs:
           WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
           WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PUBLISH_STATUS: 'publish'
           PYTHONUNBUFFERED: '1'
           IPOB_API_KEY: ${{ secrets.IPOB_API_KEY }}
@@ -108,7 +124,11 @@ jobs:
           SCENE_MAX_PER_DAY: ${{ secrets.SCENE_MAX_PER_DAY }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           SCENE_PROVIDER_MODE: 'alternate'
-          ANTHROPIC_MODEL: 'claude-haiku-4-5'
+          # Publishing guarantee: Gemini / Vertex only (no Claude at run time); recovery / backup model on request
+          RECOVERY_MODE: ${{ github.event.inputs.recovery == 'true' && 'on' || '' }}
+          MODEL_PREFERENCE: ${{ github.event.inputs.model || 'primary' }}
+          PUBLISH_SOURCE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.source || github.event_name }}
+          PUBLISH_LAYER: 'L1'
           SCENE_IMAGES: 'on'
           QUALITY_GATE: 'on'
           # Subscriber email: off | digest | instant. Default digest = no per-post emails (Morning Brief only).
@@ -143,6 +163,13 @@ jobs:
           python hermes/editorial_agent.py
           python run_pipeline.py
 
+      - name: Record the run outcome if the pipeline didn't (crash / timeout)
+        if: always() && steps.pace.outputs.n != '0'
+        continue-on-error: true
+        env:
+          PUBLISH_SOURCE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.source || github.event_name }}
+        run: python3 -m content.run_outcome finalize --status "${{ job.status }}"
+
       - name: Commit and Push Publication Tracker State
         if: always()
         continue-on-error: true
@@ -163,4 +190,7 @@ jobs:
           WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '15' }}
+          NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
+          OWNER_ALERT_TO: ${{ secrets.OWNER_ALERT_TO }}
+          DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}
         run: python3 tools/publisher_health.py --current "${{ job.status == 'success' && 'success' || 'failure' }}"

@@ -9,6 +9,29 @@ from config import GEMINI_API_KEY, ANTHROPIC_API_KEY, CATEGORIES, MASTER_PLATFOR
 
 import re
 from datetime import datetime
+from content import retry as _retry
+
+
+def backup_first(models: list) -> list:
+    """MODEL_PREFERENCE=backup (a re-dispatch after a model error): start with the second model, primary last."""
+    if os.getenv("MODEL_PREFERENCE", "").lower() == "backup" and len(models) > 1:
+        return models[1:] + models[:1]
+    return list(models)
+
+
+def claude_fallback_enabled() -> bool:
+    """Publishing runs on Gemini / Vertex only (owner, 9 Oct): Claude is never needed at run time.
+    ALLOW_CLAUDE_FALLBACK=on re-enables it as an extra fallback."""
+    return os.getenv("ALLOW_CLAUDE_FALLBACK", "off").lower() in ("on", "1", "true", "yes")
+
+
+def _note_api_error(what: str) -> None:
+    """Counts a model / API failure in this run's outcome (content/run_outcome.py)."""
+    try:
+        from content import run_outcome
+        run_outcome.note_api_error(what)
+    except Exception:
+        pass
 
 SYSTEM_INSTRUCTION = """
 You are a senior financial journalist and equity research analyst for IPO Bulletin (ipobulletin.com),
@@ -284,18 +307,21 @@ Return strictly valid JSON format with these exact keys:
                 try:
                     client = genai.Client(vertexai=True, api_key=key) if vertex else genai.Client(api_key=key)
                     models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-pro"] if vertex else ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-pro"]
+                    models_to_try = backup_first(models_to_try)
                     for m_name in models_to_try:
+                        if _retry.skip_model(f"{m_name}/{'vertex' if vertex else 'direct'}"):
+                            continue
                         try:
                             cfg = types.GenerateContentConfig(
                                 temperature=0.4,
                                 response_mime_type="application/json",
                                 system_instruction=SYSTEM_INSTRUCTION
                             )
-                            resp = client.models.generate_content(
+                            resp = _retry.call(lambda: client.models.generate_content(
                                 model=m_name,
                                 contents=prompt,
                                 config=cfg
-                            )
+                            ), label=m_name)
                             if resp and resp.text:
                                 usage = getattr(resp, "usage_metadata", None)
                                 if usage:
@@ -335,6 +361,9 @@ Return strictly valid JSON format with these exact keys:
                                     print(f"[WARN] {m_name} returned incomplete structure. Rotating to next model...")
                         except Exception as me:
                             print(f"[WARN] {m_name} ({'Vertex' if vertex else 'Direct'}) generation error: {me}")
+                            _note_api_error(f"{m_name}: {type(me).__name__} {str(me)[:80]}")
+                            if _retry.is_transient(me):
+                                _retry.model_failed(f"{m_name}/{'vertex' if vertex else 'direct'}")
                             continue
                 except Exception as ce:
                     print(f"[WARN] GenAI Client init error (vertex={vertex}): {ce}")
@@ -363,7 +392,7 @@ Return strictly valid JSON format with these exact keys:
         "gemini-3-flash-preview",
     ]
 
-    for model_name in GEMINI_MODELS:
+    for model_name in backup_first(GEMINI_MODELS):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
         data = json.dumps(payload).encode("utf-8")
         req = urllib.request.Request(
@@ -373,9 +402,10 @@ Return strictly valid JSON format with these exact keys:
         )
 
         try:
-            with urllib.request.urlopen(req, timeout=55) as response:
-                res_body = response.read().decode("utf-8")
-                result = json.loads(res_body)
+            def _fetch(req=req):
+                with urllib.request.urlopen(req, timeout=55) as response:
+                    return json.loads(response.read().decode("utf-8"))
+            result = _retry.call(_fetch, label=model_name)
 
             candidates = result.get("candidates", [])
             if candidates:
@@ -391,11 +421,13 @@ Return strictly valid JSON format with these exact keys:
                         continue
 
         except urllib.error.HTTPError as e:
+            _note_api_error(f"{model_name}: HTTP {e.code}")
             if e.code in [429, 404]:
                 print(f"[INFO] Model {model_name} returned {e.code}. Rotating to next model...")
                 continue
             print(f"[ERROR] Error calling {model_name}: {e}")
         except Exception as e:
+            _note_api_error(f"{model_name}: {type(e).__name__}")
             print(f"[ERROR] Error calling {model_name}: {e}")
 
     print("[ERROR] All Gemini models exhausted or unavailable.")
@@ -485,9 +517,10 @@ Respond strictly with valid JSON:
                 "anthropic-version": "2023-06-01"
             }
         )
-        with urllib.request.urlopen(req, timeout=60) as response:
-            res_body = response.read().decode("utf-8")
-            result = json.loads(res_body)
+        def _fetch():
+            with urllib.request.urlopen(req, timeout=60) as response:
+                return json.loads(response.read().decode("utf-8"))
+        result = _retry.call(_fetch, label="Claude")
 
         text_content = result["content"][0]["text"]
         if text_content.startswith("```json"):
@@ -501,9 +534,11 @@ Respond strictly with valid JSON:
         except Exception:
             detail = ""
         print(f"[ERROR] Error calling Claude API: HTTP {e.code} {detail}")
+        _note_api_error(f"Claude: HTTP {e.code}")
         return None
     except Exception as e:
         print(f"[ERROR] Error calling Claude API: {e}")
+        _note_api_error(f"Claude: {type(e).__name__}")
         return None
 
 def sanitize_html_for_dark_mode(html_content: str) -> str:
@@ -858,6 +893,8 @@ def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[
     # IPO-specific section checks (only for IPO articles)
     title_lower = title.lower()
     is_ipo = any(k in title_lower for k in ["ipo opens", "ipo listing", "ipo subscription", "mainboard", "sme ipo", "ipo allotment", "gmp"])
+    if (source_item or {}).get("evergreen"):
+        is_ipo = False      # evergreen explainer (research/evergreen_bank.py): no single issue, so no lot / GMP figures to cite
     if is_ipo:
         # GMP section or explicit "not available" notice required
         has_gmp = any(k in content.lower() for k in ["grey market premium", "gmp", "grey market"])
@@ -927,7 +964,7 @@ def generate_article(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any
     if GEMINI_API_KEY:
         article = generate_article_gemini(topic_info, dossier=dossier)
 
-    if not article and ANTHROPIC_API_KEY:
+    if not article and ANTHROPIC_API_KEY and claude_fallback_enabled():
         print("[INFO] Falling back to Anthropic Claude API...")
         article = generate_article_claude(topic_info, dossier=dossier)
 

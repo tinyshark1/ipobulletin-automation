@@ -41,6 +41,7 @@ from publisher.wp_client import test_connection, upload_featured_image, upload_m
 from seo.ai_schema_builder import AUTHOR_NAME, AUTHOR_DESCRIPTION
 from quality import publish_rules as rules
 from content import publish_pace as pace
+from content import run_outcome
 
 def slugify(text: str) -> str:
     cleaned = re.sub(r"[^\w\s-]", "", text.lower())
@@ -62,6 +63,69 @@ def is_fallback_item(item) -> bool:
     return item.get("source") == "IPO Bulletin Research Bureau" or "/research-desk/" in str(item.get("url", ""))
 
 
+def nse_upcoming_items() -> list:
+    """Recovery mode: NSE's own upcoming-issues list as candidates (exchange data, so dates / prices are grounded)."""
+    from datetime import datetime, timezone
+    try:
+        from research.ipo_calendar_updater import fetch_nse_json, parse_nse_upcoming
+        rows = parse_nse_upcoming(fetch_nse_json())
+    except Exception as e:
+        print(f"[RECOVERY] NSE upcoming issues unavailable ({type(e).__name__})")
+        return []
+    out = []
+    for r in rows:
+        band = r.get("priceBand") or {}
+        price = (f"₹{band['min']:,.0f}-₹{band['max']:,.0f}" if band.get("min") else
+                 f"₹{band['max']:,.0f}" if band.get("max") else "price band to be announced")
+        seg = "SME" if r.get("series") == "SME" else "mainboard"
+        out.append({
+            "title": f"{r['companyName']} IPO: Price Band, Issue Dates & What Investors Should Know",
+            "source": "NSE", "category": "IPO News & Analysis", "company": r["companyName"],
+            "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo",
+            "published_at": datetime.now(timezone.utc).isoformat(),
+            "summary": (f"{r['companyName']} ({seg}, NSE symbol {r.get('symbol') or 'n/a'}) public issue: opens "
+                        f"{r.get('issueStartDate')}, closes {r.get('issueEndDate')}, {price} (NSE upcoming issues list)."),
+        })
+    print(f"[RECOVERY] {len(out)} upcoming issue(s) from NSE added as candidates")
+    return out
+
+
+def _news_time(item) -> float:
+    from quality.prepublish_gate import _parse_item_date
+    try:
+        d = _parse_item_date(item)
+        return d.timestamp() if d else 0.0
+    except Exception:
+        return 0.0
+
+
+def evergreen_items(n: int) -> list:
+    """Recovery mode, last resort: topics from research/evergreen_bank.py (7-day repeat window, title check)."""
+    try:
+        from research import evergreen_bank as bank
+        from quality.prepublish_gate import near_duplicate
+        items = bank.candidates(n, bank.recent_titles(), near_dup=near_duplicate)
+    except Exception as e:
+        print(f"[RECOVERY] evergreen bank unavailable ({type(e).__name__})")
+        return []
+    for it in items:
+        print(f"[RECOVERY] evergreen topic: '{it['title'][:70]}'")
+    return items
+
+
+def _fresh_evergreen(n: int, taken: set) -> list:
+    """Up to n evergreen topics whose topic this run hasn't tried yet (and remember them as tried)."""
+    out = []
+    for it in evergreen_items(n + len(taken)):
+        if it["company"] in taken:
+            continue
+        taken.add(it["company"])
+        out.append(it)
+        if len(out) >= n:
+            break
+    return out
+
+
 def get_site_total_published_count() -> int:
     """Returns total published articles recorded in database to ensure seamless cadence across runs."""
     try:
@@ -76,12 +140,33 @@ def get_site_total_published_count() -> int:
         return 0
 
 def run():
+    """One publish run; always ends with one structured outcome in h-a-exchange/tracker.json (run_outcome.py)."""
+    try:
+        _run()
+    except Exception as e:
+        run_outcome.note_api_error(f"pipeline crashed: {type(e).__name__}: {str(e)[:120]}")
+        raise
+    finally:
+        run_outcome.finish()
+
+
+def _run():
     print("=" * 60)
     print("  IPO BULLETIN AI CONTENT ENGINE - AUTOMATION PIPELINE")
     print("=" * 60)
     if MAX_POSTS_PER_RUN <= 0:
         print("[PACE] Nothing to publish this run (daily cap reached or not due yet; content/publish_pace.py).")
+        run_outcome.note("pace", pace.slot()[1])
         return
+
+    # Starvation recovery (publishing guarantee, item 2): 2 empty runs in a row inside the window -> widen the
+    # search this run (all news, newest first, NSE upcoming issues, more verified candidates, evergreen bank).
+    from datetime import datetime as _now_dt
+    _today_n = pace.posts_today(_now_dt.now(pace.IST))
+    recovery = run_outcome.recovery_due(below_cap=_today_n < 0 or _today_n < pace.daily_cap())
+    run_outcome.note("recovery", recovery)
+    if recovery:
+        print("[RECOVERY] The last 2 runs inside the window published nothing: recovery mode for this run.")
 
     # 0. Synchronize with Cloud
     print("\n[0/5] Synchronizing latest cloud state from GitHub...")
@@ -92,10 +177,19 @@ def run():
     print("\n[1/5] Testing WordPress API connection...")
     conn = test_connection()
     if not conn.get("success"):
+        run_outcome.note_api_error(f"WordPress connection failed: {str(conn.get('error'))[:120]}")
         print(f"[!] WordPress connection failed: {conn.get('error')}")
         print("[!] Please verify your .env file credentials using 'python setup_credentials.py'")
         return
     print(f"[OK] Connected to WordPress as user: {conn.get('user')} (ID: {conn.get('id')})")
+
+    # Slot lock (content/slot_control.py): another layer (WordPress observer / Cloud Run) may own this hour.
+    from content import slot_control
+    granted, lock_why = slot_control.acquire()
+    print(f"[SLOT] {lock_why}")
+    if not granted:
+        run_outcome.note("pace", f"not due: {lock_why}")
+        return
 
     # 1.05 Keep the public author profile honest (Raj's 2026-09-21 E-E-A-T directive: the
     # /author/... page was empty -- "admin" with no bio, no named person). Idempotent --
@@ -160,6 +254,8 @@ def run():
     # / social_pulse.py), so running these four concurrently too is a further, compounding
     # win rather than redundant with those internal changes.
     hermes_items = fetch_hermes_pending_directives()
+    if recovery:
+        os.environ["RSS_ITEMS_PER_FEED"] = os.getenv("RECOVERY_RSS_ITEMS_PER_FEED", "40")
     with ThreadPoolExecutor(max_workers=4) as pool:
         trending_future = pool.submit(get_google_trends_topics)
         google_future = pool.submit(get_all_google_news_topics)
@@ -175,6 +271,12 @@ def run():
 
     # Prioritize Hermes editorial directives FIRST!
     all_items = hermes_items + trending_items + google_items + rss_items + social_items
+    if recovery:
+        # Freshest news first (stale stories are dropped below), then NSE's upcoming issues.
+        news = sorted(trending_items + google_items + rss_items + social_items, key=_news_time, reverse=True)
+        all_items = hermes_items + news + nse_upcoming_items()
+    verify_target = max(3, MAX_POSTS_PER_RUN) if recovery else MAX_POSTS_PER_RUN
+    run_outcome.note("candidates", len(all_items))
 
     # 3. Deduplication and Multi-Source Fact Verification
     print("\n[3/5] Deduplicating and cross-verifying facts across primary financial sources...")
@@ -251,7 +353,7 @@ def run():
         if cand_kw:
             batch_keyword_sets.append(cand_kw)
         fresh_items.append(item)
-        if len(fresh_items) >= MAX_POSTS_PER_RUN:
+        if len(fresh_items) >= verify_target:
             break
 
     # Prioritize manual custom topic if dispatched via Mobile App or GitHub Action
@@ -310,6 +412,8 @@ def run():
     budget_note = " (stopped early: verification time budget reached)" if budget_exhausted else ""
     print(f"[OK] Final queue: {len(fresh_items)} verified topics to process (Target: {MAX_POSTS_PER_RUN}){budget_note}")
 
+    if not fresh_items and recovery:
+        fresh_items = _fresh_evergreen(3, batch_entities)
     if not fresh_items:
         print("[i] No verified topics to publish right now. All caught up!")
         return
@@ -319,7 +423,7 @@ def run():
     published_count = 0
     newly_published = []
     candidate_queue = list(fresh_items)
-    max_attempts = int(os.getenv("MAX_GENERATION_ATTEMPTS", "6"))
+    max_attempts = int(os.getenv("MAX_GENERATION_ATTEMPTS", "10" if recovery else "6"))
     attempts = 0
     consecutive_gen_failures = 0
 
@@ -329,6 +433,7 @@ def run():
         pace_mode, pace_why = pace.slot(current_batch_count=published_count)
         if not pace_mode:
             print(f"[PACE] {pace_why}. Stopping.")
+            run_outcome.note("pace", pace_why)
             break
         if not candidate_queue:
             shortfall = MAX_POSTS_PER_RUN - published_count
@@ -346,6 +451,8 @@ def run():
                     print(f"[REPLENISH INJECTED] '{r_item.get('title')[:60]}' (Entity: {r_ent})")
             except Exception as re_err:
                 print(f"[WARN] Replenish failed: {re_err}")
+            if not candidate_queue and recovery:
+                candidate_queue.extend(_fresh_evergreen(3, batch_entities))
 
             if not candidate_queue:
                 print("[WARN] No further candidate topics available. Exiting publish loop.")
@@ -507,6 +614,7 @@ def run():
         # auto-removes verdict boxes / fake verification claims / placeholder tables, then checks
         # freshness, facts against api.ipobulletin.com, advice language and duplicates.
         post_status = PUBLISH_STATUS
+        hold_reasons = []
         try:
             from quality.prepublish_gate import review_article
             gate = review_article(title=title, content_html=content_html, item=item, dossier=dossier, category=category)
@@ -519,6 +627,7 @@ def run():
                 continue
             if gate.status == "draft":
                 post_status = "draft"
+                hold_reasons.append("quality gate: " + "; ".join(gate.issues or gate.blocks)[:160])
                 print(f"[QUALITY] Saving '{title[:60]}' as DRAFT for human review.")
         except Exception as e_gate:
             print(f"[WARN] Quality gate unavailable ({e_gate}) - publishing with default status")
@@ -530,6 +639,7 @@ def run():
                                                          entity=entity_name)
         if not ok_dates:
             post_status = "draft"
+            hold_reasons.append(dates_why)
             rules.log_skip(title, dates_why, entity_name, source_url=item.get("url", ""))
             print(f"[RULES] {dates_why}")
 
@@ -542,6 +652,7 @@ def run():
             continue
         if not ok and rule == "draft":
             post_status = "draft"
+            hold_reasons.append(note)
             print(f"[RULES] {note} - saving as DRAFT")
         elif not ok:
             print(f"[RULES] {note} - published anyway (PRIMARY_SOURCE_RULE=off)")
@@ -586,6 +697,7 @@ def run():
             # doesn't use this run's slot or the hourly pace; the loop moves on to the next candidate.
             wp_id = post_result.get("id")
             print(f"[DRAFT] Saved for review, not published: WP ID {wp_id}. Trying the next candidate.")
+            run_outcome.note_draft(wp_id, "; ".join(hold_reasons) or "held for review")
             record_published(item.get("url", ""), title, wp_id, category, entity=entity_name, status="draft")
             continue
         if post_result:
@@ -594,6 +706,10 @@ def run():
             print(f"[OK] SUCCESSFULLY PUBLISHED! WP ID: {wp_id} | Link: {wp_link}")
             record_published(item.get("url", ""), title, wp_id, category, entity=entity_name)
             pace.log_published(title, wp_id, pace_mode or "regular", exempt_reason)
+            run_outcome.note_published(wp_id, title)
+            if item.get("evergreen"):
+                from research import evergreen_bank
+                evergreen_bank.mark_used(item.get("company") or item.get("title", ""))
             if pace_mode == "cap-exempt":
                 print(f"[PACE] Published as cap-exempt ({exempt_reason})")
             # Hub pages (ipob-hubs plugin): tag the post with its IPO / stock / index terms.

@@ -143,12 +143,12 @@ def test_night_gap_and_up_to_17_a_day_are_healthy():
     assert a["stalled"] and "18 posts today (IST), more than the 17 allowed" in a["reasons"][0]
 
 
-def test_missed_slot_alert_after_75_minutes_under_the_cap(monkeypatch):
+def test_missed_slot_alert_after_90_minutes_under_the_cap(monkeypatch):
     monkeypatch.delenv("MISSED_SLOT_MINUTES", raising=False)
-    a = health.assess(runs("success"), post=(1, "u", 1.4), now=at(15), today=6)
-    assert a["stalled"] and "missed slot: no post for 84 min" in a["reasons"][0] and not a["recovered"]
-    assert not health.assess(runs("success"), post=(1, "u", 1.2), now=at(15), today=6)["stalled"]
-    assert not health.assess(runs("success"), post=(1, "u", 1.4), now=at(23, 30), today=6)["stalled"]  # after 23:00
+    a = health.assess(runs("success"), post=(1, "u", 1.6), now=at(15), today=6)
+    assert a["stalled"] and "missed slot: no post for 96 min" in a["reasons"][0] and not a["recovered"]
+    assert not health.assess(runs("success"), post=(1, "u", 1.4), now=at(15), today=6)["stalled"]
+    assert not health.assess(runs("success"), post=(1, "u", 1.6), now=at(23, 30), today=6)["stalled"]  # after 23:00
 
 
 def test_current_run_counts_first():
@@ -253,7 +253,7 @@ def test_pipeline_skips_stale_stories_before_generating_and_drafts_dont_end_the_
     src = (ROOT / "run_pipeline.py").read_text()
     assert "[SKIP STALE]" in src and src.index("[SKIP STALE]") < src.index("article_data = generate_article(item")
     draft = src.index('if post_result and post_status == "draft":')
-    assert 'status="draft")' in src[draft:draft + 600] and "continue" in src[draft:draft + 600]
+    assert 'status="draft")' in src[draft:draft + 900] and "continue" in src[draft:draft + 900]
 
 
 def test_watchdog_never_sends_a_topic_and_pipeline_ignores_the_old_one():

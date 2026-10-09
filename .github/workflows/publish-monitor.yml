@@ -1,8 +1,9 @@
 name: Publisher monitor
 
 # Catches stalls the publish run itself can't report: runs that never start (e.g. "job was not acquired by
-# Runner" during a GitHub incident) or a site that stops receiving posts. Every 2 hours, ~15 s, no installs.
-# Opens / updates the "Publisher stalled" issue (GitHub emails the owner) and closes it after recovery.
+# Runner" during a GitHub incident) or a site that stops receiving posts. Every 2 hours, ~15 s, no installs (the end of every publish run checks too).
+# Opens / updates the "Publisher stalled" issue (GitHub emails the owner) and closes it after recovery; the first
+# check of a new gap (no post for 90 min inside 07:00-23:00 IST) also emails the owner once from news@.
 on:
   schedule:
     - cron: '37 */2 * * *'
@@ -24,11 +25,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/publisher_health.py
+          sparse-checkout: |
+            tools/publisher_health.py
+            content/run_outcome.py
+            mailer/
+            h-a-exchange/tracker.json
           sparse-checkout-cone-mode: false
       - name: Check publisher health
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
           DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '15' }}
+          NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
+          OWNER_ALERT_TO: ${{ secrets.OWNER_ALERT_TO }}
+          DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}
         run: python3 tools/publisher_health.py
