@@ -61,8 +61,12 @@ def calculate_call_cost(model: str, prompt_tokens: int, candidates_tokens: int) 
     c_cost = (candidates_tokens / 1_000_000.0) * pricing["candidates_per_m"]
     return round(p_cost + c_cost, 6)
 
+RUN_TOKENS = {"total": 0}        # tokens used by this process (the Cloud Run layer caps tokens per day with it)
+
+
 def record_text_generation_spend(model: str, prompt_tokens: int, candidates_tokens: int) -> float:
     """Records token usage and calculated USD cost to data/text_spend.json."""
+    RUN_TOKENS["total"] += int(prompt_tokens or 0) + int(candidates_tokens or 0)
     data = load_text_spend()
     k = _month_key()
     cost = calculate_call_cost(model, prompt_tokens, candidates_tokens)
