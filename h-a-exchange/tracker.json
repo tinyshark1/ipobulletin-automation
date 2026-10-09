@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5049,
+      "title": "Fusion CX IPO: Price Band ₹275-₹289, ₹702 Cr Issue & Valuation Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/fusion-cx-ipo-price-band-%e2%82%b9275-%e2%82%b9289-%e2%82%b9702-cr-issue-valuation-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-09 06:28:20 AM IST"
+    },
+    {
       "id": 5044,
       "title": "Anthropic: Claude 5.5 Launch Signals AI Ambition Ahead of IPO Filing",
       "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-claude-5-5-launch-signals-ai-ambition-ahead-of-ipo-filing/",
@@ -45,14 +52,14 @@
     },
     {
       "id": 4987,
-      "title": "Vaibhav Vyapaar IPO: Price Band \u20b950\u2013\u20b952, Issue Size & Investor Watchpoints",
+      "title": "Vaibhav Vyapaar IPO: Price Band ₹50–₹52, Issue Size & Investor Watchpoints",
       "link": "https://ipobulletin.com/ipo-news-analysis/vaibhav-vyapaar-ipo-price-band-%e2%82%b950-%e2%82%b952-issue-size-investor-watchpoints/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-08 11:51:18 AM IST"
     },
     {
       "id": 4984,
-      "title": "TCS: Q2 Profit Hits \u20b913,884 Cr, Declares \u20b912/Share Dividend",
+      "title": "TCS: Q2 Profit Hits ₹13,884 Cr, Declares ₹12/Share Dividend",
       "link": "https://ipobulletin.com/market-analysis/tcs-q2-profit-hits-%e2%82%b913884-cr-declares-%e2%82%b912-share-dividend/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-08 10:52:09 AM IST"
@@ -98,18 +105,32 @@
       "link": "https://ipobulletin.com/market-analysis/small-cap-investors-market-correction-triggers-losses-valuation-reset/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-08 04:39:01 AM IST"
-    },
-    {
-      "id": 4953,
-      "title": "Angel One, Groww: Why Shares Are Surging 38% Amidst Market Sell-Off",
-      "link": "https://ipobulletin.com/?p=4953",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-08 03:52:32 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-09 05:47:19 AM IST",
+  "last_updated_at": "2026-10-09 06:28:20 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 05:47:19 AM IST"
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 06:28:20 AM IST",
+  "run_outcomes": [
+    {
+      "at": "2026-10-09T11:58:20+05:30",
+      "outcome": "published",
+      "reason": "#5049",
+      "run_id": "37893557986",
+      "run_number": "1139",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 107,
+        "posts": [
+          5049
+        ]
+      }
+    }
+  ]
 }
