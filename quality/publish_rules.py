@@ -57,6 +57,11 @@ def log_skip(title: str, reason: str, entity: str = "", details: Optional[Dict[s
     except Exception as e:
         print(f"[SKIP-LOG] could not write: {type(e).__name__}")
     print(f"[SKIPPED] {title[:70]} - {reason}")
+    try:
+        from content import run_outcome
+        run_outcome.note_skip(reason)
+    except Exception:
+        pass
 
 
 # ---- 1. same company within 48 h ------------------------------------------------------------------------------

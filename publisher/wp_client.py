@@ -6,6 +6,7 @@ import threading
 import time
 import urllib.request
 import urllib.parse
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, Any, Optional, List
 from config import WP_URL, WP_USER, WP_APP_PASSWORD, PUBLISH_STATUS
@@ -53,10 +54,14 @@ def test_connection() -> Dict[str, Any]:
     url = f"{WP_URL}/wp-json/wp/v2/users/me"
     headers = get_auth_header()
     req = urllib.request.Request(url, headers=headers)
-    try:
+
+    def _get():
         with urllib.request.urlopen(req, timeout=15) as response:
-            data = json.loads(response.read().decode("utf-8"))
-            return {"success": True, "user": data.get("name"), "id": data.get("id")}
+            return json.loads(response.read().decode("utf-8"))
+    try:
+        from content import retry as _retry
+        data = _retry.call(_get, label="WordPress connection")
+        return {"success": True, "user": data.get("name"), "id": data.get("id")}
     except Exception as e:
         return {"success": False, "error": str(e)}
 
@@ -264,61 +269,99 @@ def publish_post(
 
     try:
         data = json.dumps(payload).encode("utf-8")
-        req = urllib.request.Request(url, data=data, headers=headers, method="POST")
-        with urllib.request.urlopen(req, timeout=30) as response:
-            result = json.loads(response.read().decode("utf-8"))
-            post_link = result.get("link")
-            post_id = result.get("id")
+        state = {"tries": 0}
 
-            # Instant Search Engine Notification (Google, IndexNow & WebSub)
-            #
-            # These three pings can take up to ~70-90s combined in the worst case (2 IndexNow
-            # endpoints + 2 WebSub hubs + Google Indexing OAuth, each with its own timeout),
-            # and none of them affect whether the post is actually live on WordPress -- they
-            # only affect how fast search engines find out. Blocking publish_post()'s return
-            # on them was spending part of the 3-posts/30-min budget on a pure side effect.
-            # Fire them in a background daemon thread instead: the post is already live by
-            # the time this function returns, and a slow or failing ping here no longer
-            # delays or risks the next post in the run.
-            if post_link and status == "publish":
-                def _notify_search_engines(url: str):
-                    try:
-                        from seo.google_indexing import submit_url_to_google
-                        submit_url_to_google(url)
-                    except Exception as g_err:
-                        print(f"[WARN] Google Indexing API note: {g_err}")
-                    try:
-                        from seo.indexnow_client import submit_post_url
-                        submit_post_url(url)
-                    except Exception as in_err:
-                        print(f"[WARN] Failed IndexNow submission for {url}: {in_err}")
-                    try:
-                        from seo.search_engine_pinger import ping_websub_hubs
-                        ping_websub_hubs()
-                    except Exception as ws_err:
-                        print(f"[WARN] Failed WebSub hub ping: {ws_err}")
-                    try:
-                        # EMAIL_MODE gates this: only 'instant' emails per post; the default
-                        # 'digest' leaves it to the daily Morning Brief (see mailer/alerts.py).
-                        from mailer.alerts import on_post_published
-                        on_post_published(post_id, title, url, excerpt, category_name)
-                    except Exception as sn_err:
-                        print(f"[WARN] Subscriber email step skipped ({type(sn_err).__name__})")
+        def _create():
+            # A retry after a timeout first looks for the post the timed-out request may already have created.
+            if state["tries"]:
+                found = _find_post_by_title(title, headers)
+                if found:
+                    print(f"[RETRY] post already created by the earlier attempt (ID {found.get('id')})")
+                    return found
+            state["tries"] += 1
+            req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=30) as response:
+                return json.loads(response.read().decode("utf-8"))
 
-                _t = threading.Thread(
-                    target=_notify_search_engines, args=(post_link,),
-                    daemon=True, name=f"seo-ping-{post_id}"
-                )
-                _t.start()
-                _PENDING_NOTIFICATION_THREADS.append(_t)
+        from content import retry as _retry
+        result = _retry.call(_create, label="WordPress create post")
+        post_link = result.get("link")
+        post_id = result.get("id")
 
-            return {
-                "id": post_id,
-                "link": post_link,
-                "status": result.get("status"),
-                "title": result.get("title", {}).get("rendered"),
-            }
+        # Instant Search Engine Notification (Google, IndexNow & WebSub)
+        #
+        # These three pings can take up to ~70-90s combined in the worst case (2 IndexNow
+        # endpoints + 2 WebSub hubs + Google Indexing OAuth, each with its own timeout),
+        # and none of them affect whether the post is actually live on WordPress -- they
+        # only affect how fast search engines find out. Blocking publish_post()'s return
+        # on them was spending part of the 3-posts/30-min budget on a pure side effect.
+        # Fire them in a background daemon thread instead: the post is already live by
+        # the time this function returns, and a slow or failing ping here no longer
+        # delays or risks the next post in the run.
+        if post_link and status == "publish":
+            def _notify_search_engines(url: str):
+                try:
+                    from seo.google_indexing import submit_url_to_google
+                    submit_url_to_google(url)
+                except Exception as g_err:
+                    print(f"[WARN] Google Indexing API note: {g_err}")
+                try:
+                    from seo.indexnow_client import submit_post_url
+                    submit_post_url(url)
+                except Exception as in_err:
+                    print(f"[WARN] Failed IndexNow submission for {url}: {in_err}")
+                try:
+                    from seo.search_engine_pinger import ping_websub_hubs
+                    ping_websub_hubs()
+                except Exception as ws_err:
+                    print(f"[WARN] Failed WebSub hub ping: {ws_err}")
+                try:
+                    # EMAIL_MODE gates this: only 'instant' emails per post; the default
+                    # 'digest' leaves it to the daily Morning Brief (see mailer/alerts.py).
+                    from mailer.alerts import on_post_published
+                    on_post_published(post_id, title, url, excerpt, category_name)
+                except Exception as sn_err:
+                    print(f"[WARN] Subscriber email step skipped ({type(sn_err).__name__})")
+
+            _t = threading.Thread(
+                target=_notify_search_engines, args=(post_link,),
+                daemon=True, name=f"seo-ping-{post_id}"
+            )
+            _t.start()
+            _PENDING_NOTIFICATION_THREADS.append(_t)
+
+        return {
+            "id": post_id,
+            "link": post_link,
+            "status": result.get("status"),
+            "title": result.get("title", {}).get("rendered"),
+        }
     except Exception as e:
         print(f"[ERROR] Failed to publish post: {e}")
+        try:
+            from content import run_outcome
+            run_outcome.note_api_error(f"WordPress create post: {type(e).__name__} {str(e)[:80]}")
+        except Exception:
+            pass
         return None
+
+
+def _find_post_by_title(title: str, headers: Dict[str, str]) -> Optional[Dict[str, Any]]:
+    """A post (any status) created in the last 15 minutes with exactly this title, or None."""
+    import html as _html
+    after = (datetime.now(timezone.utc) - timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%S")
+    q = urllib.parse.urlencode({"search": title[:80], "after": after, "status": "publish,draft,pending,future",
+                                "context": "edit", "per_page": 10, "_fields": "id,link,status,title"})
+    try:
+        req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/posts?{q}", headers=headers)
+        with urllib.request.urlopen(req, timeout=20) as r:
+            rows = json.loads(r.read().decode("utf-8")) or []
+    except Exception:
+        return None
+    want = _html.unescape(title).strip().lower()
+    for row in rows:
+        t = row.get("title") or {}
+        if _html.unescape(t.get("raw") or t.get("rendered") or "").strip().lower() == want:
+            return row
+    return None
 

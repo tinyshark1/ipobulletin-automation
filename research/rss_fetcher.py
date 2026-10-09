@@ -1,5 +1,6 @@
 """Robust RSS feed fetcher for Indian financial publications and IPO trackers."""
 
+import os
 import re
 import time
 import urllib.request
@@ -27,6 +28,14 @@ HEADERS = {
 FETCH_TIMEOUT = 12
 MAX_WORKERS = 6
 
+
+def _per_feed() -> int:
+    """Items read per feed (20; recovery mode in run_pipeline.py raises it via RSS_ITEMS_PER_FEED)."""
+    try:
+        return max(1, int(os.getenv("RSS_ITEMS_PER_FEED") or 20))
+    except ValueError:
+        return 20
+
 def clean_html(raw_html: str) -> str:
     """Removes HTML tags and cleans up whitespace."""
     if not raw_html:
@@ -53,7 +62,7 @@ def fetch_rss_feed(source: Dict[str, str]) -> List[Dict[str, str]]:
             with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT) as resp:
                 raw_bytes = resp.read()
             feed = feedparser.parse(raw_bytes)
-            for entry in feed.entries[:20]:
+            for entry in feed.entries[:_per_feed()]:
                 title = entry.get("title", "").strip()
                 link = entry.get("link", "").strip()
                 pub_date = entry.get("published", "")
@@ -101,7 +110,7 @@ def fetch_rss_feed(source: Dict[str, str]) -> List[Dict[str, str]]:
 
             root = ET.fromstring(xml_data)
             items = root.findall(".//item")
-            for item in items[:20]:
+            for item in items[:_per_feed()]:
                 title = item.findtext("title", "").strip()
                 link = item.findtext("link", "").strip()
                 description = clean_html(item.findtext("description", ""))

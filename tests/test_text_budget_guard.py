@@ -22,7 +22,7 @@ def test_budget_default_is_15(monkeypatch):
     assert TG.get_monthly_text_budget() == 15.0
 
 
-def test_cap_reached_skips_gemini_and_falls_back_to_claude(tmp_path, monkeypatch, capsys):
+def test_cap_reached_skips_gemini_and_claude_only_when_enabled(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("GEMINI_TEXT_MONTHLY_BUDGET_USD", "15")
     _write_spend(tmp_path, monkeypatch, 15.0)
     monkeypatch.setattr(AG, "GEMINI_API_KEY", "test-key")
@@ -37,8 +37,12 @@ def test_cap_reached_skips_gemini_and_falls_back_to_claude(tmp_path, monkeypatch
     assert AG.generate_article_gemini(TOPIC) is None
     assert "[TEXT GUARD] Monthly Gemini text budget reached" in capsys.readouterr().out
 
+    monkeypatch.delenv("ALLOW_CLAUDE_FALLBACK", raising=False)
     AG.generate_article(TOPIC)
-    assert claude_calls == [TOPIC]
+    assert claude_calls == []                      # publishing is Gemini / Vertex only by default (owner, 9 Oct)
+    monkeypatch.setenv("ALLOW_CLAUDE_FALLBACK", "on")
+    AG.generate_article(TOPIC)
+    assert claude_calls == [TOPIC]                 # optional extra fallback when explicitly enabled
 
 
 def test_under_cap_still_tries_gemini(tmp_path, monkeypatch):
