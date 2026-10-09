@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5124,
+      "title": "Anchor Lock-In Expiry: What 30/90-Day Rules Mean for Post-Listing Volatility",
+      "link": "https://ipobulletin.com/market-analysis/anchor-lock-in-expiry-what-30-90-day-rules-mean-for-post-listing-volatility/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-09 04:52:58 PM IST"
+    },
+    {
       "id": 5121,
       "title": "Trump: Nvidia Stock Disclosure Sparks Ethics Debate, Market Scrutiny",
       "link": "https://ipobulletin.com/market-analysis/trump-nvidia-stock-disclosure-sparks-ethics-debate-market-scrutiny/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/physical-store-comeback-indias-retail-sector-rebound-investor-implications/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-09 01:40:00 AM IST"
-    },
-    {
-      "id": 5002,
-      "title": "Lambda (Nvidia-backed): $4B Pre-IPO Raise Signals Strong Valuation & Market Demand",
-      "link": "https://ipobulletin.com/?p=5002",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-08 03:53:59 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-09 04:22:04 PM IST",
+  "last_updated_at": "2026-10-09 04:52:58 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 04:22:04 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 04:52:58 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-09T22:22:58+05:30",
+      "outcome": "published",
+      "reason": "#5124",
+      "run_id": "37962038389",
+      "run_number": "1163",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 109,
+        "posts": [
+          5124
+        ]
+      }
+    },
     {
       "at": "2026-10-09T21:52:04+05:30",
       "outcome": "published",
