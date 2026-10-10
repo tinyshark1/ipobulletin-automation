@@ -10,8 +10,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "wp-plugin" / "ipob-publisher"
-PHP = (PLUGIN / "ipob-publisher.php").read_text()
-G = (PLUGIN / "includes" / "guarantee.php").read_text()
+PHP = (PLUGIN / "ipob-publisher.php").read_text(encoding="utf-8")
+G = (PLUGIN / "includes" / "guarantee.php").read_text(encoding="utf-8")
 
 
 def test_bank_json_matches_the_python_bank():
