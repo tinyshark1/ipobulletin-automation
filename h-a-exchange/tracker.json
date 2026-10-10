@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 04:22:27 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-10T10:22:38+05:30",
+      "outcome": "no_candidate",
+      "reason": "same company already covered in the last 48 h (post 5049) and no new GMP / subscription / price band / dates / allotment / listing fact; fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics",
+      "run_id": "38025454512",
+      "run_number": "1189",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 108
+      }
+    },
+    {
       "at": "2026-10-10T09:52:27+05:30",
       "outcome": "published",
       "reason": "#5143",
