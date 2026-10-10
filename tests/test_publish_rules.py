@@ -83,10 +83,10 @@ def test_rule_switch(monkeypatch):
 
 def test_publish_workflow_wires_the_gate():
     from pathlib import Path
-    pub = (Path(__file__).resolve().parents[1] / ".github/workflows/publish.yml").read_text()
-    assert "DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '15' }}" in pub and 'if [ "$MAX_POSTS_PER_RUN" = "0" ]' in pub
+    pub = (Path(__file__).resolve().parents[1] / ".github/workflows/publish.yml").read_text(encoding="utf-8")
+    assert "DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '10' }}" in pub and 'if [ "$MAX_POSTS_PER_RUN" = "0" ]' in pub
     assert "id: pace" in pub and pub.count("if: steps.pace.outputs.n != '0'") == 5     # no installs without a slot
-    src = (Path(__file__).resolve().parents[1] / "run_pipeline.py").read_text()
+    src = (Path(__file__).resolve().parents[1] / "run_pipeline.py").read_text(encoding="utf-8")
     assert "rules.check_same_company(" in src and "rules.ensure_primary_source(" in src and src.count("rules.log_skip(") >= 5
 
 
@@ -116,12 +116,12 @@ def test_exchange_issue_page_is_added_from_the_feed(tmp_path):
     assert 'href="https://www.nseindia.com/market-data/issue-information?symbol=EVENTIONS&amp;series=SME&amp;type=Active"' in out
     assert R.exchange_link_for("", "Nityas Gems IPO GMP today")[1] == "NSE"           # name from the headline
     assert R.exchange_link_for("Sarva Foam Industries", "Sarva Foam Industries IPO") is None
-    assert json.loads((tmp_path / "exchange_links.json").read_text())                # last good copy saved
+    assert json.loads((tmp_path / "exchange_links.json").read_text(encoding="utf-8"))                # last good copy saved
 
 
 def test_exchange_feed_down_uses_last_good_copy(tmp_path):
     (tmp_path / "exchange_links.json").write_text(json.dumps(
-        {"eventions": {"name": "Eventions Limited", "nse": "https://www.nseindia.com/x?symbol=EVENTIONS"}}))
+        {"eventions": {"name": "Eventions Limited", "nse": "https://www.nseindia.com/x?symbol=EVENTIONS"}}), encoding="utf-8")
     def boom():
         raise OSError("down")
     assert R.exchange_links(fetch=boom)["eventions"]["nse"].startswith("https://www.nseindia.com/")
@@ -129,7 +129,7 @@ def test_exchange_feed_down_uses_last_good_copy(tmp_path):
 
 def test_pipeline_always_tries_to_add_a_link_and_off_still_publishes():
     from pathlib import Path
-    src = (Path(__file__).resolve().parents[1] / "run_pipeline.py").read_text()
+    src = (Path(__file__).resolve().parents[1] / "run_pipeline.py").read_text(encoding="utf-8")
     i = src.index("rules.ensure_primary_source(")
     assert 'if rule != "off"' not in src[i - 300:i] and "published anyway (PRIMARY_SOURCE_RULE=off)" in src
 
@@ -168,7 +168,6 @@ def test_tightened_allotment_fact_signal_rejects_pending_placeholders():
     assert "allotment" in fs.facts(actual_text)
 
 
-
 def test_manual_runs_follow_the_same_company_rule(monkeypatch):
     monkeypatch.setenv("FORCE_PUBLISH", "1")
     monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
@@ -181,6 +180,55 @@ def test_manual_runs_follow_the_same_company_rule(monkeypatch):
 
 def test_publish_workflow_safe_defaults():
     from pathlib import Path
-    pub = (Path(__file__).resolve().parents[1] / ".github/workflows/publish.yml").read_text()
+    pub = (Path(__file__).resolve().parents[1] / ".github/workflows/publish.yml").read_text(encoding="utf-8")
     assert "SAME_COMPANY_HOURS: ${{ vars.SAME_COMPANY_HOURS || '48' }}" in pub and "&& '0' ||" not in pub
     assert "CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'on' }}" not in pub and pub.count("|| 'off' }}") >= 2
+
+
+def test_macro_cluster_and_48h_dedup(tmp_path, monkeypatch):
+    from content import dedup
+    monkeypatch.setattr(dedup, "DB_PATH", tmp_path / "pub.db")
+    monkeypatch.setattr(dedup, "_WP_RECENT_TITLES_CACHE", [])
+    monkeypatch.setattr(dedup, "_WP_CACHE_TIMESTAMP", 9999999999.0)
+
+    assert dedup.extract_macro_cluster("Brent Crude Surges Above $82 Amid Middle East Tensions") == "crude_oil"
+    assert dedup.extract_macro_cluster("US Fed Rate Cut Odds Shift After CPI Print") == "us_fed_cpi"
+    assert dedup.extract_macro_cluster("Sarva Foam Industries IPO Opens Tomorrow") is None
+
+    dedup.record_published(
+        "https://example.com/oil-1",
+        "Brent Crude Surges Above $82: What Oil Spike Means for Indian Equities",
+        5001,
+        "Market Analysis",
+        entity="",
+    )
+    # A second crude oil story within 48h is caught by macro cluster dedup
+    assert dedup.is_duplicate(
+        "https://example.com/oil-2",
+        "WTI Crude Prices Jump 3% as OPEC Tightens Supply",
+        entity="",
+    )
+    # Unrelated IPO story is allowed
+    assert not dedup.is_duplicate(
+        "https://example.com/ipo-1",
+        "Sarva Foam Industries IPO: Price Band ₹110-₹118",
+        entity="Sarva Foam Industries",
+    )
+
+
+def test_contextual_internal_links_injection():
+    from content import article_generator as ag
+    cands = ag.get_internal_link_candidates(entity="Sarva Foam", category="IPO News & Analysis", title="Sarva Foam IPO")
+    assert len(cands) >= 2
+    assert all(c["url"].startswith("https://ipobulletin.com/") for c in cands)
+
+    sample_html = (
+        '<p style="text-align: left;"><strong>MUMBAI / NEW DELHI, OCTOBER 10, 2026</strong> — Lead paragraph.</p>'
+        '<h2 style="text-align: left;">Frequently Asked Questions</h2>'
+        '<p>Answer.</p>'
+    )
+    enriched = ag.inject_contextual_internal_links(sample_html, title="Sarva Foam IPO", entity="Sarva Foam", category="IPO News & Analysis")
+    assert "https://ipobulletin.com/gmp-updates/" in enriched
+    assert "https://ipobulletin.com/open-ipos/" in enriched
+    # Idempotent when 2+ internal links already exist
+    assert ag.inject_contextual_internal_links(enriched, title="Sarva Foam IPO") == enriched
