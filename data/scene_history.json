@@ -2466,23 +2466,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SUZLON ENERGY \u00b7 SHARES DOWN"
+  },
+  {
+   "date": "2026-10-10T11:11:12",
+   "slug": "upi-for-ipos-streamlining-applications-avoiding-common-pitfalls",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1d54c4a64707849a",
+   "story": "ipo_open",
+   "sector": "fintech_payments",
+   "scene_id": "product:fintech_payments",
+   "setting": "in Kochi",
+   "shot": "close-up detail shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a phone making a payment at a shop counter",
+   "hint_source": "keyword",
+   "hint_sector": "fintech_payments",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "UPI FOR IPOS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 7.718
+  "2026-10": 7.785
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 134
+  "2026-10": 135
  },
- "provider_seq": 141,
+ "provider_seq": 142,
  "spend": {
-  "2026-10": 0.0186
+  "2026-10": 0.019
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 21,
+   "vision": 22,
    "profile": 17
   }
  }
