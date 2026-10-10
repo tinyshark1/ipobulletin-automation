@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5129,
+      "title": "Gold: Why Yellow Metal Prices Are Surging & Long-Term Outlook",
+      "link": "https://ipobulletin.com/market-analysis/gold-why-yellow-metal-prices-are-surging-long-term-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-10 01:50:19 AM IST"
+    },
+    {
       "id": 5124,
       "title": "Anchor Lock-In Expiry: What 30/90-Day Rules Mean for Post-Listing Volatility",
       "link": "https://ipobulletin.com/market-analysis/anchor-lock-in-expiry-what-30-90-day-rules-mean-for-post-listing-volatility/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-claude-5-5-launch-signals-ai-ambition-ahead-of-ipo-filing/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-09 05:47:19 AM IST"
-    },
-    {
-      "id": 5014,
-      "title": "Physical Store Comeback: India's Retail Sector Rebound & Investor Implications",
-      "link": "https://ipobulletin.com/market-analysis/physical-store-comeback-indias-retail-sector-rebound-investor-implications/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-09 01:40:00 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-09 04:52:58 PM IST",
+  "last_updated_at": "2026-10-10 01:50:19 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-09 04:52:58 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 01:50:19 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-10T07:20:19+05:30",
+      "outcome": "published",
+      "reason": "#5129",
+      "run_id": "38014609055",
+      "run_number": "1182",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 109,
+        "posts": [
+          5129
+        ]
+      }
+    },
     {
       "at": "2026-10-10T07:08:53+05:30",
       "outcome": "no_candidate",

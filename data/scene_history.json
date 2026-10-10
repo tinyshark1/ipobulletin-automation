@@ -2238,17 +2238,36 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "OPENAI \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-10-10T01:50:14",
+   "slug": "gold-why-yellow-metal-prices-are-surging-long-term-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "270b1b0b034d4f8f",
+   "story": "ipo_open",
+   "sector": "power_steel",
+   "scene_id": "sector:power_steel:1",
+   "setting": "in Hyderabad",
+   "shot": "wide establishing shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 6.976
+  "2026-10": 7.043
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 120
+  "2026-10": 121
  },
- "provider_seq": 129,
+ "provider_seq": 130,
  "spend": {
   "2026-10": 0.0112
  },
