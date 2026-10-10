@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 09:50:03 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-10T16:18:42+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'Nifty 50: Global Cues, Key Levels & October 8 Market Outlook'",
+      "run_id": "38046090033",
+      "run_number": "1205",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 108
+      }
+    },
+    {
       "at": "2026-10-10T15:48:37+05:30",
       "outcome": "not_due",
       "reason": "IST 15:48: on pace for hour 15 (9/9 allowed by this hour)",
@@ -945,22 +961,6 @@
         "api_errors": 2,
         "recovery": false,
         "candidates": 105
-      }
-    },
-    {
-      "at": "2026-10-09T14:22:50+05:30",
-      "outcome": "no_candidate",
-      "reason": "fact validation failed: Rejected: contains filler phrase",
-      "run_id": "37907555607",
-      "run_number": "1145",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 103
       }
     }
   ]
