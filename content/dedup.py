@@ -54,6 +54,31 @@ GENERIC_COMPANY_WORDS: Set[str] = {
     'energy', 'power', 'green', 'infra', 'infrastructure', 'logistics', 'properties', 'realty'
 }
 
+MACRO_CLUSTERS: Dict[str, Set[str]] = {
+    'crude_oil': {'crude', 'brent', 'wti', 'opec', 'oil prices', 'petroleum'},
+    'gold_silver': {'gold price', 'silver price', 'bullion', 'mcx gold', 'sovereign gold'},
+    'us_fed_cpi': {'federal reserve', 'us fed', 'fomc', 'powell', 'us cpi', 'rate cut', 'fed rate'},
+    'rupee_dollar': {'rupee', 'usd inr', 'usdinr', 'forex reserves'},
+    'fii_dii_flows': {'fii', 'fpi', 'dii', 'foreign institutional', 'foreign inflows', 'fii selling'},
+}
+
+
+def extract_macro_cluster(title: str) -> Optional[str]:
+    """Identifies if a headline belongs to a recurring macro-commodity/rates cluster."""
+    if not title:
+        return None
+    t_low = re.sub(r'[^\w\s]', ' ', title.lower())
+    t_low = re.sub(r'\s+', ' ', t_low).strip()
+    words = set(t_low.split())
+    for cluster_name, triggers in MACRO_CLUSTERS.items():
+        for trig in triggers:
+            if ' ' in trig:
+                if trig in t_low:
+                    return cluster_name
+            elif trig in words:
+                return cluster_name
+    return None
+
 def init_db():
     """Initializes the published articles database table and ensures schema migrations."""
     conn = sqlite3.connect(DB_PATH)
@@ -160,7 +185,7 @@ def is_entity_match(entity_a: str, entity_b: str) -> bool:
     return False
 
 def is_duplicate(url: str, title: str, entity: Optional[str] = None) -> bool:
-    """Checks whether the URL, title, or company subject has already been published."""
+    """Checks whether the URL, title, macro cluster, or company subject has already been published."""
     init_db()
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -179,12 +204,13 @@ def is_duplicate(url: str, title: str, entity: Optional[str] = None) -> bool:
     target_entity = (entity or extract_entity_from_title(title)).strip()
     candidate_keywords = extract_core_keywords(title)
     cand_entity_words = set(w for w in re.findall(r'[a-zA-Z0-9]+', target_entity.lower()) if w not in STOPWORDS and len(w) >= 2)
+    cand_macro = extract_macro_cluster(title)
 
-    # 2. Check local DB within recent window (last 6 hours or last 15 posts)
+    # 2. Check local DB within recent window (last 48 hours or last 40 posts)
     cursor.execute("""
         SELECT entity, title FROM published_articles 
-        WHERE published_at >= datetime('now', '-6 hours')
-        ORDER BY id DESC LIMIT 15
+        WHERE published_at >= datetime('now', '-48 hours')
+        ORDER BY id DESC LIMIT 40
     """)
     for db_entity, db_title in cursor.fetchall():
         row_entity = (db_entity or extract_entity_from_title(db_title or "")).strip()
@@ -192,6 +218,9 @@ def is_duplicate(url: str, title: str, entity: Optional[str] = None) -> bool:
             conn.close()
             return True
         if db_title:
+            if cand_macro and extract_macro_cluster(db_title) == cand_macro:
+                conn.close()
+                return True
             # If both entities are known and distinctly different, do not trigger false positive on generic keyword overlap
             if target_entity and row_entity and not is_entity_match(target_entity, row_entity):
                 continue
@@ -207,9 +236,11 @@ def is_duplicate(url: str, title: str, entity: Optional[str] = None) -> bool:
                     return True
     conn.close()
 
-    # 3. Direct WordPress Cloud Cross-Check (last 15 live articles)
-    wp_titles = get_wp_recent_titles()[:15]
+    # 3. Direct WordPress Cloud Cross-Check (last 40 live articles)
+    wp_titles = get_wp_recent_titles()[:40]
     for wt in wp_titles:
+        if cand_macro and extract_macro_cluster(wt) == cand_macro:
+            return True
         wt_entity = extract_entity_from_title(wt)
         if target_entity and wt_entity and is_entity_match(target_entity, wt_entity):
             return True
@@ -252,12 +283,17 @@ def filter_unprocessed_articles(articles: List[Dict[str, Any]]) -> List[Dict[str
     unprocessed = []
     batch_keywords: List[Set[str]] = []
     batch_entities: Set[str] = set()
+    batch_macros: Set[str] = set()
 
     for art in articles:
         url = art.get("url", "")
         title = art.get("title", "")
         entity = art.get("entity", "")
         if is_duplicate(url, title, entity=entity):
+            continue
+
+        cand_macro = extract_macro_cluster(title)
+        if cand_macro and cand_macro in batch_macros:
             continue
 
         cand_kw = extract_core_keywords(title)
@@ -273,6 +309,8 @@ def filter_unprocessed_articles(articles: List[Dict[str, Any]]) -> List[Dict[str
             batch_keywords.append(cand_kw)
         if entity:
             batch_entities.add(entity.lower())
+        if cand_macro:
+            batch_macros.add(cand_macro)
         unprocessed.append(art)
 
     return unprocessed

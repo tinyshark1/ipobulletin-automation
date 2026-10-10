@@ -218,6 +218,111 @@ def vertex_project() -> str:
     return os.getenv("VERTEX_PROJECT", "")
 
 
+def get_internal_link_candidates(entity: str = "", category: str = "", title: str = "", limit: int = 4) -> list:
+    """Returns 2-4 verified internal ipobulletin.com hub and recent-article links for contextual SEO linking."""
+    candidates = []
+    combined = f"{title} {category} {entity}".lower()
+    is_ipo_topic = any(k in combined for k in ("ipo", "gmp", "drhp", "rhp", "allotment", "subscription"))
+
+    if is_ipo_topic:
+        candidates.append({
+            "anchor": "IPO Grey Market Premium (GMP) tracker",
+            "url": "https://ipobulletin.com/gmp-updates/",
+        })
+        candidates.append({
+            "anchor": "open and upcoming IPO calendar",
+            "url": "https://ipobulletin.com/open-ipos/",
+        })
+        candidates.append({
+            "anchor": "upcoming mainboard and SME IPO pipeline",
+            "url": "https://ipobulletin.com/upcoming-ipos/",
+        })
+    else:
+        candidates.append({
+            "anchor": "recent IPO listing performance tracker",
+            "url": "https://ipobulletin.com/listed-ipos/",
+        })
+        candidates.append({
+            "anchor": "Indian market indices dashboard",
+            "url": "https://ipobulletin.com/indian-indices/",
+        })
+        candidates.append({
+            "anchor": "open IPO subscription tracker",
+            "url": "https://ipobulletin.com/open-ipos/",
+        })
+
+    try:
+        import sqlite3
+        from content.dedup import DB_PATH
+        if DB_PATH.exists():
+            conn = sqlite3.connect(DB_PATH)
+            cur = conn.cursor()
+            cur.execute(
+                "SELECT title, category FROM published_articles "
+                "WHERE (status IS NULL OR status = 'publish') AND title IS NOT NULL "
+                "ORDER BY id DESC LIMIT 10"
+            )
+            for row_title, row_cat in cur.fetchall():
+                if not row_title or (title and row_title.strip().lower() == title.strip().lower()):
+                    continue
+                cat_slug = (row_cat or "ipo-news-analysis").lower().replace(" & ", "-").replace(" ", "-")
+                slug = re.sub(r"[^\w\s-]", "", row_title.lower())
+                slug = re.sub(r"[-\s]+", "-", slug).strip("-")
+                if slug:
+                    candidates.append({
+                        "anchor": row_title.split(":")[0].strip(),
+                        "url": f"https://ipobulletin.com/{cat_slug}/{slug}/",
+                    })
+                    break
+            conn.close()
+    except Exception:
+        pass
+
+    return candidates[:limit]
+
+
+def format_internal_links_prompt_block(entity: str = "", category: str = "", title: str = "") -> str:
+    """Formats internal link candidates as a prompt instruction block."""
+    links = get_internal_link_candidates(entity=entity, category=category, title=title)
+    lines = "\n".join(f'  - <a href="{item["url"]}">{item["anchor"]}</a>' for item in links)
+    return f"""
+INTERNAL LINKING REQUIREMENT (SEO AUTHORITY FLOW):
+Weave 2 to 3 natural, contextual internal links into the body paragraphs using these verified IPO Bulletin URLs (never invent internal URLs):
+{lines}
+"""
+
+
+def inject_contextual_internal_links(html_content: str, title: str = "", entity: str = "", category: str = "") -> str:
+    """Ensures every generated article has at least 2 contextual internal links to IPO Bulletin hubs."""
+    if not html_content:
+        return ""
+    internal_hrefs = re.findall(r'href=["\'](https://ipobulletin\.com/[^"\']+)["\']', html_content, flags=re.IGNORECASE)
+    non_byline = [u for u in internal_hrefs if "/about-us" not in u.lower()]
+    if len(non_byline) >= 2:
+        return html_content
+
+    links = get_internal_link_candidates(entity=entity, category=category, title=title, limit=3)
+    if len(links) < 2:
+        return html_content
+
+    first_link, second_link = links[0], links[1]
+    context_p = (
+        f'<p style="text-align: left;">Readers tracking primary-market activity can compare issue timelines on our '
+        f'<a href="{first_link["url"]}" style="color: #38bdf8; text-decoration: underline;">{first_link["anchor"]}</a> '
+        f'and review active bidding schedules via the '
+        f'<a href="{second_link["url"]}" style="color: #38bdf8; text-decoration: underline;">{second_link["anchor"]}</a>.</p>'
+    )
+    faq_match = re.search(r"<h2[^>]*>\s*Frequently Asked Questions\s*</h2>", html_content, flags=re.IGNORECASE)
+    if faq_match:
+        idx = faq_match.start()
+        return html_content[:idx] + context_p + "\n" + html_content[idx:]
+    disc_match = re.search(r'<div[^>]*class=["\'][^"\']*ipo-regulatory-disclaimer', html_content, flags=re.IGNORECASE)
+    if disc_match:
+        idx = disc_match.start()
+        return html_content[:idx] + context_p + "\n" + html_content[idx:]
+    return html_content + "\n" + context_p
+
+
 def generate_article_gemini(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
     """Generates an SEO & GEO optimized article using Gemini 3.6 Flash with verified ground truth."""
     if not GEMINI_API_KEY and not vertex_project():
@@ -261,6 +366,12 @@ CRITICAL ANTI-HALLUCINATION & FACT GROUNDING INSTRUCTIONS:
 ========================================================================================
 """
 
+    internal_links_block = format_internal_links_prompt_block(
+        entity=(dossier.get("entity") if dossier else "") or topic_info.get("entity", ""),
+        category=topic_info.get("category", ""),
+        title=topic_info.get("title", ""),
+    )
+
     prompt = f"""
 Write a comprehensive, SEO & GEO optimized financial article based on this breaking story:
 
@@ -270,6 +381,7 @@ Source: {topic_info.get('source')}
 Original URL / Reference: {topic_info.get('url')}
 Summary / Context: {topic_info.get('summary')}
 {dossier_block}
+{internal_links_block}
 Synthesize this topic using insights from the 50-platform intelligence network (including The Hindu, Chittorgarh, IPOWatch, Moneycontrol, Livemint, Motilal Oswal, Screener.in, and BSE/NSE filings).
 
 MANDATORY HEADLINE DIFFERENTIATION (ZERO-COPY SYNDICATION RULE):
@@ -1005,6 +1117,12 @@ def generate_article(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any
         html_val = article.get("content_html") or article.get("content") or article.get("html") or article.get("article_html") or article.get("body")
         if html_val:
             cleaned_html = sanitize_html_for_dark_mode(html_val)
+            cleaned_html = inject_contextual_internal_links(
+                cleaned_html,
+                title=article.get("title", ""),
+                entity=entity_name,
+                category=article.get("category", ""),
+            )
             # Omit table rows with no data ("N/A (Specific data not provided)" etc.) instead of publishing them.
             from content.empty_rows import drop_empty_rows
             cleaned_html, n_empty = drop_empty_rows(cleaned_html)
