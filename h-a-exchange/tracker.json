@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5164,
+      "title": "Fusion CX IPO: Price Band ₹275-₹289, GMP Signals Strong Demand",
+      "link": "https://ipobulletin.com/ipo-news-analysis/fusion-cx-ipo-price-band-%e2%82%b9275-%e2%82%b9289-gmp-signals-strong-demand/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-10 07:59:06 AM IST"
+    },
+    {
       "id": 5158,
       "title": "Why Crude Oil Is Surging: Geopolitical Risks & Global Market Impact",
       "link": "https://ipobulletin.com/market-analysis/why-crude-oil-is-surging-geopolitical-risks-global-market-impact/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/listing-day-reviews/airtel-money-debuts-london-listing-7b-valuation-investor-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-09 11:22:21 AM IST"
-    },
-    {
-      "id": 5089,
-      "title": "OpenAI: Revenue Gap Signals AI Sector Volatility & IPO Outlook",
-      "link": "https://ipobulletin.com/market-analysis/openai-revenue-gap-signals-ai-sector-volatility-ipo-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-09 10:51:57 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-10 07:00:57 AM IST",
+  "last_updated_at": "2026-10-10 07:59:06 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 07:00:57 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 07:59:06 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-10T13:29:06+05:30",
+      "outcome": "published",
+      "reason": "#5164",
+      "run_id": "38036159998",
+      "run_number": "1199",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 167,
+        "posts": [
+          5164
+        ]
+      }
+    },
     {
       "at": "2026-10-10T13:19:20+05:30",
       "outcome": "held",
@@ -948,25 +967,6 @@
         "candidates": 106,
         "posts": [
           5054
-        ]
-      }
-    },
-    {
-      "at": "2026-10-09T11:58:20+05:30",
-      "outcome": "published",
-      "reason": "#5049",
-      "run_id": "37893557986",
-      "run_number": "1139",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 107,
-        "posts": [
-          5049
         ]
       }
     }

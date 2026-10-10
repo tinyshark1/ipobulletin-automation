@@ -2428,24 +2428,43 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SEBI \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-10-10T07:58:58",
+   "slug": "fusion-cx-ipo-price-band-275-289-gmp-signals-strong-demand",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "efb6b6bf67069e8f",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:pharma",
+   "setting": "in Mumbai",
+   "shot": "low-angle shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a generic, realistic visual of people providing outsourced business services to other companies",
+   "hint_source": "profile",
+   "hint_sector": "pharma",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "FUSION CX \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 7.478
+  "2026-10": 7.517
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 130
+  "2026-10": 131
  },
- "provider_seq": 139,
+ "provider_seq": 140,
  "spend": {
-  "2026-10": 0.0158
+  "2026-10": 0.0168
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 17,
-   "profile": 15
+   "vision": 18,
+   "profile": 16
   }
  }
 }
