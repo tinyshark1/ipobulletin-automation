@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5194,
+      "title": "AI-Powered Rally: US Tech Bull Market Nears 4-Year Mark, India's Tech Stocks React",
+      "link": "https://ipobulletin.com/market-analysis/ai-powered-rally-us-tech-bull-market-nears-4-year-mark-indias-tech-stocks-react/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-10 03:49:35 PM IST"
+    },
+    {
       "id": 5191,
       "title": "Why Wall Street Gained: Earnings & Inflation Data to Define Next Move",
       "link": "https://ipobulletin.com/market-analysis/why-wall-street-gained-earnings-inflation-data-to-define-next-move/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/gold-why-yellow-metal-prices-are-surging-long-term-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-10 01:50:19 AM IST"
-    },
-    {
-      "id": 5124,
-      "title": "Anchor Lock-In Expiry: What 30/90-Day Rules Mean for Post-Listing Volatility",
-      "link": "https://ipobulletin.com/market-analysis/anchor-lock-in-expiry-what-30-90-day-rules-mean-for-post-listing-volatility/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-09 04:52:58 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-10 02:48:02 PM IST",
+  "last_updated_at": "2026-10-10 03:49:35 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 02:48:02 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 03:49:35 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-10T21:19:35+05:30",
+      "outcome": "published",
+      "reason": "#5194",
+      "run_id": "38065009431",
+      "run_number": "1216",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 104,
+        "posts": [
+          5194
+        ]
+      }
+    },
     {
       "at": "2026-10-10T20:48:09+05:30",
       "outcome": "not_due",
@@ -920,15 +939,6 @@
           5112
         ]
       }
-    },
-    {
-      "at": "2026-10-09T19:21:37+05:30",
-      "outcome": "not_due",
-      "reason": "IST 19:21: last post 24 min ago (min gap 25 min)",
-      "run_id": "37939862254",
-      "run_number": "1156",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
