@@ -207,11 +207,75 @@ Every article MUST follow this exact semantic HTML structure:
    - Format: "Sources referenced: Chittorgarh, Moneycontrol, Livemint, BSE India filings, Screener.in" (list only the sources genuinely used — never pad with sources not referenced)
    - This transparency is what differentiates IPO Bulletin from unverified AI-generated financial content
 
-STYLE:
-- Clear, authoritative, engaging financial journalism.
-- Never use robotic fluff or filler phrases like "In conclusion" or "In the dynamic world of finance".
-- High data density, factual accuracy, readable sentence structures.
+STYLE & WORD COUNT (S1 FINTECH EDITORIAL WRITER):
+- Target word count: 800 to 1,200 words of substantive, data-dense plain-English financial journalism.
+- Clear, authoritative, active-voice reporting; explain technical market terms (OFS, Fresh Issue, QIB/sNII/bNII, ASBA, T+3, RoNW) inline on first mention.
+- Verified numbers only: never guess or extrapolate missing figures or dates; omit any table row with missing/unconfirmed data (never output "N/A", "TBA", or placeholder peer rows).
+- Primary sources: cite and link to official exchange/regulator filings (NSE, BSE, SEBI DRHP/RHP) where available.
+- Zero investment advice or hype: never use any phrase from banned_phrases.txt (no buy/sell/subscribe/avoid calls, no "Suitable For" verdicts, no "multibagger"/"sure-shot" hype, no "In conclusion" or "In the dynamic world of finance" filler).
 """
+
+_ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKILL_DIR_CANDIDATES = (
+    os.path.join(_ROOT_DIR, "skills", "fintech-editorial-writer"),
+    os.path.join(_ROOT_DIR, ".agent", "skills", "fintech-editorial-writer"),
+)
+
+
+def _find_skill_file(filename: str) -> Optional[str]:
+    for d in SKILL_DIR_CANDIDATES:
+        p = os.path.join(d, filename)
+        if os.path.isfile(p):
+            return p
+    return None
+
+
+def load_editorial_style_guide() -> str:
+    """Loads style_guide.md from the fintech-editorial-writer skill directory."""
+    p = _find_skill_file("style_guide.md")
+    if not p:
+        return ""
+    try:
+        with open(p, "r", encoding="utf-8") as f:
+            return f.read().strip()
+    except Exception:
+        return ""
+
+
+def load_banned_phrases() -> list:
+    """Loads non-comment banned phrases from banned_phrases.txt in the fintech-editorial-writer skill."""
+    p = _find_skill_file("banned_phrases.txt")
+    if not p:
+        return []
+    try:
+        with open(p, "r", encoding="utf-8") as f:
+            return [
+                line.strip()
+                for line in f
+                if line.strip() and not line.lstrip().startswith("#")
+            ]
+    except Exception:
+        return []
+
+
+def build_system_instruction() -> str:
+    """Returns SYSTEM_INSTRUCTION enriched with S1 style_guide.md and banned_phrases.txt."""
+    base = SYSTEM_INSTRUCTION.strip()
+    guide = load_editorial_style_guide()
+    banned = load_banned_phrases()
+    extras = []
+    if guide:
+        extras.append("========================================================================================\n"
+                      "S1 FINTECH EDITORIAL WRITER STYLE GUIDE (MANDATORY):\n"
+                      "========================================================================================\n"
+                      + guide)
+    if banned:
+        extras.append("STRICTLY BANNED PHRASES (NEVER OUTPUT ANY OF THESE):\n- " + "\n- ".join(banned))
+    return base + ("\n\n" + "\n\n".join(extras) if extras else "") + "\n"
+
+
+SYSTEM_INSTRUCTION = build_system_instruction()
+
 
 def vertex_project() -> str:
     """Google Cloud project for Vertex AI with the runtime service account (Cloud Run layer L3; no API key)."""

@@ -189,7 +189,15 @@ def auto_fix(html: str) -> Tuple[str, List[str]]:
     new3 = new3.replace("Founder &amp; Lead Financial Editor", "Editorial Team").replace("Founder & Lead Financial Editor", "Editorial Team")
     if new3 != new2:
         fixes.append(f"byline set to '{brand}'")
-    return new3, fixes
+    new4 = re.sub(
+        r"\b(?:In conclusion,\s*|In the dynamic world of finance,\s*|In today's fast-paced financial landscape,\s*|It is worth noting that\s+)",
+        "",
+        new3,
+        flags=re.I,
+    )
+    if new4 != new3:
+        fixes.append("removed AI filler transition(s)")
+    return new4, fixes
 
 
 # --------------------------------------------------------------------------------------
@@ -201,10 +209,35 @@ ADVICE_PATTERNS = [
     r"\b(?:must|should) (?:subscribe|apply) (?:to|for) (?:this|the) ipo\b",
     r"\bsure[- ]shot\b", r"\bguaranteed (?:returns|listing gains|profit)\b", r"\brisk[- ]free (?:returns|profit)\b",
     r"\b(?:strong )?(?:buy|sell|subscribe|avoid) rating from ipo bulletin\b",
+    r"\b(?:multibagger|jackpot ipo|blockbuster listing guaranteed|mouth-watering returns|no-brainer investment)\b",
+    r"\b100%\s+profit\b",
 ]
 JUNK_PATTERNS = [r"\bundefined\b", r">\s*None\s*<", r"\{\{", r"\}\}", r"\[Company\]", r"\[IPO Name\]", r"\bTBD\b",
                  r"\bLorem ipsum\b", r"\bINSERT\b", r"\bNaN\b"]
 DISCLAIMER_RE = re.compile(r"not (?:an? )?(?:investment|financial) advice|do(?:es)? not constitute [^.]{0,40}advice|SEBI[- ]registered|(?:informational|educational)(?: and educational)? purposes", re.I)
+
+
+def load_skill_banned_phrases() -> List[str]:
+    """Reads banned_phrases.txt from skills/fintech-editorial-writer/ (or .agent/skills/)."""
+    for rel in (("skills", "fintech-editorial-writer", "banned_phrases.txt"),
+                (".agent", "skills", "fintech-editorial-writer", "banned_phrases.txt")):
+        p = BASE_DIR.joinpath(*rel)
+        if p.is_file():
+            try:
+                return [
+                    line.strip()
+                    for line in p.read_text(encoding="utf-8").splitlines()
+                    if line.strip() and not line.lstrip().startswith("#")
+                ]
+            except Exception:
+                return []
+    return []
+
+
+def find_banned_phrases(text: str) -> List[str]:
+    """Returns any phrases from banned_phrases.txt present in text (case-insensitive)."""
+    low = (text or "").lower()
+    return [phrase for phrase in load_skill_banned_phrases() if phrase.lower() in low]
 
 
 def find_advice(text: str) -> List[str]:
