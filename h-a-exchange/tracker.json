@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5188,
+      "title": "Africa's Largest IPO: Exposing Cross-Border Investment Barriers & Market Outlook",
+      "link": "https://ipobulletin.com/market-analysis/africas-largest-ipo-exposing-cross-border-investment-barriers-market-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-10 01:49:38 PM IST"
+    },
+    {
       "id": 5185,
       "title": "Anand Rathi Wealth: Q2 Results & Dividend Impact on 5% Share Dip",
       "link": "https://ipobulletin.com/market-analysis/anand-rathi-wealth-q2-results-dividend-impact-on-5-share-dip/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/trump-nvidia-stock-disclosure-sparks-ethics-debate-market-scrutiny/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-09 04:22:04 PM IST"
-    },
-    {
-      "id": 5118,
-      "title": "US Market: Oil Retreat Lifts Indices, SpaceX Deal Hits Telecom Sector",
-      "link": "https://ipobulletin.com/market-analysis/us-market-oil-retreat-lifts-indices-spacex-deal-hits-telecom-sector/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-09 03:38:41 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-10 12:54:43 PM IST",
+  "last_updated_at": "2026-10-10 01:49:38 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 12:54:43 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 01:49:38 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-10T19:19:38+05:30",
+      "outcome": "published",
+      "reason": "#5188",
+      "run_id": "38057052463",
+      "run_number": "1212",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 106,
+        "posts": [
+          5188
+        ]
+      }
+    },
     {
       "at": "2026-10-10T18:49:08+05:30",
       "outcome": "not_due",
@@ -927,25 +946,6 @@
         "candidates": 112,
         "posts": [
           5101
-        ]
-      }
-    },
-    {
-      "at": "2026-10-09T17:20:02+05:30",
-      "outcome": "published",
-      "reason": "#5098",
-      "run_id": "37926019868",
-      "run_number": "1152",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 109,
-        "posts": [
-          5098
         ]
       }
     }

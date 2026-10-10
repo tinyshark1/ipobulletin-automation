@@ -2504,24 +2504,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ANAND RATHI WEALTH \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-10T13:49:33",
+   "slug": "africas-largest-ipo-exposing-cross-border-investment-barriers-market-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "8e236bce4c29da46",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Pune",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a large company offering its shares to the public for the first time",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "AFRICA'S LARGEST \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 7.852
+  "2026-10": 8.053
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 136
+  "2026-10": 139
  },
- "provider_seq": 143,
+ "provider_seq": 144,
  "spend": {
-  "2026-10": 0.02
+  "2026-10": 0.0218
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 23,
-   "profile": 18
+   "vision": 26,
+   "profile": 19
   }
  }
 }
