@@ -114,6 +114,24 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 02:50:51 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-10T09:21:55+05:30",
+      "outcome": "held",
+      "reason": "#5139: quality gate: close date 2026-10-13 in article but database has 2026-10-15 for HD Fire Protect Limited; IPO date(s) not found in the source dossier or exchange feed: 10 Oct (held as draft for review)",
+      "run_id": "38021917851",
+      "run_number": "1186",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 2,
+        "drafts": [
+          5139
+        ],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 109
+      }
+    },
+    {
       "at": "2026-10-10T08:49:56+05:30",
       "outcome": "not_due",
       "reason": "IST 08:49: on pace for hour 08 (2/2 allowed by this hour)",

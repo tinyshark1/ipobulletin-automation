@@ -17,6 +17,12 @@
   "updated": "2026-10-09",
   "what_it_does": "a group of people setting up a stage, decorations, and audio-visual equipment for a gathering"
  },
+ "hd fire protect": {
+  "confidence": "high",
+  "sector": "fire_safety",
+  "updated": "2026-10-10",
+  "what_it_does": "a generic, realistic visual of industrial -safety equipment and systems"
+ },
  "indian": {
   "confidence": "high",
   "sector": "financial_services",

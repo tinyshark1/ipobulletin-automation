@@ -367,15 +367,6 @@
   "name": "Kheria Autocomp Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=KHERIAAUTO&series=SME&type=Past"
  },
- "kusumgar": {
-  "dates": [
-   "2026-07-08",
-   "2026-07-10",
-   "2026-07-15"
-  ],
-  "name": "Kusumgar Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=KUSUMGAR&series=EQ&type=Past"
- },
  "lalithaajewellerymart": {
   "dates": [
    "2026-08-17",
@@ -739,7 +730,7 @@
    "2026-10-09"
   ],
   "name": "SMC Global Securities Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMCG04&series=DEBT&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMCG04&series=DEBT&type=Upcoming"
  },
  "sonaselection": {
   "dates": [
@@ -839,6 +830,14 @@
   ],
   "name": "Tempsens Instruments (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TEMPSENS&series=EQ&type=Past"
+ },
+ "vaibhavvyapaar": {
+  "dates": [
+   "2026-10-13",
+   "2026-10-15"
+  ],
+  "name": "Vaibhav Vyapaar Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LOANFRONT&series=SME&type=Upcoming"
  },
  "varmoragranito": {
   "dates": [
