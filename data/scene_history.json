@@ -2447,24 +2447,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "FUSION CX \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-10T09:49:56",
+   "slug": "suzlon-energy-why-shares-are-falling-29-in-2026-future-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1909dbdb9b8b4756",
+   "story": "stock_move",
+   "sector": "renewable",
+   "scene_id": "product:wind",
+   "setting": "in Hyderabad",
+   "shot": "over-the-shoulder shot",
+   "light": "bright midday light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a large wind turbine generating electricity from wind power",
+   "hint_source": "profile",
+   "hint_sector": "wind",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SUZLON ENERGY \u00b7 SHARES DOWN"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 7.517
+  "2026-10": 7.718
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 131
+  "2026-10": 134
  },
- "provider_seq": 140,
+ "provider_seq": 141,
  "spend": {
-  "2026-10": 0.0168
+  "2026-10": 0.0186
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 18,
-   "profile": 16
+   "vision": 21,
+   "profile": 17
   }
  }
 }

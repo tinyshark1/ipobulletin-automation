@@ -77,6 +77,12 @@
   "updated": "2026-10-09",
   "what_it_does": "a financial institution that provides services for buying and selling shares of companies"
  },
+ "suzlon energy": {
+  "confidence": "high",
+  "sector": "renewable_energy",
+  "updated": "2026-10-10",
+  "what_it_does": "a large wind turbine generating electricity from wind power"
+ },
  "tcs q2 profit hits": {
   "confidence": "high",
   "sector": "information_technology",

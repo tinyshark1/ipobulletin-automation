@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5172,
+      "title": "Suzlon Energy: Why Shares Are Falling 29% in 2026 & Future Outlook",
+      "link": "https://ipobulletin.com/market-analysis/suzlon-energy-why-shares-are-falling-29-in-2026-future-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-10 09:50:03 AM IST"
+    },
+    {
       "id": 5168,
       "title": "Live Market News: Decoding Real-Time Updates for Smarter Decisions",
       "link": "https://ipobulletin.com/market-analysis/live-market-news-decoding-real-time-updates-for-smarter-decisions/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/zetwerk-ipo-targeting-525m-issue-price-band-key-investor-metrics/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-09 12:27:45 PM IST"
-    },
-    {
-      "id": 5098,
-      "title": "Health Insurance Co-pay: 10% Proposal Could Hike Patient Burden to 19%",
-      "link": "https://ipobulletin.com/market-analysis/health-insurance-co-pay-10-proposal-could-hike-patient-burden-to-19/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-09 11:50:02 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-10 08:48:58 AM IST",
+  "last_updated_at": "2026-10-10 09:50:03 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 08:48:58 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 09:50:03 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-10T15:20:03+05:30",
+      "outcome": "published",
+      "reason": "#5172",
+      "run_id": "38042654280",
+      "run_number": "1203",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 105,
+        "posts": [
+          5172
+        ]
+      }
+    },
     {
       "at": "2026-10-10T14:49:23+05:30",
       "outcome": "not_due",
@@ -943,25 +962,6 @@
       "run_number": "1144",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-09T13:38:27+05:30",
-      "outcome": "published",
-      "reason": "#5060",
-      "run_id": "37902966379",
-      "run_number": "1143",
-      "event": "workflow_dispatch",
-      "source": "manual",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 103,
-        "posts": [
-          5060
-        ]
-      }
     }
   ]
 }
