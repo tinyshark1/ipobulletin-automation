@@ -34,12 +34,14 @@ def utc(dt):
 @pytest.fixture(autouse=True)
 def pace_env(monkeypatch, tmp_path):
     for k in ("DAILY_POST_CAP", "CAP_EXEMPT_PER_DAY", "MIN_GAP_MINUTES", "PUBLISH_START_HOUR", "PUBLISH_END_HOUR",
-              "PUBLISH_STALE_HOURS"):
+              "PUBLISH_STALE_HOURS", "GITHUB_EVENT_NAME", "FORCE_PUBLISH"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setattr(pace, "PUBLISH_LOG", tmp_path / "publish_log.jsonl")
 
 
-def test_only_inside_the_ist_window(tmp_path):
+def test_only_inside_the_ist_window(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    monkeypatch.delenv("FORCE_PUBLISH", raising=False)
     db = db_with(tmp_path, [])
     assert pace.posts_for_run(at(6, 59), db)[0] == 0 and "outside the publishing window 07:00-23:00" in pace.posts_for_run(at(6, 59), db)[1]
     assert pace.posts_for_run(at(7, 7), db)[0] == 1
@@ -47,7 +49,9 @@ def test_only_inside_the_ist_window(tmp_path):
     assert pace.posts_for_run(at(23, 7), db)[0] == 0
 
 
-def test_about_an_hour_between_posts_one_per_run(tmp_path):
+def test_about_an_hour_between_posts_one_per_run(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    monkeypatch.delenv("FORCE_PUBLISH", raising=False)
     db = db_with(tmp_path, [utc(at(9, 7))])
     n, why = pace.posts_for_run(at(9, 50), db)
     assert n == 0 and "min gap 55" in why
@@ -55,8 +59,10 @@ def test_about_an_hour_between_posts_one_per_run(tmp_path):
     assert pace.posts_for_run(at(10, 2), db)[0] == 1                      # a slightly early run (55 min) too
 
 
-def test_fifteen_slots_spread_over_the_day_never_by_noon(tmp_path):
+def test_fifteen_slots_spread_over_the_day_never_by_noon(tmp_path, monkeypatch):
     """Simulate the hourly runs at :07 from midnight: posts only 07:07-22:07, one per run, 15 in total."""
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    monkeypatch.delenv("FORCE_PUBLISH", raising=False)
     db = db_with(tmp_path, [])
     times = []
     for h in range(24):
@@ -257,7 +263,7 @@ def test_pipeline_skips_stale_stories_before_generating_and_drafts_dont_end_the_
 
 
 def test_watchdog_never_sends_a_topic_and_pipeline_ignores_the_old_one():
-    php = (ROOT / "wp-plugin" / "ipob-publisher" / "ipob-publisher.php").read_text()
+    php = (ROOT / "wp-plugin" / "ipob-publisher" / "ipob-publisher.php").read_text(encoding="utf-8")
     assert "Watchdog Auto-Recovery" not in php
     src = (ROOT / "run_pipeline.py").read_text()
     assert "Ignoring watchdog status text as a topic" in src

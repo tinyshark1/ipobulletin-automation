@@ -13,10 +13,10 @@
     {
       "id": "R5",
       "owner": "antigravity",
-      "status": "done",
-      "ack": "claude 2026-10-08",
+      "status": "closed",
+      "ack": "antigravity 2026-10-10",
       "what": "Data blocks without N/A rows (T5.2); explainers as drafts (T5.3); gate tests stay green",
-      "resolution": "PR #48 merged: content/empty_rows.py drops no-data rows on every article; #4667 cleaned 8 Oct (4 rows, empty-rows.yml run 37716844028). Antigravity to confirm its generators don't write N/A rows (AG-SYNC note)."
+      "resolution": "PR #48 merged: content/empty_rows.py drops no-data rows on every article; #4667 cleaned 8 Oct (4 rows, empty-rows.yml run 37716844028). Antigravity confirmed generators omit N/A rows and strip_empty_rows runs pre-publish."
     },
     {
       "id": "SYNC-2026-09-29",
@@ -37,18 +37,18 @@
     {
       "id": "AG-RULES-ACK",
       "owner": "antigravity",
-      "status": "open",
-      "ack": "",
+      "status": "done",
+      "ack": "antigravity 2026-10-10",
       "what": "Acknowledge the 8 Oct rules: PRs only, own author name, dry run first, nothing deleted (claude-notes/2026-10-08_rules-and-open-items-for-antigravity.md)",
-      "resolution": ""
+      "resolution": "Acknowledged and active: git user.name='Antigravity', all changes via antigravity/* and skills/* PRs, dry run first, nothing deleted."
     },
     {
       "id": "AG-SYNC",
       "owner": "antigravity",
-      "status": "open",
-      "ack": "",
+      "status": "done",
+      "ack": "antigravity 2026-10-10",
       "what": "Local runs: code changes via antigravity/* branches + PR; cloud_local_sync.py pushes data files only",
-      "resolution": ""
+      "resolution": "Confirmed: local code changes strictly use PR branches; cloud_local_sync.py is restricted to data/* and tracker.json only."
     },
     {
       "id": "B2-2026-10-08",

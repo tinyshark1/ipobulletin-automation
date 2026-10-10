@@ -3,7 +3,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PHP = (ROOT / "wp-plugin" / "ipob-publisher" / "ipob-publisher.php").read_text()
+PHP = (ROOT / "wp-plugin" / "ipob-publisher" / "ipob-publisher.php").read_text(encoding="utf-8")
 
 
 def route(name):
