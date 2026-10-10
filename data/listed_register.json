@@ -1,4 +1,4 @@
-{"updated":"2026-10-09","sources":{"nse_main":{"ok":true,"fetched":"2026-10-09","rows":2603},"nse_sme":{"ok":true,"fetched":"2026-10-09","rows":580},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-10-10","sources":{"nse_main":{"ok":true,"fetched":"2026-10-10","rows":2603},"nse_sme":{"ok":true,"fetched":"2026-10-10","rows":579},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -2949,7 +2949,6 @@
 {"name":"Paramount Dye Tec Limited","symbol":"PARAMOUNT","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"PARAMPARA DAIRY DELIGHTS LIMITED","symbol":"PARAMPARA","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Parth Electricals & Engineering Limited","symbol":"PARTH","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
-{"name":"Party Cruisers Ltd-RE","symbol":"PARTY-RE","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Party Cruisers Limited","symbol":"PARTYCRUS","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Patil Automation Limited","symbol":"PATILAUTOM","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Pattech Fitwell Tube Components Limited","symbol":"PATTECH","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
