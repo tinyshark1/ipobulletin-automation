@@ -47,6 +47,12 @@
   "updated": "2026-10-09",
   "what_it_does": "large-scale construction projects like roads, bridges, and buildings"
  },
+ "reliance jio platforms": {
+  "confidence": "high",
+  "sector": "telecommunications",
+  "updated": "2026-10-10",
+  "what_it_does": "digital communication services and various internet-based applications"
+ },
  "robinhood": {
   "confidence": "high",
   "sector": "fintech",
