@@ -2371,17 +2371,36 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "RELIANCE JIO PLATFORMS \u00b7 GMP"
+  },
+  {
+   "date": "2026-10-10T05:58:40",
+   "slug": "euro-why-french-debt-oil-prices-drive-fifth-weekly-drop",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0a425b0d038b0948",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "story:ipo_open:0",
+   "setting": "in Coimbatore",
+   "shot": "close-up detail shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 7.305
+  "2026-10": 7.372
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 127
+  "2026-10": 128
  },
- "provider_seq": 136,
+ "provider_seq": 137,
  "spend": {
   "2026-10": 0.0148
  },

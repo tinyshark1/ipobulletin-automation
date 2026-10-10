@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5153,
+      "title": "Euro: Why French Debt & Oil Prices Drive Fifth Weekly Drop",
+      "link": "https://ipobulletin.com/market-analysis/euro-why-french-debt-oil-prices-drive-fifth-weekly-drop/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-10 05:58:46 AM IST"
+    },
+    {
       "id": 5150,
       "title": "US Markets: Bank Earnings & CPI Data to Shape S&P 500 Trajectory",
       "link": "https://ipobulletin.com/market-analysis/us-markets-bank-earnings-cpi-data-to-shape-sp-500-trajectory/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/itc-block-deal-catalyzes-5-rally-whats-next-for-investors/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-09 09:39:54 AM IST"
-    },
-    {
-      "id": 5060,
-      "title": "US Markets: Five Charts Signal Stretched Valuations, Prompting Investor Caution",
-      "link": "https://ipobulletin.com/market-analysis/us-markets-five-charts-signal-stretched-valuations-prompting-investor-caution/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-09 08:08:27 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-10 05:03:23 AM IST",
+  "last_updated_at": "2026-10-10 05:58:46 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 05:03:23 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 05:58:46 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-10T11:28:47+05:30",
+      "outcome": "published",
+      "reason": "#5153",
+      "run_id": "38029236797",
+      "run_number": "1193",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 160,
+        "posts": [
+          5153
+        ]
+      }
+    },
     {
       "at": "2026-10-10T11:19:06+05:30",
       "outcome": "no_candidate",
