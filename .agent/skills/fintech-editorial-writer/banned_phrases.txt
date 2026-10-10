@@ -1,0 +1,95 @@
+# Banned Phrases & Patterns — IPO Bulletin (S1: fintech-editorial-writer)
+# One case-insensitive phrase or substring per line. Lines starting with # are comments.
+
+# 1. SEBI-Prohibited Investment Advice & Suitability Verdicts
+we recommend
+we strongly recommend
+our recommendation
+our advice is to
+our view is to
+investors should subscribe
+investors should apply
+investors should buy
+investors should sell
+investors should avoid
+investors should hold
+investors should book profits
+must subscribe to this ipo
+should subscribe to this ipo
+must apply for this ipo
+should apply for this ipo
+suitable for:
+analytical investment verdict
+investment verdict
+key watch point:
+strong buy rating from ipo bulletin
+buy rating from ipo bulletin
+subscribe rating from ipo bulletin
+avoid rating from ipo bulletin
+should investors apply for
+should retail investors apply for
+should hni investors apply for
+should investors buy
+should investors sell
+should investors subscribe to
+
+# 2. Hype, Sensationalism & Guaranteed Return Claims
+sure-shot
+sure shot
+guaranteed returns
+guaranteed listing gains
+guaranteed profit
+risk-free returns
+risk-free profit
+100% profit
+multibagger
+jackpot ipo
+blockbuster listing guaranteed
+skyrocketing gmp
+mouth-watering returns
+can't-miss opportunity
+no-brainer investment
+golden opportunity for retail investors
+
+# 3. Unverified Verification & Authority Claims
+fact checked & verified
+fact-checked & verified
+corroborated across 7 primary institutional sources
+7-source fact-checking framework
+seven-source verification
+editorial integrity badge
+reviewed by raj verma
+reviewed by raj k verma
+founder & lead financial editor
+sources cross-checked for this article:
+
+# 4. Template Placeholders & Broken Data Strings
+unstarted grey market signals
+pending verification
+peer a
+peer b
+peer c
+[company]
+[ipo name]
+{{
+}}
+lorem ipsum
+undefined
+tbd
+
+# 5. Robotic AI Filler & Clichés
+in conclusion
+in summary, it is clear
+in the dynamic world of finance
+in today's fast-paced financial landscape
+in the ever-evolving landscape of
+delving deeper into
+let's delve into
+it is worth noting that
+it goes without saying
+testament to its
+tapestry of
+beacon of
+poised to revolutionize
+game-changer in the industry
+only time will tell
