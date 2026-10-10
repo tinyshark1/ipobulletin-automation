@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5180,
+      "title": "Bank Nifty: September Low Crucial Amid Nifty's 18-Month Low & VIX Surge",
+      "link": "https://ipobulletin.com/market-analysis/bank-nifty-september-low-crucial-amid-niftys-18-month-low-vix-surge/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-10 11:48:53 AM IST"
+    },
+    {
       "id": 5176,
       "title": "UPI for IPOs: Streamlining Applications & Avoiding Common Pitfalls",
       "link": "https://ipobulletin.com/ipo-guides/upi-for-ipos-streamlining-applications-avoiding-common-pitfalls/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/indian-markets-recovery-tested-by-oil-prices-q2-earnings-season/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-09 02:24:41 PM IST"
-    },
-    {
-      "id": 5109,
-      "title": "Microsoft's AI Push vs. Headwinds: New Surface & H-1B Impact on MSFT Stock",
-      "link": "https://ipobulletin.com/market-analysis/microsofts-ai-push-vs-headwinds-new-surface-h-1b-impact-on-msft-stock/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-09 01:27:15 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-10 11:11:19 AM IST",
+  "last_updated_at": "2026-10-10 11:48:53 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 11:11:19 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 11:48:53 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-10T17:18:53+05:30",
+      "outcome": "published",
+      "reason": "#5180",
+      "run_id": "38049625529",
+      "run_number": "1208",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 107,
+        "posts": [
+          5180
+        ]
+      }
+    },
     {
       "at": "2026-10-10T16:48:05+05:30",
       "outcome": "not_due",
@@ -946,15 +965,6 @@
         "recovery": false,
         "candidates": 105
       }
-    },
-    {
-      "at": "2026-10-09T15:20:45+05:30",
-      "outcome": "not_due",
-      "reason": "IST 15:20: last post 11 min ago (min gap 25 min)",
-      "run_id": "37913861877",
-      "run_number": "1148",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
