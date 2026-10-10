@@ -2485,24 +2485,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "UPI FOR IPOS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-10T12:54:37",
+   "slug": "anand-rathi-wealth-q2-results-dividend-impact-on-5-share-dip",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "d3dd99d0133bf3db",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Kochi",
+   "shot": "eye-level candid shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "manages financial assets and investments for individuals and institutions",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ANAND RATHI WEALTH \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 7.785
+  "2026-10": 7.852
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 135
+  "2026-10": 136
  },
- "provider_seq": 142,
+ "provider_seq": 143,
  "spend": {
-  "2026-10": 0.019
+  "2026-10": 0.02
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 22,
-   "profile": 17
+   "vision": 23,
+   "profile": 18
   }
  }
 }
