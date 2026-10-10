@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 02:50:51 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-10T09:39:46+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'IPO Shares: $14 Billion Lock-in Expiry & What Investors Must Watch'; fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics",
+      "run_id": "38022973610",
+      "run_number": "1187",
+      "event": "workflow_dispatch",
+      "source": "manual",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 108
+      }
+    },
+    {
       "at": "2026-10-10T09:21:55+05:30",
       "outcome": "held",
       "reason": "#5139: quality gate: close date 2026-10-13 in article but database has 2026-10-15 for HD Fire Protect Limited; IPO date(s) not found in the source dossier or exchange feed: 10 Oct (held as draft for review)",
