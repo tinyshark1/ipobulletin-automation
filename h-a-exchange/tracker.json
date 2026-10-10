@@ -114,6 +114,15 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 03:49:35 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-11T05:15:46+05:30",
+      "outcome": "outside_window",
+      "reason": "IST 05:15: outside the publishing window 07:00-24:00",
+      "run_id": "38096132887",
+      "run_number": "1232",
+      "event": "schedule",
+      "source": "schedule"
+    },
+    {
       "at": "2026-10-11T04:47:19+05:30",
       "outcome": "outside_window",
       "reason": "IST 04:47: outside the publishing window 07:00-24:00",
@@ -888,15 +897,6 @@
       "reason": "IST 03:19: outside the publishing window 07:00-24:00",
       "run_id": "37995689230",
       "run_number": "1173",
-      "event": "schedule",
-      "source": "schedule"
-    },
-    {
-      "at": "2026-10-10T02:49:58+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 02:49: outside the publishing window 07:00-24:00",
-      "run_id": "37992779512",
-      "run_number": "1172",
       "event": "schedule",
       "source": "schedule"
     }
