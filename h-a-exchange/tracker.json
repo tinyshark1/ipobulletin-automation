@@ -114,6 +114,24 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 07:00:57 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-10T13:19:20+05:30",
+      "outcome": "held",
+      "reason": "#5161: IPO date(s) not found in the source dossier or exchange feed: 1 Dec (held as draft for review)",
+      "run_id": "38035607189",
+      "run_number": "1198",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 2,
+        "drafts": [
+          5161
+        ],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 108
+      }
+    },
+    {
       "at": "2026-10-10T12:49:46+05:30",
       "outcome": "not_due",
       "reason": "IST 12:49: last post 19 min ago (min gap 25 min)",

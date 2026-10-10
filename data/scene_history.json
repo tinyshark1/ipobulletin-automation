@@ -2409,17 +2409,36 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "RAVITA ENGINEERING SERVICES \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-10T07:49:19",
+   "slug": "sebi-t3-streamlined-ipo-process-signals-enhanced-investor-efficiency",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "1e9f9d8f0f4c5e23",
+   "story": "regulation",
+   "sector": "exchanges",
+   "scene_id": "story:regulation:1",
+   "setting": "in Hyderabad",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 7.439
+  "2026-10": 7.478
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 129
+  "2026-10": 130
  },
- "provider_seq": 138,
+ "provider_seq": 139,
  "spend": {
   "2026-10": 0.0158
  },
