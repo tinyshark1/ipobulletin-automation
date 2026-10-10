@@ -2257,23 +2257,99 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-10-10T02:32:54",
+   "slug": "pci-infraprojects-ipo-filing-signals-market-debut-growth-amb-v2",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "bdaf0fb1132971f1",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:infrastructure",
+   "setting": "in Jaipur",
+   "shot": "wide establishing shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "large-scale construction projects like roads, bridges, and buildings",
+   "hint_source": "profile",
+   "hint_sector": "infrastructure",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "PCI INFRAPROJECTS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-10T02:33:28",
+   "slug": "acme-india-industries-post-ipo-trading-dynamics-valuation-be-v2",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "f09631d89a17531b",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:manufacturing",
+   "setting": "in Indore",
+   "shot": "high-angle overhead shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a factory or industrial complex producing various goods for a large domestic market",
+   "hint_source": "profile",
+   "hint_sector": "manufacturing",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "ACME INDIA INDUSTRIES \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-10T02:34:03",
+   "slug": "robinhood-247-weekend-trading-reshapes-us-stock-access-inves-v2",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "abcbcbdb97b71636",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "product:fintech_payments",
+   "setting": "in Chennai",
+   "shot": "close-up detail shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a digital platform for buying and selling financial assets",
+   "hint_source": "profile",
+   "hint_sector": "fintech_payments",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "ROBINHOOD \u00b7 SHARES"
+  },
+  {
+   "date": "2026-10-10T02:34:38",
+   "slug": "shiva-cement-merger-with-jsw-cement-541-swap-ratio-signals-g-v2",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "25e367e5e7ee0f07",
+   "story": "merger",
+   "sector": "infrastructure",
+   "scene_id": "product:cement",
+   "setting": "in Coimbatore",
+   "shot": "medium shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a cement plant with a tall kiln tower and stacks of bagged cement being loaded onto trucks",
+   "hint_source": "keyword",
+   "hint_sector": "cement",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SHIVA CEMENT \u00b7 MERGER"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 7.043
+  "2026-10": 7.199
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 121
+  "2026-10": 125
  },
- "provider_seq": 130,
+ "provider_seq": 134,
  "spend": {
-  "2026-10": 0.0112
+  "2026-10": 0.0128
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 10,
+   "vision": 14,
    "profile": 12
   }
  }
