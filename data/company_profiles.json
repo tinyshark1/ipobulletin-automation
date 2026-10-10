@@ -47,6 +47,12 @@
   "updated": "2026-10-09",
   "what_it_does": "large-scale construction projects like roads, bridges, and buildings"
  },
+ "ravita engineering services": {
+  "confidence": "high",
+  "sector": "engineering",
+  "updated": "2026-10-10",
+  "what_it_does": "a person in a hard hat and safety vest working on a construction site"
+ },
  "reliance jio platforms": {
   "confidence": "high",
   "sector": "telecommunications",

@@ -2390,24 +2390,43 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-10-10T06:59:48",
+   "slug": "ravita-engineering-services-ipo-price-band-105112-116-cr-issue-key-details",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1c19535666733298",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:construction_epc",
+   "setting": "in Indore",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a person in a hard hat and safety vest working on a construction site",
+   "hint_source": "profile",
+   "hint_sector": "construction_epc",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "RAVITA ENGINEERING SERVICES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 7.372
+  "2026-10": 7.439
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 128
+  "2026-10": 129
  },
- "provider_seq": 137,
+ "provider_seq": 138,
  "spend": {
-  "2026-10": 0.0148
+  "2026-10": 0.0158
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 16,
-   "profile": 14
+   "vision": 17,
+   "profile": 15
   }
  }
 }
