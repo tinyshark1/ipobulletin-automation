@@ -222,3 +222,135 @@ add_action( 'wp_head', function () {
 	}
 	echo '<script type="application/ld+json">' . wp_json_encode( ipob_hubs_schema( $view, $url ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 }, 30 );
+
+// ---- Sitemap cleanup (1.3.1): exclude noindex hub terms and 301-redirected legacy slugs from XML sitemaps.
+const IPOB_HUBS_REDIRECTED_PAGE_SLUGS = array(
+	'financial-results',
+	'global-indices',
+	'cryptocurrencies',
+	'listing-performance',
+);
+
+const IPOB_HUBS_REDIRECTED_CATEGORY_SLUGS = array(
+	'gmp-update',
+);
+
+function ipob_hubs_is_term_indexable( $term ) {
+	if ( ! ( $term instanceof WP_Term ) ) {
+		return true;
+	}
+	if ( 'ipob_ipo' === $term->taxonomy ) {
+		$v = ipob_hubs_ipo_view( $term );
+		return ! empty( $v['indexable'] );
+	}
+	if ( in_array( $term->taxonomy, array( 'ipob_stock', 'ipob_index' ), true ) ) {
+		$v = ipob_hubs_simple_view( $term );
+		return ! empty( $v['indexable'] );
+	}
+	if ( 'category' === $term->taxonomy && in_array( $term->slug, IPOB_HUBS_REDIRECTED_CATEGORY_SLUGS, true ) ) {
+		return false;
+	}
+	return true;
+}
+
+add_filter( 'aioseo_sitemap_terms', function ( $terms ) {
+	if ( ! is_array( $terms ) ) {
+		return $terms;
+	}
+	return array_values(
+		array_filter(
+			$terms,
+			function ( $entry ) {
+				$term_id = is_object( $entry ) ? ( $entry->term_id ?? 0 ) : ( is_array( $entry ) ? ( $entry['term_id'] ?? 0 ) : 0 );
+				if ( ! $term_id ) {
+					return true;
+				}
+				$term = get_term( (int) $term_id );
+				if ( ! $term || is_wp_error( $term ) ) {
+					return true;
+				}
+				return ipob_hubs_is_term_indexable( $term );
+			}
+		)
+	);
+}, 20 );
+
+add_filter( 'aioseo_sitemap_posts', function ( $posts ) {
+	if ( ! is_array( $posts ) ) {
+		return $posts;
+	}
+	return array_values(
+		array_filter(
+			$posts,
+			function ( $entry ) {
+				$slug = is_object( $entry ) ? ( $entry->post_name ?? '' ) : ( is_array( $entry ) ? ( $entry['post_name'] ?? '' ) : '' );
+				return ! in_array( (string) $slug, IPOB_HUBS_REDIRECTED_PAGE_SLUGS, true );
+			}
+		)
+	);
+}, 20 );
+
+// ---- Front-page SEO & Schema Deduplication (1.3.1, zero theme edits):
+// 1. Replace generic front-page slogan H1 with keyword-anchored primary market H1.
+// 2. Remove duplicate front-page Organization/WebSite JSON-LD and spurious front-page BreadcrumbList from AIOSEO schema.
+add_filter( 'aioseo_schema_output', function ( $graphs ) {
+	if ( ! is_front_page() || ipob_hubs_current_view() || ! is_array( $graphs ) ) {
+		return $graphs;
+	}
+	return array_values(
+		array_filter(
+			$graphs,
+			function ( $node ) {
+				$type = is_array( $node ) ? ( $node['@type'] ?? '' ) : '';
+				return 'BreadcrumbList' !== $type;
+			}
+		)
+	);
+}, 20 );
+
+add_action( 'template_redirect', function () {
+	if ( is_admin() || ! is_front_page() || ipob_hubs_current_view() || ! empty( $_COOKIE['fake_aioseo'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return;
+	}
+	ob_start( function ( $html ) {
+		// 1. Upgrade generic slogan H1 on the homepage to descriptive SEO H1.
+		$html = preg_replace(
+			'#<h1([^>]*)>\s*Every IPO move,\s*tracked the moment it happens\.\s*</h1>#i',
+			'<h1$1>IPO Bulletin: Live Indian IPO News, Grey Market Premium (GMP), Subscription &amp; Allotment Status</h1>',
+			$html,
+			1
+		);
+		// 2. If both the theme and AIOSEO emitted WebSite/Organization JSON-LD blocks, strip the duplicate theme block.
+		if ( false !== strpos( $html, 'class="aioseo-schema"' ) ) {
+			$html = preg_replace_callback(
+				'#<script\s+type=["\']application/ld\+json["\']\s*>\s*(\{.*?\})\s*</script>#s',
+				function ( $m ) {
+					if ( false !== strpos( $m[1], 'assets/logo-icon.png' ) && false !== strpos( $m[1], '"@type"' ) ) {
+						return '';
+					}
+					return $m[0];
+				},
+				$html,
+				1
+			);
+		}
+		return $html;
+	} );
+}, 1 );
+
+// ---- Core Web Vitals (1.3.1): fetchpriority="high" + decoding="async" on singular post hero image.
+add_filter( 'wp_get_attachment_image_attributes', function ( $attr ) {
+	static $hero_done = false;
+	if ( is_singular( 'post' ) && ! $hero_done ) {
+		$hero_done             = true;
+		$attr['fetchpriority'] = 'high';
+		$attr['decoding']      = 'async';
+		unset( $attr['loading'] );
+	} else {
+		if ( empty( $attr['loading'] ) ) {
+			$attr['loading'] = 'lazy';
+		}
+		$attr['decoding'] = 'async';
+	}
+	return $attr;
+}, 20 );

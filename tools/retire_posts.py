@@ -61,20 +61,72 @@ def describe(post: Dict, reg: Dict, cats: Dict[int, str]) -> Dict:
             "match": (hit or {}).get("name", ""), "audit": "flags it" if not ok else "passes it", "why": why}
 
 
+def resolve_specific_target(d: Dict, stock_slugs: Dict[str, int], ipo_slugs: Dict[str, int]) -> str:
+    """Resolves a specific 301 target path (/stock/<slug>/, /ipo/<slug>/, or /listed-ipos/) for a retired post."""
+    sym = (d.get("symbol") or "").lower().strip()
+    if sym and stock_slugs.get(sym, 0) >= 1:
+        return f"/stock/{sym}/"
+    entity_slug = re.sub(r"[^a-z0-9]+", "-", (d.get("entity") or "").lower()).strip("-")
+    if entity_slug:
+        for cand in (f"{entity_slug}-ipo", entity_slug):
+            if ipo_slugs.get(cand, 0) >= 1:
+                return f"/ipo/{cand}/"
+        if stock_slugs.get(entity_slug, 0) >= 1:
+            return f"/stock/{entity_slug}/"
+    if sym:
+        return "/listed-ipos/"
+    return "/ipo/"
+
+
+def load_generic_retired_ids(log_path: Path = LOG) -> List[int]:
+    """Returns post IDs from data/retire_log.jsonl whose current redirect target is generic /ipo/."""
+    if not log_path.exists():
+        return []
+    latest_to: Dict[int, str] = {}
+    for line in log_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if not row.get("execute"):
+            continue
+        for it in row.get("items", []):
+            pid = it.get("id")
+            if pid and it.get("to"):
+                latest_to[int(pid)] = it["to"]
+    return [pid for pid, to in latest_to.items() if to == "/ipo/"]
+
+
 def main(argv=None, wp: Callable = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--ids", required=True, help="comma-separated post IDs")
+    ap.add_argument("--ids", default="", help="comma-separated post IDs")
+    ap.add_argument("--fix-retired-targets", action="store_true",
+                    help="upgrade retired posts in data/retire_log.jsonl that currently 301 to generic /ipo/")
     ap.add_argument("--execute", action="store_true")
     ap.add_argument("--report", default="")
     a = ap.parse_args(argv)
     wp = wp or _wp
-    ids = [int(x) for x in re.split(r"[,\s]+", a.ids.strip()) if x]
+    if a.fix_retired_targets and not a.ids.strip():
+        ids = load_generic_retired_ids()
+    else:
+        if not a.ids.strip():
+            ap.error("--ids or --fix-retired-targets is required")
+        ids = [int(x) for x in re.split(r"[,\s]+", a.ids.strip()) if x]
     kept = [i for i in ids if i in KEEP_IDS]
     if kept:
         print(f"[RETIRE] {', '.join(map(str, kept))} stay live (owner keep-list); left out")
         ids = [i for i in ids if i not in KEEP_IDS]
     reg = L.load()
     cats = {c["id"]: c.get("name", "") for c in (wp("wp/v2/categories?per_page=100&_fields=id,name") or [])}
+    stock_slugs: Dict[str, int] = {}
+    ipo_slugs: Dict[str, int] = {}
+    if a.fix_retired_targets:
+        try:
+            for t in (wp("wp/v2/stocks?per_page=100&_fields=slug,count") or []):
+                stock_slugs[t["slug"]] = int(t.get("count") or 0)
+            for t in (wp("wp/v2/ipos?per_page=100&_fields=slug,count") or []):
+                ipo_slugs[t["slug"]] = int(t.get("count") or 0)
+        except Exception:
+            pass
     rows, items = [], []
     for pid in ids:
         try:
@@ -84,7 +136,12 @@ def main(argv=None, wp: Callable = None) -> int:
             continue
         d = describe(post, reg, cats)
         rows.append(d)
-        items.append({"id": pid, "symbol": d["symbol"]})
+        item_payload = {"id": pid, "symbol": d["symbol"]}
+        if a.fix_retired_targets:
+            target = resolve_specific_target(d, stock_slugs, ipo_slugs)
+            if target != "/ipo/":
+                item_payload["to"] = target
+        items.append(item_payload)
     try:
         res = wp("ipob/v1/post-retirements", {"items": items, "dry_run": not a.execute}) if items else {"items": []}
     except Exception as e:                       # ipob-hubs 1.3.0 not uploaded yet: report only

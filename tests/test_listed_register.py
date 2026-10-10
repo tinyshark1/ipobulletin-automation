@@ -373,3 +373,45 @@ def test_report_says_when_posts_were_drafted_without_a_redirect():
     assert "with a 301" in A.report(found, [1], False)
     plain = A.report(found, [1], False, redirects=False)
     assert "WITHOUT a redirect" in plain and "with a 301" not in plain
+
+
+def test_retire_tool_fix_retired_targets_upgrades_generic_ipo_redirects(tmp_path, monkeypatch):
+    from tools import retire_posts as RP
+    log_file = tmp_path / "retire.jsonl"
+    log_file.write_text(json.dumps({
+        "at": "2026-10-09T09:28:23+05:30",
+        "execute": True,
+        "items": [
+            {"id": 892, "path": "/ipo-news-analysis/hdb-financial-services-ipo/", "to": "/ipo/", "was": "publish"},
+            {"id": 510, "path": "/ipo-news-analysis/openai-1-2t-valuation/", "to": "/ipo/", "was": "publish"},
+            {"id": 4810, "path": "/listing-day-reviews/bajaj/", "to": "/stock/bajajhfl/", "was": "draft"},
+        ]
+    }) + "\n", encoding="utf-8")
+    monkeypatch.setattr(RP, "LOG", log_file)
+    monkeypatch.setattr(RP.L, "load", lambda path=None: REG)
+    calls = []
+
+    def wp(path, body=None):
+        if path.startswith("wp/v2/categories"):
+            return [{"id": 7, "name": "IPO News & Analysis"}]
+        if path.startswith("wp/v2/stocks"):
+            return [{"slug": "hdbfs", "count": 0}]
+        if path.startswith("wp/v2/ipos"):
+            return [{"slug": "openai-ipo", "count": 1}]
+        if path.startswith("wp/v2/posts/892"):
+            return {"id": 892, "status": "draft", "date": "2026-09-18T10:00:00", "categories": [7],
+                    "title": {"raw": "HDB Financial Services IPO: Valuation Analysis"}}
+        if path.startswith("wp/v2/posts/510"):
+            return {"id": 510, "status": "draft", "date": "2026-09-18T10:00:00", "categories": [7],
+                    "title": {"raw": "OpenAI IPO: Valuation Analysis"}}
+        if path == "ipob/v1/post-retirements":
+            calls.append(body)
+            return {"items": [{"id": i["id"], "path": f"/p{i['id']}/", "to": i.get("to") or "/ipo/"} for i in body["items"]]}
+        raise AssertionError(path)
+
+    assert RP.main(["--fix-retired-targets"], wp=wp) == 0
+    assert calls[0]["dry_run"] is True
+    assert calls[0]["items"] == [
+        {"id": 892, "symbol": "HDBFS", "to": "/listed-ipos/"},
+        {"id": 510, "symbol": "", "to": "/ipo/openai-ipo/"},
+    ]
