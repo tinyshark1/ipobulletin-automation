@@ -33,12 +33,25 @@ def slot_id(now: _dt.datetime = None) -> str:
     return (now or _dt.datetime.now(IST)).astimezone(IST).strftime("%Y-%m-%dT%H")
 
 
+def _wp_auth() -> Tuple[str, Dict[str, str]]:
+    try:
+        from config import WP_URL
+        from publisher.wp_client import get_auth_header
+        return WP_URL.rstrip("/"), get_auth_header()
+    except Exception:
+        import base64
+        url = (os.getenv("WORDPRESS_URL") or "https://ipobulletin.com").rstrip("/")
+        user = os.getenv("WORDPRESS_USERNAME") or "Project2"
+        pw = (os.getenv("WORDPRESS_APP_PASSWORD") or "").replace(" ", "")
+        tok = base64.b64encode(f"{user}:{pw}".encode("utf-8")).decode("ascii")
+        return url, {"Authorization": f"Basic {tok}", "User-Agent": "IPOBulletin-SlotControl/1.0"}
+
+
 def _post(path: str, body: Dict) -> Dict:
-    from config import WP_URL
-    from publisher.wp_client import get_auth_header
-    req = urllib.request.Request(f"{WP_URL.rstrip('/')}/wp-json/ipob-publisher/v1/{path}", method="POST",
+    base, auth_headers = _wp_auth()
+    req = urllib.request.Request(f"{base}/wp-json/ipob-publisher/v1/{path}", method="POST",
                                  data=json.dumps(body).encode(),
-                                 headers={**get_auth_header(), "Content-Type": "application/json",
+                                 headers={**auth_headers, "Content-Type": "application/json",
                                           "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.loads(r.read().decode("utf-8") or "{}")

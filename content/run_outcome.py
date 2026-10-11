@@ -147,6 +147,25 @@ def record(outcome: str, reason: str = "", details: Optional[Dict] = None, path:
     return row
 
 
+def _report_to_wp(outcome: str, reason: str = "", details: Optional[Dict] = None) -> bool:
+    """Sends non-neutral outcomes to WordPress (/wp-json/ipob-publisher/v1/outcome); never raises."""
+    if outcome in NEUTRAL or os.getenv("SLOT_REPORTS", "on").lower() == "off":
+        return False
+    try:
+        from content import slot_control
+        try:
+            from content.text_spend_guard import RUN_TOKENS
+            tokens = int(RUN_TOKENS.get("total", 0))
+        except Exception:
+            tokens = 0
+        reported = f"[tokens={tokens}] {reason}" if tokens else reason      # first: reasons are cut at 300 chars
+        posts = (details or {}).get("posts", [])
+        return slot_control.report(outcome, reported, extra={"posts": posts,
+                                                             "run": os.getenv("GITHUB_RUN_NUMBER", "")})
+    except Exception:
+        return False
+
+
 def finish(path: Path = None, now: _dt.datetime = None) -> Dict:
     """Records what this run noted (called once at the end of run_pipeline.run)."""
     outcome, reason = classify()
@@ -156,19 +175,7 @@ def finish(path: Path = None, now: _dt.datetime = None) -> Dict:
     if _RUN["published"]:
         details["posts"] = [p["id"] for p in _RUN["published"]]
     row = record(outcome, reason, details, path, now)
-    if outcome not in NEUTRAL and os.getenv("SLOT_REPORTS", "on").lower() != "off":
-        try:
-            from content import slot_control
-            try:
-                from content.text_spend_guard import RUN_TOKENS
-                tokens = int(RUN_TOKENS.get("total", 0))
-            except Exception:
-                tokens = 0
-            reported = f"[tokens={tokens}] {reason}" if tokens else reason      # first: reasons are cut at 300 chars
-            slot_control.report(outcome, reported, extra={"posts": details.get("posts", []),
-                                                        "run": os.getenv("GITHUB_RUN_NUMBER", "")})
-        except Exception:
-            pass
+    _report_to_wp(outcome, reason, details)
     return row
 
 
@@ -236,10 +243,14 @@ def main(argv=None) -> int:
     sub.add_parser("show")
     a = ap.parse_args(argv)
     if a.cmd == "record":
-        record(pace_outcome(a.reason) if a.from_pace else a.outcome, a.reason)
+        out = pace_outcome(a.reason) if a.from_pace else a.outcome
+        row = record(out, a.reason)
+        _report_to_wp(row["outcome"], row["reason"])
     elif a.cmd == "finalize":
         if not recorded_this_run():
-            record("failed", f"run ended ({a.status or 'unknown status'}) without recording an outcome; see the run log")
+            reason = f"run ended ({a.status or 'unknown status'}) without recording an outcome; see the run log"
+            row = record("failed", reason)
+            _report_to_wp(row["outcome"], row["reason"])
     else:
         print("\n".join(summary_lines(10)) or "no outcomes recorded yet")
     return 0
