@@ -57,6 +57,10 @@ jobs:
       - name: Publishing slot (stdlib only, before any install)
         id: pace
         env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          PUBLISH_LAYER: 'L1'
           DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '10' }}
           MIN_GAP_MINUTES: ${{ vars.MIN_GAP_MINUTES || '25' }}
           CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'off' }}
@@ -167,6 +171,10 @@ jobs:
         if: always() && steps.pace.outputs.n != '0'
         continue-on-error: true
         env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          PUBLISH_LAYER: 'L1'
           PUBLISH_SOURCE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.source || github.event_name }}
         run: python3 -m content.run_outcome finalize --status "${{ job.status }}"
 

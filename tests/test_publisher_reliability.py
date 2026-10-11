@@ -222,11 +222,11 @@ def test_errors_never_fail_the_job():
 def test_workflows_pin_ubuntu_and_publish_does_not_stack():
     wf = ROOT / ".github" / "workflows"
     for f in wf.glob("*.yml"):
-        assert "ubuntu-latest" not in f.read_text(), f.name
-    pub = (wf / "publish.yml").read_text()
+        assert "ubuntu-latest" not in f.read_text(encoding="utf-8"), f.name
+    pub = (wf / "publish.yml").read_text(encoding="utf-8")
     assert "concurrency:" in pub and "group: publish" in pub and "timeout-minutes:" in pub
     assert "python -m content.publish_pace" in pub and "tools/publisher_health.py" in pub
-    mon = (wf / "publish-monitor.yml").read_text()
+    mon = (wf / "publish-monitor.yml").read_text(encoding="utf-8")
     assert "ubuntu-24.04" in mon and "*/2" in mon and "issues: write" in mon
 
 
@@ -256,7 +256,7 @@ def test_record_published_marks_drafts(tmp_path, monkeypatch):
 
 
 def test_pipeline_skips_stale_stories_before_generating_and_drafts_dont_end_the_run():
-    src = (ROOT / "run_pipeline.py").read_text()
+    src = (ROOT / "run_pipeline.py").read_text(encoding="utf-8")
     assert "[SKIP STALE]" in src and src.index("[SKIP STALE]") < src.index("article_data = generate_article(item")
     draft = src.index('if post_result and post_status == "draft":')
     assert 'status="draft")' in src[draft:draft + 900] and "continue" in src[draft:draft + 900]
@@ -265,7 +265,7 @@ def test_pipeline_skips_stale_stories_before_generating_and_drafts_dont_end_the_
 def test_watchdog_never_sends_a_topic_and_pipeline_ignores_the_old_one():
     php = (ROOT / "wp-plugin" / "ipob-publisher" / "ipob-publisher.php").read_text(encoding="utf-8")
     assert "Watchdog Auto-Recovery" not in php
-    src = (ROOT / "run_pipeline.py").read_text()
+    src = (ROOT / "run_pipeline.py").read_text(encoding="utf-8")
     assert "Ignoring watchdog status text as a topic" in src
     import re as _re
     rx = _re.compile(r"(?i)watchdog\b|auto-?recovery\b")
@@ -275,7 +275,7 @@ def test_watchdog_never_sends_a_topic_and_pipeline_ignores_the_old_one():
 # ---- 9 Oct stall: stale first story, evergreen topics retried, today's date held as an IPO date ----------------
 def test_stale_stories_are_dropped_while_the_queue_is_built():
     """A stale first story must not fill the run's only slot (the 9 Oct 07:09-09:xx IST stall)."""
-    src = (ROOT / "run_pipeline.py").read_text()
+    src = (ROOT / "run_pipeline.py").read_text(encoding="utf-8")
     loop = src[src.index("for item in all_items:"):src.index("print(f\"[VERIFIED]")]
     assert "stale_reason(item)" in loop and loop.index("stale_reason(item)") < loop.index("verify_and_ground_topic")
 
@@ -293,7 +293,7 @@ def test_cap_exempt_slot_never_writes_a_fallback_topic():
     item = {"source": "IPO Bulletin Research Bureau", "title": "SEBI T+3 IPO Listing Cycle Explained: Allotment Timelines",
             "url": "https://ipobulletin.com/research-desk/sebi-t+3-listing-cycle-20261009"}
     assert rp.is_fallback_item(item) and not rp.is_fallback_item({"source": "Livemint", "url": "https://x.example/a"})
-    src = (ROOT / "run_pipeline.py").read_text()
+    src = (ROOT / "run_pipeline.py").read_text(encoding="utf-8")
     assert 'pace_mode == "cap-exempt" and (is_fallback_item(item)' in src
 
 
@@ -324,3 +324,28 @@ def test_evergreen_explainer_may_state_todays_date():
     ok, why = rules.check_dates_grounded("HD Fire Protect IPO opens", html.replace("SEBI's T+3 rule means", "HD Fire Protect IPO"),
                                          "IPO News & Analysis", item={"source": "Livemint"}, links={})
     assert not ok and "not found" in why
+
+
+def test_l1_finalize_and_cap_reached_report_to_wordpress(tmp_path, monkeypatch):
+    from content import run_outcome as ro, slot_control as sc
+    monkeypatch.setattr(ro, "TRACKER", tmp_path / "tracker.json")
+    monkeypatch.setenv("GITHUB_RUN_ID", "run-42")
+    monkeypatch.setenv("GITHUB_RUN_NUMBER", "42")
+    monkeypatch.delenv("SLOT_REPORTS", raising=False)
+    sent = []
+    monkeypatch.setattr(sc, "report", lambda outcome, reason="", **kw: (sent.append((outcome, reason, kw)), True)[1])
+
+    # Neutral pace outcome ('not_due') is recorded locally but not sent to WordPress
+    assert ro.main(["record", "--from-pace", "--outcome", "not_due", "--reason", "last post 12 min ago"]) == 0
+    assert sent == []
+
+    # Non-neutral pace outcome ('cap_reached') IS sent to WordPress
+    monkeypatch.setenv("GITHUB_RUN_ID", "run-43")
+    assert ro.main(["record", "--from-pace", "--outcome", "not_due", "--reason", "daily cap 10 reached"]) == 0
+    assert len(sent) == 1 and sent[0][0] == "cap_reached"
+
+    # Crash / timeout ('finalize') on a run that didn't record an outcome IS sent to WordPress as 'failed'
+    monkeypatch.setenv("GITHUB_RUN_ID", "run-44")
+    assert ro.main(["finalize", "--status", "failure"]) == 0
+    assert len(sent) == 2 and sent[1][0] == "failed" and "failure" in sent[1][1]
+
