@@ -1,19 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-09-30T23:09:57",
-   "slug": "shah-investors-home-ipo-subscription-momentum-market-sentiment",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "86ce96940e56c6b8",
-   "story": "subscription",
-   "sector": "nbfc",
-   "scene_id": "story:subscription:1",
-   "setting": "in Jaipur",
-   "shot": "eye-level candid shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic candid photojournalism"
-  },
-  {
    "date": "2026-09-30T23:31:11",
    "slug": "cremica-ipo-2000-cr-valuation-expansion-plans-key-growth-drivers",
    "model": "gemini-3.1-flash-image",
@@ -2655,24 +2642,43 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "INWIT \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-11T10:50:43",
+   "slug": "october-ipo-pipeline-jio-zetwerk-lead-wave-of-over-a-dozen-new-issues",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "212343531d07090d",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:finance",
+   "setting": "in Hyderabad",
+   "shot": "over-the-shoulder shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a financial newspaper with a headline about upcoming stock market listings, and a pen",
+   "hint_source": "profile",
+   "hint_sector": "finance",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "OCTOBER \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 8.572
+  "2026-10": 8.611
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 148
+  "2026-10": 149
  },
- "provider_seq": 153,
+ "provider_seq": 154,
  "spend": {
-  "2026-10": 0.0262
+  "2026-10": 0.0272
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 34,
-   "profile": 21
+   "vision": 35,
+   "profile": 22
   }
  }
 }

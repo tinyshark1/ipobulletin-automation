@@ -152,6 +152,14 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/INWIT_logo_%282020-present%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "Public domain",
       "recorded": "2026-10-11"
+    },
+    "october": {
+      "name": "October",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Union_of_October_17.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Logo_of_the_Union_of_October_17.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "recorded": "2026-10-11"
     }
   }
 }

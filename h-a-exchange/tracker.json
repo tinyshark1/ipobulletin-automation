@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5234,
+      "title": "October IPO Pipeline: Jio, Zetwerk Lead Wave of Over a Dozen New Issues",
+      "link": "https://ipobulletin.com/ipo-news-analysis/october-ipo-pipeline-jio-zetwerk-lead-wave-of-over-a-dozen-new-issues/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-11 10:50:50 AM IST"
+    },
+    {
       "id": 5228,
       "title": "INWIT: Take-Private Financing Signals Valuation & Strategic Shifts",
       "link": "https://ipobulletin.com/market-analysis/inwit-take-private-financing-signals-valuation-strategic-shifts/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/bank-nifty-september-low-crucial-amid-niftys-18-month-low-vix-surge/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-10 11:48:53 AM IST"
-    },
-    {
-      "id": 5176,
-      "title": "UPI for IPOs: Streamlining Applications & Avoiding Common Pitfalls",
-      "link": "https://ipobulletin.com/ipo-guides/upi-for-ipos-streamlining-applications-avoiding-common-pitfalls/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-10 11:11:19 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-11 09:50:16 AM IST",
+  "last_updated_at": "2026-10-11 10:50:50 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 09:50:16 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 10:50:50 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-11T16:20:50+05:30",
+      "outcome": "published",
+      "reason": "#5234",
+      "run_id": "38133211564",
+      "run_number": "1255",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 2,
+        "recovery": false,
+        "candidates": 84,
+        "posts": [
+          5234
+        ]
+      }
+    },
     {
       "at": "2026-10-11T15:49:24+05:30",
       "outcome": "not_due",
@@ -892,22 +911,6 @@
         "posts": [
           5158
         ]
-      }
-    },
-    {
-      "at": "2026-10-10T12:25:30+05:30",
-      "outcome": "no_candidate",
-      "reason": "same company already covered in the last 48 h (post 5049) and no new GMP / subscription / price band / dates / allotment / listing fact; fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics",
-      "run_id": "38032499574",
-      "run_number": "1195",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 103
       }
     }
   ]
