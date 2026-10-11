@@ -174,3 +174,32 @@ def test_build_open_ipos_html_shows_upcoming_and_pipeline_when_none_open_and_rol
     assert "is_page( 'open-ipos' )" in seo_php
     assert "ipob-open-ipos-auto" in seo_php
 
+
+def test_responsive_layout_and_check_allotment_deduplication():
+    assert C.format_date_short("2026-10-13") == "13 Oct 2026"
+    assert C.format_date_window("2026-10-05", "2026-10-07") == "05 – 07 Oct 2026"
+
+    oct_now = dt.datetime(2026, 10, 11, 16, 0, tzinfo=LT.IST)
+    upcoming = [
+        {
+            "companyName": "HD Fire Protect Limited",
+            "symbol": "HDFIRE",
+            "series": "EQ",
+            "priceBand": {"min": 258.0, "max": 271.0},
+            "issueStartDate": "2026-10-13",
+            "issueEndDate": "2026-10-15",
+        }
+    ]
+    cal_html = C.build_calendar_html([], upcoming, [], [], {}, now=oct_now)
+    assert "ipob-tracker-responsive-css" in cal_html
+    assert "display:table !important" in cal_html
+    assert "13 Oct 2026" in cal_html and "15 Oct 2026" in cal_html
+    assert '<h2 class="ipob-sec-heading"><span class="ipob-sec-dot"' in cal_html
+
+    root = Path(__file__).resolve().parent.parent
+    seo_php = (root / "wp-plugin" / "ipob-hubs" / "includes" / "seo.php").read_text(encoding="utf-8")
+    ticker_css = (root / "wp-plugin" / "ipob-hubs" / "assets" / "ticker.css").read_text(encoding="utf-8")
+    assert "is_page( 'check-allotment' )" in seo_php
+    assert "#allotment-status > .section-head" in ticker_css
+
+

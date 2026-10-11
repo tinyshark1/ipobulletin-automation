@@ -389,3 +389,22 @@ add_action( 'template_redirect', function () {
 	} );
 }, 1 );
 
+// ---- Check Allotment Duplicate Heading Cleanup (1.3.2, zero theme edits):
+// page-check-allotment.php prints its own <div class="section-head"><h1>Check IPO Allotment Status</h1>...</div>
+// and then calls ipob_render_allotment_status_section() which outputs a second <div class="section-head"><h2>Check your IPO allotment status</h2>...</div>.
+// Strip the redundant inner .section-head inside #allotment-status when rendered on /check-allotment/.
+add_action( 'template_redirect', function () {
+	if ( is_admin() || ! is_page( 'check-allotment' ) ) {
+		return;
+	}
+	ob_start( function ( $html ) {
+		return preg_replace(
+			'#(<section\s+class=["\']allotment-section["\']\s+id=["\']allotment-status["\']>\s*)<div\s+class=["\']section-head["\']>\s*<h2>.*?</h2>\s*<span\s+class=["\']meta["\']>.*?</span>\s*</div>#is',
+			'$1',
+			$html,
+			1
+		);
+	} );
+}, 1 );
+
+

@@ -94,3 +94,120 @@
 @media (prefers-reduced-motion: reduce) {
 	.ipob-hubpop { transition: none; }
 }
+
+/* ---- Utility Tracker Pages & Check Allotment Responsive Alignment (1.3.2) ---- */
+main#main-content > .section-head + #allotment-status > .section-head,
+body.page #allotment-status > .section-head {
+	display: none !important;
+}
+.allotment-box {
+	flex-direction: column !important;
+	align-items: flex-start !important;
+}
+.allotment-box p {
+	max-width: 100% !important;
+	line-height: 1.65 !important;
+}
+.ipob-post-page {
+	max-width: 1240px !important;
+	grid-template-columns: minmax(0, 1fr) 320px !important;
+	gap: 32px !important;
+	align-items: start !important;
+}
+@media (min-width: 1500px) {
+	.ipob-post-page {
+		max-width: 1400px !important;
+		grid-template-columns: minmax(0, 1fr) 340px !important;
+		gap: 36px !important;
+	}
+}
+.ipob-post-page .ipob-post-main,
+.ipob-post-main,
+.ipob-post-article {
+	max-width: 100% !important;
+	width: 100% !important;
+	min-width: 0 !important;
+}
+.entry-content .table-responsive-wrapper,
+.table-responsive-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	overflow-x: auto !important;
+	-webkit-overflow-scrolling: touch !important;
+	display: block !important;
+	border-radius: 8px !important;
+	border: 1px solid rgba(148, 163, 184, 0.22) !important;
+	margin: 14px 0 24px 0 !important;
+}
+.entry-content .table-responsive-wrapper table,
+.table-responsive-wrapper table {
+	display: table !important;
+	width: 100% !important;
+	min-width: 640px !important;
+	border-collapse: collapse !important;
+	table-layout: auto !important;
+	margin: 0 !important;
+	word-break: normal !important;
+	overflow-wrap: normal !important;
+}
+.entry-content .table-responsive-wrapper th,
+.table-responsive-wrapper th,
+.entry-content .table-responsive-wrapper td,
+.table-responsive-wrapper td {
+	display: table-cell !important;
+	vertical-align: middle !important;
+	word-break: normal !important;
+	overflow-wrap: normal !important;
+	line-height: 1.45 !important;
+	box-sizing: border-box !important;
+}
+.entry-content .table-responsive-wrapper th,
+.table-responsive-wrapper th {
+	white-space: nowrap !important;
+	font-size: 0.78rem !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.04em !important;
+	font-weight: 700 !important;
+	padding: 12px 14px !important;
+}
+.entry-content .table-responsive-wrapper td,
+.table-responsive-wrapper td {
+	padding: 12px 14px !important;
+	font-size: 0.9rem !important;
+	white-space: nowrap !important;
+}
+.entry-content .table-responsive-wrapper td:first-child,
+.table-responsive-wrapper td:first-child {
+	white-space: normal !important;
+	word-break: normal !important;
+	overflow-wrap: break-word !important;
+	min-width: 190px !important;
+	max-width: 310px !important;
+}
+.entry-content .table-responsive-wrapper td span,
+.table-responsive-wrapper td span,
+.ipob-badge {
+	white-space: nowrap !important;
+	display: inline-block !important;
+	word-break: normal !important;
+	overflow-wrap: normal !important;
+	vertical-align: middle !important;
+}
+@media (max-width: 960px) {
+	.ipob-post-page {
+		grid-template-columns: 1fr !important;
+		padding: 24px 16px 60px !important;
+		gap: 28px !important;
+	}
+}
+@media (max-width: 560px) {
+	.ipob-post-page {
+		padding: 18px 12px 48px !important;
+	}
+	.entry-content .table-responsive-wrapper th,
+	.entry-content .table-responsive-wrapper td {
+		padding: 10px 11px !important;
+		font-size: 0.84rem !important;
+	}
+}
+

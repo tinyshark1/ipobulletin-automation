@@ -292,6 +292,61 @@ def format_price(band: Any, price: Any) -> str:
         return f"₹{band}"
     return "TBA"
 
+
+def format_date_short(val: Any) -> str:
+    """Format an ISO or raw date string as '13 Oct 2026' (or 'TBA' if missing)."""
+    if not val or str(val).strip().upper() in ("TBA", "NONE", "—", "-"):
+        return "TBA"
+    d = LT.parse_date(val)
+    if d:
+        return d.strftime("%d %b %Y")
+    return str(val).strip()
+
+
+def format_date_window(open_val: Any, close_val: Any) -> str:
+    """Format a start/end date pair compactly, e.g. '05 – 07 Oct 2026' or '29 Sep – 03 Oct 2026'."""
+    d1 = LT.parse_date(open_val)
+    d2 = LT.parse_date(close_val)
+    if d1 and d2:
+        if d1.year == d2.year and d1.month == d2.month:
+            return f"{d1.strftime('%d')} – {d2.strftime('%d %b %Y')}"
+        if d1.year == d2.year:
+            return f"{d1.strftime('%d %b')} – {d2.strftime('%d %b %Y')}"
+        return f"{d1.strftime('%d %b %Y')} – {d2.strftime('%d %b %Y')}"
+    return f"{format_date_short(open_val)} – {format_date_short(close_val)}"
+
+
+_TRACKER_RESPONSIVE_CSS = (
+    '<style class="ipob-tracker-responsive-css">'
+    '.ipob-post-page{max-width:1240px !important;grid-template-columns:minmax(0,1fr) 320px !important;gap:32px !important;align-items:start !important;}'
+    '@media (min-width:1500px){.ipob-post-page{max-width:1400px !important;grid-template-columns:minmax(0,1fr) 340px !important;gap:36px !important;}}'
+    '.ipob-post-page .ipob-post-main,.ipob-post-main,.ipob-post-article{max-width:100% !important;width:100% !important;min-width:0 !important;}'
+    '.ipob-calendar-container,.ipob-open-ipos-container,.ipob-gmp-container,.ipob-sub-container{max-width:100% !important;width:100% !important;margin:0 !important;}'
+    '.ipob-kpi-grid{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:14px !important;margin:0 0 28px 0 !important;width:100% !important;}'
+    '.ipob-kpi-grid--3{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}'
+    '.ipob-kpi-card{border-radius:8px !important;padding:16px 18px !important;min-width:0 !important;display:flex !important;flex-direction:column !important;justify-content:center !important;}'
+    '.ipob-kpi-card br,.ipob-sec-heading br,.table-responsive-wrapper br,.table-responsive-wrapper p{display:none !important;}'
+    '.ipob-sec-heading{font-size:1.25rem !important;line-height:1.35 !important;margin:30px 0 12px 0 !important;display:flex !important;align-items:center !important;gap:10px !important;flex-wrap:nowrap !important;word-break:normal !important;overflow-wrap:break-word !important;}'
+    '.ipob-sec-dot{display:inline-block !important;width:10px !important;height:10px !important;min-width:10px !important;max-width:10px !important;flex:0 0 10px !important;border-radius:50% !important;}'
+    '.entry-content .table-responsive-wrapper,.table-responsive-wrapper{width:100% !important;max-width:100% !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch !important;display:block !important;border-radius:8px !important;border:1px solid rgba(148,163,184,0.22) !important;margin:14px 0 24px 0 !important;background:rgba(15,23,42,0.35) !important;}'
+    ':root:not([data-theme="dark"]) .entry-content .table-responsive-wrapper,:root:not([data-theme="dark"]) .table-responsive-wrapper{background:#ffffff !important;border-color:#dce1ec !important;}'
+    '.entry-content .table-responsive-wrapper table,.table-responsive-wrapper table{display:table !important;width:100% !important;min-width:640px !important;border-collapse:collapse !important;table-layout:auto !important;margin:0 !important;word-break:normal !important;overflow-wrap:normal !important;}'
+    '.entry-content .table-responsive-wrapper thead,.table-responsive-wrapper thead{display:table-header-group !important;width:100% !important;}'
+    '.entry-content .table-responsive-wrapper tbody,.table-responsive-wrapper tbody{display:table-row-group !important;width:100% !important;}'
+    '.entry-content .table-responsive-wrapper tr,.table-responsive-wrapper tr{display:table-row !important;}'
+    '.entry-content .table-responsive-wrapper th,.table-responsive-wrapper th,.entry-content .table-responsive-wrapper td,.table-responsive-wrapper td{display:table-cell !important;vertical-align:middle !important;word-break:normal !important;overflow-wrap:normal !important;line-height:1.45 !important;box-sizing:border-box !important;}'
+    '.entry-content .table-responsive-wrapper th,.table-responsive-wrapper th{white-space:nowrap !important;font-size:0.78rem !important;text-transform:uppercase !important;letter-spacing:0.04em !important;font-weight:700 !important;padding:12px 14px !important;}'
+    '.entry-content .table-responsive-wrapper td,.table-responsive-wrapper td{padding:12px 14px !important;font-size:0.9rem !important;white-space:nowrap !important;}'
+    '.entry-content .table-responsive-wrapper td:first-child,.table-responsive-wrapper td:first-child{white-space:normal !important;word-break:normal !important;overflow-wrap:break-word !important;min-width:190px !important;max-width:310px !important;}'
+    '.entry-content .table-responsive-wrapper td span,.table-responsive-wrapper td span,.ipob-badge{white-space:nowrap !important;display:inline-block !important;word-break:normal !important;overflow-wrap:normal !important;vertical-align:middle !important;}'
+    'main#main-content > .section-head + #allotment-status > .section-head,body.page #allotment-status > .section-head{display:none !important;}'
+    '.allotment-box{flex-direction:column !important;align-items:flex-start !important;}.allotment-box p{max-width:100% !important;line-height:1.65 !important;}'
+    '@media (max-width:960px){.ipob-post-page{grid-template-columns:1fr !important;padding:24px 16px 60px !important;gap:28px !important;}.ipob-kpi-grid,.ipob-kpi-grid--3{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}'
+    '@media (max-width:560px){.ipob-post-page{padding:18px 12px 48px !important;}.ipob-kpi-grid,.ipob-kpi-grid--3{grid-template-columns:1fr !important;}.ipob-sec-heading{font-size:1.1rem !important;}.entry-content .table-responsive-wrapper th,.entry-content .table-responsive-wrapper td{padding:10px 11px !important;font-size:0.84rem !important;}}'
+    '</style>'
+)
+
+
 def classify_calendar_issues(
     raw_ipos: List[Dict[str, Any]],
     nse_upcoming: List[Dict[str, Any]],
@@ -353,209 +408,123 @@ def build_calendar_html(
     today_label = now_ist.strftime("%d %b %Y")
     as_of_label = LT.fmt_ist(now_ist)
 
-    html = f"""
-<div class="ipob-calendar-container" style="max-width: 1120px; margin: 0 auto; line-height: 1.6; color: inherit; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-  <p class="lead" style="font-size: 1.12rem; opacity: 0.94; margin-bottom: 24px; line-height: 1.7;">
-    Comprehensive, exchange-verified Indian Initial Public Offerings (Mainboard &amp; SME) timeline for <strong>{month_year}</strong>. Automatically synced and audited against official primary market disclosures from <strong>BSE India, NSE India, and SEBI filings</strong>.
-  </p>
-
-  <!-- Summary KPI Cards -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 32px;">
-    <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 8px; padding: 18px;">
-      <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #10b981; letter-spacing: 0.05em;">Currently Open</div>
-      <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #10b981;">{len(open_ipos)} Issues</div>
-      <div style="font-size: 0.82rem; opacity: 0.85;">Bidding active ({today_label})</div>
-    </div>
-    <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 8px; padding: 18px;">
-      <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #38bdf8; letter-spacing: 0.05em;">Upcoming Window</div>
-      <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #38bdf8;">{len(upcoming_ipos)} Issues</div>
-      <div style="font-size: 0.82rem; opacity: 0.85;">Scheduled for {short_month}</div>
-    </div>
-    <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 8px; padding: 18px;">
-      <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #f59e0b; letter-spacing: 0.05em;">Awaiting Listing</div>
-      <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #f59e0b;">{len(closed_ipos)} Issues</div>
-      <div style="font-size: 0.82rem; opacity: 0.85;">Allotment &amp; T+3 debut stage</div>
-    </div>
-    <div style="background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.28); border-radius: 8px; padding: 18px;">
-      <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #a855f7; letter-spacing: 0.05em;">Recent Listings</div>
-      <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #a855f7;">{len(listed_ipos[:15])} Issues</div>
-      <div style="font-size: 0.82rem; opacity: 0.85;">Exchange debuts ({short_month})</div>
-    </div>
+    html = (
+        _TRACKER_RESPONSIVE_CSS
+        + f"""<div class="ipob-calendar-container" style="width:100%; margin:0; line-height:1.6; color:inherit; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <p class="lead" style="font-size:1.06rem; opacity:0.94; margin:0 0 22px 0; line-height:1.7;">Comprehensive, exchange-verified Indian Initial Public Offerings (Mainboard &amp; SME) timeline for <strong>{month_year}</strong>. Automatically synced and audited against official primary market disclosures from <strong>BSE India, NSE India, and SEBI filings</strong>.</p>
+  <div class="ipob-kpi-grid">
+    <div class="ipob-kpi-card" style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.28);"><div style="font-size:0.74rem; text-transform:uppercase; font-weight:700; color:#10b981; letter-spacing:0.05em;">Currently Open</div><div style="font-size:1.7rem; font-weight:800; margin:4px 0; color:#10b981;">{len(open_ipos)} Issues</div><div style="font-size:0.8rem; opacity:0.85;">Bidding active ({today_label})</div></div>
+    <div class="ipob-kpi-card" style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.28);"><div style="font-size:0.74rem; text-transform:uppercase; font-weight:700; color:#38bdf8; letter-spacing:0.05em;">Upcoming Window</div><div style="font-size:1.7rem; font-weight:800; margin:4px 0; color:#38bdf8;">{len(upcoming_ipos)} Issues</div><div style="font-size:0.8rem; opacity:0.85;">Scheduled for {short_month}</div></div>
+    <div class="ipob-kpi-card" style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.28);"><div style="font-size:0.74rem; text-transform:uppercase; font-weight:700; color:#f59e0b; letter-spacing:0.05em;">Awaiting Listing</div><div style="font-size:1.7rem; font-weight:800; margin:4px 0; color:#f59e0b;">{len(closed_ipos)} Issues</div><div style="font-size:0.8rem; opacity:0.85;">Allotment &amp; T+3 debut stage</div></div>
+    <div class="ipob-kpi-card" style="background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.28);"><div style="font-size:0.74rem; text-transform:uppercase; font-weight:700; color:#a855f7; letter-spacing:0.05em;">Recent Listings</div><div style="font-size:1.7rem; font-weight:800; margin:4px 0; color:#a855f7;">{len(listed_ipos[:15])} Issues</div><div style="font-size:0.8rem; opacity:0.85;">Exchange debuts ({short_month})</div></div>
   </div>
-
-  <!-- SECTION 1: OPEN IPOS -->
-  <h2 style="font-size: 1.35rem; margin: 32px 0 14px 0; display: flex; align-items: center; gap: 8px;">
-    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10b981;"></span>
-    1. Currently Open for Subscription ({month_year})
-  </h2>
-  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
-    <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
+  <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#10b981;"></span><span>1. Currently Open for Subscription ({month_year})</span></h2>
+  <div class="table-responsive-wrapper">
+    <table>
       <thead>
-        <tr style="background: #0f172a; color: #f8fafc;">
-          <th style="padding: 12px 14px; text-align: left;">Company / Issue</th>
-          <th style="padding: 12px 14px; text-align: center;">Segment</th>
-          <th style="padding: 12px 14px; text-align: right;">Price Band</th>
-          <th style="padding: 12px 14px; text-align: center;">Open Date</th>
-          <th style="padding: 12px 14px; text-align: center;">Close Date</th>
-          <th style="padding: 12px 14px; text-align: right;">Sub (x)</th>
-          <th style="padding: 12px 14px; text-align: center;">Status</th>
+        <tr style="background:#0f172a; color:#f8fafc;">
+          <th style="text-align:left;">Company / Issue</th>
+          <th style="text-align:center;">Segment</th>
+          <th style="text-align:right;">Price Band</th>
+          <th style="text-align:center;">Open Date</th>
+          <th style="text-align:center;">Close Date</th>
+          <th style="text-align:right;">Sub (x)</th>
+          <th style="text-align:center;">Status</th>
         </tr>
       </thead>
       <tbody>
 """
+    )
     if not open_ipos:
-        html += f"""
-        <tr>
-          <td colspan="7" style="padding: 14px; text-align: center; opacity: 0.85;">
-            No IPOs have an active bidding window today ({today_label}). Issues automatically move here on their opening date — see Upcoming Issues below.
-          </td>
-        </tr>
-"""
+        html += f"""        <tr><td colspan="7" style="padding:14px; text-align:center; opacity:0.85; white-space:normal !important;">No IPOs have an active bidding window today ({today_label}). Issues automatically move here on their opening date — see Upcoming Issues below.</td></tr>\n"""
     for item in open_ipos:
         name = item.get("companyName") or item.get("name", "Unnamed")
         sym = item.get("symbol", "")
-        sym_html = f' <span style="font-size: 0.78rem; opacity: 0.7;">({sym})</span>' if sym else ""
+        sym_html = f' <span style="font-size:0.78rem; opacity:0.7;">({_esc(sym)})</span>' if sym else ""
         series = "SME" if (item.get("series") == "SME" or item.get("type") == "SME") else "Mainboard"
+        seg_style = "background:rgba(56,189,248,0.16); color:#38bdf8;" if series == "Mainboard" else "background:rgba(148,163,184,0.16);"
         band = format_price(item.get("priceBand") or item.get("priceRange"), item.get("issuePrice"))
-        open_d = item.get("issueStartDate") or item.get("startDate", "TBA")
-        close_d = item.get("issueEndDate") or item.get("endDate", "TBA")
+        open_d = format_date_short(item.get("issueStartDate") or item.get("startDate", "TBA"))
+        close_d = format_date_short(item.get("issueEndDate") or item.get("endDate", "TBA"))
         sub_str = format_sub(item.get("subscription"))
-        
-        html += f"""
-        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{name}{sym_html}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(148, 163, 184, 0.15); padding: 2px 7px; border-radius: 4px; font-size: 0.78rem;">{series}</span></td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{band}</td>
-          <td style="padding: 10px 14px; text-align: center;">{open_d}</td>
-          <td style="padding: 10px 14px; text-align: center;">{close_d}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 700; color: #10b981;">{sub_str}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: #10b981; color:#fff; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700;">OPEN</span></td>
-        </tr>
-"""
-    html += f"""
-      </tbody>
+        html += f"""        <tr style="border-bottom:1px solid rgba(148,163,184,0.15);"><td style="font-weight:600;">{_esc(name)}{sym_html}</td><td style="text-align:center;"><span class="ipob-badge" style="{seg_style} padding:3px 8px; border-radius:4px; font-size:0.76rem; font-weight:600;">{series}</span></td><td style="text-align:right; font-weight:600;">{_esc(band)}</td><td style="text-align:center;">{_esc(open_d)}</td><td style="text-align:center;">{_esc(close_d)}</td><td style="text-align:right; font-weight:700; color:#10b981;">{_esc(sub_str)}</td><td style="text-align:center;"><span class="ipob-badge" style="background:#10b981; color:#fff; padding:3px 9px; border-radius:4px; font-size:0.75rem; font-weight:700;">OPEN</span></td></tr>\n"""
+
+    html += f"""      </tbody>
     </table>
   </div>
-
-  <!-- SECTION 2: UPCOMING IPOS -->
-  <h2 style="font-size: 1.35rem; margin: 32px 0 14px 0; display: flex; align-items: center; gap: 8px;">
-    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#38bdf8;"></span>
-    2. Upcoming Issues ({month_year} Schedule)
-  </h2>
-  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
-    <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
+  <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#38bdf8;"></span><span>2. Upcoming Issues ({month_year} Schedule)</span></h2>
+  <div class="table-responsive-wrapper">
+    <table>
       <thead>
-        <tr style="background: #0f172a; color: #f8fafc;">
-          <th style="padding: 12px 14px; text-align: left;">Company / Issue</th>
-          <th style="padding: 12px 14px; text-align: center;">Segment</th>
-          <th style="padding: 12px 14px; text-align: right;">Price Band</th>
-          <th style="padding: 12px 14px; text-align: center;">Open Date</th>
-          <th style="padding: 12px 14px; text-align: center;">Close Date</th>
-          <th style="padding: 12px 14px; text-align: center;">Status</th>
+        <tr style="background:#0f172a; color:#f8fafc;">
+          <th style="text-align:left;">Company / Issue</th>
+          <th style="text-align:center;">Segment</th>
+          <th style="text-align:right;">Price Band</th>
+          <th style="text-align:center;">Open Date</th>
+          <th style="text-align:center;">Close Date</th>
+          <th style="text-align:center;">Status</th>
         </tr>
       </thead>
       <tbody>
 """
     if not upcoming_ipos:
-        html += """
-        <tr>
-          <td colspan="6" style="padding: 14px; text-align: center; opacity: 0.85;">
-            No new exchange-confirmed upcoming IPO windows are scheduled right now. New issues appear automatically upon NSE/BSE RHP filing.
-          </td>
-        </tr>
-"""
+        html += """        <tr><td colspan="6" style="padding:14px; text-align:center; opacity:0.85; white-space:normal !important;">No new exchange-confirmed upcoming IPO windows are scheduled right now. New issues appear automatically upon NSE/BSE RHP filing.</td></tr>\n"""
     for item in upcoming_ipos:
         name = item.get("companyName") or item.get("name", "Unnamed")
         sym = item.get("symbol", "")
-        sym_html = f' <span style="font-size: 0.78rem; opacity: 0.7;">({sym})</span>' if sym else ""
+        sym_html = f' <span style="font-size:0.78rem; opacity:0.7;">({_esc(sym)})</span>' if sym else ""
         series = "SME" if (item.get("series") == "SME" or item.get("type") == "SME") else "Mainboard"
+        seg_style = "background:rgba(56,189,248,0.16); color:#38bdf8;" if series == "Mainboard" else "background:rgba(148,163,184,0.16);"
         band = format_price(item.get("priceBand") or item.get("priceRange"), None)
-        open_d = item.get("issueStartDate") or item.get("startDate", "TBA")
-        close_d = item.get("issueEndDate") or item.get("endDate", "TBA")
-        
-        html += f"""
-        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{name}{sym_html}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(148, 163, 184, 0.15); padding: 2px 7px; border-radius: 4px; font-size: 0.78rem;">{series}</span></td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{band}</td>
-          <td style="padding: 10px 14px; text-align: center;">{open_d}</td>
-          <td style="padding: 10px 14px; text-align: center;">{close_d}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: #38bdf8; color:#0f172a; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700;">UPCOMING</span></td>
-        </tr>
-"""
-    html += f"""
-      </tbody>
+        open_d = format_date_short(item.get("issueStartDate") or item.get("startDate", "TBA"))
+        close_d = format_date_short(item.get("issueEndDate") or item.get("endDate", "TBA"))
+        html += f"""        <tr style="border-bottom:1px solid rgba(148,163,184,0.15);"><td style="font-weight:600;">{_esc(name)}{sym_html}</td><td style="text-align:center;"><span class="ipob-badge" style="{seg_style} padding:3px 8px; border-radius:4px; font-size:0.76rem; font-weight:600;">{series}</span></td><td style="text-align:right; font-weight:600;">{_esc(band)}</td><td style="text-align:center;">{_esc(open_d)}</td><td style="text-align:center;">{_esc(close_d)}</td><td style="text-align:center;"><span class="ipob-badge" style="background:#38bdf8; color:#0f172a; padding:3px 9px; border-radius:4px; font-size:0.75rem; font-weight:700;">UPCOMING</span></td></tr>\n"""
+
+    html += f"""      </tbody>
     </table>
   </div>
-
-  <!-- SECTION 3: RECENTLY CLOSED / AWAITING LISTING -->
-  <h2 style="font-size: 1.35rem; margin: 32px 0 14px 0; display: flex; align-items: center; gap: 8px;">
-    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#f59e0b;"></span>
-    3. Bidding Completed — Awaiting Allotment &amp; Listing ({month_year})
-  </h2>
-  <p style="font-size: 0.92rem; opacity: 0.88; margin-bottom: 14px;">
-    These issues have recently concluded public bidding and are in the SEBI T+3 basis of allotment finalization or exchange listing queue.
-  </p>
-  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
-    <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
+  <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#f59e0b;"></span><span>3. Bidding Completed — Awaiting Allotment &amp; Listing ({month_year})</span></h2>
+  <p style="font-size:0.92rem; opacity:0.88; margin:0 0 12px 0;">These issues have recently concluded public bidding and are in the SEBI T+3 basis of allotment finalization or exchange listing queue.</p>
+  <div class="table-responsive-wrapper">
+    <table>
       <thead>
-        <tr style="background: #0f172a; color: #f8fafc;">
-          <th style="padding: 12px 14px; text-align: left;">Company / Issue</th>
-          <th style="padding: 12px 14px; text-align: right;">Price Band</th>
-          <th style="padding: 12px 14px; text-align: center;">Bidding Window</th>
-          <th style="padding: 12px 14px; text-align: right;">Final Sub (x)</th>
-          <th style="padding: 12px 14px; text-align: center;">Expected Listing</th>
-          <th style="padding: 12px 14px; text-align: center;">Status</th>
+        <tr style="background:#0f172a; color:#f8fafc;">
+          <th style="text-align:left;">Company / Issue</th>
+          <th style="text-align:right;">Price Band</th>
+          <th style="text-align:center;">Bidding Window</th>
+          <th style="text-align:right;">Final Sub (x)</th>
+          <th style="text-align:center;">Expected Listing</th>
+          <th style="text-align:center;">Status</th>
         </tr>
       </thead>
       <tbody>
 """
     if not closed_ipos:
-        html += """
-        <tr>
-          <td colspan="6" style="padding: 14px; text-align: center; opacity: 0.85;">
-            No recently closed IPOs are currently awaiting exchange listing.
-          </td>
-        </tr>
-"""
+        html += """        <tr><td colspan="6" style="padding:14px; text-align:center; opacity:0.85; white-space:normal !important;">No recently closed IPOs are currently awaiting exchange listing.</td></tr>\n"""
     for item in closed_ipos:
         name = item.get("companyName", "Unnamed")
         sym = item.get("symbol", "")
+        sym_html = f' <span style="font-size:0.78rem; opacity:0.7;">({_esc(sym)})</span>' if sym else ""
         band = format_price(item.get("priceBand"), item.get("issuePrice"))
-        open_d = item.get("issueStartDate", "TBA")
-        close_d = item.get("issueEndDate", "TBA")
+        win_str = format_date_window(item.get("issueStartDate"), item.get("issueEndDate"))
         sub_str = format_sub(item.get("subscription"))
-        lst_d = item.get("listingDate") or "T+3 Window (Per Exchange Circular)"
-        
-        html += f"""
-        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{name} <span style="font-size: 0.78rem; opacity: 0.7;">({sym})</span></td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{band}</td>
-          <td style="padding: 10px 14px; text-align: center;">{open_d} to {close_d}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 700; color: #f59e0b;">{sub_str}</td>
-          <td style="padding: 10px 14px; text-align: center;">{lst_d}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(245, 158, 11, 0.2); color:#f59e0b; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700;">AWAITING LISTING</span></td>
-        </tr>
-"""
-    html += f"""
-      </tbody>
+        raw_lst = item.get("listingDate")
+        lst_d = format_date_short(raw_lst) if raw_lst else "T+3 Window (SEBI)"
+        html += f"""        <tr style="border-bottom:1px solid rgba(148,163,184,0.15);"><td style="font-weight:600;">{_esc(name)}{sym_html}</td><td style="text-align:right; font-weight:600;">{_esc(band)}</td><td style="text-align:center;">{_esc(win_str)}</td><td style="text-align:right; font-weight:700; color:#f59e0b;">{_esc(sub_str)}</td><td style="text-align:center;">{_esc(lst_d)}</td><td style="text-align:center;"><span class="ipob-badge" style="background:rgba(245,158,11,0.2); color:#f59e0b; padding:3px 9px; border-radius:4px; font-size:0.75rem; font-weight:700;">AWAITING LISTING</span></td></tr>\n"""
+
+    html += f"""      </tbody>
     </table>
   </div>
-
-  <!-- SECTION 4: RECENTLY LISTED ISSUES -->
-  <h2 style="font-size: 1.35rem; margin: 32px 0 14px 0; display: flex; align-items: center; gap: 8px;">
-    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#a855f7;"></span>
-    4. Recently Listed Issues (Latest Exchange Debuts — {month_year})
-  </h2>
-  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
-    <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
+  <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#a855f7;"></span><span>4. Recently Listed Issues (Latest Exchange Debuts — {month_year})</span></h2>
+  <div class="table-responsive-wrapper">
+    <table>
       <thead>
-        <tr style="background: #0f172a; color: #f8fafc;">
-          <th style="padding: 12px 14px; text-align: left;">Company</th>
-          <th style="padding: 12px 14px; text-align: center;">Listing Date</th>
-          <th style="padding: 12px 14px; text-align: right;">Issue Price</th>
-          <th style="padding: 12px 14px; text-align: right;">Listing Sub (x)</th>
-          <th style="padding: 12px 14px; text-align: center;">Exchange Status</th>
+        <tr style="background:#0f172a; color:#f8fafc;">
+          <th style="text-align:left;">Company</th>
+          <th style="text-align:center;">Listing Date</th>
+          <th style="text-align:right;">Issue Price</th>
+          <th style="text-align:right;">Listing Sub (x)</th>
+          <th style="text-align:center;">Exchange Status</th>
         </tr>
       </thead>
       <tbody>
@@ -563,42 +532,28 @@ def build_calendar_html(
     for item in listed_ipos[:15]:
         name = item.get("companyName", "Unnamed")
         sym = item.get("symbol", "")
-        lst_d = item.get("listingDate") or item.get("issueEndDate") or "Listed"
+        sym_html = f' <span style="font-size:0.78rem; opacity:0.7;">({_esc(sym)})</span>' if sym else ""
+        raw_lst = item.get("listingDate") or item.get("issueEndDate")
+        lst_d = format_date_short(raw_lst) if raw_lst else "Listed"
         iprice = format_price(None, item.get("issuePrice"))
         sub_str = format_sub(item.get("subscription"))
-        
-        html += f"""
-        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{name} <span style="font-size: 0.78rem; opacity: 0.7;">({sym})</span></td>
-          <td style="padding: 10px 14px; text-align: center;">{lst_d}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{iprice}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{sub_str}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(148, 163, 184, 0.18); padding: 3px 8px; border-radius: 4px; font-size: 0.78rem;">LISTED</span></td>
-        </tr>
-"""
-    html += """
-      </tbody>
+        html += f"""        <tr style="border-bottom:1px solid rgba(148,163,184,0.15);"><td style="font-weight:600;">{_esc(name)}{sym_html}</td><td style="text-align:center;">{_esc(lst_d)}</td><td style="text-align:right; font-weight:600;">{_esc(iprice)}</td><td style="text-align:right; font-weight:600;">{_esc(sub_str)}</td><td style="text-align:center;"><span class="ipob-badge" style="background:rgba(148,163,184,0.18); padding:3px 9px; border-radius:4px; font-size:0.75rem; font-weight:600;">LISTED</span></td></tr>\n"""
+
+    html += """      </tbody>
     </table>
   </div>
-
-  <!-- SECTION 5: BENCHMARK LISTINGS WITH LIVE REAL-TIME EXCHANGE QUOTES -->
-  <h2 style="font-size: 1.35rem; margin: 36px 0 14px 0; display: flex; align-items: center; gap: 8px;">
-    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#38bdf8;"></span>
-    5. Major Benchmark IPO Performance (Live Market Real-Time Sync)
-  </h2>
-  <p style="font-size: 0.92rem; opacity: 0.88; margin-bottom: 14px;">
-    Historical landmark IPOs with live stock price quotes updating directly from NSE trading feeds:
-  </p>
-  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
-    <table style="width:100%; border-collapse: collapse; min-width: 740px; font-size: 0.92rem;">
+  <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#38bdf8;"></span><span>5. Major Benchmark IPO Performance (Live Market Real-Time Sync)</span></h2>
+  <p style="font-size:0.92rem; opacity:0.88; margin:0 0 12px 0;">Historical landmark IPOs with live stock price quotes updating directly from NSE trading feeds:</p>
+  <div class="table-responsive-wrapper">
+    <table>
       <thead>
-        <tr style="background: #0f172a; color: #f8fafc;">
-          <th style="padding: 12px 14px; text-align: left;">Company</th>
-          <th style="padding: 12px 14px; text-align: right;">Issue Price</th>
-          <th style="padding: 12px 14px; text-align: right;">Live NSE Price</th>
-          <th style="padding: 12px 14px; text-align: right;">Net Gain / Return</th>
-          <th style="padding: 12px 14px; text-align: right;">52W Range</th>
-          <th style="padding: 12px 14px; text-align: center;">Feed Status</th>
+        <tr style="background:#0f172a; color:#f8fafc;">
+          <th style="text-align:left;">Company</th>
+          <th style="text-align:right;">Issue Price</th>
+          <th style="text-align:right;">Live NSE Price</th>
+          <th style="text-align:right;">Net Gain / Return</th>
+          <th style="text-align:right;">52W Range</th>
+          <th style="text-align:center;">Feed Status</th>
         </tr>
       </thead>
       <tbody>
@@ -629,41 +584,25 @@ def build_calendar_html(
             gain_col = "inherit"
             feed_label = "Market Closed"
 
-        html += f"""
-        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{b['name']} <span style="font-size: 0.78rem; opacity: 0.7;">({sym.replace('.NS','')})</span></td>
-          <td style="padding: 10px 14px; text-align: right;">₹{issue_p:,.0f}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 700;">{ltp_str}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 700; color: {gain_col};">{gain_str}</td>
-          <td style="padding: 10px 14px; text-align: right; font-size: 0.84rem; opacity: 0.85;">{range_str}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="color: #10b981; font-weight: 600; font-size: 0.8rem;">{feed_label}</span></td>
-        </tr>
-"""
-    html += f"""
-      </tbody>
+        html += f"""        <tr style="border-bottom:1px solid rgba(148,163,184,0.15);"><td style="font-weight:600;">{b['name']} <span style="font-size:0.78rem; opacity:0.7;">({sym.replace('.NS','')})</span></td><td style="text-align:right;">₹{issue_p:,.0f}</td><td style="text-align:right; font-weight:700;">{ltp_str}</td><td style="text-align:right; font-weight:700; color:{gain_col};">{gain_str}</td><td style="text-align:right; font-size:0.84rem; opacity:0.85;">{range_str}</td><td style="text-align:center;"><span class="ipob-badge" style="color:#10b981; font-weight:600; font-size:0.8rem;">{feed_label}</span></td></tr>\n"""
+
+    html += f"""      </tbody>
     </table>
   </div>
-
-  <p class="ipob-data-asof" style="margin: 0 0 26px 0; font-size: 0.82rem; opacity: 0.8;">
-    Data as of {_esc(as_of_label)} - Source: NSE India &amp; BSE India primary market feeds
-  </p>
-
-  <!-- SECTION 6: SEBI T+3 TIMELINE & LIVE HUB LINKS -->
-  <div style="margin-top: 32px; padding: 18px 22px; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 8px;">
-    <h4 style="margin: 0 0 8px 0; color: #38bdf8; font-size: 1.05rem;">How the Automated SEBI T+3 IPO Calendar Works</h4>
-    <ul style="margin: 0; padding-left: 20px; font-size: 0.9rem; line-height: 1.7; opacity: 0.92;">
+  <p class="ipob-data-asof" style="margin:0 0 26px 0; font-size:0.82rem; opacity:0.8;">Data as of {_esc(as_of_label)} - Source: NSE India &amp; BSE India primary market feeds</p>
+  <div style="margin-top:32px; padding:18px 22px; background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.22); border-radius:8px;">
+    <h4 style="margin:0 0 8px 0; color:#38bdf8; font-size:1.05rem;">How the Automated SEBI T+3 IPO Calendar Works</h4>
+    <ul style="margin:0; padding-left:20px; font-size:0.9rem; line-height:1.7; opacity:0.92;">
       <li><strong>Bidding Window (Day 1 to T)</strong>: Issues appear under <a href="https://ipobulletin.com/open-ipos/">Open IPOs</a> from 10:00 AM IST on opening day until 5:00 PM IST on closing day.</li>
       <li><strong>Basis of Allotment &amp; Refunds (T+1 to T+2)</strong>: Closed issues move automatically to the Awaiting Listing queue while registrars finalize allotment (<a href="https://ipobulletin.com/check-allotment/">Check IPO Allotment Status</a>).</li>
       <li><strong>Exchange Debut (T+3 at 10:00 AM IST)</strong>: On listing day, issues transition automatically to <a href="https://ipobulletin.com/listed-ipos/">Recently Listed Issues</a>. Track unofficial grey-market signals on the <a href="https://ipobulletin.com/gmp-updates/">Live GMP Tracker</a>.</li>
     </ul>
   </div>
-
-  <div class="ipo-regulatory-disclaimer" style="margin-top: 36px; padding: 16px 20px; background: rgba(234, 179, 8, 0.08); border-left: 4px solid #eab308; border-radius: 6px; border: 1px solid rgba(234, 179, 8, 0.25); border-left-width: 4px;">
-    <p style="margin: 0 0 6px 0; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #eab308;">SEBI Statutory Disclaimer</p>
-    <p style="margin: 0; font-size: 0.84rem; opacity: 0.88; line-height: 1.6;">IPO calendar schedules and price bands are subject to registrar and exchange modifications. Always refer to official BSE and NSE bidding windows before tendering UPI mandates.</p>
+  <div class="ipo-regulatory-disclaimer" style="margin-top:32px; padding:16px 20px; background:rgba(234,179,8,0.08); border-left:4px solid #eab308; border-radius:6px; border:1px solid rgba(234,179,8,0.25); border-left-width:4px;">
+    <p style="margin:0 0 6px 0; font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#eab308;">SEBI Statutory Disclaimer</p>
+    <p style="margin:0; font-size:0.84rem; opacity:0.88; line-height:1.6;">IPO calendar schedules and price bands are subject to registrar and exchange modifications. Always refer to official BSE and NSE bidding windows before tendering UPI mandates.</p>
   </div>
-</div>
-"""
+</div>"""
     return html
 
 # ==============================================================================
@@ -671,10 +610,10 @@ def build_calendar_html(
 # ==============================================================================
 _TABLE_WRAP = ('<div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; '
                'margin: 16px 0 8px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">'
-               '<table style="width:100%; border-collapse: collapse; min-width: 740px; font-size: 0.92rem;">')
+               '<table style="width:100%; border-collapse: collapse; min-width: 660px; font-size: 0.92rem;">')
 _TH = '<th style="padding: 12px 14px; text-align: {a};">{t}</th>'
 _TD = '<td style="padding: 10px 14px; text-align: {a};{x}">{v}</td>'
-_BADGE = '<span style="background: rgba(148, 163, 184, 0.15); padding: 2px 7px; border-radius: 4px; font-size: 0.78rem;">{}</span>'
+_BADGE = '<span class="ipob-badge" style="background: rgba(148, 163, 184, 0.15); padding: 2px 7px; border-radius: 4px; font-size: 0.78rem;">{}</span>'
 
 
 def _esc(v: Any) -> str:
@@ -714,8 +653,8 @@ def build_gmp_html(gmp_table: Dict) -> str:
     rows = gmp_table.get("rows") or []
     note = (f'<div class="ipob-gmp-unofficial" style="margin: 20px 0; padding: 14px 18px; background: rgba(234, 179, 8, 0.08); '
             f'border-left: 4px solid #eab308; border-radius: 6px;"><strong>Note:</strong> {_esc(LT.GMP_NOTE)}</div>')
-    out = ['<div class="ipob-gmp-container" style="max-width: 1120px; margin: 0 auto; line-height: 1.6; color: inherit;">',
-           '<p class="lead" style="font-size: 1.12rem; opacity: 0.94; margin-bottom: 20px; line-height: 1.7;">'
+    out = [_TRACKER_RESPONSIVE_CSS + '<div class="ipob-gmp-container" style="width: 100%; margin: 0; line-height: 1.6; color: inherit;">',
+           '<p class="lead" style="font-size: 1.06rem; opacity: 0.94; margin-bottom: 20px; line-height: 1.7;">'
            'Grey Market Premium (GMP) for current and upcoming Indian IPOs, updated automatically. '
            'Issues without a current GMP quote are not listed.</p>', note,
            '<h2>Grey Market Premium (GMP) for Current IPOs</h2>']
@@ -760,8 +699,8 @@ def _sub_cells(r: Dict) -> List[str]:
 
 
 def build_subscription_html(active: Dict, closed: Dict) -> str:
-    out = ['<div class="ipob-sub-container" style="max-width: 1120px; margin: 0 auto; line-height: 1.6; color: inherit;">',
-           '<p class="lead" style="font-size: 1.12rem; opacity: 0.94; margin-bottom: 20px; line-height: 1.7;">'
+    out = [_TRACKER_RESPONSIVE_CSS + '<div class="ipob-sub-container" style="width: 100%; margin: 0; line-height: 1.6; color: inherit;">',
+           '<p class="lead" style="font-size: 1.06rem; opacity: 0.94; margin-bottom: 20px; line-height: 1.7;">'
            'Subscription status for open and recently closed Indian IPOs by investor category: Qualified '
            'Institutional Buyers (QIB), Non-Institutional Investors (NII/HNI) and Retail Individual Investors (RII). '
            'Issues without a full category breakdown are not listed.</p>']
@@ -828,60 +767,37 @@ def build_open_ipos_html(
             if k and r.get("gmp") is not None:
                 gmp_by_key[k] = float(r["gmp"])
 
-    html = f"""
-<div class="ipob-open-ipos-container" style="max-width: 1120px; margin: 0 auto; line-height: 1.6; color: inherit; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-  <p class="lead" style="font-size: 1.08rem; opacity: 0.94; margin-bottom: 22px; line-height: 1.7;">
-    Live tracker for <strong>Currently Open Indian IPOs</strong> ({month_year}), confirmed issues <strong>opening next</strong>, and the <strong>upcoming IPO pipeline for {next_months_label}</strong> across NSE and BSE (Mainboard &amp; SME). Automatically updated as bidding windows open and close.
-  </p>
-
-  <!-- Summary KPI Cards -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 30px;">
-    <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 8px; padding: 18px;">
-      <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #10b981; letter-spacing: 0.05em;">Currently Open</div>
-      <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #10b981;">{len(open_ipos)} Issues</div>
-      <div style="font-size: 0.82rem; opacity: 0.85;">Active bidding today ({today_label})</div>
-    </div>
-    <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 8px; padding: 18px;">
-      <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #38bdf8; letter-spacing: 0.05em;">Opening Next</div>
-      <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #38bdf8;">{len(upcoming_ipos)} Issues</div>
-      <div style="font-size: 0.82rem; opacity: 0.85;">Confirmed {short_month} schedule</div>
-    </div>
-    <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 8px; padding: 18px;">
-      <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #f59e0b; letter-spacing: 0.05em;">Coming Months Pipeline</div>
-      <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #f59e0b;">{len(pipeline_ipos)} Issues</div>
-      <div style="font-size: 0.82rem; opacity: 0.85;">Expected in {next_months_label}</div>
-    </div>
+    html = (
+        _TRACKER_RESPONSIVE_CSS
+        + f"""<div class="ipob-open-ipos-container" style="width:100%; margin:0; line-height:1.6; color:inherit; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <p class="lead" style="font-size:1.06rem; opacity:0.94; margin:0 0 22px 0; line-height:1.7;">Live tracker for <strong>Currently Open Indian IPOs</strong> ({month_year}), confirmed issues <strong>opening next</strong>, and the <strong>upcoming IPO pipeline for {next_months_label}</strong> across NSE and BSE (Mainboard &amp; SME). Automatically updated as bidding windows open and close.</p>
+  <div class="ipob-kpi-grid ipob-kpi-grid--3">
+    <div class="ipob-kpi-card" style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.28);"><div style="font-size:0.74rem; text-transform:uppercase; font-weight:700; color:#10b981; letter-spacing:0.05em;">Currently Open</div><div style="font-size:1.7rem; font-weight:800; margin:4px 0; color:#10b981;">{len(open_ipos)} Issues</div><div style="font-size:0.8rem; opacity:0.85;">Active bidding today ({today_label})</div></div>
+    <div class="ipob-kpi-card" style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.28);"><div style="font-size:0.74rem; text-transform:uppercase; font-weight:700; color:#38bdf8; letter-spacing:0.05em;">Opening Next</div><div style="font-size:1.7rem; font-weight:800; margin:4px 0; color:#38bdf8;">{len(upcoming_ipos)} Issues</div><div style="font-size:0.8rem; opacity:0.85;">Confirmed {short_month} schedule</div></div>
+    <div class="ipob-kpi-card" style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.28);"><div style="font-size:0.74rem; text-transform:uppercase; font-weight:700; color:#f59e0b; letter-spacing:0.05em;">Coming Months Pipeline</div><div style="font-size:1.7rem; font-weight:800; margin:4px 0; color:#f59e0b;">{len(pipeline_ipos)} Issues</div><div style="font-size:0.8rem; opacity:0.85;">Expected in {next_months_label}</div></div>
   </div>
-
-  <!-- SECTION 1: CURRENTLY OPEN IPOS -->
-  <h2 style="font-size: 1.35rem; margin: 28px 0 14px 0; display: flex; align-items: center; gap: 8px;">
-    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10b981;"></span>
-    1. IPOs Currently Open for Subscription ({today_label})
-  </h2>
+  <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#10b981;"></span><span>1. IPOs Currently Open for Subscription ({today_label})</span></h2>
 """
+    )
     if not open_ipos:
-        html += f"""
-  <div style="margin: 14px 0 26px 0; padding: 18px 20px; background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.25); border-left: 4px solid #38bdf8; border-radius: 8px;">
-    <p style="margin: 0 0 6px 0; font-weight: 700; font-size: 1rem;">No IPOs have an active bidding window today ({today_label}).</p>
-    <p style="margin: 0; font-size: 0.92rem; opacity: 0.9;">
-      Bidding windows open on exchange working days at 10:00 AM IST. As soon as an issue reaches its opening date, it moves into this table automatically. Review the <strong>confirmed IPOs opening next</strong> and the <strong>{next_months_label} IPO pipeline</strong> below.
-    </p>
+        html += f"""  <div style="margin:14px 0 26px 0; padding:18px 20px; background:rgba(56,189,248,0.07); border:1px solid rgba(56,189,248,0.25); border-left:4px solid #38bdf8; border-radius:8px;">
+    <p style="margin:0 0 6px 0; font-weight:700; font-size:1rem;">No IPOs have an active bidding window today ({today_label}).</p>
+    <p style="margin:0; font-size:0.92rem; opacity:0.9;">Bidding windows open on exchange working days at 10:00 AM IST. As soon as an issue reaches its opening date, it moves into this table automatically. Review the <strong>confirmed IPOs opening next</strong> and the <strong>{next_months_label} IPO pipeline</strong> below.</p>
   </div>
 """
     else:
-        html += """
-  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
-    <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
+        html += """  <div class="table-responsive-wrapper">
+    <table>
       <thead>
-        <tr style="background: #0f172a; color: #f8fafc;">
-          <th style="padding: 12px 14px; text-align: left;">Company / Issue</th>
-          <th style="padding: 12px 14px; text-align: center;">Segment</th>
-          <th style="padding: 12px 14px; text-align: right;">Price Band</th>
-          <th style="padding: 12px 14px; text-align: center;">Opens</th>
-          <th style="padding: 12px 14px; text-align: center;">Closes</th>
-          <th style="padding: 12px 14px; text-align: right;">Sub (x)</th>
-          <th style="padding: 12px 14px; text-align: right;">GMP (Unofficial)</th>
-          <th style="padding: 12px 14px; text-align: center;">Status</th>
+        <tr style="background:#0f172a; color:#f8fafc;">
+          <th style="text-align:left;">Company / Issue</th>
+          <th style="text-align:center;">Segment</th>
+          <th style="text-align:right;">Price Band</th>
+          <th style="text-align:center;">Opens</th>
+          <th style="text-align:center;">Closes</th>
+          <th style="text-align:right;">Sub (x)</th>
+          <th style="text-align:right;">GMP (Unofficial)</th>
+          <th style="text-align:center;">Status</th>
         </tr>
       </thead>
       <tbody>
@@ -889,154 +805,173 @@ def build_open_ipos_html(
         for item in open_ipos:
             name = item.get("companyName") or item.get("name", "Unnamed")
             sym = item.get("symbol", "")
-            sym_html = f' <span style="font-size: 0.78rem; opacity: 0.7;">({_esc(sym)})</span>' if sym else ""
+            sym_html = f' <span style="font-size:0.78rem; opacity:0.7;">({_esc(sym)})</span>' if sym else ""
             series = "SME" if (item.get("series") == "SME" or item.get("type") == "SME") else "Mainboard"
+            seg_style = "background:rgba(56,189,248,0.16); color:#38bdf8;" if series == "Mainboard" else "background:rgba(148,163,184,0.16);"
             band = format_price(item.get("priceBand") or item.get("priceRange"), item.get("issuePrice"))
-            open_d = item.get("issueStartDate") or item.get("startDate", "TBA")
-            close_d = item.get("issueEndDate") or item.get("endDate", "TBA")
+            open_d = format_date_short(item.get("issueStartDate") or item.get("startDate", "TBA"))
+            close_d = format_date_short(item.get("issueEndDate") or item.get("endDate", "TBA"))
             sub_str = format_sub(item.get("subscription"))
             gmp_val = gmp_by_key.get(_name_key(name))
             gmp_str = f"₹{gmp_val:,.0f}" if gmp_val is not None else "—"
-            html += f"""
-        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{_esc(name)}{sym_html}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(148, 163, 184, 0.15); padding: 2px 7px; border-radius: 4px; font-size: 0.78rem;">{series}</span></td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{_esc(band)}</td>
-          <td style="padding: 10px 14px; text-align: center;">{_esc(open_d)}</td>
-          <td style="padding: 10px 14px; text-align: center;">{_esc(close_d)}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 700; color: #10b981;">{_esc(sub_str)}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{_esc(gmp_str)}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: #10b981; color:#fff; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700;">OPEN</span></td>
-        </tr>
-"""
-        html += """
-      </tbody>
+            html += f"""        <tr style="border-bottom:1px solid rgba(148,163,184,0.15);"><td style="font-weight:600;">{_esc(name)}{sym_html}</td><td style="text-align:center;"><span class="ipob-badge" style="{seg_style} padding:3px 8px; border-radius:4px; font-size:0.76rem; font-weight:600;">{series}</span></td><td style="text-align:right; font-weight:600;">{_esc(band)}</td><td style="text-align:center;">{_esc(open_d)}</td><td style="text-align:center;">{_esc(close_d)}</td><td style="text-align:right; font-weight:700; color:#10b981;">{_esc(sub_str)}</td><td style="text-align:right; font-weight:600;">{_esc(gmp_str)}</td><td style="text-align:center;"><span class="ipob-badge" style="background:#10b981; color:#fff; padding:3px 9px; border-radius:4px; font-size:0.75rem; font-weight:700;">OPEN</span></td></tr>\n"""
+        html += """      </tbody>
     </table>
   </div>
 """
 
     # SECTION 2: OPENING NEXT (CONFIRMED UPCOMING SCHEDULE)
-    html += f"""
-  <!-- SECTION 2: CONFIRMED UPCOMING IPOS OPENING NEXT -->
-  <h2 style="font-size: 1.35rem; margin: 32px 0 14px 0; display: flex; align-items: center; gap: 8px;">
-    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#38bdf8;"></span>
-    2. Opening Next — Confirmed Upcoming IPOs ({month_year})
-  </h2>
-  <p style="font-size: 0.92rem; opacity: 0.88; margin-bottom: 14px;">
-    Exchange-announced IPOs with confirmed bidding dates and price bands. These issues automatically transition to <strong>Currently Open</strong> at 10:00 AM IST on their opening date.
-  </p>
-  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
-    <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
+    html += f"""  <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#38bdf8;"></span><span>2. Opening Next — Confirmed Upcoming IPOs ({month_year})</span></h2>
+  <p style="font-size:0.92rem; opacity:0.88; margin:0 0 12px 0;">Exchange-announced IPOs with confirmed bidding dates and price bands. These issues automatically transition to <strong>Currently Open</strong> at 10:00 AM IST on their opening date.</p>
+  <div class="table-responsive-wrapper">
+    <table>
       <thead>
-        <tr style="background: #0f172a; color: #f8fafc;">
-          <th style="padding: 12px 14px; text-align: left;">Company / Issue</th>
-          <th style="padding: 12px 14px; text-align: center;">Segment</th>
-          <th style="padding: 12px 14px; text-align: right;">Price Band</th>
-          <th style="padding: 12px 14px; text-align: center;">Open Date</th>
-          <th style="padding: 12px 14px; text-align: center;">Close Date</th>
-          <th style="padding: 12px 14px; text-align: right;">GMP (Unofficial)</th>
-          <th style="padding: 12px 14px; text-align: center;">Status</th>
+        <tr style="background:#0f172a; color:#f8fafc;">
+          <th style="text-align:left;">Company / Issue</th>
+          <th style="text-align:center;">Segment</th>
+          <th style="text-align:right;">Price Band</th>
+          <th style="text-align:center;">Open Date</th>
+          <th style="text-align:center;">Close Date</th>
+          <th style="text-align:right;">GMP (Unofficial)</th>
+          <th style="text-align:center;">Status</th>
         </tr>
       </thead>
       <tbody>
 """
     if not upcoming_ipos:
-        html += """
-        <tr>
-          <td colspan="7" style="padding: 14px; text-align: center; opacity: 0.85;">
-            No dated exchange bidding windows are confirmed right now — see the upcoming pipeline for the coming months below.
-          </td>
-        </tr>
-"""
+        html += """        <tr><td colspan="7" style="padding:14px; text-align:center; opacity:0.85; white-space:normal !important;">No dated exchange bidding windows are confirmed right now — see the upcoming pipeline for the coming months below.</td></tr>\n"""
     for item in upcoming_ipos:
         name = item.get("companyName") or item.get("name", "Unnamed")
         sym = item.get("symbol", "")
-        sym_html = f' <span style="font-size: 0.78rem; opacity: 0.7;">({_esc(sym)})</span>' if sym else ""
+        sym_html = f' <span style="font-size:0.78rem; opacity:0.7;">({_esc(sym)})</span>' if sym else ""
         series = "SME" if (item.get("series") == "SME" or item.get("type") == "SME") else "Mainboard"
+        seg_style = "background:rgba(56,189,248,0.16); color:#38bdf8;" if series == "Mainboard" else "background:rgba(148,163,184,0.16);"
         band = format_price(item.get("priceBand") or item.get("priceRange"), item.get("issuePrice"))
-        open_d = item.get("issueStartDate") or item.get("startDate", "TBA")
-        close_d = item.get("issueEndDate") or item.get("endDate", "TBA")
+        open_d = format_date_short(item.get("issueStartDate") or item.get("startDate", "TBA"))
+        close_d = format_date_short(item.get("issueEndDate") or item.get("endDate", "TBA"))
         gmp_val = gmp_by_key.get(_name_key(name))
         gmp_str = f"₹{gmp_val:,.0f}" if gmp_val is not None else "—"
-        html += f"""
-        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{_esc(name)}{sym_html}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(148, 163, 184, 0.15); padding: 2px 7px; border-radius: 4px; font-size: 0.78rem;">{series}</span></td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{_esc(band)}</td>
-          <td style="padding: 10px 14px; text-align: center; font-weight: 600;">{_esc(open_d)}</td>
-          <td style="padding: 10px 14px; text-align: center;">{_esc(close_d)}</td>
-          <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{_esc(gmp_str)}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: #38bdf8; color:#0f172a; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700;">OPENING SOON</span></td>
-        </tr>
-"""
-    html += f"""
-      </tbody>
+        html += f"""        <tr style="border-bottom:1px solid rgba(148,163,184,0.15);"><td style="font-weight:600;">{_esc(name)}{sym_html}</td><td style="text-align:center;"><span class="ipob-badge" style="{seg_style} padding:3px 8px; border-radius:4px; font-size:0.76rem; font-weight:600;">{series}</span></td><td style="text-align:right; font-weight:600;">{_esc(band)}</td><td style="text-align:center; font-weight:600;">{_esc(open_d)}</td><td style="text-align:center;">{_esc(close_d)}</td><td style="text-align:right; font-weight:600;">{_esc(gmp_str)}</td><td style="text-align:center;"><span class="ipob-badge" style="background:#38bdf8; color:#0f172a; padding:3px 9px; border-radius:4px; font-size:0.75rem; font-weight:700;">OPENING SOON</span></td></tr>\n"""
+
+    html += f"""      </tbody>
     </table>
   </div>
-
-  <!-- SECTION 3: NEXT-MONTHS IPO PIPELINE -->
-  <h2 style="font-size: 1.35rem; margin: 32px 0 14px 0; display: flex; align-items: center; gap: 8px;">
-    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#f59e0b;"></span>
-    3. IPOs Expected in Coming Months ({next_months_label} Pipeline)
-  </h2>
-  <p style="font-size: 0.92rem; opacity: 0.88; margin-bottom: 14px;">
-    Mainboard and SME companies in the SEBI DRHP/RHP review or NSE/BSE in-principle approval queue expected to launch bidding windows in <strong>{next_months_label}</strong>. Already-listed companies are automatically excluded.
-  </p>
-  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
-    <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
+  <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#f59e0b;"></span><span>3. IPOs Expected in Coming Months ({next_months_label} Pipeline)</span></h2>
+  <p style="font-size:0.92rem; opacity:0.88; margin:0 0 12px 0;">Mainboard and SME companies in the SEBI DRHP/RHP review or NSE/BSE in-principle approval queue expected to launch bidding windows in <strong>{next_months_label}</strong>. Already-listed companies are automatically excluded.</p>
+  <div class="table-responsive-wrapper">
+    <table>
       <thead>
-        <tr style="background: #0f172a; color: #f8fafc;">
-          <th style="padding: 12px 14px; text-align: left;">Company / Prospective Issuer</th>
-          <th style="padding: 12px 14px; text-align: center;">Segment</th>
-          <th style="padding: 12px 14px; text-align: center;">Exchange</th>
-          <th style="padding: 12px 14px; text-align: center;">Expected Window</th>
-          <th style="padding: 12px 14px; text-align: center;">Filing Stage</th>
+        <tr style="background:#0f172a; color:#f8fafc;">
+          <th style="text-align:left;">Company / Prospective Issuer</th>
+          <th style="text-align:center;">Segment</th>
+          <th style="text-align:center;">Exchange</th>
+          <th style="text-align:center;">Expected Window</th>
+          <th style="text-align:center;">Filing Stage</th>
         </tr>
       </thead>
       <tbody>
 """
     if not pipeline_ipos:
-        html += """
-        <tr>
-          <td colspan="5" style="padding: 14px; text-align: center; opacity: 0.85;">
-            Pipeline data is refreshing — check back shortly.
-          </td>
-        </tr>
-"""
+        html += """        <tr><td colspan="5" style="padding:14px; text-align:center; opacity:0.85; white-space:normal !important;">Pipeline data is refreshing — check back shortly.</td></tr>\n"""
     for item in pipeline_ipos[:28]:
         name = item.get("companyName") or item.get("name", "Unnamed")
         series = "SME" if item.get("series") == "SME" else "Mainboard"
         seg_style = (
-            "background: rgba(56, 189, 248, 0.16); color: #38bdf8;"
+            "background:rgba(56,189,248,0.16); color:#38bdf8;"
             if series == "Mainboard"
-            else "background: rgba(148, 163, 184, 0.15);"
+            else "background:rgba(148,163,184,0.16);"
         )
         exch = item.get("exchange") or "NSE / BSE"
-        html += f"""
-        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{_esc(name)}</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="{seg_style} padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 600;">{series}</span></td>
-          <td style="padding: 10px 14px; text-align: center;">{_esc(exch)}</td>
-          <td style="padding: 10px 14px; text-align: center;">{_esc(next_months_label)} (RHP TBA)</td>
-          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(245, 158, 11, 0.18); color:#f59e0b; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700;">DRHP / APPROVAL QUEUE</span></td>
-        </tr>
-"""
-    html += f"""
-      </tbody>
+        html += f"""        <tr style="border-bottom:1px solid rgba(148,163,184,0.15);"><td style="font-weight:600;">{_esc(name)}</td><td style="text-align:center;"><span class="ipob-badge" style="{seg_style} padding:3px 8px; border-radius:4px; font-size:0.76rem; font-weight:600;">{series}</span></td><td style="text-align:center;">{_esc(exch)}</td><td style="text-align:center;">{_esc(next_months_label)} (RHP TBA)</td><td style="text-align:center;"><span class="ipob-badge" style="background:rgba(245,158,11,0.18); color:#f59e0b; padding:3px 9px; border-radius:4px; font-size:0.75rem; font-weight:700;">DRHP / APPROVAL QUEUE</span></td></tr>\n"""
+
+    html += f"""      </tbody>
     </table>
   </div>
-
-  <p class="ipob-data-asof" style="margin: 0 0 26px 0; font-size: 0.82rem; opacity: 0.8;">
-    Data as of {_esc(as_of_label)} - Source: NSE India, BSE India &amp; IPO Bulletin API
-  </p>
-
-  <div class="ipo-regulatory-disclaimer" style="margin-top: 28px; padding: 16px 20px; background: rgba(234, 179, 8, 0.08); border-left: 4px solid #eab308; border-radius: 6px; border: 1px solid rgba(234, 179, 8, 0.25); border-left-width: 4px;">
-    <p style="margin: 0 0 6px 0; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #eab308;">SEBI Statutory Disclaimer</p>
-    <p style="margin: 0; font-size: 0.84rem; opacity: 0.88; line-height: 1.6;">Bidding windows, price bands, and pipeline timelines are subject to SEBI observation letters, Registrar of Companies (RoC) Red Herring Prospectus (RHP) filings, and NSE/BSE circulars. Grey Market Premium (GMP) is an unofficial, unregulated indicator and is not investment advice.</p>
+  <p class="ipob-data-asof" style="margin:0 0 26px 0; font-size:0.82rem; opacity:0.8;">Data as of {_esc(as_of_label)} - Source: NSE India, BSE India &amp; IPO Bulletin API</p>
+  <div class="ipo-regulatory-disclaimer" style="margin-top:28px; padding:16px 20px; background:rgba(234,179,8,0.08); border-left:4px solid #eab308; border-radius:6px; border:1px solid rgba(234,179,8,0.25); border-left-width:4px;">
+    <p style="margin:0 0 6px 0; font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#eab308;">SEBI Statutory Disclaimer</p>
+    <p style="margin:0; font-size:0.84rem; opacity:0.88; line-height:1.6;">Bidding windows, price bands, and pipeline timelines are subject to SEBI observation letters, Registrar of Companies (RoC) Red Herring Prospectus (RHP) filings, and NSE/BSE circulars. Grey Market Premium (GMP) is an unofficial, unregulated indicator and is not investment advice.</p>
   </div>
-</div>
-"""
+</div>"""
     return html
+
+
+def sync_global_layout_widget() -> bool:
+    """
+    Syncs the footer-1 Custom HTML widget via WordPress REST API so that:
+      1. Duplicate 'Check your IPO allotment status' heading on /check-allotment/ is hidden/removed immediately.
+      2. Utility tracker tables (/ipo-calendar/, /open-ipos/, /gmp-tracker/, /subscription-tracker/) render at full column width without mid-word wrapping.
+      3. /open-ipos/ automatically hydrates from Page 15 REST content if the theme template renders .watch-empty.
+    """
+    if os.getenv("PYTEST_CURRENT_TEST"):
+        return True
+    widget_content = (
+        '<h2>Stay updated</h2>\n'
+        '<ul>\n'
+        '  <li><a href="https://ipobulletin.com/#subscribe">Email digest</a></li>\n'
+        '  <li><a href="https://ipobulletin.com/feed/">RSS feed</a></li>\n'
+        '</ul>\n'
+        + _TRACKER_RESPONSIVE_CSS
+        + '\n<script>\n'
+        '(function(){\n'
+        '  function enhanceLayout(){\n'
+        '    var dupHead = document.querySelector("main#main-content > .section-head + #allotment-status > .section-head");\n'
+        '    if (dupHead && dupHead.parentNode) { dupHead.parentNode.removeChild(dupHead); }\n'
+        '    if (window.location.pathname.indexOf("/open-ipos") === 0) {\n'
+        '      var emptyEl = document.querySelector("main#main-content .watch-empty");\n'
+        '      if (emptyEl && !document.querySelector(".ipob-open-ipos-container")) {\n'
+        '        var metaEl = document.querySelector("main#main-content > .section-head .meta");\n'
+        '        if (metaEl) { metaEl.textContent = "Live open issues, confirmed upcoming schedule & next-months IPO pipeline"; }\n'
+        '        fetch("/wp-json/wp/v2/pages/15?_fields=content")\n'
+        '          .then(function(r){ return r.ok ? r.json() : null; })\n'
+        '          .then(function(d){\n'
+        '            if (d && d.content && d.content.rendered && emptyEl.parentNode) {\n'
+        '              var wrap = document.createElement("div");\n'
+        '              wrap.className = "entry-content ipob-open-ipos-auto";\n'
+        '              wrap.innerHTML = d.content.rendered;\n'
+        '              emptyEl.parentNode.replaceChild(wrap, emptyEl);\n'
+        '            }\n'
+        '          }).catch(function(){});\n'
+        '      }\n'
+        '    }\n'
+        '  }\n'
+        '  if (document.readyState === "loading") {\n'
+        '    document.addEventListener("DOMContentLoaded", enhanceLayout);\n'
+        '  } else {\n'
+        '    enhanceLayout();\n'
+        '  }\n'
+        '})();\n'
+        '</script>'
+    )
+    headers = get_auth_header()
+    headers["Content-Type"] = "application/json"
+    try:
+        w_payload = json.dumps({
+            "sidebar": "footer-1",
+            "instance": {"raw": {"title": "", "content": widget_content}},
+        }).encode("utf-8")
+        req1 = urllib.request.Request(
+            f"{WP_URL}/wp-json/wp/v2/widgets/custom_html-4",
+            data=w_payload,
+            headers=headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req1, timeout=20):
+            pass
+        sb_payload = json.dumps({"widgets": ["custom_html-4"]}).encode("utf-8")
+        req2 = urllib.request.Request(
+            f"{WP_URL}/wp-json/wp/v2/sidebars/footer-1",
+            data=sb_payload,
+            headers=headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req2, timeout=20):
+            pass
+        print("[OK] Global layout & allotment deduplication widget synced to footer-1")
+        return True
+    except Exception as e:
+        print(f"[WARN] Could not sync footer-1 widget: {e}")
+        return False
 
 
 def push_page_update(page_id: int, title: str, content: str) -> bool:
@@ -1112,6 +1047,7 @@ def update_all_utility_trackers():
     o_ok = push_page_update(OPEN_IPOS_PAGE_ID, "Open IPOs", open_ipos_html)
     g_ok = push_page_update(GMP_PAGE_ID, "IPO GMP Tracker: Live Grey Market Premium (Unofficial)", gmp_html)
     s_ok = push_page_update(SUBSCRIPTION_PAGE_ID, "IPO Subscription Tracker: Live QIB, NII & Retail Demand", sub_html)
+    sync_global_layout_widget()
 
     # Save state
     state = {
@@ -1133,3 +1069,4 @@ def update_all_utility_trackers():
 
 if __name__ == "__main__":
     update_all_utility_trackers()
+
