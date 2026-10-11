@@ -1,19 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-09-30T19:25:39",
-   "slug": "roongta-entertainment-ipo-drhp-filed-for-nse-sme-listing-fresh-issue-details",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "df9b0d32e9cc4e4f",
-   "story": "listing_day",
-   "sector": "media",
-   "scene_id": "story:listing_day:1",
-   "setting": "in Mumbai",
-   "shot": "low-angle shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style"
-  },
-  {
    "date": "2026-09-30T20:25:51",
    "slug": "moneyview-ipo-subscribed-98x-allotment-status-38-listing-premium-outlook",
    "model": "gemini-2.5-flash-image",
@@ -2673,24 +2660,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INDIAN EQUITIES \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-11T15:50:17",
+   "slug": "ntpc-equity-partnership-drive-targets-co-generation-growth-efficiency",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "330f2e2686e72f0f",
+   "story": "ipo_open",
+   "sector": "power_steel",
+   "scene_id": "product:power",
+   "setting": "in Kolkata",
+   "shot": "eye-level candid shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "engineers in hard hats and safety vests inspecting large industrial turbines and heat exchangers in a power plant",
+   "hint_source": "profile",
+   "hint_sector": "power",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "NTPC \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 8.745
+  "2026-10": 8.784
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 151
+  "2026-10": 152
  },
- "provider_seq": 156,
+ "provider_seq": 157,
  "spend": {
-  "2026-10": 0.0292
+  "2026-10": 0.0302
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 37,
-   "profile": 24
+   "vision": 38,
+   "profile": 25
   }
  }
 }

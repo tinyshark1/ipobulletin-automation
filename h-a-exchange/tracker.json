@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5276,
+      "title": "NTPC: Equity Partnership Drive Targets Co-Generation Growth & Efficiency",
+      "link": "https://ipobulletin.com/market-analysis/ntpc-equity-partnership-drive-targets-co-generation-growth-efficiency/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-11 03:50:24 PM IST"
+    },
+    {
       "id": 5264,
       "title": "Fusion CX IPO: ₹120 Cr Pre-IPO Investment Signals Investor Confidence",
       "link": "https://ipobulletin.com/ipo-news-analysis/fusion-cx-ipo-%e2%82%b9120-cr-pre-ipo-investment-signals-investor-confidence/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/sunil-bharti-mittal-africa-big-kill-strategy-telecom-sector-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-11 01:49:29 AM IST"
-    },
-    {
-      "id": 5194,
-      "title": "AI-Powered Rally: US Tech Bull Market Nears 4-Year Mark, India's Tech Stocks React",
-      "link": "https://ipobulletin.com/market-analysis/ai-powered-rally-us-tech-bull-market-nears-4-year-mark-indias-tech-stocks-react/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-10 03:49:35 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-11 02:49:41 PM IST",
+  "last_updated_at": "2026-10-11 03:50:24 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 02:49:41 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 03:50:24 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-11T21:20:24+05:30",
+      "outcome": "published",
+      "reason": "#5276",
+      "run_id": "38152781282",
+      "run_number": "1265",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 80,
+        "posts": [
+          5276
+        ]
+      }
+    },
     {
       "at": "2026-10-11T20:48:33+05:30",
       "outcome": "not_due",
@@ -884,22 +903,6 @@
         "posts": [
           5176
         ]
-      }
-    },
-    {
-      "at": "2026-10-10T16:18:42+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: near-duplicate of recent post 'Nifty 50: Global Cues, Key Levels & October 8 Market Outlook'",
-      "run_id": "38046090033",
-      "run_number": "1205",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 108
       }
     }
   ]

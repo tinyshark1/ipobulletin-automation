@@ -65,6 +65,12 @@
   "updated": "2026-10-11",
   "what_it_does": "small business owners reviewing loan documents with a financial advisor in a modern office, a tablet displaying financial data on a desk"
  },
+ "ntpc": {
+  "confidence": "high",
+  "sector": "power_generation",
+  "updated": "2026-10-11",
+  "what_it_does": "engineers in hard hats and safety vests inspecting large industrial turbines and heat exchangers in a power plant"
+ },
  "october": {
   "confidence": "high",
   "sector": "finance",
