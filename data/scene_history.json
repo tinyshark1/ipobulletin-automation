@@ -1,19 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-09-30T17:04:23",
-   "slug": "paramount-syntex-ipo-opens-for-bidding-issue-structure-retail-quota-financial-track-record",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "3b07174d495c8e13",
-   "story": "ipo_open",
-   "sector": "retail",
-   "scene_id": "story:ipo_open:0",
-   "setting": "in Lucknow",
-   "shot": "wide establishing shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style"
-  },
-  {
    "date": "2026-09-30T23:07:49",
    "slug": "acme-india-industries-ipo-initial-buzz-valuation-outlook-grey-market-status",
    "model": "gemini-3.1-flash-image",
@@ -2643,17 +2630,36 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "Q2 EARNINGS WEEK \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-11T07:49:28",
+   "slug": "sebi-aiml-guidelines-soon-reshaping-indian-capital-markets",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9e969693db4f2f00",
+   "story": "regulation",
+   "sector": "it_software",
+   "scene_id": "sector:it_software:1",
+   "setting": "in Hyderabad",
+   "shot": "high-angle overhead shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 8.438
+  "2026-10": 8.505
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 146
+  "2026-10": 147
  },
- "provider_seq": 151,
+ "provider_seq": 152,
  "spend": {
   "2026-10": 0.0252
  },

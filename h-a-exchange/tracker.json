@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5220,
+      "title": "SEBI: AI/ML Guidelines Soon, Reshaping Indian Capital Markets",
+      "link": "https://ipobulletin.com/market-analysis/sebi-ai-ml-guidelines-soon-reshaping-indian-capital-markets/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-11 07:49:34 AM IST"
+    },
+    {
       "id": 5217,
       "title": "Q2 Earnings Week: HDFC Bank, IT Majors Lead 129 Companies Reporting",
       "link": "https://ipobulletin.com/market-analysis/q2-earnings-week-hdfc-bank-it-majors-lead-129-companies-reporting/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/live-market-news-decoding-real-time-updates-for-smarter-decisions/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-10 08:48:58 AM IST"
-    },
-    {
-      "id": 5164,
-      "title": "Fusion CX IPO: Price Band ₹275-₹289, GMP Signals Strong Demand",
-      "link": "https://ipobulletin.com/ipo-news-analysis/fusion-cx-ipo-price-band-%e2%82%b9275-%e2%82%b9289-gmp-signals-strong-demand/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-10 07:59:06 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-11 06:56:41 AM IST",
+  "last_updated_at": "2026-10-11 07:49:34 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 06:56:41 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 07:49:34 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-11T13:19:34+05:30",
+      "outcome": "published",
+      "reason": "#5220",
+      "run_id": "38122593345",
+      "run_number": "1249",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 94,
+        "posts": [
+          5220
+        ]
+      }
+    },
     {
       "at": "2026-10-11T12:50:19+05:30",
       "outcome": "not_due",
@@ -896,22 +915,6 @@
         "posts": [
           5150
         ]
-      }
-    },
-    {
-      "at": "2026-10-10T10:22:38+05:30",
-      "outcome": "no_candidate",
-      "reason": "same company already covered in the last 48 h (post 5049) and no new GMP / subscription / price band / dates / allotment / listing fact; fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics",
-      "run_id": "38025454512",
-      "run_number": "1189",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 108
       }
     }
   ]
