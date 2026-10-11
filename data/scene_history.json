@@ -1,19 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-09-30T23:07:49",
-   "slug": "acme-india-industries-ipo-initial-buzz-valuation-outlook-grey-market-status",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9b9b623d1e1e0631",
-   "story": "gmp",
-   "sector": null,
-   "scene_id": "story:gmp:1",
-   "setting": "in Coimbatore",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism"
-  },
-  {
    "date": "2026-09-30T23:09:57",
    "slug": "shah-investors-home-ipo-subscription-momentum-market-sentiment",
    "model": "gemini-3.1-flash-image",
@@ -2649,24 +2636,43 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SEBI \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-10-11T09:50:11",
+   "slug": "inwit-take-private-financing-signals-valuation-strategic-shifts",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "247c68c8b97c2caf",
+   "story": "ipo_open",
+   "sector": "telecom",
+   "scene_id": "product:telecom",
+   "setting": "in Indore",
+   "shot": "medium shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "engineers on a tall lattice tower installing or maintaining cellular antennas and microwave dishes",
+   "hint_source": "profile",
+   "hint_sector": "telecom",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "INWIT \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 8.505
+  "2026-10": 8.572
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 147
+  "2026-10": 148
  },
- "provider_seq": 152,
+ "provider_seq": 153,
  "spend": {
-  "2026-10": 0.0252
+  "2026-10": 0.0262
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 33,
-   "profile": 20
+   "vision": 34,
+   "profile": 21
   }
  }
 }

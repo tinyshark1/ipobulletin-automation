@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5228,
+      "title": "INWIT: Take-Private Financing Signals Valuation & Strategic Shifts",
+      "link": "https://ipobulletin.com/market-analysis/inwit-take-private-financing-signals-valuation-strategic-shifts/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-11 09:50:16 AM IST"
+    },
+    {
       "id": 5223,
       "title": "Tonbo Imaging IPO: SEBI Nod, Defence Tech Focus & Market Opportunity",
       "link": "https://ipobulletin.com/ipo-news-analysis/tonbo-imaging-ipo-sebi-nod-defence-tech-focus-market-opportunity/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-guides/upi-for-ipos-streamlining-applications-avoiding-common-pitfalls/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-10 11:11:19 AM IST"
-    },
-    {
-      "id": 5172,
-      "title": "Suzlon Energy: Why Shares Are Falling 29% in 2026 & Future Outlook",
-      "link": "https://ipobulletin.com/market-analysis/suzlon-energy-why-shares-are-falling-29-in-2026-future-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-10 09:50:03 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-11 08:50:59 AM IST",
+  "last_updated_at": "2026-10-11 09:50:16 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 08:50:59 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 09:50:16 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-11T15:20:16+05:30",
+      "outcome": "published",
+      "reason": "#5228",
+      "run_id": "38129688202",
+      "run_number": "1253",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 88,
+        "posts": [
+          5228
+        ]
+      }
+    },
     {
       "at": "2026-10-11T14:49:48+05:30",
       "outcome": "not_due",
@@ -890,25 +909,6 @@
       "run_number": "1194",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-10T11:28:47+05:30",
-      "outcome": "published",
-      "reason": "#5153",
-      "run_id": "38029236797",
-      "run_number": "1193",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 160,
-        "posts": [
-          5153
-        ]
-      }
     }
   ]
 }

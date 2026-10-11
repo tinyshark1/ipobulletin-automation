@@ -29,6 +29,12 @@
   "updated": "2026-10-10",
   "what_it_does": "engineers inspecting red industrial fire sprinkler valves and suppression pipes in a testing workshop"
  },
+ "inwit": {
+  "confidence": "high",
+  "sector": "telecom_infrastructure",
+  "updated": "2026-10-11",
+  "what_it_does": "engineers on a tall lattice tower installing or maintaining cellular antennas and microwave dishes"
+ },
  "jio platforms": {
   "confidence": "high",
   "sector": "telecommunications",
