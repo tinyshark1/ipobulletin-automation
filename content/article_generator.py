@@ -220,6 +220,10 @@ SKILL_DIR_CANDIDATES = (
     os.path.join(_ROOT_DIR, "skills", "fintech-editorial-writer"),
     os.path.join(_ROOT_DIR, ".agent", "skills", "fintech-editorial-writer"),
 )
+NEILPATEL_SKILL_CANDIDATES = (
+    os.path.join(_ROOT_DIR, "skills", "neilpatel-seo-ai-visibility"),
+    os.path.join(_ROOT_DIR, ".agent", "skills", "neilpatel-seo-ai-visibility"),
+)
 
 
 def _find_skill_file(filename: str) -> Optional[str]:
@@ -242,6 +246,19 @@ def load_editorial_style_guide() -> str:
         return ""
 
 
+def load_neilpatel_elements_guide() -> str:
+    """Loads elements_guide.md from the neilpatel-seo-ai-visibility skill directory."""
+    for d in NEILPATEL_SKILL_CANDIDATES:
+        p = os.path.join(d, "elements_guide.md")
+        if os.path.isfile(p):
+            try:
+                with open(p, "r", encoding="utf-8") as f:
+                    return f.read().strip()
+            except Exception:
+                return ""
+    return ""
+
+
 def load_banned_phrases() -> list:
     """Loads non-comment banned phrases from banned_phrases.txt in the fintech-editorial-writer skill."""
     p = _find_skill_file("banned_phrases.txt")
@@ -259,9 +276,10 @@ def load_banned_phrases() -> list:
 
 
 def build_system_instruction() -> str:
-    """Returns SYSTEM_INSTRUCTION enriched with S1 style_guide.md and banned_phrases.txt."""
+    """Returns SYSTEM_INSTRUCTION enriched with S1 style_guide.md, Neil Patel elements_guide.md, and banned_phrases.txt."""
     base = SYSTEM_INSTRUCTION.strip()
     guide = load_editorial_style_guide()
+    np_guide = load_neilpatel_elements_guide()
     banned = load_banned_phrases()
     extras = []
     if guide:
@@ -269,6 +287,11 @@ def build_system_instruction() -> str:
                       "S1 FINTECH EDITORIAL WRITER STYLE GUIDE (MANDATORY):\n"
                       "========================================================================================\n"
                       + guide)
+    if np_guide:
+        extras.append("========================================================================================\n"
+                      "NEIL PATEL SEO, GEO & AI VISIBILITY 8-ELEMENT PLAYBOOK (MANDATORY):\n"
+                      "========================================================================================\n"
+                      + np_guide)
     if banned:
         extras.append("STRICTLY BANNED PHRASES (NEVER OUTPUT ANY OF THESE):\n- " + "\n- ".join(banned))
     return base + ("\n\n" + "\n\n".join(extras) if extras else "") + "\n"
@@ -290,12 +313,20 @@ def get_internal_link_candidates(entity: str = "", category: str = "", title: st
 
     if is_ipo_topic:
         candidates.append({
-            "anchor": "IPO Grey Market Premium (GMP) tracker",
-            "url": "https://ipobulletin.com/gmp-updates/",
+            "anchor": "live IPO calendar and bidding schedule",
+            "url": "https://ipobulletin.com/ipo-calendar/",
         })
         candidates.append({
             "anchor": "open and upcoming IPO calendar",
             "url": "https://ipobulletin.com/open-ipos/",
+        })
+        candidates.append({
+            "anchor": "IPO Grey Market Premium (GMP) tracker",
+            "url": "https://ipobulletin.com/gmp-updates/",
+        })
+        candidates.append({
+            "anchor": "IPO allotment status verification hub",
+            "url": "https://ipobulletin.com/check-allotment/",
         })
         candidates.append({
             "anchor": "upcoming mainboard and SME IPO pipeline",
@@ -309,6 +340,10 @@ def get_internal_link_candidates(entity: str = "", category: str = "", title: st
         candidates.append({
             "anchor": "Indian market indices dashboard",
             "url": "https://ipobulletin.com/indian-indices/",
+        })
+        candidates.append({
+            "anchor": "live IPO calendar and primary market schedule",
+            "url": "https://ipobulletin.com/ipo-calendar/",
         })
         candidates.append({
             "anchor": "open IPO subscription tracker",
@@ -1192,7 +1227,18 @@ def generate_article(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any
             cleaned_html, n_empty = drop_empty_rows(cleaned_html)
             if n_empty:
                 print(f"[CLEAN] Dropped {n_empty} table row(s) with no data")
-            # Inject Schema.org JSON-LD (NewsArticle, FAQPage, BreadcrumbList, FinancialProduct)
+            # Apply Neil Patel SEO & AI Visibility Elements (Direct Answer Lead class + Executive Key Takeaways box)
+            try:
+                from seo.neilpatel_elements import apply_neilpatel_elements
+                cleaned_html = apply_neilpatel_elements(
+                    cleaned_html,
+                    title=article.get("title", ""),
+                    entity=entity_name,
+                    category=article.get("category", ""),
+                )
+            except Exception as np_err:
+                print(f"[WARN] Could not apply Neil Patel SEO elements: {np_err}")
+            # Inject Schema.org JSON-LD (NewsArticle, FAQPage, BreadcrumbList, FinancialProduct, Dataset)
             try:
                 from seo.ai_schema_builder import inject_schema_into_html
 

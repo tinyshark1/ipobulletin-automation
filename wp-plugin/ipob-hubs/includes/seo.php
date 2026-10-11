@@ -32,9 +32,17 @@ function ipob_hubs_current_view() {
 add_filter( 'wp_robots', function ( $robots ) {
 	$view = ipob_hubs_current_view();
 	if ( $view && 'archive' !== $view['type'] && empty( $view['indexable'] ) ) {
-		unset( $robots['index'], $robots['max-image-preview'] );
+		unset( $robots['index'], $robots['max-image-preview'], $robots['max-snippet'], $robots['max-video-preview'] );
 		$robots['noindex'] = true;
 		$robots['follow']  = true;
+		return $robots;
+	}
+	if ( empty( $robots['noindex'] ) ) {
+		$robots['index']             = true;
+		$robots['follow']            = true;
+		$robots['max-image-preview'] = 'large';
+		$robots['max-snippet']       = '-1';
+		$robots['max-video-preview'] = '-1';
 	}
 	return $robots;
 }, 20 );
