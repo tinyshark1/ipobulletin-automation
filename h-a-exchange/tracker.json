@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5240,
+      "title": "EverBrands India IPO: Revenue Growth, Anchor Allocation & Key Risks",
+      "link": "https://ipobulletin.com/ipo-news-analysis/everbrands-india-ipo-revenue-growth-anchor-allocation-key-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-11 11:48:49 AM IST"
+    },
+    {
       "id": 5234,
       "title": "October IPO Pipeline: Jio, Zetwerk Lead Wave of Over a Dozen New Issues",
       "link": "https://ipobulletin.com/ipo-news-analysis/october-ipo-pipeline-jio-zetwerk-lead-wave-of-over-a-dozen-new-issues/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/anand-rathi-wealth-q2-results-dividend-impact-on-5-share-dip/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-10 12:54:43 PM IST"
-    },
-    {
-      "id": 5180,
-      "title": "Bank Nifty: September Low Crucial Amid Nifty's 18-Month Low & VIX Surge",
-      "link": "https://ipobulletin.com/market-analysis/bank-nifty-september-low-crucial-amid-niftys-18-month-low-vix-surge/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-10 11:48:53 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-11 10:50:50 AM IST",
+  "last_updated_at": "2026-10-11 11:48:49 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 10:50:50 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 11:48:49 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-11T17:18:49+05:30",
+      "outcome": "published",
+      "reason": "#5240",
+      "run_id": "38136833948",
+      "run_number": "1257",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 80,
+        "posts": [
+          5240
+        ]
+      }
+    },
     {
       "at": "2026-10-11T16:48:20+05:30",
       "outcome": "not_due",
@@ -891,15 +910,6 @@
         "recovery": false,
         "candidates": 108
       }
-    },
-    {
-      "at": "2026-10-10T12:49:46+05:30",
-      "outcome": "not_due",
-      "reason": "IST 12:49: last post 19 min ago (min gap 25 min)",
-      "run_id": "38034042175",
-      "run_number": "1197",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
