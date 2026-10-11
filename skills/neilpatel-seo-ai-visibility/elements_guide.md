@@ -79,9 +79,27 @@ Every IPO Bulletin article must incorporate the following **8 Elements** to maxi
 
 ---
 
-## Element 8: High-CTR Entity-First Headlines & Meta Excerpts
-**Why it works (SERP Click-Through Rate & Google Discover)**: Headlines that front-load the company name followed by a colon and concrete numbers/metrics outperform generic headlines in both Google Search and Google Discover.
+## Element 8: High-CTR Entity-First Headlines, High-Volume Keyword Modifiers & Meta Excerpts
+**Why it works (Ubersuggest Search Intent & Google Discover CTR)**: Abstract editorial phrases (*"Market Entry"*, *"Strategic Shifts"*, *"Market Opportunity"*) have zero search volume. Retail and institutional investors search for concrete primary-market and equity modifiers.
 
-**Rules**:
-1. **Headline (`title`)**: 55–85 characters, `[Entity Name]: [Specific Metric / Valuation / Timeline Hook]`. Zero wire copying.
-2. **Meta Description (`excerpt`)**: 140–160 characters, summarizing the exact issue size/price band, key date, and exchange so Google and AI engines use it verbatim as the page snippet.
+**Mandatory High-Ranking Keyword Clusters by Topic Type**:
+1. **Mainboard & SME IPO Articles (Open / Upcoming / Price Band)**:
+   - **Title Keywords**: `[Company Name] IPO`, `Price Band`, `Issue Dates`, `Lot Size`, `GMP Today` (or `GMP`), `Subscription`, `RHP Analysis`.
+   - **Formula**: `[Company] IPO: Price Band ₹[X]–₹[Y], Issue Dates, Lot Size, GMP & RHP Details`
+2. **SEBI DRHP / RHP Approval & Pipeline Articles**:
+   - **Title Keywords**: `[Company Name] IPO`, `SEBI DRHP / RHP`, `₹[X] Cr Issue Size`, `Dates`, `Financials`.
+   - **Formula**: `[Company] IPO: SEBI [DRHP/RHP] Approval, ₹[X] Cr Issue Size, Dates & Financials`
+3. **IPO Allotment & Listing Debut Articles**:
+   - **Title Keywords**: `[Company Name] IPO Listing / Allotment`, `NSE/BSE Listing Price`, `Listing Gains %`, `GMP`.
+   - **Formula**: `[Company] IPO Listing: Debuts at [X]% Premium on NSE/BSE, Issue Price & Post-Listing Analysis`
+4. **Listed Equities, Earnings & Corporate Actions**:
+   - **Title Keywords**: `[Company Name] Share Price`, `Q1/Q2/Q3/Q4 Results`, `Net Profit`, `Order Book`, `Dividend / Valuation`.
+   - **Formula**: `[Company] Share Price & [Catalyst/Results]: Revenue Growth, Valuation & NSE/BSE Filing`
+5. **Meta Description (`excerpt`, 140–160 characters)**:
+   - Front-load the exact entity name and weave at least **3 high-intent search modifiers** (`IPO dates`, `price band`, `lot size`, `GMP today`, `QIB/NII/Retail subscription status`, `allotment check`, or `share price & financials`) alongside verified numbers from the dossier.
+6. **Subheadings (`<h2>` / `<h3>`) & Body Copy**:
+   - Replace generic headings (*"Overview"*, *"Details"*) with entity + keyword headings:
+     - `<h2>[Company Name] IPO Dates, Issue Schedule &amp; Allotment Timeline</h2>`
+     - `<h2>[Company Name] IPO Price Band, Issue Size &amp; Retail/HNI Lot Size</h2>`
+     - `<h2>[Company Name] IPO GMP Today (Grey Market Premium) &amp; Subscription Status</h2>`
+     - `<h2>[Company Name] Business Model, RHP Financial Performance &amp; Peer Valuation (P/E)</h2>`

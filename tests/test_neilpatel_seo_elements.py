@@ -174,3 +174,29 @@ def test_ai_schema_builder_includes_citations_mentions_about_and_datasets():
     assert len(news_node.get("citation", [])) >= 2
     assert len(news_node.get("mentions", [])) >= 2
     assert any(item.get("@type") == "DefinedTerm" for item in news_node.get("about", []))
+
+
+def test_optimize_post_title_and_excerpt_and_site_keywords():
+    from seo.neilpatel_elements import optimize_post_title_and_excerpt
+    from research.ipo_calendar_updater import _SITE_TAGLINE_SLOGAN, build_about_us_html
+
+    assert "Live IPO GMP Today" in _SITE_TAGLINE_SLOGAN
+    assert "Mainboard & SME IPO Calendar" in _SITE_TAGLINE_SLOGAN
+    assert len(_SITE_TAGLINE_SLOGAN) <= 110
+
+    about_html = build_about_us_html()
+    assert "IPO GMP Today" in about_html
+    assert "Link Intime" in about_html
+    assert "[ipob_contact_form]" in about_html
+
+    t1, ex1 = optimize_post_title_and_excerpt(
+        title="Bonfiglioli Transmissions IPO: OFS Structure, Business Model & Market Entry",
+        excerpt="Bonfiglioli Transmissions files for IPO.",
+        content_html=SAMPLE_ARTICLE_HTML,
+        entity="Bonfiglioli Transmissions",
+        category="IPO News & Analysis",
+    )
+    assert "Market Entry" not in t1
+    assert any(k in t1.lower() for k in ("dates", "price band", "gmp"))
+    assert len(ex1) >= 80
+

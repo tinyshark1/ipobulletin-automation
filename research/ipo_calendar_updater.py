@@ -44,8 +44,14 @@ def is_already_listed(name: str) -> bool:
 
 
 # WordPress Page IDs
+ABOUT_PAGE_ID = 11
 CONTACT_PAGE_ID = 12
+INDIAN_INDICES_PAGE_ID = 13
+UPCOMING_IPOS_PAGE_ID = 14
 OPEN_IPOS_PAGE_ID = 15
+GMP_UPDATES_PAGE_ID = 16
+LISTED_IPOS_PAGE_ID = 17
+CHECK_ALLOTMENT_PAGE_ID = 1235
 CALENDAR_PAGE_ID = 1693
 GMP_PAGE_ID = 1694
 SUBSCRIPTION_PAGE_ID = 1695
@@ -317,9 +323,14 @@ def format_date_window(open_val: Any, close_val: Any) -> str:
     return f"{format_date_short(open_val)} – {format_date_short(close_val)}"
 
 
+_SITE_TAGLINE_SLOGAN = (
+    "Live IPO GMP Today, Upcoming Mainboard & SME IPO Calendar, Subscription & Allotment Status"
+)
+
 _RETOUCHED_BRAND_DESC = (
-    "India’s independent primary-market intelligence desk — tracking Mainboard and SME IPO calendars, "
-    "live QIB, NII and Retail subscription demand, official registrar allotment portals, and NSE/BSE listing performance."
+    "India’s independent IPO news and equity research desk — tracking live IPO GMP today, "
+    "upcoming Mainboard and SME IPO calendars, QIB, NII and Retail subscription status, "
+    "Link Intime and KFintech allotment portals, and NSE/BSE listing gains."
 )
 
 _TRACKER_RESPONSIVE_CSS = (
@@ -976,6 +987,67 @@ def build_contact_us_html() -> str:
     )
 
 
+def build_about_us_html() -> str:
+    """
+    Generate keyword-engineered, E-E-A-T compliant HTML for /about-us/ (WordPress Page 11)
+    with primary-market keyword clusters, clean semantic tags, pillar hub links, and [ipob_contact_form].
+    """
+    return (
+        '<div class="ipob-about-container" style="max-width: 860px; margin: 0 auto; line-height: 1.8; color: inherit; font-size: 1rem;">\n'
+        '  <p class="lead ipo-direct-answer" style="font-size: 1.12rem; opacity: 0.94; margin-bottom: 24px;">\n'
+        '    <strong>IPO Bulletin (ipobulletin.com)</strong> is India’s independent primary-market news and equity research platform, '
+        'providing retail, HNI (sNII/bNII), and institutional (QIB) investors with exchange-verified data on '
+        '<a href="https://ipobulletin.com/open-ipos/">Open Mainboard &amp; SME IPOs</a>, '
+        '<a href="https://ipobulletin.com/upcoming-ipos/">Upcoming IPOs in India</a>, '
+        '<a href="https://ipobulletin.com/ipo-calendar/">Live IPO Calendar schedules</a>, '
+        'SEBI DRHP/RHP prospectus teardowns, <a href="https://ipobulletin.com/gmp-updates/">IPO GMP Today (Grey Market Premium)</a>, '
+        '<a href="https://ipobulletin.com/check-allotment/">Link Intime &amp; KFintech IPO Allotment Status</a>, and '
+        '<a href="https://ipobulletin.com/listed-ipos/">NSE/BSE Listing Gains</a>.\n'
+        '  </p>\n'
+        '  <div style="margin: 28px 0; padding: 20px 24px; background: rgba(56, 189, 248, 0.08); border-left: 4px solid #38bdf8; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.25);">\n'
+        '    <h3 style="margin: 0 0 8px 0; color: #38bdf8; font-size: 1.08rem; text-transform: uppercase; letter-spacing: 0.05em;">Editorial Leadership &amp; Masthead</h3>\n'
+        '    <p style="margin: 0 0 6px 0; font-size: 1rem;">\n'
+        '      <strong>Team IPO Bulletin</strong> — <em>Primary Markets &amp; Equity Research Desk</em> (<a href="https://ipobulletin.com/about-us/" style="color: #38bdf8; text-decoration: underline;">Editorial Standards &amp; Methodology</a>)\n'
+        '    </p>\n'
+        '    <p style="margin: 0; font-size: 0.92rem; opacity: 0.9;">\n'
+        '      Our research desk audits SEBI Draft Red Herring Prospectus (DRHP) and Red Herring Prospectus (RHP) filings, NSE and BSE book-building disclosures, anchor investor allocations, sector P/E valuation multiples, and quarterly corporate earnings under SEBI LODR disclosure standards.\n'
+        '    </p>\n'
+        '  </div>\n'
+        '  <h2 style="margin-top: 34px;">Primary Market Coverage: Mainboard IPOs, SME IPOs &amp; SEBI Filings</h2>\n'
+        '  <p>\n'
+        '    Every IPO article and tracker on IPO Bulletin is anchored to official regulatory and exchange disclosures from <strong>SEBI (sebi.gov.in)</strong>, <strong>NSE India (nseindia.com)</strong>, and <strong>BSE India (bseindia.com)</strong>. We break down complex offer documents into clear, actionable data tables covering <strong>IPO issue dates, price bands, minimum lot size, retail and HNI application outlay, Fresh Issue vs. Offer for Sale (OFS) splits, Return on Net Worth (RoNW), and listed peer P/E comparisons</strong>.\n'
+        '  </p>\n'
+        '  <h2 style="margin-top: 34px;">Multi-Source IPO GMP Today &amp; Subscription Status Protocol</h2>\n'
+        '  <p>\n'
+        '    Grey Market Premium (GMP) is an unofficial, unregulated indicator of pre-listing demand. Because single-source grey market quotes can be skewed, IPO Bulletin enforces a strict <strong>Multi-Source GMP Verification Protocol</strong> alongside live exchange bidding data:\n'
+        '  </p>\n'
+        '  <ul style="margin-left: 20px; margin-bottom: 24px;">\n'
+        '    <li><strong>Cross-Verified GMP Ranges:</strong> We compare daily GMP figures in ₹ and implied listing gain percentages across multiple primary-market benchmarks (including Chittorgarh and IPOWatch) relative to the upper price band.</li>\n'
+        '    <li><strong>Live QIB, NII &amp; Retail Subscription Multiples:</strong> During active bidding windows, we track category-wise subscription demand across Qualified Institutional Buyers (QIB), Non-Institutional Investors (sNII and bNII), and Retail Individual Investors (RII).</li>\n'
+        '    <li><strong>Direct Registrar Allotment Verification:</strong> Our <a href="https://ipobulletin.com/check-allotment/">IPO Allotment Status Hub</a> links applicants directly to official SEBI-registered registrars including <strong>Link Intime (MUFG Intime), KFintech, Bigshare Services, Purva Sharegistry, Skyline, and KFin</strong> alongside BSE and NSE PAN verification portals.</li>\n'
+        '  </ul>\n'
+        '  <h2 style="margin-top: 34px;">Zero Commercial Bias &amp; Editorial Independence</h2>\n'
+        '  <p>\n'
+        '    IPO Bulletin does not accept paid coverage, sponsored IPO ratings, or promotional placements from issuers, merchant bankers, or book-running lead managers (BRLMs). We never issue buy, sell, subscribe, or avoid verdicts—empowering investors with unvarnished financial data, cash-flow metrics, and RHP risk factors.\n'
+        '  </p>\n'
+        '  <h2 style="margin-top: 34px;">Contact the Editorial &amp; Research Desk</h2>\n'
+        '  <p>\n'
+        '    Have a data correction, DRHP/RHP filing update, or press inquiry? Send a message directly to our editorial desk below:\n'
+        '  </p>\n'
+        '  [ipob_contact_form]\n'
+        '  <p style="margin-top: 20px; font-size: 0.92rem; opacity: 0.88;">\n'
+        '    • <strong>Dedicated Contact &amp; Grievance Portal</strong>: <a href="https://ipobulletin.com/contact-us/" style="color: inherit; text-decoration: underline;">ipobulletin.com/contact-us/</a><br />\n'
+        '    • <strong>Editorial Corrections &amp; Fact-Checking Policy</strong>: <a href="https://ipobulletin.com/corrections-policy/" style="color: inherit; text-decoration: underline;">ipobulletin.com/corrections-policy/</a><br />\n'
+        '    • <strong>Newsroom Desk</strong>: Mumbai / New Delhi, India\n'
+        '  </p>\n'
+        '  <div class="ipo-regulatory-disclaimer" style="margin-top: 36px; padding: 16px 20px; background: rgba(234, 179, 8, 0.08); border-left: 4px solid #eab308; border-radius: 6px; border: 1px solid rgba(234, 179, 8, 0.25); border-left-width: 4px;">\n'
+        '    <p style="margin: 0 0 6px 0; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #eab308;">SEBI Statutory Disclaimer</p>\n'
+        '    <p style="margin: 0; font-size: 0.84rem; opacity: 0.88; line-height: 1.6;">IPO Bulletin (ipobulletin.com) is an informational and financial journalism publication. We are not SEBI-registered investment advisers or research analysts. Nothing published on this website constitutes investment advice or a recommendation to subscribe, buy, or sell any security. Please read the official Red Herring Prospectus (RHP) and consult a SEBI-registered financial advisor before investing.</p>\n'
+        '  </div>\n'
+        '</div>'
+    )
+
+
 def _fetch_sidebar_52w_quotes() -> Dict[str, Dict[str, float]]:
     """
     Fetch real-time NSE quotes for stocks displayed in the sidebar '52-Week High / Low' widget
@@ -1021,13 +1093,14 @@ def sync_global_layout_widget() -> bool:
       3. Utility tracker tables (/ipo-calendar/, /open-ipos/, /gmp-tracker/, /subscription-tracker/) render at full column width without mid-word wrapping.
       4. /open-ipos/ automatically hydrates from Page 15 REST content if the theme template renders .watch-empty.
       5. /contact-us/ 2x2 desk cards, light/dark mode form contrast, full-width form card, breadcrumb trail, and sidebar 52-Week High/Low live percentages are enforced.
+      6. Site Title ('IPO Bulletin') and high-intent SEO Tagline (_SITE_TAGLINE_SLOGAN) are synced to WordPress settings.
     """
     if os.getenv("PYTEST_CURRENT_TEST"):
         return True
     sb_quotes = _fetch_sidebar_52w_quotes()
     widget_content = (
         '<h2>Stay updated</h2>\n'
-        '<p style="font-size:13px; color:#94A3B8; line-height:1.55; margin:0 0 12px 0;">Real-time primary market alerts on IPO opening dates, RHP price bands, subscription demand, and T+3 listing debuts.</p>\n'
+        '<p style="font-size:13px; color:#94A3B8; line-height:1.55; margin:0 0 12px 0;">Real-time primary market alerts on live IPO GMP today, opening dates, RHP price bands, subscription status, and T+3 listing debuts.</p>\n'
         '<ul>\n'
         '  <li><a href="https://ipobulletin.com/#subscribe">Email Digest &rarr;</a></li>\n'
         '  <li><a href="https://ipobulletin.com/feed/">RSS Syndication Feed</a></li>\n'
@@ -1064,8 +1137,20 @@ def sync_global_layout_widget() -> bool:
         '    }\n'
         '    var dupHead = document.querySelector("main#main-content > .section-head + #allotment-status > .section-head");\n'
         '    if (dupHead && dupHead.parentNode) { dupHead.parentNode.removeChild(dupHead); }\n'
-        '    var crumb = document.querySelector("p.breadcrumb");\n'
         '    var pageH1 = document.querySelector("main#main-content h1, .ipob-post-article h1");\n'
+        '    if (pageH1) {\n'
+        '      var h1Map = {\n'
+        '        "Open IPOs": "Open IPOs in India: Live Mainboard & SME Bidding, Upcoming Dates & SEBI Pipeline",\n'
+        '        "Upcoming IPOs": "Upcoming IPOs in India: Mainboard & SME Issue Dates, Price Bands & SEBI Filings",\n'
+        '        "IPO GMP updates": "IPO GMP Today: Live Grey Market Premium, Implied Listing Price & Gains",\n'
+        '        "Recently listed IPOs": "Recently Listed IPOs in India: NSE & BSE Listing Price, Gains % & Live Returns",\n'
+        '        "Check IPO Allotment Status": "Check IPO Allotment Status Online: Link Intime, KFintech, Bigshare, BSE & NSE",\n'
+        '        "Indian indices": "Live Indian Stock Market Indices: NIFTY 50, BSE SENSEX, Bank Nifty & Sector Performance"\n'
+        '      };\n'
+        '      var curH1 = (pageH1.textContent || "").trim();\n'
+        '      if (h1Map[curH1]) { pageH1.textContent = h1Map[curH1]; }\n'
+        '    }\n'
+        '    var crumb = document.querySelector("p.breadcrumb");\n'
         '    if (crumb && pageH1 && !crumb.querySelector(".ipob-crumb-current") && crumb.textContent.replace(/\\s+/g, " ").trim() === "Home") {\n'
         '      var h1Text = (pageH1.textContent || "").trim();\n'
         '      if (h1Text) {\n'
@@ -1145,7 +1230,7 @@ def sync_global_layout_widget() -> bool:
     headers = get_auth_header()
     headers["Content-Type"] = "application/json"
     try:
-        s_payload = json.dumps({"description": _RETOUCHED_BRAND_DESC}).encode("utf-8")
+        s_payload = json.dumps({"title": "IPO Bulletin", "description": _SITE_TAGLINE_SLOGAN}).encode("utf-8")
         req0 = urllib.request.Request(
             f"{WP_URL}/wp-json/wp/v2/settings",
             data=s_payload,
@@ -1182,9 +1267,19 @@ def sync_global_layout_widget() -> bool:
         return False
 
 
-def push_page_update(page_id: int, title: str, content: str) -> bool:
+def push_page_update(
+    page_id: int,
+    title: str,
+    content: Optional[str] = None,
+    excerpt: Optional[str] = None,
+) -> bool:
     url = f"{WP_URL}/wp-json/wp/v2/pages/{page_id}"
-    payload = json.dumps({"title": title, "content": content}).encode("utf-8")
+    body: Dict[str, Any] = {"title": title}
+    if content is not None:
+        body["content"] = content
+    if excerpt is not None:
+        body["excerpt"] = excerpt
+    payload = json.dumps(body).encode("utf-8")
     headers = get_auth_header()
     headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
@@ -1203,6 +1298,7 @@ def update_all_utility_trackers():
     print("=" * 70)
 
     now_ist = datetime.now(LT.IST)
+    yr = now_ist.year
 
     # 1. Fetch Exchange Data, NSE Upcoming & First-Party API Upcoming/Pipeline
     raw_ipos = get_exchange_data()
@@ -1249,15 +1345,98 @@ def update_all_utility_trackers():
     gmp_html = build_gmp_html(live["gmp"])
     sub_html = build_subscription_html(live["active"], live["closed"])
     contact_html = build_contact_us_html()
+    about_html = build_about_us_html()
 
     print("[4/4] Pushing live updates to WordPress...")
     sync_global_layout_widget()
-    cal_title = f"IPO Calendar {now_ist.year}: Live, Upcoming & Listed IPO Timeline"
-    c_ok = push_page_update(CALENDAR_PAGE_ID, cal_title, calendar_html)
-    o_ok = push_page_update(OPEN_IPOS_PAGE_ID, "Open IPOs", open_ipos_html)
-    g_ok = push_page_update(GMP_PAGE_ID, "IPO GMP Tracker: Live Grey Market Premium (Unofficial)", gmp_html)
-    s_ok = push_page_update(SUBSCRIPTION_PAGE_ID, "IPO Subscription Tracker: Live QIB, NII & Retail Demand", sub_html)
-    push_page_update(CONTACT_PAGE_ID, "Contact Us", contact_html)
+    cal_title = f"IPO Calendar {yr}: Live, Upcoming Mainboard & SME IPO Dates, Price Band & Listing Schedule"
+    cal_excerpt = (
+        f"Live Indian IPO Calendar {yr} for Mainboard and SME IPOs on NSE and BSE. "
+        "Track confirmed IPO open and close dates, price bands, lot size, allotment dates, and T+3 listing schedule."
+    )
+    c_ok = push_page_update(CALENDAR_PAGE_ID, cal_title, calendar_html, excerpt=cal_excerpt)
+
+    open_excerpt = (
+        "Live list of currently open Mainboard and SME IPOs in India, IPOs opening next, "
+        "price bands, minimum lot size, live GMP today, and the upcoming SEBI DRHP/RHP IPO pipeline."
+    )
+    o_ok = push_page_update(
+        OPEN_IPOS_PAGE_ID,
+        "Open IPOs in India: Live Mainboard & SME Bidding, Upcoming Dates & SEBI Pipeline",
+        open_ipos_html,
+        excerpt=open_excerpt,
+    )
+
+    gmp_excerpt = (
+        "Real-time IPO Grey Market Premium (GMP) tracker for active and upcoming Indian Mainboard "
+        "and SME IPOs, showing issue price band, GMP in ₹, and implied listing gain %."
+    )
+    g_ok = push_page_update(
+        GMP_PAGE_ID,
+        f"Live IPO GMP Tracker {yr}: Grey Market Premium Today, Price Band & Implied Listing Price",
+        gmp_html,
+        excerpt=gmp_excerpt,
+    )
+
+    sub_excerpt = (
+        "Track live IPO subscription status today across Qualified Institutional Buyers (QIB), "
+        "Non-Institutional Investors (sNII/bNII), and Retail categories on NSE and BSE."
+    )
+    s_ok = push_page_update(
+        SUBSCRIPTION_PAGE_ID,
+        "IPO Subscription Status Live: QIB, NII (HNI) & Retail Bidding Multiples Today",
+        sub_html,
+        excerpt=sub_excerpt,
+    )
+
+    contact_excerpt = (
+        "Contact the IPO Bulletin editorial, research, compliance, and grievance redressal desks "
+        "for Mainboard & SME IPO data corrections, SEBI RHP/DRHP updates, and media inquiries."
+    )
+    push_page_update(
+        CONTACT_PAGE_ID,
+        "Contact IPO Bulletin: Editorial Desk, IPO Data Corrections & Grievance Redressal",
+        contact_html,
+        excerpt=contact_excerpt,
+    )
+
+    about_excerpt = (
+        "Learn about IPO Bulletin (ipobulletin.com), India's independent platform for Mainboard & SME IPO news, "
+        "SEBI DRHP/RHP analysis, live Grey Market Premium (GMP) tracking, subscription data, and NSE/BSE equity research."
+    )
+    push_page_update(
+        ABOUT_PAGE_ID,
+        "About IPO Bulletin: India's Mainboard & SME IPO News, Live GMP & Equity Research Desk",
+        about_html,
+        excerpt=about_excerpt,
+    )
+
+    # Sync SEO excerpts & titles on theme-template hub pages (IDs 13, 14, 16, 17, 1235)
+    push_page_update(
+        UPCOMING_IPOS_PAGE_ID,
+        f"Upcoming IPOs in India {yr}: Mainboard & SME Issue Dates, Price Bands & SEBI Filings",
+        excerpt=f"Complete list of upcoming IPOs in India for {yr} across NSE and BSE. Check Mainboard and SME IPO issue dates, price bands, issue size in ₹ Crore, lot sizes, and SEBI DRHP/RHP approvals.",
+    )
+    push_page_update(
+        GMP_UPDATES_PAGE_ID,
+        "IPO GMP Today: Live Grey Market Premium, Implied Listing Price & Estimated Gains",
+        excerpt="Check live IPO GMP today (Grey Market Premium) for all open and upcoming Mainboard and SME IPOs in India. Compare daily GMP trends, upper price bands, and estimated listing gains.",
+    )
+    push_page_update(
+        LISTED_IPOS_PAGE_ID,
+        f"Recently Listed IPOs in India {yr}: NSE & BSE Listing Price, Issue Price & Gains %",
+        excerpt="Track recently listed Mainboard and SME IPOs on NSE and BSE. Compare IPO issue price vs. listing day open price, listing gains percentage, 52-week high/low, and live stock price.",
+    )
+    push_page_update(
+        CHECK_ALLOTMENT_PAGE_ID,
+        "Check IPO Allotment Status Online: Link Intime (MUFG), KFintech, Bigshare, BSE & NSE",
+        excerpt="Check Mainboard and SME IPO allotment status online by PAN, Application Number, or DP Client ID on Link Intime (MUFG Intime), KFintech, Bigshare, Purva Sharegistry, BSE, and NSE.",
+    )
+    push_page_update(
+        INDIAN_INDICES_PAGE_ID,
+        "Live Indian Stock Market Indices: NIFTY 50, BSE SENSEX, Bank Nifty & Sector Performance",
+        excerpt="Track live Indian stock market indices today including NIFTY 50, BSE SENSEX, Nifty Bank, Nifty IT, Nifty Midcap 100, Smallcap, and India VIX with real-time point and % changes.",
+    )
 
     # Save state
     state = {

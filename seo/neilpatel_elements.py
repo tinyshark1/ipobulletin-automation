@@ -359,8 +359,99 @@ def build_pillar_spoke_links(entity: str = "", category: str = "", title: str = 
 
 
 # ==============================================================================
-# ELEMENT 8: End-to-End Post-Processor & 100-Point AI Visibility Scorer
+# ELEMENT 8: High-Intent Title/Excerpt Optimizer, Post-Processor & 100-Point Scorer
 # ==============================================================================
+HIGH_INTENT_IPO_MODIFIERS = (
+    "price band", "gmp", "grey market", "lot size", "issue size", "dates", "open date",
+    "subscription", "allotment", "listing", "drhp", "rhp", "valuation", "p/e",
+)
+
+HIGH_INTENT_STOCK_MODIFIERS = (
+    "share price", "stock", "q1", "q2", "q3", "q4", "results", "earnings", "profit",
+    "revenue", "dividend", "order book", "valuation", "p/e", "nse", "bse", "sebi",
+)
+
+LOW_VOLUME_FILLER_PHRASES = (
+    (r"(?:,\s*|\s+&\s+|\s+and\s+)Market Entry\b", ", Issue Dates, Price Band & GMP"),
+    (r"\bMarket Entry\b", "Issue Dates, Price Band & GMP"),
+    (r"(?:,\s*|\s+&\s+|\s+and\s+)Market Opportunity\b", ", Issue Size, Dates & Financials"),
+    (r"\bMarket Opportunity\b", "Issue Size, Dates & Financials"),
+    (r"(?:,\s*|\s+&\s+|\s+and\s+)Strategic Shifts\b", " & Financial Impact"),
+    (r"\bStrategic Shifts\b", "Valuation & Financial Impact"),
+    (r"\s+Signals Investor Confidence\b", ", Issue Size, Valuation & IPO Details"),
+    (r"\s+Targets Co-Generation Growth\s*(?:&|and|&#038;)\s*Efficiency\b", " — JV Stake, Share Price & Capex Impact"),
+    (r"\bSEBI Nod\b", "SEBI DRHP Approval"),
+)
+
+
+def optimize_post_title_and_excerpt(
+    title: str,
+    excerpt: str,
+    content_html: str = "",
+    entity: str = "",
+    category: str = "",
+) -> Tuple[str, str]:
+    """Optimizes a post's title and meta excerpt so every word uses high-search-volume
+    investor keywords (Price Band, Issue Dates, Lot Size, GMP, DRHP/RHP, Subscription,
+    Allotment, Share Price, Valuation) rather than low-volume abstract filler."""
+    opt_title = (title or "").strip()
+    opt_excerpt = (excerpt or "").strip()
+    content_lower = (content_html or "").lower()
+    combined_lower = f"{opt_title} {category} {entity}".lower()
+    is_ipo = any(k in combined_lower for k in ("ipo", "drhp", "rhp", "gmp", "allotment", "mainboard", "sme"))
+
+    # 1. Replace known zero-search-volume abstract phrases in title
+    for pattern, replacement in LOW_VOLUME_FILLER_PHRASES:
+        opt_title = re.sub(pattern, replacement, opt_title, flags=re.IGNORECASE)
+
+    # Deduplicate any accidental repeated word around '&'
+    opt_title = re.sub(r"\b(\w+)\s*&\s*\1\b", r"\1", opt_title, flags=re.IGNORECASE)
+
+    # 2. Ensure IPO titles carry at least 2 high-intent search modifiers
+    if is_ipo and opt_title:
+        t_lower = opt_title.lower()
+        matched_mods = [m for m in HIGH_INTENT_IPO_MODIFIERS if m in t_lower]
+        if len(matched_mods) < 2 and ":" in opt_title:
+            prefix, suffix = opt_title.split(":", 1)
+            prefix = prefix.strip()
+            first_clause = re.split(r"[,&]", suffix)[0].strip()
+            if "drhp" in content_lower or "sebi" in t_lower:
+                new_suffix = f"{first_clause}, Issue Size, Dates & DRHP Details"
+            elif "price band" in content_lower or "lot size" in content_lower:
+                new_suffix = f"{first_clause}, Price Band, Dates, Lot Size & GMP"
+            else:
+                new_suffix = f"{first_clause}, Issue Dates, Price Band & GMP"
+            candidate = f"{prefix}: {new_suffix}"
+            if len(candidate) <= 92:
+                opt_title = candidate
+
+    # 3. Ensure Stock / Corporate titles include high-intent equity modifiers when missing
+    elif not is_ipo and opt_title and ":" in opt_title:
+        t_lower = opt_title.lower()
+        matched_stock_mods = [m for m in HIGH_INTENT_STOCK_MODIFIERS if m in t_lower]
+        if len(matched_stock_mods) == 0:
+            prefix, suffix = opt_title.split(":", 1)
+            candidate = f"{prefix.strip()} Share Price & News: {suffix.strip()}"
+            if len(candidate) <= 92:
+                opt_title = candidate
+
+    # 4. Optimize Meta Excerpt with high-ranking search terms (130-165 chars)
+    if not opt_excerpt or len(opt_excerpt) < 90:
+        first_p = re.search(r"<p[^>]*>(.*?)</p>", content_html or "", flags=re.DOTALL | re.IGNORECASE)
+        lead = _strip_tags(first_p.group(1)) if first_p else ""
+        lead = re.sub(r"^[A-Z\s/,0-9]+\s*[—\-–]\s*", "", lead).strip()
+        if lead:
+            opt_excerpt = lead[:158].rsplit(" ", 1)[0] + "."
+    if is_ipo and opt_excerpt:
+        ex_lower = opt_excerpt.lower()
+        if not any(k in ex_lower for k in ("price band", "gmp", "lot size", "dates", "drhp", "rhp", "subscription")):
+            tail = " Check IPO dates, price band, lot size, GMP & RHP financials."
+            if len(opt_excerpt) + len(tail) <= 175:
+                opt_excerpt = opt_excerpt.rstrip(".") + "." + tail
+
+    return opt_title, opt_excerpt
+
+
 def apply_neilpatel_elements(
     content_html: str,
     title: str = "",
