@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5206,
+      "title": "IPO Data API: What Automated Trends Mean for Investment Strategy",
+      "link": "https://ipobulletin.com/ipo-guides/ipo-data-api-what-automated-trends-mean-for-investment-strategy/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-11 03:52:20 AM IST"
+    },
+    {
       "id": 5203,
       "title": "Tata Motors: Iveco Offer Price Hike to €14.40 Signals Strategic Intent",
       "link": "https://ipobulletin.com/market-analysis/tata-motors-iveco-offer-price-hike-to-e14-40-signals-strategic-intent/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/us-markets-bank-earnings-cpi-data-to-shape-sp-500-trajectory/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-10 05:03:23 AM IST"
-    },
-    {
-      "id": 5143,
-      "title": "Reliance Jio Platforms IPO: Valuation Signals & Grey Market Premium Trends",
-      "link": "https://ipobulletin.com/ipo-news-analysis/reliance-jio-platforms-ipo-valuation-signals-grey-market-premium-trends/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-10 04:22:27 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-11 02:50:35 AM IST",
+  "last_updated_at": "2026-10-11 03:52:20 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 02:50:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 03:52:20 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-11T09:22:20+05:30",
+      "outcome": "published",
+      "reason": "#5206",
+      "run_id": "38109664684",
+      "run_number": "1240",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 106,
+        "posts": [
+          5206
+        ]
+      }
+    },
     {
       "at": "2026-10-11T08:50:46+05:30",
       "outcome": "not_due",
@@ -910,15 +929,6 @@
         "recovery": false,
         "candidates": 109
       }
-    },
-    {
-      "at": "2026-10-10T06:50:20+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 06:50: outside the publishing window 07:00-24:00",
-      "run_id": "38012777374",
-      "run_number": "1180",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }

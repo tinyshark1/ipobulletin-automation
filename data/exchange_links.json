@@ -260,15 +260,6 @@
   "name": "Green Asia Impex Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GREENASIA&series=SME&type=Past"
  },
- "happysteels": {
-  "dates": [
-   "2026-07-09",
-   "2026-07-13",
-   "2026-07-16"
-  ],
-  "name": "Happy Steels Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HAPPY&series=SME&type=Past"
- },
  "hdfireprotect": {
   "dates": [
    "2026-10-13",
@@ -375,15 +366,6 @@
   ],
   "name": "Lalithaa Jewellery Mart Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LALITHAA&series=EQ&type=Past"
- },
- "laserpowerandinfra": {
-  "dates": [
-   "2026-07-09",
-   "2026-07-13",
-   "2026-07-16"
-  ],
-  "name": "Laser Power & Infra Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LASERPOWER&series=EQ&type=Past"
  },
  "lccprojects": {
   "dates": [
@@ -723,14 +705,6 @@
   ],
   "name": "Skyways Air Services Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SKYWAYS&series=EQ&type=Past"
- },
- "smcglobalsecurities": {
-  "dates": [
-   "2026-10-05",
-   "2026-10-09"
-  ],
-  "name": "SMC Global Securities Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMCG04&series=DEBT&type=Upcoming"
  },
  "sonaselection": {
   "dates": [
