@@ -316,6 +316,11 @@ def format_date_window(open_val: Any, close_val: Any) -> str:
     return f"{format_date_short(open_val)} – {format_date_short(close_val)}"
 
 
+_RETOUCHED_BRAND_DESC = (
+    "India’s independent primary-market intelligence desk — tracking Mainboard and SME IPO calendars, "
+    "live QIB, NII and Retail subscription demand, official registrar allotment portals, and NSE/BSE listing performance."
+)
+
 _TRACKER_RESPONSIVE_CSS = (
     '<style class="ipob-tracker-responsive-css">'
     '.ipob-post-page{max-width:1240px !important;grid-template-columns:minmax(0,1fr) 320px !important;gap:32px !important;align-items:start !important;}'
@@ -341,8 +346,25 @@ _TRACKER_RESPONSIVE_CSS = (
     '.entry-content .table-responsive-wrapper td span,.table-responsive-wrapper td span,.ipob-badge{white-space:nowrap !important;display:inline-block !important;word-break:normal !important;overflow-wrap:normal !important;vertical-align:middle !important;}'
     'main#main-content > .section-head + #allotment-status > .section-head,body.page #allotment-status > .section-head{display:none !important;}'
     '.allotment-box{flex-direction:column !important;align-items:flex-start !important;}.allotment-box p{max-width:100% !important;line-height:1.65 !important;}'
-    '@media (max-width:960px){.ipob-post-page{grid-template-columns:1fr !important;padding:24px 16px 60px !important;gap:28px !important;}.ipob-kpi-grid,.ipob-kpi-grid--3{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}'
-    '@media (max-width:560px){.ipob-post-page{padding:18px 12px 48px !important;}.ipob-kpi-grid,.ipob-kpi-grid--3{grid-template-columns:1fr !important;}.ipob-sec-heading{font-size:1.1rem !important;}.entry-content .table-responsive-wrapper th,.entry-content .table-responsive-wrapper td{padding:10px 11px !important;font-size:0.84rem !important;}}'
+    'footer.site-footer{background:linear-gradient(180deg,#0D172A 0%,#070D19 100%) !important;border-top:1px solid rgba(56,189,248,0.2) !important;color:#CBD5E1 !important;padding:56px 24px 36px !important;}'
+    'footer.site-footer .footer-inner{max-width:1240px !important;margin:0 auto !important;}'
+    '@media (min-width:1500px){footer.site-footer .footer-inner{max-width:1400px !important;}}'
+    'footer.site-footer .footer-grid{display:grid !important;grid-template-columns:1.65fr 1fr 1fr 1.15fr 1.15fr !important;gap:32px !important;padding-bottom:12px !important;border-bottom:none !important;align-items:start !important;}'
+    'footer.site-footer .footer-grid > div:first-child h2{font-size:21px !important;font-weight:700 !important;letter-spacing:-0.02em !important;color:#FFFFFF !important;margin:0 0 12px 0 !important;border:none !important;padding:0 !important;text-transform:none !important;}'
+    'footer.site-footer .footer-grid > div:first-child p{font-size:13.5px !important;line-height:1.68 !important;color:#CBD5E1 !important;max-width:340px !important;margin:0 0 14px 0 !important;}'
+    'footer.site-footer .footer-grid > div:not(:first-child) h2{font-size:12px !important;text-transform:uppercase !important;letter-spacing:0.08em !important;color:#F8FAFC !important;margin:0 0 16px 0 !important;font-weight:700 !important;padding-bottom:8px !important;border-bottom:1px solid rgba(148,163,184,0.16) !important;}'
+    'footer.site-footer .footer-grid ul li a{font-size:13.5px !important;color:#94A3B8 !important;margin-bottom:9px !important;transition:color 0.15s ease,transform 0.15s ease !important;display:inline-block !important;text-decoration:none !important;}'
+    'footer.site-footer .footer-grid ul li a:hover{color:#38BDF8 !important;transform:translateX(2px) !important;}'
+    'footer.site-footer .footer-grid > .footer-contacts{grid-column:1 / -1 !important;width:100% !important;margin:16px 0 6px 0 !important;padding:20px 0 !important;border-top:1px solid rgba(148,163,184,0.16) !important;border-bottom:1px solid rgba(148,163,184,0.16) !important;display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:14px !important;}'
+    'footer.site-footer .footer-grid > .footer-contacts > span{background:rgba(255,255,255,0.03) !important;border:1px solid rgba(148,163,184,0.14) !important;border-radius:8px !important;padding:12px 14px !important;display:flex !important;flex-direction:column !important;gap:4px !important;text-align:left !important;}'
+    'footer.site-footer .footer-grid > .footer-contacts > span strong{font-size:11px !important;text-transform:uppercase !important;letter-spacing:0.06em !important;color:#94A3B8 !important;font-weight:700 !important;}'
+    'footer.site-footer .footer-grid > .footer-contacts > span a{font-size:13px !important;color:#38BDF8 !important;font-weight:600 !important;text-decoration:none !important;margin:0 !important;}'
+    'footer.site-footer .footer-grid > .footer-contacts > span a:hover{color:#F8FAFC !important;text-decoration:underline !important;}'
+    'footer.site-footer .footer-grid > .disclaimer,footer.site-footer .disclaimer{grid-column:1 / -1 !important;max-width:100% !important;width:100% !important;color:#94A3B8 !important;font-size:12.5px !important;line-height:1.65 !important;padding:8px 0 0 0 !important;margin:0 !important;}'
+    '.ipob-footer-badge{display:inline-flex !important;align-items:center !important;gap:7px !important;font-size:11.5px !important;font-weight:600 !important;color:#38BDF8 !important;background:rgba(56,189,248,0.1) !important;border:1px solid rgba(56,189,248,0.25) !important;padding:5px 11px !important;border-radius:999px !important;margin-top:2px !important;}'
+    '.ipob-footer-dot{width:7px !important;height:7px !important;border-radius:50% !important;background:#10B981 !important;box-shadow:0 0 6px rgba(16,185,129,0.8) !important;display:inline-block !important;}'
+    '@media (max-width:960px){.ipob-post-page{grid-template-columns:1fr !important;padding:24px 16px 60px !important;gap:28px !important;}.ipob-kpi-grid,.ipob-kpi-grid--3{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}footer.site-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:24px !important;}footer.site-footer .footer-grid > div:first-child{grid-column:1 / -1 !important;}footer.site-footer .footer-grid > div:first-child p{max-width:100% !important;}footer.site-footer .footer-grid > .footer-contacts{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}'
+    '@media (max-width:560px){.ipob-post-page{padding:18px 12px 48px !important;}.ipob-kpi-grid,.ipob-kpi-grid--3{grid-template-columns:1fr !important;}.ipob-sec-heading{font-size:1.1rem !important;}.entry-content .table-responsive-wrapper th,.entry-content .table-responsive-wrapper td{padding:10px 11px !important;font-size:0.84rem !important;}footer.site-footer{padding:40px 16px 28px !important;}footer.site-footer .footer-grid,footer.site-footer .footer-grid > .footer-contacts{grid-template-columns:1fr !important;}}'
     '</style>'
 )
 
@@ -898,23 +920,44 @@ def build_open_ipos_html(
 
 def sync_global_layout_widget() -> bool:
     """
-    Syncs the footer-1 Custom HTML widget via WordPress REST API so that:
-      1. Duplicate 'Check your IPO allotment status' heading on /check-allotment/ is hidden/removed immediately.
-      2. Utility tracker tables (/ipo-calendar/, /open-ipos/, /gmp-tracker/, /subscription-tracker/) render at full column width without mid-word wrapping.
-      3. /open-ipos/ automatically hydrates from Page 15 REST content if the theme template renders .watch-empty.
+    Syncs the footer-1 Custom HTML widget and site description via WordPress REST API so that:
+      1. Footer layout, brand tagline under 'IPO Bulletin', full-width contact desk cards, and statutory disclaimer look institutional and balanced.
+      2. Duplicate 'Check your IPO allotment status' heading on /check-allotment/ is hidden/removed immediately.
+      3. Utility tracker tables (/ipo-calendar/, /open-ipos/, /gmp-tracker/, /subscription-tracker/) render at full column width without mid-word wrapping.
+      4. /open-ipos/ automatically hydrates from Page 15 REST content if the theme template renders .watch-empty.
     """
     if os.getenv("PYTEST_CURRENT_TEST"):
         return True
     widget_content = (
         '<h2>Stay updated</h2>\n'
+        '<p style="font-size:13px; color:#94A3B8; line-height:1.55; margin:0 0 12px 0;">Real-time primary market alerts on IPO opening dates, RHP price bands, subscription demand, and T+3 listing debuts.</p>\n'
         '<ul>\n'
-        '  <li><a href="https://ipobulletin.com/#subscribe">Email digest</a></li>\n'
-        '  <li><a href="https://ipobulletin.com/feed/">RSS feed</a></li>\n'
+        '  <li><a href="https://ipobulletin.com/#subscribe">Email Digest &rarr;</a></li>\n'
+        '  <li><a href="https://ipobulletin.com/feed/">RSS Syndication Feed</a></li>\n'
+        '  <li><a href="https://ipobulletin.com/ipo-calendar/">Live IPO Calendar</a></li>\n'
+        '  <li><a href="https://ipobulletin.com/open-ipos/">Open &amp; Upcoming IPOs</a></li>\n'
         '</ul>\n'
         + _TRACKER_RESPONSIVE_CSS
         + '\n<script>\n'
         '(function(){\n'
         '  function enhanceLayout(){\n'
+        '    var brandCol = document.querySelector("footer.site-footer .footer-grid > div:first-child");\n'
+        '    if (brandCol) {\n'
+        '      var bh = brandCol.querySelector("h2");\n'
+        '      if (bh && !bh.querySelector("span")) {\n'
+        '        bh.innerHTML = \'IPO <span style="color:#E8A020;">Bulletin</span>\';\n'
+        '      }\n'
+        '      var bp = brandCol.querySelector("p");\n'
+        '      if (bp) {\n'
+        '        bp.textContent = ' + json.dumps(_RETOUCHED_BRAND_DESC) + ';\n'
+        '      }\n'
+        '      if (!brandCol.querySelector(".ipob-footer-badge")) {\n'
+        '        var badge = document.createElement("div");\n'
+        '        badge.className = "ipob-footer-badge";\n'
+        '        badge.innerHTML = \'<span class="ipob-footer-dot"></span>NSE &middot; BSE &middot; SEBI Filings Synced\';\n'
+        '        brandCol.appendChild(badge);\n'
+        '      }\n'
+        '    }\n'
         '    var dupHead = document.querySelector("main#main-content > .section-head + #allotment-status > .section-head");\n'
         '    if (dupHead && dupHead.parentNode) { dupHead.parentNode.removeChild(dupHead); }\n'
         '    if (window.location.pathname.indexOf("/open-ipos") === 0) {\n'
@@ -946,6 +989,15 @@ def sync_global_layout_widget() -> bool:
     headers = get_auth_header()
     headers["Content-Type"] = "application/json"
     try:
+        s_payload = json.dumps({"description": _RETOUCHED_BRAND_DESC}).encode("utf-8")
+        req0 = urllib.request.Request(
+            f"{WP_URL}/wp-json/wp/v2/settings",
+            data=s_payload,
+            headers=headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req0, timeout=20):
+            pass
         w_payload = json.dumps({
             "sidebar": "footer-1",
             "instance": {"raw": {"title": "", "content": widget_content}},
@@ -967,7 +1019,7 @@ def sync_global_layout_widget() -> bool:
         )
         with urllib.request.urlopen(req2, timeout=20):
             pass
-        print("[OK] Global layout & allotment deduplication widget synced to footer-1")
+        print("[OK] Global layout, footer redesign & allotment deduplication widget synced to footer-1")
         return True
     except Exception as e:
         print(f"[WARN] Could not sync footer-1 widget: {e}")
