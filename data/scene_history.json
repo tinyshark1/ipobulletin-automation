@@ -1,19 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-09-30T18:42:31",
-   "slug": "nityas-gems-jewellery-ipo-key-details-market-sentiment-initial-subscription",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "17170e9f172e6425",
-   "story": "subscription",
-   "sector": null,
-   "scene_id": "story:subscription:2",
-   "setting": "in Jaipur",
-   "shot": "close-up detail shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style"
-  },
-  {
    "date": "2026-09-30T19:25:39",
    "slug": "roongta-entertainment-ipo-drhp-filed-for-nse-sme-listing-fresh-issue-details",
    "model": "gemini-3.1-flash-image",
@@ -2667,24 +2654,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BONFIGLIOLI TRANSMISSIONS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-11T13:49:42",
+   "slug": "indian-equities-10-factors-to-watch-for-mondays-trading-session",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "d6cedcec6996a6c4",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Chennai",
+   "shot": "wide establishing shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "traders in a busy trading room watching multiple screens with stock charts and financial news feeds",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INDIAN EQUITIES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 8.678
+  "2026-10": 8.745
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 150
+  "2026-10": 151
  },
- "provider_seq": 155,
+ "provider_seq": 156,
  "spend": {
-  "2026-10": 0.0282
+  "2026-10": 0.0292
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 36,
-   "profile": 23
+   "vision": 37,
+   "profile": 24
   }
  }
 }

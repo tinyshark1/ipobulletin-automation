@@ -35,6 +35,12 @@
   "updated": "2026-10-10",
   "what_it_does": "engineers inspecting red industrial fire sprinkler valves and suppression pipes in a testing workshop"
  },
+ "indian equities": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-10-11",
+  "what_it_does": "traders in a busy trading room watching multiple screens with stock charts and financial news feeds"
+ },
  "inwit": {
   "confidence": "high",
   "sector": "telecom_infrastructure",
