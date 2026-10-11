@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5223,
+      "title": "Tonbo Imaging IPO: SEBI Nod, Defence Tech Focus & Market Opportunity",
+      "link": "https://ipobulletin.com/ipo-news-analysis/tonbo-imaging-ipo-sebi-nod-defence-tech-focus-market-opportunity/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-11 08:50:59 AM IST"
+    },
+    {
       "id": 5220,
       "title": "SEBI: AI/ML Guidelines Soon, Reshaping Indian Capital Markets",
       "link": "https://ipobulletin.com/market-analysis/sebi-ai-ml-guidelines-soon-reshaping-indian-capital-markets/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/suzlon-energy-why-shares-are-falling-29-in-2026-future-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-10 09:50:03 AM IST"
-    },
-    {
-      "id": 5168,
-      "title": "Live Market News: Decoding Real-Time Updates for Smarter Decisions",
-      "link": "https://ipobulletin.com/market-analysis/live-market-news-decoding-real-time-updates-for-smarter-decisions/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-10 08:48:58 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-11 07:49:34 AM IST",
+  "last_updated_at": "2026-10-11 08:50:59 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 07:49:34 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 08:50:59 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-11T14:20:59+05:30",
+      "outcome": "published",
+      "reason": "#5223",
+      "run_id": "38126142855",
+      "run_number": "1251",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 91,
+        "posts": [
+          5223
+        ]
+      }
+    },
     {
       "at": "2026-10-11T13:50:39+05:30",
       "outcome": "not_due",
@@ -897,15 +916,6 @@
         "recovery": false,
         "candidates": 101
       }
-    },
-    {
-      "at": "2026-10-10T10:49:33+05:30",
-      "outcome": "not_due",
-      "reason": "IST 10:49: last post 16 min ago (min gap 25 min)",
-      "run_id": "38027115551",
-      "run_number": "1191",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
