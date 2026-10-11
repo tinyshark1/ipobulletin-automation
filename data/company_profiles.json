@@ -11,6 +11,12 @@
   "updated": "2026-10-10",
   "what_it_does": "management consultants around a conference table reviewing business charts on laptops in a modern office"
  },
+ "bonfiglioli transmissions": {
+  "confidence": "high",
+  "sector": "industrial_manufacturing",
+  "updated": "2026-10-11",
+  "what_it_does": "engineers assembling gear motors, gearboxes, and industrial drive systems on a factory floor"
+ },
  "eventions": {
   "confidence": "high",
   "sector": "event_management",

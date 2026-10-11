@@ -1,19 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-09-30T23:31:11",
-   "slug": "cremica-ipo-2000-cr-valuation-expansion-plans-key-growth-drivers",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "43032736b168eba2",
-   "story": "ipo_open",
-   "sector": "fmcg",
-   "scene_id": "sector:fmcg:0",
-   "setting": "in Kochi",
-   "shot": "eye-level candid shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph"
-  },
-  {
    "date": "2026-09-30T18:42:31",
    "slug": "nityas-gems-jewellery-ipo-key-details-market-sentiment-initial-subscription",
    "model": "gemini-3.1-flash-image",
@@ -2661,24 +2648,43 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "OCTOBER \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-11T12:55:44",
+   "slug": "bonfiglioli-transmissions-ipo-ofs-structure-business-model-market-entry",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "db9d5d592c6cf57d",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:auto_parts",
+   "setting": "in Indore",
+   "shot": "close-up detail shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "engineers assembling gear motors, gearboxes, and industrial drive systems on a factory floor",
+   "hint_source": "profile",
+   "hint_sector": "auto_parts",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BONFIGLIOLI TRANSMISSIONS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 8.611
+  "2026-10": 8.678
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 149
+  "2026-10": 150
  },
- "provider_seq": 154,
+ "provider_seq": 155,
  "spend": {
-  "2026-10": 0.0272
+  "2026-10": 0.0282
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 35,
-   "profile": 22
+   "vision": 36,
+   "profile": 23
   }
  }
 }
