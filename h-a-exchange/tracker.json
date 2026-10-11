@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5203,
+      "title": "Tata Motors: Iveco Offer Price Hike to €14.40 Signals Strategic Intent",
+      "link": "https://ipobulletin.com/market-analysis/tata-motors-iveco-offer-price-hike-to-e14-40-signals-strategic-intent/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-11 02:50:35 AM IST"
+    },
+    {
       "id": 5201,
       "title": "Sunil Bharti Mittal: Africa 'Big Kill' Strategy & Telecom Sector Outlook",
       "link": "https://ipobulletin.com/market-analysis/sunil-bharti-mittal-africa-big-kill-strategy-telecom-sector-outlook/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/reliance-jio-platforms-ipo-valuation-signals-grey-market-premium-trends/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-10 04:22:27 AM IST"
-    },
-    {
-      "id": 5136,
-      "title": "DEE Development Engineers: Why ₹2500 Cr Order Book Fuels 188% Surge",
-      "link": "https://ipobulletin.com/market-analysis/dee-development-engineers-why-%e2%82%b92500-cr-order-book-fuels-188-surge/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-10 02:50:51 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-11 01:49:29 AM IST",
+  "last_updated_at": "2026-10-11 02:50:35 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 01:49:29 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 02:50:35 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-11T08:20:35+05:30",
+      "outcome": "published",
+      "reason": "#5203",
+      "run_id": "38106364870",
+      "run_number": "1238",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 106,
+        "posts": [
+          5203
+        ]
+      }
+    },
     {
       "at": "2026-10-11T07:48:55+05:30",
       "outcome": "not_due",
@@ -898,15 +917,6 @@
       "reason": "IST 06:26: outside the publishing window 07:00-24:00",
       "run_id": "38011173126",
       "run_number": "1179",
-      "event": "schedule",
-      "source": "schedule"
-    },
-    {
-      "at": "2026-10-10T06:00:52+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 06:00: outside the publishing window 07:00-24:00",
-      "run_id": "38009365225",
-      "run_number": "1178",
       "event": "schedule",
       "source": "schedule"
     }
