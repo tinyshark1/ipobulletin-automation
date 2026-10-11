@@ -1245,13 +1245,13 @@ def update_all_utility_trackers():
     contact_html = build_contact_us_html()
 
     print("[4/4] Pushing live updates to WordPress...")
+    sync_global_layout_widget()
     cal_title = f"IPO Calendar {now_ist.year}: Live, Upcoming & Listed IPO Timeline"
     c_ok = push_page_update(CALENDAR_PAGE_ID, cal_title, calendar_html)
     o_ok = push_page_update(OPEN_IPOS_PAGE_ID, "Open IPOs", open_ipos_html)
     g_ok = push_page_update(GMP_PAGE_ID, "IPO GMP Tracker: Live Grey Market Premium (Unofficial)", gmp_html)
     s_ok = push_page_update(SUBSCRIPTION_PAGE_ID, "IPO Subscription Tracker: Live QIB, NII & Retail Demand", sub_html)
     push_page_update(CONTACT_PAGE_ID, "Contact Us", contact_html)
-    sync_global_layout_widget()
 
     # Save state
     state = {
