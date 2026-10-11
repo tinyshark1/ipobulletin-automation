@@ -274,7 +274,7 @@ footer.site-footer .footer-grid ul li a:hover {
 	color: #38BDF8 !important;
 	transform: translateX(2px) !important;
 }
-footer.site-footer .footer-grid > .footer-contacts {
+footer.site-footer .footer-contacts {
 	grid-column: 1 / -1 !important;
 	width: 100% !important;
 	margin: 16px 0 6px 0 !important;
@@ -285,7 +285,7 @@ footer.site-footer .footer-grid > .footer-contacts {
 	grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
 	gap: 14px !important;
 }
-footer.site-footer .footer-grid > .footer-contacts > span {
+footer.site-footer .footer-contacts > span {
 	background: rgba(255, 255, 255, 0.03) !important;
 	border: 1px solid rgba(148, 163, 184, 0.14) !important;
 	border-radius: 8px !important;
@@ -295,21 +295,21 @@ footer.site-footer .footer-grid > .footer-contacts > span {
 	gap: 4px !important;
 	text-align: left !important;
 }
-footer.site-footer .footer-grid > .footer-contacts > span strong {
+footer.site-footer .footer-contacts > span strong {
 	font-size: 11px !important;
 	text-transform: uppercase !important;
 	letter-spacing: 0.06em !important;
 	color: #94A3B8 !important;
 	font-weight: 700 !important;
 }
-footer.site-footer .footer-grid > .footer-contacts > span a {
+footer.site-footer .footer-contacts > span a {
 	font-size: 13px !important;
 	color: #38BDF8 !important;
 	font-weight: 600 !important;
 	text-decoration: none !important;
 	margin: 0 !important;
 }
-footer.site-footer .footer-grid > .footer-contacts > span a:hover {
+footer.site-footer .footer-contacts > span a:hover {
 	color: #F8FAFC !important;
 	text-decoration: underline !important;
 }
@@ -356,7 +356,7 @@ footer.site-footer .disclaimer {
 	footer.site-footer .footer-grid > div:first-child p {
 		max-width: 100% !important;
 	}
-	footer.site-footer .footer-grid > .footer-contacts {
+	footer.site-footer .footer-contacts {
 		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 	}
 }
@@ -373,7 +373,7 @@ footer.site-footer .disclaimer {
 		padding: 40px 16px 28px !important;
 	}
 	footer.site-footer .footer-grid,
-	footer.site-footer .footer-grid > .footer-contacts {
+	footer.site-footer .footer-contacts {
 		grid-template-columns: 1fr !important;
 	}
 }

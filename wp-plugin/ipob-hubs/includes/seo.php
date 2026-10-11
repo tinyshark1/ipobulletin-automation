@@ -437,26 +437,38 @@ add_filter( 'transient_ipob_52week_movers_stale', $ipob_hubs_normalize_52week_mo
 add_filter( 'pre_set_transient_ipob_52week_movers', $ipob_hubs_normalize_52week_movers, 20 );
 add_filter( 'pre_set_transient_ipob_52week_movers_stale', $ipob_hubs_normalize_52week_movers, 20 );
 
-// ---- Page Breadcrumb Trail Completion (1.3.2, zero theme edits):
-// page.php prints <p class="breadcrumb"><a href="...">Home</a></p> without the current page title.
+// ---- Page Breadcrumb Trail Completion & Footer Grievance Officer Restoration (1.3.2, zero theme edits):
+// 1. page.php prints <p class="breadcrumb"><a href="...">Home</a></p> without the current page title.
+// 2. If another plugin strips the 4th span (Grievance Officer) from .footer-contacts, restore it so the 4-column footer contact bar stays complete.
 add_action( 'template_redirect', function () {
-	if ( is_admin() || ! is_page() || is_front_page() ) {
+	if ( is_admin() ) {
 		return;
 	}
-	$title = trim( wp_strip_all_tags( get_the_title( get_queried_object_id() ) ) );
-	if ( '' === $title ) {
-		return;
-	}
-	ob_start( function ( $html ) use ( $title ) {
-		$trail = ' <span class="ipob-crumb-sep" aria-hidden="true">/</span> <span class="ipob-crumb-current" aria-current="page">' . esc_html( $title ) . '</span></p>';
-		return preg_replace(
-			'#(<p\s+class=["\']breadcrumb["\']>\s*<a\s+href=[^>]+>Home</a>)\s*</p>#i',
-			'$1' . $trail,
-			$html,
-			1
-		);
+	$is_subpage = is_page() && ! is_front_page();
+	$title      = $is_subpage ? trim( wp_strip_all_tags( get_the_title( get_queried_object_id() ) ) ) : '';
+	ob_start( function ( $html ) use ( $is_subpage, $title ) {
+		if ( $is_subpage && '' !== $title ) {
+			$trail = ' <span class="ipob-crumb-sep" aria-hidden="true">/</span> <span class="ipob-crumb-current" aria-current="page">' . esc_html( $title ) . '</span></p>';
+			$html  = preg_replace(
+				'#(<p\s+class=["\']breadcrumb["\']>\s*<a\s+href=[^>]+>Home</a>)\s*</p>#i',
+				'$1' . $trail,
+				$html,
+				1
+			);
+		}
+		if ( false !== strpos( $html, 'class="footer-contacts"' ) && false === strpos( $html, 'mailto:grievance@ipobulletin.com' ) ) {
+			$grievance_span = "\n      " . '<span><strong>Grievance Officer:</strong> <a href="mailto:grievance@ipobulletin.com" style="color: inherit; text-decoration: underline;">grievance@ipobulletin.com</a></span>' . "\n    </div>";
+			$html           = preg_replace(
+				'#(<div\s+class=["\']footer-contacts["\'][^>]*>.*?)\s*</div>#is',
+				'$1' . $grievance_span,
+				$html,
+				1
+			);
+		}
+		return $html;
 	} );
-}, 2 );
+}, 0 );
+
 
 
 
