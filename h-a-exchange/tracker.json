@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5212,
+      "title": "Sahajanand Medical Technologies IPO: Valuation Awaited, Global Backers",
+      "link": "https://ipobulletin.com/ipo-news-analysis/sahajanand-medical-technologies-ipo-valuation-awaited-global-backers/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-11 05:49:43 AM IST"
+    },
+    {
       "id": 5209,
       "title": "NeoGrowth: ₹85 Cr Capital Boost: What MSME Lending Means for Future Growth",
       "link": "https://ipobulletin.com/market-analysis/neogrowth-%e2%82%b985-cr-capital-boost-what-msme-lending-means-for-future-growth/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/why-crude-oil-is-surging-geopolitical-risks-global-market-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-10 07:00:57 AM IST"
-    },
-    {
-      "id": 5153,
-      "title": "Euro: Why French Debt & Oil Prices Drive Fifth Weekly Drop",
-      "link": "https://ipobulletin.com/market-analysis/euro-why-french-debt-oil-prices-drive-fifth-weekly-drop/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-10 05:58:46 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-11 04:51:32 AM IST",
+  "last_updated_at": "2026-10-11 05:49:43 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 04:51:32 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 05:49:43 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-11T11:19:43+05:30",
+      "outcome": "published",
+      "reason": "#5212",
+      "run_id": "38115956134",
+      "run_number": "1244",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 102,
+        "posts": [
+          5212
+        ]
+      }
+    },
     {
       "at": "2026-10-11T10:49:47+05:30",
       "outcome": "not_due",
@@ -903,25 +922,6 @@
       "run_number": "1185",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-10T08:20:51+05:30",
-      "outcome": "published",
-      "reason": "#5136",
-      "run_id": "38018346525",
-      "run_number": "1184",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 109,
-        "posts": [
-          5136
-        ]
-      }
     }
   ]
 }
