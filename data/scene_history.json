@@ -1,19 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-09-30T13:14:43",
-   "slug": "test-tata-power-image",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7f3f1b1333050700",
-   "story": "ipo_open",
-   "sector": "renewable",
-   "scene_id": "sector:renewable:0",
-   "setting": "in Delhi NCR",
-   "shot": "wide establishing shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style"
-  },
-  {
    "date": "2026-09-30T17:04:23",
    "slug": "paramount-syntex-ipo-opens-for-bidding-issue-structure-retail-quota-financial-track-record",
    "model": "gemini-2.5-flash-image",
@@ -2637,23 +2624,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "NEOGROWTH \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-11T06:56:33",
+   "slug": "q2-earnings-week-hdfc-bank-it-majors-lead-129-companies-reporting",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "f36e5d6f6f676777",
+   "story": "results",
+   "sector": "banking",
+   "scene_id": "product:bank",
+   "setting": "in Delhi NCR",
+   "shot": "eye-level candid shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a modern bank branch interior with counters",
+   "hint_source": "keyword",
+   "hint_sector": "bank",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "Q2 EARNINGS WEEK \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 8.399
+  "2026-10": 8.438
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 145
+  "2026-10": 146
  },
- "provider_seq": 150,
+ "provider_seq": 151,
  "spend": {
-  "2026-10": 0.0248
+  "2026-10": 0.0252
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 32,
+   "vision": 33,
    "profile": 20
   }
  }

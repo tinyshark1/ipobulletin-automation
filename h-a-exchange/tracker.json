@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5217,
+      "title": "Q2 Earnings Week: HDFC Bank, IT Majors Lead 129 Companies Reporting",
+      "link": "https://ipobulletin.com/market-analysis/q2-earnings-week-hdfc-bank-it-majors-lead-129-companies-reporting/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-11 06:56:41 AM IST"
+    },
+    {
       "id": 5212,
       "title": "Sahajanand Medical Technologies IPO: Valuation Awaited, Global Backers",
       "link": "https://ipobulletin.com/ipo-news-analysis/sahajanand-medical-technologies-ipo-valuation-awaited-global-backers/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/fusion-cx-ipo-price-band-%e2%82%b9275-%e2%82%b9289-gmp-signals-strong-demand/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-10 07:59:06 AM IST"
-    },
-    {
-      "id": 5158,
-      "title": "Why Crude Oil Is Surging: Geopolitical Risks & Global Market Impact",
-      "link": "https://ipobulletin.com/market-analysis/why-crude-oil-is-surging-geopolitical-risks-global-market-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-10 07:00:57 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-11 05:49:43 AM IST",
+  "last_updated_at": "2026-10-11 06:56:41 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 05:49:43 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 06:56:41 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-11T12:26:41+05:30",
+      "outcome": "published",
+      "reason": "#5217",
+      "run_id": "38119574199",
+      "run_number": "1246",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 97,
+        "posts": [
+          5217
+        ]
+      }
+    },
     {
       "at": "2026-10-11T11:54:57+05:30",
       "outcome": "not_due",
@@ -903,24 +922,6 @@
         "api_errors": 0,
         "recovery": false,
         "candidates": 108
-      }
-    },
-    {
-      "at": "2026-10-10T09:21:55+05:30",
-      "outcome": "held",
-      "reason": "#5139: quality gate: close date 2026-10-13 in article but database has 2026-10-15 for HD Fire Protect Limited; IPO date(s) not found in the source dossier or exchange feed: 10 Oct (held as draft for review)",
-      "run_id": "38021917851",
-      "run_number": "1186",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 2,
-        "drafts": [
-          5139
-        ],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 109
       }
     }
   ]
