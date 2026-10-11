@@ -26,6 +26,24 @@ function ipob_hubs_retire_target( $symbol, $to ) {
 	$slug = sanitize_title( (string) $symbol );
 	if ( $slug ) {
 		$term = get_term_by( 'slug', $slug, 'ipob_stock' );
+		if ( ( ! $term || is_wp_error( $term ) ) && is_string( $symbol ) && '' !== trim( $symbol ) ) {
+			$found = get_terms(
+				array(
+					'taxonomy'   => 'ipob_stock',
+					'hide_empty' => false,
+					'number'     => 1,
+					'meta_query' => array(
+						array(
+							'key'   => 'nse_symbol',
+							'value' => strtoupper( trim( $symbol ) ),
+						),
+					),
+				)
+			);
+			if ( ! is_wp_error( $found ) && ! empty( $found[0] ) ) {
+				$term = $found[0];
+			}
+		}
 		if ( $term && ! is_wp_error( $term ) ) {
 			$link = get_term_link( $term );
 			if ( ! is_wp_error( $link ) ) {
