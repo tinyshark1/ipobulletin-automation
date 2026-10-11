@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 06:56:41 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-11T12:27:24+05:30",
+      "outcome": "not_due",
+      "reason": "not due: slot 2026-10-11T12 already has post #5217",
+      "run_id": "38119695725",
+      "run_number": "1247",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 0
+      }
+    },
+    {
       "at": "2026-10-11T12:26:41+05:30",
       "outcome": "published",
       "reason": "#5217",
@@ -906,22 +922,6 @@
         "posts": [
           5143
         ]
-      }
-    },
-    {
-      "at": "2026-10-10T09:39:46+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: near-duplicate of recent post 'IPO Shares: $14 Billion Lock-in Expiry & What Investors Must Watch'; fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics",
-      "run_id": "38022973610",
-      "run_number": "1187",
-      "event": "workflow_dispatch",
-      "source": "manual",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 108
       }
     }
   ]
