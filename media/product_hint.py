@@ -258,6 +258,13 @@ GENERIC_NAME_WORDS = {
     "engineering", "electricals", "electronics", "cables", "wires", "metals", "minerals", "mining", "agro", "dairy",
     "beverages", "jewellers", "jewellery", "home", "homes", "smart", "ring", "rings", "and", "of", "the", "new", "first",
     "air", "products", "gas", "gases", "money", "pay", "payments", "investor", "investors", "preview", "review",
+    "fire", "protect", "protection", "safety", "security", "consultants", "consulting", "advisors", "advisory",
+    "shipping", "ports", "telecom", "telecommunications", "communications", "platforms", "platform", "digital",
+    "network", "networks", "media", "entertainment", "events", "crafts", "handicrafts", "infraprojects", "projects",
+    "builders", "developers", "constructions", "construction", "equipments", "equipment", "appliances", "plastics",
+    "polymers", "packaging", "spinning", "mills", "mill", "forgings", "castings", "diagnostics", "meditech", "biotech",
+    "biosciences", "edtech", "fintech", "agritech", "clean", "water", "waste", "recycling", "hotel", "hotels",
+    "hospitality", "travels", "travel", "aviation", "aerospace", "defence", "defense", "space", "automobiles",
 }
 
 # Entities research/verifier.extract_entity_name() returns for market / macro stories: no product to show.

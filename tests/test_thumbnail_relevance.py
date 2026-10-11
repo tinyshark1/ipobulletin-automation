@@ -150,3 +150,30 @@ def test_new_sectors_have_curated_scenes():
     assert P.keyword_hint("Zepto IPO: Quick Commerce Valuation", "", "Zepto")[0] == "quick_commerce"
     assert P.keyword_hint("Kalshi: Perpetual Futures Launch Signals Product Suite Expansion", "", "Kalshi")[0] == "crypto_prediction"
     assert P.keyword_hint("Smartworks: office space demand", "", "Smartworks Coworking") is None   # 'space' alone isn't
+
+
+def test_concrete_scene_strips_prompt_echo_and_rejects_abstract_phrases(tmp_path):
+    echoed = CP.parse(json.dumps({
+        "what_it_does": "a generic, realistic visual of engineers inspecting red industrial fire sprinkler valves in a workshop",
+        "sector": "fire safety", "confidence": "high",
+    }), "HD Fire Protect")
+    assert echoed["what_it_does"] == "engineers inspecting red industrial fire sprinkler valves in a workshop"
+    assert echoed["confidence"] == "high"
+
+    for bad, comp in [
+        ("provides expert advice and solutions to businesses and organizations", "Black Opal Consultants"),
+        ("digital communication services and various internet-based applications", "Reliance Jio Platforms"),
+        ("a generic, realistic visual of industrial -safety equipment and systems", "HD Fire Protect"),
+        ("facilitates the buying and selling of newly issued company shares to the public", "Indian"),
+    ]:
+        out = CP.parse(json.dumps({"what_it_does": bad, "sector": "consulting", "confidence": "high"}), comp)
+        assert out["what_it_does"] is None and out["confidence"] == "low", bad
+
+
+def test_committed_company_profiles_are_concrete():
+    real_cache = json.loads((CP.ROOT / "data" / "company_profiles.json").read_text(encoding="utf-8"))
+    for comp, entry in real_cache.items():
+        phrase = entry.get("what_it_does")
+        assert CP.is_concrete_scene(phrase), f"{comp}: {phrase}"
+        assert P.sanitize(phrase, comp) == phrase, f"{comp}: {phrase}"
+
