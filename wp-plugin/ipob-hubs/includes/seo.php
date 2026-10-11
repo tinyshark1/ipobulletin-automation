@@ -354,3 +354,38 @@ add_filter( 'wp_get_attachment_image_attributes', function ( $attr ) {
 	}
 	return $attr;
 }, 20 );
+
+// ---- Open IPOs Automated Page Content Injection (1.3.2, zero theme edits):
+// The theme's page-open-ipos.php template does not call the_content() and renders an empty notice when no IPO
+// has status=open in its snapshot. Inject the automated post_content synced by research/ipo_calendar_updater.py
+// (Open IPOs + Opening Next + Coming Months Pipeline) directly inside the main feed container.
+add_action( 'template_redirect', function () {
+	if ( is_admin() || ! is_page( 'open-ipos' ) ) {
+		return;
+	}
+	$page_id = get_queried_object_id();
+	$content = $page_id ? trim( (string) get_post_field( 'post_content', $page_id ) ) : '';
+	if ( '' === $content ) {
+		return;
+	}
+	ob_start( function ( $html ) use ( $content ) {
+		$injected = '<div class="entry-content ipob-open-ipos-auto">' . $content . '</div>';
+		$count    = 0;
+		$replaced = preg_replace(
+			'#(<div\s+class=["\']section-head["\']>\s*<h1>Open IPOs</h1>\s*<span\s+class=["\']meta["\']>)(.*?)(</span>\s*</div>)(.*?)(</(?:section|main)>)#is',
+			'$1Live open issues, confirmed upcoming schedule &amp; next-months IPO pipeline$3' . "\n\t\t" . $injected . "\n\t" . '$5',
+			$html,
+			1,
+			$count
+		);
+		if ( $count > 0 && is_string( $replaced ) ) {
+			return $replaced;
+		}
+		return str_replace(
+			'<div class="watch-empty"><p>No IPOs are currently open for subscription.</p></div>',
+			$injected,
+			$html
+		);
+	} );
+}, 1 );
+

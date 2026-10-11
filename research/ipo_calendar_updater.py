@@ -34,10 +34,17 @@ STATE_FILE = DATA_DIR / "ipo_calendar_state.json"
 
 from config import WP_URL
 from publisher.wp_client import get_auth_header
+from research.listed_register import lookup as _lookup_listed_company
 from research.market_data import fetch_live_quote
 from research import live_tracker_data as LT
 
+
+def is_already_listed(name: str) -> bool:
+    return bool(_lookup_listed_company(name))
+
+
 # WordPress Page IDs
+OPEN_IPOS_PAGE_ID = 15
 CALENDAR_PAGE_ID = 1693
 GMP_PAGE_ID = 1694
 SUBSCRIPTION_PAGE_ID = 1695
@@ -107,6 +114,135 @@ def parse_nse_upcoming(payload: Any) -> List[Dict[str, Any]]:
 def _name_key(name: str) -> str:
     k = re.sub(r"[^a-z0-9]", "", (name or "").lower())
     return re.sub(r"(limited|ltd)$", "", k)
+
+
+def _pipeline_stem(name: str) -> str:
+    """Two-token normalized stem to deduplicate short vs full pipeline names (e.g. 'Tonbo Imaging' vs 'Tonbo Imaging India')."""
+    s = re.sub(r"\b(limited|ltd|india|private|pvt|technologies|services|upcoming)\b", " ", (name or "").lower())
+    s = s.replace("bonfigloli", "bonfiglioli")
+    tokens = [t for t in re.findall(r"[a-z0-9]+", s) if len(t) > 1]
+    return " ".join(tokens[:2]) if tokens else _name_key(name)
+
+
+def clean_pipeline_company_name(raw_name: Any) -> Optional[str]:
+    """Sanitize raw pipeline company names and reject status/currency scraper artefacts."""
+    if not raw_name or not isinstance(raw_name, str):
+        return None
+    s = raw_name.strip()
+    if re.search(r"\b(closed|open)\s*$", s, flags=re.I):
+        return None
+    s = re.sub(r"\s+upcoming\s*$", "", s, flags=re.I).strip()
+    s = re.sub(r"\s*\(u\)\s*$", "", s, flags=re.I).strip()
+    if s.startswith("₹") or len(re.findall(r"[A-Za-z]", s)) < 4:
+        return None
+    if is_already_listed(s):
+        return None
+    return s
+
+
+def fetch_api_upcoming_payload() -> Any:
+    """Fetch upcoming & pipeline IPOs from api.ipobulletin.com/api/v1/ipos/upcoming."""
+    return LT._safe(LT.http_get_json, LT._api_base() + LT.UPCOMING_PATH, LT._api_headers())
+
+
+def parse_api_upcoming_and_pipeline(
+    payload: Any,
+    known_issues: Optional[List[Dict[str, Any]]] = None,
+    now: Optional[datetime] = None,
+) -> tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """
+    Split api.ipobulletin.com `/api/v1/ipos/upcoming` into:
+      1. `dated_upcoming`: issues with announced bidding dates (fed into `classify_calendar_issues`)
+      2. `pipeline_upcoming`: undated SEBI DRHP/RHP & exchange-approval issues expected in coming months
+    """
+    now_ist = (now or datetime.now(LT.IST)).astimezone(LT.IST)
+    today = now_ist.date()
+    rows, _ = LT.records(payload)
+
+    dated_upcoming: List[Dict[str, Any]] = []
+    raw_pipeline: List[Dict[str, Any]] = []
+
+    for r in rows:
+        raw_status = str(r.get("status") or "").strip().lower()
+        if raw_status == "closed":
+            continue
+        clean_name = clean_pipeline_company_name(
+            r.get("ipo_name") or r.get("companyName") or r.get("name")
+        )
+        if not clean_name:
+            continue
+
+        open_d = LT.parse_date(r.get("open_date") or r.get("issueStartDate"))
+        close_d = LT.parse_date(r.get("close_date") or r.get("issueEndDate"))
+        if close_d and close_d < today:
+            continue
+
+        board_raw = str(r.get("issue_type") or r.get("board") or r.get("series") or "").strip().lower()
+        series = "SME" if "sme" in board_raw else "EQ"
+        band_low = LT.num(r.get("price_band_low"))
+        band_high = LT.num(r.get("price_band_high"))
+        price_band = None
+        if band_low and band_high:
+            price_band = {"min": band_low, "max": band_high}
+        elif band_high:
+            price_band = {"max": band_high}
+
+        entry = {
+            "companyName": clean_name,
+            "symbol": str(r.get("symbol") or "").strip(),
+            "series": series,
+            "exchange": str(r.get("exchange") or "NSE / BSE").strip(),
+            "priceBand": price_band,
+            "issueSizeCr": LT.num(r.get("issue_size_cr")),
+            "issueStartDate": open_d.isoformat() if open_d else "TBA",
+            "issueEndDate": close_d.isoformat() if close_d else "TBA",
+            "listingDate": r.get("listing_date"),
+            "status": "open" if (open_d and close_d and open_d <= today <= close_d) else "upcoming",
+            "source": "IPO Bulletin API",
+        }
+
+        if open_d or close_d:
+            dated_upcoming.append(entry)
+        else:
+            raw_pipeline.append(entry)
+
+    seen_stems = {
+        _pipeline_stem(i.get("companyName") or i.get("name", ""))
+        for i in list(known_issues or []) + dated_upcoming
+        if (i.get("companyName") or i.get("name"))
+    }
+    seen_keys = {
+        _name_key(i.get("companyName") or i.get("name", ""))
+        for i in list(known_issues or []) + dated_upcoming
+        if (i.get("companyName") or i.get("name"))
+    }
+
+    # Prefer longer, more complete official company names when deduplicating undated pipeline rows
+    raw_pipeline.sort(key=lambda x: len(x["companyName"]), reverse=True)
+    pipeline_upcoming: List[Dict[str, Any]] = []
+    for item in raw_pipeline:
+        k = _name_key(item["companyName"])
+        stem = _pipeline_stem(item["companyName"])
+        if not k or k in seen_keys or stem in seen_stems:
+            continue
+        seen_keys.add(k)
+        seen_stems.add(stem)
+        pipeline_upcoming.append(item)
+
+    pipeline_upcoming.sort(
+        key=lambda x: (0 if x.get("series") != "SME" else 1, x.get("companyName", ""))
+    )
+    return dated_upcoming, pipeline_upcoming
+
+
+def _next_months_window(now_ist: datetime) -> str:
+    """Return dynamic rolling 3-month window label (e.g. 'October – December 2026' or 'November 2026 – January 2027')."""
+    end_month = ((now_ist.month + 1) % 12) + 1
+    end_year = now_ist.year + (1 if now_ist.month + 2 > 12 else 0)
+    end_dt = now_ist.replace(year=end_year, month=end_month, day=1)
+    if end_year == now_ist.year:
+        return f"{now_ist.strftime('%B')} – {end_dt.strftime('%B %Y')}"
+    return f"{now_ist.strftime('%B %Y')} – {end_dt.strftime('%B %Y')}"
 
 
 def merge_upcoming(upcoming: List[Dict], nse: List[Dict], known: List[Dict]) -> List[Dict]:
@@ -278,6 +414,7 @@ def build_calendar_html(
     for item in open_ipos:
         name = item.get("companyName") or item.get("name", "Unnamed")
         sym = item.get("symbol", "")
+        sym_html = f' <span style="font-size: 0.78rem; opacity: 0.7;">({sym})</span>' if sym else ""
         series = "SME" if (item.get("series") == "SME" or item.get("type") == "SME") else "Mainboard"
         band = format_price(item.get("priceBand") or item.get("priceRange"), item.get("issuePrice"))
         open_d = item.get("issueStartDate") or item.get("startDate", "TBA")
@@ -286,7 +423,7 @@ def build_calendar_html(
         
         html += f"""
         <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{name} <span style="font-size: 0.78rem; opacity: 0.7;">({sym})</span></td>
+          <td style="padding: 10px 14px; font-weight: 600;">{name}{sym_html}</td>
           <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(148, 163, 184, 0.15); padding: 2px 7px; border-radius: 4px; font-size: 0.78rem;">{series}</span></td>
           <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{band}</td>
           <td style="padding: 10px 14px; text-align: center;">{open_d}</td>
@@ -330,6 +467,7 @@ def build_calendar_html(
     for item in upcoming_ipos:
         name = item.get("companyName") or item.get("name", "Unnamed")
         sym = item.get("symbol", "")
+        sym_html = f' <span style="font-size: 0.78rem; opacity: 0.7;">({sym})</span>' if sym else ""
         series = "SME" if (item.get("series") == "SME" or item.get("type") == "SME") else "Mainboard"
         band = format_price(item.get("priceBand") or item.get("priceRange"), None)
         open_d = item.get("issueStartDate") or item.get("startDate", "TBA")
@@ -337,7 +475,7 @@ def build_calendar_html(
         
         html += f"""
         <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
-          <td style="padding: 10px 14px; font-weight: 600;">{name} <span style="font-size: 0.78rem; opacity: 0.7;">({sym})</span></td>
+          <td style="padding: 10px 14px; font-weight: 600;">{name}{sym_html}</td>
           <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(148, 163, 184, 0.15); padding: 2px 7px; border-radius: 4px; font-size: 0.78rem;">{series}</span></td>
           <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{band}</td>
           <td style="padding: 10px 14px; text-align: center;">{open_d}</td>
@@ -663,6 +801,244 @@ def build_subscription_html(active: Dict, closed: Dict) -> str:
 </div>""")
     return "\n".join(out)
 
+def build_open_ipos_html(
+    open_ipos: List[Dict[str, Any]],
+    upcoming_ipos: List[Dict[str, Any]],
+    pipeline_ipos: List[Dict[str, Any]],
+    gmp_table: Optional[Dict[str, Any]] = None,
+    now: Optional[datetime] = None,
+) -> str:
+    """
+    Generate automated HTML for /open-ipos/ (WordPress Page 15):
+      1. Currently Open IPOs (active bidding window today), or a clear fallback notice if 0 are open today.
+      2. Opening Soon — Confirmed Upcoming IPOs (announced bidding dates).
+      3. Next-Months IPO Pipeline (SEBI DRHP/RHP & Exchange Approval Queue for the coming months).
+    """
+    now_ist = (now or datetime.now(LT.IST)).astimezone(LT.IST)
+    month_year = now_ist.strftime("%B %Y")
+    short_month = now_ist.strftime("%b %Y")
+    today_label = now_ist.strftime("%d %b %Y")
+    next_months_label = _next_months_window(now_ist)
+    as_of_label = LT.fmt_ist(now_ist)
+
+    gmp_by_key: Dict[str, float] = {}
+    if isinstance(gmp_table, dict):
+        for r in gmp_table.get("rows") or []:
+            k = _name_key(r.get("name") or "")
+            if k and r.get("gmp") is not None:
+                gmp_by_key[k] = float(r["gmp"])
+
+    html = f"""
+<div class="ipob-open-ipos-container" style="max-width: 1120px; margin: 0 auto; line-height: 1.6; color: inherit; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <p class="lead" style="font-size: 1.08rem; opacity: 0.94; margin-bottom: 22px; line-height: 1.7;">
+    Live tracker for <strong>Currently Open Indian IPOs</strong> ({month_year}), confirmed issues <strong>opening next</strong>, and the <strong>upcoming IPO pipeline for {next_months_label}</strong> across NSE and BSE (Mainboard &amp; SME). Automatically updated as bidding windows open and close.
+  </p>
+
+  <!-- Summary KPI Cards -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 30px;">
+    <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 8px; padding: 18px;">
+      <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #10b981; letter-spacing: 0.05em;">Currently Open</div>
+      <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #10b981;">{len(open_ipos)} Issues</div>
+      <div style="font-size: 0.82rem; opacity: 0.85;">Active bidding today ({today_label})</div>
+    </div>
+    <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 8px; padding: 18px;">
+      <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #38bdf8; letter-spacing: 0.05em;">Opening Next</div>
+      <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #38bdf8;">{len(upcoming_ipos)} Issues</div>
+      <div style="font-size: 0.82rem; opacity: 0.85;">Confirmed {short_month} schedule</div>
+    </div>
+    <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 8px; padding: 18px;">
+      <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #f59e0b; letter-spacing: 0.05em;">Coming Months Pipeline</div>
+      <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #f59e0b;">{len(pipeline_ipos)} Issues</div>
+      <div style="font-size: 0.82rem; opacity: 0.85;">Expected in {next_months_label}</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: CURRENTLY OPEN IPOS -->
+  <h2 style="font-size: 1.35rem; margin: 28px 0 14px 0; display: flex; align-items: center; gap: 8px;">
+    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10b981;"></span>
+    1. IPOs Currently Open for Subscription ({today_label})
+  </h2>
+"""
+    if not open_ipos:
+        html += f"""
+  <div style="margin: 14px 0 26px 0; padding: 18px 20px; background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.25); border-left: 4px solid #38bdf8; border-radius: 8px;">
+    <p style="margin: 0 0 6px 0; font-weight: 700; font-size: 1rem;">No IPOs have an active bidding window today ({today_label}).</p>
+    <p style="margin: 0; font-size: 0.92rem; opacity: 0.9;">
+      Bidding windows open on exchange working days at 10:00 AM IST. As soon as an issue reaches its opening date, it moves into this table automatically. Review the <strong>confirmed IPOs opening next</strong> and the <strong>{next_months_label} IPO pipeline</strong> below.
+    </p>
+  </div>
+"""
+    else:
+        html += """
+  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
+    <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
+      <thead>
+        <tr style="background: #0f172a; color: #f8fafc;">
+          <th style="padding: 12px 14px; text-align: left;">Company / Issue</th>
+          <th style="padding: 12px 14px; text-align: center;">Segment</th>
+          <th style="padding: 12px 14px; text-align: right;">Price Band</th>
+          <th style="padding: 12px 14px; text-align: center;">Opens</th>
+          <th style="padding: 12px 14px; text-align: center;">Closes</th>
+          <th style="padding: 12px 14px; text-align: right;">Sub (x)</th>
+          <th style="padding: 12px 14px; text-align: right;">GMP (Unofficial)</th>
+          <th style="padding: 12px 14px; text-align: center;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+"""
+        for item in open_ipos:
+            name = item.get("companyName") or item.get("name", "Unnamed")
+            sym = item.get("symbol", "")
+            sym_html = f' <span style="font-size: 0.78rem; opacity: 0.7;">({_esc(sym)})</span>' if sym else ""
+            series = "SME" if (item.get("series") == "SME" or item.get("type") == "SME") else "Mainboard"
+            band = format_price(item.get("priceBand") or item.get("priceRange"), item.get("issuePrice"))
+            open_d = item.get("issueStartDate") or item.get("startDate", "TBA")
+            close_d = item.get("issueEndDate") or item.get("endDate", "TBA")
+            sub_str = format_sub(item.get("subscription"))
+            gmp_val = gmp_by_key.get(_name_key(name))
+            gmp_str = f"₹{gmp_val:,.0f}" if gmp_val is not None else "—"
+            html += f"""
+        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
+          <td style="padding: 10px 14px; font-weight: 600;">{_esc(name)}{sym_html}</td>
+          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(148, 163, 184, 0.15); padding: 2px 7px; border-radius: 4px; font-size: 0.78rem;">{series}</span></td>
+          <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{_esc(band)}</td>
+          <td style="padding: 10px 14px; text-align: center;">{_esc(open_d)}</td>
+          <td style="padding: 10px 14px; text-align: center;">{_esc(close_d)}</td>
+          <td style="padding: 10px 14px; text-align: right; font-weight: 700; color: #10b981;">{_esc(sub_str)}</td>
+          <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{_esc(gmp_str)}</td>
+          <td style="padding: 10px 14px; text-align: center;"><span style="background: #10b981; color:#fff; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700;">OPEN</span></td>
+        </tr>
+"""
+        html += """
+      </tbody>
+    </table>
+  </div>
+"""
+
+    # SECTION 2: OPENING NEXT (CONFIRMED UPCOMING SCHEDULE)
+    html += f"""
+  <!-- SECTION 2: CONFIRMED UPCOMING IPOS OPENING NEXT -->
+  <h2 style="font-size: 1.35rem; margin: 32px 0 14px 0; display: flex; align-items: center; gap: 8px;">
+    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#38bdf8;"></span>
+    2. Opening Next — Confirmed Upcoming IPOs ({month_year})
+  </h2>
+  <p style="font-size: 0.92rem; opacity: 0.88; margin-bottom: 14px;">
+    Exchange-announced IPOs with confirmed bidding dates and price bands. These issues automatically transition to <strong>Currently Open</strong> at 10:00 AM IST on their opening date.
+  </p>
+  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
+    <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
+      <thead>
+        <tr style="background: #0f172a; color: #f8fafc;">
+          <th style="padding: 12px 14px; text-align: left;">Company / Issue</th>
+          <th style="padding: 12px 14px; text-align: center;">Segment</th>
+          <th style="padding: 12px 14px; text-align: right;">Price Band</th>
+          <th style="padding: 12px 14px; text-align: center;">Open Date</th>
+          <th style="padding: 12px 14px; text-align: center;">Close Date</th>
+          <th style="padding: 12px 14px; text-align: right;">GMP (Unofficial)</th>
+          <th style="padding: 12px 14px; text-align: center;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+"""
+    if not upcoming_ipos:
+        html += """
+        <tr>
+          <td colspan="7" style="padding: 14px; text-align: center; opacity: 0.85;">
+            No dated exchange bidding windows are confirmed right now — see the upcoming pipeline for the coming months below.
+          </td>
+        </tr>
+"""
+    for item in upcoming_ipos:
+        name = item.get("companyName") or item.get("name", "Unnamed")
+        sym = item.get("symbol", "")
+        sym_html = f' <span style="font-size: 0.78rem; opacity: 0.7;">({_esc(sym)})</span>' if sym else ""
+        series = "SME" if (item.get("series") == "SME" or item.get("type") == "SME") else "Mainboard"
+        band = format_price(item.get("priceBand") or item.get("priceRange"), item.get("issuePrice"))
+        open_d = item.get("issueStartDate") or item.get("startDate", "TBA")
+        close_d = item.get("issueEndDate") or item.get("endDate", "TBA")
+        gmp_val = gmp_by_key.get(_name_key(name))
+        gmp_str = f"₹{gmp_val:,.0f}" if gmp_val is not None else "—"
+        html += f"""
+        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
+          <td style="padding: 10px 14px; font-weight: 600;">{_esc(name)}{sym_html}</td>
+          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(148, 163, 184, 0.15); padding: 2px 7px; border-radius: 4px; font-size: 0.78rem;">{series}</span></td>
+          <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{_esc(band)}</td>
+          <td style="padding: 10px 14px; text-align: center; font-weight: 600;">{_esc(open_d)}</td>
+          <td style="padding: 10px 14px; text-align: center;">{_esc(close_d)}</td>
+          <td style="padding: 10px 14px; text-align: right; font-weight: 600;">{_esc(gmp_str)}</td>
+          <td style="padding: 10px 14px; text-align: center;"><span style="background: #38bdf8; color:#0f172a; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700;">OPENING SOON</span></td>
+        </tr>
+"""
+    html += f"""
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 3: NEXT-MONTHS IPO PIPELINE -->
+  <h2 style="font-size: 1.35rem; margin: 32px 0 14px 0; display: flex; align-items: center; gap: 8px;">
+    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#f59e0b;"></span>
+    3. IPOs Expected in Coming Months ({next_months_label} Pipeline)
+  </h2>
+  <p style="font-size: 0.92rem; opacity: 0.88; margin-bottom: 14px;">
+    Mainboard and SME companies in the SEBI DRHP/RHP review or NSE/BSE in-principle approval queue expected to launch bidding windows in <strong>{next_months_label}</strong>. Already-listed companies are automatically excluded.
+  </p>
+  <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
+    <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
+      <thead>
+        <tr style="background: #0f172a; color: #f8fafc;">
+          <th style="padding: 12px 14px; text-align: left;">Company / Prospective Issuer</th>
+          <th style="padding: 12px 14px; text-align: center;">Segment</th>
+          <th style="padding: 12px 14px; text-align: center;">Exchange</th>
+          <th style="padding: 12px 14px; text-align: center;">Expected Window</th>
+          <th style="padding: 12px 14px; text-align: center;">Filing Stage</th>
+        </tr>
+      </thead>
+      <tbody>
+"""
+    if not pipeline_ipos:
+        html += """
+        <tr>
+          <td colspan="5" style="padding: 14px; text-align: center; opacity: 0.85;">
+            Pipeline data is refreshing — check back shortly.
+          </td>
+        </tr>
+"""
+    for item in pipeline_ipos[:28]:
+        name = item.get("companyName") or item.get("name", "Unnamed")
+        series = "SME" if item.get("series") == "SME" else "Mainboard"
+        seg_style = (
+            "background: rgba(56, 189, 248, 0.16); color: #38bdf8;"
+            if series == "Mainboard"
+            else "background: rgba(148, 163, 184, 0.15);"
+        )
+        exch = item.get("exchange") or "NSE / BSE"
+        html += f"""
+        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
+          <td style="padding: 10px 14px; font-weight: 600;">{_esc(name)}</td>
+          <td style="padding: 10px 14px; text-align: center;"><span style="{seg_style} padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 600;">{series}</span></td>
+          <td style="padding: 10px 14px; text-align: center;">{_esc(exch)}</td>
+          <td style="padding: 10px 14px; text-align: center;">{_esc(next_months_label)} (RHP TBA)</td>
+          <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(245, 158, 11, 0.18); color:#f59e0b; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700;">DRHP / APPROVAL QUEUE</span></td>
+        </tr>
+"""
+    html += f"""
+      </tbody>
+    </table>
+  </div>
+
+  <p class="ipob-data-asof" style="margin: 0 0 26px 0; font-size: 0.82rem; opacity: 0.8;">
+    Data as of {_esc(as_of_label)} - Source: NSE India, BSE India &amp; IPO Bulletin API
+  </p>
+
+  <div class="ipo-regulatory-disclaimer" style="margin-top: 28px; padding: 16px 20px; background: rgba(234, 179, 8, 0.08); border-left: 4px solid #eab308; border-radius: 6px; border: 1px solid rgba(234, 179, 8, 0.25); border-left-width: 4px;">
+    <p style="margin: 0 0 6px 0; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #eab308;">SEBI Statutory Disclaimer</p>
+    <p style="margin: 0; font-size: 0.84rem; opacity: 0.88; line-height: 1.6;">Bidding windows, price bands, and pipeline timelines are subject to SEBI observation letters, Registrar of Companies (RoC) Red Herring Prospectus (RHP) filings, and NSE/BSE circulars. Grey Market Premium (GMP) is an unofficial, unregulated indicator and is not investment advice.</p>
+  </div>
+</div>
+"""
+    return html
+
+
 def push_page_update(page_id: int, title: str, content: str) -> bool:
     url = f"{WP_URL}/wp-json/wp/v2/pages/{page_id}"
     payload = json.dumps({"title": title, "content": content}).encode("utf-8")
@@ -680,24 +1056,27 @@ def push_page_update(page_id: int, title: str, content: str) -> bool:
 
 def update_all_utility_trackers():
     print("\n" + "=" * 70)
-    print("  AUTONOMOUS IPO CALENDAR, GMP & SUBSCRIPTION MULTI-SOURCE SYNC")
+    print("  AUTONOMOUS IPO CALENDAR, OPEN IPOS, GMP & SUBSCRIPTION SYNC")
     print("=" * 70)
 
     now_ist = datetime.now(LT.IST)
 
-    # 1. Fetch Exchange Data & Auto-Classify by Date
+    # 1. Fetch Exchange Data, NSE Upcoming & First-Party API Upcoming/Pipeline
     raw_ipos = get_exchange_data()
     print(f"[1/4] Ingested {len(raw_ipos)} issues from primary exchange feed.")
 
-    # Second free source: NSE's own upcoming-issues list (the feed above has BSE blocked and often no upcoming rows).
     nse_upcoming = parse_nse_upcoming(fetch_nse_json())
+    api_dated, pipeline_list = parse_api_upcoming_and_pipeline(
+        fetch_api_upcoming_payload(), known_issues=list(raw_ipos) + list(nse_upcoming), now=now_ist
+    )
+    combined_upcoming_sources = merge_upcoming(nse_upcoming, api_dated, nse_upcoming)
     open_list, upcoming_list, awaiting_listing, already_listed = classify_calendar_issues(
-        raw_ipos, nse_upcoming, now=now_ist
+        raw_ipos, combined_upcoming_sources, now=now_ist
     )
     print(
         f"      classified for {now_ist.strftime('%Y-%m-%d')}: "
-        f"open={len(open_list)}, upcoming={len(upcoming_list)} ({len(nse_upcoming)} NSE), "
-        f"awaiting_listing={len(awaiting_listing)}, listed={len(already_listed)}"
+        f"open={len(open_list)}, upcoming={len(upcoming_list)} (NSE={len(nse_upcoming)}, API={len(api_dated)}), "
+        f"pipeline={len(pipeline_list)}, awaiting_listing={len(awaiting_listing)}, listed={len(already_listed)}"
     )
 
     # 2. Fetch Live Stock Quotes for Benchmark Listed IPOs
@@ -716,10 +1095,13 @@ def update_all_utility_trackers():
     print(f"  GMP rows: {len(live['gmp']['rows'])}, open: {len(live['active']['rows'])}, "
           f"recently closed: {len(live['closed']['rows'])}")
 
-    # 5. Build and Deploy Pages
+    # 4. Build and Deploy Pages
     print("[3/4] Generating responsive HTML and structured data...")
     calendar_html = build_calendar_html(
         open_list, upcoming_list, awaiting_listing, already_listed, benchmark_quotes, now=now_ist
+    )
+    open_ipos_html = build_open_ipos_html(
+        open_list, upcoming_list, pipeline_list, gmp_table=live["gmp"], now=now_ist
     )
     gmp_html = build_gmp_html(live["gmp"])
     sub_html = build_subscription_html(live["active"], live["closed"])
@@ -727,6 +1109,7 @@ def update_all_utility_trackers():
     print("[4/4] Pushing live updates to WordPress...")
     cal_title = f"IPO Calendar {now_ist.year}: Live, Upcoming & Listed IPO Timeline"
     c_ok = push_page_update(CALENDAR_PAGE_ID, cal_title, calendar_html)
+    o_ok = push_page_update(OPEN_IPOS_PAGE_ID, "Open IPOs", open_ipos_html)
     g_ok = push_page_update(GMP_PAGE_ID, "IPO GMP Tracker: Live Grey Market Premium (Unofficial)", gmp_html)
     s_ok = push_page_update(SUBSCRIPTION_PAGE_ID, "IPO Subscription Tracker: Live QIB, NII & Retail Demand", sub_html)
 
@@ -735,11 +1118,12 @@ def update_all_utility_trackers():
         "last_updated": now_ist.isoformat(),
         "open_count": len(open_list),
         "upcoming_count": len(upcoming_list),
+        "pipeline_count": len(pipeline_list),
         "awaiting_listing_count": len(awaiting_listing),
         "benchmark_quotes": {k: v.get("ltp") for k, v in benchmark_quotes.items()},
         "gmp_rows": len(live["gmp"]["rows"]),
         "subscription_rows": len(live["active"]["rows"]) + len(live["closed"]["rows"]),
-        "success": c_ok and g_ok and s_ok
+        "success": c_ok and o_ok and g_ok and s_ok
     }
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, indent=2)

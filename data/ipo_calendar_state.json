@@ -1,8 +1,9 @@
 {
-  "last_updated": "2026-10-11T08:50:04.750351",
+  "last_updated": "2026-10-11T17:15:49.894694+05:30",
   "open_count": 0,
   "upcoming_count": 3,
-  "awaiting_listing_count": 2,
+  "pipeline_count": 32,
+  "awaiting_listing_count": 1,
   "benchmark_quotes": {
     "BAJAJHFL.NS": 81.51,
     "PREMIERENE.NS": 895.35,
