@@ -2618,24 +2618,43 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "IPO DATA API \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-11T04:51:21",
+   "slug": "neogrowth-85-cr-capital-boost-what-msme-lending-means-for-future-growth",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "bccdc99e9ecd4723",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:pharma",
+   "setting": "in Hyderabad",
+   "shot": "eye-level candid shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "small business owners reviewing loan documents with a financial advisor in a modern office, a tablet displaying financial data on a desk",
+   "hint_source": "profile",
+   "hint_sector": "pharma",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "NEOGROWTH \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 8.332
+  "2026-10": 8.399
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 144
+  "2026-10": 145
  },
- "provider_seq": 149,
+ "provider_seq": 150,
  "spend": {
-  "2026-10": 0.0238
+  "2026-10": 0.0248
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 31,
-   "profile": 19
+   "vision": 32,
+   "profile": 20
   }
  }
 }

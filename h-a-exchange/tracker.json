@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5209,
+      "title": "NeoGrowth: ₹85 Cr Capital Boost: What MSME Lending Means for Future Growth",
+      "link": "https://ipobulletin.com/market-analysis/neogrowth-%e2%82%b985-cr-capital-boost-what-msme-lending-means-for-future-growth/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-11 04:51:32 AM IST"
+    },
+    {
       "id": 5206,
       "title": "IPO Data API: What Automated Trends Mean for Investment Strategy",
       "link": "https://ipobulletin.com/ipo-guides/ipo-data-api-what-automated-trends-mean-for-investment-strategy/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/euro-why-french-debt-oil-prices-drive-fifth-weekly-drop/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-10 05:58:46 AM IST"
-    },
-    {
-      "id": 5150,
-      "title": "US Markets: Bank Earnings & CPI Data to Shape S&P 500 Trajectory",
-      "link": "https://ipobulletin.com/market-analysis/us-markets-bank-earnings-cpi-data-to-shape-sp-500-trajectory/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-10 05:03:23 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-11 03:52:20 AM IST",
+  "last_updated_at": "2026-10-11 04:51:32 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 03:52:20 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 04:51:32 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-11T10:21:32+05:30",
+      "outcome": "published",
+      "reason": "#5209",
+      "run_id": "38112806644",
+      "run_number": "1242",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 104,
+        "posts": [
+          5209
+        ]
+      }
+    },
     {
       "at": "2026-10-11T09:50:19+05:30",
       "outcome": "not_due",
@@ -903,25 +922,6 @@
       "run_number": "1183",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-10T07:20:19+05:30",
-      "outcome": "published",
-      "reason": "#5129",
-      "run_id": "38014609055",
-      "run_number": "1182",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 109,
-        "posts": [
-          5129
-        ]
-      }
     }
   ]
 }
