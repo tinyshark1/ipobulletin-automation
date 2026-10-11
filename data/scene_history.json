@@ -2561,23 +2561,61 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SUNIL BHARTI MITTAL \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-11T06:58:06",
+   "slug": "reliance-jio-platforms-ipo-valuation-signals-grey-market-pre-v2",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "8e0f0f1786161616",
+   "story": "gmp",
+   "sector": null,
+   "scene_id": "product:telecom",
+   "setting": "in Pune",
+   "shot": "eye-level candid shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a telecom network operations room with glowing fibre-optic server racks and tower antennas outside",
+   "hint_source": "profile",
+   "hint_sector": "telecom",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "RELIANCE JIO PLATFORMS \u00b7 GMP"
+  },
+  {
+   "date": "2026-10-11T06:58:51",
+   "slug": "black-opal-consultants-ipo-subscribed-6871x-allotment-status-v2",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "170796968f0f1717",
+   "story": "allotment",
+   "sector": null,
+   "scene_id": "product:it_services",
+   "setting": "in Surat",
+   "shot": "medium shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "management consultants around a conference table reviewing business charts on laptops in a modern office",
+   "hint_source": "profile",
+   "hint_sector": "it_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BLACK OPAL CONSULTANTS \u00b7 IPO ALLOTMENT"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 8.187
+  "2026-10": 8.265
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 141
+  "2026-10": 143
  },
- "provider_seq": 146,
+ "provider_seq": 148,
  "spend": {
-  "2026-10": 0.0226
+  "2026-10": 0.0234
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 28,
+   "vision": 30,
    "profile": 19
   }
  }

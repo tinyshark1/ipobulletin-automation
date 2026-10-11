@@ -257,6 +257,9 @@ SECTOR_ALIASES = {
     "crypto": "crypto_prediction", "prediction_markets": "crypto_prediction", "gaming": "gaming",
     "ev_batteries": "battery", "batteries": "battery", "drones": "drones", "shipping": "ports_shipping",
     "it": "it_software", "it_services": "it_services", "software": "it_software", "jewellery": "jewellery",
+    "telecommunications": "telecom", "telecom": "telecom", "consulting": "it_services",
+    "business_services": "it_services", "information_technology": "it_services",
+    "engineering": "infrastructure", "construction": "infrastructure",
 }
 
 SECTOR_KEYWORDS: Dict[str, List[str]] = {

@@ -2,26 +2,14 @@
  "acme india industries": {
   "confidence": "medium",
   "sector": "manufacturing",
-  "updated": "2026-10-09",
-  "what_it_does": "a factory or industrial complex producing various goods for a large domestic market"
- },
- "africa s largest": {
-  "confidence": "high",
-  "sector": "financial_services",
   "updated": "2026-10-10",
-  "what_it_does": "a large company offering its shares to the public for the first time"
- },
- "anand rathi wealth": {
-  "confidence": "high",
-  "sector": "financial_services",
-  "updated": "2026-10-10",
-  "what_it_does": "manages financial assets and investments for individuals and institutions"
+  "what_it_does": "workers tending automated production machinery on a bright factory floor with stacked crates"
  },
  "black opal consultants": {
-  "confidence": "medium",
+  "confidence": "high",
   "sector": "consulting",
-  "updated": "2026-10-09",
-  "what_it_does": "provides expert advice and solutions to businesses and organizations"
+  "updated": "2026-10-10",
+  "what_it_does": "management consultants around a conference table reviewing business charts on laptops in a modern office"
  },
  "eventions": {
   "confidence": "high",
@@ -33,37 +21,31 @@
   "confidence": "high",
   "sector": "business_services",
   "updated": "2026-10-10",
-  "what_it_does": "a generic, realistic visual of people providing outsourced business services to other companies"
+  "what_it_does": "customer support agents wearing headsets at rows of computer desks in a modern contact centre"
  },
  "hd fire protect": {
   "confidence": "high",
   "sector": "fire_safety",
   "updated": "2026-10-10",
-  "what_it_does": "a generic, realistic visual of industrial -safety equipment and systems"
- },
- "indian": {
-  "confidence": "high",
-  "sector": "financial_services",
-  "updated": "2026-10-09",
-  "what_it_does": "facilitates the buying and selling of newly issued company shares to the public"
+  "what_it_does": "engineers inspecting red industrial fire sprinkler valves and suppression pipes in a testing workshop"
  },
  "jio platforms": {
   "confidence": "high",
   "sector": "telecommunications",
-  "updated": "2026-10-09",
-  "what_it_does": "provides digital services and telecommunications to consumers and businesses"
+  "updated": "2026-10-10",
+  "what_it_does": "a telecom network operations room with glowing fibre-optic server racks and tower antennas outside"
  },
  "madhavaa crafts": {
   "confidence": "medium",
   "sector": "crafts_manufacturing",
-  "updated": "2026-10-09",
-  "what_it_does": "a variety of handcrafted items, possibly decorative or utilitarian, made with traditional techniques"
+  "updated": "2026-10-10",
+  "what_it_does": "artisans shaping handcrafted wooden and brass decorative items at a traditional workshop bench"
  },
  "pci infraprojects": {
   "confidence": "medium",
   "sector": "infrastructure",
-  "updated": "2026-10-09",
-  "what_it_does": "large-scale construction projects like roads, bridges, and buildings"
+  "updated": "2026-10-10",
+  "what_it_does": "civil engineers in hard hats inspecting a highway flyover under construction with cranes"
  },
  "ravita engineering services": {
   "confidence": "high",
@@ -75,25 +57,13 @@
   "confidence": "high",
   "sector": "telecommunications",
   "updated": "2026-10-10",
-  "what_it_does": "digital communication services and various internet-based applications"
+  "what_it_does": "a telecom network operations room with glowing fibre-optic server racks and tower antennas outside"
  },
  "robinhood": {
   "confidence": "high",
   "sector": "fintech",
-  "updated": "2026-10-09",
-  "what_it_does": "a digital platform for buying and selling financial assets"
- },
- "small": {
-  "confidence": "high",
-  "sector": "financial_services",
-  "updated": "2026-10-09",
-  "what_it_does": "a financial institution that provides services for buying and selling shares of companies"
- },
- "suzlon energy": {
-  "confidence": "high",
-  "sector": "renewable_energy",
   "updated": "2026-10-10",
-  "what_it_does": "a large wind turbine generating electricity from wind power"
+  "what_it_does": "a trader holding a smartphone showing a clean stock trading chart with green and red candles"
  },
  "tcs q2 profit hits": {
   "confidence": "high",

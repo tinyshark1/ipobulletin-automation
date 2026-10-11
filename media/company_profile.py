@@ -33,15 +33,49 @@ EMPTY = {"what_it_does": None, "sector": None, "story_type": None, "sentiment": 
          "source": "none"}
 
 PROMPT = (
-    "Read this news article and describe the company for a news photo editor. Reply with JSON only:\n"
-    '{{"what_it_does": "8-18 lowercase words: a generic, realistic visual of the product or service the company '
-    'makes or provides, with no company, brand, product-model, person or place names and no numbers", '
-    '"sector": "one or two lowercase words, e.g. space aerospace, semiconductors, quick commerce, jewellery", '
+    "Read this news article and describe a concrete, camera-ready physical scene for a news photo editor showing what the company makes or does. Reply with JSON only:\n"
+    '{{"what_it_does": "8-18 lowercase words naming visible physical objects, equipment, workplaces or people in action '
+    '(e.g. a telecom operations room with fibre-optic server racks and tower antennas outside, management consultants around a conference table reviewing charts on laptops, technicians inspecting red fire sprinkler valves in a workshop) — '
+    'never start with \'a visual of\' or \'provides\', never write abstract service descriptions, and include no company, brand, product-model, person or place names and no numbers", '
+    '"sector": "one or two lowercase words, e.g. space aerospace, semiconductors, quick commerce, jewellery, telecom, consulting", '
     '"story_type": "ipo | listing | results | gmp | merger | share move | regulation | other", '
     '"sentiment": "positive | negative | neutral", '
     '"confidence": "high if the article clearly says what the company does, medium if it is implied, low if unclear"}}'
     "\n\nCompany: {company}\nHeadline: {headline}\nDossier: {dossier}\nArticle: {body}"
 )
+
+_ECHO_PREFIX_RE = re.compile(
+    r"^(?:a\s+|an\s+)?(?:(?:generic|realistic|concrete|photorealistic|camera[- ]ready)[,\s]+)*"
+    r"(?:visual|scene|image|photo(?:graph)?|picture|shot|view)\s+(?:of|showing)\s+",
+    re.I,
+)
+
+_ABSTRACT_SCENE_RE = re.compile(
+    r"^(?:(?:provides?|facilitates?|offers?|delivers?|enables?|helps?|manages?|operates?|speciali[sz]es\s+in|engaged\s+in)\b|"
+    r"digital\s+(?:communication\s+)?services\b|various\s+internet[- ]based\s+applications\b|"
+    r"a\s+digital\s+platform\s+for\s+buying\b|a\s+financial\s+institution\s+that\b|"
+    r"people\s+providing\s+outsourced\s+business\s+services\b|expert\s+advice\s+and\s+solutions\b)",
+    re.I,
+)
+
+
+def _strip_prompt_echo(raw_phrase: str) -> str:
+    text = (raw_phrase or "").strip().strip("\"'`").strip()
+    return _ECHO_PREFIX_RE.sub("", text).strip()
+
+
+def is_concrete_scene(phrase: Optional[str]) -> bool:
+    """True only when phrase is a concrete visual scene, not an abstract verb/service clause or broken token fragment."""
+    if not phrase or not phrase.strip():
+        return False
+    low = phrase.strip().lower()
+    if re.search(r"(?:^|\s)-\w+", low):
+        return False
+    if _ECHO_PREFIX_RE.search(low):
+        return False
+    if _ABSTRACT_SCENE_RE.search(low):
+        return False
+    return True
 
 
 def key(company: str) -> str:
@@ -76,7 +110,10 @@ def parse(text: Optional[str], company: str) -> Dict:
         raw = json.loads(m.group(0)) if m else {}
     except ValueError:
         raw = {}
-    phrase = sanitize(str(raw.get("what_it_does") or ""), company)
+    cleaned = _strip_prompt_echo(str(raw.get("what_it_does") or ""))
+    phrase = sanitize(cleaned, company)
+    if not is_concrete_scene(phrase):
+        phrase = None
     conf = str(raw.get("confidence") or "low").lower()
     sector = re.sub(r"[^a-z]+", "_", str(raw.get("sector") or "").lower()).strip("_")[:40] or None
     return {"what_it_does": phrase, "sector": sector, "story_type": str(raw.get("story_type") or "") or None,
@@ -93,7 +130,8 @@ def profile(company: str, headline: str = "", article_text: str = "", dossier: O
     if not k:
         return dict(EMPTY)
     cache = _load(path)
-    if k in cache and cache[k].get("what_it_does") and cache[k].get("confidence") in TRUSTED:
+    if (k in cache and is_concrete_scene(cache[k].get("what_it_does"))
+            and cache[k].get("confidence") in TRUSTED):
         return {**EMPTY, **cache[k], "source": "cache"}
     if os.getenv("COMPANY_PROFILE_LLM", "on").lower() in ("off", "0", "false", "no"):
         return dict(EMPTY)
