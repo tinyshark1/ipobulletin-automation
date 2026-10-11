@@ -156,16 +156,71 @@ def format_price(band: Any, price: Any) -> str:
         return f"₹{band}"
     return "TBA"
 
+def classify_calendar_issues(
+    raw_ipos: List[Dict[str, Any]],
+    nse_upcoming: List[Dict[str, Any]],
+    now: Optional[datetime] = None,
+) -> tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Automatically classify and transition IPOs across Open, Upcoming, Awaiting Listing, and Listed as dates advance."""
+    now_ist = (now or datetime.now(LT.IST)).astimezone(LT.IST)
+    today = now_ist.date()
+
+    merged_all = merge_upcoming(raw_ipos, nse_upcoming, raw_ipos)
+    open_list: List[Dict[str, Any]] = []
+    upcoming_list: List[Dict[str, Any]] = []
+    awaiting_listing: List[Dict[str, Any]] = []
+    already_listed: List[Dict[str, Any]] = []
+
+    for item in merged_all:
+        start_d = LT.parse_date(item.get("issueStartDate") or item.get("startDate") or item.get("open_date"))
+        end_d = LT.parse_date(item.get("issueEndDate") or item.get("endDate") or item.get("close_date"))
+        list_d = LT.parse_date(item.get("listingDate") or item.get("listing_date"))
+        raw_status = str(item.get("status") or "").strip().lower()
+
+        if list_d and list_d <= today:
+            already_listed.append(item)
+        elif start_d and end_d and start_d <= today <= end_d:
+            open_list.append(item)
+        elif start_d and start_d > today:
+            upcoming_list.append(item)
+        elif (list_d and list_d > today) or (end_d and 0 < (today - end_d).days <= 7 and not list_d):
+            awaiting_listing.append(item)
+        elif raw_status == "open" and not (end_d and end_d < today):
+            open_list.append(item)
+        elif raw_status == "upcoming" and not (end_d and end_d < today):
+            upcoming_list.append(item)
+        elif raw_status == "listed" or (raw_status == "closed" and item.get("listingDate")):
+            already_listed.append(item)
+
+    open_list.sort(key=lambda x: LT.parse_date(x.get("issueEndDate") or x.get("endDate")) or today)
+    upcoming_list.sort(key=lambda x: LT.parse_date(x.get("issueStartDate") or x.get("startDate")) or today.replace(year=today.year + 1))
+    awaiting_listing.sort(key=lambda x: LT.parse_date(x.get("issueEndDate") or x.get("endDate")) or today, reverse=True)
+    already_listed.sort(key=lambda x: LT.parse_date(x.get("listingDate") or x.get("listing_date")) or today, reverse=True)
+
+    return open_list, upcoming_list, awaiting_listing[:8], already_listed[:20]
+
+
 # ==============================================================================
 # 1. GENERATE CALENDAR HTML (/ipo-calendar/)
 # ==============================================================================
-def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed_ipos: List[Dict], listed_ipos: List[Dict], benchmark_quotes: Dict[str, Any]) -> str:
-    now_str = datetime.now().strftime("%B %d, %Y")
-    
+def build_calendar_html(
+    open_ipos: List[Dict],
+    upcoming_ipos: List[Dict],
+    closed_ipos: List[Dict],
+    listed_ipos: List[Dict],
+    benchmark_quotes: Dict[str, Any],
+    now: Optional[datetime] = None,
+) -> str:
+    now_ist = (now or datetime.now(LT.IST)).astimezone(LT.IST)
+    month_year = now_ist.strftime("%B %Y")
+    short_month = now_ist.strftime("%b %Y")
+    today_label = now_ist.strftime("%d %b %Y")
+    as_of_label = LT.fmt_ist(now_ist)
+
     html = f"""
 <div class="ipob-calendar-container" style="max-width: 1120px; margin: 0 auto; line-height: 1.6; color: inherit; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <p class="lead" style="font-size: 1.12rem; opacity: 0.94; margin-bottom: 24px; line-height: 1.7;">
-    Comprehensive, exchange-verified Indian Initial Public Offerings (Mainboard &amp; SME) timeline. Audited against official primary market disclosures from <strong>BSE India, NSE India, and SEBI filings</strong>.
+    Comprehensive, exchange-verified Indian Initial Public Offerings (Mainboard &amp; SME) timeline for <strong>{month_year}</strong>. Automatically synced and audited against official primary market disclosures from <strong>BSE India, NSE India, and SEBI filings</strong>.
   </p>
 
   <!-- Summary KPI Cards -->
@@ -173,29 +228,29 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
     <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 8px; padding: 18px;">
       <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #10b981; letter-spacing: 0.05em;">Currently Open</div>
       <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #10b981;">{len(open_ipos)} Issues</div>
-      <div style="font-size: 0.82rem; opacity: 0.85;">Bidding active today</div>
+      <div style="font-size: 0.82rem; opacity: 0.85;">Bidding active ({today_label})</div>
     </div>
     <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 8px; padding: 18px;">
       <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #38bdf8; letter-spacing: 0.05em;">Upcoming Window</div>
       <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #38bdf8;">{len(upcoming_ipos)} Issues</div>
-      <div style="font-size: 0.82rem; opacity: 0.85;">Opening late Sep 2026</div>
+      <div style="font-size: 0.82rem; opacity: 0.85;">Scheduled for {short_month}</div>
     </div>
     <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 8px; padding: 18px;">
       <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #f59e0b; letter-spacing: 0.05em;">Awaiting Listing</div>
       <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #f59e0b;">{len(closed_ipos)} Issues</div>
-      <div style="font-size: 0.82rem; opacity: 0.85;">Allotment &amp; debut stage</div>
+      <div style="font-size: 0.82rem; opacity: 0.85;">Allotment &amp; T+3 debut stage</div>
     </div>
     <div style="background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.28); border-radius: 8px; padding: 18px;">
-      <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #a855f7; letter-spacing: 0.05em;">Verification Standard</div>
-      <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #a855f7;">10 Sources</div>
-      <div style="font-size: 0.82rem; opacity: 0.85;">Exchange + RHP Consensus</div>
+      <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #a855f7; letter-spacing: 0.05em;">Recent Listings</div>
+      <div style="font-size: 1.8rem; font-weight: 800; margin: 4px 0; color: #a855f7;">{len(listed_ipos[:15])} Issues</div>
+      <div style="font-size: 0.82rem; opacity: 0.85;">Exchange debuts ({short_month})</div>
     </div>
   </div>
 
   <!-- SECTION 1: OPEN IPOS -->
   <h2 style="font-size: 1.35rem; margin: 32px 0 14px 0; display: flex; align-items: center; gap: 8px;">
     <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10b981;"></span>
-    1. Currently Open for Subscription (September 2026)
+    1. Currently Open for Subscription ({month_year})
   </h2>
   <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
     <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
@@ -211,6 +266,14 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
         </tr>
       </thead>
       <tbody>
+"""
+    if not open_ipos:
+        html += f"""
+        <tr>
+          <td colspan="7" style="padding: 14px; text-align: center; opacity: 0.85;">
+            No IPOs have an active bidding window today ({today_label}). Issues automatically move here on their opening date — see Upcoming Issues below.
+          </td>
+        </tr>
 """
     for item in open_ipos:
         name = item.get("companyName") or item.get("name", "Unnamed")
@@ -232,7 +295,7 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
           <td style="padding: 10px 14px; text-align: center;"><span style="background: #10b981; color:#fff; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700;">OPEN</span></td>
         </tr>
 """
-    html += """
+    html += f"""
       </tbody>
     </table>
   </div>
@@ -240,7 +303,7 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
   <!-- SECTION 2: UPCOMING IPOS -->
   <h2 style="font-size: 1.35rem; margin: 32px 0 14px 0; display: flex; align-items: center; gap: 8px;">
     <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#38bdf8;"></span>
-    2. Upcoming Issues
+    2. Upcoming Issues ({month_year} Schedule)
   </h2>
   <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
     <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
@@ -255,6 +318,14 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
         </tr>
       </thead>
       <tbody>
+"""
+    if not upcoming_ipos:
+        html += """
+        <tr>
+          <td colspan="6" style="padding: 14px; text-align: center; opacity: 0.85;">
+            No new exchange-confirmed upcoming IPO windows are scheduled right now. New issues appear automatically upon NSE/BSE RHP filing.
+          </td>
+        </tr>
 """
     for item in upcoming_ipos:
         name = item.get("companyName") or item.get("name", "Unnamed")
@@ -274,7 +345,7 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
           <td style="padding: 10px 14px; text-align: center;"><span style="background: #38bdf8; color:#0f172a; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700;">UPCOMING</span></td>
         </tr>
 """
-    html += """
+    html += f"""
       </tbody>
     </table>
   </div>
@@ -282,10 +353,10 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
   <!-- SECTION 3: RECENTLY CLOSED / AWAITING LISTING -->
   <h2 style="font-size: 1.35rem; margin: 32px 0 14px 0; display: flex; align-items: center; gap: 8px;">
     <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#f59e0b;"></span>
-    3. Bidding Completed — Awaiting Allotment &amp; Listing (September 2026)
+    3. Bidding Completed — Awaiting Allotment &amp; Listing ({month_year})
   </h2>
   <p style="font-size: 0.92rem; opacity: 0.88; margin-bottom: 14px;">
-    These issues have officially concluded public bidding and are currently in the basis of allotment finalization or exchange listing queue.
+    These issues have recently concluded public bidding and are in the SEBI T+3 basis of allotment finalization or exchange listing queue.
   </p>
   <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
     <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
@@ -301,6 +372,14 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
       </thead>
       <tbody>
 """
+    if not closed_ipos:
+        html += """
+        <tr>
+          <td colspan="6" style="padding: 14px; text-align: center; opacity: 0.85;">
+            No recently closed IPOs are currently awaiting exchange listing.
+          </td>
+        </tr>
+"""
     for item in closed_ipos:
         name = item.get("companyName", "Unnamed")
         sym = item.get("symbol", "")
@@ -308,7 +387,7 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
         open_d = item.get("issueStartDate", "TBA")
         close_d = item.get("issueEndDate", "TBA")
         sub_str = format_sub(item.get("subscription"))
-        lst_d = item.get("listingDate") or "Sep 23-25, 2026"
+        lst_d = item.get("listingDate") or "T+3 Window (Per Exchange Circular)"
         
         html += f"""
         <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.15);">
@@ -320,7 +399,7 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
           <td style="padding: 10px 14px; text-align: center;"><span style="background: rgba(245, 158, 11, 0.2); color:#f59e0b; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700;">AWAITING LISTING</span></td>
         </tr>
 """
-    html += """
+    html += f"""
       </tbody>
     </table>
   </div>
@@ -328,7 +407,7 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
   <!-- SECTION 4: RECENTLY LISTED ISSUES -->
   <h2 style="font-size: 1.35rem; margin: 32px 0 14px 0; display: flex; align-items: center; gap: 8px;">
     <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#a855f7;"></span>
-    4. Recently Listed Issues (September 2026 Debuts)
+    4. Recently Listed Issues (Latest Exchange Debuts — {month_year})
   </h2>
   <div class="table-responsive-wrapper" style="width:100%; max-width:100%; overflow-x:auto; margin: 16px 0 28px 0; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22);">
     <table style="width:100%; border-collapse: collapse; min-width: 720px; font-size: 0.92rem;">
@@ -346,7 +425,7 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
     for item in listed_ipos[:15]:
         name = item.get("companyName", "Unnamed")
         sym = item.get("symbol", "")
-        lst_d = item.get("listingDate", "Sep 2026")
+        lst_d = item.get("listingDate") or item.get("issueEndDate") or "Listed"
         iprice = format_price(None, item.get("issuePrice"))
         sub_str = format_sub(item.get("subscription"))
         
@@ -422,18 +501,22 @@ def build_calendar_html(open_ipos: List[Dict], upcoming_ipos: List[Dict], closed
           <td style="padding: 10px 14px; text-align: center;"><span style="color: #10b981; font-weight: 600; font-size: 0.8rem;">{feed_label}</span></td>
         </tr>
 """
-    html += """
+    html += f"""
       </tbody>
     </table>
   </div>
 
-  <!-- SECTION 6: PIPELINE STATUS -->
+  <p class="ipob-data-asof" style="margin: 0 0 26px 0; font-size: 0.82rem; opacity: 0.8;">
+    Data as of {_esc(as_of_label)} - Source: NSE India &amp; BSE India primary market feeds
+  </p>
+
+  <!-- SECTION 6: SEBI T+3 TIMELINE & LIVE HUB LINKS -->
   <div style="margin-top: 32px; padding: 18px 22px; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 8px;">
-    <h4 style="margin: 0 0 8px 0; color: #38bdf8; font-size: 1.05rem;">Fact-Checked Clarification on High-Profile Pipeline Issues</h4>
+    <h4 style="margin: 0 0 8px 0; color: #38bdf8; font-size: 1.05rem;">How the Automated SEBI T+3 IPO Calendar Works</h4>
     <ul style="margin: 0; padding-left: 20px; font-size: 0.9rem; line-height: 1.7; opacity: 0.92;">
-      <li><strong>Tata Capital</strong>: The issue is currently in DRHP preparation and regulatory compliance stage. No bidding window has been scheduled yet.</li>
-      <li><strong>Ather Energy</strong>: Filed updated draft papers with SEBI. Exact bidding dates will be published as soon as the Red Herring Prospectus (RHP) is finalized.</li>
-      <li><strong>NTPC Green Energy</strong>: Awaiting final SEBI clearance for its planned issue; tentative schedules will be published upon exchange circular notification.</li>
+      <li><strong>Bidding Window (Day 1 to T)</strong>: Issues appear under <a href="https://ipobulletin.com/open-ipos/">Open IPOs</a> from 10:00 AM IST on opening day until 5:00 PM IST on closing day.</li>
+      <li><strong>Basis of Allotment &amp; Refunds (T+1 to T+2)</strong>: Closed issues move automatically to the Awaiting Listing queue while registrars finalize allotment (<a href="https://ipobulletin.com/check-allotment/">Check IPO Allotment Status</a>).</li>
+      <li><strong>Exchange Debut (T+3 at 10:00 AM IST)</strong>: On listing day, issues transition automatically to <a href="https://ipobulletin.com/listed-ipos/">Recently Listed Issues</a>. Track unofficial grey-market signals on the <a href="https://ipobulletin.com/gmp-updates/">Live GMP Tracker</a>.</li>
     </ul>
   </div>
 
@@ -600,21 +683,22 @@ def update_all_utility_trackers():
     print("  AUTONOMOUS IPO CALENDAR, GMP & SUBSCRIPTION MULTI-SOURCE SYNC")
     print("=" * 70)
 
-    # 1. Fetch Exchange Data
+    now_ist = datetime.now(LT.IST)
+
+    # 1. Fetch Exchange Data & Auto-Classify by Date
     raw_ipos = get_exchange_data()
     print(f"[1/4] Ingested {len(raw_ipos)} issues from primary exchange feed.")
 
-    open_list = [i for i in raw_ipos if i.get("status") == "open"]
-    upcoming_list = [i for i in raw_ipos if i.get("status") == "upcoming"]
     # Second free source: NSE's own upcoming-issues list (the feed above has BSE blocked and often no upcoming rows).
     nse_upcoming = parse_nse_upcoming(fetch_nse_json())
-    upcoming_list = merge_upcoming(upcoming_list, nse_upcoming, raw_ipos)
-    print(f"      upcoming: {len(upcoming_list)} ({len(nse_upcoming)} listed by NSE upcoming issues)")
-    closed_list = [i for i in raw_ipos if i.get("status") == "closed"]
-
-    # Filter closed into awaiting listing vs listed
-    awaiting_listing = [i for i in closed_list if not i.get("listingDate")][:8]
-    already_listed = [i for i in closed_list if i.get("listingDate")][:20]
+    open_list, upcoming_list, awaiting_listing, already_listed = classify_calendar_issues(
+        raw_ipos, nse_upcoming, now=now_ist
+    )
+    print(
+        f"      classified for {now_ist.strftime('%Y-%m-%d')}: "
+        f"open={len(open_list)}, upcoming={len(upcoming_list)} ({len(nse_upcoming)} NSE), "
+        f"awaiting_listing={len(awaiting_listing)}, listed={len(already_listed)}"
+    )
 
     # 2. Fetch Live Stock Quotes for Benchmark Listed IPOs
     print("[2/4] Fetching real-time exchange quotes for listed benchmark IPOs...")
@@ -634,18 +718,21 @@ def update_all_utility_trackers():
 
     # 5. Build and Deploy Pages
     print("[3/4] Generating responsive HTML and structured data...")
-    calendar_html = build_calendar_html(open_list, upcoming_list, awaiting_listing, already_listed, benchmark_quotes)
+    calendar_html = build_calendar_html(
+        open_list, upcoming_list, awaiting_listing, already_listed, benchmark_quotes, now=now_ist
+    )
     gmp_html = build_gmp_html(live["gmp"])
     sub_html = build_subscription_html(live["active"], live["closed"])
 
     print("[4/4] Pushing live updates to WordPress...")
-    c_ok = push_page_update(CALENDAR_PAGE_ID, "IPO Calendar 2026: Live, Upcoming & Listed IPO Timeline", calendar_html)
+    cal_title = f"IPO Calendar {now_ist.year}: Live, Upcoming & Listed IPO Timeline"
+    c_ok = push_page_update(CALENDAR_PAGE_ID, cal_title, calendar_html)
     g_ok = push_page_update(GMP_PAGE_ID, "IPO GMP Tracker: Live Grey Market Premium (Unofficial)", gmp_html)
     s_ok = push_page_update(SUBSCRIPTION_PAGE_ID, "IPO Subscription Tracker: Live QIB, NII & Retail Demand", sub_html)
 
     # Save state
     state = {
-        "last_updated": datetime.now().isoformat(),
+        "last_updated": now_ist.isoformat(),
         "open_count": len(open_list),
         "upcoming_count": len(upcoming_list),
         "awaiting_listing_count": len(awaiting_listing),
