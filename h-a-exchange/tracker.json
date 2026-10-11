@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5201,
+      "title": "Sunil Bharti Mittal: Africa 'Big Kill' Strategy & Telecom Sector Outlook",
+      "link": "https://ipobulletin.com/market-analysis/sunil-bharti-mittal-africa-big-kill-strategy-telecom-sector-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-11 01:49:29 AM IST"
+    },
+    {
       "id": 5194,
       "title": "AI-Powered Rally: US Tech Bull Market Nears 4-Year Mark, India's Tech Stocks React",
       "link": "https://ipobulletin.com/market-analysis/ai-powered-rally-us-tech-bull-market-nears-4-year-mark-indias-tech-stocks-react/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/dee-development-engineers-why-%e2%82%b92500-cr-order-book-fuels-188-surge/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-10 02:50:51 AM IST"
-    },
-    {
-      "id": 5129,
-      "title": "Gold: Why Yellow Metal Prices Are Surging & Long-Term Outlook",
-      "link": "https://ipobulletin.com/market-analysis/gold-why-yellow-metal-prices-are-surging-long-term-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-10 01:50:19 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-10 03:49:35 PM IST",
+  "last_updated_at": "2026-10-11 01:49:29 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-10 03:49:35 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 01:49:29 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-11T07:19:29+05:30",
+      "outcome": "published",
+      "reason": "#5201",
+      "run_id": "38103026779",
+      "run_number": "1236",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 107,
+        "posts": [
+          5201
+        ]
+      }
+    },
     {
       "at": "2026-10-11T06:49:09+05:30",
       "outcome": "outside_window",
@@ -888,15 +907,6 @@
       "reason": "IST 05:16: outside the publishing window 07:00-24:00",
       "run_id": "38006057631",
       "run_number": "1177",
-      "event": "schedule",
-      "source": "schedule"
-    },
-    {
-      "at": "2026-10-10T04:48:35+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 04:48: outside the publishing window 07:00-24:00",
-      "run_id": "38003755722",
-      "run_number": "1176",
       "event": "schedule",
       "source": "schedule"
     }

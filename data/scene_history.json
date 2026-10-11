@@ -2542,23 +2542,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "AI-POWERED \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-11T01:49:23",
+   "slug": "sunil-bharti-mittal-africa-big-kill-strategy-telecom-sector-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "133313131391450d",
+   "story": "ipo_open",
+   "sector": "telecom",
+   "scene_id": "product:telecom",
+   "setting": "in Kolkata",
+   "shot": "eye-level candid shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a telecom tower with antennas against an evening sky",
+   "hint_source": "keyword",
+   "hint_sector": "telecom",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SUNIL BHARTI MITTAL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 8.12
+  "2026-10": 8.187
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 140
+  "2026-10": 141
  },
- "provider_seq": 145,
+ "provider_seq": 146,
  "spend": {
-  "2026-10": 0.0222
+  "2026-10": 0.0226
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 27,
+   "vision": 28,
    "profile": 19
   }
  }
