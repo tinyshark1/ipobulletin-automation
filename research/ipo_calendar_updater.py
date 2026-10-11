@@ -44,6 +44,7 @@ def is_already_listed(name: str) -> bool:
 
 
 # WordPress Page IDs
+CONTACT_PAGE_ID = 12
 OPEN_IPOS_PAGE_ID = 15
 CALENDAR_PAGE_ID = 1693
 GMP_PAGE_ID = 1694
@@ -363,7 +364,27 @@ _TRACKER_RESPONSIVE_CSS = (
     'footer.site-footer .footer-grid > .disclaimer,footer.site-footer .disclaimer{grid-column:1 / -1 !important;max-width:100% !important;width:100% !important;color:#94A3B8 !important;font-size:12.5px !important;line-height:1.65 !important;padding:8px 0 0 0 !important;margin:0 !important;}'
     '.ipob-footer-badge{display:inline-flex !important;align-items:center !important;gap:7px !important;font-size:11.5px !important;font-weight:600 !important;color:#38BDF8 !important;background:rgba(56,189,248,0.1) !important;border:1px solid rgba(56,189,248,0.25) !important;padding:5px 11px !important;border-radius:999px !important;margin-top:2px !important;}'
     '.ipob-footer-dot{width:7px !important;height:7px !important;border-radius:50% !important;background:#10B981 !important;box-shadow:0 0 6px rgba(16,185,129,0.8) !important;display:inline-block !important;}'
+    '.ipob-contact-directory{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:16px !important;margin:20px 0 32px 0 !important;width:100% !important;}'
+    '.ipob-contact-card-item{display:flex !important;flex-direction:column !important;justify-content:space-between !important;padding:20px 22px !important;border-radius:10px !important;box-sizing:border-box !important;min-height:142px !important;}'
+    ':root:not([data-theme="dark"]) .ipob-contact-card-item{background:#FFFFFF !important;border:1px solid #DCE1EC !important;color:#111A2E !important;box-shadow:0 2px 10px rgba(15,23,42,0.03) !important;}'
+    '[data-theme="dark"] .ipob-contact-card-item{background:#141B2E !important;border:1px solid #232B42 !important;color:#F7F6F1 !important;}'
+    '.ipob-contact-card-item h3{margin:0 0 8px 0 !important;font-size:1.05rem !important;line-height:1.35 !important;}'
+    '.ipob-contact-card-item p{margin:0 0 12px 0 !important;font-size:0.9rem !important;line-height:1.55 !important;}'
+    '.ipob-contact-card-item p:last-child,.ipob-contact-card-item .ipob-contact-link{margin:auto 0 0 0 !important;padding-top:6px !important;}'
+    '.ipob-contact-card-item a{white-space:nowrap !important;word-break:normal !important;overflow-wrap:normal !important;font-size:0.9rem !important;font-weight:600 !important;display:inline-block !important;text-decoration:none !important;margin-top:auto !important;}'
+    '.ipob-contact-card-item a:hover{text-decoration:underline !important;}'
+    '.ipob-contact-card{max-width:100% !important;width:100% !important;padding:26px 28px !important;border-radius:10px !important;box-sizing:border-box !important;margin:14px 0 24px 0 !important;}'
+    ':root:not([data-theme="dark"]) .ipob-contact-card{background:#FFFFFF !important;border:1px solid #DCE1EC !important;color:#111A2E !important;box-shadow:0 4px 16px rgba(15,23,42,0.04) !important;}'
+    '[data-theme="dark"] .ipob-contact-card{background:#141B2E !important;border:1px solid #232B42 !important;color:#F7F6F1 !important;}'
+    '.ipob-contact-form{max-width:100% !important;width:100% !important;}'
+    ':root:not([data-theme="dark"]) .ipob-form-row label{color:#111A2E !important;font-weight:600 !important;}'
+    '[data-theme="dark"] .ipob-form-row label{color:#E2E8F0 !important;font-weight:600 !important;}'
+    ':root:not([data-theme="dark"]) .ipob-form-row input,:root:not([data-theme="dark"]) .ipob-form-row textarea{background:#F8FAFC !important;border:1px solid #CBD5E1 !important;color:#0F172A !important;width:100% !important;max-width:100% !important;box-sizing:border-box !important;}'
+    '[data-theme="dark"] .ipob-form-row input,[data-theme="dark"] .ipob-form-row textarea{background:#0F172A !important;border:1px solid #2D3748 !important;color:#F8FAFC !important;width:100% !important;max-width:100% !important;box-sizing:border-box !important;}'
+    '.breadcrumb .ipob-crumb-sep{margin:0 6px !important;opacity:0.55 !important;}'
+    '.breadcrumb .ipob-crumb-current{opacity:0.85 !important;font-weight:500 !important;}'
     '@media (max-width:960px){.ipob-post-page{grid-template-columns:1fr !important;padding:24px 16px 60px !important;gap:28px !important;}.ipob-kpi-grid,.ipob-kpi-grid--3{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}footer.site-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:24px !important;}footer.site-footer .footer-grid > div:first-child{grid-column:1 / -1 !important;}footer.site-footer .footer-grid > div:first-child p{max-width:100% !important;}footer.site-footer .footer-grid > .footer-contacts{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}'
+    '@media (max-width:640px){.ipob-contact-directory{grid-template-columns:1fr !important;}.ipob-contact-card{padding:20px 18px !important;}}'
     '@media (max-width:560px){.ipob-post-page{padding:18px 12px 48px !important;}.ipob-kpi-grid,.ipob-kpi-grid--3{grid-template-columns:1fr !important;}.ipob-sec-heading{font-size:1.1rem !important;}.entry-content .table-responsive-wrapper th,.entry-content .table-responsive-wrapper td{padding:10px 11px !important;font-size:0.84rem !important;}footer.site-footer{padding:40px 16px 28px !important;}footer.site-footer .footer-grid,footer.site-footer .footer-grid > .footer-contacts{grid-template-columns:1fr !important;}}'
     '</style>'
 )
@@ -918,6 +939,80 @@ def build_open_ipos_html(
     return html
 
 
+def build_contact_us_html() -> str:
+    """
+    Generate clean, structured HTML for /contact-us/ (WordPress Page 12) with 4 distinct official desks
+    matching the site footer (contact, editor, compliance, grievance), properly closed paragraph tags,
+    and the [ipob_contact_form] shortcode.
+    """
+    return (
+        "<p>Have a question, feedback, partnership inquiry, or spotted a data correction? "
+        "Reach the appropriate desk directly:</p>\n"
+        '<div class="ipob-contact-directory">'
+        '<div class="ipob-contact-card-item">'
+        "<h3>General Inquiries &amp; Press</h3>"
+        "<p>Partnerships, media inquiries, and general correspondence.</p>"
+        '<p class="ipob-contact-link"><a href="mailto:contact@ipobulletin.com">contact@ipobulletin.com</a></p>'
+        "</div>"
+        '<div class="ipob-contact-card-item">'
+        "<h3>Editorial &amp; Corrections</h3>"
+        "<p>Report a data discrepancy, dates update, or prospectus query.</p>"
+        '<p class="ipob-contact-link"><a href="mailto:editor@ipobulletin.com">editor@ipobulletin.com</a></p>'
+        "</div>"
+        '<div class="ipob-contact-card-item">'
+        "<h3>Legal &amp; Compliance</h3>"
+        "<p>Regulatory matters, disclaimers, and data protection inquiries.</p>"
+        '<p class="ipob-contact-link"><a href="mailto:compliance@ipobulletin.com">compliance@ipobulletin.com</a></p>'
+        "</div>"
+        '<div class="ipob-contact-card-item">'
+        "<h3>Grievance &amp; Investor Redressal</h3>"
+        "<p>Formal grievance escalation, investor protection queries, and statutory notices.</p>"
+        '<p class="ipob-contact-link"><a href="mailto:grievance@ipobulletin.com">grievance@ipobulletin.com</a></p>'
+        "</div>"
+        "</div>\n"
+        "<h2>Send a Message</h2>\n"
+        "<p>You can also use the form below to reach our team immediately:</p>\n"
+        "[ipob_contact_form]"
+    )
+
+
+def _fetch_sidebar_52w_quotes() -> Dict[str, Dict[str, float]]:
+    """
+    Fetch real-time NSE quotes for stocks displayed in the sidebar '52-Week High / Low' widget
+    so that the theme's $h['perChange'] undefined-key bug ('0.00%') is replaced with live exchange data.
+    """
+    symbols = [
+        "KOTAKBANK", "DIVISLAB", "ADANIPORTS",
+        "RELIANCE", "TATACONSUM", "NTPC",
+        "APOLLOHOSP", "ITC", "EICHERMOT", "TCS",
+        "JSWSTEEL", "CIPLA", "INDUSINDBK",
+    ]
+    try:
+        req = urllib.request.Request(
+            f"{WP_URL}/contact-us/",
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            page_html = resp.read().decode("utf-8", errors="ignore")
+        for sym in re.findall(r'<div class="mover-mini-row">\s*<span>([A-Z0-9&-]+)</span>', page_html):
+            if sym not in symbols:
+                symbols.append(sym)
+    except Exception:
+        pass
+
+    out: Dict[str, Dict[str, float]] = {}
+    for sym in symbols[:16]:
+        q = fetch_live_quote(f"{sym}.NS")
+        if q and q.get("ltp"):
+            out[sym] = {
+                "ltp": round(float(q.get("ltp", 0.0)), 2),
+                "pct": round(float(q.get("pct_change", 0.0)), 2),
+                "h52": round(float(q.get("h52", 0.0)), 2),
+                "l52": round(float(q.get("l52", 0.0)), 2),
+            }
+    return out
+
+
 def sync_global_layout_widget() -> bool:
     """
     Syncs the footer-1 Custom HTML widget and site description via WordPress REST API so that:
@@ -925,9 +1020,11 @@ def sync_global_layout_widget() -> bool:
       2. Duplicate 'Check your IPO allotment status' heading on /check-allotment/ is hidden/removed immediately.
       3. Utility tracker tables (/ipo-calendar/, /open-ipos/, /gmp-tracker/, /subscription-tracker/) render at full column width without mid-word wrapping.
       4. /open-ipos/ automatically hydrates from Page 15 REST content if the theme template renders .watch-empty.
+      5. /contact-us/ 2x2 desk cards, light/dark mode form contrast, full-width form card, breadcrumb trail, and sidebar 52-Week High/Low live percentages are enforced.
     """
     if os.getenv("PYTEST_CURRENT_TEST"):
         return True
+    sb_quotes = _fetch_sidebar_52w_quotes()
     widget_content = (
         '<h2>Stay updated</h2>\n'
         '<p style="font-size:13px; color:#94A3B8; line-height:1.55; margin:0 0 12px 0;">Real-time primary market alerts on IPO opening dates, RHP price bands, subscription demand, and T+3 listing debuts.</p>\n'
@@ -940,6 +1037,7 @@ def sync_global_layout_widget() -> bool:
         + _TRACKER_RESPONSIVE_CSS
         + '\n<script>\n'
         '(function(){\n'
+        '  var sbQuotes = ' + json.dumps(sb_quotes) + ';\n'
         '  function enhanceLayout(){\n'
         '    var brandCol = document.querySelector("footer.site-footer .footer-grid > div:first-child");\n'
         '    if (brandCol) {\n'
@@ -960,6 +1058,58 @@ def sync_global_layout_widget() -> bool:
         '    }\n'
         '    var dupHead = document.querySelector("main#main-content > .section-head + #allotment-status > .section-head");\n'
         '    if (dupHead && dupHead.parentNode) { dupHead.parentNode.removeChild(dupHead); }\n'
+        '    var crumb = document.querySelector("p.breadcrumb");\n'
+        '    var pageH1 = document.querySelector("main#main-content h1, .ipob-post-article h1");\n'
+        '    if (crumb && pageH1 && !crumb.querySelector(".ipob-crumb-current") && crumb.textContent.replace(/\\s+/g, " ").trim() === "Home") {\n'
+        '      var h1Text = (pageH1.textContent || "").trim();\n'
+        '      if (h1Text) {\n'
+        '        var sep = document.createElement("span");\n'
+        '        sep.className = "ipob-crumb-sep";\n'
+        '        sep.setAttribute("aria-hidden", "true");\n'
+        '        sep.textContent = "/";\n'
+        '        var cur = document.createElement("span");\n'
+        '        cur.className = "ipob-crumb-current";\n'
+        '        cur.setAttribute("aria-current", "page");\n'
+        '        cur.textContent = h1Text;\n'
+        '        crumb.appendChild(sep);\n'
+        '        crumb.appendChild(cur);\n'
+        '      }\n'
+        '    }\n'
+        '    var fourthCard = document.querySelector(".ipob-contact-directory .ipob-contact-card-item:nth-child(4)");\n'
+        '    if (fourthCard) {\n'
+        '      var fcH3 = fourthCard.querySelector("h3");\n'
+        '      var fcA = fourthCard.querySelector("a[href^=\'mailto:\']");\n'
+        '      if (fcA && fcA.getAttribute("href") === "mailto:compliance@ipobulletin.com") {\n'
+        '        if (fcH3) { fcH3.textContent = "Grievance & Investor Redressal"; }\n'
+        '        var fcP = fourthCard.querySelector("p");\n'
+        '        if (fcP && !fcP.querySelector("a")) {\n'
+        '          fcP.textContent = "Formal grievance escalation, investor protection queries, and statutory notices.";\n'
+        '        }\n'
+        '        fcA.setAttribute("href", "mailto:grievance@ipobulletin.com");\n'
+        '        fcA.textContent = "grievance@ipobulletin.com";\n'
+        '      }\n'
+        '    }\n'
+        '    var moverRows = document.querySelectorAll(".sidebar .widget-movers .mover-mini-row");\n'
+        '    for (var i = 0; i < moverRows.length; i++) {\n'
+        '      var row = moverRows[i];\n'
+        '      var spans = row.querySelectorAll("span");\n'
+        '      if (spans.length >= 2) {\n'
+        '        var sym = (spans[0].textContent || "").trim();\n'
+        '        var numEl = spans[1];\n'
+        '        var numTxt = (numEl.textContent || "").trim();\n'
+        '        var q = sbQuotes[sym];\n'
+        '        if (q && numTxt.indexOf("0.00%") !== -1) {\n'
+        '          var pct = typeof q.pct === "number" ? q.pct : 0;\n'
+        '          if (pct === 0 && q.ltp && q.h52) {\n'
+        '            pct = ((q.ltp - q.h52) / q.h52) * 100;\n'
+        '          }\n'
+        '          var isUp = pct >= 0;\n'
+        '          numEl.className = "num " + (isUp ? "up" : "down");\n'
+        '          numEl.textContent = (isUp ? "\\u25b2 " : "\\u25bc ") + Math.abs(pct).toFixed(2) + "%";\n'
+        '          row.title = sym + " \\u2014 LTP: \\u20b9" + q.ltp + " | 52W Range: \\u20b9" + q.l52 + " \\u2013 \\u20b9" + q.h52;\n'
+        '        }\n'
+        '      }\n'
+        '    }\n'
         '    if (window.location.pathname.indexOf("/open-ipos") === 0) {\n'
         '      var emptyEl = document.querySelector("main#main-content .watch-empty");\n'
         '      if (emptyEl && !document.querySelector(".ipob-open-ipos-container")) {\n'
@@ -1092,6 +1242,7 @@ def update_all_utility_trackers():
     )
     gmp_html = build_gmp_html(live["gmp"])
     sub_html = build_subscription_html(live["active"], live["closed"])
+    contact_html = build_contact_us_html()
 
     print("[4/4] Pushing live updates to WordPress...")
     cal_title = f"IPO Calendar {now_ist.year}: Live, Upcoming & Listed IPO Timeline"
@@ -1099,6 +1250,7 @@ def update_all_utility_trackers():
     o_ok = push_page_update(OPEN_IPOS_PAGE_ID, "Open IPOs", open_ipos_html)
     g_ok = push_page_update(GMP_PAGE_ID, "IPO GMP Tracker: Live Grey Market Premium (Unofficial)", gmp_html)
     s_ok = push_page_update(SUBSCRIPTION_PAGE_ID, "IPO Subscription Tracker: Live QIB, NII & Retail Demand", sub_html)
+    push_page_update(CONTACT_PAGE_ID, "Contact Us", contact_html)
     sync_global_layout_widget()
 
     # Save state

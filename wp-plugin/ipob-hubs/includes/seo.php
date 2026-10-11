@@ -407,4 +407,56 @@ add_action( 'template_redirect', function () {
 	} );
 }, 1 );
 
+// ---- Sidebar 52-Week High / Low 'perChange' Key Normalization (1.3.2, zero theme edits):
+// inc/stock-action.php ipob_get_52week_movers() stores the percentage change under 'change_pct',
+// whereas sidebar.php reads $h['perChange'] and $l['perChange'], causing every row to render '0.00%'.
+$ipob_hubs_normalize_52week_movers = function ( $data ) {
+	if ( ! is_array( $data ) ) {
+		return $data;
+	}
+	foreach ( array( 'near_high', 'near_low' ) as $bucket ) {
+		if ( empty( $data[ $bucket ] ) || ! is_array( $data[ $bucket ] ) ) {
+			continue;
+		}
+		foreach ( $data[ $bucket ] as $idx => $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			$pct = isset( $row['change_pct'] ) ? (float) $row['change_pct'] : 0.0;
+			if ( 0.0 === $pct ) {
+				$fallback_key = 'near_high' === $bucket ? 'pct_from_high' : 'pct_from_low';
+				$pct          = isset( $row[ $fallback_key ] ) ? (float) $row[ $fallback_key ] : 0.0;
+			}
+			$data[ $bucket ][ $idx ]['perChange'] = $pct;
+		}
+	}
+	return $data;
+};
+add_filter( 'transient_ipob_52week_movers', $ipob_hubs_normalize_52week_movers, 20 );
+add_filter( 'transient_ipob_52week_movers_stale', $ipob_hubs_normalize_52week_movers, 20 );
+add_filter( 'pre_set_transient_ipob_52week_movers', $ipob_hubs_normalize_52week_movers, 20 );
+add_filter( 'pre_set_transient_ipob_52week_movers_stale', $ipob_hubs_normalize_52week_movers, 20 );
+
+// ---- Page Breadcrumb Trail Completion (1.3.2, zero theme edits):
+// page.php prints <p class="breadcrumb"><a href="...">Home</a></p> without the current page title.
+add_action( 'template_redirect', function () {
+	if ( is_admin() || ! is_page() || is_front_page() ) {
+		return;
+	}
+	$title = trim( wp_strip_all_tags( get_the_title( get_queried_object_id() ) ) );
+	if ( '' === $title ) {
+		return;
+	}
+	ob_start( function ( $html ) use ( $title ) {
+		$trail = ' <span class="ipob-crumb-sep" aria-hidden="true">/</span> <span class="ipob-crumb-current" aria-current="page">' . esc_html( $title ) . '</span></p>';
+		return preg_replace(
+			'#(<p\s+class=["\']breadcrumb["\']>\s*<a\s+href=[^>]+>Home</a>)\s*</p>#i',
+			'$1' . $trail,
+			$html,
+			1
+		);
+	} );
+}, 2 );
+
+
 

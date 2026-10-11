@@ -203,3 +203,27 @@ def test_responsive_layout_and_check_allotment_deduplication():
     assert "#allotment-status > .section-head" in ticker_css
 
 
+def test_contact_us_and_sidebar_52w_movers_fixes():
+    contact_html = C.build_contact_us_html()
+    assert "mailto:contact@ipobulletin.com" in contact_html
+    assert "mailto:editor@ipobulletin.com" in contact_html
+    assert "mailto:compliance@ipobulletin.com" in contact_html
+    assert "mailto:grievance@ipobulletin.com" in contact_html
+    assert "Grievance &amp; Investor Redressal" in contact_html
+    assert contact_html.count("mailto:compliance@ipobulletin.com") == 1
+    assert "[ipob_contact_form]" in contact_html
+
+    assert ':root:not([data-theme="dark"]) .ipob-contact-card' in C._TRACKER_RESPONSIVE_CSS
+    assert ".ipob-contact-directory{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr))" in C._TRACKER_RESPONSIVE_CSS
+    assert ".ipob-contact-card-item a{white-space:nowrap !important" in C._TRACKER_RESPONSIVE_CSS
+
+    root = Path(__file__).resolve().parent.parent
+    seo_php = (root / "wp-plugin" / "ipob-hubs" / "includes" / "seo.php").read_text(encoding="utf-8")
+    ticker_css = (root / "wp-plugin" / "ipob-hubs" / "assets" / "ticker.css").read_text(encoding="utf-8")
+    assert "transient_ipob_52week_movers" in seo_php
+    assert "perChange" in seo_php
+    assert "ipob-crumb-current" in seo_php
+    assert ':root:not([data-theme="dark"]) .ipob-contact-card' in ticker_css
+
+
+
