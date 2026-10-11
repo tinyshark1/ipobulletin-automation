@@ -114,6 +114,15 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 03:52:20 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-11T09:50:19+05:30",
+      "outcome": "not_due",
+      "reason": "IST 09:50: on pace for hour 09 (3/3 allowed by this hour)",
+      "run_id": "38111255989",
+      "run_number": "1241",
+      "event": "schedule",
+      "source": "schedule"
+    },
+    {
       "at": "2026-10-11T09:22:20+05:30",
       "outcome": "published",
       "reason": "#5206",
@@ -912,22 +921,6 @@
         "posts": [
           5129
         ]
-      }
-    },
-    {
-      "at": "2026-10-10T07:08:53+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: near-duplicate of recent post 'Gold: Retail Price Trends & Global Market Influences on Oct 3'; quality gate: near-duplicate of recent post 'SEBI: T+3 Listing Cycle Streamlines Primary Market Access'",
-      "run_id": "38013856676",
-      "run_number": "1181",
-      "event": "workflow_dispatch",
-      "source": "manual",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 109
       }
     }
   ]
