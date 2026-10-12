@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-01T05:26:55",
-   "slug": "acme-india-industries-post-ipo-trading-dynamics-valuation-benchmarks",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "3000003103213009",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product",
-   "setting": "in Lucknow",
-   "shot": "medium shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "new cars rolling off a bright assembly line",
-   "hint_source": "keyword",
-   "hint_sector": "automobile"
-  },
-  {
    "date": "2026-10-01T07:28:10",
    "slug": "pci-infraprojects-ipo-filing-signals-market-debut-growth-ambitions",
    "model": "gemini-3.1-flash-image",
@@ -2712,23 +2696,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SWARAJ ENGINES: Q2 PROFIT \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-12T11:55:24",
+   "slug": "equity-mutual-funds-38306-cr-inflow-signals-investor-confidence",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1f2d3b0bcfcf2f93",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:amc_broking",
+   "setting": "in Kolkata",
+   "shot": "eye-level candid shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "an investor checking a -fund app on a tablet at home",
+   "hint_source": "keyword",
+   "hint_sector": "amc_broking",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "EQUITY MUTUAL FUNDS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 9.292
+  "2026-10": 9.359
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 160
+  "2026-10": 161
  },
- "provider_seq": 165,
+ "provider_seq": 166,
  "spend": {
-  "2026-10": 0.0372
+  "2026-10": 0.0376
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 45,
+   "vision": 46,
    "profile": 32
   }
  }

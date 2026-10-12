@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5373,
+      "title": "Equity Mutual Funds: ₹38,306 Cr Inflow Signals Investor Confidence",
+      "link": "https://ipobulletin.com/market-analysis/equity-mutual-funds-%e2%82%b938306-cr-inflow-signals-investor-confidence/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-12 11:55:30 AM IST"
+    },
+    {
       "id": 5369,
       "title": "Swaraj Engines: Q2 Profit Surge Lifts Shares 15% – What's Driving Growth?",
       "link": "https://ipobulletin.com/market-analysis/swaraj-engines-q2-profit-surge-lifts-shares-15-whats-driving-growth/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/bonfiglioli-transmissions-ipo-ofs-structure-business-model-market-entry/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-11 12:55:50 PM IST"
-    },
-    {
-      "id": 5240,
-      "title": "EverBrands India IPO: Revenue Growth, Anchor Allocation & Key Risks",
-      "link": "https://ipobulletin.com/ipo-news-analysis/everbrands-india-ipo-revenue-growth-anchor-allocation-key-risks/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-11 11:48:49 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-12 10:54:15 AM IST",
+  "last_updated_at": "2026-10-12 11:55:30 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 10:54:15 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 11:55:30 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-12T17:25:30+05:30",
+      "outcome": "published",
+      "reason": "#5373",
+      "run_id": "38245575152",
+      "run_number": "1308",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 95,
+        "posts": [
+          5373
+        ]
+      }
+    },
     {
       "at": "2026-10-12T16:52:33+05:30",
       "outcome": "not_due",
@@ -893,15 +912,6 @@
           5220
         ]
       }
-    },
-    {
-      "at": "2026-10-11T12:50:19+05:30",
-      "outcome": "not_due",
-      "reason": "IST 12:50: last post 24 min ago (min gap 25 min)",
-      "run_id": "38121016964",
-      "run_number": "1248",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
