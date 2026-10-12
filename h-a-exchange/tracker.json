@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5388,
+      "title": "Anchor Investor Norms Impact: What Volatility Means for IPO Market",
+      "link": "https://ipobulletin.com/market-analysis/anchor-investor-norms-impact-what-volatility-means-for-ipo-market/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-12 03:01:50 PM IST"
+    },
+    {
       "id": 5382,
       "title": "ICICI Prudential AMC Q2: Profit Up 6%, ₹30 Dividend Declared",
       "link": "https://ipobulletin.com/market-analysis/icici-prudential-amc-q2-profit-up-6-%e2%82%b930-dividend-declared/",
@@ -98,21 +105,35 @@
       "link": "https://ipobulletin.com/market-analysis/ntpc-equity-partnership-drive-targets-co-generation-growth-efficiency/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-11 03:50:24 PM IST"
-    },
-    {
-      "id": 5264,
-      "title": "Fusion CX IPO: ₹120 Cr Pre-IPO Investment Signals Investor Confidence",
-      "link": "https://ipobulletin.com/ipo-news-analysis/fusion-cx-ipo-%e2%82%b9120-cr-pre-ipo-investment-signals-investor-confidence/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-11 02:49:41 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-12 01:58:57 PM IST",
+  "last_updated_at": "2026-10-12 03:01:50 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 01:58:57 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 03:01:50 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-12T20:31:50+05:30",
+      "outcome": "published",
+      "reason": "#5388",
+      "run_id": "38266508520",
+      "run_number": "1314",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [
+          5386
+        ],
+        "api_errors": 3,
+        "recovery": false,
+        "candidates": 105,
+        "posts": [
+          5388
+        ]
+      }
+    },
     {
       "at": "2026-10-12T19:56:13+05:30",
       "outcome": "not_due",
@@ -893,15 +914,6 @@
           5234
         ]
       }
-    },
-    {
-      "at": "2026-10-11T15:49:24+05:30",
-      "outcome": "not_due",
-      "reason": "IST 15:49: on pace for hour 15 (9/9 allowed by this hour)",
-      "run_id": "38131526775",
-      "run_number": "1254",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }

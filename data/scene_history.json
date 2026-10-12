@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-01T07:28:50",
-   "slug": "wadhwa-group-holdings-ipo-initial-valuation-analysis-market-impact",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "2f0e055f17171455",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product",
-   "setting": "in Bengaluru",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "new cars rolling off a bright assembly line",
-   "hint_source": "keyword",
-   "hint_sector": "automobile"
-  },
-  {
    "date": "2026-10-01T08:30:33",
    "slug": "nityas-gems-jewellery-ipo-valuation-sector-benchmarks-grey-market-signals",
    "model": "gemini-2.5-flash-image",
@@ -2718,24 +2702,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ICICI PRUDENTIAL AMC Q2 \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-12T14:57:47",
+   "slug": "vaibhav-vyapaar-ipo-price-band-5154-issue-dates-key-details",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7757756549e1611d",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:smartphone",
+   "setting": "in Coimbatore",
+   "shot": "wide establishing shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "people using laptops and smartphones in a modern office, with financial charts on screens",
+   "hint_source": "profile",
+   "hint_sector": "smartphone",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "VAIBHAV VYAPAAR \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 9.426
+  "2026-10": 9.493
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 162
+  "2026-10": 163
  },
- "provider_seq": 167,
+ "provider_seq": 168,
  "spend": {
-  "2026-10": 0.038
+  "2026-10": 0.039
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 47,
-   "profile": 32
+   "vision": 48,
+   "profile": 33
   }
  }
 }
