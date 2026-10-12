@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-01T05:25:41",
-   "slug": "rkfashion-ipo-price-band-gmp-trends-allotment-outlook",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "606959e7791ee4f8",
-   "story": "allotment",
-   "sector": "retail",
-   "scene_id": "product",
-   "setting": "in Jaipur",
-   "shot": "high-angle overhead shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "folded shirts and garments on a boutique display table",
-   "hint_source": "keyword",
-   "hint_sector": "apparel"
-  },
-  {
    "date": "2026-10-01T05:26:55",
    "slug": "acme-india-industries-post-ipo-trading-dynamics-valuation-benchmarks",
    "model": "gemini-2.5-flash-image",
@@ -2709,24 +2693,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "RAVITA ENGG \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-12T10:54:09",
+   "slug": "swaraj-engines-q2-profit-surge-lifts-shares-15-whats-driving-growth",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "07675bca92c5c9c2",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:auto_parts",
+   "setting": "in Mumbai",
+   "shot": "over-the-shoulder shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "engine blocks on an assembly line with robotic arms and technicians in protective gear",
+   "hint_source": "profile",
+   "hint_sector": "auto_parts",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SWARAJ ENGINES: Q2 PROFIT \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 9.225
+  "2026-10": 9.292
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 159
+  "2026-10": 160
  },
- "provider_seq": 164,
+ "provider_seq": 165,
  "spend": {
-  "2026-10": 0.0362
+  "2026-10": 0.0372
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 44,
-   "profile": 31
+   "vision": 45,
+   "profile": 32
   }
  }
 }

@@ -125,6 +125,12 @@
   "updated": "2026-10-10",
   "what_it_does": "a trader holding a smartphone showing a clean stock trading chart with green and red candles"
  },
+ "swaraj engines q2 profit": {
+  "confidence": "high",
+  "sector": "automotive_manufacturing",
+  "updated": "2026-10-12",
+  "what_it_does": "engine blocks on an assembly line with robotic arms and technicians in protective gear"
+ },
  "tcs q2 profit hits": {
   "confidence": "high",
   "sector": "information_technology",
