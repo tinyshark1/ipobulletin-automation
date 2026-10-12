@@ -411,9 +411,137 @@ add_filter( 'aioseo_sitemap_posts', function ( $posts ) {
 	);
 }, 20 );
 
-// ---- Front-page SEO & Schema Deduplication (1.3.1, zero theme edits):
+// ---- Front-page SEO, Brand Authority Entity & Indented Sitelinks Schema (1.3.3, zero theme edits):
 // 1. Replace generic front-page slogan H1 with keyword-anchored primary market H1.
-// 2. Remove duplicate front-page Organization/WebSite JSON-LD and spurious front-page BreadcrumbList from AIOSEO schema.
+// 2. Emit canonical Brand Authority @graph (NewsMediaOrganization + WebSite with alternateName & SearchAction + SiteNavigationElement Sitelinks).
+// 3. Remove duplicate front-page Organization/WebSite JSON-LD, duplicate <meta name="description">, and broken "not available" FAQ entries.
+function ipob_hubs_brand_authority_schema() {
+	$base      = untrailingslashit( home_url() );
+	$year      = gmdate( 'Y' );
+	$alt_names = array( 'IPOBulletin', 'ipobulletin.com', 'IPO Bulletin India', 'www.ipobulletin.com', 'the ipo bulletin' );
+	$hubs      = array(
+		array(
+			'name'        => "Live IPO Calendar {$year}",
+			'url'         => "{$base}/ipo-calendar/",
+			'description' => 'Live Indian IPO Calendar for Mainboard and SME IPOs on NSE and BSE with open dates, close dates, price bands, lot size, and T+3 listing schedule.',
+		),
+		array(
+			'name'        => 'Open & Upcoming IPOs',
+			'url'         => "{$base}/open-ipos/",
+			'description' => 'Currently open Mainboard and SME IPOs in India, IPOs opening next, live subscription status, price bands, and SEBI DRHP/RHP pipeline.',
+		),
+		array(
+			'name'        => 'Live IPO GMP Today',
+			'url'         => "{$base}/gmp-updates/",
+			'description' => 'Daily IPO Grey Market Premium (GMP) today, upper price bands, and estimated listing gains for active and upcoming Mainboard and SME IPOs.',
+		),
+		array(
+			'name'        => 'Check IPO Allotment Status',
+			'url'         => "{$base}/check-allotment/",
+			'description' => 'Check Mainboard and SME IPO allotment status online by PAN, Application Number, or DP ID on Link Intime (MUFG), KFintech, Bigshare, BSE, and NSE.',
+		),
+		array(
+			'name'        => 'Recently Listed IPOs',
+			'url'         => "{$base}/listed-ipos/",
+			'description' => 'Track recently listed Mainboard and SME IPOs on NSE and BSE with issue price vs. listing open price, listing day gains %, and 52-week returns.',
+		),
+		array(
+			'name'        => 'Live Indian Market Indices',
+			'url'         => "{$base}/indian-indices/",
+			'description' => 'Real-time Indian stock market indices including NIFTY 50, BSE SENSEX, Nifty Bank, Nifty IT, Midcap 100, Smallcap, and India VIX.',
+		),
+	);
+
+	$nav_elements = array();
+	$has_part     = array();
+	foreach ( $hubs as $i => $h ) {
+		$pos            = $i + 1;
+		$id             = "{$base}/#sitelink-{$pos}";
+		$nav_elements[] = array(
+			'@type'       => 'SiteNavigationElement',
+			'@id'         => $id,
+			'position'    => $pos,
+			'name'        => $h['name'],
+			'description' => $h['description'],
+			'url'         => $h['url'],
+		);
+		$has_part[]     = array( '@id' => $id );
+	}
+
+	return array(
+		'@context' => 'https://schema.org',
+		'@graph'   => array(
+			array(
+				'@type'                    => array( 'NewsMediaOrganization', 'Organization' ),
+				'@id'                      => "{$base}/#organization",
+				'name'                     => 'IPO Bulletin',
+				'legalName'                => 'IPO Bulletin',
+				'alternateName'            => $alt_names,
+				'url'                      => "{$base}/",
+				'description'              => "India's independent IPO news and primary market equity research desk — tracking live IPO GMP today, upcoming Mainboard and SME IPO calendars, QIB/NII/Retail subscription status, Link Intime and KFintech allotment portals, and NSE/BSE listing gains.",
+				'logo'                     => array(
+					'@type'      => 'ImageObject',
+					'@id'        => "{$base}/#logo",
+					'url'        => "{$base}/wp-content/themes/ipobulletin-v3.9.2/assets/logo-icon.png",
+					'contentUrl' => "{$base}/wp-content/themes/ipobulletin-v3.9.2/assets/logo-icon.png",
+					'caption'    => 'IPO Bulletin (ipobulletin.com)',
+				),
+				'sameAs'                   => array(
+					'https://x.com/ipobulletin',
+					'https://news.google.com/publications/ipobulletin',
+				),
+				'publishingPrinciples'     => "{$base}/about-us/",
+				'correctionsPolicy'        => "{$base}/contact-us/",
+				'ethicsPolicy'             => "{$base}/disclaimer/",
+				'actionableFeedbackPolicy' => "{$base}/contact-us/",
+				'areaServed'               => array( '@type' => 'Country', 'name' => 'India' ),
+				'knowsAbout'               => array(
+					'Initial Public Offering (IPO)',
+					'Mainboard IPO India',
+					'SME IPO India',
+					'IPO Grey Market Premium (GMP)',
+					'IPO Subscription Status',
+					'IPO Allotment Status',
+					'SEBI DRHP and RHP Filings',
+					'NSE India',
+					'BSE India',
+				),
+				'contactPoint'             => array(
+					array( '@type' => 'ContactPoint', 'contactType' => 'editorial', 'email' => 'editorial@ipobulletin.com', 'url' => "{$base}/contact-us/" ),
+					array( '@type' => 'ContactPoint', 'contactType' => 'customer support', 'email' => 'data@ipobulletin.com', 'url' => "{$base}/contact-us/" ),
+					array( '@type' => 'ContactPoint', 'contactType' => 'public relations', 'email' => 'press@ipobulletin.com', 'url' => "{$base}/contact-us/" ),
+					array( '@type' => 'ContactPoint', 'contactType' => 'grievance redressal officer', 'email' => 'grievance@ipobulletin.com', 'url' => "{$base}/contact-us/" ),
+				),
+			),
+			array(
+				'@type'           => 'WebSite',
+				'@id'             => "{$base}/#website",
+				'url'             => "{$base}/",
+				'name'            => 'IPO Bulletin',
+				'alternateName'   => $alt_names,
+				'description'     => 'Track live IPO GMP today, upcoming Mainboard & SME IPO calendar, QIB/NII/Retail subscription status, Link Intime & KFintech allotment check, and NSE/BSE listing gains on IPO Bulletin (ipobulletin.com).',
+				'inLanguage'      => 'en-IN',
+				'publisher'       => array( '@id' => "{$base}/#organization" ),
+				'potentialAction' => array(
+					'@type'       => 'SearchAction',
+					'target'      => array(
+						'@type'       => 'EntryPoint',
+						'urlTemplate' => "{$base}/?s={search_term_string}",
+					),
+					'query-input' => 'required name=search_term_string',
+				),
+				'hasPart'         => $has_part,
+			),
+			array(
+				'@type'           => 'ItemList',
+				'@id'             => "{$base}/#sitelinks",
+				'name'            => 'IPO Bulletin Primary Navigation Sitelinks',
+				'itemListElement' => $nav_elements,
+			),
+		),
+	);
+}
+
 add_filter( 'aioseo_schema_output', function ( $graphs ) {
 	if ( ! is_front_page() || ipob_hubs_current_view() || ! is_array( $graphs ) ) {
 		return $graphs;
@@ -454,6 +582,11 @@ add_action( 'template_redirect', function () {
 				$html,
 				1
 			);
+		}
+		// 3. Inject canonical Brand Authority + Indented Sitelinks Schema if not already present.
+		if ( false === strpos( $html, 'id="ipob-brand-authority-schema"' ) ) {
+			$brand_tag = '<script type="application/ld+json" id="ipob-brand-authority-schema">' . wp_json_encode( ipob_hubs_brand_authority_schema(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+			$html      = str_replace( '</head>', $brand_tag . '</head>', $html );
 		}
 		return $html;
 	} );

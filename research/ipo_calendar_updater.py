@@ -1098,6 +1098,8 @@ def sync_global_layout_widget() -> bool:
     if os.getenv("PYTEST_CURRENT_TEST"):
         return True
     sb_quotes = _fetch_sidebar_52w_quotes()
+    from seo.ai_schema_builder import build_brand_authority_jsonld_tag
+    brand_schema_tag = build_brand_authority_jsonld_tag()
     widget_content = (
         '<h2>Stay updated</h2>\n'
         '<p style="font-size:13px; color:#94A3B8; line-height:1.55; margin:0 0 12px 0;">Real-time primary market alerts on live IPO GMP today, opening dates, RHP price bands, subscription status, and T+3 listing debuts.</p>\n'
@@ -1108,6 +1110,8 @@ def sync_global_layout_widget() -> bool:
         '  <li><a href="https://ipobulletin.com/open-ipos/">Open &amp; Upcoming IPOs</a></li>\n'
         '</ul>\n'
         + _TRACKER_RESPONSIVE_CSS
+        + '\n'
+        + brand_schema_tag
         + '\n<script>\n'
         '(function(){\n'
         '  var sbQuotes = ' + json.dumps(sb_quotes) + ';\n'
@@ -1438,6 +1442,30 @@ def update_all_utility_trackers():
         excerpt="Track live Indian stock market indices today including NIFTY 50, BSE SENSEX, Nifty Bank, Nifty IT, Nifty Midcap 100, Smallcap, and India VIX with real-time point and % changes.",
     )
 
+    if not os.getenv("PYTEST_CURRENT_TEST"):
+        try:
+            from seo.indexnow_client import submit_to_indexnow
+            from seo.search_engine_pinger import ping_websub_hubs
+            hub_urls = [
+                f"{WP_URL}/",
+                f"{WP_URL}/ipo-calendar/",
+                f"{WP_URL}/open-ipos/",
+                f"{WP_URL}/upcoming-ipos/",
+                f"{WP_URL}/gmp-updates/",
+                f"{WP_URL}/listed-ipos/",
+                f"{WP_URL}/check-allotment/",
+                f"{WP_URL}/indian-indices/",
+                f"{WP_URL}/gmp-tracker/",
+                f"{WP_URL}/subscription-tracker/",
+                f"{WP_URL}/about-us/",
+                f"{WP_URL}/contact-us/",
+            ]
+            in_res = submit_to_indexnow(hub_urls)
+            ping_websub_hubs()
+            print(f"[IndexNow] Submitted {len(hub_urls)} core brand & sitelink hubs to Bing/IndexNow (ok={in_res.get('success')})")
+        except Exception as e:
+            print(f"[WARN] IndexNow/WebSub ping skipped: {e}")
+
     # Save state
     state = {
         "last_updated": now_ist.isoformat(),
@@ -1455,6 +1483,7 @@ def update_all_utility_trackers():
 
     print("\n[OK] Autonomous utility sync complete! State cached to", STATE_FILE)
     return state["success"]
+
 
 if __name__ == "__main__":
     update_all_utility_trackers()

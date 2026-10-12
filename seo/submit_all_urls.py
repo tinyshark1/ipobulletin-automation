@@ -61,18 +61,20 @@ def fetch_all_published_urls() -> List[str]:
     except Exception as e:
         print(f"[WARN] Error fetching pages: {e}")
 
-    # 3. Add Core Hub URLs
+    # 3. Add Core Hub URLs (Canonical non-redirected pillar hubs)
     core_hubs = [
         f"{WP_URL}/",
-        f"{WP_URL}/upcoming-ipos/",
+        f"{WP_URL}/ipo-calendar/",
         f"{WP_URL}/open-ipos/",
-        f"{WP_URL}/listed-ipos/",
+        f"{WP_URL}/upcoming-ipos/",
         f"{WP_URL}/gmp-updates/",
+        f"{WP_URL}/listed-ipos/",
+        f"{WP_URL}/check-allotment/",
         f"{WP_URL}/indian-indices/",
-        f"{WP_URL}/global-indices/",
-        f"{WP_URL}/market-data/",
-        f"{WP_URL}/cryptocurrencies/",
-        f"{WP_URL}/listing-performance/",
+        f"{WP_URL}/gmp-tracker/",
+        f"{WP_URL}/subscription-tracker/",
+        f"{WP_URL}/about-us/",
+        f"{WP_URL}/contact-us/",
     ]
     for hub in core_hubs:
         urls.add(hub)

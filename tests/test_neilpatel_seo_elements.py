@@ -200,3 +200,43 @@ def test_optimize_post_title_and_excerpt_and_site_keywords():
     assert any(k in t1.lower() for k in ("dates", "price band", "gmp"))
     assert len(ex1) >= 80
 
+
+def test_brand_authority_and_sitelinks_schema():
+    from seo.ai_schema_builder import (
+        build_brand_authority_jsonld_tag,
+        build_brand_authority_schema,
+    )
+
+    schema = build_brand_authority_schema()
+    graph = schema["@graph"]
+    assert len(graph) == 3
+
+    org_node = graph[0]
+    assert "NewsMediaOrganization" in org_node["@type"]
+    assert org_node["name"] == "IPO Bulletin"
+    for alt in ("IPOBulletin", "ipobulletin.com", "IPO Bulletin India"):
+        assert alt in org_node["alternateName"]
+    assert len(org_node["contactPoint"]) == 4
+
+    web_node = graph[1]
+    assert web_node["@type"] == "WebSite"
+    assert "ipobulletin.com" in web_node["alternateName"]
+    assert web_node["potentialAction"]["@type"] == "SearchAction"
+    assert len(web_node["hasPart"]) == 6
+
+    sitelinks_node = graph[2]
+    assert sitelinks_node["@type"] == "ItemList"
+    items = sitelinks_node["itemListElement"]
+    assert len(items) == 6
+    assert all(item["@type"] == "SiteNavigationElement" for item in items)
+    sitelink_urls = [item["url"] for item in items]
+    assert "https://ipobulletin.com/ipo-calendar/" in sitelink_urls
+    assert "https://ipobulletin.com/open-ipos/" in sitelink_urls
+    assert "https://ipobulletin.com/gmp-updates/" in sitelink_urls
+    assert "https://ipobulletin.com/check-allotment/" in sitelink_urls
+
+    tag = build_brand_authority_jsonld_tag()
+    assert 'id="ipob-brand-authority-schema"' in tag
+    assert "SiteNavigationElement" in tag
+
+
