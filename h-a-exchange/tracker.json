@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5344,
+      "title": "Lenskart Solutions: Block Deal Triggers 5% Dip, Alpha Wave Exits & Growth Outlook",
+      "link": "https://ipobulletin.com/market-analysis/lenskart-solutions-block-deal-triggers-5-dip-alpha-wave-exits-growth-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-12 05:58:29 AM IST"
+    },
+    {
       "id": 5339,
       "title": "Nvidia: Reflection AI Acquisition Talks Signal AI Market Consolidation",
       "link": "https://ipobulletin.com/market-analysis/nvidia-reflection-ai-acquisition-talks-signal-ai-market-consolidation/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/q2-earnings-week-hdfc-bank-it-majors-lead-129-companies-reporting/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-11 06:56:41 AM IST"
-    },
-    {
-      "id": 5212,
-      "title": "Sahajanand Medical Technologies IPO: Valuation Awaited, Global Backers",
-      "link": "https://ipobulletin.com/ipo-news-analysis/sahajanand-medical-technologies-ipo-valuation-awaited-global-backers/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-11 05:49:43 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-12 04:54:53 AM IST",
+  "last_updated_at": "2026-10-12 05:58:29 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 04:54:53 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 05:58:29 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-12T11:28:29+05:30",
+      "outcome": "published",
+      "reason": "#5344",
+      "run_id": "38210169642",
+      "run_number": "1295",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 137,
+        "posts": [
+          5344
+        ]
+      }
+    },
     {
       "at": "2026-10-12T11:23:04+05:30",
       "outcome": "no_candidate",
@@ -891,15 +910,6 @@
           5201
         ]
       }
-    },
-    {
-      "at": "2026-10-11T06:49:09+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 06:49: outside the publishing window 07:00-24:00",
-      "run_id": "38101422558",
-      "run_number": "1235",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }

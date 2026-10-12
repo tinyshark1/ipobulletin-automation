@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-01T01:25:44",
-   "slug": "fed-cools-rate-hikes-what-falling-yields-mean-for-global-markets",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "dbcb34b48d4c6d3b",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product",
-   "setting": "in Kolkata",
-   "shot": "over-the-shoulder shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "new cars rolling off a bright assembly line",
-   "hint_source": "keyword",
-   "hint_sector": "automobile"
-  },
-  {
    "date": "2026-10-01T02:28:27",
    "slug": "inside-the-anthropic-ipo-ai-doomsday-clause-key-risks-valuation-questions",
    "model": "gemini-2.5-flash-image",
@@ -2697,24 +2681,43 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-10-12T05:58:23",
+   "slug": "lenskart-solutions-block-deal-triggers-5-dip-alpha-wave-exits-growth-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4eb67a4ae67635c4",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:retail",
+   "setting": "in Delhi NCR",
+   "shot": "eye-level candid shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "opticians in a retail store helping customers try on different styles of eyeglasses and sunglasses",
+   "hint_source": "profile",
+   "hint_sector": "retail",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "LENSKART SOLUTIONS: BLOCK DEAL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 8.985
+  "2026-10": 9.052
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 155
+  "2026-10": 156
  },
- "provider_seq": 160,
+ "provider_seq": 161,
  "spend": {
-  "2026-10": 0.0322
+  "2026-10": 0.0332
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 40,
-   "profile": 27
+   "vision": 41,
+   "profile": 28
   }
  }
 }
