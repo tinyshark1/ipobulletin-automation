@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5339,
+      "title": "Nvidia: Reflection AI Acquisition Talks Signal AI Market Consolidation",
+      "link": "https://ipobulletin.com/market-analysis/nvidia-reflection-ai-acquisition-talks-signal-ai-market-consolidation/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-12 04:54:53 AM IST"
+    },
+    {
       "id": 5334,
       "title": "Moonshot: Shareholder Dispute Settlement Talks & IPO Valuation Impact",
       "link": "https://ipobulletin.com/ipo-news-analysis/moonshot-shareholder-dispute-settlement-talks-ipo-valuation-impact/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/sahajanand-medical-technologies-ipo-valuation-awaited-global-backers/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-11 05:49:43 AM IST"
-    },
-    {
-      "id": 5209,
-      "title": "NeoGrowth: ₹85 Cr Capital Boost: What MSME Lending Means for Future Growth",
-      "link": "https://ipobulletin.com/market-analysis/neogrowth-%e2%82%b985-cr-capital-boost-what-msme-lending-means-for-future-growth/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-11 04:51:32 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-12 03:56:28 AM IST",
+  "last_updated_at": "2026-10-12 04:54:53 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 03:56:28 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 04:54:53 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-12T10:24:54+05:30",
+      "outcome": "published",
+      "reason": "#5339",
+      "run_id": "38205622045",
+      "run_number": "1292",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 101,
+        "posts": [
+          5339
+        ]
+      }
+    },
     {
       "at": "2026-10-12T09:52:44+05:30",
       "outcome": "not_due",
@@ -872,15 +891,6 @@
       "reason": "IST 05:59: outside the publishing window 07:00-24:00",
       "run_id": "38098599959",
       "run_number": "1233",
-      "event": "schedule",
-      "source": "schedule"
-    },
-    {
-      "at": "2026-10-11T05:15:46+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 05:15: outside the publishing window 07:00-24:00",
-      "run_id": "38096132887",
-      "run_number": "1232",
       "event": "schedule",
       "source": "schedule"
     }
