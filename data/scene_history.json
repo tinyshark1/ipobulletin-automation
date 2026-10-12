@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-01T03:27:01",
-   "slug": "robinhood-247-weekend-trading-reshapes-us-stock-access-investor-habits",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "9b3fefb27296e7cb",
-   "story": "stock_move",
-   "sector": null,
-   "scene_id": "product",
-   "setting": "in Mumbai",
-   "shot": "high-angle overhead shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "new cars rolling off a bright assembly line",
-   "hint_source": "keyword",
-   "hint_sector": "automobile"
-  },
-  {
    "date": "2026-10-01T04:26:34",
    "slug": "paramount-syntex-ipo-sme-debut-valuation-outlook-early-subscription-trends",
    "model": "gemini-3.1-flash-image",
@@ -2703,24 +2687,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ZETWERK \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-12T08:55:47",
+   "slug": "why-63-moons-tech-surged-12-subsidiarys-fy27-guidance-boost",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "ccccd2326969282d",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:financial_technology",
+   "setting": "in Hyderabad",
+   "shot": "low-angle shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "people in an office building looking at computer screens with financial charts",
+   "hint_source": "profile",
+   "hint_sector": "financial_technology",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "WHY 63 MOONS TECH SURGED 12 \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 9.119
+  "2026-10": 9.186
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 157
+  "2026-10": 158
  },
- "provider_seq": 162,
+ "provider_seq": 163,
  "spend": {
-  "2026-10": 0.0342
+  "2026-10": 0.0352
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 42,
-   "profile": 29
+   "vision": 43,
+   "profile": 30
   }
  }
 }

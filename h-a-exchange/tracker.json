@@ -114,6 +114,24 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 07:56:07 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-12T14:26:18+05:30",
+      "outcome": "held",
+      "reason": "#5357: quality gate: 'Key Dates & Catalysts Event / Catalyst Milestone Exact Calendar Date S...' refers to 2026-05-18 as upcoming/current",
+      "run_id": "38226436687",
+      "run_number": "1301",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [
+          5357
+        ],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 90
+      }
+    },
+    {
       "at": "2026-10-12T13:55:09+05:30",
       "outcome": "not_due",
       "reason": "IST 13:55: on pace for hour 13 (7/7 allowed by this hour)",
@@ -891,15 +909,6 @@
           5209
         ]
       }
-    },
-    {
-      "at": "2026-10-11T09:50:19+05:30",
-      "outcome": "not_due",
-      "reason": "IST 09:50: on pace for hour 09 (3/3 allowed by this hour)",
-      "run_id": "38111255989",
-      "run_number": "1241",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
