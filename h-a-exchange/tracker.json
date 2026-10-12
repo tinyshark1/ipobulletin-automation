@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5323,
+      "title": "Indian IT: Re-evaluating Green Card Impact & US Immigration Policy",
+      "link": "https://ipobulletin.com/market-analysis/indian-it-re-evaluating-green-card-impact-us-immigration-policy/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-12 01:53:59 AM IST"
+    },
+    {
       "id": 5276,
       "title": "NTPC: Equity Partnership Drive Targets Co-Generation Growth & Efficiency",
       "link": "https://ipobulletin.com/market-analysis/ntpc-equity-partnership-drive-targets-co-generation-growth-efficiency/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/tata-motors-iveco-offer-price-hike-to-e14-40-signals-strategic-intent/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-11 02:50:35 AM IST"
-    },
-    {
-      "id": 5201,
-      "title": "Sunil Bharti Mittal: Africa 'Big Kill' Strategy & Telecom Sector Outlook",
-      "link": "https://ipobulletin.com/market-analysis/sunil-bharti-mittal-africa-big-kill-strategy-telecom-sector-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-11 01:49:29 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-11 03:50:24 PM IST",
+  "last_updated_at": "2026-10-12 01:53:59 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-11 03:50:24 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 01:53:59 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-12T07:23:59+05:30",
+      "outcome": "published",
+      "reason": "#5323",
+      "run_id": "38193542659",
+      "run_number": "1285",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 79,
+        "posts": [
+          5323
+        ]
+      }
+    },
     {
       "at": "2026-10-12T06:52:57+05:30",
       "outcome": "outside_window",
@@ -833,15 +852,6 @@
       "reason": "IST 02:16: outside the publishing window 07:00-24:00",
       "run_id": "38085076981",
       "run_number": "1226",
-      "event": "schedule",
-      "source": "schedule"
-    },
-    {
-      "at": "2026-10-11T01:48:18+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 01:48: outside the publishing window 07:00-24:00",
-      "run_id": "38083207643",
-      "run_number": "1225",
       "event": "schedule",
       "source": "schedule"
     }

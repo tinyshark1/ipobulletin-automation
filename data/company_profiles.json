@@ -41,6 +41,12 @@
   "updated": "2026-10-11",
   "what_it_does": "traders in a busy trading room watching multiple screens with stock charts and financial news feeds"
  },
+ "indian it": {
+  "confidence": "medium",
+  "sector": "consulting",
+  "updated": "2026-10-12",
+  "what_it_does": "management consultants around a conference table reviewing charts on laptops"
+ },
  "inwit": {
   "confidence": "high",
   "sector": "telecom_infrastructure",

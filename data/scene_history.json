@@ -1,19 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-09-30T20:25:51",
-   "slug": "moneyview-ipo-subscribed-98x-allotment-status-38-listing-premium-outlook",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "93935f1e16573333",
-   "story": "allotment",
-   "sector": "it_software",
-   "scene_id": "sector:it_software:1",
-   "setting": "in Chennai",
-   "shot": "high-angle overhead shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism"
-  },
-  {
    "date": "2026-09-30T22:26:48",
    "slug": "orient-cables-ipo-gmp-signals-33-premium-amid-strong-investor-demand",
    "model": "gemini-3.1-flash-image",
@@ -2679,24 +2666,43 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "NTPC \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-12T01:53:53",
+   "slug": "indian-it-re-evaluating-green-card-impact-us-immigration-policy",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b777d2df8f9f9397",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:it_services",
+   "setting": "in Surat",
+   "shot": "low-angle shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "management consultants around a conference table reviewing charts on laptops",
+   "hint_source": "profile",
+   "hint_sector": "it_services",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "INDIAN IT \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 8.784
+  "2026-10": 8.851
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 152
+  "2026-10": 153
  },
- "provider_seq": 157,
+ "provider_seq": 158,
  "spend": {
-  "2026-10": 0.0302
+  "2026-10": 0.0312
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 38,
-   "profile": 25
+   "vision": 39,
+   "profile": 26
   }
  }
 }
