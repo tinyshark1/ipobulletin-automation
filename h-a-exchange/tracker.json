@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 03:54:47 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-12T22:22:01+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'R.K.Fashion IPO: SME Debut Opens, Valuation & GMP Discovery Underway'",
+      "run_id": "38280208726",
+      "run_number": "1319",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 105
+      }
+    },
+    {
       "at": "2026-10-12T21:52:41+05:30",
       "outcome": "not_due",
       "reason": "not due: slot 2026-10-12T21 already has post #5392",
@@ -899,25 +915,6 @@
       "run_number": "1260",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-11T18:25:50+05:30",
-      "outcome": "published",
-      "reason": "#5249",
-      "run_id": "38141027424",
-      "run_number": "1259",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 79,
-        "posts": [
-          5249
-        ]
-      }
     }
   ]
 }
