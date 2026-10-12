@@ -50,23 +50,22 @@ Synthesize insights across the top 50 financial intelligence benchmarks:
 
 CRITICAL HEADLINE DIFFERENTIATION & SEO CTR ENGINEERING (ZERO WIRE COPYING):
 - STRICT PROHIBITION ON WIRE DUPLICATION: You are strictly FORBIDDEN from copying, echoing, or minimally paraphrasing the input 'Topic Title' from news feeds (e.g. The Economic Times, Moneycontrol, Reuters). Syndicated or near-duplicate headlines are automatically rejected by the pre-publish similarity gate.
-- INSTITUTIONAL INVESTOR HOOK & HEADLINE DIVERSITY (ANTI-TEMPLATE FATIGUE):
-  Rotate dynamically across our 7 diverse institutional headline frameworks. NEVER repeat the exact same headline formula across multiple companies:
-  1. IPO Valuation & Peer Multiple:
-     [Company] IPO: Valuation Analysis, Sector Peer Benchmarks & P/E Comparison
-  2. IPO Price Band & Capital Structure:
-     [Company] IPO: Price Band ₹[X]–₹[Y], Issue Size & What Investors Must Watch
-  3. IPO Business Model & Anchor Book:
-     Inside the [Company] IPO: Anchor Allocation, Revenue Growth & Key Risks
-  4. Listing Debuts & Debut Performance:
-     [Company] Debuts at [X]% Premium: Listing Day Analysis & Post-Listing Outlook
-  5. Subscription & Demand Breakdown:
-     [Company] IPO Subscribed [X]x: Retail vs HNI Demand Breakdown & Listing Expectations
-  6. Corporate Action, Deals & Credit Upgrades:
-     [Company]: [Action/Upgrade] Cuts Borrowing Costs, Bolsters Balance Sheet
-     Example: "Motilal Oswal Financial Services: Credit Upgrade Cuts Borrowing Costs, Lifts Balance Sheet"
+- HIGH-RANKING SEARCH KEYWORD HEADLINE FRAMEWORKS (ANTI-TEMPLATE FATIGUE):
+  Every word in the headline must target high-search-volume investor queries (NEVER use zero-volume abstract phrases like "Market Entry", "Market Opportunity", "Strategic Shifts", or "Efficiency Drive"). Rotate dynamically across these 7 keyword-rich frameworks:
+  1. IPO Price Band, Dates & Lot Size:
+     [Company] IPO: Price Band ₹[X]–₹[Y], Issue Dates, Lot Size, GMP & RHP Details
+  2. IPO Valuation & Peer P/E Comparison:
+     [Company] IPO Review: ₹[X] Cr Issue Size, P/E Valuation vs Listed Peers & Financials
+  3. SEBI DRHP / RHP Approval & Pipeline:
+     [Company] IPO: SEBI [DRHP/RHP] Approval, ₹[X] Cr Issue Size, Dates & Business Model
+  4. Listing Debuts & Allotment:
+     [Company] IPO Listing: Debuts at [X]% Premium on NSE/BSE, Issue Price & Post-Listing Analysis
+  5. Subscription Status & GMP Today:
+     [Company] IPO Subscription Status: [X]x Booked, QIB vs Retail Demand & GMP Today
+  6. Listed Equities, Earnings & Corporate Filings:
+     [Company] Share Price & [Q1/Q2/Q3/Q4 Results / Deal]: Revenue, Net Profit & NSE/BSE Filing
   7. Market Movement & Sector Surges:
-     Why [Company] Shares Are Surging: [Key Trigger] & Long-Term Financial Impact
+     [Company] Share Price in Focus: [Key Catalyst], Valuation Multiples & Market Impact
 
 - CRITICAL GREY MARKET (GMP) MULTI-SOURCE COMPARISON RULE (HERMES DIRECTIVE):
   - When verified GMP data is present, you MUST cite and compare at least 3-4 tracking platforms by name:
@@ -220,6 +219,10 @@ SKILL_DIR_CANDIDATES = (
     os.path.join(_ROOT_DIR, "skills", "fintech-editorial-writer"),
     os.path.join(_ROOT_DIR, ".agent", "skills", "fintech-editorial-writer"),
 )
+NEILPATEL_SKILL_CANDIDATES = (
+    os.path.join(_ROOT_DIR, "skills", "neilpatel-seo-ai-visibility"),
+    os.path.join(_ROOT_DIR, ".agent", "skills", "neilpatel-seo-ai-visibility"),
+)
 
 
 def _find_skill_file(filename: str) -> Optional[str]:
@@ -242,6 +245,19 @@ def load_editorial_style_guide() -> str:
         return ""
 
 
+def load_neilpatel_elements_guide() -> str:
+    """Loads elements_guide.md from the neilpatel-seo-ai-visibility skill directory."""
+    for d in NEILPATEL_SKILL_CANDIDATES:
+        p = os.path.join(d, "elements_guide.md")
+        if os.path.isfile(p):
+            try:
+                with open(p, "r", encoding="utf-8") as f:
+                    return f.read().strip()
+            except Exception:
+                return ""
+    return ""
+
+
 def load_banned_phrases() -> list:
     """Loads non-comment banned phrases from banned_phrases.txt in the fintech-editorial-writer skill."""
     p = _find_skill_file("banned_phrases.txt")
@@ -259,9 +275,10 @@ def load_banned_phrases() -> list:
 
 
 def build_system_instruction() -> str:
-    """Returns SYSTEM_INSTRUCTION enriched with S1 style_guide.md and banned_phrases.txt."""
+    """Returns SYSTEM_INSTRUCTION enriched with S1 style_guide.md, Neil Patel elements_guide.md, and banned_phrases.txt."""
     base = SYSTEM_INSTRUCTION.strip()
     guide = load_editorial_style_guide()
+    np_guide = load_neilpatel_elements_guide()
     banned = load_banned_phrases()
     extras = []
     if guide:
@@ -269,6 +286,11 @@ def build_system_instruction() -> str:
                       "S1 FINTECH EDITORIAL WRITER STYLE GUIDE (MANDATORY):\n"
                       "========================================================================================\n"
                       + guide)
+    if np_guide:
+        extras.append("========================================================================================\n"
+                      "NEIL PATEL SEO, GEO & AI VISIBILITY 8-ELEMENT PLAYBOOK (MANDATORY):\n"
+                      "========================================================================================\n"
+                      + np_guide)
     if banned:
         extras.append("STRICTLY BANNED PHRASES (NEVER OUTPUT ANY OF THESE):\n- " + "\n- ".join(banned))
     return base + ("\n\n" + "\n\n".join(extras) if extras else "") + "\n"
@@ -290,12 +312,20 @@ def get_internal_link_candidates(entity: str = "", category: str = "", title: st
 
     if is_ipo_topic:
         candidates.append({
-            "anchor": "IPO Grey Market Premium (GMP) tracker",
-            "url": "https://ipobulletin.com/gmp-updates/",
+            "anchor": "live IPO calendar and bidding schedule",
+            "url": "https://ipobulletin.com/ipo-calendar/",
         })
         candidates.append({
             "anchor": "open and upcoming IPO calendar",
             "url": "https://ipobulletin.com/open-ipos/",
+        })
+        candidates.append({
+            "anchor": "IPO Grey Market Premium (GMP) tracker",
+            "url": "https://ipobulletin.com/gmp-updates/",
+        })
+        candidates.append({
+            "anchor": "IPO allotment status verification hub",
+            "url": "https://ipobulletin.com/check-allotment/",
         })
         candidates.append({
             "anchor": "upcoming mainboard and SME IPO pipeline",
@@ -309,6 +339,10 @@ def get_internal_link_candidates(entity: str = "", category: str = "", title: st
         candidates.append({
             "anchor": "Indian market indices dashboard",
             "url": "https://ipobulletin.com/indian-indices/",
+        })
+        candidates.append({
+            "anchor": "live IPO calendar and primary market schedule",
+            "url": "https://ipobulletin.com/ipo-calendar/",
         })
         candidates.append({
             "anchor": "open IPO subscription tracker",
@@ -1192,7 +1226,29 @@ def generate_article(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any
             cleaned_html, n_empty = drop_empty_rows(cleaned_html)
             if n_empty:
                 print(f"[CLEAN] Dropped {n_empty} table row(s) with no data")
-            # Inject Schema.org JSON-LD (NewsArticle, FAQPage, BreadcrumbList, FinancialProduct)
+            # Apply Neil Patel SEO & AI Visibility Elements (Direct Answer Lead class, Key Takeaways box, Title & Excerpt Keywords)
+            try:
+                from seo.neilpatel_elements import apply_neilpatel_elements, optimize_post_title_and_excerpt
+                opt_title, opt_excerpt = optimize_post_title_and_excerpt(
+                    title=article.get("title", ""),
+                    excerpt=article.get("excerpt", ""),
+                    content_html=cleaned_html,
+                    entity=entity_name,
+                    category=article.get("category", ""),
+                )
+                if opt_title:
+                    article["title"] = opt_title
+                if opt_excerpt:
+                    article["excerpt"] = opt_excerpt
+                cleaned_html = apply_neilpatel_elements(
+                    cleaned_html,
+                    title=article.get("title", ""),
+                    entity=entity_name,
+                    category=article.get("category", ""),
+                )
+            except Exception as np_err:
+                print(f"[WARN] Could not apply Neil Patel SEO elements: {np_err}")
+            # Inject Schema.org JSON-LD (NewsArticle, FAQPage, BreadcrumbList, FinancialProduct, Dataset)
             try:
                 from seo.ai_schema_builder import inject_schema_into_html
 

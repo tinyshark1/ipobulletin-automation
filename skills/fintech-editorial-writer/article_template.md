@@ -18,6 +18,16 @@
   <strong>MUMBAI, [MONTH DD, YYYY]</strong> — [Company Name] ([Board: Mainboard / NSE Emerge / BSE SME]) [concise 2-3 sentence summary stating the exact corporate event, verified issue size in ₹ Crore, price band, or financial result, and the primary exchange/regulator filing reference].
 </p>
 
+<!-- 1B. EXECUTIVE KEY TAKEAWAYS BOX (3 scannable bullets for readers & AI Overviews) -->
+<div class="ipo-key-takeaways" style="margin: 18px 0 24px 0; padding: 16px 20px; background: rgba(56, 189, 248, 0.07); border-left: 4px solid #0284c7; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.22); border-left-width: 4px; text-align: left;">
+  <p style="margin: 0 0 8px 0; font-size: 0.86rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #38bdf8; text-align: left;">Key Takeaways at a Glance</p>
+  <ul style="margin: 0; padding-left: 18px; font-size: 0.92rem; color: inherit; line-height: 1.6; text-align: left;">
+    <li><strong>Issue &amp; Valuation Snapshot:</strong> [Exact issue size in ₹ Crore, price band ₹Low–₹High, or core corporate action metric].</li>
+    <li><strong>Timeline &amp; Lot Economics:</strong> [Confirmed open/close/listing dates and minimum 1-lot retail outlay in ₹].</li>
+    <li><strong>Filing &amp; Market Context:</strong> [Primary regulator/exchange filing source and verified subscription or grey market tracking status].</li>
+  </ul>
+</div>
+
 <!-- 2. KEY DATES & TIMELINE TABLE (Include ONLY rows with confirmed dates in the dossier) -->
 <h2>[Company Name] IPO: Confirmed Schedule &amp; Key Dates</h2>
 <p style="text-align: left;">

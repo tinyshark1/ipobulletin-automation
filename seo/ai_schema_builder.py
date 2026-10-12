@@ -163,7 +163,7 @@ def build_schema_jsonld(
         "inLanguage": "en-IN",
         "speakable": {
             "@type": "SpeakableSpecification",
-            "cssSelector": [".entry-title", ".ipob-post-excerpt", ".ipo-direct-answer", "h1", ".lead"]
+            "cssSelector": [".entry-title", ".ipob-post-excerpt", ".ipo-direct-answer", ".ipo-key-takeaways", "h1", ".lead"]
         },
         "publisher": {
             "@type": "Organization",
@@ -191,6 +191,30 @@ def build_schema_jsonld(
 
     if image_url:
         news_article["image"] = [image_url]
+
+    # Neil Patel Element 5 & 6: Machine-Validated Authority Citations, Mentions & DefinedTerm Glossary
+    try:
+        from seo.neilpatel_elements import (
+            extract_defined_terms,
+            extract_primary_citations,
+            extract_structured_datasets,
+        )
+        cit_data = extract_primary_citations(content_html)
+        if cit_data.get("citations"):
+            news_article["citation"] = cit_data["citations"]
+        if cit_data.get("mentions"):
+            news_article["mentions"] = cit_data["mentions"]
+
+        about_nodes: List[Dict[str, Any]] = []
+        if entity:
+            about_nodes.append({"@type": "Organization", "name": entity})
+        defined_terms = extract_defined_terms(content_html)
+        if defined_terms:
+            about_nodes.extend(defined_terms[:4])
+        if about_nodes:
+            news_article["about"] = about_nodes
+    except Exception:
+        extract_structured_datasets = None  # type: ignore
 
     graph = [news_article]
 
@@ -297,6 +321,15 @@ def build_schema_jsonld(
             fin_product["feesAndCommissionsSpecification"] = f"Minimum retail bid: {ipo_metrics['retailMin']}"
 
         graph.append(fin_product)
+
+    # 5. Neil Patel Element 3: Original Data & Comparison Table Schema (`Dataset` — 82% AI Citation Format)
+    try:
+        if extract_structured_datasets is not None:
+            datasets = extract_structured_datasets(content_html=content_html, title=title, url=url, entity=entity)
+            if datasets:
+                graph.extend(datasets)
+    except Exception:
+        pass
 
     schema_wrapper = {
         "@context": "https://schema.org",
