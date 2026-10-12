@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5360,
+      "title": "Ravita Engg. IPO: Price Band ₹105–₹112, Issue Size & Key Offer Details",
+      "link": "https://ipobulletin.com/ipo-news-analysis/ravita-engg-ipo-price-band-%e2%82%b9105-%e2%82%b9112-issue-size-key-offer-details/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-12 08:59:41 AM IST"
+    },
+    {
       "id": 5353,
       "title": "Why India's 10-Year Bond Yield Surged: RBI Liquidity Tightening & Market Impact",
       "link": "https://ipobulletin.com/market-analysis/why-indias-10-year-bond-yield-surged-rbi-liquidity-tightening-market-impact/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/inwit-take-private-financing-signals-valuation-strategic-shifts/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-11 09:50:16 AM IST"
-    },
-    {
-      "id": 5223,
-      "title": "Tonbo Imaging IPO: SEBI Nod, Defence Tech Focus & Market Opportunity",
-      "link": "https://ipobulletin.com/ipo-news-analysis/tonbo-imaging-ipo-sebi-nod-defence-tech-focus-market-opportunity/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-11 08:50:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-12 07:56:07 AM IST",
+  "last_updated_at": "2026-10-12 08:59:41 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 07:56:07 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 08:59:41 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-12T14:29:41+05:30",
+      "outcome": "published",
+      "reason": "#5360",
+      "run_id": "38226724029",
+      "run_number": "1302",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 144,
+        "posts": [
+          5360
+        ]
+      }
+    },
     {
       "at": "2026-10-12T14:26:18+05:30",
       "outcome": "held",
@@ -890,25 +909,6 @@
       "run_number": "1243",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-11T10:21:32+05:30",
-      "outcome": "published",
-      "reason": "#5209",
-      "run_id": "38112806644",
-      "run_number": "1242",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 104,
-        "posts": [
-          5209
-        ]
-      }
     }
   ]
 }

@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-01T04:26:34",
-   "slug": "paramount-syntex-ipo-sme-debut-valuation-outlook-early-subscription-trends",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1909f59b8d81410d",
-   "story": "listing_day",
-   "sector": null,
-   "scene_id": "product",
-   "setting": "in Kolkata",
-   "shot": "wide establishing shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "new cars rolling off a bright assembly line",
-   "hint_source": "keyword",
-   "hint_sector": "automobile"
-  },
-  {
    "date": "2026-10-01T05:25:41",
    "slug": "rkfashion-ipo-price-band-gmp-trends-allotment-outlook",
    "model": "gemini-2.5-flash-image",
@@ -2706,24 +2690,43 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "WHY 63 MOONS TECH SURGED 12 \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-12T08:59:34",
+   "slug": "ravita-engg-ipo-price-band-105112-issue-size-key-offer-details",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "43676f45868ec6ce",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:infrastructure",
+   "setting": "in Pune",
+   "shot": "low-angle shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "engineers installing large metal ventilation ducts and air conditioning units in a commercial building",
+   "hint_source": "profile",
+   "hint_sector": "infrastructure",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "RAVITA ENGG \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 9.186
+  "2026-10": 9.225
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 158
+  "2026-10": 159
  },
- "provider_seq": 163,
+ "provider_seq": 164,
  "spend": {
-  "2026-10": 0.0352
+  "2026-10": 0.0362
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 43,
-   "profile": 30
+   "vision": 44,
+   "profile": 31
   }
  }
 }
