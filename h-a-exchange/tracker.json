@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 03:54:47 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-12T21:52:41+05:30",
+      "outcome": "not_due",
+      "reason": "not due: slot 2026-10-12T21 already has post #5392",
+      "run_id": "38276870925",
+      "run_number": "1318",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 0
+      }
+    },
+    {
       "at": "2026-10-12T21:24:47+05:30",
       "outcome": "published",
       "reason": "#5392",
@@ -902,15 +918,6 @@
           5249
         ]
       }
-    },
-    {
-      "at": "2026-10-11T17:54:18+05:30",
-      "outcome": "not_due",
-      "reason": "IST 17:54: on pace for hour 17 (11/11 allowed by this hour)",
-      "run_id": "38139117861",
-      "run_number": "1258",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
