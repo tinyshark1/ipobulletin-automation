@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5382,
+      "title": "ICICI Prudential AMC Q2: Profit Up 6%, ₹30 Dividend Declared",
+      "link": "https://ipobulletin.com/market-analysis/icici-prudential-amc-q2-profit-up-6-%e2%82%b930-dividend-declared/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-12 01:58:57 PM IST"
+    },
+    {
       "id": 5377,
       "title": "Grey Market Premium: Unofficial Mechanics, Kostak & Sauda Risks Explained",
       "link": "https://ipobulletin.com/ipo-guides/grey-market-premium-unofficial-mechanics-kostak-sauda-risks-explained/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/fusion-cx-ipo-%e2%82%b9120-cr-pre-ipo-investment-signals-investor-confidence/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-11 02:49:41 PM IST"
-    },
-    {
-      "id": 5259,
-      "title": "Indian Equities: 10 Factors to Watch for Monday's Trading Session",
-      "link": "https://ipobulletin.com/market-analysis/indian-equities-10-factors-to-watch-for-mondays-trading-session/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-11 01:49:48 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-12 12:39:09 PM IST",
+  "last_updated_at": "2026-10-12 01:58:57 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 12:39:09 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 01:58:57 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-12T19:28:57+05:30",
+      "outcome": "published",
+      "reason": "#5382",
+      "run_id": "38259337451",
+      "run_number": "1311",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 165,
+        "posts": [
+          5382
+        ]
+      }
+    },
     {
       "at": "2026-10-12T18:45:45+05:30",
       "outcome": "not_due",
@@ -893,25 +912,6 @@
       "run_number": "1252",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-11T14:20:59+05:30",
-      "outcome": "published",
-      "reason": "#5223",
-      "run_id": "38126142855",
-      "run_number": "1251",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 91,
-        "posts": [
-          5223
-        ]
-      }
     }
   ]
 }
