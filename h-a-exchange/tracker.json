@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5392,
+      "title": "West Coast Paper & PVR Inox: What Drives 52-Week Highs Amidst Market Dip",
+      "link": "https://ipobulletin.com/market-analysis/west-coast-paper-pvr-inox-what-drives-52-week-highs-amidst-market-dip/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-12 03:54:47 PM IST"
+    },
+    {
       "id": 5388,
       "title": "Anchor Investor Norms Impact: What Volatility Means for IPO Market",
       "link": "https://ipobulletin.com/market-analysis/anchor-investor-norms-impact-what-volatility-means-for-ipo-market/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/indian-it-re-evaluating-green-card-impact-us-immigration-policy/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-12 01:53:59 AM IST"
-    },
-    {
-      "id": 5276,
-      "title": "NTPC: Equity Partnership Drive Targets Co-Generation Growth & Efficiency",
-      "link": "https://ipobulletin.com/market-analysis/ntpc-equity-partnership-drive-targets-co-generation-growth-efficiency/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-11 03:50:24 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-12 03:01:50 PM IST",
+  "last_updated_at": "2026-10-12 03:54:47 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 03:01:50 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 03:54:47 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-12T21:24:47+05:30",
+      "outcome": "published",
+      "reason": "#5392",
+      "run_id": "38273437269",
+      "run_number": "1317",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 103,
+        "posts": [
+          5392
+        ]
+      }
+    },
     {
       "at": "2026-10-12T20:52:58+05:30",
       "outcome": "not_due",
@@ -892,25 +911,6 @@
       "run_number": "1258",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-11T17:18:49+05:30",
-      "outcome": "published",
-      "reason": "#5240",
-      "run_id": "38136833948",
-      "run_number": "1257",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 80,
-        "posts": [
-          5240
-        ]
-      }
     }
   ]
 }

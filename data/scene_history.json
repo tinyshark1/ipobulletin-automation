@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-01T08:30:33",
-   "slug": "nityas-gems-jewellery-ipo-valuation-sector-benchmarks-grey-market-signals",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "1c1c1d8c0c1a383d",
-   "story": "gmp",
-   "sector": "jewellery",
-   "scene_id": "product",
-   "setting": "in Kolkata",
-   "shot": "low-angle shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "gold necklaces and diamond rings in a softly lit showroom case",
-   "hint_source": "keyword",
-   "hint_sector": "jewellery"
-  },
-  {
    "date": "2026-10-01T09:27:23",
    "slug": "inox-air-products-ipo-771-cr-ofs-filed-valuation-industrial-gas-sector-outlook",
    "model": "gemini-3.1-flash-image",
@@ -2721,23 +2705,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "VAIBHAV VYAPAAR \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-12T15:54:36",
+   "slug": "west-coast-paper-pvr-inox-what-drives-52-week-highs-amidst-market-dip",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1d3d3bd7f7db4f66",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:paper",
+   "setting": "in Bengaluru",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "giant rolls in a mill",
+   "hint_source": "keyword",
+   "hint_sector": "paper",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WEST COAST PAPER & PVR INOX \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 9.493
+  "2026-10": 9.56
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 163
+  "2026-10": 164
  },
- "provider_seq": 168,
+ "provider_seq": 169,
  "spend": {
-  "2026-10": 0.039
+  "2026-10": 0.0394
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 48,
+   "vision": 49,
    "profile": 33
   }
  }
