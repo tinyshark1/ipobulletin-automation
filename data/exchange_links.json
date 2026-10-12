@@ -629,7 +629,8 @@
  "rkfashionaccessories": {
   "dates": [
    "2026-10-05",
-   "2026-10-07"
+   "2026-10-07",
+   "2026-10-12"
   ],
   "name": "R.K. Fashion Accessories Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RKFAL&series=SME&type=Past"
@@ -705,6 +706,14 @@
   ],
   "name": "Skyways Air Services Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SKYWAYS&series=EQ&type=Past"
+ },
+ "smcglobalsecurities": {
+  "dates": [
+   "2026-10-05",
+   "2026-10-09"
+  ],
+  "name": "SMC Global Securities Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMCG04&series=DEBT&type=Past"
  },
  "sonaselection": {
   "dates": [
