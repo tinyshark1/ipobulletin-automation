@@ -124,5 +124,11 @@
   "sector": "information_technology",
   "updated": "2026-10-09",
   "what_it_does": "people working on computers, developing software and providing technology services"
+ },
+ "zetwerk": {
+  "confidence": "high",
+  "sector": "manufacturing",
+  "updated": "2026-10-12",
+  "what_it_does": "a factory floor with workers operating machinery, alongside a computer screen displaying a digital marketplace connecting manufacturers"
  }
 }

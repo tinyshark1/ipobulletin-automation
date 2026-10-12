@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5348,
+      "title": "Zetwerk IPO: $2.6B Valuation Target, Growth Strategy & Investor Outlook",
+      "link": "https://ipobulletin.com/ipo-news-analysis/zetwerk-ipo-2-6b-valuation-target-growth-strategy-investor-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-12 06:32:01 AM IST"
+    },
+    {
       "id": 5344,
       "title": "Lenskart Solutions: Block Deal Triggers 5% Dip, Alpha Wave Exits & Growth Outlook",
       "link": "https://ipobulletin.com/market-analysis/lenskart-solutions-block-deal-triggers-5-dip-alpha-wave-exits-growth-outlook/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/sebi-ai-ml-guidelines-soon-reshaping-indian-capital-markets/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-11 07:49:34 AM IST"
-    },
-    {
-      "id": 5217,
-      "title": "Q2 Earnings Week: HDFC Bank, IT Majors Lead 129 Companies Reporting",
-      "link": "https://ipobulletin.com/market-analysis/q2-earnings-week-hdfc-bank-it-majors-lead-129-companies-reporting/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-11 06:56:41 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-12 05:58:29 AM IST",
+  "last_updated_at": "2026-10-12 06:32:01 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 05:58:29 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 06:32:01 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-12T12:02:02+05:30",
+      "outcome": "published",
+      "reason": "#5348",
+      "run_id": "38212820833",
+      "run_number": "1296",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 95,
+        "posts": [
+          5348
+        ]
+      }
+    },
     {
       "at": "2026-10-12T11:28:29+05:30",
       "outcome": "published",
@@ -891,25 +910,6 @@
       "run_number": "1237",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-11T07:19:29+05:30",
-      "outcome": "published",
-      "reason": "#5201",
-      "run_id": "38103026779",
-      "run_number": "1236",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 107,
-        "posts": [
-          5201
-        ]
-      }
     }
   ]
 }
