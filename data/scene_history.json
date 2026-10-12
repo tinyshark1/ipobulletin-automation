@@ -1,19 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-09-30T23:23:00",
-   "slug": "shiva-cement-merger-with-jsw-cement-541-swap-ratio-signals-growth",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7197298b168f985e",
-   "story": "ipo_open",
-   "sector": "infrastructure",
-   "scene_id": "story:ipo_open:1",
-   "setting": "in Surat",
-   "shot": "wide establishing shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style"
-  },
-  {
    "date": "2026-10-01T01:25:44",
    "slug": "fed-cools-rate-hikes-what-falling-yields-mean-for-global-markets",
    "model": "gemini-3.1-flash-image",
@@ -2691,17 +2678,36 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "HCLTECH Q2 RESULTS \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-12T03:56:22",
+   "slug": "moonshot-shareholder-dispute-settlement-talks-ipo-valuation-impact",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "13330f1f06071244",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:3",
+   "setting": "in Chennai",
+   "shot": "over-the-shoulder shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 8.918
+  "2026-10": 8.985
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 154
+  "2026-10": 155
  },
- "provider_seq": 159,
+ "provider_seq": 160,
  "spend": {
   "2026-10": 0.0322
  },
