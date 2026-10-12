@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5377,
+      "title": "Grey Market Premium: Unofficial Mechanics, Kostak & Sauda Risks Explained",
+      "link": "https://ipobulletin.com/ipo-guides/grey-market-premium-unofficial-mechanics-kostak-sauda-risks-explained/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-12 12:39:09 PM IST"
+    },
+    {
       "id": 5373,
       "title": "Equity Mutual Funds: ₹38,306 Cr Inflow Signals Investor Confidence",
       "link": "https://ipobulletin.com/market-analysis/equity-mutual-funds-%e2%82%b938306-cr-inflow-signals-investor-confidence/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/indian-equities-10-factors-to-watch-for-mondays-trading-session/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-11 01:49:48 PM IST"
-    },
-    {
-      "id": 5249,
-      "title": "Bonfiglioli Transmissions IPO: OFS Structure, Business Model & Market Entry",
-      "link": "https://ipobulletin.com/ipo-news-analysis/bonfiglioli-transmissions-ipo-ofs-structure-business-model-market-entry/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-11 12:55:50 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-12 11:55:30 AM IST",
+  "last_updated_at": "2026-10-12 12:39:09 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 11:55:30 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 12:39:09 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-12T18:09:09+05:30",
+      "outcome": "published",
+      "reason": "#5377",
+      "run_id": "38250070882",
+      "run_number": "1309",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 3,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 104,
+        "posts": [
+          5377
+        ]
+      }
+    },
     {
       "at": "2026-10-12T17:25:30+05:30",
       "outcome": "published",
@@ -893,25 +912,6 @@
       "run_number": "1250",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-11T13:19:34+05:30",
-      "outcome": "published",
-      "reason": "#5220",
-      "run_id": "38122593345",
-      "run_number": "1249",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 94,
-        "posts": [
-          5220
-        ]
-      }
     }
   ]
 }
