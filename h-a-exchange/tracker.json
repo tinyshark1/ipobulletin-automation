@@ -114,6 +114,15 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 07:59:44 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-13T13:54:32+05:30",
+      "outcome": "not_due",
+      "reason": "IST 13:54: last post 25 min ago (min gap 25 min)",
+      "run_id": "38369036670",
+      "run_number": "1354",
+      "event": "schedule",
+      "source": "schedule"
+    },
+    {
       "at": "2026-10-13T13:29:44+05:30",
       "outcome": "published",
       "reason": "#5465",
@@ -900,22 +909,6 @@
         "posts": [
           5344
         ]
-      }
-    },
-    {
-      "at": "2026-10-12T11:23:04+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: near-duplicate of recent post 'IPO Shares: $14 Billion Lock-in Expiry & What Investors Must Watch'",
-      "run_id": "38209799138",
-      "run_number": "1294",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 101
       }
     }
   ]
