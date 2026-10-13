@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-01T17:18:30",
-   "slug": "sebi-new-document-verification-system-boosts-investor-trust-market-integrity",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "1b3b2b2b2d490f2f",
-   "story": "regulation",
-   "sector": "exchanges",
-   "scene_id": "story:regulation:2",
-   "setting": "in Bengaluru",
-   "shot": "low-angle shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null
-  },
-  {
    "date": "2026-10-01T17:25:45",
    "slug": "indian-indices-market-terminal-signals-key-triggers-for-investors",
    "model": "gemini-3.1-flash-image",
@@ -2739,24 +2723,43 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "WARREN BUFFETT SHARE PRICE & N \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-13T07:59:37",
+   "slug": "boes-greene-uk-rates-insufficient-inflation-risk-amid-imf-growth-forecast",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "470a43e7c99c84d7",
+   "story": "ipo_open",
+   "sector": "banking",
+   "scene_id": "product:financial_services",
+   "setting": "in Pune",
+   "shot": "eye-level candid shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "economists in a meeting room discussing charts and data projections on screens and whiteboards",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BOE'S GREENE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 9.895
+  "2026-10": 9.962
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 169
+  "2026-10": 170
  },
- "provider_seq": 174,
+ "provider_seq": 175,
  "spend": {
-  "2026-10": 0.0422
+  "2026-10": 0.0432
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 53,
-   "profile": 35
+   "vision": 54,
+   "profile": 36
   }
  }
 }
