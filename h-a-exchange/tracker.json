@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 02:58:17 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-13T21:26:45+05:30",
+      "outcome": "api_error",
+      "reason": "gemini-2.0-flash: ClientError 404 NOT_FOUND. {'error': {'code': 404, 'message': 'Publisher model `projects/501 (x2); gemini-2.5-pro: ClientError 404 NOT_FOUND. {'error': {'code': 404, 'message': 'Publisher model `projects/501; gemini-flash-lite-latest: HTTP 503",
+      "run_id": "38425894493",
+      "run_number": "1373",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 6,
+        "recovery": false,
+        "candidates": 119
+      }
+    },
+    {
       "at": "2026-10-13T20:53:31+05:30",
       "outcome": "not_due",
       "reason": "IST 20:53: on pace for hour 20 (14/14 allowed by this hour)",
@@ -895,15 +911,6 @@
           5388
         ]
       }
-    },
-    {
-      "at": "2026-10-12T19:56:13+05:30",
-      "outcome": "not_due",
-      "reason": "IST 19:56: on pace for hour 19 (13/13 allowed by this hour)",
-      "run_id": "38262874113",
-      "run_number": "1313",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
