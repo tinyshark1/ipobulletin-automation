@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5456,
+      "title": "Warren Buffett Share Price & News: Millionaire at 32 — His Youth Wealth-Building Advice",
+      "link": "https://ipobulletin.com/expert-opinions/warren-buffett-share-price-news-millionaire-at-32-his-youth-wealth-building-advice/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-13 06:59:19 AM IST"
+    },
+    {
       "id": 5450,
       "title": "HD Fire Protect IPO: 15% Subscribed, 32% GMP & Valuation Insights",
       "link": "https://ipobulletin.com/ipo-news-analysis/hd-fire-protect-ipo-15-subscribed-32-gmp-valuation-insights/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/why-indias-10-year-bond-yield-surged-rbi-liquidity-tightening-market-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-12 07:56:07 AM IST"
-    },
-    {
-      "id": 5348,
-      "title": "Zetwerk IPO: $2.6B Valuation Target, Growth Strategy & Investor Outlook",
-      "link": "https://ipobulletin.com/ipo-news-analysis/zetwerk-ipo-2-6b-valuation-target-growth-strategy-investor-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-12 06:32:01 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-13 05:54:36 AM IST",
+  "last_updated_at": "2026-10-13 06:59:19 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 05:54:36 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 06:59:19 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-13T12:29:19+05:30",
+      "outcome": "published",
+      "reason": "#5456",
+      "run_id": "38359671177",
+      "run_number": "1349",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 165,
+        "posts": [
+          5456
+        ]
+      }
+    },
     {
       "at": "2026-10-13T11:58:48+05:30",
       "outcome": "not_due",
@@ -899,15 +918,6 @@
           5334
         ]
       }
-    },
-    {
-      "at": "2026-10-12T08:52:45+05:30",
-      "outcome": "not_due",
-      "reason": "IST 08:52: last post 23 min ago (min gap 25 min)",
-      "run_id": "38199506372",
-      "run_number": "1289",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
