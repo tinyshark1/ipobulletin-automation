@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-02T01:26:26",
-   "slug": "indian-rupee-crude-above-100-rising-us-yields-pressure-inr-bonds",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "050db31d4d6b733e",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:3",
-   "setting": "in Coimbatore",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null
-  },
-  {
    "date": "2026-10-02T02:25:53",
    "slug": "ipo-preview-shah-investors-home-ipo-1-in-17-retail-outlook-75-grey-market-signal",
    "model": "gemini-2.5-flash-image",
@@ -2748,24 +2732,43 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-10-13T10:55:18",
+   "slug": "sbi-research-share-price-news-ltcg-tax-removal-proposed-to-attract-foreign-equity",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "bc78eace998f2fbd",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Pune",
+   "shot": "low-angle shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "economists at desks with computers, charts, and financial newspapers, discussing market data",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SBI RESEARCH SHARE PRICE & NEW \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 10.068
+  "2026-10": 10.135
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 172
+  "2026-10": 173
  },
- "provider_seq": 177,
+ "provider_seq": 178,
  "spend": {
-  "2026-10": 0.0436
+  "2026-10": 0.0446
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 55,
-   "profile": 36
+   "vision": 56,
+   "profile": 37
   }
  }
 }
