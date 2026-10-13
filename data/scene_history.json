@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-01T12:32:32",
-   "slug": "fintech-ipos-indias-30000-cr-pipeline-faces-listing-volatility",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "db4f51d3d7cd5e5b",
-   "story": "listing_day",
-   "sector": null,
-   "scene_id": "product",
-   "setting": "in Bengaluru",
-   "shot": "wide establishing shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a phone making a UPI payment at a shop counter",
-   "hint_source": "keyword",
-   "hint_sector": "fintech_payments"
-  },
-  {
    "date": "2026-10-01T13:32:34",
    "slug": "anthropic-ipo-ais-catastrophic-risk-warning-vs-trillion-dollar-ambition",
    "model": "gemini-2.5-flash-image",
@@ -2733,23 +2717,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "PC JEWELLER SHARES: 5 \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-13T05:54:30",
+   "slug": "hd-fire-protect-ipo-15-subscribed-32-gmp-valuation-insights",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "8e96d6b5d9cbda06",
+   "story": "gmp",
+   "sector": null,
+   "scene_id": "product:plastics_pipes",
+   "setting": "in Kolkata",
+   "shot": "eye-level candid shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "engineers inspecting red industrial fire sprinkler valves and suppression pipes in a testing workshop",
+   "hint_source": "profile",
+   "hint_sector": "plastics_pipes",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "HD FIRE PROTECT \u00b7 GMP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 9.761
+  "2026-10": 9.828
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 167
+  "2026-10": 168
  },
- "provider_seq": 172,
+ "provider_seq": 173,
  "spend": {
-  "2026-10": 0.0412
+  "2026-10": 0.0416
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 52,
+   "vision": 53,
    "profile": 34
   }
  }

@@ -224,6 +224,14 @@
   "name": "Fascinate Textiles Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FASCINATE&series=SME&type=Past"
  },
+ "fusioncx": {
+  "dates": [
+   "2026-10-14",
+   "2026-10-16"
+  ],
+  "name": "Fusion CX Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FUSIONCX&series=EQ&type=Upcoming"
+ },
  "gajaalternativeassetmanagement": {
   "dates": [
    "2026-08-19",
@@ -266,7 +274,7 @@
    "2026-10-15"
   ],
   "name": "HD Fire Protect Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HDFIRE&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HDFIRE&series=EQ&type=Active"
  },
  "heromotors": {
   "dates": [
@@ -602,8 +610,8 @@
  },
  "ravitaengineeringservices": {
   "dates": [
-   "2026-10-13",
-   "2026-10-15"
+   "2026-10-14",
+   "2026-10-16"
   ],
   "name": "Ravita Engineering Services Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RAVITA&series=SME&type=Upcoming"
@@ -820,7 +828,7 @@
    "2026-10-15"
   ],
   "name": "Vaibhav Vyapaar Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LOANFRONT&series=SME&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LOANFRONT&series=SME&type=Active"
  },
  "varmoragranito": {
   "dates": [
