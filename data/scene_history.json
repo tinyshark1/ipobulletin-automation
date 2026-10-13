@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-01T17:25:45",
-   "slug": "indian-indices-market-terminal-signals-key-triggers-for-investors",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "2f734d4dd2d2c6c6",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product",
-   "setting": "in Mumbai",
-   "shot": "over-the-shoulder shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a container port with gantry cranes and stacked containers",
-   "hint_source": "keyword",
-   "hint_sector": "ports_shipping"
-  },
-  {
    "date": "2026-10-02T01:25:47",
    "slug": "tcs-best-buy-india-gcc-acquisition-signals-ai-native-growth-strategic-shift",
    "model": "gemini-3.1-flash-image",
@@ -2742,23 +2726,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BOE'S GREENE \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-13T09:01:00",
+   "slug": "fintech-stocks-upi-mdr-fee-delay-impacts-paytm-pine-labs-mobikwik",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "d39a9989cdcb1981",
+   "story": "ipo_open",
+   "sector": "fintech_payments",
+   "scene_id": "product:fintech_payments",
+   "setting": "in Indore",
+   "shot": "eye-level candid shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a phone making a UPI payment at a shop counter",
+   "hint_source": "keyword",
+   "hint_sector": "fintech_payments",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "FINTECH STOCKS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 9.962
+  "2026-10": 10.029
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 170
+  "2026-10": 171
  },
- "provider_seq": 175,
+ "provider_seq": 176,
  "spend": {
-  "2026-10": 0.0432
+  "2026-10": 0.0436
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 54,
+   "vision": 55,
    "profile": 36
   }
  }

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5477,
+      "title": "PNB Gilts Share Price: Q2 Net Profit Rebound, 12% Intraday Surge",
+      "link": "https://ipobulletin.com/market-analysis/pnb-gilts-share-price-q2-net-profit-rebound-12-intraday-surge/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-13 09:01:39 AM IST"
+    },
+    {
       "id": 5465,
       "title": "BoE's Greene: UK Rates Insufficient, Inflation Risk Amid IMF Growth Forecast",
       "link": "https://ipobulletin.com/market-analysis/boes-greene-uk-rates-insufficient-inflation-risk-amid-imf-growth-forecast/",
@@ -98,21 +105,35 @@
       "link": "https://ipobulletin.com/market-analysis/1komma5grad-1-35b-valuation-signals-green-energy-sector-growth/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-12 09:55:40 AM IST"
-    },
-    {
-      "id": 5360,
-      "title": "Ravita Engg. IPO: Price Band ₹105–₹112, Issue Size & Key Offer Details",
-      "link": "https://ipobulletin.com/ipo-news-analysis/ravita-engg-ipo-price-band-%e2%82%b9105-%e2%82%b9112-issue-size-key-offer-details/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-12 08:59:41 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-13 07:59:44 AM IST",
+  "last_updated_at": "2026-10-13 09:01:39 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 07:59:44 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 09:01:39 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-13T14:31:39+05:30",
+      "outcome": "published",
+      "reason": "#5477",
+      "run_id": "38373062789",
+      "run_number": "1356",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [
+          5474
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 175,
+        "posts": [
+          5477
+        ]
+      }
+    },
     {
       "at": "2026-10-13T14:26:01+05:30",
       "outcome": "no_candidate",
@@ -888,25 +909,6 @@
       "run_number": "1297",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-12T12:02:02+05:30",
-      "outcome": "published",
-      "reason": "#5348",
-      "run_id": "38212820833",
-      "run_number": "1296",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 95,
-        "posts": [
-          5348
-        ]
-      }
     }
   ]
 }
