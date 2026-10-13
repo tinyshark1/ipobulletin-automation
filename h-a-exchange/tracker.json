@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 07:59:44 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-13T14:26:01+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'IPO Shares: $14 Billion Lock-in Expiry & What Investors Must Watch'; quality gate: near-duplicate of recent post 'SEBI: AI/ML Guidelines Soon, Reshaping Indian Capital Markets'",
+      "run_id": "38372376046",
+      "run_number": "1355",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 107
+      }
+    },
+    {
       "at": "2026-10-13T13:54:32+05:30",
       "outcome": "not_due",
       "reason": "IST 13:54: last post 25 min ago (min gap 25 min)",
@@ -889,25 +905,6 @@
         "candidates": 95,
         "posts": [
           5348
-        ]
-      }
-    },
-    {
-      "at": "2026-10-12T11:28:29+05:30",
-      "outcome": "published",
-      "reason": "#5344",
-      "run_id": "38210169642",
-      "run_number": "1295",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 137,
-        "posts": [
-          5344
         ]
       }
     }
