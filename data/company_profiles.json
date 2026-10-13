@@ -5,6 +5,12 @@
   "updated": "2026-10-10",
   "what_it_does": "workers tending automated production machinery on a bright factory floor with stacked crates"
  },
+ "airtel money": {
+  "confidence": "high",
+  "sector": "mobile_payments",
+  "updated": "2026-10-13",
+  "what_it_does": "people in a busy market exchanging cash for digital credits on mobile phones, with small vendor stalls and customers holding smartphones"
+ },
  "black opal consultants": {
   "confidence": "high",
   "sector": "consulting",

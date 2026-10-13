@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5423,
+      "title": "Airtel Money: London Debut at 184.2p, £5B Valuation & Market Challenges",
+      "link": "https://ipobulletin.com/listing-day-reviews/airtel-money-london-debut-at-184-2p-5b-valuation-market-challenges/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-13 01:58:58 AM IST"
+    },
+    {
       "id": 5392,
       "title": "West Coast Paper & PVR Inox: What Drives 52-Week Highs Amidst Market Dip",
       "link": "https://ipobulletin.com/market-analysis/west-coast-paper-pvr-inox-what-drives-52-week-highs-amidst-market-dip/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/hcltech-q2-results-revenue-margins-it-sector-outlook-in-focus/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-12 03:00:00 AM IST"
-    },
-    {
-      "id": 5323,
-      "title": "Indian IT: Re-evaluating Green Card Impact & US Immigration Policy",
-      "link": "https://ipobulletin.com/market-analysis/indian-it-re-evaluating-green-card-impact-us-immigration-policy/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-12 01:53:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-12 03:54:47 PM IST",
+  "last_updated_at": "2026-10-13 01:58:58 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 03:54:47 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 01:58:58 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-13T07:28:58+05:30",
+      "outcome": "published",
+      "reason": "#5423",
+      "run_id": "38334534218",
+      "run_number": "1338",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 164,
+        "posts": [
+          5423
+        ]
+      }
+    },
     {
       "at": "2026-10-13T07:24:16+05:30",
       "outcome": "no_candidate",
@@ -867,15 +886,6 @@
       "reason": "IST 04:18: outside the publishing window 07:00-24:00",
       "run_id": "38181842974",
       "run_number": "1279",
-      "event": "schedule",
-      "source": "schedule"
-    },
-    {
-      "at": "2026-10-12T03:49:27+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 03:49: outside the publishing window 07:00-24:00",
-      "run_id": "38179949457",
-      "run_number": "1278",
       "event": "schedule",
       "source": "schedule"
     }

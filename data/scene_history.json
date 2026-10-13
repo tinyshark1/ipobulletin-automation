@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-01T09:27:23",
-   "slug": "inox-air-products-ipo-771-cr-ofs-filed-valuation-industrial-gas-sector-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "93a699878b293100",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product",
-   "setting": "in Lucknow",
-   "shot": "medium shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "new cars rolling off a bright assembly line",
-   "hint_source": "keyword",
-   "hint_sector": "automobile"
-  },
-  {
    "date": "2026-10-01T10:27:57",
    "slug": "top-stocks-unpacking-todays-triggers-their-market-trajectory",
    "model": "gemini-2.5-flash-image",
@@ -2724,24 +2708,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WEST COAST PAPER & PVR INOX \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-13T01:58:51",
+   "slug": "airtel-money-london-debut-at-1842p-5b-valuation-market-challenges",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0d0d99d3c68d998b",
+   "story": "listing_day",
+   "sector": "exchanges",
+   "scene_id": "product:fintech_payments",
+   "setting": "in Ahmedabad",
+   "shot": "eye-level candid shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "people in a busy market exchanging cash for digital credits on mobile phones, with small vendor stalls and customers holding smartphones",
+   "hint_source": "profile",
+   "hint_sector": "fintech_payments",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "AIRTEL MONEY \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 9.56
+  "2026-10": 9.627
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 164
+  "2026-10": 165
  },
- "provider_seq": 169,
+ "provider_seq": 170,
  "spend": {
-  "2026-10": 0.0394
+  "2026-10": 0.0404
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 49,
-   "profile": 33
+   "vision": 50,
+   "profile": 34
   }
  }
 }
