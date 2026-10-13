@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5504,
+      "title": "US Stocks: S&P 500, Nasdaq Dip on Chip Weakness & Mixed Earnings",
+      "link": "https://ipobulletin.com/market-analysis/us-stocks-sp-500-nasdaq-dip-on-chip-weakness-mixed-earnings/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-13 01:58:36 PM IST"
+    },
+    {
       "id": 5499,
       "title": "Citigroup Q3 Results: Profit Jumps 40% on IB, Wealth; Trading Dips",
       "link": "https://ipobulletin.com/market-analysis/citigroup-q3-results-profit-jumps-40-on-ib-wealth-trading-dips/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/anchor-investor-norms-impact-what-volatility-means-for-ipo-market/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-12 03:01:50 PM IST"
-    },
-    {
-      "id": 5382,
-      "title": "ICICI Prudential AMC Q2: Profit Up 6%, ₹30 Dividend Declared",
-      "link": "https://ipobulletin.com/market-analysis/icici-prudential-amc-q2-profit-up-6-%e2%82%b930-dividend-declared/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-12 01:58:57 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-13 12:59:52 PM IST",
+  "last_updated_at": "2026-10-13 01:58:36 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 12:59:52 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 01:58:36 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-13T19:28:36+05:30",
+      "outcome": "published",
+      "reason": "#5504",
+      "run_id": "38409118723",
+      "run_number": "1367",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 180,
+        "posts": [
+          5504
+        ]
+      }
+    },
     {
       "at": "2026-10-13T18:58:13+05:30",
       "outcome": "not_due",
@@ -891,15 +910,6 @@
           5373
         ]
       }
-    },
-    {
-      "at": "2026-10-12T16:52:33+05:30",
-      "outcome": "not_due",
-      "reason": "IST 16:52: on pace for hour 16 (10/10 allowed by this hour)",
-      "run_id": "38242218112",
-      "run_number": "1307",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
