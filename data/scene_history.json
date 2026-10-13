@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-01T10:27:57",
-   "slug": "top-stocks-unpacking-todays-triggers-their-market-trajectory",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "2909431e1bd32c41",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product",
-   "setting": "in Kolkata",
-   "shot": "medium shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "new cars rolling off a bright assembly line",
-   "hint_source": "keyword",
-   "hint_sector": "automobile"
-  },
-  {
    "date": "2026-10-01T10:28:56",
    "slug": "nifty-sensex-crash-fii-selling-bond-yields-trigger-95-lakh-cr-loss",
    "model": "gemini-2.5-flash-image",
@@ -2727,23 +2711,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "AIRTEL MONEY \u00b7 LISTING"
+  },
+  {
+   "date": "2026-10-13T03:55:57",
+   "slug": "mofsls-telecom-outlook-share-price-news-what-jios-offering-means-for-ril-airtel",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3ebfea7a786c0c2c",
+   "story": "ipo_open",
+   "sector": "telecom",
+   "scene_id": "product:telecom",
+   "setting": "in Coimbatore",
+   "shot": "close-up detail shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a telecom tower with antennas against an evening sky",
+   "hint_source": "keyword",
+   "hint_sector": "telecom",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MOFSL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 9.627
+  "2026-10": 9.694
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 165
+  "2026-10": 166
  },
- "provider_seq": 170,
+ "provider_seq": 171,
  "spend": {
-  "2026-10": 0.0404
+  "2026-10": 0.0408
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 50,
+   "vision": 51,
    "profile": 34
   }
  }

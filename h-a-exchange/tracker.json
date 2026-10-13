@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5435,
+      "title": "MOFSL's Telecom Outlook Share Price & News: What Jio's Offering Means for RIL, Airtel",
+      "link": "https://ipobulletin.com/market-analysis/mofsls-telecom-outlook-share-price-news-what-jios-offering-means-for-ril-airtel/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-13 03:56:03 AM IST"
+    },
+    {
       "id": 5428,
       "title": "Nifty & Sensex: Key Levels, Global Cues & Sector Outlook for Oct 13 Trading",
       "link": "https://ipobulletin.com/market-analysis/nifty-sensex-key-levels-global-cues-sector-outlook-for-oct-13-trading/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/nvidia-reflection-ai-acquisition-talks-signal-ai-market-consolidation/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-12 04:54:53 AM IST"
-    },
-    {
-      "id": 5334,
-      "title": "Moonshot: Shareholder Dispute Settlement Talks & IPO Valuation Impact",
-      "link": "https://ipobulletin.com/ipo-news-analysis/moonshot-shareholder-dispute-settlement-talks-ipo-valuation-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-12 03:56:28 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-13 02:54:02 AM IST",
+  "last_updated_at": "2026-10-13 03:56:03 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 02:54:02 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 03:56:03 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-13T09:26:03+05:30",
+      "outcome": "published",
+      "reason": "#5435",
+      "run_id": "38343849675",
+      "run_number": "1342",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 109,
+        "posts": [
+          5435
+        ]
+      }
+    },
     {
       "at": "2026-10-13T08:51:22+05:30",
       "outcome": "not_due",
@@ -887,15 +906,6 @@
       "reason": "IST 06:29: outside the publishing window 07:00-24:00",
       "run_id": "38190100260",
       "run_number": "1283",
-      "event": "schedule",
-      "source": "schedule"
-    },
-    {
-      "at": "2026-10-12T06:02:10+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 06:02: outside the publishing window 07:00-24:00",
-      "run_id": "38188365730",
-      "run_number": "1282",
       "event": "schedule",
       "source": "schedule"
     }
