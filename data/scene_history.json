@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-01T10:28:56",
-   "slug": "nifty-sensex-crash-fii-selling-bond-yields-trigger-95-lakh-cr-loss",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "0f0b0b5d1612170f",
-   "story": "market_wrap",
-   "sector": null,
-   "scene_id": "story:market_wrap:1",
-   "setting": "in Ahmedabad",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null
-  },
-  {
    "date": "2026-10-01T12:32:32",
    "slug": "fintech-ipos-indias-30000-cr-pipeline-faces-listing-volatility",
    "model": "gemini-3.1-flash-image",
@@ -2730,23 +2714,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MOFSL \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-13T04:58:39",
+   "slug": "pc-jeweller-shares-5-drop-after-16-rally-debt-free-status-q2-growth",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b7f7d57d49292900",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:jewellery",
+   "setting": "in Hyderabad",
+   "shot": "high-angle overhead shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "gold necklaces and diamond rings in a softly lit showroom case",
+   "hint_source": "keyword",
+   "hint_sector": "jewellery",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "PC JEWELLER SHARES: 5 \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 9.694
+  "2026-10": 9.761
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 166
+  "2026-10": 167
  },
- "provider_seq": 171,
+ "provider_seq": 172,
  "spend": {
-  "2026-10": 0.0408
+  "2026-10": 0.0412
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 51,
+   "vision": 52,
    "profile": 34
   }
  }

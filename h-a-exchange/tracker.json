@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5445,
+      "title": "Global Economy: IMF Raises 2026 Growth Forecast to 3.1%, Cites AI & Geopolitical Risks",
+      "link": "https://ipobulletin.com/market-analysis/global-economy-imf-raises-2026-growth-forecast-to-3-1-cites-ai-geopolitical-risks/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-13 04:59:13 AM IST"
+    },
+    {
       "id": 5435,
       "title": "MOFSL's Telecom Outlook Share Price & News: What Jio's Offering Means for RIL, Airtel",
       "link": "https://ipobulletin.com/market-analysis/mofsls-telecom-outlook-share-price-news-what-jios-offering-means-for-ril-airtel/",
@@ -98,21 +105,35 @@
       "link": "https://ipobulletin.com/market-analysis/lenskart-solutions-block-deal-triggers-5-dip-alpha-wave-exits-growth-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-12 05:58:29 AM IST"
-    },
-    {
-      "id": 5339,
-      "title": "Nvidia: Reflection AI Acquisition Talks Signal AI Market Consolidation",
-      "link": "https://ipobulletin.com/market-analysis/nvidia-reflection-ai-acquisition-talks-signal-ai-market-consolidation/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-12 04:54:53 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-13 03:56:03 AM IST",
+  "last_updated_at": "2026-10-13 04:59:13 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 03:56:03 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 04:59:13 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-13T10:29:13+05:30",
+      "outcome": "published",
+      "reason": "#5445",
+      "run_id": "38348918482",
+      "run_number": "1345",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [
+          5443
+        ],
+        "api_errors": 6,
+        "recovery": true,
+        "candidates": 164,
+        "posts": [
+          5445
+        ]
+      }
+    },
     {
       "at": "2026-10-13T10:26:24+05:30",
       "outcome": "api_error",
@@ -896,25 +917,6 @@
       "run_number": "1286",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-12T07:23:59+05:30",
-      "outcome": "published",
-      "reason": "#5323",
-      "run_id": "38193542659",
-      "run_number": "1285",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 79,
-        "posts": [
-          5323
-        ]
-      }
     }
   ]
 }
