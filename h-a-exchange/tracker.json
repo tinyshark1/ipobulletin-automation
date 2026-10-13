@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-12 03:54:47 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-13T07:24:16+05:30",
+      "outcome": "no_candidate",
+      "reason": "fact validation failed: Rejected: contains placeholder text; quality gate: near-duplicate of recent post 'SEBI: AI/ML Guidelines Soon, Reshaping Indian Capital Markets'",
+      "run_id": "38334171899",
+      "run_number": "1337",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 106
+      }
+    },
+    {
       "at": "2026-10-13T06:52:51+05:30",
       "outcome": "outside_window",
       "reason": "IST 06:52: outside the publishing window 07:00-24:00",
@@ -860,15 +876,6 @@
       "reason": "IST 03:49: outside the publishing window 07:00-24:00",
       "run_id": "38179949457",
       "run_number": "1278",
-      "event": "schedule",
-      "source": "schedule"
-    },
-    {
-      "at": "2026-10-12T03:18:24+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 03:18: outside the publishing window 07:00-24:00",
-      "run_id": "38177867917",
-      "run_number": "1277",
       "event": "schedule",
       "source": "schedule"
     }
