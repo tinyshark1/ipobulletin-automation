@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-02T02:25:53",
-   "slug": "ipo-preview-shah-investors-home-ipo-1-in-17-retail-outlook-75-grey-market-signal",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "00fbfe3b69e90bd6",
-   "story": "gmp",
-   "sector": "retail",
-   "scene_id": "product",
-   "setting": "in Bengaluru",
-   "shot": "eye-level candid shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "new cars rolling off a bright assembly line",
-   "hint_source": "keyword",
-   "hint_sector": "automobile"
-  },
-  {
    "date": "2026-10-02T03:25:54",
    "slug": "inox-air-products-ipo-771-cr-share-ofs-key-business-drivers",
    "model": "gemini-2.5-flash-image",
@@ -2751,24 +2735,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SBI RESEARCH SHARE PRICE & NEW \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-13T12:59:46",
+   "slug": "citigroup-q3-results-profit-jumps-40-on-ib-wealth-trading-dips",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4eccee86868e9ddd",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:banking_finance",
+   "setting": "in Delhi NCR",
+   "shot": "medium shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "bankers in suits and ties around a large conference table, reviewing financial charts and reports on laptops",
+   "hint_source": "profile",
+   "hint_sector": "banking_finance",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "CITIGROUP Q3 RESULTS: PROFIT \u00b7 Q3 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 10.135
+  "2026-10": 10.202
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 173
+  "2026-10": 174
  },
- "provider_seq": 178,
+ "provider_seq": 179,
  "spend": {
-  "2026-10": 0.0446
+  "2026-10": 0.0456
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 56,
-   "profile": 37
+   "vision": 57,
+   "profile": 38
   }
  }
 }
