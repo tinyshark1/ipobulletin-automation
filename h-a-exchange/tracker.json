@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5510,
+      "title": "SEBI T+3 IPO: Faster Listing, Allotment & Refund Timelines for Investors",
+      "link": "https://ipobulletin.com/ipo-guides/sebi-t3-ipo-faster-listing-allotment-refund-timelines-for-investors/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-13 02:58:17 PM IST"
+    },
+    {
       "id": 5504,
       "title": "US Stocks: S&P 500, Nasdaq Dip on Chip Weakness & Mixed Earnings",
       "link": "https://ipobulletin.com/market-analysis/us-stocks-sp-500-nasdaq-dip-on-chip-weakness-mixed-earnings/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/west-coast-paper-pvr-inox-what-drives-52-week-highs-amidst-market-dip/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-12 03:54:47 PM IST"
-    },
-    {
-      "id": 5388,
-      "title": "Anchor Investor Norms Impact: What Volatility Means for IPO Market",
-      "link": "https://ipobulletin.com/market-analysis/anchor-investor-norms-impact-what-volatility-means-for-ipo-market/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-12 03:01:50 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-13 01:58:36 PM IST",
+  "last_updated_at": "2026-10-13 02:58:17 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 01:58:36 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 02:58:17 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-13T20:28:17+05:30",
+      "outcome": "published",
+      "reason": "#5510",
+      "run_id": "38417534788",
+      "run_number": "1370",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 119,
+        "posts": [
+          5510
+        ]
+      }
+    },
     {
       "at": "2026-10-13T19:54:44+05:30",
       "outcome": "not_due",
@@ -888,15 +907,6 @@
           5382
         ]
       }
-    },
-    {
-      "at": "2026-10-12T18:45:45+05:30",
-      "outcome": "not_due",
-      "reason": "IST 18:45: on pace for hour 18 (12/12 allowed by this hour)",
-      "run_id": "38254436996",
-      "run_number": "1310",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
