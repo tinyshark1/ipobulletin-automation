@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5482,
+      "title": "Asian Markets: AI Jitters Drive Stocks to 2-Month Low, Bonds Gain Favor",
+      "link": "https://ipobulletin.com/market-analysis/asian-markets-ai-jitters-drive-stocks-to-2-month-low-bonds-gain-favor/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-13 09:54:42 AM IST"
+    },
+    {
       "id": 5477,
       "title": "PNB Gilts Share Price: Q2 Net Profit Rebound, 12% Intraday Surge",
       "link": "https://ipobulletin.com/market-analysis/pnb-gilts-share-price-q2-net-profit-rebound-12-intraday-surge/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/swaraj-engines-q2-profit-surge-lifts-shares-15-whats-driving-growth/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-12 10:54:15 AM IST"
-    },
-    {
-      "id": 5365,
-      "title": "1Komma5Grad: $1.35B Valuation Signals Green Energy Sector Growth",
-      "link": "https://ipobulletin.com/market-analysis/1komma5grad-1-35b-valuation-signals-green-energy-sector-growth/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-12 09:55:40 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-13 09:01:39 AM IST",
+  "last_updated_at": "2026-10-13 09:54:42 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 09:01:39 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 09:54:42 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-13T15:24:42+05:30",
+      "outcome": "published",
+      "reason": "#5482",
+      "run_id": "38379411552",
+      "run_number": "1358",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 117,
+        "posts": [
+          5482
+        ]
+      }
+    },
     {
       "at": "2026-10-13T14:53:36+05:30",
       "outcome": "not_due",
@@ -900,15 +919,6 @@
           5353
         ]
       }
-    },
-    {
-      "at": "2026-10-12T12:55:50+05:30",
-      "outcome": "not_due",
-      "reason": "IST 12:55: on pace for hour 12 (6/6 allowed by this hour)",
-      "run_id": "38217671326",
-      "run_number": "1298",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }

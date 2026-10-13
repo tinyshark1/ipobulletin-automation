@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-02T01:25:47",
-   "slug": "tcs-best-buy-india-gcc-acquisition-signals-ai-native-growth-strategic-shift",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4eccceca294c0c0d",
-   "story": "merger",
-   "sector": "it_software",
-   "scene_id": "product",
-   "setting": "in Mumbai",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech"
-  },
-  {
    "date": "2026-10-02T01:26:26",
    "slug": "indian-rupee-crude-above-100-rising-us-yields-pressure-inr-bonds",
    "model": "gemini-3.1-flash-image",
@@ -2745,17 +2729,36 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "FINTECH STOCKS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-13T09:54:35",
+   "slug": "asian-markets-ai-jitters-drive-stocks-to-2-month-low-bonds-gain-favor",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "162757970e4c6727",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "story:ipo_open:2",
+   "setting": "in Kochi",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 10.029
+  "2026-10": 10.068
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 171
+  "2026-10": 172
  },
- "provider_seq": 176,
+ "provider_seq": 177,
  "spend": {
   "2026-10": 0.0436
  },
