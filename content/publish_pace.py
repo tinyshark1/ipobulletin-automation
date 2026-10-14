@@ -39,7 +39,7 @@ def _int_env(name: str, default: int) -> int:
 
 
 def daily_cap() -> int:
-    return max(0, _int_env("DAILY_POST_CAP", 15))
+    return max(0, _int_env("DAILY_POST_CAP", 10))
 
 
 def cap_exempt_per_day() -> int:

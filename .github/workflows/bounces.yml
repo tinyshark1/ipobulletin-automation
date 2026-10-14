@@ -5,9 +5,8 @@ name: Email bounces
 # Hard bounces (5.x.x) stop at once; soft bounces (4.x.x) after 3 in 30 days. Processed reports are moved to the
 # "Processed-bounces" folder, never deleted. Logs show counts only. Manual runs are a read-only dry run unless
 # "dry_run" is unticked. Stdlib only (no pip install), so a run takes well under a minute.
+# Note: Scheduled run is handled once daily via daily-maintenance.yml.
 on:
-  schedule:
-    - cron: '17 1 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

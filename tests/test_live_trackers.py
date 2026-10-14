@@ -182,7 +182,7 @@ def test_updater_pushes_live_pages(monkeypatch):
     monkeypatch.setattr(U, "fetch_live_quote", lambda t: None)
     real_collect = LT.collect
     monkeypatch.setattr(U.LT, "collect", lambda: real_collect(fetcher(base_routes()), NOW))
-    monkeypatch.setattr(U, "push_page_update", lambda pid, title, html: pushed.setdefault(pid, html) or True)
+    monkeypatch.setattr(U, "push_page_update", lambda pid, title, html="", **kw: pushed.setdefault(pid, html) or True)
     monkeypatch.setattr(U, "STATE_FILE", Path(__import__("tempfile").mkdtemp()) / "state.json")
     U.update_all_utility_trackers()
     assert "Data as of" in pushed[U.GMP_PAGE_ID] and "Data as of" in pushed[U.SUBSCRIPTION_PAGE_ID]

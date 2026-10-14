@@ -2,11 +2,9 @@ name: Autonomous 24/7 IPO Bulletin Publisher
 
 on:
   schedule:
-    # Runs every 30 minutes at :07 and :37 UTC (06:37, 07:07, 07:37, 08:07... IST).
-    # The Hourly Governor in content/publish_pace.py strictly limits regular posts to 1 per hour
-    # from 07:00 to 23:00 IST (max 15/day). Running twice an hour ensures that even if GitHub Actions
-    # runner queues delay or drop an hourly cron trigger, the very next half-hour tick catches it immediately.
-    - cron: '7,37 * * * *'
+    # Hourly at :07 IST (01:37 UTC) from 07:07 to 22:07 IST (01:37 to 16:37 UTC) = 16 runs/day.
+    # The Hourly Governor in content/publish_pace.py strictly limits regular posts to 1 per hour (target 10/day).
+    - cron: '37 1-16 * * *'
   workflow_dispatch:
     inputs:
       topic:
@@ -45,13 +43,13 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 15
 
     steps:
       - name: Checkout Code Repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publishing slot (stdlib only, before any install)
@@ -179,7 +177,7 @@ jobs:
         run: python3 -m content.run_outcome finalize --status "${{ job.status }}"
 
       - name: Commit and Push Publication Tracker State
-        if: always()
+        if: always() && steps.pace.outputs.n != '0'
         continue-on-error: true
         run: |
           git config --global user.name 'IPO Bulletin Bot'
@@ -190,7 +188,7 @@ jobs:
           git push origin main || echo 'Push skipped'
 
       - name: Publisher health (open / update / close the "Publisher stalled" issue)
-        if: always()
+        if: always() && steps.pace.outputs.n != '0'
         continue-on-error: true
         timeout-minutes: 2
         env:

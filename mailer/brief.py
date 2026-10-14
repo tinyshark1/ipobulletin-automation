@@ -252,7 +252,7 @@ def title(brief: Dict) -> str:
 
 def subject(brief: Dict) -> str:
     lead = brief["stories"][0]["title"] if brief["stories"] else "Today's IPO news"
-    return f"{title(brief)} · {brief['date'].strftime('%-d %b')} · {render.clean_text(lead, 70)}"
+    return f"{title(brief)} · {f"{brief['date'].day} {brief['date'].strftime('%b')}"} · {render.clean_text(lead, 70)}"
 
 
 def render_brief(brief: Dict, email: str, secret: str = None, site: str = None) -> tuple:
@@ -262,8 +262,8 @@ def render_brief(brief: Dict, email: str, secret: str = None, site: str = None) 
     week_start = brief["date"] - _dt.timedelta(days=6)
     ctx.update({
         "title": title(brief), "weekly": bool(brief.get("weekly")),
-        "date_label": (f"{week_start.strftime('%-d %b')} – {brief['date'].strftime('%-d %B %Y')}" if brief.get("weekly")
-                       else brief["date"].strftime("%A, %-d %B %Y")),
+        "date_label": (f"{f"{week_start.day} {week_start.strftime('%b')}"} – {f"{brief['date'].day} {brief['date'].strftime('%B %Y')}"}" if brief.get("weekly")
+                       else f"{brief['date'].strftime('%A')}, {brief['date'].day} {brief['date'].strftime('%B %Y')}"),
         "stories_heading": "This week's top stories" if brief.get("weekly") else "Top stories",
         "events": brief["events"], "gmp": brief["gmp"], "stories": brief["stories"], "learn": brief["learn"],
         "gmp_note": "GMP is an unofficial grey-market indication, not published by SEBI, NSE or BSE, and does not predict listing gains.",

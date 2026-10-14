@@ -39,7 +39,7 @@ def test_topics_lists_sources_and_drafts_only_unsourced_on_execute(monkeypatch, 
     assert by[2]["primary"] == ["https://airtel.africa/press/123"]
     posts = []
     S.main(["topics", "--report", str(tmp_path / "r.md")], get=get, post=lambda p, b: posts.append((p, b)) or {"status": "draft"})
-    assert posts == [] and "NO primary source" in (tmp_path / "r.md").read_text()
+    assert posts == [] and "NO primary source" in (tmp_path / "r.md").read_text(encoding="utf-8")
     S.main(["topics", "--execute"], get=get, post=lambda p, b: posts.append((p, b)) or {"status": "draft"})
     assert posts == [("wp/v2/posts/1", {"status": "draft"})]
 

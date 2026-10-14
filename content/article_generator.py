@@ -312,16 +312,16 @@ def get_internal_link_candidates(entity: str = "", category: str = "", title: st
 
     if is_ipo_topic:
         candidates.append({
-            "anchor": "live IPO calendar and bidding schedule",
-            "url": "https://ipobulletin.com/ipo-calendar/",
+            "anchor": "IPO Grey Market Premium (GMP) tracker",
+            "url": "https://ipobulletin.com/gmp-updates/",
         })
         candidates.append({
             "anchor": "open and upcoming IPO calendar",
             "url": "https://ipobulletin.com/open-ipos/",
         })
         candidates.append({
-            "anchor": "IPO Grey Market Premium (GMP) tracker",
-            "url": "https://ipobulletin.com/gmp-updates/",
+            "anchor": "live IPO calendar and bidding schedule",
+            "url": "https://ipobulletin.com/ipo-calendar/",
         })
         candidates.append({
             "anchor": "IPO allotment status verification hub",

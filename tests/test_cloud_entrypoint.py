@@ -108,6 +108,8 @@ def test_outcome_report_carries_tokens_for_the_cap(monkeypatch, tmp_path):
 def test_vertex_service_account_mode_needs_no_api_key(monkeypatch):
     from content import article_generator as AG
     monkeypatch.setattr(AG, "GEMINI_API_KEY", "")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_IMAGE_API_KEY", raising=False)
     monkeypatch.setenv("VERTEX_PROJECT", "ipob-test")
     made = {}
 
