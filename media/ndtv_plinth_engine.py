@@ -20,7 +20,7 @@ sys.path.insert(0, str(BASE_DIR))
 TARGET_W, TARGET_H = 1200, 630
 USER_AGENT = "IPOBulletinMediaBot/1.0 (https://ipobulletin.com; editorial@ipobulletin.com)"
 
-from media.ai_image_generator import fetch_company_logo, generate_pollinations_image, generate_gemini_image
+from media.ai_image_generator import fetch_company_logo, generate_gemini_image
 from media.featured_image import load_font_at_size
 
 # Cinematic, photorealistic sector scene prompts (mirroring NDTV Profit's physical landscape style)
@@ -196,9 +196,7 @@ def generate_ndtv_plinth_composite(
 
     # 2. Fetch or generate photorealistic sector landscape
     prompt = SECTOR_SCENE_PROMPTS.get(sector, SECTOR_SCENE_PROMPTS["general_retail"])
-    bg_bytes = generate_pollinations_image(prompt)
-    if not bg_bytes:
-        bg_bytes = generate_gemini_image(prompt)
+    bg_bytes = generate_gemini_image(prompt)
     
     if not bg_bytes:
         # Resilient fallback: curated landmark photo or procedural financial backdrop

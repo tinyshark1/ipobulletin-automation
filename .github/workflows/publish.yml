@@ -124,8 +124,6 @@ jobs:
           GEMINI_IMAGE_VERTEX: ${{ secrets.GEMINI_IMAGE_VERTEX }}
           SCENE_MONTHLY_BUDGET_USD: ${{ secrets.SCENE_MONTHLY_BUDGET_USD }}
           SCENE_MAX_PER_DAY: ${{ secrets.SCENE_MAX_PER_DAY }}
-          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
-          SCENE_PROVIDER_MODE: 'alternate'
           # Publishing guarantee: Gemini / Vertex only (no Claude at run time); recovery / backup model on request
           RECOVERY_MODE: ${{ github.event.inputs.recovery == 'true' && 'on' || '' }}
           MODEL_PREFERENCE: ${{ github.event.inputs.model || 'primary' }}

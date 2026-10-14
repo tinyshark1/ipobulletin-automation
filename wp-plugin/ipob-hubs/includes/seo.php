@@ -522,14 +522,6 @@ function ipob_hubs_brand_authority_schema() {
 				'description'     => 'Track live IPO GMP today, upcoming Mainboard & SME IPO calendar, QIB/NII/Retail subscription status, Link Intime & KFintech allotment check, and NSE/BSE listing gains on IPO Bulletin (ipobulletin.com).',
 				'inLanguage'      => 'en-IN',
 				'publisher'       => array( '@id' => "{$base}/#organization" ),
-				'potentialAction' => array(
-					'@type'       => 'SearchAction',
-					'target'      => array(
-						'@type'       => 'EntryPoint',
-						'urlTemplate' => "{$base}/?s={search_term_string}",
-					),
-					'query-input' => 'required name=search_term_string',
-				),
 				'hasPart'         => $has_part,
 			),
 			array(
@@ -582,11 +574,6 @@ add_action( 'template_redirect', function () {
 				$html,
 				1
 			);
-		}
-		// 3. Inject canonical Brand Authority + Indented Sitelinks Schema if not already present.
-		if ( false === strpos( $html, 'id="ipob-brand-authority-schema"' ) ) {
-			$brand_tag = '<script type="application/ld+json" id="ipob-brand-authority-schema">' . wp_json_encode( ipob_hubs_brand_authority_schema(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
-			$html      = str_replace( '</head>', $brand_tag . '</head>', $html );
 		}
 		return $html;
 	} );
@@ -736,6 +723,14 @@ add_action( 'template_redirect', function () {
 	} );
 }, 0 );
 
-
-
-
+// ---- IndexNow Key Verification Endpoint:
+// Serves the official IndexNow verification key 8b214e03477da894176ae9ff4afc0556 as text/plain.
+add_action( 'init', function () {
+	$uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+	if ( false !== strpos( $uri, '8b214e03477da894176ae9ff4afc0556' ) ) {
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'X-Robots-Tag: noindex' );
+		echo "8b214e03477da894176ae9ff4afc0556\n";
+		exit;
+	}
+} );

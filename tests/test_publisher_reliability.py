@@ -84,6 +84,24 @@ def test_daily_post_cap_defaults_to_ten(monkeypatch):
     assert pace.daily_cap() == 10
 
 
+def test_default_daily_cap_ten_enforces_ten_regular_slots(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    monkeypatch.delenv("FORCE_PUBLISH", raising=False)
+    monkeypatch.delenv("DAILY_POST_CAP", raising=False)
+    db = db_with(tmp_path, [])
+    times = []
+    for h in range(24):
+        now = at(h)
+        if pace.slot(now, db)[0] == "regular":
+            con = sqlite3.connect(str(db))
+            con.execute("INSERT INTO published_articles (published_at) VALUES (?)", (utc(now),))
+            con.commit()
+            con.close()
+            times.append(h)
+    assert len(times) == 10 and times[0] == 7 and times[-1] == 16
+    assert pace.slot(at(17), db)[0] == "cap-exempt"
+
+
 def test_cap_is_per_ist_calendar_day_not_utc(tmp_path):
     # 15 posts on 2 Oct IST, the last at 22:07 IST (16:37 UTC); IST midnight resets, UTC midnight (05:30 IST) does not
     db = db_with(tmp_path, [utc(at(8))] * 14 + [utc(at(22))])
