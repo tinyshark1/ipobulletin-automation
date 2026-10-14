@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5534,
+      "title": "Jio Platforms IPO: Price Band ₹1,065–₹1,119, ₹30,213 Cr Issue Size",
+      "link": "https://ipobulletin.com/ipo-news-analysis/jio-platforms-ipo-price-band-%e2%82%b91065-%e2%82%b91119-%e2%82%b930213-cr-issue-size/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-14 06:06:27 PM IST"
+    },
+    {
       "id": 5518,
       "title": "Indian Stock Market: Nifty Rallies 1.5%, Global Cues & Q2 Earnings Drive Outlook",
       "link": "https://ipobulletin.com/market-analysis/indian-stock-market-nifty-rallies-1-5-global-cues-q2-earnings-drive-outlook/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/nifty-sensex-key-levels-global-cues-sector-outlook-for-oct-13-trading/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-13 02:54:02 AM IST"
-    },
-    {
-      "id": 5423,
-      "title": "Airtel Money: London Debut at 184.2p, £5B Valuation & Market Challenges",
-      "link": "https://ipobulletin.com/listing-day-reviews/airtel-money-london-debut-at-184-2p-5b-valuation-market-challenges/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-13 01:58:58 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-13 03:58:54 PM IST",
+  "last_updated_at": "2026-10-14 06:06:27 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-13 03:58:54 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-14 06:06:27 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-14T23:36:27+05:30",
+      "outcome": "published",
+      "reason": "#5534",
+      "run_id": "38612039919",
+      "run_number": "1434",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 114,
+        "posts": [
+          5534
+        ]
+      }
+    },
     {
       "at": "2026-10-14T04:28:32+05:30",
       "outcome": "outside_window",
@@ -874,15 +893,6 @@
       "reason": "IST 03:50: outside the publishing window 07:00-24:00",
       "run_id": "38316029218",
       "run_number": "1330",
-      "event": "schedule",
-      "source": "schedule"
-    },
-    {
-      "at": "2026-10-13T03:19:43+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 03:19: outside the publishing window 07:00-24:00",
-      "run_id": "38313026957",
-      "run_number": "1329",
       "event": "schedule",
       "source": "schedule"
     }

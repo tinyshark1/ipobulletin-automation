@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-02T04:26:59",
-   "slug": "airtel-money-ipo-53-billion-valuation-196-share-price-lse-listing-dynamics",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b98d8f3b1bdac681",
-   "story": "listing_day",
-   "sector": null,
-   "scene_id": "product",
-   "setting": "in Delhi NCR",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "new cars rolling off a bright assembly line",
-   "hint_source": "keyword",
-   "hint_sector": "automobile"
-  },
-  {
    "date": "2026-10-02T05:04:32",
    "slug": "inox-air-products-ipo-771-cr-share-ofs-key-business-drivers-v2",
    "model": "gemini-3.1-flash-image",
@@ -2760,23 +2744,42 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-14T18:06:22",
+   "slug": "jio-platforms-ipo-price-band-10651119-30213-cr-issue-size",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "f83c3c3c2c6c6c8c",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:telecom",
+   "setting": "in Mumbai",
+   "shot": "wide establishing shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a telecom network operations room with glowing fibre-optic server racks and tower antennas outside",
+   "hint_source": "profile",
+   "hint_sector": "telecom",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "JIO PLATFORMS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 10.336
+  "2026-10": 10.403
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 176
+  "2026-10": 177
  },
- "provider_seq": 181,
+ "provider_seq": 182,
  "spend": {
-  "2026-10": 0.046
+  "2026-10": 0.0464
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 58,
+   "vision": 59,
    "profile": 38
   }
  }
