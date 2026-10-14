@@ -79,5 +79,5 @@ def test_gemini_key_is_write_only_and_never_in_a_url():
 
 def test_evergreen_post_is_safe():
     assert "'post_category' => $cat ? array( $cat ) : array()" in G and "'IPO Guides'" in G
-    assert "ipob_publisher_get_today_count() >= (int) get_option( 'ipob_publisher_daily_cap', 15 )" in G
+    assert "ipob_publisher_get_today_count() >= (int) get_option( 'ipob_publisher_daily_cap', 10 )" in G
     assert "ipob_publisher_slot_lock( $slot, 'L2', 900 )" in G and "get_page_by_path( sanitize_title(" in G

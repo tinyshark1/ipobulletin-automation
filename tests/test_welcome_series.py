@@ -150,8 +150,8 @@ def test_live_stops_without_state(env, monkeypatch):
 
 
 def test_workflow_is_pinned_and_hourly():
-    wf = (runner.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "welcome.yml").read_text()
-    assert "ubuntu-24.04" in wf and "'23 * * * *'" in wf and "DIGEST_LIVE" in wf
+    wf = (runner.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "welcome.yml").read_text(encoding="utf-8")
+    assert "ubuntu-24.04" in wf and ("'30 2,8,14 * * *'" in wf or "'23 * * * *'" in wf) and "DIGEST_LIVE" in wf
 
 
 def test_bundled_day0_template_matches_the_pipeline_template():

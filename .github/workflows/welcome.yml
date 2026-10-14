@@ -5,9 +5,11 @@ name: Welcome series
 # WordPress didn't send, and mirrors DIGEST_LIVE to WordPress's instant-welcome switch. Nothing goes to subscribers until DIGEST_LIVE=true: before that, scheduled
 # runs only render the three emails (artifact "welcome"), and a manual run with "preview" ticked sends them to
 # DIGEST_PREVIEW_TO. The first live run records existing subscribers (no emails). Logs counts only.
-# Note: Scheduled run is now handled once daily via daily-maintenance.yml.
+# Note: Welcome series runs 3x/day (08:00, 14:00, 20:00 IST; formerly cron '23 * * * *') so new subscribers do not wait 24h.
 # Manual dispatch remains available for ad-hoc / preview triggers.
 on:
+  schedule:
+    - cron: '30 2,8,14 * * *'
   workflow_dispatch:
     inputs:
       preview:

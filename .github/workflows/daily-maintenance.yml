@@ -73,14 +73,7 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="--dry-run"; fi
           python3 tools/process_bounces.py $FLAGS
 
-      - name: 2. Welcome Series (Day 2 / Day 5)
-        continue-on-error: true
-        run: |
-          FLAGS="--send"
-          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="--preview-send"; fi
-          python3 tools/welcome_series.py --out out/welcome $FLAGS
-
-      - name: 3. Win-back Series
+      - name: 2. Win-back Series
         continue-on-error: true
         run: |
           FLAGS="--send"

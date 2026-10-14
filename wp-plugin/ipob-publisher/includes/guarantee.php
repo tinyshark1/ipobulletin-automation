@@ -14,7 +14,7 @@
  *   from :40  (or at once when the dispatch fails: GitHub down, token invalid) publishes an evergreen IPO guide itself:
  *             Gemini API key from the plugin settings, topics only from data/evergreen-bank.json (synced from the
  *             repo), no dates, title and slug checked against existing posts, featured image from the media pool,
- *             category IPO Guides, 7-day repeat window, within the daily cap.
+ *             category IPO Guides, 14-day repeat window, within the daily cap.
  * If a slot ends with no post after every layer, the owner gets one email per gap.
  */
 
@@ -234,7 +234,7 @@ function ipob_publisher_topic_words( $text ) {
 /** Next bank topic: not used in the repeat window, no post with its slug, not covered by a recent title. */
 function ipob_publisher_pick_topic() {
 	$bank  = ipob_publisher_bank();
-	$days  = (int) ( $bank['repeat_days'] ?? 7 );
+	$days  = (int) ( $bank['repeat_days'] ?? 14 );
 	$used  = get_option( 'ipob_publisher_evergreen_used', array() );
 	$used  = is_array( $used ) ? $used : array();
 	$titles = array_map( 'get_the_title', get_posts( array(
