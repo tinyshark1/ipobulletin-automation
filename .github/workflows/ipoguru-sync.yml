@@ -1,0 +1,61 @@
+name: IPO Guru Cache Sync
+
+# Synchronizes Indian IPO GMP, calendar, and subscription data from IPO Guru Developer API v2
+# into local cache (data/ipoguru_cache.json).
+# Scheduled at 13:30 IST (08:00 UTC) and 17:30 IST (12:00 UTC).
+# (The morning run is handled at 06:45 IST inside daily-maintenance.yml).
+# Hard guarded to <= 8 calls/day and >= 60s gap.
+
+on:
+  schedule:
+    - cron: '0 8,12 * * *'
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Space-separated IPO slugs to fetch detail/subscription for (max 3)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ipoguru-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Sync IPO Guru Cache
+        env:
+          IPOGURU_API_KEY: ${{ secrets.IPOGURU_API_KEY }}
+        run: |
+          SLUG_ARGS=""
+          if [ -n "${{ inputs.slugs }}" ]; then
+            SLUG_ARGS="--slugs ${{ inputs.slugs }}"
+          fi
+          python3 tools/sync_ipoguru.py $SLUG_ARGS
+
+      - name: Commit Updated Cache
+        run: |
+          git config --global user.name 'IPO Bulletin Bot'
+          git config --global user.email 'bot@ipobulletin.com'
+          git add data/ipoguru_cache.json
+          git commit -m "chore(data): sync IPO Guru cache [skip ci]" || echo "No cache changes to commit"
+          git pull --rebase origin main || true
+          git push origin main || echo "Push skipped"

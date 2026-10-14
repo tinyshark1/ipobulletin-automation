@@ -47,6 +47,7 @@ jobs:
       OWNER_ALERT_TO: ${{ secrets.OWNER_ALERT_TO }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '10' }}
+      IPOGURU_API_KEY: ${{ secrets.IPOGURU_API_KEY }}
 
     steps:
       - name: Checkout Code Repository
@@ -88,7 +89,11 @@ jobs:
         continue-on-error: true
         run: python3 tools/publisher_health.py
 
-      - name: 6. Duplicate Posts SEO Audit (Optional)
+      - name: 6. Sync IPO Guru Cache (Morning Run)
+        continue-on-error: true
+        run: python3 tools/sync_ipoguru.py
+
+      - name: 7. Duplicate Posts SEO Audit (Optional)
         if: inputs.run_duplicates == true
         continue-on-error: true
         run: |
