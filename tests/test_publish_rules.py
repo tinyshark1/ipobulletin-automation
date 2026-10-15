@@ -253,3 +253,45 @@ def test_recent_site_posts_falls_back_to_local_db(tmp_path, monkeypatch):
     assert len(posts) == 1
     assert posts[0]["id"] == 5049
     assert "Fusion CX" in posts[0]["title"]
+
+
+def test_evergreen_repeats_blocked_by_topic_similarity_within_14_days():
+    """Confirms that evergreen deduplication catches semantic topic repeats (not just exact titles)
+    specifically covering #5578 (GMP/Kostak repeating #5377) and #5569 (anchor lock-in repeating #5388)."""
+    from quality.prepublish_gate import near_duplicate
+    from research import fallback_topics as fb
+
+    # Post #5377 published 12 Oct: Grey Market Premium: Unofficial Mechanics, Kostak & Sauda Risks Explained
+    t_5377 = "Grey Market Premium: Unofficial Mechanics, Kostak & Sauda Risks Explained"
+    # Post #5578 published 15 Oct: Grey Market Premium: Understanding Kostak & Subject to Sauda Mechanics
+    t_5578 = "Grey Market Premium: Understanding Kostak & Subject to Sauda Mechanics"
+
+    # Post #5388 published 12 Oct: Anchor Investor Norms Impact: What Volatility Means for IPO Market
+    t_5388 = "Anchor Investor Norms Impact: What Volatility Means for IPO Market"
+    # Post #5569 published 15 Oct: Anchor Investor Lock-In: SEBI's 30/90-Day Rule & Post-Listing Volatility Impact
+    t_5569 = "Anchor Investor Lock-In: SEBI's 30/90-Day Rule & Post-Listing Volatility Impact"
+
+    # 1. Quality gate near_duplicate catches both semantic topic repeats
+    dup_gmp = near_duplicate(t_5578, [t_5377])
+    assert dup_gmp == t_5377, f"Expected {t_5578} to be blocked as near-duplicate of {t_5377}"
+
+    dup_anchor = near_duplicate(t_5569, [t_5388])
+    assert dup_anchor == t_5388, f"Expected {t_5569} to be blocked as near-duplicate of {t_5388}"
+
+    # 2. Fallback topic covered_recently catches both under 14-day window
+    def mock_recent_posts(hours, get=None):
+        return [
+            {"id": 5377, "title": t_5377},
+            {"id": 5388, "title": t_5388},
+        ]
+
+    from quality import publish_rules as rules
+    rules._RECENT.clear()
+    rules._RECENT[str(14 * 24)] = [
+        {"id": 5377, "title": t_5377},
+        {"id": 5388, "title": t_5388},
+    ]
+
+    assert fb.covered_recently("Grey Market Premium Mechanics", t_5578)
+    assert fb.covered_recently("Anchor Investor Lock-In", t_5569)
+

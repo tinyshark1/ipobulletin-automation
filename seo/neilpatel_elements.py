@@ -393,40 +393,100 @@ def optimize_post_title_and_excerpt(
 ) -> Tuple[str, str]:
     """Optimizes a post's title and meta excerpt so every word uses high-search-volume
     investor keywords (Price Band, Issue Dates, Lot Size, GMP, DRHP/RHP, Subscription,
-    Allotment, Share Price, Valuation) rather than low-volume abstract filler."""
-    opt_title = (title or "").strip()
+    Allotment, Share Price, Valuation) rather than low-volume abstract filler.
+    
+    Protects against:
+    - Comma-splitting on formatted numbers (e.g. ₹1,450 Cr -> ₹1,)
+    - Appending IPO issue modifiers on educational guides, evergreen explainers, or market overviews
+    - Prepending Share Price & News on multi-company comparisons
+    - Appending modifiers whose factual values do not exist in the article content
+    """
+    orig_title = (title or "").strip()
+    opt_title = orig_title
     opt_excerpt = (excerpt or "").strip()
     content_lower = (content_html or "").lower()
-    combined_lower = f"{opt_title} {category} {entity}".lower()
-    is_ipo = any(k in combined_lower for k in ("ipo", "drhp", "rhp", "gmp", "allotment", "mainboard", "sme"))
+    cat_lower = (category or "").lower()
+    prefix = opt_title.split(":", 1)[0].strip() if ":" in opt_title else opt_title
 
-    # 1. Replace known zero-search-volume abstract phrases in title
+    # 1. Identify content classification
+    is_evergreen_or_guide = (
+        any(g in cat_lower for g in ("guide", "education", "glossary", "tutorial", "feature", "editorial", "market analysis", "opinions"))
+        or any(g in opt_title.lower() for g in ("how to", "what is", "explained", "explaining", "understanding", "mechanics", "checklist", "difference between", "asba", "kostak", "sauda", "grey market basics", "lock-in rules", "lock-in expiry", "demat", "unblocking"))
+    )
+
+    is_multi_entity = (
+        any(sep in entity for sep in (" & ", " and ", ", ", " vs "))
+        or any(sep in prefix for sep in (" & ", " and ", ", ", " vs "))
+    )
+
+    is_single_company_ipo = (
+        not is_evergreen_or_guide
+        and not is_multi_entity
+        and (
+            "ipo" in cat_lower
+            or "ipo" in opt_title.lower()
+            or (entity and "ipo" in entity.lower())
+        )
+    )
+
+    # 2. Replace known zero-search-volume abstract phrases in title
     for pattern, replacement in LOW_VOLUME_FILLER_PHRASES:
+        # Only apply IPO filler replacements if post is an IPO article
+        if not is_single_company_ipo and "Issue Dates" in replacement:
+            continue
         opt_title = re.sub(pattern, replacement, opt_title, flags=re.IGNORECASE)
 
     # Deduplicate any accidental repeated word around '&'
     opt_title = re.sub(r"\b(\w+)\s*&\s*\1\b", r"\1", opt_title, flags=re.IGNORECASE)
 
-    # 2. Ensure IPO titles carry at least 2 high-intent search modifiers
-    if is_ipo and opt_title:
+    # 3. Ensure single-company IPO titles carry at least 2 high-intent search modifiers
+    # ONLY when the post is about one specific IPO company AND values exist in content
+    if is_single_company_ipo and opt_title and ":" in opt_title:
         t_lower = opt_title.lower()
         matched_mods = [m for m in HIGH_INTENT_IPO_MODIFIERS if m in t_lower]
-        if len(matched_mods) < 2 and ":" in opt_title:
+        if len(matched_mods) < 2:
             prefix, suffix = opt_title.split(":", 1)
             prefix = prefix.strip()
-            first_clause = re.split(r"[,&]", suffix)[0].strip()
-            if "drhp" in content_lower or "sebi" in t_lower:
-                new_suffix = f"{first_clause}, Issue Size, Dates & DRHP Details"
-            elif "price band" in content_lower or "lot size" in content_lower:
-                new_suffix = f"{first_clause}, Price Band, Dates, Lot Size & GMP"
-            else:
-                new_suffix = f"{first_clause}, Issue Dates, Price Band & GMP"
-            candidate = f"{prefix}: {new_suffix}"
-            if len(candidate) <= 92:
-                opt_title = candidate
+            # Split only on comma or ampersand NOT surrounded by digits (prevents splitting "₹1,450" into "₹1")
+            clauses = re.split(r"(?<!\d)[,&](?!\d)", suffix)
+            first_clause = clauses[0].strip() if clauses else suffix.strip()
 
-    # 3. Ensure Stock / Corporate titles include high-intent equity modifiers when missing
-    elif not is_ipo and opt_title and ":" in opt_title:
+            # Guard against truncated numbers, dangling currency, or broken fragments
+            if re.search(r"₹\s*[\d,]*$", first_clause) or re.search(r"[,:–—\-]$", first_clause) or len(first_clause) < 4:
+                first_clause = suffix.strip()
+
+            has_drhp = "drhp" in content_lower or "drhp" in t_lower or "sebi" in t_lower
+            has_price = "price band" in content_lower or "₹" in content_lower or "per share" in content_lower
+            has_dates = any(d in content_lower for d in ("dates", "open", "close", "bidding"))
+            has_lot = "lot size" in content_lower or "shares" in content_lower
+            has_gmp = "gmp" in content_lower or "grey market" in content_lower
+            has_issue_size = "issue size" in content_lower or "crore" in content_lower or "cr" in content_lower
+
+            new_suffix = None
+            if has_drhp and has_issue_size and has_dates:
+                new_suffix = f"{first_clause}, Issue Size, Dates & DRHP Details"
+            elif has_price and has_dates and has_lot and has_gmp:
+                new_suffix = f"{first_clause}, Price Band, Dates, Lot Size & GMP"
+            elif has_price and has_dates and has_gmp:
+                new_suffix = f"{first_clause}, Issue Dates, Price Band & GMP"
+            elif has_price and has_dates:
+                new_suffix = f"{first_clause}, Price Band & Issue Dates"
+
+            if new_suffix:
+                candidate = f"{prefix}: {new_suffix}"
+                candidate = re.sub(r"\b(\w+)\s*&\s*\1\b", r"\1", candidate, flags=re.IGNORECASE)
+                if len(candidate) <= 92:
+                    opt_title = candidate
+
+    # 4. Ensure Single-Company Stock / Corporate titles include high-intent equity modifiers when missing
+    is_single_company_stock = (
+        not is_evergreen_or_guide
+        and not is_multi_entity
+        and not is_single_company_ipo
+        and bool(entity)
+        and any(k in content_lower for k in ("share price", "q1", "q2", "q3", "q4", "results", "earnings", "quarter"))
+    )
+    if is_single_company_stock and opt_title and ":" in opt_title:
         t_lower = opt_title.lower()
         matched_stock_mods = [m for m in HIGH_INTENT_STOCK_MODIFIERS if m in t_lower]
         if len(matched_stock_mods) == 0:
@@ -435,14 +495,18 @@ def optimize_post_title_and_excerpt(
             if len(candidate) <= 92:
                 opt_title = candidate
 
-    # 4. Optimize Meta Excerpt with high-ranking search terms (130-165 chars)
+    # Final sanity check: if the optimized title has dangling currency or ends abruptly, revert to original title
+    if re.search(r"₹\s*\d+\s*,|₹\s*[\d,]*\s*$|[,:–—\-]\s*$", opt_title):
+        opt_title = orig_title
+
+    # 5. Optimize Meta Excerpt with high-ranking search terms (130-165 chars)
     if not opt_excerpt or len(opt_excerpt) < 90:
         first_p = re.search(r"<p[^>]*>(.*?)</p>", content_html or "", flags=re.DOTALL | re.IGNORECASE)
         lead = _strip_tags(first_p.group(1)) if first_p else ""
         lead = re.sub(r"^[A-Z\s/,0-9]+\s*[—\-–]\s*", "", lead).strip()
         if lead:
             opt_excerpt = lead[:158].rsplit(" ", 1)[0] + "."
-    if is_ipo and opt_excerpt:
+    if is_single_company_ipo and opt_excerpt:
         ex_lower = opt_excerpt.lower()
         if not any(k in ex_lower for k in ("price band", "gmp", "lot size", "dates", "drhp", "rhp", "subscription")):
             tail = " Check IPO dates, price band, lot size, GMP & RHP financials."

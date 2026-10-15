@@ -54,8 +54,8 @@ def test_article_check_rejects_dates_and_thin_text():
     assert good == "" and "words" in thin and "calendar date" in dated
 
 
-def test_plugin_is_1_4_0_and_wired():
-    assert re.search(r"\* Version:\s+1\.4\.0", PHP) and "define( 'IPOB_PUBLISHER_VERSION', '1.4.0' );" in PHP
+def test_plugin_is_1_4_1_and_wired():
+    assert re.search(r"\* Version:\s+1\.4\.1", PHP) and "define( 'IPOB_PUBLISHER_VERSION', '1.4.1' );" in PHP
     assert "require_once IPOB_PUBLISHER_DIR . 'includes/guarantee.php';" in PHP
     assert "ipob_publisher_render_layers_table();" in PHP
     for route in ("/slot-lock", "/outcome", "/observer", "/generate-evergreen"):

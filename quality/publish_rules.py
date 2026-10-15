@@ -387,3 +387,46 @@ def check_dates_grounded(title: str, content_html: str, category: str = "", item
         return False, ("IPO date(s) not found in the source dossier or exchange feed: " + ", ".join(missing)
                        + " (held as draft for review)")
     return True, ""
+
+
+# ---- 5. title validation (broken / keyword-stuffed titles guard) -----------------------------------
+DANGLING_CURRENCY_RE = re.compile(r"₹\s*\d+\s*,\s*(?!\d)", re.I)
+DANGLING_END_RE = re.compile(r"₹\s*[\d,]*\s*$|[,:–—\-]\s*$", re.I)
+TITLE_PLACEHOLDER_RE = re.compile(r"\b(?:undefined|null|none|tbd|tba)\b|\[.*?\]|\{\{.*?\}\}", re.I)
+GENERIC_IPO_SUFFIX_RE = re.compile(r",?\s*(?:Issue Size, Dates & DRHP Details|Price Band, Dates, Lot Size & GMP|Issue Dates, Price Band & GMP|Share Price & News:)", re.I)
+
+
+def validate_title(title: str, category: str = "", entity: str = "") -> Tuple[bool, List[str]]:
+    """Validates post title against broken truncation, dangling numbers, placeholders,
+    and improper generic suffix injections on evergreen guides / multi-entity posts."""
+    reasons = []
+    t = (title or "").strip()
+    if not t:
+        return False, ["empty title"]
+
+    # 1. Dangling currency fragments like '₹1,' or trailing unclosed amounts
+    if DANGLING_CURRENCY_RE.search(t):
+        reasons.append("dangling currency number followed by comma (e.g. '₹1,')")
+    if DANGLING_END_RE.search(t):
+        reasons.append("title ends with dangling currency or trailing punctuation")
+
+    # 2. Template placeholders or empty fields
+    if TITLE_PLACEHOLDER_RE.search(t):
+        reasons.append("template placeholder or empty variable in title")
+
+    # 3. Generic IPO suffixes on educational / guide / market overview posts
+    cat_lower = (category or "").lower()
+    t_lower = t.lower()
+    is_guide_or_market = (
+        any(k in cat_lower for k in ("guide", "education", "glossary", "tutorial", "feature", "editorial", "market analysis", "opinions"))
+        or any(k in t_lower for k in ("how to", "what is", "explained", "explaining", "understanding", "mechanics", "checklist", "difference between", "asba", "kostak", "sauda"))
+    )
+    if is_guide_or_market and GENERIC_IPO_SUFFIX_RE.search(t):
+        reasons.append("generic IPO/stock listing suffix injected on non-IPO or educational post")
+
+    # 4. Multi-company stock headline with 'Share Price & News'
+    if re.search(r"(&|and|,|vs).*share price & news", t, re.I):
+        reasons.append("'Share Price & News' injected into multi-company comparison headline")
+
+    return (len(reasons) == 0, reasons)
+

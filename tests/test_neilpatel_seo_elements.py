@@ -240,3 +240,92 @@ def test_brand_authority_and_sitelinks_schema():
     assert "SiteNavigationElement" in tag
 
 
+def test_title_optimizer_prevents_truncation_and_protects_guides():
+    import re
+    from seo.neilpatel_elements import optimize_post_title_and_excerpt
+    from quality.publish_rules import validate_title
+
+    # 1. Paras Healthcare: Ensure ₹1,450 Cr is never truncated to ₹1,
+    t_paras, _ = optimize_post_title_and_excerpt(
+        title="Paras Healthcare IPO: ₹1,450 Cr Issue Size, Dates & DRHP Details",
+        excerpt="Paras Healthcare files DRHP for ₹1,450 crore IPO.",
+        content_html="<p>Paras Healthcare has filed DRHP with SEBI for ₹1,450 crore issue size on June 5, 2026.</p>",
+        entity="Paras Healthcare",
+        category="IPO News & Analysis",
+    )
+    assert "₹1, Issue Size" not in t_paras
+    assert not re.search(r"₹\s*\d+\s*,\s*(?!\d)", t_paras)
+    assert "₹1,450" in t_paras
+    ok_paras, errs_paras = validate_title(t_paras, category="IPO News & Analysis", entity="Paras Healthcare")
+    assert ok_paras, f"Paras title should be valid: {errs_paras}"
+
+    # 2. ASBA Process: Evergreen guide should NOT get IPO listing suffix
+    t_asba, _ = optimize_post_title_and_excerpt(
+        title="ASBA Process: How Banks Block IPO Funds & Application Guide",
+        excerpt="Understanding how ASBA blocks funds during an IPO application.",
+        content_html="<p>ASBA ensures money remains in your bank account until allotment.</p>",
+        entity="ASBA Process",
+        category="IPO Guides",
+    )
+    assert "Issue Size, Dates & DRHP Details" not in t_asba
+    assert "Price Band, Dates" not in t_asba
+    assert t_asba == "ASBA Process: How Banks Block IPO Funds & Application Guide"
+    ok_asba, errs_asba = validate_title(t_asba, category="IPO Guides", entity="ASBA Process")
+    assert ok_asba, f"ASBA title should be valid: {errs_asba}"
+
+    # 3. Grey Market Premium: Explainer should NOT get IPO listing suffix
+    t_gmp, _ = optimize_post_title_and_excerpt(
+        title="Grey Market Premium: Understanding Kostak & Subject to Sauda Mechanics",
+        excerpt="Explaining Kostak rates and Subject to Sauda in unofficial grey markets.",
+        content_html="<p>Grey market premium operates outside exchange regulation.</p>",
+        entity="Grey Market Premium Mechanics",
+        category="IPO Guides",
+    )
+    assert "Issue Size, Dates" not in t_gmp
+    assert t_gmp == "Grey Market Premium: Understanding Kostak & Subject to Sauda Mechanics"
+    ok_gmp, errs_gmp = validate_title(t_gmp, category="IPO Guides", entity="Grey Market Premium Mechanics")
+    assert ok_gmp, f"GMP title should be valid: {errs_gmp}"
+
+    # 4. Multi-company stock headline: Should NOT prepend Share Price & News
+    t_stock, _ = optimize_post_title_and_excerpt(
+        title="Adani Power & Bajaj Holdings: Technical Momentum Drives Analyst Focus",
+        excerpt="Adani Power and Bajaj Holdings show momentum in market session.",
+        content_html="<p>Both companies experienced high volume trading.</p>",
+        entity="Adani Power",
+        category="Market Analysis",
+    )
+    assert not t_stock.startswith("Adani Power & Bajaj Holdings Share Price & News:")
+    assert t_stock == "Adani Power & Bajaj Holdings: Technical Momentum Drives Analyst Focus"
+    ok_stock, errs_stock = validate_title(t_stock, category="Market Analysis", entity="Adani Power")
+    assert ok_stock, f"Stock title should be valid: {errs_stock}"
+
+
+def test_validate_title_catches_all_defect_classes():
+    from quality.publish_rules import validate_title
+
+    # Dangling currency / truncation
+    bad_t1 = "Paras Healthcare IPO: ₹1, Issue Size, Dates & DRHP Details"
+    ok1, reasons1 = validate_title(bad_t1, category="IPO News & Analysis", entity="Paras Healthcare")
+    assert not ok1
+    assert any("dangling currency" in r for r in reasons1)
+
+    # Empty placeholder
+    bad_t2 = "Upcoming IPO: [Company Name] Files DRHP"
+    ok2, reasons2 = validate_title(bad_t2, category="IPO News & Analysis", entity="")
+    assert not ok2
+    assert any("placeholder" in r for r in reasons2)
+
+    # Generic suffix on educational guide
+    bad_t3 = "ASBA Process: How Banks Block IPO Funds, Issue Size, Dates & DRHP Details"
+    ok3, reasons3 = validate_title(bad_t3, category="IPO Guides", entity="ASBA Process")
+    assert not ok3
+    assert any("generic IPO/stock listing suffix" in r for r in reasons3)
+
+    # Multi-company Share Price & News
+    bad_t4 = "Adani Power & Bajaj Holdings Share Price & News: Technical Momentum"
+    ok4, reasons4 = validate_title(bad_t4, category="Market Analysis", entity="Adani Power")
+    assert not ok4
+    assert any("Share Price & News" in r for r in reasons4)
+
+
+

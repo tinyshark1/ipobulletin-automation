@@ -672,17 +672,26 @@ def get_fallback_topics(count_needed: int = 1) -> List[Dict[str, Any]]:
     return selected
 
 
-def _window_hours() -> int:
+def is_evergreen_topic(entity: str) -> bool:
+    e_low = (entity or "").lower()
+    return any(k in e_low for k in ("grey market", "anchor investor", "lock-in", "sebi t+3", "t+3", "asba", "upi", "allotment lottery", "qib", "snii", "bnii", "rhp", "drhp", "objects of the issue", "sme ipo", "kostak", "sauda"))
+
+
+def _window_hours(entity: str = "") -> int:
     try:
         from quality import publish_rules as rules
-        return rules.same_company_hours()
+        base_h = rules.same_company_hours()
     except Exception:
-        return 0
+        base_h = 48
+    if is_evergreen_topic(entity):
+        return 14 * 24
+    return base_h
 
 
 def covered_recently(entity: str, title: str) -> bool:
-    """True when a site post on this topic falls inside the same-company window (quality/publish_rules.py)."""
-    hours = _window_hours()
+    """True when a site post on this topic falls inside the window (14 days for evergreen guides,
+    same-company hours for news)."""
+    hours = _window_hours(entity)
     if not entity or hours <= 0:
         return False
     try:
@@ -695,10 +704,20 @@ def covered_recently(entity: str, title: str) -> bool:
     # Topic names ("SEBI T+3 Listing Cycle") are not company names, so also match their distinctive words:
     # every one of them in a recent title means the near-duplicate gate would block the new article.
     words = topic_words(entity)
-    return bool(words) and any(words <= set(_tokens(p.get("title", ""))) for p in recent)
+    if words and any(words <= set(_tokens(p.get("title", ""))) for p in recent):
+        return True
+    # Topic-level semantic similarity for evergreen educational topics (Anchor investor, Grey Market, etc.)
+    e_tokens = set(_tokens(entity))
+    for p in recent:
+        p_tokens = set(_tokens(p.get("title", "")))
+        if {"anchor", "investor"} <= e_tokens and {"anchor", "investor"} <= p_tokens:
+            return True
+        if {"grey", "market"} <= e_tokens and ({"grey", "market"} <= p_tokens or "kostak" in p_tokens):
+            return True
+    return False
 
 
-_GENERIC = {"mechanics", "cycle", "rules", "explained", "guide", "the", "and", "of", "for"}
+_GENERIC = {"mechanics", "cycle", "rules", "explained", "guide", "the", "and", "of", "for", "in", "to", "after", "impact", "basics"}
 
 
 def _tokens(text: str) -> List[str]:
