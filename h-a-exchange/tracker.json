@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5614,
+      "title": "AI Infrastructure Debt: Why Credit Default Swaps Reveal Growing Tech Stress",
+      "link": "https://ipobulletin.com/market-analysis/ai-infrastructure-debt-why-credit-default-swaps-reveal-growing-tech-stress/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-15 12:59:31 PM IST"
+    },
+    {
       "id": 5608,
       "title": "Paramotor Digital IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
       "link": "https://ipobulletin.com/ipo-news-analysis/paramotor-digital-ipo-sebi-approval-issue-size-dates-drhp-details/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-guides/sebi-t3-ipo-faster-listing-allotment-refund-timelines-for-investors/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-13 02:58:17 PM IST"
-    },
-    {
-      "id": 5504,
-      "title": "US Stocks: S&P 500, Nasdaq Dip on Chip Weakness & Mixed Earnings",
-      "link": "https://ipobulletin.com/market-analysis/us-stocks-sp-500-nasdaq-dip-on-chip-weakness-mixed-earnings/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-13 01:58:36 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-15 11:58:56 AM IST",
+  "last_updated_at": "2026-10-15 12:59:31 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 11:58:56 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 12:59:31 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-15T18:29:31+05:30",
+      "outcome": "published",
+      "reason": "#5614",
+      "run_id": "38738548277",
+      "run_number": "1450",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 3,
+        "recovery": true,
+        "candidates": 180,
+        "posts": [
+          5614
+        ]
+      }
+    },
     {
       "at": "2026-10-15T17:28:56+05:30",
       "outcome": "published",
@@ -945,27 +964,6 @@
       "run_number": "1346",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-13T10:29:13+05:30",
-      "outcome": "published",
-      "reason": "#5445",
-      "run_id": "38348918482",
-      "run_number": "1345",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [
-          5443
-        ],
-        "api_errors": 6,
-        "recovery": true,
-        "candidates": 164,
-        "posts": [
-          5445
-        ]
-      }
     }
   ]
 }

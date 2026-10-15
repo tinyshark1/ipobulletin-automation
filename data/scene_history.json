@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-02T07:53:55",
-   "slug": "sollfege-smart-electronics-ipo-grey-market-signals-217-cr-is-v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "07060e0b8b4e4eb0",
-   "story": "gmp",
-   "sector": null,
-   "scene_id": "story:neutral:2",
-   "setting": "in Kolkata",
-   "shot": "wide establishing shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-03T00:12:34",
    "slug": "sollfege-smart-electronics-ipo-grey-market-signals-217-cr-is-v2",
    "model": "gemini-2.5-flash-image",
@@ -2772,23 +2754,42 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SEBI \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-10-15T12:59:25",
+   "slug": "ai-infrastructure-debt-why-credit-default-swaps-reveal-growing-tech-stress",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "262b2f8e0f3391b8",
+   "story": "ipo_open",
+   "sector": "data_centre",
+   "scene_id": "product:construction_epc",
+   "setting": "in Coimbatore",
+   "shot": "high-angle overhead shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a highway flyover under construction with cranes",
+   "hint_source": "keyword",
+   "hint_sector": "construction_epc",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "AI INFRASTRUCTURE DEBT \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 10.877
+  "2026-10": 10.944
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 187
+  "2026-10": 188
  },
- "provider_seq": 191,
+ "provider_seq": 192,
  "spend": {
-  "2026-10": 0.0512
+  "2026-10": 0.0516
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 65,
+   "vision": 66,
    "profile": 42
   }
  }
