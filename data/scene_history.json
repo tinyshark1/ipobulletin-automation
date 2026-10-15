@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-03T00:12:34",
-   "slug": "sollfege-smart-electronics-ipo-grey-market-signals-217-cr-is-v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "07060f4b0f710f0f",
-   "story": "gmp",
-   "sector": "consumer_durables",
-   "scene_id": "product:electronics_mfg",
-   "setting": "in Kolkata",
-   "shot": "wide establishing shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a circuit-board assembly line with robotic pick-and-place arms",
-   "hint_source": "keyword",
-   "hint_sector": "electronics_mfg",
-   "hint_confidence": "high",
-   "logo": false
-  },
-  {
    "date": "2026-10-03T00:12:58",
    "slug": "airtel-money-ipo-53-billion-valuation-196-share-price-lse-li-v2",
    "model": "gemini-2.5-flash-image",
@@ -2773,24 +2755,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "AI INFRASTRUCTURE DEBT \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-15T15:01:05",
+   "slug": "cemindia-projects-1400-cr-qip-oversubscribed-23x-price-market-impact",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1b2316040a19c5cd",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:infrastructure",
+   "setting": "in Bengaluru",
+   "shot": "over-the-shoulder shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "construction workers in hard hats and safety vests operating heavy machinery like excavators and cranes on a large building site",
+   "hint_source": "profile",
+   "hint_sector": "infrastructure",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "CEMINDIA PROJECTS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 10.944
+  "2026-10": 11.011
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 188
+  "2026-10": 189
  },
- "provider_seq": 192,
+ "provider_seq": 193,
  "spend": {
-  "2026-10": 0.0516
+  "2026-10": 0.0526
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 66,
-   "profile": 42
+   "vision": 67,
+   "profile": 43
   }
  }
 }

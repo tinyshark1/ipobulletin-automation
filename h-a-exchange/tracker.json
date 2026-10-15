@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5626,
+      "title": "Cemindia Projects: ₹1,400 Cr QIP Oversubscribed 2.3x, Price & Market Impact",
+      "link": "https://ipobulletin.com/market-analysis/cemindia-projects-%e2%82%b91400-cr-qip-oversubscribed-2-3x-price-market-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-15 03:01:14 PM IST"
+    },
+    {
       "id": 5620,
       "title": "Nilesh Shah on PSU Divestment: Hindustan Zinc's ₹62,000 Cr Lesson for IDBI Bank",
       "link": "https://ipobulletin.com/expert-opinions/nilesh-shah-on-psu-divestment-hindustan-zincs-%e2%82%b962000-cr-lesson-for-idbi-bank/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/jio-platforms-ipo-price-band-%e2%82%b91065-%e2%82%b91119-%e2%82%b930213-cr-issue-size/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-14 06:06:27 PM IST"
-    },
-    {
-      "id": 5518,
-      "title": "Indian Stock Market: Nifty Rallies 1.5%, Global Cues & Q2 Earnings Drive Outlook",
-      "link": "https://ipobulletin.com/market-analysis/indian-stock-market-nifty-rallies-1-5-global-cues-q2-earnings-drive-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-13 03:58:54 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-15 01:59:09 PM IST",
+  "last_updated_at": "2026-10-15 03:01:14 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 01:59:09 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 03:01:14 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-15T20:31:14+05:30",
+      "outcome": "published",
+      "reason": "#5626",
+      "run_id": "38756245601",
+      "run_number": "1452",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 182,
+        "posts": [
+          5626
+        ]
+      }
+    },
     {
       "at": "2026-10-15T19:29:09+05:30",
       "outcome": "published",
@@ -955,25 +974,6 @@
       "run_number": "1348",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-13T11:24:36+05:30",
-      "outcome": "published",
-      "reason": "#5450",
-      "run_id": "38353559778",
-      "run_number": "1347",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 105,
-        "posts": [
-          5450
-        ]
-      }
     }
   ]
 }
