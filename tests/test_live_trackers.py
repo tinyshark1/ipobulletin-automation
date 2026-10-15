@@ -186,3 +186,4 @@ def test_updater_pushes_live_pages(monkeypatch):
     monkeypatch.setattr(U, "STATE_FILE", Path(__import__("tempfile").mkdtemp()) / "state.json")
     U.update_all_utility_trackers()
     assert "Data as of" in pushed[U.GMP_PAGE_ID] and "Data as of" in pushed[U.SUBSCRIPTION_PAGE_ID]
+    assert U.UPCOMING_IPOS_PAGE_ID in pushed and "1. Currently Open for Subscription" in pushed[U.UPCOMING_IPOS_PAGE_ID]

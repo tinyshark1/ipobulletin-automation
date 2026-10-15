@@ -338,7 +338,8 @@ _TRACKER_RESPONSIVE_CSS = (
     '.ipob-post-page{max-width:1240px !important;grid-template-columns:minmax(0,1fr) 320px !important;gap:32px !important;align-items:start !important;}'
     '@media (min-width:1500px){.ipob-post-page{max-width:1400px !important;grid-template-columns:minmax(0,1fr) 340px !important;gap:36px !important;}}'
     '.ipob-post-page .ipob-post-main,.ipob-post-main,.ipob-post-article{max-width:100% !important;width:100% !important;min-width:0 !important;}'
-    '.ipob-calendar-container,.ipob-open-ipos-container,.ipob-gmp-container,.ipob-sub-container{max-width:100% !important;width:100% !important;margin:0 !important;}'
+    '.ipob-calendar-container,.ipob-open-ipos-container,.ipob-upcoming-ipos-container,.ipob-gmp-container,.ipob-sub-container{max-width:100% !important;width:100% !important;margin:0 !important;}'
+    '.filter-bar .filter-btn,a.filter-btn{min-height:40px !important;min-width:44px !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;padding:10px 18px !important;}'
     '.ipob-kpi-grid{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:14px !important;margin:0 0 28px 0 !important;width:100% !important;}'
     '.ipob-kpi-grid--3{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}'
     '.ipob-kpi-card{border-radius:8px !important;padding:16px 18px !important;min-width:0 !important;display:flex !important;flex-direction:column !important;justify-content:center !important;}'
@@ -950,6 +951,193 @@ def build_open_ipos_html(
     return html
 
 
+def build_upcoming_ipos_html(
+    open_ipos: List[Dict[str, Any]],
+    upcoming_ipos: List[Dict[str, Any]],
+    pipeline_ipos: List[Dict[str, Any]],
+    listed_ipos: List[Dict[str, Any]],
+    gmp_table: Optional[Dict[str, Any]] = None,
+    now: Optional[datetime] = None,
+) -> str:
+    """
+    Generate automated HTML for /upcoming-ipos/ (WordPress Page 14) per Claude's specification:
+      Never empty. Sections, in order:
+        1. Open now (active bidding window today)
+        2. Opening soon (confirmed upcoming dates announced)
+        3. SEBI-approved / DRHP filed pipeline (expected in coming months, no dates yet)
+        4. Recently listed IPOs (latest exchange debuts & listing performance)
+    """
+    now_ist = (now or datetime.now(LT.IST)).astimezone(LT.IST)
+    month_year = now_ist.strftime("%B %Y")
+    short_month = now_ist.strftime("%b %Y")
+    today_label = now_ist.strftime("%d %b %Y")
+    next_months_label = _next_months_window(now_ist)
+    as_of_label = LT.fmt_ist(now_ist)
+
+    gmp_by_key: Dict[str, float] = {}
+    if isinstance(gmp_table, dict):
+        for r in gmp_table.get("rows") or []:
+            k = _name_key(r.get("name") or "")
+            if k and r.get("gmp") is not None:
+                gmp_by_key[k] = float(r["gmp"])
+
+    html = (
+        _TRACKER_RESPONSIVE_CSS
+        + f"""<div class="ipob-upcoming-ipos-container" style="width:100%; margin:0; line-height:1.6; color:inherit; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <p class="lead" style="font-size:1.06rem; opacity:0.94; margin:0 0 22px 0; line-height:1.7;">Complete, exchange-synchronized tracker for <strong>Upcoming IPOs in India</strong> ({month_year}) across NSE and BSE (Mainboard &amp; SME). Track issues currently <strong>open for subscription</strong>, confirmed issues <strong>opening next</strong>, the <strong>{next_months_label} SEBI approval pipeline</strong>, and <strong>recent exchange listings</strong>.</p>
+  <div class="ipob-kpi-grid">
+    <div class="ipob-kpi-card" style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.28);"><div style="font-size:0.74rem; text-transform:uppercase; font-weight:700; color:#10b981; letter-spacing:0.05em;">Currently Open</div><div style="font-size:1.7rem; font-weight:800; margin:4px 0; color:#10b981;">{len(open_ipos)} Issues</div><div style="font-size:0.8rem; opacity:0.85;">Active bidding today ({today_label})</div></div>
+    <div class="ipob-kpi-card" style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.28);"><div style="font-size:0.74rem; text-transform:uppercase; font-weight:700; color:#38bdf8; letter-spacing:0.05em;">Opening Soon</div><div style="font-size:1.7rem; font-weight:800; margin:4px 0; color:#38bdf8;">{len(upcoming_ipos)} Issues</div><div style="font-size:0.8rem; opacity:0.85;">Confirmed dates announced</div></div>
+    <div class="ipob-kpi-card" style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.28);"><div style="font-size:0.74rem; text-transform:uppercase; font-weight:700; color:#f59e0b; letter-spacing:0.05em;">DRHP Pipeline</div><div style="font-size:1.7rem; font-weight:800; margin:4px 0; color:#f59e0b;">{len(pipeline_ipos)} Issues</div><div style="font-size:0.8rem; opacity:0.85;">Expected in {next_months_label}</div></div>
+    <div class="ipob-kpi-card" style="background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.28);"><div style="font-size:0.74rem; text-transform:uppercase; font-weight:700; color:#a855f7; letter-spacing:0.05em;">Recent Listings</div><div style="font-size:1.7rem; font-weight:800; margin:4px 0; color:#a855f7;">{len(listed_ipos[:15])} Issues</div><div style="font-size:0.8rem; opacity:0.85;">Exchange debuts ({short_month})</div></div>
+  </div>
+  <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#10b981;"></span><span>1. Currently Open for Subscription ({today_label})</span></h2>
+"""
+    )
+    if not open_ipos:
+        html += f"""  <div style="margin:14px 0 26px 0; padding:18px 20px; background:rgba(56,189,248,0.07); border:1px solid rgba(56,189,248,0.25); border-left:4px solid #38bdf8; border-radius:8px;">
+    <p style="margin:0 0 6px 0; font-weight:700; font-size:1rem;">No IPOs have an active bidding window today ({today_label}).</p>
+    <p style="margin:0; font-size:0.92rem; opacity:0.9;">Bidding windows open on exchange working days at 10:00 AM IST. As soon as an issue reaches its opening date, it moves into this table automatically. Review the <strong>confirmed IPOs opening next</strong> and the <strong>{next_months_label} IPO pipeline</strong> below.</p>
+  </div>
+"""
+    else:
+        html += """  <div class="table-responsive-wrapper">
+    <table>
+      <thead>
+        <tr style="background:#0f172a; color:#f8fafc;">
+          <th style="text-align:left;">Company / Issue</th>
+          <th style="text-align:center;">Segment</th>
+          <th style="text-align:right;">Price Band</th>
+          <th style="text-align:center;">Opens</th>
+          <th style="text-align:center;">Closes</th>
+          <th style="text-align:right;">Sub (x)</th>
+          <th style="text-align:right;">GMP (Unofficial)</th>
+          <th style="text-align:center;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+"""
+        for item in open_ipos:
+            name = item.get("companyName") or item.get("name", "Unnamed")
+            sym = item.get("symbol", "")
+            sym_html = f' <span style="font-size:0.78rem; opacity:0.7;">({_esc(sym)})</span>' if sym else ""
+            series = "SME" if (item.get("series") == "SME" or item.get("type") == "SME") else "Mainboard"
+            seg_style = "background:rgba(56,189,248,0.16); color:#38bdf8;" if series == "Mainboard" else "background:rgba(148,163,184,0.16);"
+            band = format_price(item.get("priceBand") or item.get("priceRange"), item.get("issuePrice"))
+            open_d = format_date_short(item.get("issueStartDate") or item.get("startDate", "TBA"))
+            close_d = format_date_short(item.get("issueEndDate") or item.get("endDate", "TBA"))
+            sub_str = format_sub(item.get("subscription"))
+            gmp_val = gmp_by_key.get(_name_key(name))
+            gmp_str = f"₹{gmp_val:,.0f}" if gmp_val is not None else "—"
+            html += f"""        <tr style="border-bottom:1px solid rgba(148,163,184,0.15);"><td style="font-weight:600;">{_esc(name)}{sym_html}</td><td style="text-align:center;"><span class="ipob-badge" style="{seg_style} padding:3px 8px; border-radius:4px; font-size:0.76rem; font-weight:600;">{series}</span></td><td style="text-align:right; font-weight:600;">{_esc(band)}</td><td style="text-align:center;">{_esc(open_d)}</td><td style="text-align:center;">{_esc(close_d)}</td><td style="text-align:right; font-weight:700; color:#10b981;">{_esc(sub_str)}</td><td style="text-align:right; font-weight:600;">{_esc(gmp_str)}</td><td style="text-align:center;"><span class="ipob-badge" style="background:#10b981; color:#fff; padding:3px 9px; border-radius:4px; font-size:0.75rem; font-weight:700;">OPEN</span></td></tr>\n"""
+        html += """      </tbody>
+    </table>
+  </div>
+"""
+
+    # SECTION 2: OPENING SOON (CONFIRMED UPCOMING DATES ANNOUNCED)
+    html += f"""  <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#38bdf8;"></span><span>2. Opening Soon — Confirmed Upcoming IPO Dates ({month_year})</span></h2>
+  <p style="font-size:0.92rem; opacity:0.88; margin:0 0 12px 0;">Exchange-announced IPOs with confirmed issue dates and price bands. These issues automatically transition to <strong>Currently Open</strong> at 10:00 AM IST on their opening date.</p>
+  <div class="table-responsive-wrapper">
+    <table>
+      <thead>
+        <tr style="background:#0f172a; color:#f8fafc;">
+          <th style="text-align:left;">Company / Issue</th>
+          <th style="text-align:center;">Segment</th>
+          <th style="text-align:right;">Price Band</th>
+          <th style="text-align:center;">Open Date</th>
+          <th style="text-align:center;">Close Date</th>
+          <th style="text-align:right;">GMP (Unofficial)</th>
+          <th style="text-align:center;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+"""
+    if not upcoming_ipos:
+        html += """        <tr><td colspan="7" style="padding:14px; text-align:center; opacity:0.85; white-space:normal !important;">No dated exchange bidding windows are confirmed right now — see the upcoming pipeline for the coming months below.</td></tr>\n"""
+    for item in upcoming_ipos:
+        name = item.get("companyName") or item.get("name", "Unnamed")
+        sym = item.get("symbol", "")
+        sym_html = f' <span style="font-size:0.78rem; opacity:0.7;">({_esc(sym)})</span>' if sym else ""
+        series = "SME" if (item.get("series") == "SME" or item.get("type") == "SME") else "Mainboard"
+        seg_style = "background:rgba(56,189,248,0.16); color:#38bdf8;" if series == "Mainboard" else "background:rgba(148,163,184,0.16);"
+        band = format_price(item.get("priceBand") or item.get("priceRange"), item.get("issuePrice"))
+        open_d = format_date_short(item.get("issueStartDate") or item.get("startDate", "TBA"))
+        close_d = format_date_short(item.get("issueEndDate") or item.get("endDate", "TBA"))
+        gmp_val = gmp_by_key.get(_name_key(name))
+        gmp_str = f"₹{gmp_val:,.0f}" if gmp_val is not None else "—"
+        html += f"""        <tr style="border-bottom:1px solid rgba(148,163,184,0.15);"><td style="font-weight:600;">{_esc(name)}{sym_html}</td><td style="text-align:center;"><span class="ipob-badge" style="{seg_style} padding:3px 8px; border-radius:4px; font-size:0.76rem; font-weight:600;">{series}</span></td><td style="text-align:right; font-weight:600;">{_esc(band)}</td><td style="text-align:center; font-weight:600;">{_esc(open_d)}</td><td style="text-align:center;">{_esc(close_d)}</td><td style="text-align:right; font-weight:600;">{_esc(gmp_str)}</td><td style="text-align:center;"><span class="ipob-badge" style="background:#38bdf8; color:#0f172a; padding:3px 9px; border-radius:4px; font-size:0.75rem; font-weight:700;">OPENING SOON</span></td></tr>\n"""
+
+    html += f"""      </tbody>
+    </table>
+  </div>
+  <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#f59e0b;"></span><span>3. SEBI-Approved &amp; DRHP Filings Pipeline ({next_months_label})</span></h2>
+  <p style="font-size:0.92rem; opacity:0.88; margin:0 0 12px 0;">Mainboard and SME prospective issuers in the SEBI observation review, DRHP/RHP filing, or exchange in-principle approval queue expected to launch bidding windows in <strong>{next_months_label}</strong>. Already-listed companies are strictly filtered out.</p>
+  <div class="table-responsive-wrapper">
+    <table>
+      <thead>
+        <tr style="background:#0f172a; color:#f8fafc;">
+          <th style="text-align:left;">Company / Prospective Issuer</th>
+          <th style="text-align:center;">Segment</th>
+          <th style="text-align:center;">Exchange</th>
+          <th style="text-align:center;">Expected Window</th>
+          <th style="text-align:center;">Filing Stage</th>
+        </tr>
+      </thead>
+      <tbody>
+"""
+    if not pipeline_ipos:
+        html += """        <tr><td colspan="5" style="padding:14px; text-align:center; opacity:0.85; white-space:normal !important;">Pipeline data is refreshing — check back shortly.</td></tr>\n"""
+    for item in pipeline_ipos[:28]:
+        name = item.get("companyName") or item.get("name", "Unnamed")
+        series = "SME" if item.get("series") == "SME" else "Mainboard"
+        seg_style = (
+            "background:rgba(56,189,248,0.16); color:#38bdf8;"
+            if series == "Mainboard"
+            else "background:rgba(148,163,184,0.16);"
+        )
+        exch = item.get("exchange") or "NSE / BSE"
+        html += f"""        <tr style="border-bottom:1px solid rgba(148,163,184,0.15);"><td style="font-weight:600;">{_esc(name)}</td><td style="text-align:center;"><span class="ipob-badge" style="{seg_style} padding:3px 8px; border-radius:4px; font-size:0.76rem; font-weight:600;">{series}</span></td><td style="text-align:center;">{_esc(exch)}</td><td style="text-align:center;">{_esc(next_months_label)} (RHP TBA)</td><td style="text-align:center;"><span class="ipob-badge" style="background:rgba(245,158,11,0.18); color:#f59e0b; padding:3px 9px; border-radius:4px; font-size:0.75rem; font-weight:700;">DRHP / APPROVAL QUEUE</span></td></tr>\n"""
+
+    html += f"""      </tbody>
+    </table>
+  </div>
+  <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#a855f7;"></span><span>4. Recently Listed Issues (Latest Exchange Debuts — {month_year})</span></h2>
+  <div class="table-responsive-wrapper">
+    <table>
+      <thead>
+        <tr style="background:#0f172a; color:#f8fafc;">
+          <th style="text-align:left;">Company</th>
+          <th style="text-align:center;">Listing Date</th>
+          <th style="text-align:right;">Issue Price</th>
+          <th style="text-align:right;">Listing Sub (x)</th>
+          <th style="text-align:center;">Exchange Status</th>
+        </tr>
+      </thead>
+      <tbody>
+"""
+    for item in (listed_ipos or [])[:15]:
+        name = item.get("companyName", "Unnamed")
+        sym = item.get("symbol", "")
+        sym_html = f' <span style="font-size:0.78rem; opacity:0.7;">({_esc(sym)})</span>' if sym else ""
+        raw_lst = item.get("listingDate") or item.get("issueEndDate")
+        lst_d = format_date_short(raw_lst) if raw_lst else "Listed"
+        iprice = format_price(None, item.get("issuePrice"))
+        sub_str = format_sub(item.get("subscription"))
+        html += f"""        <tr style="border-bottom:1px solid rgba(148,163,184,0.15);"><td style="font-weight:600;">{_esc(name)}{sym_html}</td><td style="text-align:center;">{_esc(lst_d)}</td><td style="text-align:right; font-weight:600;">{_esc(iprice)}</td><td style="text-align:right; font-weight:600;">{_esc(sub_str)}</td><td style="text-align:center;"><span class="ipob-badge" style="background:rgba(148,163,184,0.18); padding:3px 9px; border-radius:4px; font-size:0.75rem; font-weight:600;">LISTED</span></td></tr>\n"""
+
+    html += f"""      </tbody>
+    </table>
+  </div>
+  <p class="ipob-data-asof" style="margin:0 0 26px 0; font-size:0.82rem; opacity:0.8;">Data as of {_esc(as_of_label)} - Source: NSE India, BSE India &amp; IPO Bulletin API</p>
+  <div class="ipo-regulatory-disclaimer" style="margin-top:28px; padding:16px 20px; background:rgba(234,179,8,0.08); border-left:4px solid #eab308; border-radius:6px; border:1px solid rgba(234,179,8,0.25); border-left-width:4px;">
+    <p style="margin:0 0 6px 0; font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#eab308;">SEBI Statutory Disclaimer</p>
+    <p style="margin:0; font-size:0.84rem; opacity:0.88; line-height:1.6;">Bidding windows, price bands, and pipeline timelines are subject to SEBI observation letters, Registrar of Companies (RoC) Red Herring Prospectus (RHP) filings, and NSE/BSE circulars. Grey Market Premium (GMP) is an unofficial, unregulated indicator and is not investment advice.</p>
+  </div>
+</div>"""
+    return html
+
+
 def build_contact_us_html() -> str:
     """
     Generate clean, structured HTML for /contact-us/ (WordPress Page 12) with 4 distinct official desks
@@ -1346,6 +1534,9 @@ def update_all_utility_trackers():
     open_ipos_html = build_open_ipos_html(
         open_list, upcoming_list, pipeline_list, gmp_table=live["gmp"], now=now_ist
     )
+    upcoming_ipos_html = build_upcoming_ipos_html(
+        open_list, upcoming_list, pipeline_list, already_listed, gmp_table=live["gmp"], now=now_ist
+    )
     gmp_html = build_gmp_html(live["gmp"])
     sub_html = build_subscription_html(live["active"], live["closed"])
     contact_html = build_contact_us_html()
@@ -1415,11 +1606,16 @@ def update_all_utility_trackers():
         excerpt=about_excerpt,
     )
 
-    # Sync SEO excerpts & titles on theme-template hub pages (IDs 13, 14, 16, 17, 1235)
-    push_page_update(
+    # Sync SEO excerpts, titles & automated content on theme-template hub pages (IDs 13, 14, 16, 17, 1235)
+    upcoming_excerpt = (
+        f"Complete list of upcoming IPOs in India for {yr} across NSE and BSE. "
+        "Check Mainboard and SME IPO issue dates, price bands, issue size in ₹ Crore, lot sizes, and SEBI DRHP/RHP approvals."
+    )
+    u_ok = push_page_update(
         UPCOMING_IPOS_PAGE_ID,
         f"Upcoming IPOs in India {yr}: Mainboard & SME Issue Dates, Price Bands & SEBI Filings",
-        excerpt=f"Complete list of upcoming IPOs in India for {yr} across NSE and BSE. Check Mainboard and SME IPO issue dates, price bands, issue size in ₹ Crore, lot sizes, and SEBI DRHP/RHP approvals.",
+        upcoming_ipos_html,
+        excerpt=upcoming_excerpt,
     )
     push_page_update(
         GMP_UPDATES_PAGE_ID,
