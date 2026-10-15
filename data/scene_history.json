@@ -1,42 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-02T05:05:04",
-   "slug": "pci-infraprojects-ipo-filing-signals-market-debut-growth-amb-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1c1e0c6f271f5f3b",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:neutral:5",
-   "setting": "in Lucknow",
-   "shot": "eye-level candid shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
-   "date": "2026-10-02T05:05:22",
-   "slug": "acme-india-industries-post-ipo-trading-dynamics-valuation-be-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8fdd8f6d75eccc0e",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:neutral:4",
-   "setting": "in Bengaluru",
-   "shot": "low-angle shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-02T05:05:38",
    "slug": "robinhood-247-weekend-trading-reshapes-us-stock-access-inves-v2",
    "model": "gemini-3.1-flash-image",
@@ -2765,17 +2729,55 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "RAINBOW CHILDREN'S MEDICARE \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-10-15T05:50:15",
+   "slug": "fii-outflows-share-price-news-5-lakh-crore-exit-since-2024-tax-hike-dalal-street-impact",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "1717564d4f0f2d0f",
+   "story": "market_wrap",
+   "sector": null,
+   "scene_id": "story:market_wrap:3",
+   "setting": "in Surat",
+   "shot": "wide establishing shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-10-15T05:51:42",
+   "slug": "anchor-investor-lock-in-sebis-3090-day-rule-post-listing-volatility-impact",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "1d3f1715bbed13c6",
+   "story": "listing_day",
+   "sector": "exchanges",
+   "scene_id": "story:listing_day:1",
+   "setting": "in Ahmedabad",
+   "shot": "over-the-shoulder shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 10.576
+  "2026-10": 10.654
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 180
+  "2026-10": 182
  },
- "provider_seq": 184,
+ "provider_seq": 186,
  "spend": {
   "2026-10": 0.0488
  },

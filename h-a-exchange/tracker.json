@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5569,
+      "title": "Anchor Investor Lock-In: SEBI's 30/90-Day Rule & Post-Listing Volatility Impact",
+      "link": "https://ipobulletin.com/market-analysis/anchor-investor-lock-in-sebis-30-90-day-rule-post-listing-volatility-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-15 05:51:49 AM IST"
+    },
+    {
       "id": 5562,
       "title": "Leela Palaces Hotels: Q2 Results Drive 10% Rally, RevPAR Growth & Outlook",
       "link": "https://ipobulletin.com/market-analysis/leela-palaces-hotels-q2-results-drive-10-rally-revpar-growth-outlook/",
@@ -98,21 +105,35 @@
       "link": "https://ipobulletin.com/market-analysis/boes-greene-uk-rates-insufficient-inflation-risk-amid-imf-growth-forecast/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-13 07:59:44 AM IST"
-    },
-    {
-      "id": 5456,
-      "title": "Warren Buffett Share Price & News: Millionaire at 32 — His Youth Wealth-Building Advice",
-      "link": "https://ipobulletin.com/expert-opinions/warren-buffett-share-price-news-millionaire-at-32-his-youth-wealth-building-advice/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-13 06:59:19 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-15 04:59:49 AM IST",
+  "last_updated_at": "2026-10-15 05:51:49 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 04:59:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 05:51:49 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-15T11:21:49+05:30",
+      "outcome": "published",
+      "reason": "#5569",
+      "run_id": "38688729572",
+      "run_number": "1442",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [
+          5567
+        ],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 103,
+        "posts": [
+          5569
+        ]
+      }
+    },
     {
       "at": "2026-10-15T10:29:49+05:30",
       "outcome": "published",
@@ -918,22 +939,6 @@
         "posts": [
           5423
         ]
-      }
-    },
-    {
-      "at": "2026-10-13T07:24:16+05:30",
-      "outcome": "no_candidate",
-      "reason": "fact validation failed: Rejected: contains placeholder text; quality gate: near-duplicate of recent post 'SEBI: AI/ML Guidelines Soon, Reshaping Indian Capital Markets'",
-      "run_id": "38334171899",
-      "run_number": "1337",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 106
       }
     }
   ]
