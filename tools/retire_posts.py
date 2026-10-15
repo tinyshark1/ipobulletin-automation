@@ -17,6 +17,7 @@ import html
 import json
 import re
 import sys
+import urllib.parse
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
@@ -101,6 +102,7 @@ def load_generic_retired_ids(log_path: Path = LOG) -> List[int]:
 def main(argv=None, wp: Callable = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--ids", default="", help="comma-separated post IDs")
+    ap.add_argument("--target", "--to", dest="target", default="", help="explicit redirect target path")
     ap.add_argument("--fix-retired-targets", action="store_true",
                     help="upgrade retired posts in data/retire_log.jsonl that currently 301 to generic /ipo/")
     ap.add_argument("--execute", action="store_true")
@@ -132,17 +134,34 @@ def main(argv=None, wp: Callable = None) -> int:
     rows, items = [], []
     for pid in ids:
         try:
-            post = wp(f"wp/v2/posts/{pid}?context=edit&_fields=id,status,date,title,categories")
+            post = wp(f"wp/v2/posts/{pid}?context=edit&_fields=id,status,date,title,categories,link")
         except Exception as e:
             rows.append({"id": pid, "status": f"unreadable ({type(e).__name__})"})
             continue
         d = describe(post, reg, cats)
+        d["path"] = urllib.parse.urlparse(post.get("link", "")).path if post.get("link") else ""
         rows.append(d)
         item_payload = {"id": pid, "symbol": d["symbol"]}
-        if a.fix_retired_targets:
+        if a.target:
+            item_payload["to"] = a.target
+        elif a.fix_retired_targets:
             target = resolve_specific_target(d, stock_slugs, ipo_slugs)
             if target != "/ipo/":
                 item_payload["to"] = target
+        elif not d.get("symbol") and d.get("entity"):
+            try:
+                import sqlite3
+                con = sqlite3.connect(ROOT / "data" / "published.db")
+                cur = con.cursor()
+                cur.execute("SELECT wp_post_id FROM published_articles WHERE entity = ? AND wp_post_id != ? AND status = 'publish' ORDER BY wp_post_id ASC LIMIT 1",
+                            (d["entity"], pid))
+                row = cur.fetchone()
+                if row and row[0]:
+                    keep_post = wp(f"wp/v2/posts/{row[0]}?_fields=link")
+                    if keep_post and keep_post.get("link"):
+                        item_payload["to"] = urllib.parse.urlparse(keep_post["link"]).path
+            except Exception:
+                pass
         items.append(item_payload)
     try:
         res = wp("ipob/v1/post-retirements", {"items": items, "dry_run": not a.execute}) if items else {"items": []}
@@ -152,6 +171,18 @@ def main(argv=None, wp: Callable = None) -> int:
         print(f"[RETIRE] redirect endpoint unavailable ({type(e).__name__}; upload ipob-hubs 1.3.0); listing posts only")
         res = {"items": [{"id": i["id"], "skipped": "ipob-hubs 1.3.0 not active"} for i in items]}
     by_id = {r.get("id"): r for r in res.get("items", [])}
+    for item in items:
+        iid = item.get("id")
+        if iid in by_id:
+            r = by_id[iid]
+            if item.get("to") and (not r.get("to") or r.get("to") == "/ipo/" or r.get("skipped") == "invalid target path"):
+                r["to"] = item["to"]
+                r.pop("skipped", None)
+            d_match = next((rw for rw in rows if rw["id"] == iid), None)
+            if d_match and d_match.get("path") and not r.get("path"):
+                r["path"] = d_match["path"]
+            if "was" not in r and d_match:
+                r["was"] = d_match.get("status")
     lines = [f"## Retire posts ({'executed' if a.execute else 'dry run'})", "",
              "| Post | Status | Published | Category | Title | Register match | Audit | Redirect |", "|---:|---|---|---|---|---|---|---|"]
     for d in rows:
