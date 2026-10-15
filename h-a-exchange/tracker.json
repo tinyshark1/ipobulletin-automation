@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5544,
+      "title": "Reliance, Jio Fin, Tata Tech: Earnings Focus Amid Nifty Volatility",
+      "link": "https://ipobulletin.com/market-analysis/reliance-jio-fin-tata-tech-earnings-focus-amid-nifty-volatility/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-15 01:58:29 AM IST"
+    },
+    {
       "id": 5534,
       "title": "Jio Platforms IPO: Price Band ₹1,065–₹1,119, ₹30,213 Cr Issue Size",
       "link": "https://ipobulletin.com/ipo-news-analysis/jio-platforms-ipo-price-band-%e2%82%b91065-%e2%82%b91119-%e2%82%b930213-cr-issue-size/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/mofsls-telecom-outlook-share-price-news-what-jios-offering-means-for-ril-airtel/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-13 03:56:03 AM IST"
-    },
-    {
-      "id": 5428,
-      "title": "Nifty & Sensex: Key Levels, Global Cues & Sector Outlook for Oct 13 Trading",
-      "link": "https://ipobulletin.com/market-analysis/nifty-sensex-key-levels-global-cues-sector-outlook-for-oct-13-trading/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-13 02:54:02 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-14 06:06:27 PM IST",
+  "last_updated_at": "2026-10-15 01:58:29 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-14 06:06:27 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 01:58:29 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-15T07:28:29+05:30",
+      "outcome": "published",
+      "reason": "#5544",
+      "run_id": "38668344902",
+      "run_number": "1438",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          5544
+        ]
+      }
+    },
     {
       "at": "2026-10-15T06:17:24+05:30",
       "outcome": "outside_window",
@@ -884,15 +903,6 @@
       "reason": "IST 06:03: outside the publishing window 07:00-24:00",
       "run_id": "38327839467",
       "run_number": "1334",
-      "event": "schedule",
-      "source": "schedule"
-    },
-    {
-      "at": "2026-10-13T05:18:43+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 05:18: outside the publishing window 07:00-24:00",
-      "run_id": "38324058596",
-      "run_number": "1333",
       "event": "schedule",
       "source": "schedule"
     }
