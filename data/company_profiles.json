@@ -47,6 +47,12 @@
   "updated": "2026-10-10",
   "what_it_does": "customer support agents wearing headsets at rows of computer desks in a modern contact centre"
  },
+ "grey market premium": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-10-15",
+  "what_it_does": "people exchanging cash and slips of paper in a bustling, informal outdoor setting"
+ },
  "hcltech q2 results": {
   "confidence": "high",
   "sector": "information_technology",
@@ -154,6 +160,12 @@
   "sector": "fintech",
   "updated": "2026-10-10",
   "what_it_does": "a trader holding a smartphone showing a clean stock trading chart with green and red candles"
+ },
+ "sahajanand medical": {
+  "confidence": "high",
+  "sector": "medical_devices",
+  "updated": "2026-10-15",
+  "what_it_does": "a cleanroom with technicians in protective suits assembling small, intricate devices on workbenches"
  },
  "sbi research share price news": {
   "confidence": "high",

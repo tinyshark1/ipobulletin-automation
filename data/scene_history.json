@@ -1,42 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-02T05:05:38",
-   "slug": "robinhood-247-weekend-trading-reshapes-us-stock-access-inves-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1c929c9cd8cbce71",
-   "story": "stock_move",
-   "sector": null,
-   "scene_id": "story:neutral:0",
-   "setting": "in Chennai",
-   "shot": "close-up detail shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true
-  },
-  {
-   "date": "2026-10-02T05:05:55",
-   "slug": "fed-cools-rate-hikes-what-falling-yields-mean-for-global-mar-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "cc8d895d0d0b190c",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:neutral:1",
-   "setting": "in Lucknow",
-   "shot": "over-the-shoulder shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-02T06:30:30",
    "slug": "srit-india-ipo-allotment-37-gmp-signals-robust-listing-prospects",
    "model": "gemini-3.1-flash-image",
@@ -2767,24 +2731,62 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SEBI \u00b7 LISTING"
+  },
+  {
+   "date": "2026-10-15T06:58:54",
+   "slug": "sahajanand-medical-ipo-475-cr-issue-price-band-327344-gmp-signals",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "553333312f1a1337",
+   "story": "ipo_open",
+   "sector": "healthcare",
+   "scene_id": "product:medical_devices",
+   "setting": "in Surat",
+   "shot": "low-angle shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a cleanroom with technicians in protective suits assembling small, intricate devices on workbenches",
+   "hint_source": "profile",
+   "hint_sector": "medical_devices",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SAHAJANAND MEDICAL \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-15T07:00:52",
+   "slug": "grey-market-premium-understanding-kostak-issue-size-dates-drhp-details",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "1b39ed898c8c4e4f",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:paper",
+   "setting": "in Surat",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "people exchanging cash and slips of paper in a bustling, informal outdoor setting",
+   "hint_source": "profile",
+   "hint_sector": "paper",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "GREY MARKET PREMIUM \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 10.654
+  "2026-10": 10.732
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 182
+  "2026-10": 184
  },
- "provider_seq": 186,
+ "provider_seq": 188,
  "spend": {
-  "2026-10": 0.0488
+  "2026-10": 0.0508
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 62,
-   "profile": 40
+   "vision": 64,
+   "profile": 42
   }
  }
 }

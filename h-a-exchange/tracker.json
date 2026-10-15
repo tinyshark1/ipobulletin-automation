@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5578,
+      "title": "Grey Market Premium: Understanding Kostak, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/ipo-guides/grey-market-premium-understanding-kostak-issue-size-dates-drhp-details/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-15 07:00:58 AM IST"
+    },
+    {
       "id": 5569,
       "title": "Anchor Investor Lock-In: SEBI's 30/90-Day Rule & Post-Listing Volatility Impact",
       "link": "https://ipobulletin.com/market-analysis/anchor-investor-lock-in-sebis-30-90-day-rule-post-listing-volatility-impact/",
@@ -98,21 +105,36 @@
       "link": "https://ipobulletin.com/market-analysis/pnb-gilts-share-price-q2-net-profit-rebound-12-intraday-surge/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-13 09:01:39 AM IST"
-    },
-    {
-      "id": 5465,
-      "title": "BoE's Greene: UK Rates Insufficient, Inflation Risk Amid IMF Growth Forecast",
-      "link": "https://ipobulletin.com/market-analysis/boes-greene-uk-rates-insufficient-inflation-risk-amid-imf-growth-forecast/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-13 07:59:44 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-15 05:51:49 AM IST",
+  "last_updated_at": "2026-10-15 07:00:58 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 05:51:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 07:00:58 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-15T12:30:58+05:30",
+      "outcome": "published",
+      "reason": "#5578",
+      "run_id": "38695348802",
+      "run_number": "1443",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [
+          5574,
+          5576
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 177,
+        "posts": [
+          5578
+        ]
+      }
+    },
     {
       "at": "2026-10-15T11:21:49+05:30",
       "outcome": "published",
@@ -921,25 +943,6 @@
       "run_number": "1339",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-13T07:28:58+05:30",
-      "outcome": "published",
-      "reason": "#5423",
-      "run_id": "38334534218",
-      "run_number": "1338",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 164,
-        "posts": [
-          5423
-        ]
-      }
     }
   ]
 }
