@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-03T00:12:58",
-   "slug": "airtel-money-ipo-53-billion-valuation-196-share-price-lse-li-v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "323613171a929b36",
-   "story": "listing_day",
-   "sector": null,
-   "scene_id": "product:fintech_payments",
-   "setting": "in Delhi NCR",
-   "shot": "eye-level candid shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a phone making a UPI payment at a shop counter",
-   "hint_source": "keyword",
-   "hint_sector": "fintech_payments",
-   "hint_confidence": "high",
-   "logo": false
-  },
-  {
    "date": "2026-10-03T00:13:20",
    "slug": "ipo-preview-shah-investors-home-ipo-1-in-17-retail-outlook-7-v2",
    "model": "gemini-2.5-flash-image",
@@ -2774,24 +2756,43 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "CEMINDIA PROJECTS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-15T15:59:11",
+   "slug": "adani-power-bajaj-holdings-share-price-news-technical-momentum-drives-analyst-focus",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "362636d2d2201713",
+   "story": "ipo_open",
+   "sector": "power_steel",
+   "scene_id": "product:finance",
+   "setting": "in Ahmedabad",
+   "shot": "wide establishing shot",
+   "light": "bright midday light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "stock market traders watching multiple computer screens displaying real-time financial charts and data",
+   "hint_source": "profile",
+   "hint_sector": "finance",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ADANI POWER & BAJAJ HOLDINGS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.011
+  "2026-10": 11.078
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 189
+  "2026-10": 190
  },
- "provider_seq": 193,
+ "provider_seq": 194,
  "spend": {
-  "2026-10": 0.0526
+  "2026-10": 0.0536
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 67,
-   "profile": 43
+   "vision": 68,
+   "profile": 44
   }
  }
 }

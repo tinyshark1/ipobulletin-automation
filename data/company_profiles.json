@@ -5,6 +5,12 @@
   "updated": "2026-10-10",
   "what_it_does": "workers tending automated production machinery on a bright factory floor with stacked crates"
  },
+ "adani power bajaj holdings": {
+  "confidence": "high",
+  "sector": "finance",
+  "updated": "2026-10-15",
+  "what_it_does": "stock market traders watching multiple computer screens displaying real-time financial charts and data"
+ },
  "airtel money": {
   "confidence": "high",
   "sector": "mobile_payments",

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5633,
+      "title": "Adani Power & Bajaj Holdings Share Price & News: Technical Momentum Drives Analyst Focus",
+      "link": "https://ipobulletin.com/market-analysis/adani-power-bajaj-holdings-share-price-news-technical-momentum-drives-analyst-focus/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-15 03:59:17 PM IST"
+    },
+    {
       "id": 5626,
       "title": "Cemindia Projects: ₹1,400 Cr QIP Oversubscribed 2.3x, Price & Market Impact",
       "link": "https://ipobulletin.com/market-analysis/cemindia-projects-%e2%82%b91400-cr-qip-oversubscribed-2-3x-price-market-impact/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/reliance-jio-fin-tata-tech-earnings-focus-amid-nifty-volatility/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-15 01:58:29 AM IST"
-    },
-    {
-      "id": 5534,
-      "title": "Jio Platforms IPO: Price Band ₹1,065–₹1,119, ₹30,213 Cr Issue Size",
-      "link": "https://ipobulletin.com/ipo-news-analysis/jio-platforms-ipo-price-band-%e2%82%b91065-%e2%82%b91119-%e2%82%b930213-cr-issue-size/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-14 06:06:27 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-15 03:01:14 PM IST",
+  "last_updated_at": "2026-10-15 03:59:17 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 03:01:14 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 03:59:17 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-15T21:29:17+05:30",
+      "outcome": "published",
+      "reason": "#5633",
+      "run_id": "38764740871",
+      "run_number": "1454",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 182,
+        "posts": [
+          5633
+        ]
+      }
+    },
     {
       "at": "2026-10-15T21:14:20+05:30",
       "outcome": "no_candidate",
@@ -962,25 +981,6 @@
       "run_number": "1350",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-13T12:29:19+05:30",
-      "outcome": "published",
-      "reason": "#5456",
-      "run_id": "38359671177",
-      "run_number": "1349",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 165,
-        "posts": [
-          5456
-        ]
-      }
     }
   ]
 }
