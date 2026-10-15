@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5608,
+      "title": "Paramotor Digital IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/ipo-news-analysis/paramotor-digital-ipo-sebi-approval-issue-size-dates-drhp-details/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-15 11:58:56 AM IST"
+    },
+    {
       "id": 5603,
       "title": "Sunil Singhania's Abakkus Q2 Portfolio: New Stocks, Exits & Market Strategy",
       "link": "https://ipobulletin.com/market-analysis/sunil-singhanias-abakkus-q2-portfolio-new-stocks-exits-market-strategy/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/us-stocks-sp-500-nasdaq-dip-on-chip-weakness-mixed-earnings/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-13 01:58:36 PM IST"
-    },
-    {
-      "id": 5499,
-      "title": "Citigroup Q3 Results: Profit Jumps 40% on IB, Wealth; Trading Dips",
-      "link": "https://ipobulletin.com/market-analysis/citigroup-q3-results-profit-jumps-40-on-ib-wealth-trading-dips/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-13 12:59:52 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-15 11:00:22 AM IST",
+  "last_updated_at": "2026-10-15 11:58:56 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 11:00:22 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 11:58:56 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-15T17:28:56+05:30",
+      "outcome": "published",
+      "reason": "#5608",
+      "run_id": "38730943108",
+      "run_number": "1449",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 178,
+        "posts": [
+          5608
+        ]
+      }
+    },
     {
       "at": "2026-10-15T16:48:13+05:30",
       "outcome": "not_due",
@@ -946,22 +965,6 @@
         "posts": [
           5445
         ]
-      }
-    },
-    {
-      "at": "2026-10-13T10:26:24+05:30",
-      "outcome": "api_error",
-      "reason": "gemini-2.0-flash: ClientError 404 NOT_FOUND. {'error': {'code': 404, 'message': 'Publisher model `projects/501 (x2); gemini-2.5-pro: ClientError 404 NOT_FOUND. {'error': {'code': 404, 'message': 'Publisher model `projects/501",
-      "run_id": "38348682855",
-      "run_number": "1344",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 3,
-        "recovery": false,
-        "candidates": 106
       }
     }
   ]
