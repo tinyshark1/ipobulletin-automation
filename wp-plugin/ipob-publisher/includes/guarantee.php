@@ -14,7 +14,7 @@
  *   from :40  (or at once when the dispatch fails: GitHub down, token invalid) publishes an evergreen IPO guide itself:
  *             Gemini API key from the plugin settings, topics only from data/evergreen-bank.json (synced from the
  *             repo), no dates, title and slug checked against existing posts, featured image from the media pool,
- *             category IPO Guides, 7-day repeat window, within the daily cap.
+ *             category IPO Guides, 14-day repeat window, within the daily cap.
  * If a slot ends with no post after every layer, the owner gets one email per gap.
  */
 
@@ -165,7 +165,7 @@ function ipob_publisher_observe( $dry = false, $now = null ) {
 		$out['detail'] = 'outside 07:00-23:00 IST';
 		return $out;
 	}
-	$cap = (int) get_option( 'ipob_publisher_daily_cap', 15 );
+	$cap = (int) get_option( 'ipob_publisher_daily_cap', 10 );
 	if ( ipob_publisher_get_today_count() >= $cap ) {
 		$out['detail'] = 'daily cap reached';
 		return $out;
@@ -234,7 +234,7 @@ function ipob_publisher_topic_words( $text ) {
 /** Next bank topic: not used in the repeat window, no post with its slug, not covered by a recent title. */
 function ipob_publisher_pick_topic() {
 	$bank  = ipob_publisher_bank();
-	$days  = (int) ( $bank['repeat_days'] ?? 7 );
+	$days  = (int) ( $bank['repeat_days'] ?? 14 );
 	$used  = get_option( 'ipob_publisher_evergreen_used', array() );
 	$used  = is_array( $used ) ? $used : array();
 	$titles = array_map( 'get_the_title', get_posts( array(
@@ -367,7 +367,7 @@ function ipob_publisher_publish_evergreen( $dry_run = false, $slot = '' ) {
 		}
 		return new WP_Error( 'evergreen', $why );
 	};
-	if ( ipob_publisher_get_today_count() >= (int) get_option( 'ipob_publisher_daily_cap', 15 ) ) {
+	if ( ipob_publisher_get_today_count() >= (int) get_option( 'ipob_publisher_daily_cap', 10 ) ) {
 		return $fail( 'daily cap reached' );
 	}
 	if ( ! $dry_run ) {
@@ -443,7 +443,7 @@ function ipob_publisher_alert_missed_slots( $now ) {
 		return false;
 	}
 	$slot = ipob_publisher_slot_id( $prev );
-	if ( ipob_publisher_slot_post( $slot ) || ipob_publisher_get_today_count() >= (int) get_option( 'ipob_publisher_daily_cap', 15 ) ) {
+	if ( ipob_publisher_slot_post( $slot ) || ipob_publisher_get_today_count() >= (int) get_option( 'ipob_publisher_daily_cap', 10 ) ) {
 		return false;
 	}
 	$latest = ipob_publisher_get_latest_post();

@@ -85,8 +85,22 @@ def recent_site_posts(hours: int, get=None) -> List[Dict]:
             with urllib.request.urlopen(req, timeout=20) as r:
                 data = json.loads(r.read().decode("utf-8"))
     except Exception as e:
-        print(f"[RULES] recent posts unavailable ({type(e).__name__}); 48 h rule uses titles only")
+        print(f"[RULES] recent posts unavailable ({type(e).__name__}); falling back to local published.db")
         data = []
+    if not data:
+        try:
+            import sqlite3
+            from content.publish_pace import DB
+            if DB.exists():
+                con = sqlite3.connect(str(DB))
+                rows = con.execute(
+                    "SELECT id, title FROM published_articles WHERE published_at >= datetime('now', ?) ORDER BY id DESC LIMIT 50",
+                    (f"-{hours} hours",)
+                ).fetchall()
+                con.close()
+                data = [{"id": r[0], "title": {"rendered": r[1]}, "content": {"rendered": r[1]}} for r in rows if r[1]]
+        except Exception:
+            pass
     out = [{"id": d.get("id"), "link": d.get("link"),
             "title": _html.unescape(re.sub(r"<[^>]+>", "", (d.get("title") or {}).get("rendered", ""))),
             "content": (d.get("content") or {}).get("rendered", "")} for d in data or []]

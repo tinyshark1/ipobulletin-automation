@@ -21,7 +21,7 @@ const IPOB_HUBS_OPT_RETIRED = 'ipob_hubs_post_retirements';
 function ipob_hubs_retire_target( $symbol, $to ) {
 	$to = is_string( $to ) ? trim( $to ) : '';
 	if ( '' !== $to ) {
-		return preg_match( '#^/[a-z0-9/_-]*$#i', $to ) && false === strpos( $to, '//' ) ? trailingslashit( $to ) : null;
+		return preg_match( '#^/[a-z0-9/%_.~-]*$#iu', $to ) && false === strpos( $to, '//' ) ? trailingslashit( $to ) : null;
 	}
 	$slug = sanitize_title( (string) $symbol );
 	if ( $slug ) {

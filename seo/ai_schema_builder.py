@@ -172,14 +172,6 @@ def build_brand_authority_schema(site_url: str = SITE_URL) -> Dict[str, Any]:
         ),
         "inLanguage": "en-IN",
         "publisher": {"@id": f"{base}/#organization"},
-        "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": f"{base}/?s={{search_term_string}}",
-            },
-            "query-input": "required name=search_term_string",
-        },
         "hasPart": [{"@id": item["@id"]} for item in nav_elements],
     }
 

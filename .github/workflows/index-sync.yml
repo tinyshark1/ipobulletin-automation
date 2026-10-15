@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - name: Sync ${{ matrix.index }} (${{ inputs.mode || 'dry-run' }})
         env:
           WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}

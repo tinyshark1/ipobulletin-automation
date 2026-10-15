@@ -185,6 +185,12 @@
   "updated": "2026-10-13",
   "what_it_does": "economists at desks with computers, charts, and financial newspapers, discussing market data"
  },
+ "srit india limited": {
+  "confidence": "medium",
+  "sector": "software",
+  "updated": "2026-10-15",
+  "what_it_does": "software developers coding at workstations in an open-plan office"
+ },
  "swaraj engines q2 profit": {
   "confidence": "high",
   "sector": "automotive_manufacturing",

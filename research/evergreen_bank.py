@@ -15,7 +15,7 @@ from typing import Callable, Dict, Iterable, List, Optional
 
 ROOT = Path(__file__).resolve().parent.parent
 USED = ROOT / "data" / "evergreen_used.json"
-REPEAT_DAYS = 7
+REPEAT_DAYS = 14
 CATEGORY = "IPO Guides"
 SOURCE = "IPO Bulletin Research Bureau"
 BRIEF = ("Evergreen investor-education explainer for Indian retail investors. It is not about any single IPO or "

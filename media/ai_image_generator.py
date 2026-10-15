@@ -19,9 +19,9 @@ designed to slot in *before* the existing `search_internet_image()` call in
      infrastructure), filtered specifically for logo/wordmark files rather
      than editorial photos. A logo can never be sector-mismatched: it's either
      the right company's mark or it doesn't render at all.
-  2. AI-GENERATED ATMOSPHERIC BACKDROP — Pollinations.ai (free, no key) ->
-     Gemini image model (uses the GEMINI_API_KEY already in .env) as a
-     background when no logo is found, or a texture behind one when it is.
+  2. AI-GENERATED ATMOSPHERIC BACKDROP — Gemini image model (uses the
+     GEMINI_API_KEY already in .env) as a background when no logo is found,
+     or a texture behind one when it is.
 
 RULE 1 STAYS IN FORCE: this module never asks a generative model to depict a
 specific fact — no fabricated charts, no invented logos/wordmarks, no on-image
@@ -59,8 +59,7 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 # trusting it in production; I could not execute-test this call from my sandbox
 # (generativelanguage.googleapis.com is outside my network allowlist).
 GEMINI_IMAGE_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")
-
-POLLINATIONS_TIMEOUT = 20
+ 
 GEMINI_TIMEOUT = 25
 WIKI_TIMEOUT = 10
 
@@ -229,42 +228,10 @@ def build_atmosphere_prompt(sector: str, sentiment: str = "NEUTRAL") -> str:
     )
 
 
-def generate_pollinations_image(prompt: str, seed: Optional[int] = None) -> Optional[bytes]:
-    """Free, no-key tier. https://image.pollinations.ai/prompt/{prompt} — a plain
-    GET that returns raw image bytes. Times out and returns None rather than
-    retrying forever; the caller falls through to Gemini or the existing
-    procedural/curated fallbacks."""
-    q = urllib.parse.quote(prompt)
-    params = {"width": str(TARGET_W), "height": str(TARGET_H), "model": "flux", "enhance": "true"}
-    if seed is not None:
-        params["seed"] = str(seed)
-    url = f"https://image.pollinations.ai/prompt/{q}?{urllib.parse.urlencode(params)}"
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=POLLINATIONS_TIMEOUT) as resp:
-            content_type = resp.headers.get("Content-Type", "")
-            data = resp.read()
-            if "image" not in content_type or len(data) < 2000:
-                print(f"[AI_IMAGE] Pollinations returned non-image or too-small response ({content_type}, {len(data)}B)")
-                return None
-            return data
-    except Exception as e:
-        print(f"[AI_IMAGE] Pollinations generation failed: {e}")
-        return None
-
-
 def generate_gemini_image(prompt: str) -> Optional[bytes]:
     """
     Second tier — uses the GEMINI_API_KEY already in .env, no new credential
-    needed. NOTE FOR WHOEVER TESTS THIS LOCALLY: I could not execute this call
-    myself (generativelanguage.googleapis.com is outside my sandbox's network
-    allowlist), so verify `GEMINI_IMAGE_MODEL` and the `google-genai` call
-    signature against the SDK version actually installed before trusting this
-    in production — image-gen model IDs on Gemini have changed fast (2.5 ->
-    3.1 in the last cycle alone). If `client.models.generate_content(...)`
-    below doesn't match the installed SDK, this should fail closed (return
-    None) rather than raise into the pipeline, which is what the broad
-    except below is for.
+    needed.
     """
     if not GEMINI_API_KEY:
         return None
@@ -287,8 +254,6 @@ def generate_gemini_image(prompt: str) -> Optional[bytes]:
             inline = getattr(part, "inline_data", None)
             if inline is not None and getattr(inline, "data", None):
                 raw = inline.data
-                # SDK versions differ on whether this is already bytes or a
-                # base64 string — handle both rather than assume.
                 if isinstance(raw, str):
                     import base64 as _b64
                     raw = _b64.b64decode(raw)
@@ -301,14 +266,10 @@ def generate_gemini_image(prompt: str) -> Optional[bytes]:
 
 
 def generate_ai_atmospheric_backdrop(sector: str, sentiment: str = "NEUTRAL") -> Tuple[Optional[bytes], str]:
-    """Fallback chain: Pollinations -> Gemini -> (None, so caller falls back
+    """Gemini image model -> (None, so caller falls back
     to the existing curated-photo / procedural-canvas tiers). Returns
     (image_bytes_or_None, source_label)."""
     prompt = build_atmosphere_prompt(sector, sentiment)
-
-    img = generate_pollinations_image(prompt)
-    if img:
-        return img, "AI_GENERATED_POLLINATIONS"
 
     img = generate_gemini_image(prompt)
     if img:

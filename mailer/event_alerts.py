@@ -87,7 +87,7 @@ def render_alert(alert: Dict, events: List[Dict], email: str, secret: str = None
     ctx = render.base_context(email, subj, pre, "IPO alert", secret, site)
     names = [e["name"] for e in events if e["slug"] in (followed or set())]
     ctx.update({"events": events, "calendar_url": alert["calendar_url"],
-                "date_label": alert["date"].strftime("%A, %-d %B %Y"),
+                "date_label": f"{alert['date'].strftime('%A')}, {alert['date'].day} {alert['date'].strftime('%B %Y')}",
                 "followed_names": list(dict.fromkeys(names))})
     html_out, text_out = render.render("event_alert", ctx)
     return subj, html_out, text_out

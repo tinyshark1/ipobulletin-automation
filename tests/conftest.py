@@ -48,3 +48,10 @@ def _no_remote_live_check(monkeypatch):
     from mailer import brief
     monkeypatch.setattr(brief, "LIVE_FETCH", lambda url: None)
     yield
+
+
+@pytest.fixture(autouse=True)
+def _no_remote_scene_vision(monkeypatch):
+    """Never call Gemini Vision across the network during tests unless a test enables it."""
+    monkeypatch.setenv("SCENE_VISION_CHECK", "off")
+    yield

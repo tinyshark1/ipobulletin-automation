@@ -110,13 +110,14 @@ def test_bank_has_60_plus_distinct_topics_and_safe_briefs():
         assert 30 <= len(headline) <= 90 and not any(c.isdigit() for c in headline.split(":")[0][-4:])
 
 
-def test_bank_skips_topics_used_in_7_days_or_covered_by_a_recent_title():
+def test_bank_skips_topics_used_in_14_days_or_covered_by_a_recent_title():
     today = _dt.date(2026, 10, 9)
-    used = {E.topic_id(E.TOPICS[0][0]): "2026-10-05", E.topic_id(E.TOPICS[1][0]): "2026-10-01"}
+    # TOPIC 0 used 4 days ago (rejected), TOPIC 1 used 15 days ago (allowed after 14 days)
+    used = {E.topic_id(E.TOPICS[0][0]): "2026-10-05", E.topic_id(E.TOPICS[1][0]): "2026-09-24"}
     titles = ["How to Check Your IPO Allotment Status Online"]               # covers "IPO Allotment Status Check"
     got = [c["company"] for c in E.candidates(80, titles, today=today, used=used)]
     assert E.TOPICS[0][0] not in got                                        # used 4 days ago
-    assert E.TOPICS[1][0] in got                                            # used 8 days ago: allowed again
+    assert E.TOPICS[1][0] in got                                            # used 15 days ago: allowed again (>14 days)
     assert "IPO Allotment Status Check" not in got
     assert got[-1] == E.TOPICS[1][0]                                         # least recently used first
 

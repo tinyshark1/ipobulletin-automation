@@ -3,9 +3,8 @@ name: Win-back
 # Daily at 10:41 IST (05:11 UTC): subscribers with no open, click or "Keep" in 60 days get one "Still want these?"
 # email; no response within 14 days -> paused (reversible, never deleted). Needs ipob-mail 1.5.0. Until
 # DIGEST_LIVE=true it only renders the email and logs counts. Manual run with "preview" sends it to DIGEST_PREVIEW_TO.
+# Note: Scheduled run is handled once daily via daily-maintenance.yml.
 on:
-  schedule:
-    - cron: '11 5 * * *'
   workflow_dispatch:
     inputs:
       preview:
@@ -23,9 +22,16 @@ concurrency:
 jobs:
   winback:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
       - name: Install
         run: pip install jinja2==3.1.6
       - name: Win-back

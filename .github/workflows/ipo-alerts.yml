@@ -28,12 +28,15 @@ concurrency:
 jobs:
   alerts:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
+          cache: 'pip'
       - name: Install
         run: pip install jinja2==3.1.6
       - name: Build and send

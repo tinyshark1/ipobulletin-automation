@@ -64,12 +64,6 @@ SCENE_MONTHLY_BUDGET_USD hard monthly spend cap in USD (default 20). Every paid 
                         retries, is counted at the model's list price and stored in data/scene_history.json.
 GEMINI_IMAGE_API_KEY    optional separate key for images (wins over GEMINI_API_KEY)
 GEMINI_IMAGE_VERTEX     "on" to force Vertex AI mode for the image key
-SCENE_PROVIDER_MODE     "alternate" (default when POLLINATIONS_API_KEY is set): Gemini and Pollinations
-                        take turns post by post, each falling back to the other; "gemini" or
-                        "pollinations" to use one provider first.
-POLLINATIONS_API_KEY    key from enter.pollinations.ai (Bearer token)
-POLLINATIONS_MODEL      image model (default "zimage"; "flux" is the cheapest)
-POLLINATIONS_MAX_PER_DAY daily cap on Pollinations images (default 60)
 SCENE_LABEL             label text (default "AI-generated illustration")
 PRODUCT_HINT_LLM        "on" (default) / "off": the one Gemini text call for a product hint when the
                         keyword map finds nothing (counts against GEMINI_TEXT_MONTHLY_BUDGET_USD)
@@ -691,60 +685,21 @@ def _generate_with_client(client, types, prompt: str) -> Tuple[Optional[bytes], 
     return None, " | ".join(errors[-3:]) or last_err
 
 
-def _pollinations_generate(prompt: str) -> Tuple[Optional[bytes], str]:
-    """Pollinations (gen.pollinations.ai). Generic scene prompts only; never company names."""
-    key = os.getenv("POLLINATIONS_API_KEY", "")
-    if not key:
-        return None, "no POLLINATIONS_API_KEY"
-    import urllib.parse, urllib.request, random as _r
-    model = os.getenv("POLLINATIONS_MODEL", "zimage")
-    base = os.getenv("POLLINATIONS_BASE_URL", "https://gen.pollinations.ai/image/")
-    q = urllib.parse.urlencode({"model": model, "width": 1344, "height": 768,
-                                "seed": _r.randint(1, 2_000_000_000), "safe": "true"})
-    url = base + urllib.parse.quote(prompt[:1800], safe="") + "?" + q
-    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}",
-                                               "User-Agent": "IPOBulletin-SceneEngine/2"})
-    try:
-        with urllib.request.urlopen(req, timeout=int(os.getenv("POLLINATIONS_TIMEOUT", "90"))) as r:
-            ctype = r.headers.get("Content-Type", "")
-            data = r.read()
-        if not ctype.startswith("image/") or len(data) < 5000:
-            return None, f"pollinations/{model}: unexpected response ({ctype}, {len(data)} bytes)"
-        return data, f"pollinations/{model}"
-    except Exception as e:
-        return None, f"pollinations/{model}: {e}"
-
-
 def _gemini_allowed(h: Dict) -> bool:
     size_mult = 1.5 if os.getenv("SCENE_IMAGE_SIZE", "1K").upper() != "1K" else 1
     return (_provider_today(h, "gemini") < int(os.getenv("SCENE_MAX_PER_DAY", "16"))
             and _budget_left(h) >= MAX_COST_USD * size_mult)
 
 
-def _pollinations_allowed(h: Dict) -> bool:
-    return (bool(os.getenv("POLLINATIONS_API_KEY"))
-            and _provider_today(h, "pollinations") < int(os.getenv("POLLINATIONS_MAX_PER_DAY", "60")))
-
-
-def _provider_today(h: Dict, provider: str) -> int:
+def _provider_today(h: Dict, provider: str = "gemini") -> int:
     today = _dt.date.today().isoformat()
     return sum(1 for it in h.get("items", [])
-               if str(it.get("date", "")).startswith(today)
-               and (str(it.get("model", "")).startswith("pollinations") == (provider == "pollinations")))
+               if str(it.get("date", "")).startswith(today))
 
 
 def provider_plan(h: Dict) -> List[str]:
-    """Order in which to try providers for this post."""
-    default = "alternate" if os.getenv("POLLINATIONS_API_KEY") else "gemini"
-    mode = os.getenv("SCENE_PROVIDER_MODE", default).lower()
-    if mode == "pollinations":
-        order = ["pollinations", "gemini"]
-    elif mode == "alternate":
-        order = ["pollinations", "gemini"] if int(h.get("provider_seq", 0)) % 2 else ["gemini", "pollinations"]
-    else:
-        order = ["gemini", "pollinations"]
-    allowed = {"gemini": _gemini_allowed(h), "pollinations": _pollinations_allowed(h)}
-    return [p for p in order if allowed[p]]
+    """Order in which to try providers for this post (Gemini is sole provider)."""
+    return ["gemini"] if _gemini_allowed(h) else []
 
 
 # --------------------------------------------------------------------------------------
@@ -937,7 +892,7 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
         print(f"[SCENE] no image provider available today (Gemini ${month_spend(history):.2f} spent this month, "
               f"daily caps reached or keys missing), using fallback tiers")
         return None
-    fns = {"gemini": _gemini_generate, "pollinations": _pollinations_generate, "injected": generator}
+    fns = {"gemini": _gemini_generate, "injected": generator}
     label = os.getenv("SCENE_LABEL", "AI-generated illustration")
     recent_hashes = [it.get("dhash") for it in history.get("items", [])[-HISTORY_KEEP:] if it.get("dhash")]
     out_dir = out_dir or ASSETS_DIR
@@ -1017,8 +972,7 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
             provider_idx += 1
         if not raw:
             break
-        if not str(model).startswith("pollinations"):
-            _add_spend(history, model)   # count every paid Gemini image, including rejected retries
+        _add_spend(history, model)   # count every paid Gemini image, including rejected retries
         _save_history(history)
         if hint["phrase"] and not curated:
             verdict = vision_check(raw, phrase, STORY_CONTEXT.get(story, ""), caller=vision_caller,

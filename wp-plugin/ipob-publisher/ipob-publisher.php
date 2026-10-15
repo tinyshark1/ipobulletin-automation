@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       IPO Bulletin Publisher Controller & Mobile App
  * Plugin URI:        https://ipobulletin.com
- * Description:       Live publishing control dashboard, mobile iOS web app, and autonomous fallback watchdog for IPO Bulletin. Monitors the 15-post daily schedule, governs hourly pacing (07:00–23:00 IST), auto-recovers missed or delayed GitHub Actions slots, and triggers cloud article generation on-demand.
+ * Description:       Live publishing control dashboard, mobile iOS web app, and autonomous fallback watchdog for IPO Bulletin. Monitors the 10-post daily schedule, governs hourly pacing (07:00–23:00 IST), auto-recovers missed or delayed GitHub Actions slots, and triggers cloud article generation on-demand.
  * Version:           1.4.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -235,7 +235,7 @@ function ipob_publisher_run_watchdog() {
         return;
     }
 
-    $cap = intval( get_option( 'ipob_publisher_daily_cap', 15 ) );
+    $cap = intval( get_option( 'ipob_publisher_daily_cap', 10 ) );
     $today_count = ipob_publisher_get_today_count();
     if ( $today_count >= $cap ) {
         update_option( 'ipob_publisher_last_watchdog_status', sprintf( 'Cap Met: %d/%d posts completed today', $today_count, $cap ) );
@@ -351,7 +351,7 @@ function ipob_publisher_render_dashboard_widget() {
     $hour      = intval( $now_ist->format( 'G' ) );
     $in_window = ( $hour >= 7 && $hour <= 23 );
     $count     = ipob_publisher_get_today_count();
-    $cap       = intval( get_option( 'ipob_publisher_daily_cap', 15 ) );
+    $cap       = intval( get_option( 'ipob_publisher_daily_cap', 10 ) );
     $pct       = min( 100, round( ( $count / max( 1, $cap ) ) * 100 ) );
     $latest    = ipob_publisher_get_latest_post();
 
@@ -424,7 +424,7 @@ function ipob_publisher_render_admin_page() {
     $hour      = intval( $now_ist->format( 'G' ) );
     $in_window = ( $hour >= 7 && $hour <= 23 );
     $count     = ipob_publisher_get_today_count();
-    $cap       = intval( get_option( 'ipob_publisher_daily_cap', 15 ) );
+    $cap       = intval( get_option( 'ipob_publisher_daily_cap', 10 ) );
     $pct       = min( 100, round( ( $count / max( 1, $cap ) ) * 100 ) );
     $latest    = ipob_publisher_get_latest_post();
     $repo      = get_option( 'ipob_publisher_gh_repo', 'tinyshark1/ipobulletin-automation' );
@@ -446,7 +446,7 @@ function ipob_publisher_render_admin_page() {
             IPO Bulletin Publisher Controller
         </h1>
         <p style="color: #64748b; font-size: 14px; margin-top: 4px;">
-            Controls and monitors the autonomous 15-post publishing engine across GitHub Actions, Vertex AI, and WordPress.
+            Controls and monitors the autonomous 10-post publishing engine across GitHub Actions, Vertex AI, and WordPress.
         </p>
 
         <?php if ( ! empty( $message ) ) : ?>
@@ -633,7 +633,7 @@ function ipob_publisher_render_admin_page() {
                         <th scope="row"><label for="ipob_publisher_daily_cap">Daily Target Posts</label></th>
                         <td>
                             <input name="ipob_publisher_daily_cap" type="number" id="ipob_publisher_daily_cap" value="<?php echo esc_attr( $cap ); ?>" class="small-text" min="1" max="50" />
-                            <p class="description">Target post quota per IST calendar day (Default: 15).</p>
+                            <p class="description">Target post quota per IST calendar day (Default: 10).</p>
                         </td>
                     </tr>
                     <tr>
@@ -699,7 +699,7 @@ function ipob_publisher_render_mobile_app( $authorized, $key ) {
     $hour      = intval( $now_ist->format( 'G' ) );
     $in_window = ( $hour >= 7 && $hour <= 23 );
     $count     = ipob_publisher_get_today_count();
-    $cap       = intval( get_option( 'ipob_publisher_daily_cap', 15 ) );
+    $cap       = intval( get_option( 'ipob_publisher_daily_cap', 10 ) );
     $pct       = min( 100, round( ( $count / max( 1, $cap ) ) * 100 ) );
     $latest    = ipob_publisher_get_latest_post();
     $trigger_url = home_url( '/wp-json/ipob-publisher/v1/trigger' );
@@ -1074,7 +1074,7 @@ add_action( 'rest_api_init', function () {
             $now_ist   = ipob_publisher_get_ist_time();
             $hour      = intval( $now_ist->format( 'G' ) );
             $count     = ipob_publisher_get_today_count();
-            $cap       = intval( get_option( 'ipob_publisher_daily_cap', 15 ) );
+            $cap       = intval( get_option( 'ipob_publisher_daily_cap', 10 ) );
             $latest    = ipob_publisher_get_latest_post();
 
             return rest_ensure_response( array(

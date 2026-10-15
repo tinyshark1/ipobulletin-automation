@@ -63,6 +63,7 @@ def test_fifteen_slots_spread_over_the_day_never_by_noon(tmp_path, monkeypatch):
     """Simulate the hourly runs at :07 from midnight: posts only 07:07-22:07, one per run, 15 in total."""
     monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
     monkeypatch.delenv("FORCE_PUBLISH", raising=False)
+    monkeypatch.setenv("DAILY_POST_CAP", "15")
     db = db_with(tmp_path, [])
     times = []
     for h in range(24):
@@ -78,6 +79,29 @@ def test_fifteen_slots_spread_over_the_day_never_by_noon(tmp_path, monkeypatch):
     assert sum(1 for h in times if h < 12) == 5                           # not used up by noon
 
 
+def test_daily_post_cap_defaults_to_ten(monkeypatch):
+    monkeypatch.delenv("DAILY_POST_CAP", raising=False)
+    assert pace.daily_cap() == 10
+
+
+def test_default_daily_cap_ten_enforces_ten_regular_slots(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    monkeypatch.delenv("FORCE_PUBLISH", raising=False)
+    monkeypatch.delenv("DAILY_POST_CAP", raising=False)
+    db = db_with(tmp_path, [])
+    times = []
+    for h in range(24):
+        now = at(h)
+        if pace.slot(now, db)[0] == "regular":
+            con = sqlite3.connect(str(db))
+            con.execute("INSERT INTO published_articles (published_at) VALUES (?)", (utc(now),))
+            con.commit()
+            con.close()
+            times.append(h)
+    assert len(times) == 10 and times[0] == 7 and times[-1] == 16
+    assert pace.slot(at(17), db)[0] == "cap-exempt"
+
+
 def test_cap_is_per_ist_calendar_day_not_utc(tmp_path):
     # 15 posts on 2 Oct IST, the last at 22:07 IST (16:37 UTC); IST midnight resets, UTC midnight (05:30 IST) does not
     db = db_with(tmp_path, [utc(at(8))] * 14 + [utc(at(22))])
@@ -86,7 +110,8 @@ def test_cap_is_per_ist_calendar_day_not_utc(tmp_path):
     assert pace.posts_for_run(at(7, 7, day=3), db)[0] == 1
 
 
-def test_cap_then_two_cap_exempt_slots(tmp_path):
+def test_cap_then_two_cap_exempt_slots(tmp_path, monkeypatch):
+    monkeypatch.setenv("DAILY_POST_CAP", "15")
     db = db_with(tmp_path, [utc(at(8))] * 15)
     mode, why = pace.slot(at(15), db)
     assert mode == "cap-exempt" and "daily cap 15 reached; breaking news only (0/2" in why

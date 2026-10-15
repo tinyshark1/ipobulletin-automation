@@ -5,6 +5,7 @@ name: WP plugins (ipob-hubs, ipob-mail, ipob-publisher)
 on:
   pull_request:
     paths: ["wp-plugin/**", "tests/wp/**", "mailer/**", "content/slot_control.py", ".github/workflows/wp-plugin.yml"]
+    paths-ignore: ['h-a-exchange/**', '**/*.md', 'docs/**', 'skills/**', '.agent/**']
   workflow_dispatch:
 
 permissions:
@@ -13,7 +14,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 15
     services:
       db:
         image: mariadb:11
@@ -26,6 +27,8 @@ jobs:
           --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'

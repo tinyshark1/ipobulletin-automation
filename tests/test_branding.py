@@ -158,7 +158,7 @@ def test_identity_card_logo_small_and_pill_clear(monkeypatch):
 
 def test_plinth_pill_avoids_every_logo(monkeypatch):
     import media.ndtv_plinth_engine as N
-    monkeypatch.setattr(N, "generate_pollinations_image", lambda p: _jpeg((1200, 630), (70, 90, 110)))
+    monkeypatch.setattr(N, "generate_gemini_image", lambda p: _jpeg((1200, 630), (70, 90, 110)))
     monkeypatch.setattr(N, "fetch_company_logo", lambda c: (_png((400, 160), (200, 0, 0, 255)), "https://x/logo.png"))
     lay = {}
     out, _, _ = N.generate_ndtv_plinth_composite("NTPC", "Power sector stocks rally: NTPC, Tata Power", "power_steel",

@@ -1,0 +1,107 @@
+name: Daily Maintenance & Subscriber Lifecycle
+
+# Consolidated daily maintenance workflow combining email bounces, welcome series,
+# winback retention, weekly metrics, and publisher health check into a single run.
+# Runs daily at 06:45 IST (01:15 UTC), right before the morning publishing window opens at 07:07 IST.
+
+on:
+  schedule:
+    - cron: '15 1 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: check and report only, change nothing"
+        type: boolean
+        default: false
+      run_duplicates:
+        description: "Include duplicate posts SEO audit"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+concurrency:
+  group: daily-maintenance
+  cancel-in-progress: false
+
+jobs:
+  maintenance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+      WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+      WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+      MAIL_LINK_SECRET: ${{ secrets.MAIL_LINK_SECRET }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+      EMAIL_REPLY_TO: ${{ vars.EMAIL_REPLY_TO }}
+      NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+      DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}
+      DIGEST_LIVE: ${{ vars.DIGEST_LIVE || secrets.DIGEST_LIVE || 'false' }}
+      OWNER_ALERT_TO: ${{ secrets.OWNER_ALERT_TO }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '10' }}
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install jinja2==3.1.6 python-dotenv==1.2.3
+
+      - name: 1. Process Email Bounces
+        continue-on-error: true
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="--dry-run"; fi
+          python3 tools/process_bounces.py $FLAGS
+
+      - name: 2. Win-back Series
+        continue-on-error: true
+        run: |
+          FLAGS="--send"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="--preview-send"; fi
+          python3 tools/winback.py --out out/winback $FLAGS
+
+      - name: 4. Email Metrics Report
+        continue-on-error: true
+        run: python3 tools/email_metrics.py --out-md docs/EMAIL_METRICS.md --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: 5. Publisher Health Check
+        continue-on-error: true
+        run: python3 tools/publisher_health.py
+
+      - name: 6. Duplicate Posts SEO Audit (Optional)
+        if: inputs.run_duplicates == true
+        continue-on-error: true
+        run: |
+          pip install -r requirements.txt
+          python tools/find_duplicate_posts.py --days 365 --report duplicate_report.md --json duplicate_groups.json
+          cat duplicate_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit State and Metrics
+        continue-on-error: true
+        run: |
+          git config --global user.name 'IPO Bulletin Bot'
+          git config --global user.email 'bot@ipobulletin.com'
+          git add docs/EMAIL_METRICS.md data/ || true
+          git commit -m 'chore: daily maintenance and email metrics [skip ci]' || echo 'No state changes to commit'
+          git pull --rebase origin main || true
+          git push origin main || echo 'Push skipped'

@@ -5,11 +5,9 @@ name: Cloud Run image (publishing guarantee L3)
 # GCP_REGION, GCP_WIF_PROVIDER and GCP_SERVICE_ACCOUNT are set (docs/publishing-guarantee.md). Bot commits
 # ([skip ci]) and data-only pushes don't trigger it, so it runs once per real merge.
 on:
-  push:
-    branches: [main]
-    paths: ["**.py", "requirements.txt", "cloud/**", "config/**", ".github/workflows/cloud-image.yml"]
   pull_request:
     paths: ["cloud/**", "requirements.txt", ".dockerignore", ".github/workflows/cloud-image.yml"]
+    paths-ignore: ['h-a-exchange/**', '**/*.md', 'docs/**', 'skills/**', '.agent/**']
   workflow_dispatch:
 
 permissions:
@@ -28,6 +26,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
       - name: Build image
         run: docker build -f cloud/Dockerfile -t ipob-publisher-check .
       - name: Entrypoint starts (cheap check only)
@@ -36,11 +36,13 @@ jobs:
   build:
     if: github.event_name != 'pull_request' && vars.GCP_PROJECT_ID != ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 15
     env:
       IMAGE: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/ipob/publisher
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
       - uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}

@@ -221,7 +221,7 @@ def test_brand_authority_and_sitelinks_schema():
     web_node = graph[1]
     assert web_node["@type"] == "WebSite"
     assert "ipobulletin.com" in web_node["alternateName"]
-    assert web_node["potentialAction"]["@type"] == "SearchAction"
+    assert "potentialAction" not in web_node  # SearchAction removed (Google 2024 sitelinks search deprecation)
     assert len(web_node["hasPart"]) == 6
 
     sitelinks_node = graph[2]

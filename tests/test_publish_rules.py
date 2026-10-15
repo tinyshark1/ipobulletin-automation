@@ -232,3 +232,24 @@ def test_contextual_internal_links_injection():
     assert "https://ipobulletin.com/open-ipos/" in enriched
     # Idempotent when 2+ internal links already exist
     assert ag.inject_contextual_internal_links(enriched, title="Sarva Foam IPO") == enriched
+
+
+def test_recent_site_posts_falls_back_to_local_db(tmp_path, monkeypatch):
+    import sqlite3
+    db_file = tmp_path / "published.db"
+    con = sqlite3.connect(str(db_file))
+    con.execute("CREATE TABLE published_articles (id INTEGER PRIMARY KEY, title TEXT, published_at TIMESTAMP)")
+    con.execute("INSERT INTO published_articles (id, title, published_at) VALUES (5049, 'Fusion CX IPO: Price Band ₹275–₹289', datetime('now'))")
+    con.commit()
+    con.close()
+
+    from content import publish_pace
+    monkeypatch.setattr(publish_pace, "DB", db_file)
+
+    def failing_get(url):
+        raise OSError("WP REST down")
+
+    posts = R.recent_site_posts(48, get=failing_get)
+    assert len(posts) == 1
+    assert posts[0]["id"] == 5049
+    assert "Fusion CX" in posts[0]["title"]
