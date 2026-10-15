@@ -19,6 +19,7 @@ add_action( 'rest_api_init', function () {
 				'isin'     => array( 'type' => 'string' ),
 				'symbol'   => array( 'type' => 'string' ),
 				'slug'     => array( 'type' => 'string' ),
+				'name'     => array( 'type' => 'string' ),
 			),
 			'callback'            => 'ipob_hubs_rest_lookup',
 		)
@@ -32,6 +33,7 @@ function ipob_hubs_rest_lookup( WP_REST_Request $req ) {
 	$isin = ipob_hubs_sanitize_isin( (string) $req['isin'] );
 	$sym  = ipob_hubs_sanitize_symbol( (string) $req['symbol'] );
 	$slug = sanitize_title( (string) $req['slug'] );
+	$name = sanitize_text_field( (string) ( $req['name'] ?? '' ) );
 
 	$by_meta = function ( $key, $value ) use ( $tax ) {
 		$t = get_terms(
@@ -53,6 +55,26 @@ function ipob_hubs_rest_lookup( WP_REST_Request $req ) {
 			$by = 'old_slug';
 		}
 	}
+
+	// Name fallback to prevent duplicate term creation when slug format differs slightly
+	if ( ! $term && $name ) {
+		$t = get_term_by( 'name', $name, $tax );
+		if ( $t && ! is_wp_error( $t ) ) {
+			$term = $t;
+			$by   = 'name';
+		} else {
+			$clean = trim( preg_replace( '/\b(limited|ltd|pvt|private)\b\.?/i', '', $name ) );
+			foreach ( array( $clean, $clean . ' IPO' ) as $variant ) {
+				$t = get_term_by( 'name', $variant, $tax );
+				if ( $t && ! is_wp_error( $t ) ) {
+					$term = $t;
+					$by   = 'name_variant';
+					break;
+				}
+			}
+		}
+	}
+
 	if ( ! $term ) {
 		return new WP_REST_Response( array( 'found' => false ), 200 );
 	}

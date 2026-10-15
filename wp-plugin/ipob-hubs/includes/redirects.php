@@ -50,6 +50,48 @@ function ipob_hubs_find_by_old_slug( $taxonomy, $slug ) {
 	return ( ! is_wp_error( $terms ) && $terms ) ? $terms[0] : null;
 }
 
+// Static 301 redirect map for known GSC 404 URLs & legacy endpoints
+const IPOB_HUBS_LEGACY_301_MAP = array(
+	'ipo/tata-capital-limited-4' => 'ipo/tata-capital-ipo',
+	'ipo/ather-energy-limited-3' => 'ipo/ather-energy-ipo',
+	'ipo/ather-energy-limited-4' => 'ipo/ather-energy-ipo',
+	'author/raj-verma'           => 'about-us',
+);
+
+// Redirect legacy /?page_id=3 to /privacy-policy/
+add_action( 'template_redirect', function () {
+	if ( isset( $_GET['page_id'] ) && '3' === (string) $_GET['page_id'] ) {
+		wp_safe_redirect( home_url( '/privacy-policy/' ), 301 );
+		exit;
+	}
+}, 0 );
+
+// Normalize legacy taxonomies & known GSC 404 paths
+add_action( 'template_redirect', function () {
+	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( '' === $path ) {
+		return;
+	}
+	if ( 'author/raj-verma' === $path || 0 === strpos( $path, 'author/raj-verma/' ) ) {
+		wp_safe_redirect( home_url( '/about-us/' ), 301 );
+		exit;
+	}
+	if ( 0 === strpos( $path, 'gmp-update/' ) ) {
+		$new_path = preg_replace( '#^gmp-update/#', 'gmp-updates/', $path );
+		wp_safe_redirect( home_url( '/' . $new_path . '/' ), 301 );
+		exit;
+	}
+	if ( 0 === strpos( $path, 'listing-update/' ) ) {
+		$new_path = preg_replace( '#^listing-update/#', 'listing-day-reviews/', $path );
+		wp_safe_redirect( home_url( '/' . $new_path . '/' ), 301 );
+		exit;
+	}
+	if ( isset( IPOB_HUBS_LEGACY_301_MAP[ $path ] ) ) {
+		wp_safe_redirect( home_url( '/' . IPOB_HUBS_LEGACY_301_MAP[ $path ] . '/' ), 301 );
+		exit;
+	}
+}, 1 );
+
 add_action( 'template_redirect', function () {
 	if ( ! is_404() ) {
 		return;
@@ -57,7 +99,25 @@ add_action( 'template_redirect', function () {
 	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 	foreach ( IPOB_HUBS_TAXONOMIES as $tax => $cfg ) {
 		if ( preg_match( '#^' . preg_quote( $cfg['slug'], '#' ) . '/([^/]+)$#', $path, $m ) ) {
-			$term = ipob_hubs_find_by_old_slug( $tax, $m[1] );
+			$raw_slug = $m[1];
+			$term = ipob_hubs_find_by_old_slug( $tax, $raw_slug );
+			// Fallback: strip trailing -\d+ and optional -limited (e.g. tata-capital-limited-4 -> tata-capital-ipo)
+			if ( ! $term && preg_match( '#^(.+?)(?:-limited)?-\d+$#', $raw_slug, $sm ) ) {
+				$candidate_base = $sm[1];
+				$candidates     = array( $candidate_base . '-ipo', $candidate_base, $candidate_base . '-limited' );
+				foreach ( $candidates as $c_slug ) {
+					$c_term = get_term_by( 'slug', $c_slug, $tax );
+					if ( $c_term && ! is_wp_error( $c_term ) ) {
+						$term = $c_term;
+						break;
+					}
+					$c_term = ipob_hubs_find_by_old_slug( $tax, $c_slug );
+					if ( $c_term ) {
+						$term = $c_term;
+						break;
+					}
+				}
+			}
 			if ( $term ) {
 				$url = get_term_link( $term );
 				if ( ! is_wp_error( $url ) ) {
@@ -67,4 +127,5 @@ add_action( 'template_redirect', function () {
 			}
 		}
 	}
-}, 1 );
+}, 2 );
+

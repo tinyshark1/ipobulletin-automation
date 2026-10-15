@@ -64,7 +64,7 @@ def ensure_term(kind: str, spec: Dict, http: Callable = None, base: Optional[str
     http = http or http_json
     base = base or _wp()[0]
     tax, rest = KINDS[kind]
-    q = {"taxonomy": tax, "slug": spec["slug"]}
+    q = {"taxonomy": tax, "slug": spec["slug"], "name": spec.get("name", "")}
     for k_spec, k_q in (("isin", "isin"), ("nse_symbol", "symbol")):
         if spec.get(k_spec):
             q[k_q] = spec[k_spec]
@@ -83,8 +83,14 @@ def ensure_term(kind: str, spec: Dict, http: Callable = None, base: Optional[str
     existing = ((res["data"] or {}).get("data") or {}).get("term_id") if isinstance(res["data"], dict) else None
     if existing:                                    # term_exists race
         return int(existing)
+    err_data = res.get("data") or {}
+    if isinstance(err_data, dict) and "term_exists" in str(err_data.get("code", "")):
+        term_id = (err_data.get("data") or {}).get("term_id")
+        if term_id:
+            return int(term_id)
     print(f"[HUBS] could not create {tax} term '{spec['slug']}' (HTTP {res['status']})")
     return None
+
 
 
 def wanted_terms(resolved: Dict, ensure: Callable[[str, Dict], Optional[int]]) -> Dict[str, List[int]]:
