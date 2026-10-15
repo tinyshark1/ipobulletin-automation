@@ -474,7 +474,16 @@ def near_duplicate(title: str, recent: Iterable[str], threshold: float = 0.88) -
         if _similarity(t, rn) >= float(os.getenv("DUP_FUZZY_THRESHOLD", "0.85")):
             return r
         # same story stem ("India IPO market surpasses $9B in Q3") with a different angle after the colon
-        if len(ts.split()) >= 4 and _similarity(ts, rs) >= 0.9:
+        if len(ts.split()) >= 3 and _similarity(ts, rs) >= 0.88:
+            return r
+        if len(ts.split()) >= 2 and ts == rs:
+            return r
+        # Evergreen / educational topic similarity (e.g. Anchor Investor norms/lock-in, Grey Market / Kostak / Sauda)
+        t_tokens = set(re.findall(r"[a-z0-9]+", t))
+        r_tokens = set(re.findall(r"[a-z0-9]+", rn))
+        if {"anchor", "investor"} <= t_tokens and {"anchor", "investor"} <= r_tokens and any(k in t_tokens and k in r_tokens for k in ("lock", "norms", "volatility", "expiry", "allocation")):
+            return r
+        if {"grey", "market"} <= t_tokens and {"grey", "market"} <= r_tokens and any(k in t_tokens or k in r_tokens for k in ("kostak", "sauda", "premium")):
             return r
     return None
 
@@ -511,6 +520,12 @@ def review_article(title: str, content_html: str, item: Optional[Dict[str, Any]]
     # blocks
     if len(text.split()) < 250:
         res.blocks.append(f"article only {len(text.split())} words after clean-up")
+
+    from quality.publish_rules import validate_title
+    t_ok, t_errs = validate_title(title, category=category, entity=dossier.get("entity") or item.get("company") or "")
+    if not t_ok:
+        res.blocks.append(f"invalid title format: {'; '.join(t_errs)}")
+
     pool = list(recent_titles) if recent_titles is not None else (recent_titles_from_db() + recent_titles_from_site())
     dup = near_duplicate(title, pool)
     if dup:
