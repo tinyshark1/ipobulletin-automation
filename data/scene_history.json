@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-02T06:30:30",
-   "slug": "srit-india-ipo-allotment-37-gmp-signals-robust-listing-prospects",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9b8f939393838b8d",
-   "story": "allotment",
-   "sector": null,
-   "scene_id": "product:data_centre",
-   "setting": "in Chennai",
-   "shot": "eye-level candid shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "computer servers processing data in a large, cool room",
-   "hint_source": "llm",
-   "hint_sector": "data_centre",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-02T07:27:17",
    "slug": "sollfege-smart-electronics-ipo-grey-market-signals-217-cr-issue-outlook",
    "model": "gemini-3.1-flash-image",
@@ -2769,23 +2751,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "GREY MARKET PREMIUM \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-15T09:02:34",
+   "slug": "asba-process-how-banks-block-ipo-funds-issue-size-dates-drhp-details",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "171514160f0f55e4",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:bank",
+   "setting": "in Chennai",
+   "shot": "wide establishing shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a modern bank branch interior with counters",
+   "hint_source": "keyword",
+   "hint_sector": "bank",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ASBA PROCESS: HOW BANKS BLOCK \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 10.732
+  "2026-10": 10.771
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 184
+  "2026-10": 185
  },
- "provider_seq": 188,
+ "provider_seq": 189,
  "spend": {
-  "2026-10": 0.0508
+  "2026-10": 0.0512
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 64,
+   "vision": 65,
    "profile": 42
   }
  }
