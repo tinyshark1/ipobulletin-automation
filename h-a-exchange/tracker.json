@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5584,
+      "title": "Bonfiglioli Transmissions IPO: GMP at 30%, Day 1 Subscription & Anchor Investor Details",
+      "link": "https://ipobulletin.com/ipo-news-analysis/bonfiglioli-transmissions-ipo-gmp-at-30-day-1-subscription-anchor-investor-details/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-15 07:59:17 AM IST"
+    },
+    {
       "id": 5578,
       "title": "Grey Market Premium: Understanding Kostak, Issue Size, Dates & DRHP Details",
       "link": "https://ipobulletin.com/ipo-guides/grey-market-premium-understanding-kostak-issue-size-dates-drhp-details/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/asian-markets-ai-jitters-drive-stocks-to-2-month-low-bonds-gain-favor/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-13 09:54:42 AM IST"
-    },
-    {
-      "id": 5477,
-      "title": "PNB Gilts Share Price: Q2 Net Profit Rebound, 12% Intraday Surge",
-      "link": "https://ipobulletin.com/market-analysis/pnb-gilts-share-price-q2-net-profit-rebound-12-intraday-surge/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-13 09:01:39 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-15 07:00:58 AM IST",
+  "last_updated_at": "2026-10-15 07:59:17 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 07:00:58 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 07:59:17 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-15T13:29:17+05:30",
+      "outcome": "published",
+      "reason": "#5584",
+      "run_id": "38702191445",
+      "run_number": "1444",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 168,
+        "posts": [
+          5584
+        ]
+      }
+    },
     {
       "at": "2026-10-15T12:30:58+05:30",
       "outcome": "published",
@@ -934,15 +953,6 @@
           5428
         ]
       }
-    },
-    {
-      "at": "2026-10-13T07:51:26+05:30",
-      "outcome": "not_due",
-      "reason": "IST 07:51: last post 23 min ago (min gap 25 min)",
-      "run_id": "38336483155",
-      "run_number": "1339",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
