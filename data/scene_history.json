@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-02T05:04:49",
-   "slug": "wadhwa-group-holdings-ipo-initial-valuation-analysis-market--v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1189633343e723a1",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:real_estate",
-   "setting": "in Kolkata",
-   "shot": "wide establishing shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a hand holding new house keys in front of a modern residential apartment building",
-   "hint_source": "keyword",
-   "hint_sector": "real_estate",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-02T05:05:04",
    "slug": "pci-infraprojects-ipo-filing-signals-market-debut-growth-amb-v2",
    "model": "gemini-3.1-flash-image",
@@ -2764,24 +2746,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "PARAS HEALTHCARE \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-15T03:58:37",
+   "slug": "rainbow-childrens-medicare-shares-surge-on-vwap-crossover-analyst-targets",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9506d6d3d3c6cf00",
+   "story": "stock_move",
+   "sector": "healthcare",
+   "scene_id": "product:healthcare",
+   "setting": "in Lucknow",
+   "shot": "high-angle overhead shot",
+   "light": "warm tungsten interior light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "doctors and nurses caring for young patients in hospital beds, with medical equipment nearby",
+   "hint_source": "profile",
+   "hint_sector": "healthcare",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "RAINBOW CHILDREN'S MEDICARE \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 10.442
+  "2026-10": 10.576
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 178
+  "2026-10": 180
  },
- "provider_seq": 183,
+ "provider_seq": 184,
  "spend": {
-  "2026-10": 0.0474
+  "2026-10": 0.0488
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 60,
-   "profile": 39
+   "vision": 62,
+   "profile": 40
   }
  }
 }
