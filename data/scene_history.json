@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-02T05:04:32",
-   "slug": "inox-air-products-ipo-771-cr-share-ofs-key-business-drivers-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "191919594a5a522d",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:industrial_gases",
-   "setting": "in Pune",
-   "shot": "low-angle shot",
-   "light": "cool fluorescent office light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "rows of steel industrial gas cylinders beside a tall air separation plant",
-   "hint_source": "keyword",
-   "hint_sector": "industrial_gases",
-   "hint_confidence": "high",
-   "logo": false
-  },
-  {
    "date": "2026-10-02T05:04:49",
    "slug": "wadhwa-group-holdings-ipo-initial-valuation-analysis-market--v2",
    "model": "gemini-3.1-flash-image",
@@ -2763,24 +2745,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "JIO PLATFORMS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-15T02:59:15",
+   "slug": "paras-healthcare-ipo-1-issue-size-dates-drhp-details",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "006d1db526270000",
+   "story": "ipo_open",
+   "sector": "healthcare",
+   "scene_id": "product:healthcare",
+   "setting": "in Pune",
+   "shot": "wide establishing shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "doctors and nurses attending to patients in hospital beds, medical equipment in operating rooms",
+   "hint_source": "profile",
+   "hint_sector": "healthcare",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "PARAS HEALTHCARE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 10.403
+  "2026-10": 10.442
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 177
+  "2026-10": 178
  },
- "provider_seq": 182,
+ "provider_seq": 183,
  "spend": {
-  "2026-10": 0.0464
+  "2026-10": 0.0474
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 59,
-   "profile": 38
+   "vision": 60,
+   "profile": 39
   }
  }
 }

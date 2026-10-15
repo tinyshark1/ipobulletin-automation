@@ -113,6 +113,12 @@
   "updated": "2026-10-11",
   "what_it_does": "a financial newspaper with a headline about upcoming stock market listings, and a pen"
  },
+ "paras healthcare": {
+  "confidence": "high",
+  "sector": "healthcare",
+  "updated": "2026-10-15",
+  "what_it_does": "doctors and nurses attending to patients in hospital beds, medical equipment in operating rooms"
+ },
  "pci infraprojects": {
   "confidence": "medium",
   "sector": "infrastructure",

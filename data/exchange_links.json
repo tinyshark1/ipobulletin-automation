@@ -140,7 +140,7 @@
    "2026-10-19"
   ],
   "name": "Bonfiglioli Transmissions Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BONFIG&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BONFIG&series=EQ&type=Active"
  },
  "caliberminingandlogistics": {
   "dates": [
@@ -666,7 +666,7 @@
    "2026-10-19"
   ],
   "name": "Sahajanand Medical Technologies Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMT&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMT&series=EQ&type=Active"
  },
  "sbifundsmanagement": {
   "dates": [
@@ -844,7 +844,7 @@
    "2026-10-19"
   ],
   "name": "Tonbo Imaging India Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TONBO&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TONBO&series=EQ&type=Active"
  },
  "vaibhavvyapaar": {
   "dates": [
@@ -905,6 +905,6 @@
    "2026-10-19"
   ],
   "name": "Zetwerk Manufacturing Businesses Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ZETWERK&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ZETWERK&series=EQ&type=Active"
  }
 }
