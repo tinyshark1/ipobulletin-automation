@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5562,
+      "title": "Leela Palaces Hotels: Q2 Results Drive 10% Rally, RevPAR Growth & Outlook",
+      "link": "https://ipobulletin.com/market-analysis/leela-palaces-hotels-q2-results-drive-10-rally-revpar-growth-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-15 04:59:49 AM IST"
+    },
+    {
       "id": 5555,
       "title": "Rainbow Children's Medicare: Shares Surge on VWAP Crossover & Analyst Targets",
       "link": "https://ipobulletin.com/market-analysis/rainbow-childrens-medicare-shares-surge-on-vwap-crossover-analyst-targets/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/expert-opinions/warren-buffett-share-price-news-millionaire-at-32-his-youth-wealth-building-advice/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-13 06:59:19 AM IST"
-    },
-    {
-      "id": 5450,
-      "title": "HD Fire Protect IPO: 15% Subscribed, 32% GMP & Valuation Insights",
-      "link": "https://ipobulletin.com/ipo-news-analysis/hd-fire-protect-ipo-15-subscribed-32-gmp-valuation-insights/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-13 05:54:36 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-15 03:58:42 AM IST",
+  "last_updated_at": "2026-10-15 04:59:49 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 03:58:42 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 04:59:49 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-15T10:29:49+05:30",
+      "outcome": "published",
+      "reason": "#5562",
+      "run_id": "38684185290",
+      "run_number": "1441",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 180,
+        "posts": [
+          5562
+        ]
+      }
+    },
     {
       "at": "2026-10-15T09:28:42+05:30",
       "outcome": "published",
@@ -916,15 +935,6 @@
         "recovery": false,
         "candidates": 106
       }
-    },
-    {
-      "at": "2026-10-13T06:52:51+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 06:52: outside the publishing window 07:00-24:00",
-      "run_id": "38331842685",
-      "run_number": "1336",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
