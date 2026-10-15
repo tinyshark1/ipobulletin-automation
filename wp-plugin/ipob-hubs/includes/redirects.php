@@ -50,13 +50,23 @@ function ipob_hubs_find_by_old_slug( $taxonomy, $slug ) {
 	return ( ! is_wp_error( $terms ) && $terms ) ? $terms[0] : null;
 }
 
-// Static 301 redirect map for known GSC 404 URLs & legacy endpoints
+// Static 301 redirect map for known GSC 404 URLs, junk hubs & legacy endpoints
 const IPOB_HUBS_LEGACY_301_MAP = array(
-	'ipo/tata-capital-limited-4' => 'ipo/tata-capital-ipo',
-	'ipo/ather-energy-limited-3' => 'ipo/ather-energy-ipo',
-	'ipo/ather-energy-limited-4' => 'ipo/ather-energy-ipo',
-	'author/raj-verma'           => 'about-us',
+	'ipo/tata-capital-limited-4'                    => 'ipo/tata-capital-ipo',
+	'ipo/ather-energy-limited-3'                    => 'ipo/ather-energy-ipo',
+	'ipo/ather-energy-limited-4'                    => 'ipo/ather-energy-ipo',
+	'ipo/anthropic-ipo'                             => 'upcoming-ipos',
+	'ipo/anthropic-s-ipo'                           => 'upcoming-ipos',
+	'ipo/airtel-money-ipo'                          => 'upcoming-ipos',
+	'ipo/airtel-money-london-ipo'                   => 'upcoming-ipos',
+	'ipo/fintech-ipo'                               => 'upcoming-ipos',
+	'ipo/tata-leadership-transition-potential-ipo' => 'ipo/tata-capital-ipo',
+	'ipo/tata-sons-ipo'                             => 'ipo/tata-capital-ipo',
+	'ipo/bank-of-baroda-ipo'                        => 'ipo',
+	'ipo/shah-investor-s-home-ipo'                  => 'ipo',
+	'author/raj-verma'                              => 'about-us',
 );
+
 
 // Redirect legacy /?page_id=3 to /privacy-policy/
 add_action( 'template_redirect', function () {

@@ -39,13 +39,20 @@ def test_legacy_301_map_rules():
         'ipo/tata-capital-limited-4': 'ipo/tata-capital-ipo',
         'ipo/ather-energy-limited-3': 'ipo/ather-energy-ipo',
         'ipo/ather-energy-limited-4': 'ipo/ather-energy-ipo',
+        'ipo/anthropic-ipo': 'upcoming-ipos',
+        'ipo/airtel-money-ipo': 'upcoming-ipos',
+        'ipo/fintech-ipo': 'upcoming-ipos',
         'author/raj-verma': 'about-us',
     }
 
     assert legacy_map['ipo/tata-capital-limited-4'] == 'ipo/tata-capital-ipo'
     assert legacy_map['ipo/ather-energy-limited-3'] == 'ipo/ather-energy-ipo'
     assert legacy_map['ipo/ather-energy-limited-4'] == 'ipo/ather-energy-ipo'
+    assert legacy_map['ipo/anthropic-ipo'] == 'upcoming-ipos'
+    assert legacy_map['ipo/airtel-money-ipo'] == 'upcoming-ipos'
+    assert legacy_map['ipo/fintech-ipo'] == 'upcoming-ipos'
     assert legacy_map['author/raj-verma'] == 'about-us'
+
 
 
 def test_taxonomy_normalization_regex():

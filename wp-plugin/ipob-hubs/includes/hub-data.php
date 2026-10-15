@@ -159,7 +159,7 @@ function ipob_hubs_ipo_view( $term ) {
 		'posts'           => $posts,
 		'latest'          => array_slice( array_reverse( $posts ), 0, 5 ),
 		'stock_term'      => $stock_term,
-		'indexable'       => count( $posts ) >= 2 || $confirmed_dates,
+		'indexable'       => count( $posts ) >= 2 && ( $confirmed_dates || ! empty( $blocks['gmp'] ) || ! empty( $blocks['subscription'] ) || ! empty( $blocks['overview'] ) ),
 	);
 }
 
@@ -218,6 +218,6 @@ function ipob_hubs_simple_view( $term ) {
 		'constituents' => $is_index ? ipob_hubs_index_constituents( $term ) : array(),
 		'const_as_of'  => $is_index ? (string) get_term_meta( $term->term_id, 'constituents_as_of', true ) : '',
 		'const_source' => $is_index ? (string) get_term_meta( $term->term_id, 'constituents_source', true ) : '',
-		'indexable'    => count( $posts ) >= 2,
+		'indexable'    => $is_index ? ( count( $posts ) >= 1 && ! empty( $meta['symbol'] ) ) : ( count( $posts ) >= 2 && ( ! empty( $data['quote'] ) || ! empty( $data['overview'] ) ) ),
 	);
 }
