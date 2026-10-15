@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5597,
+      "title": "BSE & Groww Shares Surge: SEBI VWAP Method Backing & F&O Impact",
+      "link": "https://ipobulletin.com/market-analysis/bse-groww-shares-surge-sebi-vwap-method-backing-fo-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-15 09:58:59 AM IST"
+    },
+    {
       "id": 5590,
       "title": "ASBA Process: How Banks Block IPO Funds, Issue Size, Dates & DRHP Details",
       "link": "https://ipobulletin.com/ipo-guides/asba-process-how-banks-block-ipo-funds-issue-size-dates-drhp-details/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/shellz-india-ipo-price-band-%e2%82%b9170-%e2%82%b9179-oct-15-launch-gmp-status/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-13 11:54:23 AM IST"
-    },
-    {
-      "id": 5488,
-      "title": "SBI Research Share Price & News: LTCG Tax Removal Proposed to Attract Foreign Equity",
-      "link": "https://ipobulletin.com/expert-opinions/sbi-research-share-price-news-ltcg-tax-removal-proposed-to-attract-foreign-equity/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-13 10:55:23 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-15 09:02:40 AM IST",
+  "last_updated_at": "2026-10-15 09:58:59 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 09:02:40 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-15 09:58:59 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-15T15:28:59+05:30",
+      "outcome": "published",
+      "reason": "#5597",
+      "run_id": "38716669301",
+      "run_number": "1446",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 177,
+        "posts": [
+          5597
+        ]
+      }
+    },
     {
       "at": "2026-10-15T14:32:40+05:30",
       "outcome": "published",
@@ -944,15 +963,6 @@
           5435
         ]
       }
-    },
-    {
-      "at": "2026-10-13T08:51:22+05:30",
-      "outcome": "not_due",
-      "reason": "IST 08:51: on pace for hour 08 (2/2 allowed by this hour)",
-      "run_id": "38341303315",
-      "run_number": "1341",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }

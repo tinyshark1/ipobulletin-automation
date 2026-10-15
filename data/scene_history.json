@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-02T07:27:17",
-   "slug": "sollfege-smart-electronics-ipo-grey-market-signals-217-cr-issue-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3d3c283b5165f64a",
-   "story": "gmp",
-   "sector": "consumer_durables",
-   "scene_id": "product:electronics_mfg",
-   "setting": "in Hyderabad",
-   "shot": "medium shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "circuit boards being assembled in a clean room",
-   "hint_source": "llm",
-   "hint_sector": "electronics_mfg",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-02T07:53:33",
    "slug": "indian-indices-market-terminal-signals-key-triggers-for-inve-v2",
    "model": "gemini-2.5-flash-image",
@@ -2770,17 +2752,36 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ASBA PROCESS: HOW BANKS BLOCK \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-15T09:58:54",
+   "slug": "bse-groww-shares-surge-sebi-vwap-method-backing-fo-impact",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7abd358ac3d52f1b",
+   "story": "regulation",
+   "sector": "exchanges",
+   "scene_id": "sector:exchanges:0",
+   "setting": "in Coimbatore",
+   "shot": "close-up detail shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 10.771
+  "2026-10": 10.838
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 185
+  "2026-10": 186
  },
- "provider_seq": 189,
+ "provider_seq": 190,
  "spend": {
   "2026-10": 0.0512
  },
