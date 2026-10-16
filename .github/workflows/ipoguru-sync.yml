@@ -57,4 +57,5 @@ jobs:
       - name: Commit and Push Bot State
         if: success()
         continue-on-error: true
-        run: python3 tools/sync_bot_state.py --push --message "chore(data): sync IPO Guru cache [skip ci]"
+        run: |
+          python3 tools/sync_bot_state.py --push --message "chore(data): sync IPO Guru cache [skip ci]"

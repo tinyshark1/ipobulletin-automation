@@ -32,4 +32,5 @@ jobs:
       - name: Commit and Push Bot State
         if: always()
         continue-on-error: true
-        run: python3 tools/sync_bot_state.py --push --message 'chore: weekly email metrics [skip ci]'
+        run: |
+          python3 tools/sync_bot_state.py --push --message "chore: weekly email metrics [skip ci]"
