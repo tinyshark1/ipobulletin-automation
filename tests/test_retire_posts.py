@@ -42,3 +42,38 @@ def test_resolve_specific_target_fallback_to_listed_or_ipo():
     # If neither symbol nor hub exists, fallback to /ipo/
     d_none = {"symbol": "", "entity": "Unknown Startup"}
     assert resolve_specific_target(d_none, {}, {}) == "/ipo/"
+
+
+def test_resolve_specific_target_india_shelter_finance_raw_slug_priority():
+    # Demonstrates that raw/semi-cleaned slug ("india-shelter-finance") takes precedence
+    # over aggressively stripped slug ("shelter-finance")
+    d = {"symbol": "", "entity": "India Shelter Finance Corporation Limited"}
+    hubs = {
+        "india-shelter-finance-ipo": 5,
+        "shelter-finance-ipo": 2,
+    }
+    target = resolve_specific_target(d, {}, hubs)
+    assert target == "/ipo/india-shelter-finance-ipo/", "Must prioritize raw entity slug over stripped token"
+
+
+def test_retire_posts_pagination_cap_and_warning(capsys):
+    from tools.retire_posts import main
+    # Mock wp function that yields pages indefinitely
+    calls = []
+    def mock_wp(endpoint):
+        calls.append(endpoint)
+        if "wp/v2/stocks" in endpoint:
+            return [{"slug": f"stock-{len(calls)}", "count": 1}] * 100
+        if "wp/v2/ipos" in endpoint:
+            return []
+        if "wp/v2/posts/" in endpoint:
+            return {"id": 1234, "status": "draft", "date": "2026-10-01", "title": {"rendered": "Test"}, "categories": [], "link": "https://ipobulletin.com/test/"}
+        return []
+
+    # Run with --ids 1234 --fix-retired-targets
+    res = main(["--ids", "1234", "--fix-retired-targets"], wp=mock_wp)
+    out, err = capsys.readouterr()
+    assert "[WARN] Taxonomy pagination reached maximum page cap (50) for stocks" in out
+    stock_page_calls = [c for c in calls if "wp/v2/stocks" in c]
+    assert len(stock_page_calls) == 50  # exactly 50 pages requested
+

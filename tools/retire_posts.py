@@ -71,15 +71,28 @@ def resolve_specific_target(d: Dict, stock_slugs: Dict[str, int], ipo_slugs: Dic
         return f"/stock/{sym}/"
 
     raw_entity = d.get("entity") or ""
-    clean_entity = re.sub(r"\b(limited|ltd|india|private|pvt)\b", "", raw_entity, flags=re.I)
-    entity_slug = re.sub(r"[^a-z0-9]+", "-", clean_entity.lower()).strip("-")
     raw_slug = re.sub(r"[^a-z0-9]+", "-", raw_entity.lower()).strip("-")
+    # Strip corporate suffixes (limited, ltd, private, pvt, corp, corporation) but preserve distinguishing tokens like 'india'
+    semi_clean_entity = re.sub(r"\b(limited|ltd|private|pvt|corp|corporation)\b", "", raw_entity, flags=re.I)
+    semi_slug = re.sub(r"[^a-z0-9]+", "-", semi_clean_entity.lower()).strip("-")
+
+    # Cleaned entity variant (stripping 'india')
+    clean_entity = re.sub(r"\b(limited|ltd|india|private|pvt|corp|corporation)\b", "", raw_entity, flags=re.I)
+    entity_slug = re.sub(r"[^a-z0-9]+", "-", clean_entity.lower()).strip("-")
 
     candidates = []
+    # 1. Raw / semi-cleaned slug first (preserves 'India' or exact brand name)
+    for s in (raw_slug, semi_slug):
+        if s:
+            for cand in (f"{s}-ipo", s):
+                if cand not in candidates:
+                    candidates.append(cand)
+
+    # 2. Cleaned slug second (fallback without 'India')
     if entity_slug:
-        candidates.extend([f"{entity_slug}-ipo", entity_slug])
-    if raw_slug and raw_slug != entity_slug:
-        candidates.extend([f"{raw_slug}-ipo", raw_slug])
+        for cand in (f"{entity_slug}-ipo", entity_slug):
+            if cand not in candidates:
+                candidates.append(cand)
 
     for cand in candidates:
         if ipo_slugs.get(cand, 0) >= 1:
@@ -136,7 +149,7 @@ def main(argv=None, wp: Callable = None) -> int:
     if a.fix_retired_targets:
         try:
             page = 1
-            while True:
+            while page <= 50:
                 batch = wp(f"wp/v2/stocks?per_page=100&page={page}&_fields=slug,count") or []
                 if not batch:
                     break
@@ -145,11 +158,13 @@ def main(argv=None, wp: Callable = None) -> int:
                 if len(batch) < 100:
                     break
                 page += 1
-        except Exception:
-            pass
+            if page > 50:
+                print("[WARN] Taxonomy pagination reached maximum page cap (50) for stocks")
+        except Exception as e:
+            print(f"[WARN] Failed to fetch taxonomy page {page} for stocks: {e}")
         try:
             page = 1
-            while True:
+            while page <= 50:
                 batch = wp(f"wp/v2/ipos?per_page=100&page={page}&_fields=slug,count") or []
                 if not batch:
                     break
@@ -158,8 +173,10 @@ def main(argv=None, wp: Callable = None) -> int:
                 if len(batch) < 100:
                     break
                 page += 1
-        except Exception:
-            pass
+            if page > 50:
+                print("[WARN] Taxonomy pagination reached maximum page cap (50) for ipos")
+        except Exception as e:
+            print(f"[WARN] Failed to fetch taxonomy page {page} for ipos: {e}")
     rows, items = [], []
     for pid in ids:
         try:
