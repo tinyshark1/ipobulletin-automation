@@ -35,6 +35,9 @@ jobs:
           fetch-depth: 1
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Restore Bot State
+        run: python3 tools/sync_bot_state.py --pull
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -51,11 +54,7 @@ jobs:
           fi
           python3 tools/sync_ipoguru.py $SLUG_ARGS
 
-      - name: Commit Updated Cache
-        run: |
-          git config --global user.name 'IPO Bulletin Bot'
-          git config --global user.email 'bot@ipobulletin.com'
-          git add data/ipoguru_cache.json
-          git commit -m "chore(data): sync IPO Guru cache [skip ci]" || echo "No cache changes to commit"
-          git pull --rebase origin main || true
-          git push origin main || echo "Push skipped"
+      - name: Commit and Push Bot State
+        if: success()
+        continue-on-error: true
+        run: python3 tools/sync_bot_state.py --push --message "chore(data): sync IPO Guru cache [skip ci]"

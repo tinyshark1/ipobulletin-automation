@@ -28,6 +28,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Restore Bot State
+        run: python3 tools/sync_bot_state.py --pull
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -48,12 +50,7 @@ jobs:
           python tools/retire_posts.py $FLAGS || rc=$?
           cat retire_report.md >> "$GITHUB_STEP_SUMMARY"
           exit ${rc:-0}
-      - name: Commit the retire log
+      - name: Commit and Push Bot State
         if: inputs.mode == 'execute'
-        run: |
-          git config --global user.name 'IPO Bulletin Bot'
-          git config --global user.email 'bot@ipobulletin.com'
-          git add data/retire_log.jsonl || true
-          git commit -m 'chore: retired posts log [skip ci]' || echo 'Nothing to commit'
-          git pull --rebase origin main || true
-          git push origin main || echo 'Push skipped'
+        continue-on-error: true
+        run: python3 tools/sync_bot_state.py --push --message 'chore: retired posts log [skip ci]'

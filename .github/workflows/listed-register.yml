@@ -36,6 +36,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Restore Bot State
+        run: python3 tools/sync_bot_state.py --pull
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -69,12 +71,7 @@ jobs:
           case "$IDS" in *[!0-9,]*) echo "explain_ids must be comma-separated numbers"; exit 1;; esac
           python tools/retire_posts.py --ids "$IDS" --report explain_report.md || true
           cat explain_report.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Commit register and audit log
+      - name: Commit and Push Bot State
         if: always()
-        run: |
-          git config --global user.name 'IPO Bulletin Bot'
-          git config --global user.email 'bot@ipobulletin.com'
-          git add data/listed_register.json data/listed_audit_log.jsonl || true
-          git commit -m 'chore: listed-company register and audit log [skip ci]' || echo 'Nothing to commit'
-          git pull --rebase origin main || true
-          git push origin main || echo 'Push skipped'
+        continue-on-error: true
+        run: python3 tools/sync_bot_state.py --push --message 'chore: listed-company register and audit log [skip ci]'

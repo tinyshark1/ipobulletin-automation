@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Restore Bot State
+        run: python3 tools/sync_bot_state.py --pull
       - name: Merge duplicates
         env:
           WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
@@ -41,12 +43,7 @@ jobs:
           if [ "$MODE" = "execute" ]; then FLAGS="$FLAGS --execute"; fi
           python tools/merge_duplicates.py $FLAGS
           cat merge_report.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Commit the merge log
+      - name: Commit and Push Bot State
         if: always()
-        run: |
-          git config --global user.name 'IPO Bulletin Bot'
-          git config --global user.email 'bot@ipobulletin.com'
-          git add data/duplicate_merge_log.jsonl || true
-          git commit -m 'chore: duplicate-merge log [skip ci]' || echo 'Nothing to commit'
-          git pull --rebase origin main || true
-          git push origin main || echo 'Push skipped'
+        continue-on-error: true
+        run: python3 tools/sync_bot_state.py --push --message 'chore: duplicate-merge log [skip ci]'
