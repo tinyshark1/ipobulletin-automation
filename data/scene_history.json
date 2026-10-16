@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-03T03:29:27",
-   "slug": "sarva-foam-industries-ipo-drhp-filed-90-cr-capex-debt-reduction-strategy",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3f373c4f4de2c647",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:logistics",
-   "setting": "in Coimbatore",
-   "shot": "high-angle overhead shot",
-   "light": "warm tungsten interior light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "stacked sheets in a warehouse, ready for shipping",
-   "hint_source": "llm",
-   "hint_sector": "logistics",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-03T05:31:18",
    "slug": "madhavaa-crafts-ipo-issue-size-business-focus-growth-strategy",
    "model": "gemini-3.1-flash-image",
@@ -2780,23 +2762,42 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "RUPEE \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-10-16T12:58:33",
+   "slug": "zetwerk-ipo-subscription-booked-day",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4b4bcbe36763670f",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:manufacturing",
+   "setting": "in Hyderabad",
+   "shot": "over-the-shoulder shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a factory floor with workers operating machinery, alongside a computer screen displaying a digital marketplace connecting manufacturers",
+   "hint_source": "profile",
+   "hint_sector": "manufacturing",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ZETWERK \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.329
+  "2026-10": 11.396
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 195
+  "2026-10": 196
  },
- "provider_seq": 199,
+ "provider_seq": 200,
  "spend": {
-  "2026-10": 0.0564
+  "2026-10": 0.0568
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 72,
+   "vision": 73,
    "profile": 46
   }
  }

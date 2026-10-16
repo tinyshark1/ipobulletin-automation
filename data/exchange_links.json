@@ -26,15 +26,6 @@
   "name": "Adroit Industries (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ADROITIND&series=EQ&type=Past"
  },
- "alpinetexworld": {
-  "dates": [
-   "2026-07-14",
-   "2026-07-16",
-   "2026-07-21"
-  ],
-  "name": "Alpine Texworld Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ALPINETEX&series=EQ&type=Past"
- },
  "anawilwireandengineering": {
   "dates": [
    "2026-08-03",
@@ -282,7 +273,7 @@
    "2026-10-15"
   ],
   "name": "HD Fire Protect Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HDFIRE&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HDFIRE&series=EQ&type=Past"
  },
  "heromotors": {
   "dates": [
@@ -337,6 +328,14 @@
   ],
   "name": "Jindal Supreme (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JSIPL&series=EQ&type=Past"
+ },
+ "jioplatforms": {
+  "dates": [
+   "2026-10-21",
+   "2026-10-23"
+  ],
+  "name": "Jio Platforms Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JPL&series=EQ&type=Upcoming"
  },
  "junipergreenenergy": {
   "dates": [
@@ -668,15 +667,6 @@
   "name": "Sahajanand Medical Technologies Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMT&series=EQ&type=Active"
  },
- "sbifundsmanagement": {
-  "dates": [
-   "2026-07-14",
-   "2026-07-16",
-   "2026-07-21"
-  ],
-  "name": "SBI Funds Management Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SBIFUNDS&series=EQ&type=Past"
- },
  "shahinvestorshome": {
   "dates": [
    "2026-09-28",
@@ -852,7 +842,7 @@
    "2026-10-15"
   ],
   "name": "Vaibhav Vyapaar Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LOANFRONT&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LOANFRONT&series=SME&type=Past"
  },
  "varmoragranito": {
   "dates": [
