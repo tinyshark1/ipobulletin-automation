@@ -622,6 +622,32 @@ def _run():
             content_html = gate.html
             print(f"[QUALITY] {gate.summary()}")
             if gate.status == "reject":
+                # Check if this post can be routed as an update to an existing canonical living post
+                living_block = any("update living post instead" in b for b in (gate.blocks or []))
+                if living_block:
+                    try:
+                        from publisher.living_article import (
+                            find_canonical_ipo_post, get_post_content, build_living_article_update, update_living_post
+                        )
+                        from content.dedup import extract_entity_from_title
+                        target_entity = entity_name or extract_entity_from_title(title)
+                        canonical = find_canonical_ipo_post(target_entity, max_days=30)
+                        if canonical and canonical.get("id"):
+                            wp_id = canonical["id"]
+                            existing_content = get_post_content(wp_id)
+                            if existing_content:
+                                merged_content = build_living_article_update(existing_content, content_html)
+                                if update_living_post(wp_id, merged_content):
+                                    print(f"[OK] Routed incremental story to living post #{wp_id} for '{target_entity}'.")
+                                    pace.log_published(title, wp_id, "living-update", "incremental lifecycle update")
+                                    run_outcome.note_published(wp_id, f"[LIVING UPDATE] {title}")
+                                    newly_published.append({"id": wp_id, "title": f"[LIVING UPDATE] {title}", "link": canonical.get("url", "")})
+                                    published_count += 1
+                                    if item.get("source") == "Hermes Editorial Directive":
+                                        mark_hermes_directive_completed(item.get("company") or item.get("title"), wp_id, canonical.get("url", ""))
+                                    continue
+                    except Exception as e_living:
+                        print(f"[WARN] Living article routing failed: {e_living}")
                 print(f"[QUALITY] Skipping '{title[:60]}' - blocked by quality gate.")
                 rules.log_skip(title, "quality gate: " + "; ".join(gate.blocks or gate.issues), entity_name,
                                source_url=item.get("url", ""))
