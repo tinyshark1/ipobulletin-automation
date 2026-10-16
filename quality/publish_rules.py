@@ -430,3 +430,44 @@ def validate_title(title: str, category: str = "", entity: str = "") -> Tuple[bo
 
     return (len(reasons) == 0, reasons)
 
+
+# ---- 6. originality & value anchor check (Uniqueness & Value Gate) --------------------------------
+ORIGINAL_TABLE_KEYWORDS = re.compile(
+    r"\b(p/e|pe ratio|ev/ebitda|ronw|eps|pat|revenue|ebitda|price band|lot size|issue size|gmp|implied listing|allotment|qib|hnii?|retail)\b",
+    re.I
+)
+REGULATORY_CITATION_RE = re.compile(
+    r"(?:<blockquote>|draft red herring prospectus|red herring prospectus|\brhp\b|\bdrhp\b|sebi (?:observation|circular|filing)|"
+    r"section [ivx\d]+|objects of the issue|risk factors|basis for issue price|prospectus filed with roc)",
+    re.I
+)
+WHAT_CHANGED_RE = re.compile(
+    r"(?:class=[\"']ipob-(?:what-changed|live-update|analysis-box)[\"']|what changed|key analytical takeaway|delta from previous|analyst note)",
+    re.I
+)
+
+
+def has_original_element(content_html: str, title: str = "", category: str = "") -> Tuple[bool, List[str]]:
+    """Checks that the article contains at least one verified original element:
+    1. A comparison / valuation / KPI data table.
+    2. A direct verbatim quote or section citation from SEBI / RHP / DRHP.
+    3. A 'What Changed' / analysis callout block.
+    """
+    elements_found = []
+    c = content_html or ""
+    
+    # Check 1: Table with financial/issue metrics
+    if "<table" in c.lower() and ORIGINAL_TABLE_KEYWORDS.search(c):
+        elements_found.append("proprietary/calculated data table")
+        
+    # Check 2: Regulatory/RHP quote or section citation
+    if REGULATORY_CITATION_RE.search(c):
+        elements_found.append("regulatory/RHP filing citation or quote")
+        
+    # Check 3: What Changed / analytical delta box
+    if WHAT_CHANGED_RE.search(c):
+        elements_found.append("analytical delta / what-changed callout")
+
+    return (len(elements_found) > 0, elements_found)
+
+

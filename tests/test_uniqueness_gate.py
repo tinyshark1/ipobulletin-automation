@@ -1,0 +1,118 @@
+import datetime as _dt
+import sqlite3
+import pytest
+from pathlib import Path
+
+import quality.publish_rules as PR
+import quality.prepublish_gate as QG
+import publisher.living_article as LA
+
+
+def test_has_original_element():
+    # 1. Plain commodity article without table, quote, or analysis box
+    plain_html = "<p>Company announced its IPO today. The market responded with optimism.</p>"
+    ok, types = PR.has_original_element(plain_html)
+    assert not ok
+    assert len(types) == 0
+
+    # 2. Article with valuation / KPI data table
+    table_html = (
+        "<p>Overview</p>"
+        "<table><tr><th>Metric</th><th>Value</th></tr>"
+        "<tr><td>P/E Ratio</td><td>24.5</td></tr>"
+        "<tr><td>Lot Size</td><td>100</td></tr></table>"
+    )
+    ok, types = PR.has_original_element(table_html)
+    assert ok
+    assert "proprietary/calculated data table" in types
+
+    # 3. Article with regulatory / RHP quote
+    quote_html = (
+        "<p>As stated in the Draft Red Herring Prospectus (DRHP) filed with SEBI:</p>"
+        "<blockquote>Objects of the issue include debt repayment and general corporate purposes.</blockquote>"
+    )
+    ok, types = PR.has_original_element(quote_html)
+    assert ok
+    assert "regulatory/RHP filing citation or quote" in types
+
+    # 4. Article with what-changed analysis callout
+    box_html = (
+        "<p>Market wrap</p>"
+        "<div class=\"ipob-what-changed\"><p>What changed: Grey market premium rose 15% following anchor bidding.</p></div>"
+    )
+    ok, types = PR.has_original_element(box_html)
+    assert ok
+    assert "analytical delta / what-changed callout" in types
+
+
+def test_build_living_article_update():
+    existing = "<p>Initial coverage of Acme IPO with issue details.</p><p>Second paragraph.</p>"
+    now = _dt.datetime(2026, 10, 16, 14, 30, tzinfo=LA.IST)
+    updated = LA.build_living_article_update(
+        existing,
+        "Day 2 subscription reached 12.4x led by non-institutional investors.",
+        update_time=now
+    )
+    assert "📢 Live Update &bull; 16 Oct 2026, 02:30 PM IST" in updated
+    assert "Day 2 subscription reached 12.4x" in updated
+    assert "<p>Initial coverage" in updated
+
+
+def test_find_canonical_ipo_post(tmp_path, monkeypatch):
+    db_file = tmp_path / "published.db"
+    con = sqlite3.connect(db_file)
+    cur = con.cursor()
+    cur.execute(
+        "CREATE TABLE published_articles (id INTEGER PRIMARY KEY, wp_post_id INT, title TEXT, url TEXT, published_at TEXT)"
+    )
+    now_iso = _dt.datetime.now(LA.IST).isoformat()
+    cur.execute(
+        "INSERT INTO published_articles (wp_post_id, title, url, published_at) VALUES (?, ?, ?, ?)",
+        (5100, "Paras Healthcare IPO: Price Band, Dates & Details", "https://ipobulletin.com/paras/", now_iso)
+    )
+    con.commit()
+    con.close()
+
+    monkeypatch.setattr(LA, "DB_FILE", db_file)
+
+    match = LA.find_canonical_ipo_post("Paras Healthcare", max_days=30)
+    assert match is not None
+    assert match["id"] == 5100
+    assert "Paras Healthcare" in match["title"]
+
+    # Unknown company returns None
+    assert LA.find_canonical_ipo_post("Unknown Nonexistent Entity", max_days=30) is None
+
+
+def test_check_same_entity_similarity_90d(tmp_path, monkeypatch):
+    db_file = tmp_path / "published.db"
+    con = sqlite3.connect(db_file)
+    cur = con.cursor()
+    cur.execute(
+        "CREATE TABLE published_articles (id INTEGER PRIMARY KEY, wp_post_id INT, title TEXT, url TEXT, published_at TEXT)"
+    )
+    now_iso = _dt.datetime.now(LA.IST).isoformat()
+    cur.execute(
+        "INSERT INTO published_articles (wp_post_id, title, url, published_at) VALUES (?, ?, ?, ?)",
+        (5200, "Tata Capital IPO: Price Band, Valuation & Peer Multiples", "https://ipobulletin.com/tata/", now_iso)
+    )
+    con.commit()
+    con.close()
+
+    monkeypatch.setattr(QG, "DATA_DIR", tmp_path)
+
+    # Near duplicate title on same entity
+    dup = QG.check_same_entity_similarity_90d(
+        "Tata Capital IPO: Price Band, Valuation and Peer Multiples",
+        entity="Tata Capital"
+    )
+    assert dup is not None
+    assert "Tata Capital" in dup
+
+    # Distinct story on same entity has lower similarity
+    distinct = QG.check_same_entity_similarity_90d(
+        "Tata Capital Reports ₹1,200 Cr Annual Profit Ahead of Listing",
+        entity="Tata Capital"
+    )
+    # Different wording should not trigger high similarity block
+    assert distinct is None
