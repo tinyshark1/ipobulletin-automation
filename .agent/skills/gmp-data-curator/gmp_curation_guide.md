@@ -22,7 +22,7 @@ When trackers report diverging quotes:
    - Action: Safe to publish either average or range `₹80–₹82`.
 2. **Tracker A**: ₹60 | **Tracker B**: ₹95
    - Divergence: $|60 - 95| / 95 = 36.8\% > 20\%$
-   - Action: Flag outlier. Inspect trade volumes. Publish conservative lower range: `₹60–₹75 (quotes widely divergent across trading centers)`.
+   - Action: Flag outlier. Inspect trade volumes. Publish conservative lower bound ₹60 or range: `₹60–₹95 (sources differ across market centers)`. Never invent an arbitrary intermediate figure.
 
 ## 3. Negative Premium (Discount) Reporting
 

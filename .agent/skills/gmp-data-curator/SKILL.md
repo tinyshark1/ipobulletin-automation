@@ -1,6 +1,6 @@
 ---
 name: gmp-data-curator
-description: Curates, validates, and standardizes Grey Market Premium (GMP) data across multiple independent trackers, enforcing dual-sourcing, timestamping, and statutory risk warnings.
+description: Curates, validates, and standardizes Grey Market Premium (GMP) data across multiple independent trackers, enforcing dual-sourcing, timestamping, and cautionary risk warnings.
 ---
 
 # GMP Data Curator (`gmp-data-curator`)
@@ -8,7 +8,7 @@ description: Curates, validates, and standardizes Grey Market Premium (GMP) data
 Use this skill whenever sourcing, validating, reporting, or updating **Grey Market Premium (GMP)** data across **IPO Bulletin (`ipobulletin.com`)**, the live `/gmp-updates/` hub, automated post tables, and subscriber alerts.
 
 ## Companion Files
-- [`gmp_curation_guide.md`](file:///C:/Users/Raj%20K%20Verma/.gemini/antigravity/scratch/ipobulletin-automation/skills/gmp-data-curator/gmp_curation_guide.md) — Operational reference for GMP calculation formulas, Kostak rates, Subject to Sauda, and tracker reconciliation.
+- [gmp_curation_guide.md](gmp_curation_guide.md) — Operational reference for GMP calculation formulas, Kostak rates, Subject to Sauda, and tracker reconciliation.
 
 ---
 
@@ -21,7 +21,7 @@ Use this skill whenever sourcing, validating, reporting, or updating **Grey Mark
 2. **Outlier Detection Rule**:
    - Calculate percentage divergence:
      $$\text{Divergence} = \frac{|\text{GMP}_1 - \text{GMP}_2|}{\max(\text{GMP}_1, \text{GMP}_2)}$$
-   - If divergence exceeds **20%**, do not pick the higher figure. Report either the conservative lower bound or an explicit range (e.g. `₹45–₹52 per share`).
+   - If divergence exceeds **20%**, do not pick an invented intermediate figure. Report either the conservative lower bound or an explicit range (e.g. `₹45–₹55 per share (sources differ)`).
 
 ### Protocol 2: Strict Timestamping & Staleness Controls
 1. **Mandatory Timestamp**: Every table, widget, and article referencing GMP must explicitly print the observation timestamp:
@@ -37,8 +37,8 @@ Explain technical grey market terms once in clear investor English:
 - **Kostak Rate**: The fixed sum paid by a buyer to purchase an investor's entire IPO application before allotment, irrespective of whether shares are allotted.
 - **Subject to Sauda**: An agreement where profit is paid to the seller only if the IPO application successfully receives share allotment.
 
-### Protocol 4: Mandatory Statutory Grey Market Warning
-Every article or page presenting GMP figures must carry the following statutory warning block:
+### Protocol 4: Mandatory Grey Market Risk Warning
+Every article or page presenting GMP figures must carry the following risk warning block:
 ```html
 <div class="ipo-gmp-warning">
   <p><strong>Important Note on Grey Market Data:</strong> Grey market transactions are unofficial, unregulated over-the-counter trades conducted outside the purview of the Securities and Exchange Board of India (SEBI), NSE, and BSE. Grey market premiums (GMP) are purely speculative indicators driven by demand-supply dynamics among market operators, can change rapidly, and do not constitute any assurance or guarantee of actual listing day gains or stock performance. Investors must base bidding decisions strictly on fundamental valuation and company financials disclosed in the Red Herring Prospectus (RHP).</p>
@@ -59,7 +59,7 @@ Every article or page presenting GMP figures must carry the following statutory 
 | **Outliers** | Divergences $>20\%$ expressed as range or conservative lower bound |
 | **Timestamp** | IST timestamp (`DD Month YYYY, HH:MM IST`) prominently displayed |
 | **Non-Guaranteed** | No wording implies assured listing gains or definitive price targets |
-| **Risk Warning** | Unregulated grey market disclaimer present |
+| **Risk Warning** | Unregulated grey market cautionary disclaimer present |
 | **Plain English** | GMP, Kostak, and Sauda explained without corporate jargon |
 
 ---
@@ -67,10 +67,10 @@ Every article or page presenting GMP figures must carry the following statutory 
 ## 3. Examples
 
 ### Bad Example (Violation):
-> **Headline**: *Waaree Energies GMP Rockets to ₹1,500! Massive 100% Listing Gains Guaranteed!*
-> **Text**: *The stock will definitely list at ₹3,000 on NSE. Apply maximum retail lots.*
-> **Why it fails**: Violates dual-sourcing, makes illegal performance guarantee, omits timestamp, omits risk disclaimer.
+> **Headline**: *Acme Tools GMP Rockets to ₹150! Massive 50% Listing Gains Guaranteed!*
+> **Text**: *The stock will definitely list at ₹500 on NSE. Apply maximum retail lots.*
+> **Why it fails**: Violates dual-sourcing, makes improper performance guarantee, omits timestamp, omits risk disclaimer.
 
 ### Good Example (Compliant):
-> **Headline**: *Waaree Energies IPO: GMP At ₹1,450–₹1,500, Price Band ₹1,427–₹1,503 & Timeline*
-> **Text**: *As of October 16, 2026 (11:30 AM IST), unofficial grey market quotes range between ₹1,450 and ₹1,500 across market trackers, indicating strong retail interest ahead of bidding. Note that grey market premiums are unregulated and subject to market volatility.*
+> **Headline**: *Acme Tools IPO: GMP Indicates 12–15% Premium Ahead of Bidding*
+> **Text**: *As of November 6 (11:30 AM IST), unofficial grey market quotes range between ₹45 and ₹55 across market trackers for Acme Tools Ltd (price band ₹371–₹390), indicating moderate retail interest. Grey market premiums are unofficial, unregulated, and subject to rapid change.*
