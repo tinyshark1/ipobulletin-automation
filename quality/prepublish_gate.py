@@ -488,6 +488,39 @@ def near_duplicate(title: str, recent: Iterable[str], threshold: float = 0.88) -
     return None
 
 
+def check_same_entity_similarity_90d(title: str, entity: str = "", pool: Optional[List[str]] = None,
+                                     threshold: float = 0.75) -> Optional[str]:
+    """Checks if a post with >threshold similarity on the same company/topic exists in the last 90 days."""
+    if pool is not None:
+        rows = pool
+    else:
+        try:
+            import sqlite3
+            con = sqlite3.connect(DATA_DIR / "published.db")
+            cutoff = (_dt.datetime.now(IST) - _dt.timedelta(days=90)).isoformat()
+            cur = con.cursor()
+            cur.execute("SELECT title FROM published_articles WHERE published_at >= ? ORDER BY id DESC", (cutoff,))
+            rows = [r[0] for r in cur.fetchall() if r and r[0]]
+            con.close()
+        except Exception:
+            return None
+
+    from content.dedup import is_entity_match, extract_entity_from_title
+    target_entity = (entity or extract_entity_from_title(title) or "").strip().lower()
+    if not target_entity or len(target_entity) < 3:
+        return None
+
+    t_norm = _norm(title)
+    for r in rows:
+        r_entity = extract_entity_from_title(r)
+        if r_entity and is_entity_match(target_entity, r_entity):
+            sim = _similarity(t_norm, _norm(r))
+            if sim >= threshold:
+                return f"{r} (similarity {sim:.2f})"
+    return None
+
+
+
 def readability_note(text: str) -> Optional[str]:
     """Flesch reading ease via textstat (if installed). Informational only."""
     try:
@@ -498,6 +531,7 @@ def readability_note(text: str) -> Optional[str]:
     except Exception:
         pass
     return None
+
 
 
 # --------------------------------------------------------------------------------------
@@ -530,6 +564,20 @@ def review_article(title: str, content_html: str, item: Optional[Dict[str, Any]]
     dup = near_duplicate(title, pool)
     if dup:
         res.blocks.append(f"near-duplicate of recent post '{dup[:70]}'")
+
+    # 90-day entity similarity guard (Uniqueness & Value Gate)
+    entity_target = dossier.get("entity") or item.get("company") or ""
+    entity_dup = check_same_entity_similarity_90d(title, entity=entity_target, pool=recent_titles)
+    if entity_dup:
+        res.blocks.append(f"high semantic similarity (>0.75) to post on same entity in last 90 days: '{entity_dup}' - update living post instead")
+
+
+    # Original element verification (must have comparison table, regulatory filing quote, or what-changed box)
+    from quality.publish_rules import has_original_element
+    orig_ok, orig_types = has_original_element(html, title=title, category=category)
+    if not orig_ok:
+        res.issues.append("lacks required original element (must include data table, filing quote, or what-changed analysis)")
+
 
     # review issues
     adv = find_advice(text)
