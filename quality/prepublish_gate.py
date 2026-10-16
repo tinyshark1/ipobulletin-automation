@@ -489,21 +489,30 @@ def near_duplicate(title: str, recent: Iterable[str], threshold: float = 0.88) -
 
 
 def check_same_entity_similarity_90d(title: str, entity: str = "", pool: Optional[List[str]] = None,
-                                     threshold: float = 0.75) -> Optional[str]:
-    """Checks if a post with >threshold similarity on the same company/topic exists in the last 90 days."""
-    if pool is not None:
-        rows = pool
-    else:
-        try:
-            import sqlite3
-            con = sqlite3.connect(DATA_DIR / "published.db")
-            cutoff = (_dt.datetime.now(IST) - _dt.timedelta(days=90)).isoformat()
-            cur = con.cursor()
-            cur.execute("SELECT title FROM published_articles WHERE published_at >= ? ORDER BY id DESC", (cutoff,))
-            rows = [r[0] for r in cur.fetchall() if r and r[0]]
-            con.close()
-        except Exception:
-            return None
+                                     threshold: float = 0.75, exclude_title: str = "") -> Optional[str]:
+    """Checks if a post with >threshold similarity on the same company/topic exists in the last 90 days.
+    Always queries the 90-day published DB window and supplements with any caller-passed live pool."""
+    rows: List[str] = []
+    try:
+        import sqlite3
+        con = sqlite3.connect(DATA_DIR / "published.db")
+        cutoff = (_dt.datetime.now(IST) - _dt.timedelta(days=90)).isoformat()
+        cur = con.cursor()
+        cur.execute("SELECT title FROM published_articles WHERE published_at >= ? ORDER BY id DESC", (cutoff,))
+        rows = [r[0] for r in cur.fetchall() if r and r[0]]
+        con.close()
+    except Exception:
+        rows = []
+
+    if pool:
+        seen = set(rows)
+        for p in pool:
+            if p and p not in seen:
+                rows.append(p)
+                seen.add(p)
+
+    if not rows:
+        return None
 
     from content.dedup import is_entity_match, extract_entity_from_title
     target_entity = (entity or extract_entity_from_title(title) or "").strip().lower()
@@ -511,7 +520,10 @@ def check_same_entity_similarity_90d(title: str, entity: str = "", pool: Optiona
         return None
 
     t_norm = _norm(title)
+    ex_norm = _norm(exclude_title) if exclude_title else ""
     for r in rows:
+        if ex_norm and _norm(r) == ex_norm:
+            continue
         r_entity = extract_entity_from_title(r)
         if r_entity and is_entity_match(target_entity, r_entity):
             sim = _similarity(t_norm, _norm(r))

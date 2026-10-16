@@ -433,12 +433,16 @@ def validate_title(title: str, category: str = "", entity: str = "") -> Tuple[bo
 
 # ---- 6. originality & value anchor check (Uniqueness & Value Gate) --------------------------------
 ORIGINAL_TABLE_KEYWORDS = re.compile(
-    r"\b(p/e|pe ratio|ev/ebitda|ronw|eps|pat|revenue|ebitda|price band|lot size|issue size|gmp|implied listing|allotment|qib|hnii?|retail)\b",
+    r"\b(p/e\s*(?:ratio|multiple)?|ev/ebitda|ronw|roce|eps|pat\s*(?:margin|growth)?|ebitda|revenue|"
+    r"price band|lot size|issue size|implied listing|allotment (?:ratio|shares|basis)|"
+    r"qib\s*(?:quota|portion|bids)|(?:s|b)?nii\s*(?:quota|bids)|retail (?:quota|portion|category)|"
+    r"grey market premium|gmp trend)\b",
     re.I
 )
 REGULATORY_CITATION_RE = re.compile(
-    r"(?:<blockquote>|draft red herring prospectus|red herring prospectus|\brhp\b|\bdrhp\b|sebi (?:observation|circular|filing)|"
-    r"section [ivx\d]+|objects of the issue|risk factors|basis for issue price|prospectus filed with roc)",
+    r"(?:<blockquote>[\s\S]{15,}?</blockquote>|draft red herring prospectus|red herring prospectus|\bdrhp\b|\brhp\b|"
+    r"sebi (?:observation letter|approval|circular|filing|norms)|section\s+[ivx\d]+|objects of the issue|"
+    r"basis for issue price|risk factors (?:section|disclosed|outlined|detailed)|prospectus filed with (?:roc|registrar))",
     re.I
 )
 WHAT_CHANGED_RE = re.compile(

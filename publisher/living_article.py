@@ -14,7 +14,7 @@ import sqlite3
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -49,7 +49,7 @@ def find_canonical_ipo_post(entity: str, max_days: int = 30) -> Optional[Dict]:
             cur = con.cursor()
             cur.execute(
                 """
-                SELECT wp_post_id, title, url, published_at
+                SELECT wp_post_id, title, source_url, published_at
                 FROM published_articles
                 WHERE published_at >= ?
                 ORDER BY id DESC
@@ -66,7 +66,7 @@ def find_canonical_ipo_post(entity: str, max_days: int = 30) -> Optional[Dict]:
                     return {
                         "id": r["wp_post_id"],
                         "title": r["title"],
-                        "url": r["url"],
+                        "url": r["source_url"],
                         "published_at": r["published_at"],
                     }
         except Exception as e:
@@ -164,3 +164,18 @@ def update_living_post(post_id: int, updated_content: str,
     except Exception as e:
         print(f"[LIVING-ARTICLE] Failed to update post #{post_id}: {e}")
     return False
+
+
+def get_post_content(post_id: int) -> Optional[str]:
+    """Retrieves the current content of a WordPress post via REST API."""
+    try:
+        base, get_auth = _wp()
+        url = f"{base}/wp-json/wp/v2/posts/{post_id}?_fields=id,content"
+        req = urllib.request.Request(url, headers={"User-Agent": "IPOBulletin-Bot", **get_auth()})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            content = data.get("content", {})
+            return content.get("raw") or content.get("rendered") or ""
+    except Exception as e:
+        print(f"[LIVING-ARTICLE] Could not fetch post #{post_id} content: {e}")
+        return None

@@ -63,11 +63,11 @@ def test_find_canonical_ipo_post(tmp_path, monkeypatch):
     con = sqlite3.connect(db_file)
     cur = con.cursor()
     cur.execute(
-        "CREATE TABLE published_articles (id INTEGER PRIMARY KEY, wp_post_id INT, title TEXT, url TEXT, published_at TEXT)"
+        "CREATE TABLE published_articles (id INTEGER PRIMARY KEY, wp_post_id INT, title TEXT, source_url TEXT, published_at TEXT)"
     )
     now_iso = _dt.datetime.now(LA.IST).isoformat()
     cur.execute(
-        "INSERT INTO published_articles (wp_post_id, title, url, published_at) VALUES (?, ?, ?, ?)",
+        "INSERT INTO published_articles (wp_post_id, title, source_url, published_at) VALUES (?, ?, ?, ?)",
         (5100, "Paras Healthcare IPO: Price Band, Dates & Details", "https://ipobulletin.com/paras/", now_iso)
     )
     con.commit()
@@ -109,6 +109,14 @@ def test_check_same_entity_similarity_90d(tmp_path, monkeypatch):
     assert dup is not None
     assert "Tata Capital" in dup
 
+    # When checking against its own exact title with exclude_title, it does not self-block
+    self_check = QG.check_same_entity_similarity_90d(
+        "Tata Capital IPO: Price Band, Valuation & Peer Multiples",
+        entity="Tata Capital",
+        exclude_title="Tata Capital IPO: Price Band, Valuation & Peer Multiples"
+    )
+    assert self_check is None
+
     # Distinct story on same entity has lower similarity
     distinct = QG.check_same_entity_similarity_90d(
         "Tata Capital Reports ₹1,200 Cr Annual Profit Ahead of Listing",
@@ -116,3 +124,27 @@ def test_check_same_entity_similarity_90d(tmp_path, monkeypatch):
     )
     # Different wording should not trigger high similarity block
     assert distinct is None
+
+
+def test_get_post_content(monkeypatch):
+    import urllib.request
+    from io import BytesIO
+
+    class MockResp:
+        def __init__(self, data):
+            self.data = data
+        def read(self):
+            return self.data
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            pass
+
+    def mock_urlopen(req, timeout=12):
+        assert "posts/5200" in req.full_url
+        payload = b'{"id": 5200, "content": {"raw": "<p>Existing body text.</p>"}}'
+        return MockResp(payload)
+
+    monkeypatch.setattr(urllib.request, "urlopen", mock_urlopen)
+    content = LA.get_post_content(5200)
+    assert content == "<p>Existing body text.</p>"
