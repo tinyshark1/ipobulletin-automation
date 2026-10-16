@@ -490,20 +490,56 @@ def near_duplicate(title: str, recent: Iterable[str], threshold: float = 0.88) -
 
 
 def check_same_entity_similarity_90d(title: str, entity: str = "", pool: Optional[List[str]] = None,
-                                     threshold: float = 0.75, exclude_title: str = "") -> Optional[str]:
-    """Checks if a post with >threshold similarity on the same company/topic exists in the last 90 days.
-    Always queries the 90-day published DB window and supplements with any caller-passed live pool."""
+                                     threshold: float = 0.65, exclude_title: str = "") -> Optional[str]:
+    """Checks if a post with >threshold similarity (default 0.65) on the same company/topic exists
+    in the last 90 days. Compares against published articles as well as drafts and retired posts.
+    Logs every block with the matched post ID."""
     rows: List[str] = []
+    id_map: Dict[str, Optional[int]] = {}
+
     try:
         import sqlite3
         con = sqlite3.connect(DATA_DIR / "published.db")
         cutoff = (_dt.datetime.now(IST) - _dt.timedelta(days=90)).isoformat()
         cur = con.cursor()
-        cur.execute("SELECT title FROM published_articles WHERE published_at >= ? ORDER BY id DESC", (cutoff,))
-        rows = [r[0] for r in cur.fetchall() if r and r[0]]
+        # Query published articles with post ID
+        cur.execute("SELECT wp_post_id, title FROM published_articles WHERE published_at >= ? ORDER BY id DESC", (cutoff,))
+        for post_id, t in cur.fetchall():
+            if t:
+                rows.append(t)
+                id_map[t] = post_id
         con.close()
     except Exception:
-        rows = []
+        pass
+
+    # Include drafts and retired posts (from retired_posts.json or duplicate_merges)
+    try:
+        retire_file = DATA_DIR / "retired_posts.json"
+        if retire_file.exists():
+            with open(retire_file, "r", encoding="utf-8") as rf:
+                rdata = json.load(rf)
+                for item in rdata:
+                    t = item.get("title")
+                    pid = item.get("id") or item.get("post_id")
+                    if t and t not in id_map:
+                        rows.append(t)
+                        id_map[t] = pid
+    except Exception:
+        pass
+
+    try:
+        merge_file = DATA_DIR / "duplicate_merges_phase3.json"
+        if merge_file.exists():
+            with open(merge_file, "r", encoding="utf-8") as mf:
+                mdata = json.load(mf)
+                for pair in mdata.get("pairs", []):
+                    dt = pair.get("draft_title")
+                    did = pair.get("draft_id")
+                    if dt and dt not in id_map:
+                        rows.append(dt)
+                        id_map[dt] = did
+    except Exception:
+        pass
 
     if pool:
         seen = set(rows)
@@ -529,7 +565,10 @@ def check_same_entity_similarity_90d(title: str, entity: str = "", pool: Optiona
         if r_entity and is_entity_match(target_entity, r_entity):
             sim = _similarity(t_norm, _norm(r))
             if sim >= threshold:
-                return f"{r} (similarity {sim:.2f})"
+                matched_id = id_map.get(r)
+                id_str = f"post #{matched_id} " if matched_id else ""
+                print(f"[UNIQUENESS-GATE] Blocked '{title}': similarity {sim:.2f} >= {threshold:.2f} to {id_str}('{r}')")
+                return f"{id_str}'{r}' (similarity {sim:.2f})"
     return None
 
 
@@ -607,7 +646,7 @@ def review_article(title: str, content_html: str, item: Optional[Dict[str, Any]]
     entity_target = dossier.get("entity") or item.get("company") or ""
     entity_dup = check_same_entity_similarity_90d(title, entity=entity_target, pool=recent_titles)
     if entity_dup:
-        res.blocks.append(f"high semantic similarity (>0.75) to post on same entity in last 90 days: '{entity_dup}' - update living post instead")
+        res.blocks.append(f"high semantic similarity (>0.65) to post on same entity in last 90 days: '{entity_dup}' - update living post instead")
 
 
     # Original element verification (must have comparison table, regulatory filing quote, or what-changed box)
