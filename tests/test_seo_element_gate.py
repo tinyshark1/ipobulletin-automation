@@ -69,21 +69,29 @@ def test_validate_title_seo_and_jargon_repair():
 
 
 def test_meta_description_repair_and_validation():
-    # Long meta description
+    # Long meta description: trimmed at word boundary <= 160 chars
     long_desc = "Track live IPO GMP today, upcoming Mainboard and SME IPO calendar 2026, QIB/NII/Retail subscription status, Link Intime and KFintech allotment check, and NSE/BSE listing gains on IPO Bulletin with detailed financial ratios and analytics."
     assert len(long_desc) > 165
     repaired = repair_meta_description(long_desc)
-    assert 140 <= len(repaired) <= 162
+    assert 140 <= len(repaired) <= 160
     assert repaired.endswith((".", "!", "?"))
 
-    # Short meta description
+    # Short meta description: must NOT pad (stays as written)
     short_desc = "Swiggy IPO opens today on BSE and NSE."
     repaired_short = repair_meta_description(short_desc)
-    assert len(repaired_short) >= 100
-    assert repaired_short.endswith((".", "!", "?"))
+    assert repaired_short == short_desc
 
+    # Empty meta description: stays as written
+    assert repair_meta_description("") == ""
+
+    # Validation check on trimmed description
     ok, _ = validate_meta_description(repaired)
     assert ok is True
+
+    # Validation check detects short description without padding
+    ok_short, issues_short = validate_meta_description(short_desc)
+    assert ok_short is False
+    assert any("too short" in i for i in issues_short)
 
 
 def test_image_alt_text():

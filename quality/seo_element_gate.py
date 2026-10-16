@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import re
 import html
+import logging
 from typing import Dict, Any, List, Optional, Tuple
 
 
@@ -192,67 +193,46 @@ def validate_meta_description(excerpt: str) -> Tuple[bool, List[str]]:
     return (len(issues) == 0, issues)
 
 
+logger = logging.getLogger(__name__)
+
+
 def repair_meta_description(excerpt: str, title: str = "", entity: str = "") -> str:
     """
-    Ensures meta description fits within 140–160 characters, ending cleanly on a sentence
-    or word boundary with terminal punctuation.
+    Ensures meta description does not exceed 160 characters by trimming long excerpts
+    at a word boundary with clean terminal punctuation.
+    Never pads short or empty descriptions (per editorial rule: never pad boilerplate).
     """
     e = (excerpt or "").strip()
     if not e:
-        # Fallback creation from title and entity
-        candidate = f"Comprehensive analysis of {title}. Key issue dates, price band, valuation metrics, and retail bidding guidelines."
-        return repair_meta_description(candidate)
+        logger.warning("[SEO] Empty meta description provided; leaving as written (never pad).")
+        return e
 
-    # If already in range, clean trailing punctuation and return
-    if 135 <= len(e) <= 162:
+    # If short, leave as written and log warning (never pad to avoid boilerplate)
+    if len(e) < 135:
+        logger.warning("[SEO] Meta description is short (%d chars; target 140–160); leaving as written without padding.", len(e))
+        return e
+
+    # If already in target range (135–160 chars), ensure clean terminal punctuation
+    if len(e) <= 160:
         if not e.endswith((".", "!", "?")):
             e += "."
         return e
 
-    # If too long (> 162 chars), truncate at word boundary
-    if len(e) > 160:
-        words = e.split()
-        truncated = []
-        cur_len = 0
-        for w in words:
-            # Leave room for trailing period
-            if cur_len + len(w) + (1 if truncated else 0) <= 155:
-                truncated.append(w)
-                cur_len += len(w) + (1 if len(truncated) > 1 else 0)
-            else:
-                break
-        res = " ".join(truncated).rstrip(",;:-–—")
-        if not res.endswith((".", "!", "?")):
-            res += "."
-        return res
-
-    # If too short (< 135 chars), add informative investor details until in the 135-160 window
-    pads = [
-        " Review confirmed issue timeline, price band, and lot size details.",
-        " Track live GMP updates, subscription status, and listing expectations.",
-        " Read full analysis on IPO Bulletin.",
-    ]
-    for pad in pads:
-        if len(e) >= 135:
-            break
-        if len(e) + len(pad) <= 160:
-            e = e.rstrip(".") + "." + pad
+    # If too long (> 160 chars), truncate at word boundary
+    words = e.split()
+    truncated = []
+    cur_len = 0
+    for w in words:
+        # Leave room for trailing period
+        if cur_len + len(w) + (1 if truncated else 0) <= 155:
+            truncated.append(w)
+            cur_len += len(w) + (1 if len(truncated) > 1 else 0)
         else:
-            words = pad.strip().split()
-            short_p = []
-            cur_p = len(e.rstrip(".")) + 1
-            for w in words:
-                if cur_p + len(w) + 1 <= 158:
-                    short_p.append(w)
-                    cur_p += len(w) + 1
-                else:
-                    break
-            if len(short_p) >= 3:
-                e = e.rstrip(".") + ". " + " ".join(short_p)
-
-    if not e.endswith((".", "!", "?")):
-        e += "."
-    return e
+            break
+    res = " ".join(truncated).rstrip(",;:-–—")
+    if not res.endswith((".", "!", "?")):
+        res += "."
+    return res
 
 
 def validate_image_alt(alt: str, entity: str = "") -> Tuple[bool, List[str]]:
