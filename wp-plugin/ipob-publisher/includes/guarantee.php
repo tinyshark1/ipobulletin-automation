@@ -290,7 +290,7 @@ function ipob_publisher_gemini_article( $topic, $brief ) {
 		'generationConfig' => array( 'temperature' => 0.4, 'responseMimeType' => 'application/json' ),
 	) );
 	$last = 'no response';
-	foreach ( array( 'gemini-2.5-flash', 'gemini-2.0-flash' ) as $model ) {
+	foreach ( array( 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.8-flash' ) as $model ) {
 		for ( $try = 0; $try < 2; $try++ ) {
 			$res = wp_remote_post( "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent", array(
 				'headers' => array( 'Content-Type' => 'application/json', 'x-goog-api-key' => $key ),
