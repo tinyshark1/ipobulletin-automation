@@ -69,13 +69,23 @@ def resolve_specific_target(d: Dict, stock_slugs: Dict[str, int], ipo_slugs: Dic
     sym = (d.get("symbol") or "").lower().strip()
     if sym and stock_slugs.get(sym, 0) >= 1:
         return f"/stock/{sym}/"
-    entity_slug = re.sub(r"[^a-z0-9]+", "-", (d.get("entity") or "").lower()).strip("-")
+
+    raw_entity = d.get("entity") or ""
+    clean_entity = re.sub(r"\b(limited|ltd|india|private|pvt)\b", "", raw_entity, flags=re.I)
+    entity_slug = re.sub(r"[^a-z0-9]+", "-", clean_entity.lower()).strip("-")
+    raw_slug = re.sub(r"[^a-z0-9]+", "-", raw_entity.lower()).strip("-")
+
+    candidates = []
     if entity_slug:
-        for cand in (f"{entity_slug}-ipo", entity_slug):
-            if ipo_slugs.get(cand, 0) >= 1:
-                return f"/ipo/{cand}/"
-        if stock_slugs.get(entity_slug, 0) >= 1:
-            return f"/stock/{entity_slug}/"
+        candidates.extend([f"{entity_slug}-ipo", entity_slug])
+    if raw_slug and raw_slug != entity_slug:
+        candidates.extend([f"{raw_slug}-ipo", raw_slug])
+
+    for cand in candidates:
+        if ipo_slugs.get(cand, 0) >= 1:
+            return f"/ipo/{cand}/"
+        if stock_slugs.get(cand, 0) >= 1:
+            return f"/stock/{cand}/"
     if sym:
         return "/listed-ipos/"
     return "/ipo/"
@@ -125,10 +135,29 @@ def main(argv=None, wp: Callable = None) -> int:
     ipo_slugs: Dict[str, int] = {}
     if a.fix_retired_targets:
         try:
-            for t in (wp("wp/v2/stocks?per_page=100&_fields=slug,count") or []):
-                stock_slugs[t["slug"]] = int(t.get("count") or 0)
-            for t in (wp("wp/v2/ipos?per_page=100&_fields=slug,count") or []):
-                ipo_slugs[t["slug"]] = int(t.get("count") or 0)
+            page = 1
+            while True:
+                batch = wp(f"wp/v2/stocks?per_page=100&page={page}&_fields=slug,count") or []
+                if not batch:
+                    break
+                for t in batch:
+                    stock_slugs[t["slug"]] = int(t.get("count") or 0)
+                if len(batch) < 100:
+                    break
+                page += 1
+        except Exception:
+            pass
+        try:
+            page = 1
+            while True:
+                batch = wp(f"wp/v2/ipos?per_page=100&page={page}&_fields=slug,count") or []
+                if not batch:
+                    break
+                for t in batch:
+                    ipo_slugs[t["slug"]] = int(t.get("count") or 0)
+                if len(batch) < 100:
+                    break
+                page += 1
         except Exception:
             pass
     rows, items = [], []
