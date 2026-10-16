@@ -1,42 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-03T00:13:57",
-   "slug": "top-stocks-unpacking-todays-triggers-their-market-trajectory-v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "0d2f2f0f4b4b6d6e",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:2",
-   "setting": "in Kolkata",
-   "shot": "wide establishing shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
-   "date": "2026-10-03T00:14:18",
-   "slug": "inox-air-products-ipo-771-cr-ofs-filed-valuation-industrial--v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "0703832303034383",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:industrial_gases",
-   "setting": "in Kochi",
-   "shot": "low-angle shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "rows of steel industrial gas cylinders beside a tall air separation plant",
-   "hint_source": "keyword",
-   "hint_sector": "industrial_gases",
-   "hint_confidence": "high",
-   "logo": false
-  },
-  {
    "date": "2026-10-03T00:14:41",
    "slug": "paramount-syntex-ipo-sme-debut-valuation-outlook-early-subsc-v2",
    "model": "gemini-2.5-flash-image",
@@ -2777,24 +2741,62 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ZEN TECHNOLOGIES \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-16T09:59:40",
+   "slug": "tips-music-share-price-q2",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "4b0f0d095d997664",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:music_entertainment",
+   "setting": "in Bengaluru",
+   "shot": "over-the-shoulder shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "musicians recording vocals in a soundproof studio, a mixing engineer at a console, and a video editor cutting footage",
+   "hint_source": "profile",
+   "hint_sector": "music_entertainment",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "TIPS MUSIC SHARE PRICE: Q2 PAT \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-16T10:00:46",
+   "slug": "china-s-central-bank-global",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "17ab9b9baeaeae31",
+   "story": "ipo_open",
+   "sector": "banking",
+   "scene_id": "product:bank",
+   "setting": "in Delhi NCR",
+   "shot": "medium shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a modern bank branch interior with counters",
+   "hint_source": "keyword",
+   "hint_sector": "bank",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "CHINA'S CENTRAL BANK \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.212
+  "2026-10": 11.29
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 192
+  "2026-10": 194
  },
- "provider_seq": 196,
+ "provider_seq": 198,
  "spend": {
-  "2026-10": 0.055
+  "2026-10": 0.0564
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 70,
-   "profile": 45
+   "vision": 72,
+   "profile": 46
   }
  }
 }
