@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5720,
+      "title": "Understanding IPO Anchor Investors: Allocation, Lock-in & Market Role",
+      "link": "https://ipobulletin.com/ipo-guides/understanding-ipo-anchor-investors-allocation/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-16 03:01:06 PM IST"
+    },
+    {
       "id": 5360,
       "title": "[LIVING UPDATE] Ravita Engineering Services IPO: 1.62x Subscribed, Issue Size, Dates & DRHP Details",
       "link": "https://ipowatch.in/ravita-engg-nse-sme-ipo-review-by-dilip-davda/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/ai-infrastructure-debt-why-credit-default-swaps-reveal-growing-tech-stress/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-15 12:59:31 PM IST"
-    },
-    {
-      "id": 5608,
-      "title": "Paramotor Digital IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/ipo-news-analysis/paramotor-digital-ipo-sebi-approval-issue-size-dates-drhp-details/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-15 11:58:56 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-16 01:58:52 PM IST",
+  "last_updated_at": "2026-10-16 03:01:06 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-16 01:58:52 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-16 03:01:06 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-16T20:31:06+05:30",
+      "outcome": "published",
+      "reason": "#5720",
+      "run_id": "38919854068",
+      "run_number": "1471",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 3,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 191,
+        "posts": [
+          5720
+        ]
+      }
+    },
     {
       "at": "2026-10-16T19:28:53+05:30",
       "outcome": "published",
@@ -1023,15 +1042,6 @@
           5493
         ]
       }
-    },
-    {
-      "at": "2026-10-13T16:52:30+05:30",
-      "outcome": "not_due",
-      "reason": "IST 16:52: on pace for hour 16 (10/10 allowed by this hour)",
-      "run_id": "38389755471",
-      "run_number": "1361",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
