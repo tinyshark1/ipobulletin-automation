@@ -52,6 +52,9 @@ jobs:
           fetch-depth: 1
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Restore Bot State
+        run: python3 tools/sync_bot_state.py --pull
+
       - name: Publishing slot (stdlib only, before any install)
         id: pace
         env:
@@ -177,13 +180,7 @@ jobs:
       - name: Commit and Push Publication Tracker State
         if: always() && steps.pace.outputs.n != '0'
         continue-on-error: true
-        run: |
-          git config --global user.name 'IPO Bulletin Bot'
-          git config --global user.email 'bot@ipobulletin.com'
-          git add -A data/ collaboration/ h-a-exchange/ || true
-          git commit -m 'chore: update publication tracker and exchange state [skip ci]' || echo 'No new state changes to commit'
-          git pull --rebase origin main || true
-          git push origin main || echo 'Push skipped'
+        run: python3 tools/sync_bot_state.py --push --message 'chore: update publication tracker and exchange state [skip ci]'
 
       - name: Publisher health (open / update / close the "Publisher stalled" issue)
         if: always() && steps.pace.outputs.n != '0'

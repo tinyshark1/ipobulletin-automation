@@ -38,6 +38,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Restore Bot State
+        run: python3 tools/sync_bot_state.py --pull
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -73,15 +75,10 @@ jobs:
           if [ "$CHECK" = "generic-scenes" ]; then FLAGS="$FLAGS --generic-scenes"; fi
           python tools/regenerate_scene_images.py $FLAGS
           cat image_regen_report.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Commit image spend and change log
+      - name: Commit and Push Bot State
         if: inputs.mode == 'execute'
-        run: |
-          git config --global user.name 'IPO Bulletin Bot'
-          git config --global user.email 'bot@ipobulletin.com'
-          git add data/scene_history.json data/image_regen_log.jsonl data/logo_sources.json data/company_profiles.json || true
-          git commit -m 'chore: featured-image regeneration log and image spend [skip ci]' || echo 'Nothing to commit'
-          git pull --rebase origin main || true
-          git push origin main || echo 'Push skipped'
+        continue-on-error: true
+        run: python3 tools/sync_bot_state.py --push --message 'chore: featured-image regeneration log and image spend [skip ci]'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -56,6 +56,9 @@ jobs:
           fetch-depth: 1
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Restore Bot State
+        run: python3 tools/sync_bot_state.py --pull
+
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
@@ -101,12 +104,7 @@ jobs:
           python tools/find_duplicate_posts.py --days 365 --report duplicate_report.md --json duplicate_groups.json
           cat duplicate_report.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Commit State and Metrics
+      - name: Commit and Push Bot State
+        if: always()
         continue-on-error: true
-        run: |
-          git config --global user.name 'IPO Bulletin Bot'
-          git config --global user.email 'bot@ipobulletin.com'
-          git add docs/EMAIL_METRICS.md data/ || true
-          git commit -m 'chore: daily maintenance and email metrics [skip ci]' || echo 'No state changes to commit'
-          git pull --rebase origin main || true
-          git push origin main || echo 'Push skipped'
+        run: python3 tools/sync_bot_state.py --push --message 'chore: daily maintenance and email metrics [skip ci]'
