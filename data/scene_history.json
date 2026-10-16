@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-03T00:14:41",
-   "slug": "paramount-syntex-ipo-sme-debut-valuation-outlook-early-subsc-v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "939a5a4f1b292b0f",
-   "story": "listing_day",
-   "sector": null,
-   "scene_id": "product:textiles",
-   "setting": "in Kochi",
-   "shot": "wide establishing shot",
-   "light": "window light with gentle shadows",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "colourful yarn spools running on looms in a textile mill",
-   "hint_source": "keyword",
-   "hint_sector": "textiles",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-03T03:29:27",
    "slug": "sarva-foam-industries-ipo-drhp-filed-90-cr-capex-debt-reduction-strategy",
    "model": "gemini-3.1-flash-image",
@@ -2779,17 +2761,36 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "CHINA'S CENTRAL BANK \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-16T11:59:30",
+   "slug": "rupee-focus-rbi-intervention-crude",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "552a2b2b2b0f0f0f",
+   "story": "regulation",
+   "sector": null,
+   "scene_id": "story:regulation:0",
+   "setting": "in Jaipur",
+   "shot": "low-angle shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "RUPEE \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.29
+  "2026-10": 11.329
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 194
+  "2026-10": 195
  },
- "provider_seq": 198,
+ "provider_seq": 199,
  "spend": {
   "2026-10": 0.0564
  },

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5696,
+      "title": "Rupee in Focus: RBI Intervention, Crude Oil & Forex Outflows Impact",
+      "link": "https://ipobulletin.com/market-analysis/rupee-focus-rbi-intervention-crude/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-16 11:59:35 AM IST"
+    },
+    {
       "id": 5690,
       "title": "Indonesia Stocks & Rupiah: MSCI Downgrade Threat Sparks Market Volatility",
       "link": "https://ipobulletin.com/market-analysis/indonesia-stocks-rupiah-msci-downgrade/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-guides/asba-process-how-banks-block-ipo-funds-issue-size-dates-drhp-details/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-15 09:02:40 AM IST"
-    },
-    {
-      "id": 5584,
-      "title": "Bonfiglioli Transmissions IPO: GMP at 30%, Day 1 Subscription & Anchor Investor Details",
-      "link": "https://ipobulletin.com/ipo-news-analysis/bonfiglioli-transmissions-ipo-gmp-at-30-day-1-subscription-anchor-investor-details/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-15 07:59:17 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-16 11:00:19 AM IST",
+  "last_updated_at": "2026-10-16 11:59:35 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-16 11:00:19 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-16 11:59:35 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-16T17:29:35+05:30",
+      "outcome": "published",
+      "reason": "#5696",
+      "run_id": "38897138222",
+      "run_number": "1467",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 190,
+        "posts": [
+          5696
+        ]
+      }
+    },
     {
       "at": "2026-10-16T16:30:19+05:30",
       "outcome": "published",
@@ -1003,15 +1022,6 @@
           5482
         ]
       }
-    },
-    {
-      "at": "2026-10-13T14:53:36+05:30",
-      "outcome": "not_due",
-      "reason": "IST 14:53: last post 22 min ago (min gap 25 min)",
-      "run_id": "38375956566",
-      "run_number": "1357",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
