@@ -244,6 +244,7 @@ def publish_post(
     excerpt: str = "",
     featured_media_id: Optional[int] = None,
     status: str = PUBLISH_STATUS,
+    slug: Optional[str] = None,
 ) -> Optional[Dict[str, Any]]:
     """Creates a new post on ipobulletin.com via WordPress REST API."""
     url = f"{WP_URL}/wp-json/wp/v2/posts"
@@ -260,6 +261,9 @@ def publish_post(
         "status": status,
         "excerpt": excerpt,
     }
+
+    if slug:
+        payload["slug"] = slug
 
     if categories:
         payload["categories"] = categories
