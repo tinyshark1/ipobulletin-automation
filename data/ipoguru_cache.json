@@ -1,0 +1,17 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "updated_at": null,
+    "last_call_timestamp": null,
+    "calls_today": 0,
+    "call_date_ist": null,
+    "daily_limit": 8,
+    "min_gap_seconds": 60,
+    "source": "IPO Guru Developer API (v2)",
+    "attribution_url": "https://www.ipoguru.in/",
+    "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/)."
+  },
+  "gmp": [],
+  "ipos": [],
+  "subscriptions": {}
+}

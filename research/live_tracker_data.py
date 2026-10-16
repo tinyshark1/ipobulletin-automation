@@ -292,6 +292,39 @@ def ipofetch_gmp_rows(fetch: Fetcher, boards: Dict[str, str]) -> List[Dict]:
     return out
 
 
+def ipoguru_cached_gmp_rows(boards: Dict[str, str], now: _dt.datetime, cache_path: Optional[Any] = None) -> List[Dict]:
+    """Ingests GMP records from data/ipoguru_cache.json without making any live HTTP calls."""
+    try:
+        from research.ipoguru_client import get_cached_gmp, get_cache_metadata
+        items = get_cached_gmp(cache_path)
+        meta = get_cache_metadata(cache_path)
+        ts = parse_ts(meta.get("updated_at") or meta.get("last_call_timestamp")) or now
+        out = []
+        for i in items:
+            if not isinstance(i, dict):
+                continue
+            name = first(i, "name", "company_name", "companyName", "ipo_name")
+            g = i.get("gmp") if isinstance(i.get("gmp"), dict) else {}
+            gmp_val = num(g.get("price") if isinstance(g, dict) else first(i, "gmp", "gmp_value", "latest_gmp"))
+            est_listing = num(g.get("estimated_listing_price") if isinstance(g, dict) else None)
+            price_val = num(first(i, "price", "upper_price", "issue_price"))
+            if price_val is None and est_listing is not None and gmp_val is not None:
+                price_val = est_listing - gmp_val
+            out.append({
+                "name": name,
+                "board": board_of(first(i, "type", "board", "segment")) or boards.get(norm_name(name or "")),
+                "price": price_val,
+                "gmp": gmp_val,
+                "close_date": parse_date(first(i, "close_date", "closeDate", "end_date")),
+                "as_of": ts,
+                "source": "IPO Guru",
+            })
+        return out
+    except Exception as e:
+        print(f"[TRACKERS] IPO Guru cache read skipped: {e}")
+        return []
+
+
 # --------------------------------------------------------------------------------------
 # Row rules
 # --------------------------------------------------------------------------------------
@@ -343,8 +376,11 @@ def collect(fetch: Fetcher = None, now: Optional[_dt.datetime] = None) -> Dict[s
     api_gmp = api_gmp_rows(fetch, now, paths["gmp"])
     for r in api_gmp:
         r["board"] = r["board"] or boards.get(norm_name(r["name"] or ""))
+    ipoguru_gmp = ipoguru_cached_gmp_rows(boards, now)
+    for r in ipoguru_gmp:
+        r["board"] = r["board"] or boards.get(norm_name(r["name"] or ""))
     not_past = lambda r: not r.get("close_date") or (today - r["close_date"]).days <= 3
-    gmp = merge(api_gmp, ipofetch_gmp_rows(fetch, boards), GMP_FIELDS, now, keep=not_past)
+    gmp = merge(api_gmp, ipoguru_gmp + ipofetch_gmp_rows(fetch, boards), GMP_FIELDS, now, keep=not_past)
 
     api_sub = api_subscription_rows(fetch, now, paths["subscription"])
     for r in api_sub:
