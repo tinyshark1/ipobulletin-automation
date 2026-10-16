@@ -70,6 +70,7 @@ MONTHS["sept"] = 9
 class GateResult:
     status: str                      # "publish" | "draft" | "reject"
     html: str
+    title: str = ""
     fixes: List[str] = field(default_factory=list)
     issues: List[str] = field(default_factory=list)
     blocks: List[str] = field(default_factory=list)
@@ -561,16 +562,23 @@ def review_article(title: str, content_html: str, item: Optional[Dict[str, Any]]
 
     html, fixes = auto_fix(content_html)
     text = re.sub(r"\s+", " ", BeautifulSoup(html, "html.parser").get_text(" ", strip=True)) if BeautifulSoup else re.sub(r"<[^>]+>", " ", html)
-    res = GateResult("publish", html, fixes=fixes)
+    res = GateResult("publish", html, title=title, fixes=fixes)
 
     # blocks
     if len(text.split()) < 250:
         res.blocks.append(f"article only {len(text.split())} words after clean-up")
 
-    from quality.publish_rules import validate_title
+    from quality.publish_rules import validate_title, repair_title
     t_ok, t_errs = validate_title(title, category=category, entity=dossier.get("entity") or item.get("company") or "")
     if not t_ok:
-        res.blocks.append(f"invalid title format: {'; '.join(t_errs)}")
+        repaired = repair_title(title, category=category, entity=dossier.get("entity") or item.get("company") or "")
+        r_ok, r_errs = validate_title(repaired, category=category, entity=dossier.get("entity") or item.get("company") or "")
+        if r_ok:
+            res.fixes.append(f"auto-repaired title format: '{title}' -> '{repaired}'")
+            title = repaired
+            res.title = repaired
+        else:
+            res.blocks.append(f"invalid title format: {'; '.join(t_errs)}")
 
     pool = list(recent_titles) if recent_titles is not None else (recent_titles_from_db() + recent_titles_from_site())
     dup = near_duplicate(title, pool)

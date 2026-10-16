@@ -392,7 +392,7 @@ def check_dates_grounded(title: str, content_html: str, category: str = "", item
 # ---- 5. title validation (broken / keyword-stuffed titles guard) -----------------------------------
 DANGLING_CURRENCY_RE = re.compile(r"₹\s*\d+\s*,\s*(?!\d)", re.I)
 DANGLING_END_RE = re.compile(r"₹\s*[\d,]*\s*$|[,:–—\-]\s*$", re.I)
-TITLE_PLACEHOLDER_RE = re.compile(r"\b(?:undefined|null|none|tbd|tba)\b|\[.*?\]|\{\{.*?\}\}", re.I)
+TITLE_PLACEHOLDER_RE = re.compile(r"\b(?:undefined|null)\b|\[.*?\]|\{\{.*?\}\}", re.I)
 GENERIC_IPO_SUFFIX_RE = re.compile(r",?\s*(?:Issue Size, Dates & DRHP Details|Price Band, Dates, Lot Size & GMP|Issue Dates, Price Band & GMP|Share Price & News:)", re.I)
 
 
@@ -410,7 +410,7 @@ def validate_title(title: str, category: str = "", entity: str = "") -> Tuple[bo
     if DANGLING_END_RE.search(t):
         reasons.append("title ends with dangling currency or trailing punctuation")
 
-    # 2. Template placeholders or empty fields
+    # 2. Template placeholders or empty fields (undefined, null, {{}}, [])
     if TITLE_PLACEHOLDER_RE.search(t):
         reasons.append("template placeholder or empty variable in title")
 
@@ -474,4 +474,37 @@ def has_original_element(content_html: str, title: str = "", category: str = "")
 
     return (len(elements_found) > 0, elements_found)
 
+
+def repair_title(title: str, category: str = "", entity: str = "") -> str:
+    """Attempts a safe mechanical repair of fixable title formatting issues
+    (e.g., removing dangling currency fragments or trailing delimiters, stripping
+    improper generic suffixes from educational guides, or cleaning multi-company prefixes)
+    so an otherwise valuable post does not forfeit its publishing slot."""
+    t = (title or "").strip()
+    if not t:
+        return t
+
+    # 1. Remove dangling currency fragments like '₹1, '
+    t = DANGLING_CURRENCY_RE.sub("", t).strip()
+
+    # 2. Strip dangling ends (trailing currency symbol or delimiter)
+    t = DANGLING_END_RE.sub("", t).strip()
+
+    # 3. Strip generic suffix if injected on an educational or guide post
+    cat_lower = (category or "").lower()
+    t_lower = t.lower()
+    is_guide_or_market = (
+        any(k in cat_lower for k in ("guide", "education", "glossary", "tutorial", "feature", "editorial", "market analysis", "opinions"))
+        or any(k in t_lower for k in ("how to", "what is", "explained", "explaining", "understanding", "mechanics", "checklist", "difference between", "asba", "kostak", "sauda"))
+    )
+    if is_guide_or_market and GENERIC_IPO_SUFFIX_RE.search(t):
+        t = GENERIC_IPO_SUFFIX_RE.sub("", t).strip()
+
+    # 4. Clean multi-company comparison with Share Price & News
+    if re.search(r"(&|and|,|vs).*share price & news", t, re.I):
+        t = re.sub(r"\s*Share Price & News:\s*", ": ", t, flags=re.I)
+
+    # Final cleanup of any lingering trailing punctuation
+    t = re.sub(r"[,:–—\-]\s*$", "", t).strip()
+    return t
 

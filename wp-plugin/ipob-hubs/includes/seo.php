@@ -193,6 +193,19 @@ function ipob_hubs_seo_plugin_active() {
 	return function_exists( 'aioseo' ) || defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' );
 }
 
+// Remove theme's built-in meta tags when an SEO plugin (AIOSEO / Yoast / Rank Math) is active
+// to prevent duplicate meta descriptions, duplicate canonicals, and duplicate Open Graph tags.
+add_action( 'init', function () {
+	if ( ipob_hubs_seo_plugin_active() ) {
+		remove_action( 'wp_head', 'ipob_head_meta', 1 );
+	}
+} );
+add_action( 'wp', function () {
+	if ( ipob_hubs_seo_plugin_active() ) {
+		remove_action( 'wp_head', 'ipob_head_meta', 1 );
+	}
+} );
+
 $ipob_hubs_override_title = function ( $title ) {
 	$view = ipob_hubs_current_view();
 	if ( $view ) {
@@ -626,6 +639,53 @@ add_action( 'template_redirect', function () {
 			'<div class="watch-empty"><p>No IPOs are currently open for subscription.</p></div>',
 			$injected,
 			$html
+		);
+	} );
+}, 1 );
+
+// ---- Upcoming IPOs Automated Page Content Injection (1.3.4, zero theme edits):
+// The theme's page-upcoming-ipos.php renders an empty .watch-empty box when no IPO has status=upcoming.
+// Inject the automated post_content synced by research/ipo_calendar_updater.py
+// (Open Now -> Opening Soon -> SEBI DRHP Pipeline -> Recently Listed) directly inside the main feed container.
+add_action( 'template_redirect', function () {
+	if ( is_admin() || ! is_page( 'upcoming-ipos' ) ) {
+		return;
+	}
+	$page_id = get_queried_object_id();
+	$content = $page_id ? trim( (string) get_post_field( 'post_content', $page_id ) ) : '';
+	if ( '' === $content ) {
+		return;
+	}
+	ob_start( function ( $html ) use ( $content ) {
+		$injected = '<div class="entry-content ipob-upcoming-ipos-auto">' . $content . '</div>';
+		$count    = 0;
+		// 1. Safe replacement when watch-empty sits before </section> (theme standard)
+		$replaced = preg_replace(
+			'#<div\s+class=["\']watch-empty["\']>(?:(?!</section>).)*?</div>(?=\s*</section>)#is',
+			$injected,
+			$html,
+			1,
+			$count
+		);
+		if ( $count > 0 && is_string( $replaced ) ) {
+			return $replaced;
+		}
+		// 2. Fallback: recursive/balanced tag matching for .watch-empty
+		$replaced = preg_replace(
+			'#<div\s+class=["\']watch-empty["\']>(?:[^<]*(?:<(?!\/?div\b)[^<]*)*|(?R))*</div>#is',
+			$injected,
+			$html,
+			1,
+			$count
+		);
+		if ( $count > 0 && is_string( $replaced ) ) {
+			return $replaced;
+		}
+		return preg_replace(
+			'#(</(?:section|main)>)#i',
+			$injected . '$1',
+			$html,
+			1
 		);
 	} );
 }, 1 );
