@@ -46,6 +46,7 @@ def test_has_original_element():
 
 
 def test_build_living_article_update():
+    # 1. Basic placement after intro paragraph
     existing = "<p>Initial coverage of Acme IPO with issue details.</p><p>Second paragraph.</p>"
     now = _dt.datetime(2026, 10, 16, 14, 30, tzinfo=LA.IST)
     updated = LA.build_living_article_update(
@@ -53,9 +54,36 @@ def test_build_living_article_update():
         "Day 2 subscription reached 12.4x led by non-institutional investors.",
         update_time=now
     )
-    assert "📢 Live Update &bull; 16 Oct 2026, 02:30 PM IST" in updated
+    assert 'class="ipob-update ipob-whatchanged"' in updated
+    assert 'class="ipob-update-badge">Live Update</span>' in updated
+    assert '16 Oct 2026, 02:30 PM IST' in updated
     assert "Day 2 subscription reached 12.4x" in updated
     assert "<p>Initial coverage" in updated
+
+    # 2. Key Facts placement: update timeline must be placed BELOW Key Facts box
+    html_with_key_facts = (
+        '<div class="ipob-key-facts"><p>Price Band: ₹200-210</p></div>\n'
+        '<p>Overview and details of the offering.</p>'
+    )
+    updated_kf = LA.build_living_article_update(
+        html_with_key_facts,
+        "Anchor book raised ₹300 crore.",
+        update_time=now
+    )
+    kf_pos = updated_kf.find('<div class="ipob-key-facts">')
+    update_pos = updated_kf.find('<div class="ipob-update-timeline"')
+    p_pos = updated_kf.find('<p>Overview and details')
+    assert kf_pos < update_pos < p_pos
+
+    # 3. Subsequent update added to existing timeline at top (newest first)
+    second_update = LA.build_living_article_update(
+        updated_kf,
+        "Day 1 bidding closed at 2.5x.",
+        update_time=now + _dt.timedelta(hours=2)
+    )
+    first_u_pos = second_update.find("Day 1 bidding closed at 2.5x.")
+    prev_u_pos = second_update.find("Anchor book raised ₹300 crore.")
+    assert first_u_pos < prev_u_pos
 
 
 def test_find_canonical_ipo_post(tmp_path, monkeypatch):
@@ -101,12 +129,13 @@ def test_check_same_entity_similarity_90d(tmp_path, monkeypatch):
 
     monkeypatch.setattr(QG, "DATA_DIR", tmp_path)
 
-    # Near duplicate title on same entity
+    # Near duplicate title on same entity: blocks and reports matched post ID
     dup = QG.check_same_entity_similarity_90d(
         "Tata Capital IPO: Price Band, Valuation and Peer Multiples",
         entity="Tata Capital"
     )
     assert dup is not None
+    assert "post #5200" in dup
     assert "Tata Capital" in dup
 
     # When checking against its own exact title with exclude_title, it does not self-block
@@ -117,12 +146,11 @@ def test_check_same_entity_similarity_90d(tmp_path, monkeypatch):
     )
     assert self_check is None
 
-    # Distinct story on same entity has lower similarity
+    # Distinct story on same entity has lower similarity (< 0.65)
     distinct = QG.check_same_entity_similarity_90d(
         "Tata Capital Reports ₹1,200 Cr Annual Profit Ahead of Listing",
         entity="Tata Capital"
     )
-    # Different wording should not trigger high similarity block
     assert distinct is None
 
 

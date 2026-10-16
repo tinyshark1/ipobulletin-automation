@@ -2,7 +2,10 @@ import datetime as dt, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import quality.prepublish_gate as G
-G.LOG_FILE = Path("/tmp/qlog.jsonl")
+import tempfile
+_temp_dir = tempfile.TemporaryDirectory()
+G.DATA_DIR = Path(_temp_dir.name)
+G.LOG_FILE = Path(_temp_dir.name) / "qlog.jsonl"
 IST = G.IST
 NOW = dt.datetime(2026, 9, 27, 10, 0, tzinfo=IST)
 BODY = " ".join(["The company plans to use the issue proceeds for capacity expansion and working capital needs."] * 40)
