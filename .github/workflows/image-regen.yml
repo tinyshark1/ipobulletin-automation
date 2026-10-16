@@ -78,7 +78,8 @@ jobs:
       - name: Commit and Push Bot State
         if: inputs.mode == 'execute'
         continue-on-error: true
-        run: python3 tools/sync_bot_state.py --push --message 'chore: featured-image regeneration log and image spend [skip ci]'
+        run: |
+          python3 tools/sync_bot_state.py --push --message "chore: featured-image regeneration log and image spend [skip ci]"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

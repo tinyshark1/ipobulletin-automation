@@ -180,7 +180,8 @@ jobs:
       - name: Commit and Push Publication Tracker State
         if: always() && steps.pace.outputs.n != '0'
         continue-on-error: true
-        run: python3 tools/sync_bot_state.py --push --message 'chore: update publication tracker and exchange state [skip ci]'
+        run: |
+          python3 tools/sync_bot_state.py --push --message "chore: update publication tracker and exchange state [skip ci]"
 
       - name: Publisher health (open / update / close the "Publisher stalled" issue)
         if: always() && steps.pace.outputs.n != '0'
