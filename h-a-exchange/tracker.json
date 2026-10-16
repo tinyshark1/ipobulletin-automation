@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5428,
+      "title": "[LIVING UPDATE] Indian Markets: GIFT Nifty Signals Positive Open, Global Cues Lift Sentiment",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOcF92UUxmM1B5VDJoYnlEMlJqR0JvS0JIUHVkMEttUVFhZ3FKVTdtZ0djS2ZaQTc2SXo5eDZEdlhwckh3WWprc3NzaC02cGdBaUJqYkFGMy16eTFXSVYtX19PeFFYaHdMLU1sa3pXaHh5SXoxZ3FFT1JydklERUt5YkI0Qzc0cXJFZGF1Vzd1MzliN2luam1aTTFBallMbXgxYXpuakMzdUtBVFhTTEVoYmJ3MW81WURuNWpjWEgwWHFKMmJxMVdEWDBkMm1xbGxCbnhjVlZ3NGLSAdgBQVVfeXFMTnBfdlFMZjNQeVQyaGJ5RDJSakdCb0tCSFB1ZDBLbVFRYWdxSlU3bWdHY0tmWkE3Nkl6OXg2RHZYcHJId1lqa3Nzc2gtNnBnQWlCamJBRjMtenkxV0lWLV9fT3hRWGh3TC1NbGt6V2h4eUl6MWdxRU9ScnZJREVLeWJCNEM3NHFyRWRhdVc3dTM5YjdpbmptWk0xQWpZTG14MWF6bmpDM3VLQVRYU0xFaGJidzFvNVlEbjVqY1hIMFhxSjJicTFXRFgwZDJtcWxsQm54Y1ZWdzRi?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-16 01:31:40 PM IST"
+    },
+    {
       "id": 5702,
       "title": "Zetwerk IPO Subscription: 25% Booked on Day 2, ₹143–₹151 Price Band & GMP",
       "link": "https://ipobulletin.com/ipo-news-analysis/zetwerk-ipo-subscription-booked-day/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/sunil-singhanias-abakkus-q2-portfolio-new-stocks-exits-market-strategy/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-15 11:00:22 AM IST"
-    },
-    {
-      "id": 5597,
-      "title": "BSE & Groww Shares Surge: SEBI VWAP Method Backing & F&O Impact",
-      "link": "https://ipobulletin.com/market-analysis/bse-groww-shares-surge-sebi-vwap-method-backing-fo-impact/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-15 09:58:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-16 12:58:37 PM IST",
+  "last_updated_at": "2026-10-16 01:31:40 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-16 12:58:37 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-16 01:31:40 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-16T19:01:40+05:30",
+      "outcome": "published",
+      "reason": "#5428",
+      "run_id": "38908259050",
+      "run_number": "1469",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 128,
+        "posts": [
+          5428
+        ]
+      }
+    },
     {
       "at": "2026-10-16T18:28:37+05:30",
       "outcome": "published",
@@ -1013,15 +1032,6 @@
           5488
         ]
       }
-    },
-    {
-      "at": "2026-10-13T15:53:22+05:30",
-      "outcome": "not_due",
-      "reason": "IST 15:53: on pace for hour 15 (9/9 allowed by this hour)",
-      "run_id": "38382996042",
-      "run_number": "1359",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
