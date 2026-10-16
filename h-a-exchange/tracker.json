@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5664,
+      "title": "Zen Technologies: VWAP Cross Signals Intraday Strength & Defence Sector Focus",
+      "link": "https://ipobulletin.com/market-analysis/zen-technologies-vwap-cross-signals-intraday-strength-defence-sector-focus/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-16 03:59:54 AM IST"
+    },
+    {
       "id": 5656,
       "title": "8 Stocks Cross 200 DMA: Technical Breakout Signals & Market Impact",
       "link": "https://ipobulletin.com/market-analysis/8-stocks-cross-200-dma-technical-breakout-signals-market-impact/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/leela-palaces-hotels-q2-results-drive-10-rally-revpar-growth-outlook/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-15 04:59:49 AM IST"
-    },
-    {
-      "id": 5555,
-      "title": "Rainbow Children's Medicare: Shares Surge on VWAP Crossover & Analyst Targets",
-      "link": "https://ipobulletin.com/market-analysis/rainbow-childrens-medicare-shares-surge-on-vwap-crossover-analyst-targets/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-15 03:58:42 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-16 02:58:18 AM IST",
+  "last_updated_at": "2026-10-16 03:59:54 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-16 02:58:18 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-16 03:59:54 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-16T09:29:54+05:30",
+      "outcome": "published",
+      "reason": "#5664",
+      "run_id": "38848053470",
+      "run_number": "1457",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 188,
+        "posts": [
+          5664
+        ]
+      }
+    },
     {
       "at": "2026-10-16T08:28:18+05:30",
       "outcome": "published",
@@ -982,24 +1001,6 @@
         "posts": [
           5465
         ]
-      }
-    },
-    {
-      "at": "2026-10-13T13:26:44+05:30",
-      "outcome": "held",
-      "reason": "#5461: quality gate: 'According to Business Today, Elon Musk recently acknowledged Mukesh Am...' refers to 2026-10-09 as upcoming/current",
-      "run_id": "38365604343",
-      "run_number": "1352",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 1,
-        "drafts": [
-          5461
-        ],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 113
       }
     }
   ]

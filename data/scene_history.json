@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-03T00:13:33",
-   "slug": "indian-indices-market-terminal-signals-key-triggers-for-inve-v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "1f7f3f2f1d1d3f7f",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:0",
-   "setting": "in Delhi NCR",
-   "shot": "low-angle shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-03T00:13:57",
    "slug": "top-stocks-unpacking-todays-triggers-their-market-trajectory-v2",
    "model": "gemini-2.5-flash-image",
@@ -2776,23 +2758,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "8 STOCKS CROSS 200 DMA \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-16T03:59:49",
+   "slug": "zen-technologies-vwap-cross-signals-intraday-strength-defence-sector-focus",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0f0a2a62f3392550",
+   "story": "ipo_open",
+   "sector": "defence",
+   "scene_id": "product:defence",
+   "setting": "in Coimbatore",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a military transport aircraft on a runway beside an aerospace hangar",
+   "hint_source": "keyword",
+   "hint_sector": "defence",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ZEN TECHNOLOGIES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.145
+  "2026-10": 11.212
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 191
+  "2026-10": 192
  },
- "provider_seq": 195,
+ "provider_seq": 196,
  "spend": {
-  "2026-10": 0.0546
+  "2026-10": 0.055
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 69,
+   "vision": 70,
    "profile": 45
   }
  }
