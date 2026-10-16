@@ -3,7 +3,7 @@
  * Plugin Name:       IPO Bulletin Publisher Controller & Mobile App
  * Plugin URI:        https://ipobulletin.com
  * Description:       Live publishing control dashboard, mobile iOS web app, and autonomous fallback watchdog for IPO Bulletin. Monitors the 10-post daily schedule, governs hourly pacing (07:00–23:00 IST), auto-recovers missed or delayed GitHub Actions slots, and triggers cloud article generation on-demand.
- * Version:           1.4.1
+ * Version:           1.4.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Team IPO Bulletin
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IPOB_PUBLISHER_VERSION', '1.4.1' );
+define( 'IPOB_PUBLISHER_VERSION', '1.4.2' );
 
 /*
  * Security (1.3.0, work order D):
