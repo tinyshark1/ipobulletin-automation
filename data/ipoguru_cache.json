@@ -1,17 +1,151 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": null,
-    "last_call_timestamp": null,
-    "calls_today": 0,
-    "call_date_ist": null,
+    "updated_at": "2026-10-16T21:34:27.831235+05:30",
+    "last_call_timestamp": "2026-10-16T21:34:27.831235+05:30",
+    "calls_today": 1,
+    "call_date_ist": "2026-10-16",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
     "attribution_url": "https://www.ipoguru.in/",
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/)."
   },
-  "gmp": [],
+  "gmp": [
+    {
+      "slug": "zetwerk-manufacturing-business-ipo",
+      "name": "Zetwerk Manufacturing Business",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "143-151",
+      "issue_price": "151",
+      "gmp": {
+        "price": "6.25",
+        "percentage": "4.14",
+        "kostak": null,
+        "subject_to_sauda": "1100,,15400",
+        "estimated_listing_price": 157.25,
+        "updated_at": "2026-10-16T15:30:08.000000Z",
+        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
+      }
+    },
+    {
+      "slug": "sahajanand-medical-technologies-ipo",
+      "name": "Sahajanand Medical Technologies",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "327-344",
+      "issue_price": "344",
+      "gmp": {
+        "price": "34",
+        "percentage": "9.88",
+        "kostak": null,
+        "subject_to_sauda": "1400,,19600",
+        "estimated_listing_price": 378,
+        "updated_at": "2026-10-16T15:30:08.000000Z",
+        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
+      }
+    },
+    {
+      "slug": "bonfiglioli-transmissions-ipo",
+      "name": "Bonfiglioli Transmissions",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "558-586",
+      "issue_price": "586",
+      "gmp": {
+        "price": "129",
+        "percentage": "22.01",
+        "kostak": null,
+        "subject_to_sauda": "2700,,37800",
+        "estimated_listing_price": 715,
+        "updated_at": "2026-10-16T15:30:07.000000Z",
+        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
+      }
+    },
+    {
+      "slug": "tonbo-imaging-india-ipo",
+      "name": "Tonbo Imaging India",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "665-700",
+      "issue_price": "700",
+      "gmp": {
+        "price": "516",
+        "percentage": "73.71",
+        "kostak": null,
+        "subject_to_sauda": "8000,,112000",
+        "estimated_listing_price": 1216,
+        "updated_at": "2026-10-16T15:30:06.000000Z",
+        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
+      }
+    },
+    {
+      "slug": "shellz-india-sme-ipo",
+      "name": "Shellz India",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "170-179",
+      "issue_price": "179",
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 179,
+        "updated_at": "2026-10-16T15:30:12.000000Z",
+        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
+      }
+    },
+    {
+      "slug": "fusion-cx-ipo",
+      "name": "Fusion CX",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "275-289",
+      "issue_price": "289",
+      "gmp": {
+        "price": "10",
+        "percentage": "3.46",
+        "kostak": null,
+        "subject_to_sauda": "900,,12600",
+        "estimated_listing_price": 299,
+        "updated_at": "2026-10-16T15:30:06.000000Z",
+        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
+      }
+    },
+    {
+      "slug": "ravita-engineering-services-sme-ipo",
+      "name": "Ravita Engineering Services",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "105-112",
+      "issue_price": "112",
+      "gmp": {
+        "price": "2",
+        "percentage": "1.79",
+        "kostak": null,
+        "subject_to_sauda": "1800",
+        "estimated_listing_price": 114,
+        "updated_at": "2026-10-16T15:30:12.000000Z",
+        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
+      }
+    }
+  ],
   "ipos": [],
   "subscriptions": {}
 }
