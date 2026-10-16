@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5656,
+      "title": "8 Stocks Cross 200 DMA: Technical Breakout Signals & Market Impact",
+      "link": "https://ipobulletin.com/market-analysis/8-stocks-cross-200-dma-technical-breakout-signals-market-impact/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-16 02:58:18 AM IST"
+    },
+    {
       "id": 5651,
       "title": "HDFC Life Q2 Results: Net Profit Up 14%, VNB Grows 12% & Margin Expansion",
       "link": "https://ipobulletin.com/market-analysis/hdfc-life-q2-results-net-profit-up-14-vnb-grows-12-margin-expansion/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/rainbow-childrens-medicare-shares-surge-on-vwap-crossover-analyst-targets/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-15 03:58:42 AM IST"
-    },
-    {
-      "id": 5549,
-      "title": "Paras Healthcare IPO: ₹1, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/ipo-news-analysis/paras-healthcare-ipo-%e2%82%b91-issue-size-dates-drhp-details/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-15 02:59:21 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-16 01:58:15 AM IST",
+  "last_updated_at": "2026-10-16 02:58:18 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-16 01:58:15 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-16 02:58:18 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-16T08:28:18+05:30",
+      "outcome": "published",
+      "reason": "#5656",
+      "run_id": "38842994197",
+      "run_number": "1456",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 184,
+        "posts": [
+          5656
+        ]
+      }
+    },
     {
       "at": "2026-10-16T07:28:15+05:30",
       "outcome": "published",
@@ -982,15 +1001,6 @@
         "recovery": false,
         "candidates": 113
       }
-    },
-    {
-      "at": "2026-10-13T12:56:06+05:30",
-      "outcome": "not_due",
-      "reason": "IST 12:56: on pace for hour 12 (6/6 allowed by this hour)",
-      "run_id": "38362601732",
-      "run_number": "1351",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }

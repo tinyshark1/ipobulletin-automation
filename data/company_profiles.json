@@ -1,4 +1,10 @@
 {
+ "8 stocks cross 200 dma": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-10-16",
+  "what_it_does": "financial analysts in a trading room watching multiple screens displaying stock charts and data"
+ },
  "acme india industries": {
   "confidence": "medium",
   "sector": "manufacturing",

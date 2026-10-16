@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-03T00:13:20",
-   "slug": "ipo-preview-shah-investors-home-ipo-1-in-17-retail-outlook-7-v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "c4e3c10165c5c0c1",
-   "story": "gmp",
-   "sector": "retail",
-   "scene_id": "product:real_estate",
-   "setting": "in Mumbai",
-   "shot": "low-angle shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a hand holding new house keys in front of a modern residential apartment building",
-   "hint_source": "keyword",
-   "hint_sector": "real_estate",
-   "hint_confidence": "high",
-   "logo": false
-  },
-  {
    "date": "2026-10-03T00:13:33",
    "slug": "indian-indices-market-terminal-signals-key-triggers-for-inve-v2",
    "model": "gemini-2.5-flash-image",
@@ -2775,24 +2757,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ADANI POWER & BAJAJ HOLDINGS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-16T02:58:12",
+   "slug": "8-stocks-cross-200-dma-technical-breakout-signals-market-impact",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "5e67695c1c4bcbf3",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Lucknow",
+   "shot": "medium shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "financial analysts in a trading room watching multiple screens displaying stock charts and data",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "8 STOCKS CROSS 200 DMA \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.078
+  "2026-10": 11.145
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 190
+  "2026-10": 191
  },
- "provider_seq": 194,
+ "provider_seq": 195,
  "spend": {
-  "2026-10": 0.0536
+  "2026-10": 0.0546
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 68,
-   "profile": 44
+   "vision": 69,
+   "profile": 45
   }
  }
 }
