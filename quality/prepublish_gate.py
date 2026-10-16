@@ -595,8 +595,8 @@ def review_article(title: str, content_html: str, item: Optional[Dict[str, Any]]
         read_stats = audit_readability(text)
         for r_iss in read_stats.get("issues", []):
             res.fixes.append("readability note: " + r_iss)
-    except Exception:
-        pass
+    except Exception as e:
+        res.fixes.append(f"seo gate error: {e}")
 
     pool = list(recent_titles) if recent_titles is not None else (recent_titles_from_db() + recent_titles_from_site())
     dup = near_duplicate(title, pool)
