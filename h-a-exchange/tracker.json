@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5727,
+      "title": "Small-Cap AI Stock Surges 250% in 2026: Key Triggers & Market Impact",
+      "link": "https://ipobulletin.com/market-analysis/small-cap-ai-stock-surges-key/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-16 03:59:07 PM IST"
+    },
+    {
       "id": 5720,
       "title": "Understanding IPO Anchor Investors: Allocation, Lock-in & Market Role",
       "link": "https://ipobulletin.com/ipo-guides/understanding-ipo-anchor-investors-allocation/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/expert-opinions/nilesh-shah-on-psu-divestment-hindustan-zincs-%e2%82%b962000-cr-lesson-for-idbi-bank/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-15 01:59:09 PM IST"
-    },
-    {
-      "id": 5614,
-      "title": "AI Infrastructure Debt: Why Credit Default Swaps Reveal Growing Tech Stress",
-      "link": "https://ipobulletin.com/market-analysis/ai-infrastructure-debt-why-credit-default-swaps-reveal-growing-tech-stress/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-15 12:59:31 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-16 03:01:06 PM IST",
+  "last_updated_at": "2026-10-16 03:59:07 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-16 03:01:06 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-16 03:59:07 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-16T21:29:07+05:30",
+      "outcome": "published",
+      "reason": "#5727",
+      "run_id": "38928015032",
+      "run_number": "1472",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 190,
+        "posts": [
+          5727
+        ]
+      }
+    },
     {
       "at": "2026-10-16T20:31:06+05:30",
       "outcome": "published",
@@ -1023,25 +1042,6 @@
       "run_number": "1363",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-13T17:24:23+05:30",
-      "outcome": "published",
-      "reason": "#5493",
-      "run_id": "38393201798",
-      "run_number": "1362",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 109,
-        "posts": [
-          5493
-        ]
-      }
     }
   ]
 }

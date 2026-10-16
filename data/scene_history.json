@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-03T05:31:18",
-   "slug": "madhavaa-crafts-ipo-issue-size-business-focus-growth-strategy",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "258589ab66478f80",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:neutral:3",
-   "setting": "in Jaipur",
-   "shot": "wide establishing shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-03T08:25:48",
    "slug": "itwings-infosystem-ipo-business-model-key-risks-what-investors-must-watch",
    "model": "gemini-3.1-flash-image",
@@ -2781,23 +2763,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ZETWERK \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-16T15:59:02",
+   "slug": "small-cap-ai-stock-surges-key",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c6b69b1bb6e464be",
+   "story": "stock_move",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Kolkata",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SMALL-CAP AI \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.396
+  "2026-10": 11.463
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 196
+  "2026-10": 197
  },
- "provider_seq": 200,
+ "provider_seq": 201,
  "spend": {
-  "2026-10": 0.0568
+  "2026-10": 0.0572
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 73,
+   "vision": 74,
    "profile": 46
   }
  }
