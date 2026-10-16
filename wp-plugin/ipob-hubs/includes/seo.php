@@ -72,8 +72,8 @@ function ipob_hubs_core_page_seo() {
 	$year = gmdate( 'Y' );
 	if ( is_front_page() ) {
 		return array(
-			'title'       => "IPO Bulletin: Live IPO GMP Today, Upcoming IPO Calendar {$year}, Subscription & Allotment Status",
-			'description' => "Track live IPO GMP today, upcoming Mainboard & SME IPO calendar {$year}, QIB/NII/Retail subscription status, Link Intime & KFintech allotment check, and NSE/BSE listing gains on IPO Bulletin.",
+			'title'       => 'IPO GMP Today, Upcoming IPOs & Allotment | IPO Bulletin',
+			'description' => "Track live IPO GMP today, upcoming Mainboard and SME IPO calendar {$year}, subscription status, registrar allotment check, and NSE/BSE listing gains on IPO Bulletin.",
 		);
 	}
 	if ( ! is_page() ) {
@@ -82,48 +82,48 @@ function ipob_hubs_core_page_seo() {
 	$slug = get_post_field( 'post_name', get_queried_object_id() );
 	$map  = array(
 		'ipo-calendar'         => array(
-			'title'       => "IPO Calendar {$year} India: Live, Upcoming Mainboard & SME IPO Dates, Price Band & Listing Schedule - IPO Bulletin",
-			'description' => "Live Indian IPO Calendar {$year} for Mainboard and SME IPOs on NSE and BSE. Track confirmed IPO open and close dates, price bands, lot size, allotment dates, and T+3 listing schedule.",
+			'title'       => "IPO Calendar {$year} India: Dates & Price Bands | IPO Bulletin",
+			'description' => "Live Indian IPO Calendar {$year} for Mainboard and SME IPOs. Track confirmed open and close dates, price bands, lot sizes, and T+3 listing dates on NSE and BSE.",
 		),
 		'open-ipos'            => array(
-			'title'       => "Open IPOs in India {$year}: Live Mainboard & SME IPO Subscription, Price Band, Lot Size & GMP - IPO Bulletin",
-			'description' => 'Live list of currently open Mainboard and SME IPOs in India, IPOs opening next, price bands, minimum lot size, live GMP today, and the upcoming SEBI DRHP/RHP IPO pipeline.',
+			'title'       => 'Open IPOs in India: Live Bidding & Subscription | IPO Bulletin',
+			'description' => 'Live list of open Mainboard and SME IPOs in India accepting bids today. Real-time subscription status, price bands, lot size, and live GMP updates.',
 		),
 		'upcoming-ipos'        => array(
-			'title'       => "Upcoming IPOs in India {$year}: Mainboard & SME IPO List, Issue Dates, Price Band & DRHP Filings - IPO Bulletin",
-			'description' => "Complete list of upcoming IPOs in India for {$year} across NSE and BSE. Check Mainboard and SME IPO issue dates, price bands, issue size in ₹ Crore, lot sizes, and SEBI DRHP/RHP approvals.",
+			'title'       => "Upcoming IPOs in India {$year}: Dates & Price Band | IPO Bulletin",
+			'description' => "Track upcoming Mainboard and SME IPOs in India for {$year}. Get issue dates, price bands, lot sizes, issue sizes, and SEBI DRHP/RHP draft prospectus filings.",
 		),
 		'gmp-updates'          => array(
-			'title'       => 'IPO GMP Today: Live Grey Market Premium, Implied Listing Price & Estimated Gains (Mainboard & SME) - IPO Bulletin',
-			'description' => 'Check live IPO GMP today (Grey Market Premium) for all open and upcoming Mainboard and SME IPOs in India. Compare daily GMP trends, upper price bands, and estimated listing gains.',
+			'title'       => 'IPO GMP Today: Grey Market Premium & Gains | IPO Bulletin',
+			'description' => 'Check live IPO GMP today (Grey Market Premium) for all open and upcoming Mainboard and SME IPOs in India. Real-time trends, price bands, and listing gains.',
 		),
 		'listed-ipos'          => array(
-			'title'       => "Recently Listed IPOs in India {$year}: NSE & BSE Listing Price, Issue Price & Listing Day Gains % - IPO Bulletin",
-			'description' => 'Track recently listed Mainboard and SME IPOs on NSE and BSE. Compare IPO issue price vs. listing day open price, listing gains percentage, 52-week high/low, and live stock price.',
+			'title'       => 'Recently Listed IPOs: Listing Price & Gains | IPO Bulletin',
+			'description' => 'Track recently listed Mainboard and SME IPOs on NSE and BSE. Compare issue price vs listing price, listing gains %, 52-week high/low, and live returns.',
 		),
 		'check-allotment'      => array(
-			'title'       => 'IPO Allotment Status Check Online: Link Intime (MUFG), KFintech, Bigshare, BSE & NSE by PAN - IPO Bulletin',
-			'description' => 'Check Mainboard and SME IPO allotment status online by PAN, Application Number, or DP Client ID on Link Intime (MUFG Intime), KFintech, Bigshare, Purva Sharegistry, BSE, and NSE.',
+			'title'       => 'IPO Allotment Status Check Online (PAN) | IPO Bulletin',
+			'description' => 'Check Mainboard and SME IPO allotment status online by PAN, Application Number, or DP Client ID on Link Intime, KFintech, Bigshare, BSE, and NSE.',
 		),
 		'indian-indices'       => array(
-			'title'       => 'Live Indian Stock Market Indices Today: NIFTY 50, BSE SENSEX, Nifty Bank, Midcap & India VIX - IPO Bulletin',
-			'description' => 'Track live Indian stock market indices today including NIFTY 50, BSE SENSEX, Nifty Bank, Nifty IT, Nifty Midcap 100, Smallcap, and India VIX with real-time point and % changes.',
+			'title'       => 'Live Indian Stock Market Indices Today | IPO Bulletin',
+			'description' => 'Track live Indian stock market indices today including NIFTY 50, BSE SENSEX, Nifty Bank, and India VIX with real-time point and percentage changes.',
 		),
 		'gmp-tracker'          => array(
-			'title'       => "Live IPO GMP Tracker {$year}: Grey Market Premium Today, Price Band & Implied Listing Price - IPO Bulletin",
-			'description' => 'Real-time IPO Grey Market Premium (GMP) tracker for active and upcoming Indian Mainboard and SME IPOs, showing issue price band, GMP in ₹, and implied listing gain %.',
+			'title'       => "Live IPO GMP Tracker {$year}: Grey Market Premium | IPO Bulletin",
+			'description' => 'Real-time IPO Grey Market Premium (GMP) tracker for active and upcoming Indian Mainboard and SME IPOs, showing issue price band, GMP in Rs, and listing gain %.',
 		),
 		'subscription-tracker' => array(
-			'title'       => 'IPO Subscription Status Live: QIB, NII (HNI) & Retail Bidding Multiples Today - IPO Bulletin',
-			'description' => 'Track live IPO subscription status today across Qualified Institutional Buyers (QIB), Non-Institutional Investors (sNII/bNII), and Retail categories on NSE and BSE.',
+			'title'       => 'IPO Subscription Status Live: QIB & Retail | IPO Bulletin',
+			'description' => 'Track live IPO subscription status today across Qualified Institutional Buyers (QIB), Non-Institutional Investors (NII), and Retail categories on NSE/BSE.',
 		),
 		'about-us'             => array(
-			'title'       => "About IPO Bulletin: India's Mainboard & SME IPO News, Live GMP, Allotment & Equity Research Desk - IPO Bulletin",
-			'description' => "Learn about IPO Bulletin (ipobulletin.com), India's independent platform for Mainboard & SME IPO news, SEBI DRHP/RHP analysis, live Grey Market Premium (GMP) tracking, subscription data, and NSE/BSE equity research.",
+			'title'       => 'About IPO Bulletin: Indian IPO & Market Desk | IPO Bulletin',
+			'description' => "Learn about IPO Bulletin (ipobulletin.com), India's independent platform for Mainboard & SME IPO news, SEBI DRHP/RHP analysis, live GMP, and equity research.",
 		),
 		'contact-us'           => array(
-			'title'       => 'Contact IPO Bulletin: Editorial Desk, IPO Data Corrections, Press & Grievance Redressal - IPO Bulletin',
-			'description' => 'Contact the IPO Bulletin editorial, research, compliance, and grievance redressal desks for Mainboard & SME IPO data corrections, SEBI RHP/DRHP updates, and media inquiries.',
+			'title'       => 'Contact IPO Bulletin: Editorial & Data Desk | IPO Bulletin',
+			'description' => 'Contact the IPO Bulletin editorial, research, compliance, and grievance redressal desks for Mainboard & SME IPO data corrections and SEBI filing updates.',
 		),
 	);
 	return isset( $map[ $slug ] ) ? $map[ $slug ] : null;
@@ -190,7 +190,11 @@ function ipob_hubs_archive_canonical( $filters ) {
 }
 
 function ipob_hubs_seo_plugin_active() {
-	return function_exists( 'aioseo' ) || defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' );
+	return defined( 'AIOSEO_VERSION' )
+		|| class_exists( 'AIOSEO\\Plugin\\AIOSEO' )
+		|| function_exists( 'aioseo' )
+		|| defined( 'WPSEO_VERSION' )
+		|| defined( 'RANK_MATH_VERSION' );
 }
 
 // Remove theme's built-in meta tags when an SEO plugin (AIOSEO / Yoast / Rank Math) is active

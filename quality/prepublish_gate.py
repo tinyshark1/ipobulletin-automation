@@ -580,6 +580,24 @@ def review_article(title: str, content_html: str, item: Optional[Dict[str, Any]]
         else:
             res.blocks.append(f"invalid title format: {'; '.join(t_errs)}")
 
+    # SEO element length & plain-English jargon check
+    try:
+        from quality.seo_element_gate import validate_title_seo, repair_title_seo, audit_readability
+        seo_ok, seo_issues = validate_title_seo(title)
+        if not seo_ok:
+            repaired_seo = repair_title_seo(title)
+            if repaired_seo != title:
+                res.fixes.append(f"simplified title SEO/jargon: '{title}' -> '{repaired_seo}'")
+                title = repaired_seo
+                res.title = repaired_seo
+            else:
+                res.fixes.append("title length note: " + "; ".join(seo_issues))
+        read_stats = audit_readability(text)
+        for r_iss in read_stats.get("issues", []):
+            res.fixes.append("readability note: " + r_iss)
+    except Exception:
+        pass
+
     pool = list(recent_titles) if recent_titles is not None else (recent_titles_from_db() + recent_titles_from_site())
     dup = near_duplicate(title, pool)
     if dup:

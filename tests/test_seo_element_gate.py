@@ -1,0 +1,129 @@
+"""Unit tests for the SEO Element Length & Plain-English Gate (`quality/seo_element_gate.py`)."""
+
+import pytest
+from quality.seo_element_gate import (
+    build_clean_slug,
+    validate_seo_slug,
+    validate_title_seo,
+    repair_title_seo,
+    validate_meta_description,
+    repair_meta_description,
+    validate_image_alt,
+    audit_readability,
+)
+from quality.prepublish_gate import review_article
+
+
+def test_build_clean_slug_rules():
+    # Removes stop words, currency symbols, and keeps 3-5 words
+    title = "HDFC Life Q2 Results: Net Profit Up 14%, VNB Grows 12% & Margin Expansion on BSE"
+    slug = build_clean_slug(title)
+    assert "₹" not in slug
+    assert "$" not in slug
+    assert "on" not in slug.split("-")
+    assert "and" not in slug.split("-")
+    words = slug.split("-")
+    assert 3 <= len(words) <= 6
+    assert len(slug) <= 55
+
+    # Currency test
+    title_curr = "Tata Tech IPO: Price Band ₹475–₹500 per Share & ₹3,042 Cr Issue Size"
+    slug_curr = build_clean_slug(title_curr)
+    assert "₹" not in slug_curr
+    assert len(slug_curr) <= 55
+    assert "tata-tech-ipo" in slug_curr
+
+
+def test_validate_seo_slug():
+    ok, errs = validate_seo_slug("tata-tech-ipo-price-band")
+    assert ok is True
+    assert errs == []
+
+    # Too short
+    ok_short, errs_short = validate_seo_slug("short")
+    assert ok_short is False
+    assert any("too short" in e for e in errs_short)
+
+    # Contains currency
+    ok_sym, errs_sym = validate_seo_slug("tata-ipo-price-₹500")
+    assert ok_sym is False
+    assert any("currency" in e for e in errs_sym)
+
+
+def test_validate_title_seo_and_jargon_repair():
+    jargon_title = "Swiggy IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals"
+    ok, issues = validate_title_seo(jargon_title)
+    assert ok is False
+    assert any("jargon" in i for i in issues)
+
+    repaired = repair_title_seo(jargon_title)
+    assert "Price Band, Valuation & GMP" in repaired
+    assert "Valuation Analysis, Sector Peer Benchmarks" not in repaired
+    assert len(repaired) <= 65
+
+    # Test clean title
+    clean_title = "Swiggy IPO: Price Band ₹371–₹390, Dates & GMP"
+    ok_clean, issues_clean = validate_title_seo(clean_title)
+    assert ok_clean is True
+    assert issues_clean == []
+
+
+def test_meta_description_repair_and_validation():
+    # Long meta description
+    long_desc = "Track live IPO GMP today, upcoming Mainboard and SME IPO calendar 2026, QIB/NII/Retail subscription status, Link Intime and KFintech allotment check, and NSE/BSE listing gains on IPO Bulletin with detailed financial ratios and analytics."
+    assert len(long_desc) > 165
+    repaired = repair_meta_description(long_desc)
+    assert 140 <= len(repaired) <= 162
+    assert repaired.endswith((".", "!", "?"))
+
+    # Short meta description
+    short_desc = "Swiggy IPO opens today on BSE and NSE."
+    repaired_short = repair_meta_description(short_desc)
+    assert len(repaired_short) >= 100
+    assert repaired_short.endswith((".", "!", "?"))
+
+    ok, _ = validate_meta_description(repaired)
+    assert ok is True
+
+
+def test_image_alt_text():
+    alt = "Tata Motors Commercial Vehicle Production Plant in Pune Maharashtra Assembly Line"
+    ok, errs = validate_image_alt(alt, entity="Tata Motors")
+    assert ok is True
+    assert errs == []
+
+    # Exceeds 125 chars
+    long_alt = "A" * 130
+    ok_long, errs_long = validate_image_alt(long_alt)
+    assert ok_long is False
+    assert any("exceeds 125" in e for e in errs_long)
+
+
+def test_audit_readability():
+    text = "The company reported strong quarterly revenue. Operating profits improved by 14 percent. Institutional buyers subscribed heavily."
+    stats = audit_readability(text)
+    assert "flesch_score" in stats
+    assert "avg_sentence_words" in stats
+    assert stats["avg_sentence_words"] <= 20.0
+
+
+def test_prepublish_gate_seo_integration():
+    article_html = """
+    <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, OCTOBER 16, 2026</strong> — Swiggy Limited has filed its Red Herring Prospectus (RHP) with SEBI for its upcoming Initial Public Offering (IPO).</p>
+    <table><tr><th>Milestone</th><th>Date</th></tr><tr><td>Bidding Opens</td><td>November 06, 2026</td></tr></table>
+    <table><tr><th>Metric</th><th>Value</th></tr><tr><td>Price Band</td><td>₹371 – ₹390</td></tr><tr><td>Lot Size</td><td>38 Shares</td></tr></table>
+    <p>According to SEBI filings and data sourced from NSE India, retail applicants require a minimum lot size of 38 shares.</p>
+    <p>Grey Market Premium (GMP) data is aggregated across Chittorgarh and IPOWatch trackers.</p>
+    <div class="ipo-regulatory-disclaimer"><p>SEBI Compliance & Statutory Disclaimer: Informational only.</p></div>
+    """
+    jargon_title = "Swiggy IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals"
+    gate = review_article(
+        title=jargon_title,
+        content_html=article_html,
+        category="IPO News & Analysis",
+        item={"published": "2026-10-16T08:00:00+05:30", "source": "BSE"},
+        dossier={"entity": "Swiggy Limited"}
+    )
+    # The title should be auto-repaired to plain-English
+    assert "Price Band, Valuation & GMP" in gate.title
+    assert any("simplified title SEO/jargon" in f for f in gate.fixes)

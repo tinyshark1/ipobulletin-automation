@@ -44,8 +44,12 @@ from content import publish_pace as pace
 from content import run_outcome
 
 def slugify(text: str) -> str:
-    cleaned = re.sub(r"[^\w\s-]", "", text.lower())
-    return re.sub(r"[-\s]+", "-", cleaned).strip("-")
+    try:
+        from quality.seo_element_gate import build_clean_slug
+        return build_clean_slug(text)
+    except Exception:
+        cleaned = re.sub(r"[^\w\s-]", "", text.lower())
+        return re.sub(r"[-\s]+", "-", cleaned).strip("-")
 
 def stale_reason(item) -> str:
     """'source story is N hours old (limit M)' when the item's source is too old to write up, else ''."""
@@ -708,6 +712,13 @@ def _run():
             if featured_media_id:
                 print(f"[OK] Uploaded featured media (ID: {featured_media_id})")
 
+        # Ensure excerpt conforms to 140-160 char target
+        try:
+            from quality.seo_element_gate import repair_meta_description
+            excerpt = repair_meta_description(excerpt, title=title, entity=entity_name)
+        except Exception:
+            pass
+
         # C. Publish Post
         post_result = publish_post(
             title=title,
@@ -717,6 +728,7 @@ def _run():
             excerpt=excerpt,
             featured_media_id=featured_media_id,
             status=post_status,
+            slug=slug,
         )
 
         if post_result and post_status == "draft":
