@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5813,
+      "title": "Sathya Agencies: Karnataka Expansion Fuels IPO Ambitions & Festive Sales",
+      "link": "https://ipobulletin.com/market-analysis/sathya-agencies-karnataka-expansion-fuels/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-17 11:59:05 AM IST"
+    },
+    {
       "id": 5450,
       "title": "[LIVING UPDATE] HD Fire Protect IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBTZlFDamVWNmtsMlAwdnFWdzY4TWNjT2VjLVVXOXNNTTdSLWh5WDVkWHBaY0NoV01uZzdPMms0ZUtybnpNYXRjQkkwWEtyODJIUi1yTVl6aWdBRXhvYWx5TTFKdnJnQ3REaG1BaV84dy0wdzA3dnZFZVpB?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOcF92UUxmM1B5VDJoYnlEMlJqR0JvS0JIUHVkMEttUVFhZ3FKVTdtZ0djS2ZaQTc2SXo5eDZEdlhwckh3WWprc3NzaC02cGdBaUJqYkFGMy16eTFXSVYtX19PeFFYaHdMLU1sa3pXaHh5SXoxZ3FFT1JydklERUt5YkI0Qzc0cXJFZGF1Vzd1MzliN2luam1aTTFBallMbXgxYXpuakMzdUtBVFhTTEVoYmJ3MW81WURuNWpjWEgwWHFKMmJxMVdEWDBkMm1xbGxCbnhjVlZ3NGLSAdgBQVVfeXFMTnBfdlFMZjNQeVQyaGJ5RDJSakdCb0tCSFB1ZDBLbVFRYWdxSlU3bWdHY0tmWkE3Nkl6OXg2RHZYcHJId1lqa3Nzc2gtNnBnQWlCamJBRjMtenkxV0lWLV9fT3hRWGh3TC1NbGt6V2h4eUl6MWdxRU9ScnZJREVLeWJCNEM3NHFyRWRhdVc3dTM5YjdpbmptWk0xQWpZTG14MWF6bmpDM3VLQVRYU0xFaGJidzFvNVlEbjVqY1hIMFhxSjJicTFXRFgwZDJtcWxsQm54Y1ZWdzRi?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-10-16 01:31:40 PM IST"
-    },
-    {
-      "id": 5702,
-      "title": "Zetwerk IPO Subscription: 25% Booked on Day 2, ₹143–₹151 Price Band & GMP",
-      "link": "https://ipobulletin.com/ipo-news-analysis/zetwerk-ipo-subscription-booked-day/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-16 12:58:37 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-17 10:59:13 AM IST",
+  "last_updated_at": "2026-10-17 11:59:05 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 10:59:13 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 11:59:05 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-17T17:29:05+05:30",
+      "outcome": "published",
+      "reason": "#5813",
+      "run_id": "39030590613",
+      "run_number": "1486",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 178,
+        "posts": [
+          5813
+        ]
+      }
+    },
     {
       "at": "2026-10-17T16:38:47+05:30",
       "outcome": "no_candidate",
@@ -1090,15 +1109,6 @@
         "recovery": false,
         "candidates": 117
       }
-    },
-    {
-      "at": "2026-10-13T21:53:32+05:30",
-      "outcome": "not_due",
-      "reason": "IST 21:53: last post 25 min ago (min gap 25 min)",
-      "run_id": "38430094903",
-      "run_number": "1375",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }

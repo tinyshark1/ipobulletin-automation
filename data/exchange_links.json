@@ -543,6 +543,14 @@
   "name": "Papadmalji Agro Foods Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PAPADMALJI&series=SME&type=Past"
  },
+ "parashealthcare": {
+  "dates": [
+   "2026-10-21",
+   "2026-10-23"
+  ],
+  "name": "Paras Healthcare Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PARASHLTH&series=EQ&type=Upcoming"
+ },
  "poojalogistics": {
   "dates": [
    "2026-09-23",
