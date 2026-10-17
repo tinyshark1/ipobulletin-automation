@@ -69,7 +69,7 @@ def test_fourteen_slots_spread_over_the_day_never_by_noon(tmp_path, monkeypatch)
     times = []
     for h in range(24):
         now = at(h)
-        if pace.slot(now, db)[0] == "regular":
+        if pace.slot(now, db)[0] in ("regular", "update"):
             con = sqlite3.connect(str(db))
             con.execute("INSERT INTO published_articles (published_at) VALUES (?)", (utc(now),))
             con.commit()
@@ -105,7 +105,7 @@ def test_default_daily_cap_fourteen_enforces_fourteen_regular_slots(tmp_path, mo
     times = []
     for h in range(24):
         now = at(h)
-        if pace.slot(now, db)[0] == "regular":
+        if pace.slot(now, db)[0] in ("regular", "update"):
             con = sqlite3.connect(str(db))
             con.execute("INSERT INTO published_articles (published_at) VALUES (?)", (utc(now),))
             con.commit()
@@ -113,6 +113,146 @@ def test_default_daily_cap_fourteen_enforces_fourteen_regular_slots(tmp_path, mo
             times.append(h)
     assert len(times) == 14 and times[0] == 7 and times[-1] == 20
     assert pace.slot(at(20, 31), db)[0] == ""
+
+
+def test_simulated_day_produces_at_most_eight_new_posts(tmp_path, monkeypatch):
+    """Simulated day 07:07->20:07 produces <= 8 new posts and 6 update slots (14 slots total)."""
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    monkeypatch.delenv("FORCE_PUBLISH", raising=False)
+    monkeypatch.setenv("DAILY_POST_CAP", "14")
+    monkeypatch.setenv("MAX_NEW_POSTS", "8")
+    log_file = tmp_path / "publish_log.jsonl"
+    monkeypatch.setattr(pace, "PUBLISH_LOG", log_file)
+    db = db_with(tmp_path, [])
+
+    new_slots = []
+    update_slots = []
+    for h in range(24):
+        now = at(h)
+        mode, why = pace.slot(now, db, log=log_file)
+        if mode == "regular":
+            new_slots.append(h)
+            pace.log_published(f"New Post {h}", h, "regular", log=log_file, now=now)
+            con = sqlite3.connect(str(db))
+            con.execute("INSERT INTO published_articles (published_at) VALUES (?)", (utc(now),))
+            con.commit()
+            con.close()
+        elif mode == "update":
+            update_slots.append(h)
+            pace.log_published(f"Living Update {h}", h, "living-update", log=log_file, now=now)
+            con = sqlite3.connect(str(db))
+            con.execute("INSERT INTO published_articles (published_at) VALUES (?)", (utc(now),))
+            con.commit()
+            con.close()
+
+    assert len(new_slots) == 8
+    assert len(update_slots) == 6
+    assert len(new_slots) + len(update_slots) == 14
+    assert new_slots == [7, 8, 9, 12, 13, 17, 18, 19]
+    assert update_slots == [10, 11, 14, 15, 16, 20]
+
+
+def test_update_slots_never_create_a_new_post(tmp_path, monkeypatch):
+    """Update slots (hours 10, 11, 14, 15, 16, 20) return mode 'update', never 'regular'."""
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    monkeypatch.delenv("FORCE_PUBLISH", raising=False)
+    log_file = tmp_path / "publish_log.jsonl"
+    monkeypatch.setattr(pace, "PUBLISH_LOG", log_file)
+    db = db_with(tmp_path, [])
+
+    update_hours = [10, 11, 14, 15, 16, 20]
+    for h in update_hours:
+        mode, why = pace.slot(at(h), db, log=log_file)
+        assert mode == "update", f"Hour {h} returned mode {mode} instead of 'update'"
+        assert "update slot" in why
+
+
+def test_twenty_one_run_does_nothing(tmp_path, monkeypatch):
+    """The 21:00 IST run does nothing (0 posts, outside window)."""
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    monkeypatch.delenv("FORCE_PUBLISH", raising=False)
+    db = db_with(tmp_path, [])
+    n, why = pace.posts_for_run(at(21, 0), db)
+    assert n == 0
+    assert "outside the publishing window" in why
+    n_cutoff, why_cutoff = pace.posts_for_run(at(20, 31), db)
+    assert n_cutoff == 0
+    assert "outside the publishing window" in why_cutoff
+
+
+def test_catchup_mode_cannot_exceed_eight_new(tmp_path, monkeypatch):
+    """Catch-up mode can never exceed 8 new articles even if enabled."""
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    monkeypatch.delenv("FORCE_PUBLISH", raising=False)
+    monkeypatch.setenv("CATCHUP_POSTS", "on")
+    monkeypatch.setenv("MAX_NEW_POSTS", "8")
+    monkeypatch.setenv("DAILY_POST_CAP", "14")
+    log_file = tmp_path / "publish_log.jsonl"
+    monkeypatch.setattr(pace, "PUBLISH_LOG", log_file)
+    db = db_with(tmp_path, [])
+
+    # Pre-populate 7 new posts
+    for i in range(7):
+        pace.log_published(f"Post {i}", i, "regular", log=log_file, now=at(7 + i))
+
+    # At hour 17 (a new slot), with 7 new already, remaining new = 1 (< 2).
+    # Catch-up mode must NOT allow 2!
+    n, why = pace.posts_for_run(at(17), db, log=log_file)
+    assert n <= 1, f"Catch-up returned {n} when only 1 new post was remaining under cap"
+
+    # In an update slot (hour 10), with 2 posts so far (hour 7 & 8), catch-up mode must NEVER return 2
+    log_up = tmp_path / "log_up.jsonl"
+    pace.log_published("Post 7", 7, "regular", log=log_up, now=at(7))
+    pace.log_published("Post 8", 8, "regular", log=log_up, now=at(8))
+    n_up, why_up = pace.posts_for_run(at(10), db, log=log_up)
+    assert n_up == 1, f"Update slot returned {n_up} instead of 1"
+    assert "update" in why_up
+
+
+def test_living_article_active_ipo_update(tmp_path, monkeypatch):
+    """Verify finding active IPO and updating canonical living post."""
+    from publisher import living_article as la
+    monkeypatch.setattr(la, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(la, "DB_FILE", tmp_path / "published.db")
+
+    con = sqlite3.connect(str(tmp_path / "published.db"))
+    con.execute("CREATE TABLE published_articles (id INTEGER PRIMARY KEY, wp_post_id INTEGER, title TEXT, source_url TEXT, published_at TIMESTAMP, category TEXT, entity TEXT, status TEXT DEFAULT 'publish')")
+    con.execute("INSERT INTO published_articles (wp_post_id, title, source_url, published_at, category, entity) VALUES (?, ?, ?, ?, ?, ?)",
+                (4242, "Apex Solar SME IPO: GMP, Subscription & Review", "https://ipobulletin.com/apex-solar-sme-ipo/",
+                 utc(at(8)), "SME IPO", "Apex Solar"))
+    con.commit()
+    con.close()
+
+    mock_calendar = [{
+        "companyName": "Apex Solar Limited",
+        "issueStartDate": "2026-10-01",
+        "issueEndDate": "2026-10-03",
+        "listingDate": "2026-10-02",
+        "priceBand": "115-120",
+        "issueSize": "45"
+    }]
+
+    target = la.find_active_ipo_due_for_update(at(10), calendar_data=mock_calendar)
+    assert target is not None
+    assert target["entity"] == "Apex Solar Limited"
+    assert target["canonical"]["id"] == 4242
+    assert target["milestone"] == "listing-day"
+
+    updates_done = []
+    def mock_getter(wp_id):
+        return "<p>Apex Solar is an emerging solar cell manufacturer in Gujarat with solid financials.</p>"
+    def mock_updater(post_id, updated_content, **kw):
+        updates_done.append((post_id, updated_content))
+        return True
+
+    res = la.refresh_active_ipo_living_article(at(10), calendar_data=mock_calendar, content_getter=mock_getter, post_updater=mock_updater)
+    assert res is not None
+    assert res["id"] == 4242
+    assert len(updates_done) == 1
+    assert "Live IPO Lifecycle Update" in updates_done[0][1]
+    assert "Listing debut today" in updates_done[0][1]
+
+
 
 
 def test_cap_is_per_ist_calendar_day_not_utc(tmp_path):

@@ -369,3 +369,191 @@ def get_post_content(post_id: int) -> Optional[str]:
     except Exception as e:
         print(f"[LIVING-ARTICLE] Could not fetch post #{post_id} content: {e}")
         return None
+
+
+def _was_recently_updated(post_id: int, now_ist: _dt.datetime, min_hours: float = 2.0) -> bool:
+    """Checks data/living_update_log.jsonl to avoid updating the same post within min_hours."""
+    log_path = DATA_DIR / "living_update_log.jsonl"
+    if not log_path.exists():
+        return False
+    try:
+        for line in reversed(log_path.read_text(encoding="utf-8").splitlines()):
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if row.get("post_id") == post_id and not row.get("skipped"):
+                at_str = row.get("at", "")
+                if at_str:
+                    t = _dt.datetime.fromisoformat(at_str[:19]).replace(tzinfo=IST)
+                    if (now_ist - t).total_seconds() < min_hours * 3600:
+                        return True
+    except Exception:
+        pass
+    return False
+
+
+def build_lifecycle_update_html(
+    entity: str,
+    milestone: str,
+    reason: str,
+    issue: Optional[Dict[str, Any]] = None,
+    now_ist: Optional[_dt.datetime] = None
+) -> str:
+    """Constructs a clean HTML section highlighting the live milestone update for the canonical post."""
+    now_ist = (now_ist or _dt.datetime.now(IST)).astimezone(IST)
+    now_str = now_ist.strftime("%d %b %Y, %H:%M")
+    milestone_title = milestone.replace("-", " ").title()
+    extra_parts = []
+    if issue:
+        if issue.get("priceBand") or issue.get("price"):
+            extra_parts.append(f"Price Band: ₹{issue.get('priceBand') or issue.get('price')}")
+        if issue.get("issueSize"):
+            extra_parts.append(f"Issue Size: ₹{issue.get('issueSize')} Cr")
+        if issue.get("gmp"):
+            extra_parts.append(f"Unofficial GMP: ₹{issue.get('gmp')}")
+
+    extra_str = f"<p><em>{' | '.join(extra_parts)}</em></p>" if extra_parts else ""
+
+    return (
+        f'<div class="ipob-lifecycle-update" style="border-left: 4px solid #0284c7; padding: 14px 18px; margin: 20px 0; background: rgba(2, 132, 199, 0.05); border-radius: 4px;">\n'
+        f'<h3>Live IPO Lifecycle Update ({milestone_title}) – {now_str} IST</h3>\n'
+        f'<p><strong>Current Milestone:</strong> {reason}.</p>\n'
+        f'{extra_str}\n'
+        f'<p><em>This canonical coverage updates in-place throughout the issue lifecycle as exchange milestones occur.</em></p>\n'
+        f'</div>\n'
+    )
+
+
+def find_active_ipo_due_for_update(
+    now_dt: Optional[_dt.datetime] = None,
+    calendar_data: Optional[List[Dict[str, Any]]] = None
+) -> Optional[Dict[str, Any]]:
+    """
+    Finds an active IPO from the exchange feed or calendar with a milestone today
+    (opening, closing, allotment, listing, or actively open for bidding) that has an existing
+    canonical living post in WordPress. Returns the target metadata or None.
+    """
+    from research import live_tracker_data as LT
+    now_ist = (now_dt or _dt.datetime.now(IST)).astimezone(IST)
+    today = now_ist.date()
+
+    issues = calendar_data
+    if issues is None:
+        try:
+            from research.ipo_calendar_updater import get_exchange_data
+            issues = get_exchange_data()
+        except Exception:
+            issues = []
+    if not issues:
+        try:
+            ipos, _, _ = LT.exchange_feed(LT.http_get_json)
+            issues = ipos
+        except Exception:
+            issues = []
+
+    if not issues:
+        return None
+
+    for item in issues:
+        open_d = LT.parse_date(item.get("issueStartDate") or item.get("startDate") or item.get("open_date"))
+        close_d = LT.parse_date(item.get("issueEndDate") or item.get("endDate") or item.get("close_date"))
+        list_d = LT.parse_date(item.get("listingDate") or item.get("listing_date"))
+        allot_d = LT.parse_date(item.get("allotmentDate") or item.get("allotment_date") or item.get("regDate"))
+        name = item.get("companyName") or item.get("name") or item.get("company") or ""
+        if not name or len(name.strip()) < 3:
+            continue
+
+        milestone = None
+        desc = ""
+        if list_d and list_d == today:
+            milestone = "listing-day"
+            desc = f"Listing debut today ({list_d.strftime('%d %b %Y')})"
+        elif allot_d and allot_d == today:
+            milestone = "allotment-day"
+            desc = f"Allotment status finalized today ({allot_d.strftime('%d %b %Y')})"
+        elif close_d and close_d == today:
+            milestone = "closing-day"
+            desc = f"Issue closes today ({close_d.strftime('%d %b %Y')}) - final subscription numbers"
+        elif open_d and open_d == today:
+            milestone = "opening-day"
+            desc = f"Issue opens for bidding today ({open_d.strftime('%d %b %Y')})"
+        elif open_d and close_d and open_d <= today <= close_d:
+            milestone = "subscription-update"
+            desc = f"Active issue open for subscription ({open_d.strftime('%d %b')} – {close_d.strftime('%d %b %Y')})"
+        elif close_d and close_d < today and (not list_d or today <= list_d):
+            milestone = "awaiting-listing"
+            desc = "Issue closed, awaiting allotment and listing"
+
+        if not milestone:
+            continue
+
+        canonical = find_canonical_ipo_post(name, max_days=35)
+        if not canonical or not canonical.get("id"):
+            continue
+
+        wp_id = canonical["id"]
+        if _was_recently_updated(wp_id, now_ist, min_hours=2.0):
+            continue
+
+        return {
+            "entity": name,
+            "canonical": canonical,
+            "milestone": milestone,
+            "reason": desc,
+            "issue": item,
+        }
+
+    return None
+
+
+def refresh_active_ipo_living_article(
+    now_dt: Optional[_dt.datetime] = None,
+    calendar_data: Optional[List[Dict[str, Any]]] = None,
+    content_getter: Optional[Any] = None,
+    post_updater: Optional[Any] = None
+) -> Optional[Dict[str, Any]]:
+    """
+    Performs a living-article update on an active IPO milestone.
+    Used during 'update' slots or when swapping an empty 'new' slot.
+    Returns update summary dict on success, or None if no update was due or executed.
+    """
+    target = find_active_ipo_due_for_update(now_dt, calendar_data)
+    if not target:
+        return None
+
+    wp_id = target["canonical"]["id"]
+    getter = content_getter or get_post_content
+    existing_content = getter(wp_id)
+    if not existing_content:
+        print(f"[LIVING-ARTICLE] Could not retrieve existing content for post #{wp_id}. Skipping.")
+        return None
+
+    now_ist = (now_dt or _dt.datetime.now(IST)).astimezone(IST)
+    update_block = build_lifecycle_update_html(
+        target["entity"], target["milestone"], target["reason"], target.get("issue"), now_ist
+    )
+    merged_content = build_living_article_update(existing_content, update_block)
+
+    updater = post_updater or update_living_post
+    ok = updater(
+        post_id=wp_id,
+        updated_content=merged_content,
+        facts_changed=True,
+        existing_content=existing_content,
+        what_changed=target["reason"],
+        old_facts="Prior lifecycle milestone",
+        new_facts=target["reason"],
+    )
+
+    if ok:
+        return {
+            "id": wp_id,
+            "title": target["canonical"]["title"],
+            "url": target["canonical"].get("url", ""),
+            "entity": target["entity"],
+            "milestone": target["milestone"],
+            "reason": target["reason"],
+        }
+    return None
+
