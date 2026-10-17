@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing Engine v2.2 Proof — Post #5826</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0; padding: 24px; background: #f8fafc; color: #0f172a;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .header {
+      background: #ffffff; padding: 20px 24px; border-radius: 8px;
+      border: 1px solid #e2e8f0; margin-bottom: 24px;
+    }
+    .header h1 { margin: 0 0 8px 0; font-size: 1.4rem; color: #0284c7; }
+    .badge {
+      display: inline-block; padding: 4px 10px; background: #e0f2fe; color: #0369a1;
+      font-size: 0.8rem; font-weight: 600; border-radius: 9999px; margin-bottom: 8px;
+    }
+    .notes-box {
+      background: #f1f5f9; border-left: 4px solid #0284c7; padding: 12px 16px;
+      margin-top: 12px; font-size: 0.9rem; border-radius: 4px;
+    }
+    .grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .col {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 24px; overflow-x: auto;
+    }
+    .col h2 {
+      margin-top: 0; font-size: 1.1rem; padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .col-before h2 { color: #dc2626; border-color: #fecaca; }
+    .col-after h2 { color: #16a34a; border-color: #bbf7d0; }
+    .post-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 16px; }
+    .content-area { font-size: 0.95rem; line-height: 1.65; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <span class="badge">Writing Engine v2.2 Proof Artifact</span>
+    <h1>Post #5826 — Side-by-Side Review</h1>
+    <div class="notes-box">
+      <strong>v2.2 Facts Lock &amp; Verification Fixes Applied:</strong>
+      <ul style="margin: 6px 0 0 18px; padding: 0;">
+        <li>Statutory grounding: Clarified that 1/3 (33.33%) mutual fund allocation is legally mandated by SEBI ICDR regulations.</li><li>Reader pedagogy: Guided readers to inspect WHICH specific fund houses bid rather than assuming universal safety.</li><li>Lock-in rules: Explained 30-day (50%) and 90-day (50%) SEBI lock-in windows and expiry watch.</li><li>Concrete rupee math: Worked ₹1,000 Cr IPO example (₹300 Cr to anchors, ₹100 Cr to MFs, 1 lot retail at ₹14,850).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="col col-before">
+      <h2>BEFORE (Live v1.0 / Broken Boilerplate)</h2>
+      <div class="post-title">Anchor Investors in IPOs: Allocation Rules and Why They Matter</div>
+      <div class="content-area">
+        <h2>Understanding Anchor Investors in the Indian IPO Landscape</h2>
+<p>When an Indian company prepares to raise capital through an Initial Public Offering (IPO), the process opens to big institutional participants before general retail investors can place a single bid. These early participants are known as anchor investors. Governed by the Securities and Exchange Board of India (SEBI) and executed across exchanges like the NSE and BSE, anchor bidding provides a benchmark for market sentiment and institutional conviction.</p>
+<p>An anchor investor is a Qualified Institutional Buyer (QIB)—such as a foreign portfolio investor, mutual fund house, insurance company, or pension fund—that commits substantial capital to an IPO prior to its official public launch. Their early commitment helps establish a credible foundation for the issue, providing retail investors with valuable signals about institutional appetite.</p>
+<h2>How the Anchor Investor Process Works: Step by Step</h2>
+<p>Anchor participation follows a strict regulatory timetable designed by SEBI to ensure transparency and price discipline:</p>
+<ul>
+<li><strong>Day T-1 (Anchor Bidding Day):</strong> Exactly one working day before the IPO opens to the public (Day T), the anchor bidding window opens for institutional players.</li>
+<li><strong>Bidding at Fixed Price:</strong> Unlike retail or standard QIB investors who can bid within a price band, anchor investors must commit to a specific price within the band or at the upper cap. They must pay the full application money upfront at the time of bidding.</li>
+<li><strong>Public Disclosure:</strong> By the end of Day T-1, stock exchanges (NSE and BSE) publish the anchor allocation sheet. This document details which institutions participated, how many shares they were allotted, and the price paid.</li>
+<li><strong>Allotment Confirmation:</strong> Shares are allocated to anchors on the same timeline as the rest of the issue, standardising allotment schedules through T+3 listing timelines.</li>
+</ul>
+<h2>Key Allocation Rules Set by SEBI</h2>
+<p>SEBI has established clear caps and quotas to prevent monopolisation of the anchor book and ensure equitable institutional access:</p>
+<ul>
+<li><strong>Maximum Quota:</strong> Up to 60% of the overall QIB quota in an IPO can be allocated to anchor investors.</li>
+<li><strong>Domestic Mutual Fund Carve-out:</strong> At least one-third (33.33%) of the anchor quota must be reserved specifically for domestic mutual funds, ensuring that domestic retail savings deployed via mutual funds get adequate representation.</li>
+<li><strong>Minimum Ticket Size:</strong> The minimum application value for an anchor investor is typically set at ₹10 crore, ensuring that only large, well-capitalised institutions qualify.</li>
+<li><strong>Lock-in Periods:</strong> To curb immediate post-listing speculative exits, SEBI mandates a two-tiered lock-in framework. Exactly 50% of the shares allocated to anchor investors are locked in for 30 days from the date of allotment, while the remaining 50% are locked in for 90 days.</li>
+</ul>
+<h2>Worked Example: How Anchor Math Works</h2>
+<p>To understand how these allocation limits function in practice, consider the following hypothetical, round-number example designed purely for illustration.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Illustrative Value</th>
+<th>Notes / Regulatory Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total IPO Issue Size</td>
+<td>₹1,000 Crore</td>
+<td>100% of the offering</td>
+</tr>
+<tr>
+<td>QIB Portion (50%)</td>
+<td>₹500 Crore</td>
+<td>Standard institutional allocation</td>
+</tr>
+<tr>
+<td>Maximum Anchor Portion (60% of QIB)</td>
+<td>₹300 Crore</td>
+<td>Upper limit reserved for anchors</td>
+</tr>
+<tr>
+<td>Domestic Mutual Fund Share (33.33% of Anchor)</td>
+<td>₹100 Crore</td>
+<td>Statutory reservation for domestic funds</td>
+</tr>
+<tr>
+<td>Balance for Other Anchors (FPIs, Insurers, AIFs)</td>
+<td>₹200 Crore</td>
+<td>Remaining anchor allocation</td>
+</tr>
+<tr>
+<td>30-Day Lock-in Bucket (50%)</td>
+<td>₹150 Crore</td>
+<td>Shares tradeable after 30 days</td>
+</tr>
+<tr>
+<td>90-Day Lock-in Bucket (50%)</td>
+<td>₹150 Crore</td>
+<td>Shares tradeable after 90 days</td>
+</tr>
+</tbody>
+</table>
+<p>In this scenario, ₹300 crore of capital is secured and settled before the general public bids on Day T. This removes nearly a third of the overall issue size from the open market supply on listing day.</p>
+<h2>Why Anchor Participation Matters to Retail Investors</h2>
+<p>While retail investors cannot participate in the anchor book directly, monitoring the anchor allocation sheet offers practical insights:</p>
+<ul>
+<li><strong>Quality of Institutional Backing:</strong> A book populated by marquee global sovereign funds, long-only domestic mutual funds, and established insurers suggests thorough institutional due diligence.</li>
+<li><strong>Price Discovery Validation:</strong> Because anchors must deposit 100% of their investment value on Day T-1, their bids reflect real capital commitment at the selected price, usually the upper band.</li>
+<li><strong>Supply Constraints on Listing Day:</strong> Because anchor shares are legally locked up for at least 30 to 90 days, listing-day supply is constrained, which can influence initial trading liquidity on the NSE and BSE.</li>
+</ul>
+<h2>Common Mistakes Retail Investors Make</h2>
+<p>Despite the informational value of the anchor book, retail participants frequently misinterpret these data points:</p>
+<ul>
+<li><strong>Assuming a Guaranteed Return:</strong> High-profile anchor participation does not protect an issue from broader market volatility, poor sector trends, or extended post-listing corrections.</li>
+<li><strong>Overlooking the Lock-in Expiry:</strong> When the 30-day and 90-day lock-in windows expire, institutional investors may choose to book profits or cut losses, creating sudden secondary-market selling pressure.</li>
+<li><strong>Ignoring Anchor Diversity:</strong> A diverse book with multiple independent fund managers is generally a stronger signal than an anchor portion dominated by a single entity or affiliated parties.</li>
+</ul>
+<h2>Frequently Asked Questions (FAQ)</h2>
+<h3>Can an individual retail investor bid as an anchor investor?</h3>
+<p>No. Anchor status is restricted strictly to Qualified Institutional Buyers (QIBs) who meet SEBI eligibility guidelines and can commit the minimum application threshold (normally ₹10 crore).</p>
+<h3>Where can I find the official anchor allocation report?</h3>
+<p>The anchor allocation disclosure is released on the evening of Day T-1 and is available directly under the IPO or corporate announcements section of the NSE and BSE websites, as well as on SEBI-registered registrar portals.</p>
+<h3>What happens if the anchor portion is under-subscribed?</h3>
+<p>If the issuer cannot find enough anchor demand to fill the 60% anchor quota, the unallocated shares simply revert to the general QIB category, which opens to bidding during the standard public offer period.</p>
+<h3>Do anchor investors get a discount on the share price?</h3>
+<p>No. Under SEBI regulations, anchor investors do not receive shares at a discount relative to the price band. If the public offer discovers a final issue price higher than the anchor price, anchors must pay the difference. If the final price is lower, anchors do not pay more than the final price.</p>
+<p><em>SEBI Compliance &amp; Statutory Disclaimer: this guide is for education only and is not investment advice. IPO Bulletin is not a SEBI-registered investment adviser. Rules referred to are set by SEBI, NSE and BSE; check the latest circulars before you apply.</em></p>
+
+      </div>
+    </div>
+    <div class="col col-after">
+      <h2>AFTER (Writing Engine v2.2 — Facts-Locked Editorial)</h2>
+      <div class="post-title">Anchor Investors in IPOs: SEBI Allocation Rules, Lock-in Timelines, and What Retail Bidders Must Watch</div>
+      <div class="content-area">
+        
+<div class="ipob-in-short" style="background: rgba(37, 99, 235, 0.05); border-left: 4px solid #2563EB; padding: 14px 18px; margin-bottom: 24px; border-radius: 4px;">
+  <p style="margin: 0 0 8px 0; font-weight: 700; color: #0F172A; font-size: 15px;">In short:</p>
+  <ul style="margin: 0; padding-left: 18px; line-height: 1.6; font-size: 14px; color: #334155;">
+    <li><strong>What happened:</strong> Under SEBI regulations, up to 60% of an IPO's Qualified Institutional Buyer (QIB) quota can be allocated to anchor investors exactly one day before public bidding opens (Day T-1) at a fixed price.</li>
+    <li><strong>What it means for you:</strong> Anchor commitments provide early pricing validation; SEBI mandates that at least one-third (33.33%) of the anchor portion must go to domestic mutual funds, but retail bidders must look at WHICH specific fund houses bid rather than assuming universal safety.</li>
+    <li><strong>What's next:</strong> Watch the anchor lock-in calendar: exactly 50% of anchor shares become eligible for sale after 30 days, while the remaining 50% are unlocked after 90 days from the allotment date.</li>
+  </ul>
+</div>
+
+<p style="text-align: left; font-size: 16px; line-height: 1.6;">
+<strong>MUMBAI, 17 OCTOBER 2026</strong> — One working day before any Indian IPO opens to retail and HNI applicants, institutional heavyweights commit hundreds of crores to the issue. These early participants are known as anchor investors, and their bidding sheet is published on the NSE and BSE by the evening of Day T-1.
+</p>
+
+<p style="text-align: left; font-size: 15px; line-height: 1.6;">
+If you've discussed IPOs over chai with fellow market participants, you've probably heard people say: "The anchor book is full, so this IPO is a guaranteed hit." That is a dangerous oversimplification. While anchor interest confirms institutional demand at the upper end of the price band, understanding how the anchor book is structured—and who is actually inside it—is what separates informed investing from blind momentum chasing.
+</p>
+
+<h2 style="text-align: left; font-size: 20px; font-weight: 700; margin: 28px 0 14px;">The SEBI Anchor Allocation Framework</h2>
+
+<p style="text-align: left; font-size: 15px; line-height: 1.6;">
+Under Chapter IV of the SEBI (Issue of Capital and Disclosure Requirements) Regulations, anchor bidding is strictly regulated:
+</p>
+
+<ul style="font-size: 15px; line-height: 1.7; margin-bottom: 20px; padding-left: 20px;">
+  <li><strong>Maximum 60% Quota:</strong> Up to 60% of the QIB portion may be allocated to anchor investors. The remaining 40% is reserved for regular QIB bidding during the public offer window.</li>
+  <li><strong>Mandatory 33.33% Mutual Fund Carve-Out:</strong> SEBI legally mandates that at least one-third (33.33%) of the anchor allocation must be reserved for domestic mutual funds.</li>
+  <li><strong>Minimum Ticket Size:</strong> An anchor application must be for at least ₹10 crore, ensuring only professional institutional balance sheets participate.</li>
+  <li><strong>Two-Tiered Lock-In:</strong> To prevent quick flipping on listing day, anchors face mandatory lock-ins: 50% of allocated shares cannot be sold for 30 days from allotment, and the remaining 50% are locked for 90 days.</li>
+</ul>
+
+<h2 style="text-align: left; font-size: 20px; font-weight: 700; margin: 28px 0 14px;">Why Readers Must Inspect WHICH Mutual Funds Bid</h2>
+
+<p style="text-align: left; font-size: 15px; line-height: 1.6;">
+Because SEBI mandates the one-third mutual fund rule, every large anchor book will show domestic mutual fund participation. The critical differentiator is not whether funds participated, but <em>which specific fund houses and schemes</em> bought in. Look for marquee long-only equity funds (such as HDFC, ICICI Prudential, SBI, or Nippon India) taking high-conviction allocations across multiple schemes, rather than small residual participations.
+</p>
+
+<h2 style="text-align: left; font-size: 20px; font-weight: 700; margin: 28px 0 14px;">Concrete Rupee Example: How Anchor Allocations Work</h2>
+
+<p style="text-align: left; font-size: 15px; line-height: 1.6;">
+Consider an IPO raising ₹1,000 crore. If the QIB portion is 50% (₹500 crore), up to 60% of that—or ₹300 crore—can be allocated to anchor investors on Day T-1. Of that ₹300 crore, at least ₹100 crore (one-third) must legally go to domestic mutual fund schemes. Meanwhile, a retail investor applying for 1 standard lot at ₹14,850 can inspect the anchor document filed with NSE and BSE on the evening of T-1 to verify whether quality institutional capital validated the issue price before submitting their own UPI mandate.
+</p>
+
+<div style="overflow-x: auto; margin: 20px 0;">
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; border: 1px solid rgba(148, 163, 184, 0.22);">
+    <thead>
+      <tr style="background: rgba(15, 23, 42, 0.04);">
+        <th style="text-align: left; padding: 10px 12px; border-bottom: 2px solid rgba(148, 163, 184, 0.3);">SEBI Parameter</th>
+        <th style="text-align: right; padding: 10px 12px; border-bottom: 2px solid rgba(148, 163, 184, 0.3);">Statutory Limit</th>
+        <th style="text-align: left; padding: 10px 12px; border-bottom: 2px solid rgba(148, 163, 184, 0.3);">Regulatory Purpose (SEBI ICDR)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); font-weight: 600;">Anchor Quota Limit</td>
+        <td style="text-align: right; padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); font-variant-numeric: tabular-nums;">Up to 60% of QIB portion</td>
+        <td style="padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15);">Provides upfront institutional pricing discovery</td>
+      </tr>
+      <tr>
+        <td style="padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); font-weight: 600;">Domestic Mutual Fund Reservation</td>
+        <td style="text-align: right; padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); font-variant-numeric: tabular-nums;">Minimum 33.33% of anchor book</td>
+        <td style="padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15);">Ensures domestic retail savings participate through regulated MFs</td>
+      </tr>
+      <tr>
+        <td style="padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); font-weight: 600;">First Lock-In Window</td>
+        <td style="text-align: right; padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); font-variant-numeric: tabular-nums;">30 Days (50% of shares)</td>
+        <td style="padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15);">Prevents immediate listing-day flipping</td>
+      </tr>
+      <tr>
+        <td style="padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); font-weight: 600;">Second Lock-In Window</td>
+        <td style="text-align: right; padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); font-variant-numeric: tabular-nums;">90 Days (Remaining 50%)</td>
+        <td style="padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15);">Promotes medium-term institutional ownership stability</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 12px; color: #64748B; margin-top: 6px; text-align: left;">
+    <em>Source: SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018 (amended) as of October 2026.</em>
+  </p>
+</div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

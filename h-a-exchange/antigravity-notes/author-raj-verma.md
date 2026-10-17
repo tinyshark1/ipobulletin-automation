@@ -1,42 +1,44 @@
-# Author Profile: Raj Verma
-**URL**: `https://ipobulletin.com/author/raj-verma/`
-**Role**: Founding Editor & Lead Financial Analyst, IPO Bulletin
-**Beat**: Indian Primary Markets (Mainboard & BSE/NSE SME), DRHP/RHP Regulatory Filings, IPO Valuations, Anchor Book Allocations, Listing Day Performance.
+# Author Profile Draft: Raj Verma
+**URL**: `https://ipobulletin.com/author/raj-verma/`  
+**Role**: Founder & Editor, IPO Bulletin  
+**Beat**: Indian Primary Markets (Mainboard & SME IPOs), DRHP/RHP Filings, Issue Dates, Price Bands, Subscription & Allotment Data.
+
+> [!NOTE]
+> **Instructions for Raj**: All background facts, qualifications, and experience placeholders below (`[...]`) are for you to fill in directly with your actual background. Do not claim SEBI registration or certifications you do not hold.
 
 ---
 
-## 1. Author Bio (For WordPress User Bio / About Section)
+## 1. Author Bio
 
-### Short Bio (Meta / Byline Box — 50–70 words):
-Raj Verma is the Founding Editor and Lead Primary Markets Analyst at IPO Bulletin. With over a decade of analytical experience tracking Indian capital markets, SEBI filings, and macroeconomic trends, Raj specializes in demystifying DRHP/RHP draft prospectuses, anchor book allocations, and fair value peer benchmarking for retail and HNI investors. He leads editorial verification across all Mainboard and SME IPO coverage on IPO Bulletin.
+### Short Bio (Meta / Byline Box — Default):
+Raj Verma founded IPO Bulletin to explain Indian IPOs in plain English. He edits all IPO coverage.
 
-### Long / Full Bio (For `/author/raj-verma/` Author Page — ~250 words):
-Raj Verma is the Founding Editor and Chief Editorial Architect of IPO Bulletin, dedicated to bringing institutional-grade transparency, mathematical rigor, and objective valuation analysis to Indian primary market investors.
+### Extended Bio Draft (For `/author/raj-verma/` Page):
+Raj Verma founded IPO Bulletin to explain Indian primary markets, draft prospectuses (DRHP/RHP), issue structures, and grey market premiums in clear, accessible language.
 
-With extensive background in corporate finance, financial modeling, and SEBI regulatory compliance, Raj monitors every stage of the public offering lifecycle—from initial SEBI draft red herring prospectus (DRHP) filings and confidential pre-filings, to anchor investor book construction, price band discovery, subscription momentum, and post-listing performance reviews.
+He has been tracking Indian capital markets for [Raj: years in markets, e.g. 5+ years], with a background in [Raj: background, e.g. technology / market data / business journalism]. His work focuses on breaking down complex financial disclosures into objective, data-backed insights for retail investors.
 
-His analytical framework combines forensic financial statement analysis (scrutinizing Restated Consolidated Financial Statements, EBITDA margins, working capital cycles, and Return on Net Worth) with rigorous peer group benchmarking against NSE and BSE industry averages. Under his editorial stewardship, IPO Bulletin adheres to strict editorial standards: separating verifiable primary exchange disclosures from unverified market speculation, ensuring zero commercial conflicts of interest, and maintaining complete neutrality under SEBI Research Analyst guidelines.
-
-When not dissecting issue structures or Grey Market Premiums (GMP), Raj mentors retail market participants on risk management, valuation discipline, and allocation mechanics.
-
----
-
-## 2. E-E-A-T Credentials & Industry Expertise
-
-- **Primary Focus Areas**: Indian Equities, Mainboard IPOs, BSE SME & NSE Emerge listings, Anchor Allocations, SEBI ICDR Regulations.
-- **Editorial Standards**: Direct alignment with [IPO Bulletin Editorial Policy](https://ipobulletin.com/editorial-policy/) and [Risk Disclosure](https://ipobulletin.com/risk-disclosure/).
-- **Contact & Professional Verification**:
-  - Editorial Desk: `editorial@ipobulletin.com`
-  - Professional Network: [LinkedIn Profile Slot]
-  - Social / Research Feed: [X / Twitter Slot]
+**Background & Qualifications**:
+- **Role**: Founder & Editor-in-Chief
+- **Qualifications**: [Raj: qualifications, e.g. degree, certifications, background]
+- **Focus Areas**: Mainboard IPOs, BSE SME & NSE Emerge, Anchor Investor data, Public Issue Timelines
+- **Editorial Mandate**: Every article is cross-checked against primary exchange disclosures (NSE, BSE, SEBI) before publication.
 
 ---
 
-## 3. Photo & Layout Specifications
+## 2. Regulatory & Compliance Notice
+IPO Bulletin provides financial news, educational analysis, and public data aggregation. It is not registered with SEBI as an Investment Adviser (IA) or Research Analyst (RA) under SEBI regulations. Content published on this site does not constitute investment advice or stock recommendations.
 
-- **Headshot Placement**: Circular or square portrait (minimum 400x400 px, high-resolution professional headshot on neutral corporate/studio backdrop).
-- **Badges**:
-  - `Verified Financial Journalist`
-  - `Primary Markets Lead`
-  - `SEBI Regulatory Framework Specialist`
-- **Recent Byline Feed**: Automatically pulls the latest 20 articles authored by Raj Verma, followed by archive pagination.
+---
+
+## 3. Contact & Profiles
+- **Editorial Desk**: `editorial@ipobulletin.com`
+- **LinkedIn**: [Raj: LinkedIn URL]
+- **X (Twitter)**: [Raj: X/Twitter handle]
+
+---
+
+## 4. Page Layout
+- **Photo**: High-resolution headshot provided by Raj (400x400 px minimum).
+- **Badges**: None (no badges).
+- **Recent Articles Feed**: Automated WordPress query showing latest articles published under Raj Verma's byline.

@@ -203,3 +203,62 @@ def test_validate_tables_grounded():
     assert not ok_bad
     assert len(issues_bad) == 1
 
+
+def test_v2_2_proof_samples_exist():
+    base = Path(__file__).resolve().parent.parent / "h-a-exchange" / "antigravity-notes" / "samples-v2.2"
+    for fname in ["post_1_nifty_it_surge.html", "post_2_sathya_agencies.html", "post_3_anchor_investors.html", "index.html"]:
+        p = base / fname
+        assert p.exists(), f"Sample v2.2 {fname} must exist"
+        assert p.stat().st_size > 1000, f"Sample v2.2 {fname} must not be empty"
+
+
+def test_validate_market_data_freshness():
+    from content.writing_engine_v2 import validate_market_data_freshness
+    from datetime import datetime, timedelta
+
+    # 1. Fresh data with live USD/INR (₹94.96) -> passes
+    fresh_data = {
+        "cnx_it": {"value": 31924.10, "timestamp": datetime.now().isoformat()},
+        "usd_inr": {"rate": 94.96, "timestamp": datetime.now().isoformat()}
+    }
+    ok, issues = validate_market_data_freshness(fresh_data)
+    assert ok
+    assert len(issues) == 0
+
+    # 2. Stale USD/INR rate (84.06) -> fails
+    stale_usd = {
+        "usd_inr": {"rate": 84.06, "timestamp": datetime.now().isoformat()}
+    }
+    ok_usd, issues_usd = validate_market_data_freshness(stale_usd)
+    assert not ok_usd
+    assert any("Stale or invalid USD/INR rate" in i for i in issues_usd)
+
+    # 3. Old timestamp (>24h) -> fails
+    old_data = {
+        "cnx_it": {"value": 31924.10, "timestamp": (datetime.now() - timedelta(hours=36)).isoformat()}
+    }
+    ok_old, issues_old = validate_market_data_freshness(old_data)
+    assert not ok_old
+    assert any("stale" in i for i in issues_old)
+
+
+def test_clean_index_point_units():
+    from content.writing_engine_v2 import clean_index_point_units
+
+    text = "Nifty IT 52-week range ₹25,699.10 – ₹40,301.40 was tested."
+    cleaned = clean_index_point_units(text)
+    assert "₹" not in cleaned
+    assert "points" in cleaned
+
+
+def test_validate_date_and_relative_terms():
+    from content.writing_engine_v2 import validate_date_and_relative_terms
+
+    text = "Earlier this year, large IT listings like Hexaware Technologies demonstrated strong appetite."
+    ok, issues, fixed = validate_date_and_relative_terms(text, current_year=2026)
+    assert not ok
+    assert any("Hexaware listed in Feb 2025" in i for i in issues)
+    assert "In February 2025" in fixed
+    assert "Earlier this year" not in fixed
+
+

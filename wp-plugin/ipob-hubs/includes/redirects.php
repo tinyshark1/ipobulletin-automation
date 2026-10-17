@@ -53,22 +53,23 @@ function ipob_hubs_find_by_old_slug( $taxonomy, $slug ) {
 // Static 301 redirect map for known GSC 404 URLs, junk hubs & legacy endpoints
 // Targets must be strong pages: published articles or hubs with >= 2 posts, never empty/noindexed pages
 const IPOB_HUBS_LEGACY_301_MAP = array(
-	'ipo/tata-capital-limited-4'                    => 'research-desk/tata-capital',
-	'ipo/ather-energy-limited-3'                    => 'research-desk/ather-energy',
-	'ipo/ather-energy-limited-4'                    => 'research-desk/ather-energy',
+	'ipo/tata-capital-limited-4'                    => 'upcoming-ipos',
+	'ipo/ather-energy-limited-3'                    => 'upcoming-ipos',
+	'ipo/ather-energy-limited-4'                    => 'upcoming-ipos',
 	'ipo/anthropic-ipo'                             => 'upcoming-ipos',
 	'ipo/anthropic-s-ipo'                           => 'upcoming-ipos',
 	'ipo/airtel-money-ipo'                          => 'upcoming-ipos',
 	'ipo/airtel-money-london-ipo'                   => 'upcoming-ipos',
 	'ipo/fintech-ipo'                               => 'upcoming-ipos',
-	'ipo/tata-leadership-transition-potential-ipo' => 'research-desk/tata-capital',
-	'ipo/tata-sons-ipo'                             => 'research-desk/tata-capital',
+	'ipo/tata-leadership-transition-potential-ipo' => 'market-analysis/tata-leadership-transition-potential-ipo-sp-global-assesses-credit-impact',
+	'ipo/tata-sons-ipo'                             => 'ipo-news-analysis/tata-sons-ipo-preview-valuation-metrics-what-grey-market-signals',
 	'ipo/bank-of-baroda-ipo'                        => 'ipo',
 	'ipo/anchor-investor-portion-ipo'               => 'ipo',
 	'ipo/asba-process-ipo'                          => 'ipo',
 	'ipo/ai-ipo'                                    => 'upcoming-ipos',
 	'ipo/ashish-kacholia-ipo'                       => 'ipo',
 );
+
 
 
 // Redirect legacy /?page_id=3 to /privacy-policy/

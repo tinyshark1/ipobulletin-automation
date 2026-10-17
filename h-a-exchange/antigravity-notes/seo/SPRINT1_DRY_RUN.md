@@ -1,27 +1,39 @@
 # SEO Sprint 1 Remediation: Full Site Audit & Dry-Run Report
-**Generated at**: `2026-10-17 23:00:38 IST`  
+**Generated at**: `2026-10-17 23:45:46 IST`  
 **Target Site**: `https://ipobulletin.com`  
-**Audit Scope**: **ALL 1,352 Published Posts** + Entity Hubs + Taxonomy Normalization  
+**Audit Scope**: **ALL 1343 Published Posts** + Entity Hubs + Taxonomy Normalization  
 > [!IMPORTANT]  
 > **DRY RUN ONLY — STOP FOR RAJ APPROVAL**: Zero posts have been deleted or modified. Zero 301 redirects applied to posts yet.
 
-## 1. Executive Summary: Full Post Audit (~1,352 Posts)
+## 1. Executive Summary: Full Post Audit (1343 Posts)
 | Metric | Count | Percentage | Action Plan |
 |---|---:|---:|---|
 | **Total Published Posts Audited** | **1343** | 100.0% | Complete inventory analyzed |
-| 🟢 **Keep (Strong, High Quality)** | **1269** | 94.5% | Indexable, robust E-E-A-T assets |
-| 🟡 **Improve (Needs Enrichment)** | **12** | 0.9% | Upgrade with Writing Engine v2 / tables |
+| 🟢 **Keep (Strong, High Quality)** | **296** | 22.0% | Indexable, robust E-E-A-T assets |
+| 🟡 **Improve (Needs Enrichment)** | **982** | 73.1% | Upgrade with Writing Engine v2 / tables |
 | 🟠 **Merge 301 (Near-Duplicate)** | **62** | 4.6% | Consolidate authority to canonical master |
-| 🔴 **Noindex (Thin Off-Topic Noise)** | **0** | 0.0% | Stop search engine crawl bloat |
+| 🔴 **Noindex (Thin Off-Topic Noise)** | **3** | 0.2% | Stop search engine crawl bloat |
 
 - **Thin Posts (<400 words)**: 12 posts (0.9%)
-- **Posts with No IPO Angle**: 0 posts (0.0%)
-- **Posts Lacking Original Elements**: 0 posts (0.0%)
+- **Posts with No IPO Angle**: 315 posts (23.5%)
+- **Posts Lacking Original Elements**: 897 posts (66.8%)
 - **Identified Duplicate Clusters**: 40 clusters containing 102 posts
 
 ---
-## 2. Near-Duplicate Clusters (Candidate 301 Merges)
-Top near-duplicate clusters identified by company entity and identical template headlines:
+## 2. Category Breakdown (Audit Counts by Editorial Category)
+Per Claude order 02:30 Item 4, broken down across categories:
+| Category | Total | No IPO Angle | No Orig Elements | Thin (<400w) | Keep | Improve | Merge 301 | Noindex |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Market Analysis** | 795 | 303 | 498 | 9 | 128 | 665 | 0 | 2 |
+| **IPO News & Analysis** | 453 | 3 | 334 | 2 | 141 | 250 | 62 | 0 |
+| **Listing Day Reviews** | 52 | 0 | 33 | 0 | 19 | 33 | 0 | 0 |
+| **Expert Opinions** | 23 | 7 | 16 | 1 | 5 | 17 | 0 | 1 |
+| **IPO Guides** | 20 | 2 | 16 | 0 | 3 | 17 | 0 | 0 |
+| **TOTAL** | **1343** | **315** | **897** | **12** | **296** | **982** | **62** | **3** |
+
+---
+## 3. Near-Duplicate Clusters (Candidate 301 Merges)
+**Total Clusters Identified**: **40** (Candidate 301 merges for Raj approval):
 | Cluster ID | Company / Topic | Cluster Size | Canonical Master Post (KEEP) | Candidate Merges (301 REDIRECT) |
 |---|---|---:|---|---|
 | `CLUSTER-001-black opal` | **Black Opal Consultants** | 2 posts | #2322 [Black Opal Consultants IPO: Valuation An...](https://ipobulletin.com/ipo-news-analysis/black-opal-consultants-ipo-valuation-analysis-sector-peer-benchmarks/) | #2232 (575w) |
@@ -47,32 +59,15 @@ Top near-duplicate clusters identified by company entity and identical template 
 | ... | *and 20 more duplicate clusters* | ... | ... | ... |
 
 ---
-## 3. Entity Hub Re-Linking & Indexability (Before vs After)
-Running `tools/backfill_entity_terms.py` attaches orphan posts to their official IPO hubs:
-| IPO Hub Slug | Before Posts | Proposed After | Status |
-|---|---:|---:|---|
-| `hexaware-technologies-ipo` | 0 | **2** | **INDEXABLE HUB** (>= 2 posts) |
-| `hyundai-motor-ipo` | 0 | **2** | **INDEXABLE HUB** (>= 2 posts) |
-| `hdb-financial-services-ipo` | 0 | **2** | **INDEXABLE HUB** (>= 2 posts) |
-| `afcons-infrastructure-ipo` | 0 | **3** | **INDEXABLE HUB** (>= 2 posts) |
-| `acme-solar-holdings-ipo` | 0 | 1 | Guarded with `noindex,follow` (< 2 posts) |
-| `acme-universal-ipo` | 0 | **2** | **INDEXABLE HUB** (>= 2 posts) |
-| `ather-energy-ipo` | 0 | **3** | **INDEXABLE HUB** (>= 2 posts) |
-| `shah-investor-s-home-ipo` | 0 | **5** | **REAL BSE SME HUB** (Kept active) |
-| `assetgro-fintech-ipo` | 0 | 1 | **REAL SEBI DRHP HUB** (Kept active, noindexed until 2nd post) |
-
-- **Total IPO Hubs with Tagged Posts**: 171
-- **Hubs with >= 2 Posts (Qualify for Indexing)**: 101 hubs
-- **Hubs with < 2 Posts (Guarded with noindex)**: 70 hubs
-
----
 ## 4. Strong Redirect Targets for GSC 404s & Canonical Paths
-Per Claude order A.3, targets MUST be strong pages (published articles or hubs with >= 2 posts, NEVER empty or noindexed pages):
+Per Claude order 02:30 Item 2, targets MUST be strong pages returning HTTP 200 (verified by `tools/verify_redirect_endpoints.py`):
 | Source URL (404 / Legacy) | Strong 301 Target | Target Page Type | Status |
 |---|---|---|---|
-| `/ipo/ather-energy-limited-3/` | `/research-desk/ather-energy/` | Published Article (#752) | Active & Indexed |
-| `/ipo/ather-energy-limited-4/` | `/research-desk/ather-energy/` | Published Article (#752) | Active & Indexed |
-| `/ipo/tata-capital-limited-4/` | `/research-desk/tata-capital/` | Published Article (#884) | Active & Indexed |
+| `/ipo/ather-energy-limited-3/` | `/upcoming-ipos/` | Core Hub Page | Verified HTTP 200 |
+| `/ipo/ather-energy-limited-4/` | `/upcoming-ipos/` | Core Hub Page | Verified HTTP 200 |
+| `/ipo/tata-capital-limited-4/` | `/upcoming-ipos/` | Core Hub Page | Verified HTTP 200 |
+| `/ipo/tata-leadership-transition-potential-ipo/` | `/market-analysis/tata-leadership-transition-potential-ipo-sp-global-assesses-credit-impact/` | Published Article (#3582) | Verified HTTP 200 |
+| `/ipo/tata-sons-ipo/` | `/ipo-news-analysis/tata-sons-ipo-preview-valuation-metrics-what-grey-market-signals/` | Published Article (#554) | Verified HTTP 200 |
 | `/author/raj-verma/` | **KEPT AS AUTHOR PAGE** | Author E-E-A-T Bio Profile | 301 Removed |
 | `/ipo/shah-investor-s-home-ipo/` | **KEPT AS REAL HUB** | BSE SME Listed Company Hub | 301 Removed |
 | `/ipo/assetgro-fintech-ipo/` | **KEPT AS REAL HUB** | SEBI DRHP Filing Company Hub | 301 Removed |
@@ -90,7 +85,7 @@ Per Claude order A.3, targets MUST be strong pages (published articles or hubs w
 ---
 ## 6. STOP Point: Actions Requiring Raj's Explicit Approval
 Before any automated database updates or bulk 301 redirects are executed:
-1. **Approve Near-Duplicate Merges**: Review `data/full_post_audit_1394.csv` for the proposed 301 merges.
+1. **Approve Near-Duplicate Merges**: Review `data/full_post_audit_1394.csv` for the proposed 301 merges (40 clusters).
 2. **Approve Entity Backfill Execution**: Run `python tools/backfill_entity_terms.py --execute` to tag the 610 posts to 171 hubs in WordPress.
 3. **Approve Plugin Upgrade**: Upload `ipob-hubs-1.3.8.zip` (available in `h-a-exchange/antigravity-notes/for-review/`).
 4. **Review Author Page Text**: Review drafted bio in `h-a-exchange/antigravity-notes/author-raj-verma.md`.
