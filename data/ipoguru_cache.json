@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-10-16T21:34:27.831235+05:30",
-    "last_call_timestamp": "2026-10-16T21:34:27.831235+05:30",
+    "updated_at": "2026-10-17T11:03:45.298850+05:30",
+    "last_call_timestamp": "2026-10-17T11:03:45.298850+05:30",
     "calls_today": 1,
-    "call_date_ist": "2026-10-16",
+    "call_date_ist": "2026-10-17",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -22,13 +22,13 @@
       "price_band": "143-151",
       "issue_price": "151",
       "gmp": {
-        "price": "6.25",
-        "percentage": "4.14",
+        "price": "7.5",
+        "percentage": "4.97",
         "kostak": null,
         "subject_to_sauda": "1100,,15400",
-        "estimated_listing_price": 157.25,
-        "updated_at": "2026-10-16T15:30:08.000000Z",
-        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
+        "estimated_listing_price": 158.5,
+        "updated_at": "2026-10-17T05:18:07.000000Z",
+        "updated_at_label": "17 Oct 2026, 10:48 AM IST"
       }
     },
     {
@@ -41,13 +41,13 @@
       "price_band": "327-344",
       "issue_price": "344",
       "gmp": {
-        "price": "34",
-        "percentage": "9.88",
+        "price": "35",
+        "percentage": "10.17",
         "kostak": null,
-        "subject_to_sauda": "1400,,19600",
-        "estimated_listing_price": 378,
-        "updated_at": "2026-10-16T15:30:08.000000Z",
-        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
+        "subject_to_sauda": "1100,,15400",
+        "estimated_listing_price": 379,
+        "updated_at": "2026-10-17T05:18:06.000000Z",
+        "updated_at_label": "17 Oct 2026, 10:48 AM IST"
       }
     },
     {
@@ -63,10 +63,10 @@
         "price": "129",
         "percentage": "22.01",
         "kostak": null,
-        "subject_to_sauda": "2700,,37800",
+        "subject_to_sauda": "2500,,35000",
         "estimated_listing_price": 715,
-        "updated_at": "2026-10-16T15:30:07.000000Z",
-        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
+        "updated_at": "2026-10-17T05:18:06.000000Z",
+        "updated_at_label": "17 Oct 2026, 10:48 AM IST"
       }
     },
     {
@@ -82,10 +82,10 @@
         "price": "516",
         "percentage": "73.71",
         "kostak": null,
-        "subject_to_sauda": "8000,,112000",
+        "subject_to_sauda": "8200,,114800",
         "estimated_listing_price": 1216,
-        "updated_at": "2026-10-16T15:30:06.000000Z",
-        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
+        "updated_at": "2026-10-17T05:18:05.000000Z",
+        "updated_at_label": "17 Oct 2026, 10:48 AM IST"
       }
     },
     {
@@ -103,46 +103,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 179,
-        "updated_at": "2026-10-16T15:30:12.000000Z",
-        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
-      }
-    },
-    {
-      "slug": "fusion-cx-ipo",
-      "name": "Fusion CX",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "275-289",
-      "issue_price": "289",
-      "gmp": {
-        "price": "10",
-        "percentage": "3.46",
-        "kostak": null,
-        "subject_to_sauda": "900,,12600",
-        "estimated_listing_price": 299,
-        "updated_at": "2026-10-16T15:30:06.000000Z",
-        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
-      }
-    },
-    {
-      "slug": "ravita-engineering-services-sme-ipo",
-      "name": "Ravita Engineering Services",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "105-112",
-      "issue_price": "112",
-      "gmp": {
-        "price": "2",
-        "percentage": "1.79",
-        "kostak": null,
-        "subject_to_sauda": "1800",
-        "estimated_listing_price": 114,
-        "updated_at": "2026-10-16T15:30:12.000000Z",
-        "updated_at_label": "16 Oct 2026, 09:00 PM IST"
+        "updated_at": "2026-10-17T05:18:10.000000Z",
+        "updated_at_label": "17 Oct 2026, 10:48 AM IST"
       }
     }
   ],
