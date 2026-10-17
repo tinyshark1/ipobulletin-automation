@@ -175,3 +175,25 @@ def test_ipob_hubs_core_page_seo_lengths():
         h_clean = h.replace("&amp;", "&")
         assert len(h_clean) <= 65, f"H1 length {len(h_clean)} exceeds 65 chars: '{h_clean}'"
 
+
+def test_ipo_calendar_updater_utility_page_titles():
+    """Verify that automated utility tracker push titles conform to concise SEO standards (<= 50 chars)."""
+    from pathlib import Path
+    import re
+
+    updater_py = Path(__file__).resolve().parent.parent / "research" / "ipo_calendar_updater.py"
+    content = updater_py.read_text(encoding="utf-8")
+
+    # Extract all push_page_update calls in update_all_utility_trackers
+    start = content.find("def update_all_utility_trackers():")
+    end = content.find("if not os.getenv(\"PYTEST_CURRENT_TEST\"):")
+    block = content[start:end]
+
+    titles = re.findall(r'push_page_update\(\s*[A-Z_]+,\s*(?:f?"([^"]+)"|\'([^\']+)\')', block)
+    parsed_titles = [t[0] or t[1] for t in titles]
+    assert len(parsed_titles) >= 8, f"Found only {len(parsed_titles)} push titles in block"
+    for title in parsed_titles:
+        clean = title.replace("{yr}", "2026")
+        assert len(clean) <= 50, f"Utility page push title too long ({len(clean)} chars): '{clean}'"
+
+
