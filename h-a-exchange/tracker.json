@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5833,
+      "title": "Anthropic IPO: Revenue Slowdown Reshapes Valuation Analysis",
+      "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-revenue-slowdown-reshapes/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-17 01:58:51 PM IST"
+    },
+    {
       "id": 5386,
       "title": "[LIVING UPDATE] Vaibhav Vyapaar IPO: ₹51-54 Price Band, 3.08x Subscribed & GMP Today",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1fWU8tWnlVczZKaU55a3lQMGpQYkFCSVAzRXlKZkVHZ1VEaGtCSmpyUXRvek5hQWRaOU51OExOdlFqcVpzSG9zeGxUdzJYQXJQT1E?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-guides/understanding-ipo-anchor-investors-allocation/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-16 03:01:06 PM IST"
-    },
-    {
-      "id": 5360,
-      "title": "[LIVING UPDATE] Ravita Engineering Services IPO: 1.62x Subscribed, Issue Size, Dates & DRHP Details",
-      "link": "https://ipowatch.in/ravita-engg-nse-sme-ipo-review-by-dilip-davda/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-16 01:58:52 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-17 12:58:43 PM IST",
+  "last_updated_at": "2026-10-17 01:58:51 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 12:58:43 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 01:58:51 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-17T19:28:51+05:30",
+      "outcome": "published",
+      "reason": "#5833",
+      "run_id": "39038627467",
+      "run_number": "1488",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 177,
+        "posts": [
+          5833
+        ]
+      }
+    },
     {
       "at": "2026-10-17T18:28:43+05:30",
       "outcome": "published",
@@ -1095,22 +1114,6 @@
         "api_errors": 0,
         "recovery": false,
         "candidates": 121
-      }
-    },
-    {
-      "at": "2026-10-13T22:51:57+05:30",
-      "outcome": "no_candidate",
-      "reason": "no verified story and no fallback topic",
-      "run_id": "38437907990",
-      "run_number": "1377",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 119
       }
     }
   ]
