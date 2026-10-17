@@ -80,3 +80,32 @@ def test_duplicate_meta_description_fallback_guarded():
         fn_php = z.read(f"{LIVE_SLUG}/functions.php").decode("utf-8")
         assert "function_exists( 'aioseo' )" in fn_php
         assert "defined( 'AIOSEO_VERSION' )" in fn_php
+
+
+def test_analytics_disabled_when_sitekit_active():
+    """Verify built theme guards against duplicate GA4 tags when Google Site Kit is active (Claude 17 Oct Blocker).
+    
+    1. functions.php disables unconditional require of inc/analytics.php.
+    2. inc/analytics.php contains strict check for GOOGLESITEKIT_VERSION / Google\\Site_Kit\\Plugin.
+    3. inc/analytics.php has NO hardcoded 'G-5SSGH8LG5W' fallback so it never outputs a tag without explicit config.
+    """
+    with zipfile.ZipFile(THEME_ZIP, "r") as z:
+        fn_php = z.read(f"{LIVE_SLUG}/functions.php").decode("utf-8")
+        analytics_php = z.read(f"{LIVE_SLUG}/inc/analytics.php").decode("utf-8")
+
+        # 1. functions.php does NOT require inc/analytics.php unconditionally
+        assert "// require_once get_template_directory() . '/inc/analytics.php';" in fn_php
+
+        # 2. Hardcoded fallback ID 'G-5SSGH8LG5W' is completely eliminated
+        assert "G-5SSGH8LG5W" not in analytics_php, "Found forbidden hardcoded GA4 ID 'G-5SSGH8LG5W' in inc/analytics.php"
+
+        # 3. inc/analytics.php guards against Site Kit
+        assert "GOOGLESITEKIT_VERSION" in analytics_php
+        assert "Google\\\\Site_Kit\\\\Plugin" in analytics_php or "Google\\Site_Kit\\Plugin" in analytics_php
+
+
+def test_theme_for_review_zip_exists():
+    """Verify package exists in h-a-exchange/antigravity-notes/for-review/ per Claude standing rule."""
+    review_zip = ROOT / "h-a-exchange" / "antigravity-notes" / "for-review" / "ipobulletin-v3.9.3.zip"
+    assert review_zip.exists(), f"Review zip not found at {review_zip}"
+    assert review_zip.stat().st_size > 100_000

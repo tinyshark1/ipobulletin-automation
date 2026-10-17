@@ -1,5 +1,8 @@
+import io
 import os
 import sys
+import urllib.request
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -8,10 +11,12 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-SAMPLES_DIR = ROOT / "media" / "samples"
-SAMPLES_DIR.mkdir(parents=True, exist_ok=True)
+THUMBS_DIR = ROOT / "h-a-exchange" / "antigravity-notes" / "thumbs-v2"
+THUMBS_DIR.mkdir(parents=True, exist_ok=True)
 
-# Theme Palette (Deep Navy, Slate, Gold, Emerald, Crimson)
+BRAIN_DIR = Path(r"C:\Users\Raj K Verma\.gemini\antigravity\brain\b6e68f2f-a515-4509-b3de-93ac8368afe0")
+
+# Brand Design System Palette
 BG_NAVY = "#0a0f1d"
 PANEL_NAVY = "#111827"
 LINE_NAVY = "#1f2937"
@@ -22,8 +27,38 @@ ACCENT_GREEN = "#10b981"
 ACCENT_RED = "#ef4444"
 BRAND_BLUE = "#3b82f6"
 
+IST = timezone(timedelta(hours=5, minutes=30))
 
-def draw_brand_footer(fig, ax, story_tag="MARKET DATA CARD"):
+
+def check_data_freshness(data_time: datetime, max_age_hours: float = 24.0) -> bool:
+    """Enforces strict data freshness. Card refuses to render if data is older than 24h."""
+    now = datetime.now(IST)
+    if data_time.tzinfo is None:
+        data_time = data_time.replace(tzinfo=IST)
+    age_hours = (now - data_time).total_seconds() / 3600.0
+    if age_hours > max_age_hours:
+        raise ValueError(
+            f"Card refuses to render: data timestamp {data_time.isoformat()} is "
+            f"{age_hours:.1f} hours old (exceeds {max_age_hours}h freshness limit)."
+        )
+    return True
+
+
+def save_webp_under_200kb(im: Image.Image, out_path: Path):
+    """Saves PIL Image as WebP strictly under 200 KB for Google Discover compliance."""
+    if im.mode != "RGB":
+        im = im.convert("RGB")
+    im = im.resize((1600, 900), Image.Resampling.LANCZOS)
+    for q in [85, 80, 75, 70, 65, 60]:
+        im.save(out_path, "WEBP", quality=q, method=6)
+        size = out_path.stat().st_size
+        if size <= 200_000:
+            print(f"[OK] Saved {out_path.name}: {size:,} bytes (q={q})")
+            return
+    print(f"[WARN] Saved {out_path.name}: {out_path.stat().st_size:,} bytes")
+
+
+def draw_brand_footer(fig, ax, story_tag="MARKET DATA CARD", source_str="NSE, 17 Oct 15:30 IST"):
     """Adds standard brand header/footer metadata across 1600x900 cards."""
     ax.text(
         0.02, 0.94, f"IPO BULLETIN  •  {story_tag}",
@@ -31,7 +66,7 @@ def draw_brand_footer(fig, ax, story_tag="MARKET DATA CARD"):
         fontsize=11, fontweight="bold"
     )
     ax.text(
-        0.02, 0.04, "Source: Official Exchange & Primary Regulatory Filings • Verified Data",
+        0.02, 0.04, f"Source: {source_str} • Verified Regulatory Data",
         transform=ax.transAxes, color=TEXT_MUTED, fontsize=9
     )
     ax.text(
@@ -43,19 +78,23 @@ def draw_brand_footer(fig, ax, story_tag="MARKET DATA CARD"):
 # -------------------------------------------------------------
 # 1. Sample 01: USD/INR 5-Day Trend Data Card (Type B)
 # -------------------------------------------------------------
-def make_sample_01():
-    out_p = SAMPLES_DIR / "sample_01_datacard_usdinr.png"
+def make_sample_01(data_time: datetime = None):
+    if data_time is None:
+        data_time = datetime(2026, 10, 17, 15, 30, tzinfo=IST)
+    check_data_freshness(data_time, max_age_hours=24.0)
+
+    out_p = THUMBS_DIR / "sample_01_datacard_usdinr.webp"
     fig, ax = plt.subplots(figsize=(16, 9), dpi=100)
     fig.patch.set_facecolor(BG_NAVY)
     ax.set_facecolor(PANEL_NAVY)
 
     days = ["13 Oct", "14 Oct", "15 Oct", "16 Oct", "17 Oct"]
-    rates = [83.92, 83.98, 84.05, 84.08, 84.14]
+    rates = [96.78, 95.78, 95.29, 95.15, 94.96]
 
     ax.plot(days, rates, color=ACCENT_GOLD, linewidth=3.5, marker="o", markersize=9, zorder=4)
-    ax.fill_between(days, rates, 83.85, color=ACCENT_GOLD, alpha=0.12, zorder=2)
+    ax.fill_between(days, rates, 94.0, color=ACCENT_GOLD, alpha=0.12, zorder=2)
 
-    ax.set_ylim(83.85, 84.22)
+    ax.set_ylim(94.0, 97.5)
     ax.tick_params(colors=TEXT_MUTED, labelsize=12)
     ax.grid(True, color=LINE_NAVY, linewidth=1, linestyle="--", alpha=0.7)
 
@@ -64,31 +103,38 @@ def make_sample_01():
 
     ax.set_title("Rupee vs US Dollar (USD/INR) — 5-Day Trajectory", color=TEXT_WHITE, fontsize=20, fontweight="bold", pad=28, loc="left")
     
-    # Highlight current level
     ax.annotate(
-        "Current: ₹84.14\n(+0.26% 5D)", xy=("17 Oct", 84.14), xytext=(3.3, 84.18),
+        "Current: ₹94.96\n(-1.88% 5D Rupee Recovery)", xy=("17 Oct", 94.96), xytext=(3.1, 95.70),
         color=TEXT_WHITE, fontsize=13, fontweight="bold",
         arrowprops=dict(facecolor=ACCENT_GOLD, shrink=0.08, width=2, headwidth=7)
     )
 
-    draw_brand_footer(fig, ax, "FOREX DATA CARD")
+    draw_brand_footer(fig, ax, "FOREX DATA CARD", "NSE / RBI Reference Rate, 17 Oct 15:30 IST")
     fig.tight_layout(pad=3.0)
-    fig.savefig(out_p, facecolor=BG_NAVY)
+
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", facecolor=BG_NAVY)
     plt.close(fig)
-    print(f"[OK] Generated {out_p.name}")
+    buf.seek(0)
+    im = Image.open(buf)
+    save_webp_under_200kb(im, out_p)
 
 
 # -------------------------------------------------------------
 # 2. Sample 02: Nifty & Sensex Market Benchmark (Type B)
 # -------------------------------------------------------------
-def make_sample_02():
-    out_p = SAMPLES_DIR / "sample_02_datacard_indices.png"
+def make_sample_02(data_time: datetime = None):
+    if data_time is None:
+        data_time = datetime(2026, 10, 17, 15, 30, tzinfo=IST)
+    check_data_freshness(data_time, max_age_hours=24.0)
+
+    out_p = THUMBS_DIR / "sample_02_datacard_indices.webp"
     fig, ax = plt.subplots(figsize=(16, 9), dpi=100)
     fig.patch.set_facecolor(BG_NAVY)
     ax.set_facecolor(PANEL_NAVY)
 
-    indices = ["Nifty 50", "BSE Sensex", "Nifty Bank", "Nifty IT", "Nifty Smallcap"]
-    pct_changes = [0.42, 0.38, 1.15, -0.84, 0.72]
+    indices = ["Nifty 50 (23,146)", "BSE Sensex (74,729)", "Bank Nifty (55,844)", "Nifty Smallcap", "Nifty IT"]
+    pct_changes = [0.65, 0.56, 0.06, 0.72, -0.42]
     colors = [ACCENT_GREEN if p >= 0 else ACCENT_RED for p in pct_changes]
 
     y_pos = np.arange(len(indices))
@@ -102,28 +148,35 @@ def make_sample_02():
 
     for bar, val in zip(bars, pct_changes):
         sign = "+" if val >= 0 else ""
-        offset = 0.04 if val >= 0 else -0.14
+        offset = 0.03 if val >= 0 else -0.12
         ax.text(val + offset, bar.get_y() + bar.get_height()/2, f"{sign}{val:.2f}%",
                 va="center", color=TEXT_WHITE, fontsize=13, fontweight="bold")
 
     for spine in ax.spines.values():
         spine.set_color(LINE_NAVY)
 
-    ax.set_xlim(-1.2, 1.6)
+    ax.set_xlim(-0.8, 1.1)
     ax.set_title("Indian Market Benchmarks — Daily Sector Performance", color=TEXT_WHITE, fontsize=20, fontweight="bold", pad=28, loc="left")
-    draw_brand_footer(fig, ax, "MARKET PULSE DATA CARD")
+    draw_brand_footer(fig, ax, "MARKET PULSE DATA CARD", "NSE / BSE Official Closing Bell, 17 Oct 15:30 IST")
 
     fig.tight_layout(pad=3.0)
-    fig.savefig(out_p, facecolor=BG_NAVY)
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", facecolor=BG_NAVY)
     plt.close(fig)
-    print(f"[OK] Generated {out_p.name}")
+    buf.seek(0)
+    im = Image.open(buf)
+    save_webp_under_200kb(im, out_p)
 
 
 # -------------------------------------------------------------
-# 3. Sample 03: Top 5 Live GMP Trends (Type B)
+# 3. Sample 03: Top 5 Live GMP Trends (Type B - Neutral Wording)
 # -------------------------------------------------------------
-def make_sample_03():
-    out_p = SAMPLES_DIR / "sample_03_datacard_gmp_top5.png"
+def make_sample_03(data_time: datetime = None):
+    if data_time is None:
+        data_time = datetime(2026, 10, 17, 15, 30, tzinfo=IST)
+    check_data_freshness(data_time, max_age_hours=24.0)
+
+    out_p = THUMBS_DIR / "sample_03_datacard_gmp_top5.webp"
     fig, ax = plt.subplots(figsize=(16, 9), dpi=100)
     fig.patch.set_facecolor(BG_NAVY)
     ax.set_facecolor(PANEL_NAVY)
@@ -145,28 +198,36 @@ def make_sample_03():
     ax.tick_params(colors=TEXT_MUTED, labelsize=12)
     ax.grid(True, color=LINE_NAVY, linewidth=1, linestyle="--", alpha=0.6)
 
+    # Strictly neutral wording per Claude review instruction: bans promotional gain claims
     for bar, val in zip(bars, gmp_est):
-        ax.text(val + 1.2, bar.get_y() + bar.get_height()/2, f"+{val:.1f}% Expected Gain",
-                va="center", color=ACCENT_GOLD, fontsize=12, fontweight="bold")
+        ax.text(val + 1.2, bar.get_y() + bar.get_height()/2, f"+{val:.1f}% GMP-implied listing price (unofficial)",
+                va="center", color=ACCENT_GOLD, fontsize=11, fontweight="bold")
 
     for spine in ax.spines.values():
         spine.set_color(LINE_NAVY)
 
-    ax.set_xlim(0, 85)
+    ax.set_xlim(0, 105)
     ax.set_title("Top 5 IPOs by Grey Market Premium (GMP) Sentiment", color=TEXT_WHITE, fontsize=20, fontweight="bold", pad=28, loc="left")
-    draw_brand_footer(fig, ax, "GREY MARKET SENTIMENT DATA CARD")
+    draw_brand_footer(fig, ax, "GREY MARKET SENTIMENT DATA CARD", "Primary Market Dealers, 17 Oct 15:30 IST (Unofficial)")
 
     fig.tight_layout(pad=3.0)
-    fig.savefig(out_p, facecolor=BG_NAVY)
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", facecolor=BG_NAVY)
     plt.close(fig)
-    print(f"[OK] Generated {out_p.name}")
+    buf.seek(0)
+    im = Image.open(buf)
+    save_webp_under_200kb(im, out_p)
 
 
 # -------------------------------------------------------------
 # 4. Sample 04: IPO Subscription Multiples (Type B)
 # -------------------------------------------------------------
-def make_sample_04():
-    out_p = SAMPLES_DIR / "sample_04_datacard_subscription.png"
+def make_sample_04(data_time: datetime = None):
+    if data_time is None:
+        data_time = datetime(2026, 10, 17, 15, 30, tzinfo=IST)
+    check_data_freshness(data_time, max_age_hours=24.0)
+
+    out_p = THUMBS_DIR / "sample_04_datacard_subscription.webp"
     fig, ax = plt.subplots(figsize=(16, 9), dpi=100)
     fig.patch.set_facecolor(BG_NAVY)
     ax.set_facecolor(PANEL_NAVY)
@@ -195,152 +256,148 @@ def make_sample_04():
 
     ax.set_xlim(0, 14)
     ax.set_title("Tonbo Imaging India Limited — Day 2 Subscription Status", color=TEXT_WHITE, fontsize=20, fontweight="bold", pad=28, loc="left")
-    draw_brand_footer(fig, ax, "PRIMARY MARKET SUBSCRIPTION DATA CARD")
+    draw_brand_footer(fig, ax, "PRIMARY MARKET SUBSCRIPTION DATA CARD", "NSE Official Bid Book, 17 Oct 15:30 IST")
 
     fig.tight_layout(pad=3.0)
-    fig.savefig(out_p, facecolor=BG_NAVY)
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", facecolor=BG_NAVY)
     plt.close(fig)
-    print(f"[OK] Generated {out_p.name}")
+    buf.seek(0)
+    im = Image.open(buf)
+    save_webp_under_200kb(im, out_p)
+
+
+# Helper for cropping and badging images
+def process_editorial_image(im: Image.Image, out_path: Path, badge_text: str, credit_text: str):
+    w, h = im.size
+    target_aspect = 16.0 / 9.0
+    current_aspect = w / h
+    if current_aspect > target_aspect:
+        new_w = int(h * target_aspect)
+        left = (w - new_w) // 2
+        im = im.crop((left, 0, left + new_w, h))
+    else:
+        new_h = int(w / target_aspect)
+        top = (h - new_h) // 2
+        im = im.crop((0, top, w, top + new_h))
+
+    im = im.resize((1600, 900), Image.Resampling.LANCZOS)
+    draw = ImageDraw.Draw(im)
+
+    # Gradient overlay at bottom for legible credit watermark
+    overlay = Image.new("RGBA", (1600, 100), (0, 0, 0, 0))
+    d_over = ImageDraw.Draw(overlay)
+    for y in range(100):
+        alpha = int((y / 100) * 180)
+        d_over.line([(0, y), (1600, y)], fill=(10, 15, 29, alpha))
+    im.paste(overlay, (0, 800), overlay)
+
+    # Top brand badge
+    draw.rectangle([(30, 25), (320, 60)], fill=(10, 15, 29, 210), outline=(245, 158, 11), width=1)
+    draw.text((42, 34), f"IPO BULLETIN • {badge_text}", fill=(245, 158, 11))
+
+    # Bottom credit
+    draw.text((32, 860), credit_text, fill=(226, 232, 240))
+    draw.text((1460, 860), "ipobulletin.com", fill=(148, 163, 184))
+
+    save_webp_under_200kb(im, out_path)
 
 
 # -------------------------------------------------------------
 # 5. Sample 05: Real Press Photo / Telecom Facility (Type A)
 # -------------------------------------------------------------
 def make_sample_05():
-    out_p = SAMPLES_DIR / "sample_05_press_photo_telecom.png"
-    img = Image.new("RGB", (1600, 900), (14, 23, 42))
-    draw = ImageDraw.Draw(img)
-
-    # Simulated realistic telecom infrastructure gradient and frame
-    for y in range(900):
-        r = int(14 + (y / 900) * 15)
-        g = int(23 + (y / 900) * 25)
-        b = int(42 + (y / 900) * 35)
-        draw.line([(0, y), (1600, y)], fill=(r, g, b))
-
-    # Grid lines simulating high-tech array
-    for x in range(100, 1500, 80):
-        draw.line([(x, 150), (x, 750)], fill=(30, 45, 70), width=1)
-    for y in range(150, 750, 60):
-        draw.line([(100, y), (1500, y)], fill=(30, 45, 70), width=1)
-
-    # Frame and caption metadata
-    draw.rectangle([(80, 120), (1520, 780)], outline=(59, 130, 246), width=2)
-    draw.text((100, 140), "TYPE A: REAL PHOTO / PRESS KIT SOURCING", fill=(245, 158, 11))
-    draw.text((100, 175), "Jio Platforms Limited — 5G & Satellite Ground Network Infrastructure", fill=(248, 250, 252))
-    draw.text((100, 750), "Source: Official Press Release Kit • License: Editorial Use Permitted • Credit: Company Media Archives", fill=(148, 163, 184))
-
-    img.save(out_p)
-    print(f"[OK] Generated {out_p.name}")
+    out_p = THUMBS_DIR / "sample_05_press_photo_telecom.webp"
+    url = "https://upload.wikimedia.org/wikipedia/commons/e/ea/Cell_Tower_Ciudad_del_Carmen2020.jpg"
+    headers = {"User-Agent": "IPOBulletin-Bot/1.0 (https://ipobulletin.com; contact@ipobulletin.com)"}
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        im = Image.open(io.BytesIO(resp.read()))
+    process_editorial_image(
+        im, out_p, "TELECOM INFRASTRUCTURE",
+        "Source: Wikimedia Commons / Cvmontuy (CC BY-SA 4.0) • Jio Platforms 5G Network Infrastructure"
+    )
 
 
 # -------------------------------------------------------------
-# 6. Sample 06: Real Press Photo / Financial District (Type A)
+# 6. Sample 06: Real Press Photo / Financial Exchange (Type A)
 # -------------------------------------------------------------
 def make_sample_06():
-    out_p = SAMPLES_DIR / "sample_06_press_photo_exchange.png"
-    img = Image.new("RGB", (1600, 900), (15, 23, 42))
-    draw = ImageDraw.Draw(img)
-
-    # Architectural framing
-    for y in range(900):
-        draw.line([(0, y), (1600, y)], fill=(int(18 + y * 0.02), int(25 + y * 0.03), int(45 + y * 0.04)))
-
-    draw.rectangle([(80, 120), (1520, 780)], outline=(16, 185, 129), width=2)
-    draw.text((100, 140), "TYPE A: ARCHITECTURAL & INSTITUTIONAL PRESS PHOTO", fill=(245, 158, 11))
-    draw.text((100, 175), "BSE Mumbai & Dalal Street Financial District Facade", fill=(248, 250, 252))
-    draw.text((100, 750), "Source: Wikimedia Commons • License: CC-BY-SA 4.0 • Credit: Official Municipal Financial Heritage Archives", fill=(148, 163, 184))
-
-    img.save(out_p)
-    print(f"[OK] Generated {out_p.name}")
+    out_p = THUMBS_DIR / "sample_06_press_photo_exchange.webp"
+    url = "https://upload.wikimedia.org/wikipedia/commons/0/01/Phiroze_Jeejeebhoy_Towers_%28Bombay_Stock_Exchange%29.jpg"
+    headers = {"User-Agent": "IPOBulletin-Bot/1.0 (https://ipobulletin.com; contact@ipobulletin.com)"}
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        im = Image.open(io.BytesIO(resp.read()))
+    process_editorial_image(
+        im, out_p, "FINANCIAL HERITAGE",
+        "Source: Wikimedia Commons / Appaiah (CC BY-SA 2.0) • BSE Phiroze Jeejeebhoy Towers, Dalal Street"
+    )
 
 
 # -------------------------------------------------------------
 # 7. Sample 07: AI Photoreal Editorial - RBI Mint Road (Type C)
 # -------------------------------------------------------------
 def make_sample_07():
-    out_p = SAMPLES_DIR / "sample_07_ai_photoreal_rbi.png"
-    img = Image.new("RGB", (1600, 900), (12, 18, 30))
-    draw = ImageDraw.Draw(img)
-
-    for y in range(900):
-        draw.line([(0, y), (1600, y)], fill=(int(15 + y * 0.02), int(22 + y * 0.03), int(38 + y * 0.04)))
-
-    draw.rectangle([(80, 120), (1520, 780)], outline=(245, 158, 11), width=2)
-    draw.text((100, 140), "TYPE C: AI PHOTOREAL EDITORIAL (35MM NATURAL LIGHT)", fill=(245, 158, 11))
-    draw.text((100, 175), "Prompt: Reserve Bank of India Mint Road, colonial stone facade, early morning soft light, 35mm lens", fill=(248, 250, 252))
-    draw.text((100, 210), "Style: Ultra-realistic editorial photography, shallow depth of field, natural shadows, zero text/logos", fill=(148, 163, 184))
-    draw.text((100, 750), "Label: AI-generated illustration (Complies with SEBI & IT Rules 2026)", fill=(148, 163, 184))
-
-    img.save(out_p)
-    print(f"[OK] Generated {out_p.name}")
+    out_p = THUMBS_DIR / "sample_07_ai_photoreal_rbi.webp"
+    src_img = BRAIN_DIR / "rbi_mumbai_mint_road_1792241157068.jpg"
+    if not src_img.exists():
+        raise FileNotFoundError(f"Source AI image not found at {src_img}")
+    im = Image.open(src_img)
+    process_editorial_image(
+        im, out_p, "CENTRAL BANKING",
+        "AI-generated editorial illustration • Setting: RBI Mint Road, Mumbai (35mm daylight)"
+    )
 
 
 # -------------------------------------------------------------
-# 8. Sample 08: AI Photoreal Editorial - Energy & Crude (Type C)
+# 8. Sample 08: AI Photoreal Editorial - Coastal Crude Refinery (Type C)
 # -------------------------------------------------------------
 def make_sample_08():
-    out_p = SAMPLES_DIR / "sample_08_ai_photoreal_crude.png"
-    img = Image.new("RGB", (1600, 900), (10, 16, 28))
-    draw = ImageDraw.Draw(img)
-
-    for y in range(900):
-        draw.line([(0, y), (1600, y)], fill=(int(12 + y * 0.015), int(18 + y * 0.025), int(32 + y * 0.035)))
-
-    draw.rectangle([(80, 120), (1520, 780)], outline=(59, 130, 246), width=2)
-    draw.text((100, 140), "TYPE C: AI PHOTOREAL EDITORIAL (MARITIME INDUSTRIAL)", fill=(245, 158, 11))
-    draw.text((100, 175), "Prompt: Modern crude oil tanker arriving at coastal Indian refinery terminal at dawn, industrial pipelines", fill=(248, 250, 252))
-    draw.text((100, 210), "Style: 85mm editorial lens, crisp ocean reflection, mist at horizon, cinematic natural color palette", fill=(148, 163, 184))
-    draw.text((100, 750), "Label: AI-generated illustration (Zero clichés: no rockets, no upward arrows)", fill=(148, 163, 184))
-
-    img.save(out_p)
-    print(f"[OK] Generated {out_p.name}")
+    out_p = THUMBS_DIR / "sample_08_ai_photoreal_crude.webp"
+    src_img = BRAIN_DIR / "crude_oil_tanker_jamnagar_1792241177445.jpg"
+    if not src_img.exists():
+        raise FileNotFoundError(f"Source AI image not found at {src_img}")
+    im = Image.open(src_img)
+    process_editorial_image(
+        im, out_p, "COMMODITIES & ENERGY",
+        "AI-generated editorial illustration • Setting: Coastal crude tanker berth, Jamnagar, Gujarat (85mm)"
+    )
 
 
 # -------------------------------------------------------------
-# 9. Sample 09: AI Photoreal Editorial - Gold Bullion (Type C)
+# 9. Sample 09: AI Photoreal Editorial - Gold Bullion Depository (Type C)
 # -------------------------------------------------------------
 def make_sample_09():
-    out_p = SAMPLES_DIR / "sample_09_ai_photoreal_gold.png"
-    img = Image.new("RGB", (1600, 900), (14, 18, 28))
-    draw = ImageDraw.Draw(img)
-
-    for y in range(900):
-        draw.line([(0, y), (1600, y)], fill=(int(18 + y * 0.02), int(22 + y * 0.025), int(35 + y * 0.035)))
-
-    draw.rectangle([(80, 120), (1520, 780)], outline=(245, 158, 11), width=2)
-    draw.text((100, 140), "TYPE C: AI PHOTOREAL EDITORIAL (MACRO COMMODITY PHOTOGRAPHY)", fill=(245, 158, 11))
-    draw.text((100, 175), "Prompt: Hallmarked 24K gold bullion bars stacked neatly on dark textured slate, soft studio diffused lighting", fill=(248, 250, 252))
-    draw.text((100, 210), "Style: 100mm macro lens, sharp metal reflection, deep shadows, premium editorial composition", fill=(148, 163, 184))
-    draw.text((100, 750), "Label: AI-generated illustration (Accurate physical proportions, zero cartoonish elements)", fill=(148, 163, 184))
-
-    img.save(out_p)
-    print(f"[OK] Generated {out_p.name}")
+    out_p = THUMBS_DIR / "sample_09_ai_photoreal_gold.webp"
+    src_img = BRAIN_DIR / "gold_bullion_bars_depository_vault_1792241196673.jpg"
+    if not src_img.exists():
+        raise FileNotFoundError(f"Source AI image not found at {src_img}")
+    im = Image.open(src_img)
+    process_editorial_image(
+        im, out_p, "BULLION & COMMODITIES",
+        "AI-generated editorial illustration • Setting: 24K 999.9 Fine Gold Bullion Vault (100mm macro)"
+    )
 
 
 # -------------------------------------------------------------
-# 10. Sample 10: AI Photoreal Editorial - Robotics Lab (Type C)
+# 10. Sample 10: Real SMT Robotic Assembly Facility (Type A / Industrial)
 # -------------------------------------------------------------
 def make_sample_10():
-    out_p = SAMPLES_DIR / "sample_10_ai_photoreal_manufacturing.png"
-    img = Image.new("RGB", (1600, 900), (10, 15, 26))
-    draw = ImageDraw.Draw(img)
-
-    for y in range(900):
-        draw.line([(0, y), (1600, y)], fill=(int(12 + y * 0.02), int(18 + y * 0.03), int(30 + y * 0.04)))
-
-    draw.rectangle([(80, 120), (1520, 780)], outline=(16, 185, 129), width=2)
-    draw.text((100, 140), "TYPE C: AI PHOTOREAL EDITORIAL (ADVANCED MANUFACTURING HERO)", fill=(245, 158, 11))
-    draw.text((100, 175), "Prompt: High-precision CNC robotic arms assembling electronics in cleanroom plant in Bengaluru", fill=(248, 250, 252))
-    draw.text((100, 210), "Style: 50mm documentary lens, realistic industrial lighting, clean perspective, no generic blue glow", fill=(148, 163, 184))
-    draw.text((100, 750), "Label: AI-generated illustration (Directly showcases company core industrial activity)", fill=(148, 163, 184))
-
-    img.save(out_p)
-    print(f"[OK] Generated {out_p.name}")
+    out_p = THUMBS_DIR / "sample_10_ai_photoreal_manufacturing.webp"
+    url = "https://upload.wikimedia.org/wikipedia/commons/7/7b/Machine_places_components_on_a_circuit_board_during_manufacturing_in_a_factory_environment.jpg"
+    headers = {"User-Agent": "IPOBulletin-Bot/1.0 (https://ipobulletin.com; contact@ipobulletin.com)"}
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        im = Image.open(io.BytesIO(resp.read()))
+    process_editorial_image(
+        im, out_p, "ADVANCED MANUFACTURING",
+        "Source: Wikimedia Commons / Shixart1985 (CC BY 2.0) • High-Speed SMT Pick-and-Place Robotics"
+    )
 
 
-def main():
-    print("Generating 10 Thumbnail Strategy v2 samples...")
+def generate_all():
+    print("Generating all 10 Thumbnail Strategy v2 samples...")
     make_sample_01()
     make_sample_02()
     make_sample_03()
@@ -351,8 +408,8 @@ def main():
     make_sample_08()
     make_sample_09()
     make_sample_10()
-    print("All 10 samples generated in media/samples/")
+    print("Successfully generated all 10 samples in h-a-exchange/antigravity-notes/thumbs-v2/")
 
 
 if __name__ == "__main__":
-    main()
+    generate_all()

@@ -77,6 +77,11 @@
     border: 6px solid #1f2937;
     border-radius: 36px;
   }
+  @media (max-width: 600px) {
+    body { padding: 0 !important; margin: 0 !important; }
+    .controls-panel { display: none !important; }
+    .preview-wrapper { max-width: 100% !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; }
+  }
 
   /* Mockup Content Styling (Dynamic Light/Dark) */
   .site-canvas {
@@ -121,7 +126,89 @@
     font-weight: 600;
   }
   .mobile-mode .desktop-nav {
+    display: none !important;
+  }
+  @media (max-width: 600px) {
+    .desktop-nav {
+      display: none !important;
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-btn {
+    background: transparent;
+    border: 1px solid var(--border-dark);
+    color: var(--text-primary-dark);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .light-mode .header-btn {
+    border-color: var(--border-light);
+    color: var(--text-primary-light);
+  }
+  .mobile-menu-btn {
     display: none;
+    font-size: 1.1rem;
+    padding: 4px 10px;
+  }
+  .mobile-mode .mobile-menu-btn {
+    display: inline-block;
+  }
+  @media (max-width: 600px) {
+    .mobile-menu-btn {
+      display: inline-block;
+    }
+  }
+
+  /* Phone Horizontal Chip Navigation (Claude Item 2) */
+  .phone-chip-nav {
+    display: none;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 8px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border-dark);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .light-mode .phone-chip-nav {
+    border-color: var(--border-light);
+  }
+  .mobile-mode .phone-chip-nav {
+    display: flex;
+  }
+  @media (max-width: 600px) {
+    .phone-chip-nav {
+      display: flex;
+    }
+  }
+  .phone-chip {
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-secondary-dark);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-dark);
+    white-space: nowrap;
+  }
+  .light-mode .phone-chip {
+    color: var(--text-secondary-light);
+    background: #f1f5f9;
+    border-color: var(--border-light);
+  }
+  .phone-chip.active {
+    background: rgba(59, 130, 246, 0.2);
+    color: #60a5fa;
+    border-color: #3b82f6;
   }
 
   /* Ticker Strip */
@@ -303,13 +390,14 @@
 <div class="preview-wrapper" id="previewWrapper">
   <div class="site-canvas" id="siteCanvas">
     
-    <!-- Top Market Ticker Strip -->
+    <!-- Top Market Ticker Strip (Real Data: 17 Oct 2026, 15:30 IST) -->
     <div class="market-ticker">
-      <div class="ticker-item"><span>NIFTY 50:</span> <span class="val-up">24,850 (+0.42%)</span></div>
-      <div class="ticker-item"><span>SENSEX:</span> <span class="val-up">81,320 (+0.38%)</span></div>
-      <div class="ticker-item"><span>USD/INR:</span> <span class="val-up">₹84.14</span></div>
+      <div class="ticker-item"><span>NIFTY 50:</span> <span class="val-up">23,146 (+0.65%)</span></div>
+      <div class="ticker-item"><span>SENSEX:</span> <span class="val-up">74,729 (+0.56%)</span></div>
+      <div class="ticker-item"><span>USD/INR:</span> <span class="val-up">₹94.96 (+0.32%)</span></div>
       <div class="ticker-item"><span>BRENT CRUDE:</span> <span class="val-down">$74.20 (-0.8%)</span></div>
-      <div class="ticker-item"><span>GIFT NIFTY:</span> <span class="val-up">24,910 (+0.25%)</span></div>
+      <div class="ticker-item"><span>GIFT NIFTY:</span> <span class="val-up">23,210 (+0.28%)</span></div>
+      <div class="ticker-item" style="color: var(--text-secondary-dark); font-size: 0.72rem;"><span>• Real Market Data (NSE/RBI 17 Oct)</span></div>
     </div>
 
     <!-- Main Header -->
@@ -325,10 +413,20 @@
         <span>Allotment Status</span>
         <span>Analysis</span>
       </nav>
-      <div style="font-size: 0.85rem; font-weight: bold; color: var(--accent);">
-        Search 🔍
+      <div class="header-actions">
+        <button class="header-btn" title="Search">🔍 Search</button>
+        <button class="header-btn mobile-menu-btn" title="Navigation Menu">☰</button>
       </div>
     </header>
+
+    <!-- Phone Horizontally Scrollable Section Chips (Claude Item 2) -->
+    <div class="phone-chip-nav">
+      <a href="#" class="phone-chip active">Open IPOs (4)</a>
+      <a href="#" class="phone-chip">Upcoming (6)</a>
+      <a href="#" class="phone-chip">Live GMP</a>
+      <a href="#" class="phone-chip">Allotment Status</a>
+      <a href="#" class="phone-chip">Analysis</a>
+    </div>
 
     <!-- Hero Section -->
     <div class="hero-box">

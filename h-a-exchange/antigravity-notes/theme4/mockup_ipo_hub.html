@@ -76,6 +76,11 @@
     border: 6px solid #1f2937;
     border-radius: 36px;
   }
+  @media (max-width: 600px) {
+    body { padding: 0 !important; margin: 0 !important; }
+    .controls-panel { display: none !important; }
+    .preview-wrapper { max-width: 100% !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; }
+  }
 
   .site-canvas {
     background: var(--bg-dark);
@@ -87,6 +92,120 @@
   .site-canvas.light-mode {
     background: var(--bg-light);
     color: var(--text-primary-light);
+  }
+
+  /* Header & Navigation */
+  .site-header {
+    border-bottom: 1px solid var(--border-dark);
+    padding: 14px 0;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .light-mode .site-header {
+    border-color: var(--border-light);
+  }
+  .site-logo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .site-logo span { color: var(--accent); }
+  .desktop-nav {
+    display: flex;
+    gap: 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .mobile-mode .desktop-nav {
+    display: none !important;
+  }
+  @media (max-width: 600px) {
+    .desktop-nav {
+      display: none !important;
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-btn {
+    background: transparent;
+    border: 1px solid var(--border-dark);
+    color: var(--text-primary-dark);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .light-mode .header-btn {
+    border-color: var(--border-light);
+    color: var(--text-primary-light);
+  }
+  .mobile-menu-btn {
+    display: none;
+    font-size: 1.1rem;
+    padding: 4px 10px;
+  }
+  .mobile-mode .mobile-menu-btn {
+    display: inline-block;
+  }
+  @media (max-width: 600px) {
+    .mobile-menu-btn {
+      display: inline-block;
+    }
+  }
+
+  /* Phone Chip Navigation (Claude Item 2) */
+  .phone-chip-nav {
+    display: none;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 8px;
+    padding: 8px 0 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-dark);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .light-mode .phone-chip-nav {
+    border-color: var(--border-light);
+  }
+  .mobile-mode .phone-chip-nav {
+    display: flex;
+  }
+  @media (max-width: 600px) {
+    .phone-chip-nav {
+      display: flex;
+    }
+  }
+  .phone-chip {
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-secondary-dark);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-dark);
+    white-space: nowrap;
+  }
+  .light-mode .phone-chip {
+    color: var(--text-secondary-light);
+    background: #f1f5f9;
+    border-color: var(--border-light);
+  }
+  .phone-chip.active {
+    background: rgba(59, 130, 246, 0.2);
+    color: #60a5fa;
+    border-color: #3b82f6;
   }
 
   /* Breadcrumb & Meta */
@@ -259,6 +378,34 @@
 <div class="preview-wrapper" id="previewWrapper">
   <div class="site-canvas" id="siteCanvas">
     
+    <!-- Main Header -->
+    <header class="site-header">
+      <div class="site-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+        IPO <span>BULLETIN</span>
+      </div>
+      <nav class="desktop-nav">
+        <span>Open IPOs</span>
+        <span>Upcoming</span>
+        <span>Live GMP</span>
+        <span>Allotment Status</span>
+        <span>Analysis</span>
+      </nav>
+      <div class="header-actions">
+        <button class="header-btn" title="Search">🔍 Search</button>
+        <button class="header-btn mobile-menu-btn" title="Navigation Menu">☰</button>
+      </div>
+    </header>
+
+    <!-- Phone Horizontally Scrollable Section Chips (Claude Item 2) -->
+    <div class="phone-chip-nav">
+      <a href="#" class="phone-chip">Open IPOs (4)</a>
+      <a href="#" class="phone-chip active">Upcoming (6)</a>
+      <a href="#" class="phone-chip">Live GMP</a>
+      <a href="#" class="phone-chip">Allotment Status</a>
+      <a href="#" class="phone-chip">Analysis</a>
+    </div>
+
     <div class="breadcrumbs">Home > Upcoming IPOs > Jio Platforms Limited IPO</div>
 
     <div class="status-chip">

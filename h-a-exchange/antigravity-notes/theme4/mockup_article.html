@@ -76,6 +76,11 @@
     border: 6px solid #1f2937;
     border-radius: 36px;
   }
+  @media (max-width: 600px) {
+    body { padding: 0 !important; margin: 0 !important; }
+    .controls-panel { display: none !important; }
+    .preview-wrapper { max-width: 100% !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; }
+  }
 
   .site-canvas {
     background: var(--bg-dark);
@@ -213,16 +218,340 @@
   .toc-list li { margin-bottom: 8px; }
   .toc-list a { color: inherit; text-decoration: none; }
 
-  /* SEBI Compliance Banner */
-  .sebi-banner {
-    background: rgba(239, 68, 68, 0.08);
-    border: 1px solid rgba(239, 68, 68, 0.2);
+  /* Header & Navigation */
+  .site-header {
+    border-bottom: 1px solid var(--border-dark);
+    padding: 14px 0;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .light-mode .site-header {
+    border-color: var(--border-light);
+  }
+  .site-logo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .site-logo span { color: var(--accent); }
+  .desktop-nav {
+    display: flex;
+    gap: 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .mobile-mode .desktop-nav {
+    display: none !important;
+  }
+  @media (max-width: 600px) {
+    .desktop-nav {
+      display: none !important;
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-btn {
+    background: transparent;
+    border: 1px solid var(--border-dark);
+    color: var(--text-primary-dark);
+    padding: 6px 12px;
     border-radius: 6px;
-    padding: 14px 18px;
-    margin: 32px 0;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .light-mode .header-btn {
+    border-color: var(--border-light);
+    color: var(--text-primary-light);
+  }
+  .mobile-menu-btn {
+    display: none;
+    font-size: 1.1rem;
+    padding: 4px 10px;
+  }
+  .mobile-mode .mobile-menu-btn {
+    display: inline-block;
+  }
+  @media (max-width: 600px) {
+    .mobile-menu-btn {
+      display: inline-block;
+    }
+  }
+
+  /* Phone Chip Navigation (Claude Item 2) */
+  .phone-chip-nav {
+    display: none;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 8px;
+    padding: 8px 0 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-dark);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .light-mode .phone-chip-nav {
+    border-color: var(--border-light);
+  }
+  .mobile-mode .phone-chip-nav {
+    display: flex;
+  }
+  @media (max-width: 600px) {
+    .phone-chip-nav {
+      display: flex;
+    }
+  }
+  .phone-chip {
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-secondary-dark);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-dark);
+    white-space: nowrap;
+  }
+  .light-mode .phone-chip {
+    color: var(--text-secondary-light);
+    background: #f1f5f9;
+    border-color: var(--border-light);
+  }
+  .phone-chip.active {
+    background: rgba(59, 130, 246, 0.2);
+    color: #60a5fa;
+    border-color: #3b82f6;
+  }
+
+  /* Comments & Feedback Section (Claude Item 3) */
+  .comments-feedback-section {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border-dark);
+  }
+  .light-mode .comments-feedback-section { border-color: var(--border-light); }
+  .options-header {
+    margin-bottom: 20px;
+  }
+  .options-header h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+  }
+  .options-header p {
+    font-size: 0.85rem;
+    color: var(--text-secondary-dark);
+    margin: 0;
+  }
+  .light-mode .options-header p { color: var(--text-secondary-light); }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .mobile-mode .options-grid {
+    grid-template-columns: 1fr;
+  }
+  @media (max-width: 768px) {
+    .options-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .option-card {
+    background: var(--card-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .light-mode .option-card {
+    background: var(--card-light);
+    border-color: var(--border-light);
+  }
+
+  .option-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+  .opt-a-badge {
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--blue);
+    border: 1px solid var(--blue);
+  }
+  .opt-b-badge {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--green);
+    border: 1px solid var(--green);
+  }
+
+  .sebi-pill {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: #fca5a5;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+  .light-mode .sebi-pill {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+  }
+
+  .comment-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-dark);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .light-mode .comment-box {
+    background: #f8fafc;
+    border-color: var(--border-light);
+  }
+  .reply-box {
+    margin-left: 18px;
+    border-left: 3px solid var(--accent);
+  }
+  .comment-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    margin-bottom: 5px;
+  }
+  .comment-time {
+    color: var(--text-secondary-dark);
+    font-size: 0.75rem;
+  }
+  .light-mode .comment-time { color: var(--text-secondary-light); }
+  .comment-body {
+    font-size: 0.85rem;
+    color: var(--text-primary-dark);
+    line-height: 1.45;
+  }
+  .light-mode .comment-body { color: var(--text-primary-light); }
+
+  .comment-input-stub {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .comment-input-stub input {
+    flex-grow: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-dark);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: inherit;
     font-size: 0.82rem;
   }
-  .sebi-banner strong { color: var(--red); display: block; margin-bottom: 4px; }
+  .light-mode .comment-input-stub input {
+    background: #f1f5f9;
+    border-color: var(--border-light);
+  }
+  .comment-input-stub button {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: not-allowed;
+    opacity: 0.8;
+  }
+
+  /* Option B Styles */
+  .feedback-box {
+    text-align: center;
+    padding: 16px 10px 20px;
+    border-bottom: 1px solid var(--border-dark);
+    margin-bottom: 18px;
+  }
+  .light-mode .feedback-box { border-color: var(--border-light); }
+  .feedback-prompt {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .feedback-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+  .feedback-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-dark);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: inherit;
+    cursor: pointer;
+  }
+  .light-mode .feedback-btn {
+    background: #f1f5f9;
+    border-color: var(--border-light);
+  }
+  .qa-box {
+    text-align: left;
+  }
+  .qa-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .qa-desc {
+    font-size: 0.78rem;
+    color: var(--text-secondary-dark);
+    margin: 0 0 12px 0;
+  }
+  .light-mode .qa-desc { color: var(--text-secondary-light); }
+  .qa-input-stub textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-dark);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: inherit;
+    font-size: 0.82rem;
+    resize: none;
+    margin-bottom: 8px;
+  }
+  .light-mode .qa-input-stub textarea {
+    background: #f1f5f9;
+    border-color: var(--border-light);
+  }
+  .qa-input-stub button {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: not-allowed;
+    opacity: 0.8;
+  }
 </style>
 </head>
 <body>
@@ -241,6 +570,34 @@
 <div class="preview-wrapper" id="previewWrapper">
   <div class="site-canvas" id="siteCanvas">
     
+    <!-- Main Header -->
+    <header class="site-header">
+      <div class="site-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+        IPO <span>BULLETIN</span>
+      </div>
+      <nav class="desktop-nav">
+        <span>Open IPOs</span>
+        <span>Upcoming</span>
+        <span>Live GMP</span>
+        <span>Allotment Status</span>
+        <span>Analysis</span>
+      </nav>
+      <div class="header-actions">
+        <button class="header-btn" title="Search">🔍 Search</button>
+        <button class="header-btn mobile-menu-btn" title="Navigation Menu">☰</button>
+      </div>
+    </header>
+
+    <!-- Phone Horizontally Scrollable Section Chips (Claude Item 2) -->
+    <div class="phone-chip-nav">
+      <a href="#" class="phone-chip">Open IPOs (4)</a>
+      <a href="#" class="phone-chip">Upcoming (6)</a>
+      <a href="#" class="phone-chip">Live GMP</a>
+      <a href="#" class="phone-chip">Allotment Status</a>
+      <a href="#" class="phone-chip active">Analysis</a>
+    </div>
+
     <span class="cat-badge">Primary Market Analysis</span>
     <h1 class="art-title">Tonbo Imaging IPO Subscribed 7.78x on Day 2: QIB Interest Surges</h1>
     <div class="byline-row">By Research Bureau • Published: 16 Oct 2026, 04:30 PM IST • 4 Mins Read</div>
@@ -320,6 +677,63 @@
             <li><a href="#sec-peers">• Peer Comparisons</a></li>
             <li><a href="#sec-timeline">• Allotment Schedule</a></li>
           </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comments & Feedback Options (Claude Review Item 3: Option A & B Side by Side for Raj Selection) -->
+    <div class="comments-feedback-section">
+      <div class="options-header">
+        <h3>Community Feedback & Moderated Discussion</h3>
+        <p>Raj Decision Needed: Review Option A (Moderated Discussion Board) and Option B (Investor Q&A + Helpfulness Feedback)</p>
+      </div>
+      <div class="options-grid">
+        <!-- Option A Card -->
+        <div class="option-card">
+          <div class="option-badge opt-a-badge">Option A: Moderated Discussion Board</div>
+          <div class="sebi-pill">🛡️ Strict Moderation: No buy/sell tips, targets, or group links allowed. First comment held for review.</div>
+          <div class="comment-box">
+            <div class="comment-header">
+              <strong>Suresh Menon (Retail Investor)</strong>
+              <span class="comment-time">1 hour ago</span>
+            </div>
+            <div class="comment-body">
+              Does the 11.45x QIB demand on Day 2 increase the probability of upper price band listing?
+            </div>
+          </div>
+          <div class="comment-box reply-box">
+            <div class="comment-header">
+              <strong style="color: var(--accent);">IPO Bulletin Editorial Desk ✓</strong>
+              <span class="comment-time">35 mins ago</span>
+            </div>
+            <div class="comment-body">
+              Historically, QIB oversubscription above 10x correlates with price band discovery at the cap (₹700), but secondary listing depends on broader market liquidity on listing day.
+            </div>
+          </div>
+          <div class="comment-input-stub">
+            <input type="text" placeholder="Join the discussion (moderated, no tips)..." disabled>
+            <button disabled>Post Comment</button>
+          </div>
+        </div>
+
+        <!-- Option B Card -->
+        <div class="option-card">
+          <div class="option-badge opt-b-badge">Option B: Helpfulness & Direct Q&A</div>
+          <div class="feedback-box">
+            <div class="feedback-prompt">Was this IPO analysis helpful?</div>
+            <div class="feedback-buttons">
+              <button class="feedback-btn">👍 Yes, helpful (84)</button>
+              <button class="feedback-btn">👎 Needs more detail (3)</button>
+            </div>
+          </div>
+          <div class="qa-box">
+            <div class="qa-title">Have a specific question about this IPO?</div>
+            <p class="qa-desc">Our financial research team answers verified investor questions in the FAQ section.</p>
+            <div class="qa-input-stub">
+              <textarea placeholder="e.g. When will the ASBA funds be unblocked if not allotted?" rows="2" disabled></textarea>
+              <button disabled>Submit Question for FAQ</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
