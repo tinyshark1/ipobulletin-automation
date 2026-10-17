@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPO Bulletin — Style 2: Modern Fintech App</title>
+  <!-- Google Fonts: Plus Jakarta Sans (Headlines/UI) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js for interactive charts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-light: #94A3B8;
+      --border-color: #E2E8F0;
+      --border-light: #F1F5F9;
+      --brand-primary: #1E3A8A; /* Deep Fintech Navy */
+      --brand-accent: #0D9488;  /* Fresh Emerald Teal */
+      --accent-soft: #CCFBF1;
+      --color-gain: #10B981;
+      --color-loss: #EF4444;
+      --font-headline: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+      --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+    }
+    [data-theme="dark"] {
+      --bg-page: #0B0F19;
+      --bg-surface: #111827;
+      --bg-card: #1E293B;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-light: #64748B;
+      --border-color: #334155;
+      --border-light: #1E293B;
+      --brand-primary: #38BDF8;
+      --brand-accent: #2DD4BF;
+      --accent-soft: #134E4A;
+      --color-gain: #34D399;
+      --color-loss: #F87171;
+      --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .tnum { font-feature-settings: "tnum" 1; font-variant-numeric: tabular-nums; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+    /* TICKER STRIP */
+    .ticker-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13px;
+      padding: 8px 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .ticker-bar::-webkit-scrollbar { display: none; }
+    .ticker-inner { display: flex; align-items: center; gap: 24px; }
+    .ticker-timestamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 2px 8px;
+      background: var(--bg-page);
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .ticker-label { color: var(--text-muted); font-size: 12px; font-weight: 500; }
+    .ticker-val { font-weight: 700; }
+    .ticker-delta.up { color: var(--color-gain); }
+    .ticker-delta.down { color: var(--color-loss); }
+
+    /* HEADER */
+    header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-badge-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1E3A8A, #0D9488);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 16px;
+      font-family: var(--font-headline);
+    }
+    .logo {
+      font-family: var(--font-headline);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+    }
+    .logo-accent { color: var(--brand-accent); }
+    .header-nav { display: none; gap: 20px; font-weight: 600; font-size: 14px; }
+    @media (min-width: 900px) { .header-nav { display: flex; } }
+    .header-nav a {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s;
+    }
+    .header-nav a:hover { background: var(--bg-page); color: var(--brand-accent); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-icon {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      cursor: pointer;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .btn-icon:hover { border-color: var(--brand-accent); }
+    .sub-nav-bar {
+      display: flex;
+      gap: 8px;
+      padding: 8px 0 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-nav-bar::-webkit-scrollbar { display: none; }
+    .sub-nav-chip {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      white-space: nowrap;
+      border: 1px solid var(--border-color);
+      transition: all 0.15s ease;
+    }
+    .sub-nav-chip.active {
+      background: var(--brand-accent);
+      color: #FFFFFF;
+      border-color: var(--brand-accent);
+    }
+
+    /* SECTION 1: HERO & BREAKING SIGNAL */
+    .hero-section {
+      padding: 24px 0 20px;
+    }
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .hero-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--brand-accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+    @media (max-width: 640px) { .hero-title { font-size: 22px; } }
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 740px;
+      margin-bottom: 16px;
+    }
+    .hero-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .trust-item { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* SECTION 2: INTERACTIVE MARKET PULSE (2 CHARTS) */
+    .pulse-section {
+      padding: 28px 0;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 860px) {
+      .charts-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .chart-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-subtle);
+    }
+    .chart-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .chart-name {
+      font-family: var(--font-headline);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .chart-highlight {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-page);
+    }
+    .chart-container {
+      position: relative;
+      height: 220px;
+      width: 100%;
+    }
+
+    /* SECTION 3: OPEN & UPCOMING IPO WATCH (FINTECH CARDS) */
+    .ipo-watch-section {
+      padding: 28px 0;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 768px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1080px) {
+      .cards-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .fintech-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .fintech-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07);
+    }
+    .fintech-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .company-title {
+      font-family: var(--font-headline);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .company-category {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .status-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .status-chip.closing { background: #FEF3C7; color: #B45309; }
+    .status-chip.open { background: #D1FAE5; color: #047857; }
+    .status-chip.upcoming { background: #E0E7FF; color: #4338CA; }
+
+    .fintech-params {
+      background: var(--bg-page);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin: 14px 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .param-box-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+    .param-box-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .gmp-note {
+      font-size: 12px;
+      margin-bottom: 14px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: #F0FDF4;
+      color: #166534;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+    [data-theme="dark"] .gmp-note { background: #064E3B; color: #A7F3D0; }
+    .card-actions-row {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-app {
+      flex: 1;
+      text-align: center;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+    .btn-app.primary {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border-color: var(--brand-primary);
+    }
+    .btn-app.primary:hover { opacity: 0.95; }
+
+    /* SECTION 4: PLAIN-ENGLISH NEWS & EDITORIAL */
+    .news-section {
+      padding: 28px 0;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 768px) {
+      .news-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .news-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .news-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--brand-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .news-headline {
+      font-family: var(--font-headline);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .news-headline:hover { color: var(--brand-accent); }
+    .news-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .news-footer {
+      font-size: 11px;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* SECTION 5: KNOWLEDGE HUB & FAST ALLOTMENT CHECKER */
+    .hub-section {
+      padding: 32px 0 40px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      margin-top: 20px;
+    }
+    .hub-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .hub-title {
+      font-family: var(--font-headline);
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .hub-sub { font-size: 13px; color: var(--text-muted); }
+    .reg-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .reg-btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-subtle);
+    }
+    .reg-btn:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    @media (max-width: 768px) {
+      .footer-content { grid-template-columns: 1fr; }
+    }
+    .footer-col h4 {
+      font-family: var(--font-headline);
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .footer-col ul { list-style: none; font-size: 13px; line-height: 2; color: var(--text-muted); font-weight: 500; }
+    .disclaimer-text {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .icon { width: 14px; height: 14px; fill: currentColor; display: inline-block; vertical-align: middle; }
+  </style>
+</head>
+<body>
+
+  <!-- TICKER BAR -->
+  <div class="ticker-bar">
+    <div class="container">
+      <div class="ticker-inner">
+        <span class="ticker-timestamp">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          NSE/BSE · 17 Oct 15:30 IST
+        </span>
+        <div class="ticker-item">
+          <span class="ticker-label">NIFTY 50</span>
+          <span class="ticker-val tnum">23,146.40</span>
+          <span class="ticker-delta up tnum">+74.20 (+0.32%)</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-label">SENSEX</span>
+          <span class="ticker-val tnum">74,729.15</span>
+          <span class="ticker-delta up tnum">+208.50 (+0.28%)</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-label">BANK NIFTY</span>
+          <span class="ticker-val tnum">49,820.60</span>
+          <span class="ticker-delta up tnum">+204.10 (+0.41%)</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-label">USD/INR</span>
+          <span class="ticker-val tnum">₹94.96</span>
+          <span class="ticker-delta down tnum">-0.08 (-0.08%)</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-label">GOLD 24K</span>
+          <span class="ticker-val tnum">₹78,450</span>
+          <span class="ticker-delta down tnum">-118.00 (-0.15%)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="header-main">
+        <div class="brand-group">
+          <div class="logo-badge-icon">IB</div>
+          <a href="#" class="logo">IPO<span class="logo-accent">Bulletin</span></a>
+        </div>
+        <nav class="header-nav">
+          <a href="#pulse">Market Pulse</a>
+          <a href="#open-ipos">Open IPOs</a>
+          <a href="#upcoming">Upcoming</a>
+          <a href="#gmp">GMP Tracker</a>
+          <a href="#allotment">Allotment</a>
+        </nav>
+        <div class="header-actions">
+          <button class="btn-icon" id="search-btn" title="Search">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" fill="none"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <button class="btn-icon" id="theme-toggle" title="Toggle Theme">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- Phone scrollable sub-header chip row -->
+      <div class="sub-nav-bar">
+        <a href="#open-ipos" class="sub-nav-chip active">Open IPOs (2)</a>
+        <a href="#upcoming" class="sub-nav-chip">Upcoming (5)</a>
+        <a href="#gmp" class="sub-nav-chip">GMP Today</a>
+        <a href="#allotment" class="sub-nav-chip">Check Allotment</a>
+        <a href="#news" class="sub-nav-chip">Daily Brief</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO & BREAKING SIGNAL -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-pill-row">
+            <span class="hero-badge">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" stroke-width="2"/><line x1="12" y1="16" x2="12.01" y2="16" stroke="currentColor" stroke-width="2"/></svg>
+              Verified Primary Intelligence
+            </span>
+            <span style="font-size:12px; color:var(--text-muted); font-weight:600;">17 October 2026 Edition</span>
+          </div>
+          <h1 class="hero-title">Fast, verified IPO news, in plain English</h1>
+          <p class="hero-sub">
+            Clear issue parameters, live subscription multipliers, and direct registrar allotment links. No financial jargon, no speculative tips—strictly verified Indian IPO intelligence.
+          </p>
+          <div class="hero-trust-row">
+            <span class="trust-item">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              SEBI DRHP Grounded
+            </span>
+            <span class="trust-item">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" fill="none"/><polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              Zero Speculative Tips
+            </span>
+            <span class="trust-item">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2"/></svg>
+              1-Tap Allotment Status
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE MARKET PULSE (2 CHARTS) -->
+    <section class="pulse-section" id="pulse">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Market Pulse &amp; Demand</h2>
+            <div class="section-sub">Real-time benchmark index &amp; current issue bidding multipliers</div>
+          </div>
+          <span style="font-size:12px; font-weight:700; color:var(--brand-accent);">Live Feeds Connected</span>
+        </div>
+        <div class="charts-grid">
+          <!-- Chart 1: Nifty 50 Intraday Line -->
+          <div class="chart-box">
+            <div class="chart-box-header">
+              <span class="chart-name">Nifty 50 Intraday</span>
+              <span class="chart-highlight tnum" style="color:var(--color-gain);">23,146.40 (+0.32%)</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="niftyChart"></canvas>
+            </div>
+          </div>
+          <!-- Chart 2: Open IPOs Subscription Bar Chart -->
+          <div class="chart-box">
+            <div class="chart-box-header">
+              <span class="chart-name">Open IPOs: Subscription (×)</span>
+              <span class="chart-highlight tnum">Day 2 Bidding</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="subChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: OPEN & UPCOMING IPO WATCH (FINTECH CARDS) -->
+    <section class="ipo-watch-section" id="open-ipos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Open &amp; Upcoming IPOs</h2>
+            <div class="section-sub">Verified dates, lot sizes, and indicative premiums</div>
+          </div>
+        </div>
+        <div class="cards-grid">
+          <!-- Card 1 -->
+          <div class="fintech-card">
+            <div>
+              <div class="fintech-card-header">
+                <div>
+                  <h3 class="company-title">HD Fire Protect Limited</h3>
+                  <div class="company-category">BSE Mainboard · Fire Systems Engineering</div>
+                </div>
+                <span class="status-chip closing">Closes in 4h</span>
+              </div>
+              <div class="fintech-params">
+                <div>
+                  <div class="param-box-label">Price Band</div>
+                  <div class="param-box-val tnum">₹410 – ₹432</div>
+                </div>
+                <div>
+                  <div class="param-box-label">Lot Size</div>
+                  <div class="param-box-val tnum">34 Sh (₹14,688)</div>
+                </div>
+                <div>
+                  <div class="param-box-label">Issue Size</div>
+                  <div class="param-box-val tnum">₹280.00 Cr</div>
+                </div>
+                <div>
+                  <div class="param-box-label">Subscription</div>
+                  <div class="param-box-val tnum" style="color:var(--color-gain);">14.8× Total</div>
+                </div>
+              </div>
+              <div class="gmp-note">
+                <span>GMP-Implied Price (Unofficial):</span>
+                <span class="tnum">₹482 (+11.5%)</span>
+              </div>
+            </div>
+            <div class="card-actions-row">
+              <a href="#" class="btn-app primary">Living IPO Page</a>
+              <a href="#allotment" class="btn-app">Allotment Link</a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="fintech-card">
+            <div>
+              <div class="fintech-card-header">
+                <div>
+                  <h3 class="company-title">Paramotor Digital Limited</h3>
+                  <div class="company-category">NSE SME Emerge · Avionics &amp; Drones</div>
+                </div>
+                <span class="status-chip open">Open · Closes Tomorrow</span>
+              </div>
+              <div class="fintech-params">
+                <div>
+                  <div class="param-box-label">Price Band</div>
+                  <div class="param-box-val tnum">₹115 – ₹122</div>
+                </div>
+                <div>
+                  <div class="param-box-label">Lot Size</div>
+                  <div class="param-box-val tnum">1,000 Sh (₹1,22,000)</div>
+                </div>
+                <div>
+                  <div class="param-box-label">Issue Size</div>
+                  <div class="param-box-val tnum">₹32.50 Cr</div>
+                </div>
+                <div>
+                  <div class="param-box-label">Subscription</div>
+                  <div class="param-box-val tnum" style="color:var(--color-gain);">28.4× Total</div>
+                </div>
+              </div>
+              <div class="gmp-note">
+                <span>GMP-Implied Price (Unofficial):</span>
+                <span class="tnum">₹148 (+21.3%)</span>
+              </div>
+            </div>
+            <div class="card-actions-row">
+              <a href="#" class="btn-app primary">Living IPO Page</a>
+              <a href="#allotment" class="btn-app">Allotment Link</a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="fintech-card">
+            <div>
+              <div class="fintech-card-header">
+                <div>
+                  <h3 class="company-title">Enviro Infra Engineers</h3>
+                  <div class="company-category">BSE / NSE Mainboard · Infrastructure</div>
+                </div>
+                <span class="status-chip upcoming">Opens 21 Oct</span>
+              </div>
+              <div class="fintech-params">
+                <div>
+                  <div class="param-box-label">Price Band</div>
+                  <div class="param-box-val tnum">₹140 – ₹148</div>
+                </div>
+                <div>
+                  <div class="param-box-label">Lot Size</div>
+                  <div class="param-box-val tnum">101 Sh (₹14,948)</div>
+                </div>
+                <div>
+                  <div class="param-box-label">Issue Size</div>
+                  <div class="param-box-val tnum">₹650.00 Cr</div>
+                </div>
+                <div>
+                  <div class="param-box-label">Listing Expected</div>
+                  <div class="param-box-val tnum">28 Oct 2026</div>
+                </div>
+              </div>
+              <div class="gmp-note">
+                <span>GMP-Implied Price (Unofficial):</span>
+                <span class="tnum">₹168 (+13.5%)</span>
+              </div>
+            </div>
+            <div class="card-actions-row">
+              <a href="#" class="btn-app primary">Living IPO Page</a>
+              <a href="#" class="btn-app">Follow Alerts</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PLAIN-ENGLISH NEWS & EDITORIAL -->
+    <section class="news-section" id="news">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Plain-English Editorial</h2>
+            <div class="section-sub">Bite-sized breakdowns of Indian market disclosures</div>
+          </div>
+        </div>
+        <div class="news-grid">
+          <div class="news-card">
+            <div>
+              <div class="news-tag">Subscription Breakdown</div>
+              <h3 class="news-headline"><a href="#">HD Fire Protect Subscription Reaches 14.8× with Heavy Retail Participation</a></h3>
+              <p class="news-text">Retail quota oversubscribed 18.2× on the final bidding day, with institutional book building accelerating in afternoon hours.</p>
+            </div>
+            <div class="news-footer">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              BSE Primary Feed · 17 Oct 14:15 IST
+            </div>
+          </div>
+          <div class="news-card">
+            <div>
+              <div class="news-tag">Allotment Notice</div>
+              <h3 class="news-headline"><a href="#">Paramotor Digital SME Allotment Finalization on 20 October on Bigshare Portal</a></h3>
+              <p class="news-text">Direct step-by-step instructions for checking PAN allocation status on Bigshare Services with zero server lag.</p>
+            </div>
+            <div class="news-footer">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              NSE Emerge Notice · 17 Oct 11:30 IST
+            </div>
+          </div>
+          <div class="news-card">
+            <div>
+              <div class="news-tag">Forex &amp; Macro</div>
+              <h3 class="news-headline"><a href="#">Rupee Closes at ₹94.96 per Dollar as RBI Stabilizes Forex Liquidity</a></h3>
+              <p class="news-text">Stable currency reference points provide positive sentiment for incoming ₹1,400 Cr primary capital issues next week.</p>
+            </div>
+            <div class="news-footer">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              RBI Reference Desk · 17 Oct 13:00 IST
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: KNOWLEDGE HUB & FAST ALLOTMENT CHECKER -->
+    <section class="hub-section" id="allotment">
+      <div class="container">
+        <div class="hub-box">
+          <div>
+            <h3 class="hub-title">Official Registrar Allotment Portals</h3>
+            <div class="hub-sub">Check allotment status securely using your PAN or Application Number</div>
+          </div>
+          <div class="reg-buttons">
+            <a href="https://linkintime.co.in" target="_blank" rel="noopener" class="reg-btn">Link Intime</a>
+            <a href="https://bigshareonline.com" target="_blank" rel="noopener" class="reg-btn">Bigshare</a>
+            <a href="https://kfintech.com" target="_blank" rel="noopener" class="reg-btn">KFintech</a>
+            <a href="https://cameoindia.com" target="_blank" rel="noopener" class="reg-btn">Cameo</a>
+          </div>
+        </div>
+
+        <div class="footer-content">
+          <div class="footer-col">
+            <h4>IPO Bulletin</h4>
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
+              India's IPOs, verified and explained in minutes. Fast, verified IPO news, in plain English.
+            </p>
+            <div style="font-size:12px; color:var(--text-light);">
+              Built for Indian Retail Investors · Independent Publisher
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#open-ipos">Open IPOs</a></li>
+              <li><a href="#upcoming">Upcoming IPOs</a></li>
+              <li><a href="#gmp">GMP Tracker</a></li>
+              <li><a href="#allotment">Allotment Checkers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Standards</h4>
+            <ul>
+              <li><a href="#">Editorial Independence</a></li>
+              <li><a href="#">SEBI Compliance</a></li>
+              <li><a href="#">Corrections Policy</a></li>
+              <li><a href="#">Privacy &amp; Terms</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="disclaimer-text">
+          <strong>Notice:</strong> IPO Bulletin is an independent research platform. We do not provide investment advice, price targets, or stock tips. Grey Market Premium (GMP) is an unofficial, unregulated cash indicator and should never be used as a sole basis for investing. Always consult an authorized financial advisor before applying.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Theme toggle
+    const toggleBtn = document.getElementById('theme-toggle');
+    toggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+    });
+
+    // Chart 1: Nifty 50 Intraday Line Chart
+    const ctxNifty = document.getElementById('niftyChart').getContext('2d');
+    new Chart(ctxNifty, {
+      type: 'line',
+      data: {
+        labels: ['09:15', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '15:30'],
+        datasets: [{
+          label: 'Nifty 50',
+          data: [23072, 23110, 23095, 23130, 23125, 23160, 23140, 23146],
+          borderColor: '#0D9488',
+          backgroundColor: 'rgba(13, 148, 136, 0.08)',
+          borderWidth: 2.5,
+          pointRadius: 3,
+          pointBackgroundColor: '#0D9488',
+          pointHoverRadius: 6,
+          tension: 0.35,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0F172A',
+            padding: 10,
+            cornerRadius: 8,
+            titleFont: { size: 12, family: 'Plus Jakarta Sans' },
+            bodyFont: { size: 13, weight: 'bold', family: 'Plus Jakarta Sans' },
+            callbacks: {
+              label: (ctx) => ` Nifty 50: ${ctx.parsed.y.toLocaleString('en-IN')}`
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 11, family: 'Inter' } } },
+          y: { grid: { color: '#F1F5F9' }, ticks: { font: { size: 11, family: 'Inter' } } }
+        }
+      }
+    });
+
+    // Chart 2: Open IPOs Subscription Bar Chart
+    const ctxSub = document.getElementById('subChart').getContext('2d');
+    new Chart(ctxSub, {
+      type: 'bar',
+      data: {
+        labels: ['HD Fire Protect', 'Paramotor Digital', 'Enviro Infra (Anchor)'],
+        datasets: [{
+          label: 'Subscription (×)',
+          data: [14.8, 28.4, 4.2],
+          backgroundColor: ['#1E3A8A', '#0D9488', '#94A3B8'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0F172A',
+            padding: 10,
+            cornerRadius: 8,
+            callbacks: {
+              label: (ctx) => ` Subscribed: ${ctx.parsed.y}×`
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 11, family: 'Inter' } } },
+          y: { grid: { color: '#F1F5F9' }, ticks: { font: { size: 11, family: 'Inter' } } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

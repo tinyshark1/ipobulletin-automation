@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPO Bulletin Theme 4.0 — Style Selection Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+      --accent: #2563EB;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .top-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .title-block h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .title-block p { font-size: 13px; color: var(--muted); }
+    .controls { display: flex; align-items: center; gap: 12px; }
+    .btn-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .btn-toggle {
+      border: none;
+      background: none;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+    .btn-toggle.active {
+      background: var(--text);
+      color: #FFFFFF;
+    }
+    .preview-container {
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+      min-height: calc(100vh - 80px);
+    }
+    .frame-wrapper {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .frame-wrapper.desktop {
+      width: 100%;
+      max-width: 1366px;
+      height: 900px;
+    }
+    .frame-wrapper.mobile {
+      width: 390px;
+      height: 844px;
+      border-radius: 36px;
+      border: 8px solid #1E293B;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .style-info-bar {
+      max-width: 1240px;
+      margin: 0 auto 20px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .style-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="title-block">
+      <h1>IPO Bulletin Theme 4.0 — Style Selection Workbench</h1>
+      <p>Three premium, light-first styles grounded in top 100 market benchmarks. Interactive charts, real live data, zero clutter.</p>
+    </div>
+    <div class="controls">
+      <!-- Style selector -->
+      <div class="btn-group">
+        <button class="btn-toggle active" onclick="switchStyle('style1.html', this, 'Style 1: Clean Financial Newspaper')">Style 1: Newspaper</button>
+        <button class="btn-toggle" onclick="switchStyle('style2.html', this, 'Style 2: Modern Fintech App')">Style 2: Fintech App</button>
+        <button class="btn-toggle" onclick="switchStyle('style3.html', this, 'Style 3: Smart Data Dashboard')">Style 3: Data Dashboard</button>
+      </div>
+
+      <!-- Viewport toggle -->
+      <div class="btn-group">
+        <button class="btn-toggle active" onclick="switchDevice('desktop', this)">Desktop (1366px)</button>
+        <button class="btn-toggle" onclick="switchDevice('mobile', this)">Mobile (390px)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="preview-container">
+    <div class="frame-wrapper desktop" id="frameWrapper">
+      <iframe src="style1.html" id="previewFrame" title="Style Preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    function switchStyle(file, btn, name) {
+      document.querySelectorAll('.btn-group:first-child .btn-toggle').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('previewFrame').src = file;
+    }
+    function switchDevice(device, btn) {
+      document.querySelectorAll('.btn-group:last-child .btn-toggle').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const wrapper = document.getElementById('frameWrapper');
+      if (device === 'mobile') {
+        wrapper.className = 'frame-wrapper mobile';
+      } else {
+        wrapper.className = 'frame-wrapper desktop';
+      }
+    }
+  </script>
+</body>
+</html>

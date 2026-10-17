@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPO Bulletin — Style 3: Smart Data Dashboard</title>
+  <!-- Google Fonts: Space Grotesk (Headlines/Metrics) & Inter (Body/Tabular figures) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Chart.js for interactive charts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-surface: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #090D16;
+      --text-muted: #64748B;
+      --text-light: #94A3B8;
+      --border-color: #E2E8F0;
+      --border-light: #F1F5F9;
+      --brand-primary: #0F172A;
+      --brand-accent: #2563EB; /* Precision Cobalt */
+      --brand-amber: #D97706;
+      --accent-soft: #EFF6FF;
+      --color-gain: #059669;
+      --color-loss: #E11D48;
+      --font-headline: 'Space Grotesk', -apple-system, sans-serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 10px;
+      --shadow-subtle: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    [data-theme="dark"] {
+      --bg-page: #07090E;
+      --bg-surface: #0E131F;
+      --bg-card: #141B2D;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-light: #64748B;
+      --border-color: #1F293D;
+      --border-light: #162032;
+      --brand-primary: #60A5FA;
+      --brand-accent: #3B82F6;
+      --brand-amber: #F59E0B;
+      --accent-soft: #1E293B;
+      --color-gain: #10B981;
+      --color-loss: #F43F5E;
+      --shadow-subtle: 0 1px 3px rgba(0,0,0,0.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .tnum { font-feature-settings: "tnum" 1; font-variant-numeric: tabular-nums; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+
+    /* TICKER STRIP */
+    .ticker-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 12px;
+      padding: 6px 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .ticker-bar::-webkit-scrollbar { display: none; }
+    .ticker-inner { display: flex; align-items: center; gap: 20px; }
+    .ticker-timestamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding-right: 12px;
+      border-right: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .ticker-label { color: var(--text-muted); font-size: 11px; }
+    .ticker-val { font-weight: 700; }
+    .ticker-delta.up { color: var(--color-gain); }
+    .ticker-delta.down { color: var(--color-loss); }
+
+    /* HEADER */
+    header {
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-badge {
+      background: var(--brand-accent);
+      color: #FFFFFF;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.5px;
+    }
+    .logo {
+      font-family: var(--font-headline);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+    }
+    .logo-accent { color: var(--brand-accent); }
+    .header-nav { display: none; gap: 24px; font-weight: 600; font-size: 13px; }
+    @media (min-width: 900px) { .header-nav { display: flex; } }
+    .header-nav a:hover { color: var(--brand-accent); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-icon {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      cursor: pointer;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sub-nav-bar {
+      display: flex;
+      gap: 6px;
+      padding: 6px 0 8px;
+      overflow-x: auto;
+      border-top: 1px solid var(--border-light);
+      scrollbar-width: none;
+    }
+    .sub-nav-bar::-webkit-scrollbar { display: none; }
+    .sub-nav-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      white-space: nowrap;
+      border: 1px solid var(--border-color);
+    }
+    .sub-nav-chip.active {
+      background: var(--brand-accent);
+      color: #FFFFFF;
+      border-color: var(--brand-accent);
+    }
+
+    /* SECTION 1: HERO & BREAKING SIGNAL */
+    .hero-section {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+    .hero-flex {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--color-gain);
+      border-radius: 50%;
+    }
+    .hero-tag {
+      font-family: var(--font-headline);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--brand-accent);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.5px;
+    }
+    @media (max-width: 640px) { .hero-title { font-size: 20px; } }
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-width: 780px;
+    }
+    .hero-metrics-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+    .metrics-item { display: inline-flex; align-items: center; gap: 4px; }
+
+    /* SECTION 2: INTERACTIVE MARKET PULSE (2 CHARTS) */
+    .pulse-section {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .section-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 860px) {
+      .charts-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .chart-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-subtle);
+    }
+    .chart-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .chart-name {
+      font-family: var(--font-headline);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .chart-stat {
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chart-container {
+      position: relative;
+      height: 200px;
+      width: 100%;
+    }
+
+    /* SECTION 3: OPEN & UPCOMING IPO WATCH (DASHBOARD TABLE & CARDS) */
+    .ipo-watch-section {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1100px) {
+      .dashboard-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .dash-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dash-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .dash-title {
+      font-family: var(--font-headline);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .dash-category {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .dash-chip {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+    }
+    .dash-chip.open { background: #DCFCE7; color: #166534; }
+    .dash-chip.closing { background: #FEF3C7; color: #92400E; }
+    .dash-chip.upcoming { background: #E0E7FF; color: #3730A3; }
+
+    .dash-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .dash-data-table tr { border-bottom: 1px solid var(--border-light); }
+    .dash-data-table td { padding: 5px 0; }
+    .dash-data-table td:first-child { color: var(--text-muted); }
+    .dash-data-table td:last-child { text-align: right; font-weight: 600; }
+    .dash-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .btn-dash {
+      flex: 1;
+      text-align: center;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+    .btn-dash.primary {
+      background: var(--brand-accent);
+      color: #FFFFFF;
+      border-color: var(--brand-accent);
+    }
+
+    /* SECTION 4: PLAIN-ENGLISH NEWS & EDITORIAL */
+    .news-section {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .news-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .news-list { grid-template-columns: repeat(3, 1fr); }
+    }
+    .news-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .news-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--brand-accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .news-heading {
+      font-family: var(--font-headline);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .news-heading:hover { color: var(--brand-accent); }
+    .news-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+    .news-meta {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    /* SECTION 5: KNOWLEDGE HUB & FAST ALLOTMENT CHECKER */
+    .hub-section {
+      padding: 32px 0 40px;
+      background: var(--bg-surface);
+    }
+    .allotment-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .panel-heading {
+      font-family: var(--font-headline);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .panel-sub { font-size: 12px; color: var(--text-muted); }
+    .reg-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .reg-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+    .reg-tag:hover { border-color: var(--brand-accent); }
+    .footer-data-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    @media (max-width: 768px) {
+      .footer-data-row { grid-template-columns: 1fr; }
+    }
+    .footer-col h4 {
+      font-family: var(--font-headline);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .footer-col ul { list-style: none; font-size: 12px; line-height: 2; color: var(--text-muted); }
+    .legal-disclaimer {
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .icon { width: 14px; height: 14px; fill: currentColor; display: inline-block; vertical-align: middle; }
+  </style>
+</head>
+<body>
+
+  <!-- TICKER BAR -->
+  <div class="ticker-bar">
+    <div class="container">
+      <div class="ticker-inner">
+        <span class="ticker-timestamp">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          NSE/BSE · 17 Oct 15:30 IST
+        </span>
+        <div class="ticker-item">
+          <span class="ticker-label">NIFTY 50</span>
+          <span class="ticker-val tnum">23,146.40</span>
+          <span class="ticker-delta up tnum">+74.20 (+0.32%)</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-label">SENSEX</span>
+          <span class="ticker-val tnum">74,729.15</span>
+          <span class="ticker-delta up tnum">+208.50 (+0.28%)</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-label">BANK NIFTY</span>
+          <span class="ticker-val tnum">49,820.60</span>
+          <span class="ticker-delta up tnum">+204.10 (+0.41%)</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-label">USD/INR</span>
+          <span class="ticker-val tnum">₹94.96</span>
+          <span class="ticker-delta down tnum">-0.08 (-0.08%)</span>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-label">GOLD 24K</span>
+          <span class="ticker-val tnum">₹78,450</span>
+          <span class="ticker-delta down tnum">-118.00 (-0.15%)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="header-main">
+        <div class="brand-group">
+          <span class="logo-badge">TERMINAL</span>
+          <a href="#" class="logo">IPO<span class="logo-accent">Bulletin</span></a>
+        </div>
+        <nav class="header-nav">
+          <a href="#pulse">Market Pulse</a>
+          <a href="#open-ipos">Open Issues</a>
+          <a href="#upcoming">Upcoming</a>
+          <a href="#gmp">GMP Table</a>
+          <a href="#allotment">Allotment</a>
+        </nav>
+        <div class="header-actions">
+          <button class="btn-icon" id="search-btn" title="Search">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" fill="none"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <button class="btn-icon" id="theme-toggle" title="Toggle Theme">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- Phone scrollable sub-header chip row -->
+      <div class="sub-nav-bar">
+        <a href="#open-ipos" class="sub-nav-chip active">Open IPOs (2)</a>
+        <a href="#upcoming" class="sub-nav-chip">Upcoming (5)</a>
+        <a href="#gmp" class="sub-nav-chip">GMP Today</a>
+        <a href="#allotment" class="sub-nav-chip">Check Allotment</a>
+        <a href="#news" class="sub-nav-chip">Filings</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO & BREAKING SIGNAL -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-flex">
+          <div class="hero-tag-row">
+            <span class="live-dot"></span>
+            <span class="hero-tag">Live Market Data Signal · 17 October 2026</span>
+          </div>
+          <h1 class="hero-title">Fast, verified IPO news, in plain English</h1>
+          <p class="hero-sub">
+            Institutional-grade IPO telemetry simplified for retail investors. Primary data extracted from SEBI DRHP filings and live exchange bidding books. Zero opinion, zero tips.
+          </p>
+          <div class="hero-metrics-strip">
+            <span class="metrics-item">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              SEBI Primary Records
+            </span>
+            <span class="metrics-item">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2"/></svg>
+              Synchronized 15:30 IST
+            </span>
+            <span class="metrics-item">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              Direct Allotment Feeds
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE MARKET PULSE (2 CHARTS) -->
+    <section class="pulse-section" id="pulse">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">Market Pulse &amp; Subscription Telemetry</h2>
+          <span class="section-tag">Interactive HTML5 Canvas · Hover for points</span>
+        </div>
+        <div class="charts-grid">
+          <!-- Chart 1: Nifty 50 Line Chart -->
+          <div class="chart-panel">
+            <div class="chart-panel-header">
+              <span class="chart-name">NIFTY 50 Intraday Session</span>
+              <span class="chart-stat tnum" style="color:var(--color-gain);">23,146.40 (+0.32%)</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="niftyChart"></canvas>
+            </div>
+          </div>
+          <!-- Chart 2: Open IPOs Subscription Bar Chart -->
+          <div class="chart-panel">
+            <div class="chart-panel-header">
+              <span class="chart-name">Open Issues: Subscription Multipliers (×)</span>
+              <span class="chart-stat tnum">Day 2 Bidding</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="subChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: OPEN & UPCOMING IPO WATCH (DASHBOARD CARDS) -->
+    <section class="ipo-watch-section" id="open-ipos">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">Open &amp; Upcoming Issues</h2>
+          <span class="section-tag">Active Bidding Books</span>
+        </div>
+        <div class="dashboard-grid">
+          <!-- Card 1 -->
+          <div class="dash-card">
+            <div>
+              <div class="dash-card-header">
+                <h3 class="dash-title">HD Fire Protect Limited</h3>
+                <span class="dash-chip closing">Closes in 4h</span>
+              </div>
+              <div class="dash-category">BSE Mainboard · Fire Systems</div>
+              <table class="dash-data-table">
+                <tr><td>Price Band</td><td class="tnum">₹410 – ₹432</td></tr>
+                <tr><td>Lot Size</td><td class="tnum">34 Shares (₹14,688)</td></tr>
+                <tr><td>Issue Size</td><td class="tnum">₹280.00 Cr</td></tr>
+                <tr><td>Total Bids</td><td class="tnum" style="color:var(--color-gain);">14.8×</td></tr>
+                <tr><td>GMP-Implied Price (Unofficial)</td><td class="tnum" style="color:var(--color-gain);">₹482 (+11.5%)</td></tr>
+              </table>
+            </div>
+            <div class="dash-actions">
+              <a href="#" class="btn-dash primary">Living Article</a>
+              <a href="#allotment" class="btn-dash">Check Allotment</a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="dash-card">
+            <div>
+              <div class="dash-card-header">
+                <h3 class="dash-title">Paramotor Digital Limited</h3>
+                <span class="dash-chip open">Open · Closes Tomorrow</span>
+              </div>
+              <div class="dash-category">NSE SME Emerge · Avionics &amp; Drones</div>
+              <table class="dash-data-table">
+                <tr><td>Price Band</td><td class="tnum">₹115 – ₹122</td></tr>
+                <tr><td>Lot Size</td><td class="tnum">1,000 Shares (₹1,22,000)</td></tr>
+                <tr><td>Issue Size</td><td class="tnum">₹32.50 Cr</td></tr>
+                <tr><td>Total Bids</td><td class="tnum" style="color:var(--color-gain);">28.4×</td></tr>
+                <tr><td>GMP-Implied Price (Unofficial)</td><td class="tnum" style="color:var(--color-gain);">₹148 (+21.3%)</td></tr>
+              </table>
+            </div>
+            <div class="dash-actions">
+              <a href="#" class="btn-dash primary">Living Article</a>
+              <a href="#allotment" class="btn-dash">Check Allotment</a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="dash-card">
+            <div>
+              <div class="dash-card-header">
+                <h3 class="dash-title">Enviro Infra Engineers</h3>
+                <span class="dash-chip upcoming">Opens 21 Oct</span>
+              </div>
+              <div class="dash-category">BSE / NSE Mainboard · Infrastructure</div>
+              <table class="dash-data-table">
+                <tr><td>Price Band</td><td class="tnum">₹140 – ₹148</td></tr>
+                <tr><td>Lot Size</td><td class="tnum">101 Shares (₹14,948)</td></tr>
+                <tr><td>Issue Size</td><td class="tnum">₹650.00 Cr</td></tr>
+                <tr><td>Expected Listing</td><td class="tnum">28 Oct 2026</td></tr>
+                <tr><td>GMP-Implied Price (Unofficial)</td><td class="tnum" style="color:var(--color-gain);">₹168 (+13.5%)</td></tr>
+              </table>
+            </div>
+            <div class="dash-actions">
+              <a href="#" class="btn-dash primary">Living Article</a>
+              <a href="#" class="btn-dash">Follow Alerts</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PLAIN-ENGLISH NEWS & EDITORIAL -->
+    <section class="news-section" id="news">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">Disclosures &amp; Analysis</h2>
+          <span class="section-tag">Direct Primary Filings</span>
+        </div>
+        <div class="news-list">
+          <div class="news-item">
+            <div>
+              <span class="news-badge">Live Subscription</span>
+              <h3 class="news-heading"><a href="#">HD Fire Protect Issue Subscribed 14.8× with Strong Retail Quota</a></h3>
+              <p class="news-desc">Retail investor category booked 18.2× while institutional QIB demand expanded ahead of closing.</p>
+            </div>
+            <div class="news-meta">BSE Primary Feed · 17 Oct 14:15 IST</div>
+          </div>
+          <div class="news-item">
+            <div>
+              <span class="news-badge">Registrar Schedule</span>
+              <h3 class="news-heading"><a href="#">Paramotor Digital SME Allotment Date Set for 20 October</a></h3>
+              <p class="news-desc">Registrar Bigshare Services confirms allotment basis date. Direct PAN portal lookup enabled.</p>
+            </div>
+            <div class="news-meta">NSE Emerge Notice · 17 Oct 11:30 IST</div>
+          </div>
+          <div class="news-item">
+            <div>
+              <span class="news-badge">Currency Benchmarks</span>
+              <h3 class="news-heading"><a href="#">Rupee Closes at ₹94.96 as Institutional Capital Flows Stabilize</a></h3>
+              <p class="news-desc">RBI reference desk confirms mild Asian currency recovery ahead of heavy primary capital issuance.</p>
+            </div>
+            <div class="news-meta">RBI Reference Desk · 17 Oct 13:00 IST</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: KNOWLEDGE HUB & FAST ALLOTMENT CHECKER -->
+    <section class="hub-section" id="allotment">
+      <div class="container">
+        <div class="allotment-panel">
+          <div>
+            <h3 class="panel-heading">Registrar Allotment Lookup Hub</h3>
+            <div class="panel-sub">Instant verification using PAN or Application Number on official registrars</div>
+          </div>
+          <div class="reg-links">
+            <a href="https://linkintime.co.in" target="_blank" rel="noopener" class="reg-tag">Link Intime</a>
+            <a href="https://bigshareonline.com" target="_blank" rel="noopener" class="reg-tag">Bigshare</a>
+            <a href="https://kfintech.com" target="_blank" rel="noopener" class="reg-tag">KFintech</a>
+            <a href="https://cameoindia.com" target="_blank" rel="noopener" class="reg-tag">Cameo</a>
+          </div>
+        </div>
+
+        <div class="footer-data-row">
+          <div class="footer-col">
+            <h4>IPO Bulletin Terminal</h4>
+            <p style="font-size:12px; color:var(--text-muted); line-height:1.6; margin-bottom:10px;">
+              India's IPOs, verified and explained in minutes. Fast, verified IPO news, in plain English.
+            </p>
+            <div style="font-size:11px; color:var(--text-light);">
+              Independent Primary Financial Intelligence · Mumbai, India
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Terminal Navigation</h4>
+            <ul>
+              <li><a href="#open-ipos">Open Issues</a></li>
+              <li><a href="#upcoming">Upcoming IPOs</a></li>
+              <li><a href="#gmp">GMP Table</a></li>
+              <li><a href="#allotment">Allotment Checkers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Compliance</h4>
+            <ul>
+              <li><a href="#">Editorial Charter</a></li>
+              <li><a href="#">SEBI Compliance</a></li>
+              <li><a href="#">Corrections Log</a></li>
+              <li><a href="#">Privacy &amp; Terms</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="legal-disclaimer">
+          <strong>Mandatory Disclosure:</strong> IPO Bulletin is an independent research platform. We are not registered as an investment advisor or research analyst under SEBI regulations. Information presented is strictly for educational purposes and should not be construed as investment advice. Grey Market Premium (GMP) is an unregulated, unofficial metric and does not reflect guaranteed listing performance.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Theme toggle
+    const toggleBtn = document.getElementById('theme-toggle');
+    toggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+    });
+
+    // Chart 1: Nifty 50 Line Chart
+    const ctxNifty = document.getElementById('niftyChart').getContext('2d');
+    new Chart(ctxNifty, {
+      type: 'line',
+      data: {
+        labels: ['09:15', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '15:30'],
+        datasets: [{
+          label: 'Nifty 50',
+          data: [23072, 23110, 23095, 23130, 23125, 23160, 23140, 23146],
+          borderColor: '#2563EB',
+          backgroundColor: 'rgba(37, 99, 235, 0.05)',
+          borderWidth: 2,
+          pointRadius: 2,
+          pointHoverRadius: 5,
+          tension: 0.2,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#090D16',
+            padding: 8,
+            titleFont: { size: 11, family: 'Space Grotesk' },
+            bodyFont: { size: 12, weight: 'bold', family: 'Space Grotesk' },
+            callbacks: {
+              label: (ctx) => ` Index: ${ctx.parsed.y.toLocaleString('en-IN')}`
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 10, family: 'Inter' } } },
+          y: { grid: { color: '#F1F5F9' }, ticks: { font: { size: 10, family: 'Inter' } } }
+        }
+      }
+    });
+
+    // Chart 2: Open Issues Subscription Bar Chart
+    const ctxSub = document.getElementById('subChart').getContext('2d');
+    new Chart(ctxSub, {
+      type: 'bar',
+      data: {
+        labels: ['HD Fire Protect', 'Paramotor Digital', 'Enviro Infra (Anchor)'],
+        datasets: [{
+          label: 'Subscription (×)',
+          data: [14.8, 28.4, 4.2],
+          backgroundColor: ['#2563EB', '#D97706', '#64748B'],
+          borderRadius: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#090D16',
+            padding: 8,
+            callbacks: {
+              label: (ctx) => ` Bids: ${ctx.parsed.y}×`
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 10, family: 'Inter' } } },
+          y: { grid: { color: '#F1F5F9' }, ticks: { font: { size: 10, family: 'Inter' } } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
