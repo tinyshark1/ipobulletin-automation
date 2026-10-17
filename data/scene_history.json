@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-03T18:26:01",
-   "slug": "gold-retail-price-trends-global-market-influences-on-oct-3",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "974d2b3a266c2d2f",
-   "story": "ipo_open",
-   "sector": "retail",
-   "scene_id": "sector:retail:0",
-   "setting": "in Kochi",
-   "shot": "medium shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true
-  },
-  {
    "date": "2026-10-04T02:35:24",
    "slug": "rbi-mpc-october-policy-signals-for-rates-market-stability",
    "model": "gemini-3.1-flash-image",
@@ -2787,24 +2769,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "EUROPEAN EQUITIES \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-10-17T07:59:17",
+   "slug": "nicholas-sleep-s-investment-principles",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "77d7d7f32536abfe",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Lucknow",
+   "shot": "close-up detail shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "people in an office reviewing financial charts on computer screens and printed reports",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "NICHOLAS SLEEP'S INVESTMENT PR \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.714
+  "2026-10": 11.753
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 202
+  "2026-10": 203
  },
- "provider_seq": 206,
+ "provider_seq": 207,
  "spend": {
-  "2026-10": 0.06
+  "2026-10": 0.061
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 78,
-   "profile": 48
+   "vision": 79,
+   "profile": 49
   }
  }
 }

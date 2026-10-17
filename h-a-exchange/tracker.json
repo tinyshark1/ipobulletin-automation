@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5789,
+      "title": "Nicholas Sleep's Investment Principles: Patience, Conviction & Long-Term Alpha Generation",
+      "link": "https://ipobulletin.com/expert-opinions/nicholas-sleep-s-investment-principles/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-17 07:59:23 AM IST"
+    },
+    {
       "id": 5783,
       "title": "BSE 500 Top Gainers: 15 Stocks Rally 5 Days Straight, Sensex Up 3.11%",
       "link": "https://ipobulletin.com/market-analysis/bse-top-gainers-stocks-rally/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/china-s-central-bank-global/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-16 10:00:52 AM IST"
-    },
-    {
-      "id": 5676,
-      "title": "Welspun Corp: 230% YTD Surge, Q2 Outlook & Valuation Multiples",
-      "link": "https://ipobulletin.com/market-analysis/welspun-corp-ytd-surge-q2/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-16 09:02:03 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-17 06:59:00 AM IST",
+  "last_updated_at": "2026-10-17 07:59:23 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 06:59:00 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 07:59:23 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-17T13:29:23+05:30",
+      "outcome": "published",
+      "reason": "#5789",
+      "run_id": "39015516013",
+      "run_number": "1481",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          5789
+        ]
+      }
+    },
     {
       "at": "2026-10-17T12:29:00+05:30",
       "outcome": "published",
@@ -1066,25 +1085,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 0
-      }
-    },
-    {
-      "at": "2026-10-13T20:28:17+05:30",
-      "outcome": "published",
-      "reason": "#5510",
-      "run_id": "38417534788",
-      "run_number": "1370",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 119,
-        "posts": [
-          5510
-        ]
       }
     }
   ]
