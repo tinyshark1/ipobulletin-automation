@@ -527,3 +527,200 @@ def test_l1_finalize_and_cap_reached_report_to_wordpress(tmp_path, monkeypatch):
     assert ro.main(["finalize", "--status", "failure"]) == 0
     assert len(sent) == 2 and sent[1][0] == "failed" and "failure" in sent[1][1]
 
+
+def test_living_article_unchanged_facts_no_update_no_indexnow(tmp_path, monkeypatch):
+    """Verifies that when an IPO's facts have not changed, no update is made and IndexNow is never called."""
+    from publisher import living_article as la
+    monkeypatch.setattr(la, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(la, "DB_FILE", tmp_path / "published.db")
+    monkeypatch.setattr(la, "FACTS_FILE", tmp_path / "living_article_facts.json")
+
+    con = sqlite3.connect(str(tmp_path / "published.db"))
+    con.execute("CREATE TABLE published_articles (id INTEGER PRIMARY KEY, wp_post_id INTEGER, title TEXT, source_url TEXT, published_at TIMESTAMP, category TEXT, entity TEXT, status TEXT DEFAULT 'publish')")
+    con.execute("INSERT INTO published_articles (wp_post_id, title, source_url, published_at, category, entity) VALUES (?, ?, ?, ?, ?, ?)",
+                (5501, "Sathya Auto IPO Review & Subscription", "https://ipobulletin.com/sathya-auto-ipo/",
+                 utc(at(8)), "Mainboard IPO", "Sathya Auto"))
+    con.commit()
+    con.close()
+
+    mock_calendar = [{
+        "companyName": "Sathya Auto Components Limited",
+        "issueStartDate": "2026-10-01",
+        "issueEndDate": "2026-10-05",
+        "subscription": {
+            "timesSubscribed": "2.40",
+            "categories": {"retail": "4.20", "qib": "1.10", "nii": "3.50"}
+        },
+        "gmp": "45"
+    }]
+
+    updates_made = []
+    indexnow_calls = []
+
+    def mock_getter(wp_id):
+        return "<p>Sathya Auto is a leading automotive components manufacturer.</p>"
+
+    def mock_updater(post_id, updated_content, facts_changed=False, **kw):
+        updates_made.append((post_id, updated_content, facts_changed))
+        return True
+
+    import seo.indexnow_client as inc
+    monkeypatch.setattr(inc, "submit_to_indexnow", lambda urls: indexnow_calls.append(urls))
+
+    # 1. First run: facts are new -> update should succeed and record facts hash
+    res1 = la.refresh_active_ipo_living_article(
+        at(10),
+        calendar_data=mock_calendar,
+        content_getter=mock_getter,
+        post_updater=mock_updater
+    )
+    assert res1 is not None
+    assert res1["id"] == 5501
+    assert len(updates_made) == 1
+    assert updates_made[0][2] is True
+
+    # 2. Second run: identical facts -> MUST skip update! Returns None, no updater call, no IndexNow call
+    updates_made.clear()
+    indexnow_calls.clear()
+
+    res2 = la.refresh_active_ipo_living_article(
+        at(12),
+        calendar_data=mock_calendar,
+        content_getter=mock_getter,
+        post_updater=mock_updater
+    )
+    assert res2 is None, f"Expected None on unchanged facts, got: {res2}"
+    assert len(updates_made) == 0, "Post updater was called despite unchanged facts!"
+    assert len(indexnow_calls) == 0, "IndexNow was pinged despite unchanged facts!"
+
+
+def test_living_article_changed_subscription_replaces_box():
+    """Verifies that multiple updates replace the top .ipob-update box in-place (never stacked) and new numbers appear."""
+    import re
+    from publisher import living_article as la
+
+    initial_html = "<p>Intro paragraph of the canonical article.</p><p>Second paragraph.</p>"
+
+    # Update 1: Day 1 subscription (Retail 1.20x, Total 0.80x)
+    facts_day1 = {
+        "milestone": "subscription-update",
+        "total_sub": "0.80x",
+        "retail_sub": "1.20x",
+        "unofficial_gmp": "₹35",
+    }
+    t1 = at(11)
+    box1_html = la.build_lifecycle_update_html("Sathya Auto", "subscription-update", facts_day1, t1)
+    html_after_u1 = la.build_living_article_update(initial_html, box1_html, update_time=t1, milestone="subscription-update")
+
+    # Update 2: Day 2 subscription changes to (Retail 4.20x, Total 2.40x)
+    facts_day2 = {
+        "milestone": "subscription-update",
+        "total_sub": "2.40x",
+        "retail_sub": "4.20x",
+        "unofficial_gmp": "₹45",
+    }
+    t2 = at(15)
+    box2_html = la.build_lifecycle_update_html("Sathya Auto", "subscription-update", facts_day2, t2)
+    html_after_u2 = la.build_living_article_update(html_after_u1, box2_html, update_time=t2, milestone="subscription-update")
+
+    # Verify: Exactly ONE top box in HTML (replaced, not stacked)
+    top_boxes = re.findall(r'<div class="ipob-update ipob-whatchanged"', html_after_u2)
+    assert len(top_boxes) == 1, f"Expected exactly 1 top update box, found {len(top_boxes)}"
+
+    # Verify: New numbers are present
+    assert "4.20x" in html_after_u2
+    assert "2.40x" in html_after_u2
+    assert "Unofficial GMP:" in html_after_u2
+    assert "₹45" in html_after_u2
+
+    # Verify: Old top box numbers are replaced in the active box
+    top_box_range = la._extract_top_box_range(html_after_u2)
+    assert top_box_range is not None
+    top_box_str = html_after_u2[top_box_range[0]:top_box_range[1]]
+    assert "4.20x" in top_box_str
+    assert "1.20x" not in top_box_str
+
+    # Verify: CSS classes only, no inline style= attribute anywhere in the update box
+    assert 'style="' not in top_box_str
+    assert "style='" not in top_box_str
+    assert "This canonical coverage updates in-place" not in html_after_u2
+
+
+def test_living_article_max_one_timeline_line_per_milestone_per_day():
+    """Verifies that multiple updates for the same milestone on the same day maintain at most 1 timeline line in history."""
+    import re
+    from publisher import living_article as la
+
+    article_html = "<p>Opening paragraph.</p><p>Key details.</p>"
+
+    # 3 updates on the SAME DAY (2026-10-02) for milestone "subscription-update"
+    day1_times = [at(10, day=2), at(13, day=2), at(16, day=2)]
+    subs = ["1.10x", "2.30x", "3.80x"]
+
+    current_html = article_html
+    for t, sub in zip(day1_times, subs):
+        facts = {"milestone": "subscription-update", "total_sub": sub, "retail_sub": f"{float(sub[:-1])*1.5:.2f}x"}
+        u_html = la.build_lifecycle_update_html("Apex Solar", "subscription-update", facts, t)
+        current_html = la.build_living_article_update(
+            current_html,
+            u_html,
+            update_time=t,
+            milestone="subscription-update",
+            milestone_line=f"Subscription updated (Total: {sub})"
+        )
+
+    # Verify after 3 same-day updates: exactly 1 top box and at most 1 timeline history line for Day 2
+    top_boxes = re.findall(r'<div class="ipob-update ipob-whatchanged"', current_html)
+    assert len(top_boxes) == 1, f"Expected 1 top box, got {len(top_boxes)}"
+
+    day1_items = re.findall(r'<li class="ipob-timeline-item"[^>]*data-day="2026-10-02"', current_html)
+    assert len(day1_items) == 1, f"Expected exactly 1 timeline line for 2026-10-02, got {len(day1_items)}"
+    assert "3.80x" in current_html
+
+    # Now an update on the NEXT DAY (2026-10-03) for milestone "allotment-day"
+    t_day2 = at(11, day=3)
+    facts_day2 = {"milestone": "allotment-day", "allotment_date": "2026-10-03", "registrar": "Link Intime"}
+    u_html2 = la.build_lifecycle_update_html("Apex Solar", "allotment-day", facts_day2, t_day2)
+    current_html = la.build_living_article_update(
+        current_html,
+        u_html2,
+        update_time=t_day2,
+        milestone="allotment-day",
+        milestone_line="Allotment finalized today"
+    )
+
+    # Verify: still exactly 1 top box (now allotment)
+    top_boxes = re.findall(r'<div class="ipob-update ipob-whatchanged"', current_html)
+    assert len(top_boxes) == 1
+    top_box_range = la._extract_top_box_range(current_html)
+    assert top_box_range is not None
+    assert "allotment-day" in current_html[top_box_range[0]:top_box_range[1]]
+
+    # Prior Day 2 subscription is preserved in timeline history (1 item for Day 2)
+    day1_hist = re.findall(r'<li class="ipob-timeline-item"[^>]*data-day="2026-10-02"', current_html)
+    assert len(day1_hist) == 1
+
+    # Now an update on Day 4 (2026-10-04) for milestone "listing-day"
+    t_day3 = at(10, day=4)
+    facts_day3 = {"milestone": "listing-day", "listing_price": "₹150", "issue_price": "₹120", "listing_gain_pct": "+25.0%"}
+    u_html3 = la.build_lifecycle_update_html("Apex Solar", "listing-day", facts_day3, t_day3)
+    current_html = la.build_living_article_update(
+        current_html,
+        u_html3,
+        update_time=t_day3,
+        milestone="listing-day",
+        milestone_line="Shares listed at ₹150 (+25%)"
+    )
+
+    # Verify: exactly 1 top box (now listing)
+    top_boxes = re.findall(r'<div class="ipob-update ipob-whatchanged"', current_html)
+    assert len(top_boxes) == 1
+    top_box_range = la._extract_top_box_range(current_html)
+    assert top_box_range is not None
+    assert "listing-day" in current_html[top_box_range[0]:top_box_range[1]]
+
+    # Verify: timeline history now has 2 lines: Day 2 subscription and Day 3 allotment
+    all_items = re.findall(r'<li class="ipob-timeline-item"', current_html)
+    assert len(all_items) == 2, f"Expected 2 timeline items across prior milestones, got {len(all_items)}"
+
+

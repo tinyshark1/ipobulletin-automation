@@ -142,10 +142,10 @@ def push_state(message: str, branch: str = DEFAULT_BRANCH, retries: int = 3) -> 
             if (temp_dir / p_str).exists():
                 _run(["git", "add", "-A", p_str], cwd=temp_dir)
 
-        # Explicitly force-add bot state files that are gitignored on main (e.g. data/living_update_log.jsonl)
-        living_log = temp_dir / "data" / "living_update_log.jsonl"
-        if living_log.exists():
-            _run(["git", "add", "-f", "data/living_update_log.jsonl"], cwd=temp_dir)
+        # Explicitly force-add bot state files that are gitignored on main (e.g. data/living_update_log.jsonl, data/living_article_facts.json)
+        for bot_f in ("data/living_update_log.jsonl", "data/living_article_facts.json"):
+            if (temp_dir / bot_f).exists():
+                _run(["git", "add", "-f", bot_f], cwd=temp_dir)
 
         status = _run(["git", "status", "--porcelain"], cwd=temp_dir)
         if not status.stdout.strip():

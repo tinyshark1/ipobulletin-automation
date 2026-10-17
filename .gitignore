@@ -43,6 +43,7 @@ data/entity_backfill_log.jsonl
 # Subscriber addresses must never be committed (publish.yml commits data/)
 data/subscribers.json
 data/living_update_log.jsonl
+data/living_article_facts.json
 tests/wp/node_modules/
 tests/wp/package-lock.json
 tests/wp/package.json
