@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-03T17:47:24",
-   "slug": "nifty-50-downturn-why-50-of-stocks-are-in-bear-territory-investor-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "2e27276b6b6f632b",
-   "story": "market_wrap",
-   "sector": null,
-   "scene_id": "story:market_wrap:3",
-   "setting": "in Bengaluru",
-   "shot": "low-angle shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-03T17:48:20",
    "slug": "vedanta-group-unpacking-dividend-strategies-shareholder-payouts",
    "model": "gemini-3.1-flash-image",
@@ -2784,23 +2766,42 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-10-17T04:59:42",
+   "slug": "gary-marcus-s-ai-bubble",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "f3ec6c6c64861818",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Jaipur",
+   "shot": "medium shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "GARY MARCUS'S AI BUBBLE WARNIN \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.569
+  "2026-10": 11.636
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 199
+  "2026-10": 200
  },
- "provider_seq": 203,
+ "provider_seq": 204,
  "spend": {
-  "2026-10": 0.0576
+  "2026-10": 0.058
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 75,
+   "vision": 76,
    "profile": 46
   }
  }
