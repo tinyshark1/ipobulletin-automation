@@ -64,6 +64,23 @@ def log_skip(title: str, reason: str, entity: str = "", details: Optional[Dict[s
         pass
 
 
+# ---- Off-mission topic guard (>= 70% IPO / Primary market focus) ----------------------------------------------
+OFF_MISSION_PATTERNS = [
+    re.compile(r"\b(?:european equities|stoxx\s*600|ftse\s*100|dax\s*40|cac\s*40)\b", re.I),
+    re.compile(r"\b(?:nicholas sleep|warren buffett philosophy|munger wisdom|investor biography)\b", re.I),
+    re.compile(r"\b(?:wall street opening bell|s&p 500 closes|dow jones falls)\b", re.I),
+]
+
+
+def check_off_mission_topic(title: str, summary: str = "") -> Tuple[bool, str]:
+    """Blocks off-mission topics that dilute IPO authority (e.g. European equities, generic US macro, investor biographies)."""
+    comb = f"{title} {summary}"
+    for pat in OFF_MISSION_PATTERNS:
+        if pat.search(comb):
+            return False, f"off-mission topic blocked: matches '{pat.pattern}'"
+    return True, ""
+
+
 # ---- 1. same company within 48 h ------------------------------------------------------------------------------
 _RECENT: Dict[str, List[Dict]] = {}
 

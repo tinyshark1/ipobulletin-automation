@@ -64,6 +64,11 @@ const IPOB_HUBS_LEGACY_301_MAP = array(
 	'ipo/tata-sons-ipo'                             => 'ipo/tata-capital-ipo',
 	'ipo/bank-of-baroda-ipo'                        => 'ipo',
 	'ipo/shah-investor-s-home-ipo'                  => 'ipo',
+	'ipo/anchor-investor-portion-ipo'               => 'ipo',
+	'ipo/asba-process-ipo'                          => 'ipo',
+	'ipo/ai-ipo'                                    => 'upcoming-ipos',
+	'ipo/ashish-kacholia-ipo'                       => 'ipo',
+	'ipo/assetgro-fintech-ipo'                      => 'upcoming-ipos',
 	'author/raj-verma'                              => 'about-us',
 );
 

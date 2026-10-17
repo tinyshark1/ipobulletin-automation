@@ -62,7 +62,7 @@ jobs:
           WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
           WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
           PUBLISH_LAYER: 'L1'
-          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '10' }}
+          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '6' }}
           MIN_GAP_MINUTES: ${{ vars.MIN_GAP_MINUTES || '25' }}
           CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'off' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
@@ -146,7 +146,7 @@ jobs:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           # Daily cap per IST day + cap-exempt breaking news (content/publish_pace.py); skips are logged to
           # data/skipped_posts.jsonl, published posts to data/publish_log.jsonl
-          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '10' }}
+          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '6' }}
           MIN_GAP_MINUTES: ${{ vars.MIN_GAP_MINUTES || '25' }}
           CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'off' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
@@ -191,7 +191,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '10' }}
+          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '6' }}
           NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
           OWNER_ALERT_TO: ${{ secrets.OWNER_ALERT_TO }}
           DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}

@@ -7,17 +7,18 @@
 
 ---
 
-## 1. Editorial Voice & Plain-English Principles
-1. **Newsroom Standard**: Write with the calm, factual precision of a senior Indian markets desk editor (*Livemint*, *Business Standard*, *Reuters India*).
-2. **Plain English First**:
-   - Prefer short, direct sentences (15–22 words on average).
-   - Use active voice (*"The company allocated 45 lakh shares to anchor investors"* instead of *"An allocation of 45 lakh shares was made"*).
-   - Explain financial and regulatory terms inline the first time they appear:
-     - **Fresh Issue vs. OFS**: Clarify how much money goes into the company's balance sheet (Fresh Issue) vs. how much goes to selling shareholders (Offer for Sale).
-     - **QIB / NII / RII**: Briefly explain Institutional (QIB), Non-Institutional / HNI (sNII ₹2–10 lakh, bNII >₹10 lakh), and Retail (<₹2 lakh) quotas.
-     - **GMP**: Always define Grey Market Premium as an unofficial, unregulated over-the-counter premium ahead of listing.
-     - **Valuation Metrics**: State what P/E (Price-to-Earnings), RoNW (Return on Net Worth), or EV/EBITDA means in context when comparing with listed sector peers.
-3. **Zero AI Clichés & Zero Hype**:
+## 1. Editorial Voice & Plain-English Principles (Writing Engine v2)
+1. **The Voice**: "A sharp friend who works in markets explaining it over chai." Calm, direct, jargon-free, authoritative yet completely conversational.
+2. **The Lead**: Must state the one key number + why it matters, in **<= 2 sentences**.
+3. **The "In Short" Box**: Every post starts with a 3-line executive takeaway:
+   - *What happened* (Exact core number in 1 clear sentence).
+   - *What it means for you* (Concrete ₹ impact or valuation context).
+   - *What's next* (Upcoming date and milestone to check).
+4. **Concrete Rupee Examples**: Always include real-world math (e.g. 1 lot ₹14,850, portfolio impact in ₹).
+5. **Story-Type Templates**: Use the right template for the story (IPO vs Market Move vs Explainer Guide). Never insert "Lot Economics" or "Issue Snapshot" tables into market index moves or educational explainers!
+6. **Calendar & Quarter Accuracy**: In India, earnings announced in October are **Q2 FY27** results, NOT Q3.
+7. **Zero Banned Filler & Zero Hype**:
+   - Never use banned corporate boilerplate: *"signals returning confidence among market participants"*, *"navigating choppy waters"*, *"strategic catalyst"*, *"bolsters"*, *"decoding"*.
    - Never open or close sections with filler transitions (*"In the fast-paced world of Indian equities"*, *"Delving deeper"*, *"It is worth noting"*, *"In conclusion"*).
    - Never use sensational adjectives (*"blockbuster"*, *"skyrocketing"*, *"mouth-watering"*, *"multibagger"*). Let the verified numbers speak for themselves.
 

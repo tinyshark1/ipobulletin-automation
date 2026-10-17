@@ -478,6 +478,13 @@ def _run():
             rules.log_skip(item.get("title", ""), stale, source_url=item.get("url", ""))
             continue
 
+        # Off-mission topic: European equities, investor biography, or generic global macro
+        ok_mission, mission_why = rules.check_off_mission_topic(item.get("title", ""), item.get("summary", ""))
+        if not ok_mission:
+            print(f"[SKIP OFF-MISSION] {mission_why}: '{(item.get('title') or '')[:60]}' not generated.")
+            rules.log_skip(item.get("title", ""), mission_why, source_url=item.get("url", ""))
+            continue
+
         # A. AI Content Generation Grounded in Verified Dossier
         dossier = item.get("verified_dossier")
         article_data = generate_article(item, dossier=dossier)
@@ -505,6 +512,9 @@ def _run():
         content_html = article_data.get("content_html", "")
         image_query = article_data.get("image_query", title)
         entity_name = dossier.get("entity") if dossier else ""
+        skills_ran = article_data.get("_skills_executed", [])
+        if skills_ran:
+            print(f"[SKILLS] Executed: {', '.join(skills_ran)} | Editor Score: {article_data.get('_editor_score', 'N/A')}/10")
 
         # Pre-publish collision check: Ensure title or entity was not published by a concurrent process
         if is_duplicate(item.get("url", ""), title, entity=entity_name):
@@ -641,7 +651,9 @@ def _run():
                             existing_content = get_post_content(wp_id)
                             if existing_content:
                                 merged_content = build_living_article_update(existing_content, content_html)
-                                if update_living_post(wp_id, merged_content):
+                                from quality.publish_rules import hard_new_facts, looks_like_hard_news
+                                facts_changed = bool(hard_new_facts(title, content_html, target_entity, []) or looks_like_hard_news(item))
+                                if update_living_post(wp_id, merged_content, facts_changed=facts_changed):
                                     print(f"[OK] Routed incremental story to living post #{wp_id} for '{target_entity}'.")
                                     pace.log_published(title, wp_id, "living-update", "incremental lifecycle update")
                                     run_outcome.note_published(wp_id, f"[LIVING UPDATE] {title}")

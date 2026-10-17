@@ -79,12 +79,12 @@ def test_fifteen_slots_spread_over_the_day_never_by_noon(tmp_path, monkeypatch):
     assert sum(1 for h in times if h < 12) == 5                           # not used up by noon
 
 
-def test_daily_post_cap_defaults_to_ten(monkeypatch):
+def test_daily_post_cap_defaults_to_six(monkeypatch):
     monkeypatch.delenv("DAILY_POST_CAP", raising=False)
-    assert pace.daily_cap() == 10
+    assert pace.daily_cap() == 6
 
 
-def test_default_daily_cap_ten_enforces_ten_regular_slots(tmp_path, monkeypatch):
+def test_default_daily_cap_six_enforces_six_regular_slots(tmp_path, monkeypatch):
     monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
     monkeypatch.delenv("FORCE_PUBLISH", raising=False)
     monkeypatch.delenv("DAILY_POST_CAP", raising=False)
@@ -98,8 +98,8 @@ def test_default_daily_cap_ten_enforces_ten_regular_slots(tmp_path, monkeypatch)
             con.commit()
             con.close()
             times.append(h)
-    assert len(times) == 10 and times[0] == 7 and times[-1] == 16
-    assert pace.slot(at(17), db)[0] == "cap-exempt"
+    assert len(times) == 6 and times[0] == 7 and times[-1] == 12
+    assert pace.slot(at(13), db)[0] == "cap-exempt"
 
 
 def test_cap_is_per_ist_calendar_day_not_utc(tmp_path):
