@@ -17,17 +17,47 @@ def test_story_type_detection():
     assert detect_story_type("HD Fire Protect Lists at 12% Premium on Debut", {"category": "Listing Day Reviews"}) == STORY_LISTING_DAY
     assert detect_story_type("Hexaware Technologies IPO: Price Band and Dates", {"category": "IPO News & Analysis"}) == STORY_IPO
 
-def test_indian_fy_quarter_validation():
-    # October is Q2 of Indian FY, NOT Q3!
-    ok, msg, fixed = validate_indian_fy_quarter(10, "Nifty IT rallied on strong Q3 results from tech majors.")
-    assert not ok
-    assert "Q2" in fixed
-    assert "Q3" not in fixed
+def test_indian_fy_quarter_validation_four_cases():
+    # Case a: Indian company in Oct with bare "Q3 results" -> rewrites to Q2
+    ok_a, msg_a, fixed_a = validate_indian_fy_quarter(
+        10, "Nifty IT rallied on strong Q3 results from tech majors.",
+        story_type=STORY_MARKET_MOVE, entity="TCS"
+    )
+    assert not ok_a
+    assert "Q2 results" in fixed_a
+    assert "Q3 results" not in fixed_a
 
-    # October with Q2 results is valid
-    ok2, msg2, fixed2 = validate_indian_fy_quarter(10, "TCS announced stellar Q2 results.")
-    assert ok2
-    assert "Q2" in fixed2
+    # Case b: "Q3 FY26" -> NEVER touched
+    ok_b, msg_b, fixed_b = validate_indian_fy_quarter(
+        10, "Management provided guidance for Q3 FY26 performance.",
+        story_type=STORY_IPO, entity="Hexaware Technologies"
+    )
+    assert ok_b
+    assert "Q3 FY26" in fixed_b
+
+    # Case c: "Q3 2026" -> NEVER touched
+    ok_c, msg_c, fixed_c = validate_indian_fy_quarter(
+        10, "Target timeline for expansion is Q3 2026 earnings.",
+        story_type=STORY_IPO, entity="Swiggy"
+    )
+    assert ok_c
+    assert "Q3 2026" in fixed_c
+
+    # Case d: Global/US story (e.g. Tesla, Anthropic, Wall Street) -> NEVER touched
+    ok_d1, msg_d1, fixed_d1 = validate_indian_fy_quarter(
+        10, "Tesla reports Q3 results as deliveries hit quarterly record.",
+        story_type="global_ipo", entity="Tesla"
+    )
+    assert ok_d1
+    assert "Q3 results" in fixed_d1
+
+    ok_d2, msg_d2, fixed_d2 = validate_indian_fy_quarter(
+        10, "Anthropic expands infrastructure ahead of Q3 earnings reports.",
+        story_type=STORY_IPO, entity="Anthropic"
+    )
+    assert ok_d2
+    assert "Q3 earnings" in fixed_d2
+
 
 def test_score_and_edit_article_removes_banned_phrases():
     sample_html = """
@@ -43,10 +73,46 @@ def test_score_and_edit_article_removes_banned_phrases():
     cleaned = res["content_html"]
     assert "returning confidence among market participants" not in cleaned
     assert "Lot Economics" not in cleaned
-    assert len(res["skills_executed"]) == 4
-    assert "fintech-editorial-writer-v2" in res["skills_executed"]
-    assert "ipo-fact-checker" in res["skills_executed"]
+    # Honest labels: only what actually executed
+    assert "writing-engine-v2-editor-pass" in res["skills_executed"]
+    assert "fintech-editorial-writer-v2" not in res["skills_executed"]
+    assert "ipo-fact-checker" not in res["skills_executed"]
+    assert "thumbnail-art-director" not in res["skills_executed"]
+    assert "seo-growth-auditor" not in res["skills_executed"]
     assert res["overall_score"] > 0
+
+
+def test_title_quarter_handling():
+    # Indian company bare Q3 in headline -> rewrites to Q2
+    res_in = score_and_edit_article(
+        title="TCS Q3 Results: Profit Up 5% on Cloud Demand",
+        content_html="<p>TCS announced solid numbers.</p>",
+        story_type=STORY_IPO,
+        entity="TCS",
+        publish_month=10
+    )
+    assert "Q2 Results" in res_in["title"]
+    assert "indian-fy-quarter-validator" in res_in["skills_executed"]
+
+    # Global company in headline -> NOT touched
+    res_us = score_and_edit_article(
+        title="Tesla Q3 Results: Deliveries Top Wall Street Forecasts",
+        content_html="<p>Tesla announced solid numbers.</p>",
+        story_type=STORY_IPO,
+        entity="Tesla",
+        publish_month=10
+    )
+    assert "Tesla Q3 Results" in res_us["title"]
+
+    # Explicit FY26 in headline -> NOT touched
+    res_fy = score_and_edit_article(
+        title="TCS Q3 FY26 Results Preview: What to Expect",
+        content_html="<p>TCS preview numbers.</p>",
+        story_type=STORY_IPO,
+        entity="TCS",
+        publish_month=10
+    )
+    assert "Q3 FY26 Results" in res_fy["title"]
 
 def test_off_mission_topic_guard():
     # Off-mission European equities should be blocked

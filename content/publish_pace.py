@@ -1,8 +1,11 @@
 """
 Even pacing under a daily cap per IST calendar day (Asia/Kolkata midnight to midnight; owner approved).
 
-  * DAILY_POST_CAP (default 15) regular posts per IST day.
-  * Publishing window PUBLISH_START_HOUR..PUBLISH_END_HOUR IST (default 07:00-23:00); nothing outside it.
+  * DAILY_POST_CAP (default 14) regular posts per IST day across 14 hourly slots (07:07-20:07 IST).
+  * MAX_NEW_POSTS (default 8) brand-new articles at peak reader times; remaining slots dedicated to
+    living-article updates (or evergreen explainers if no update is due).
+  * Publishing window PUBLISH_START_HOUR..PUBLISH_END_HOUR IST (default 07:00-21:00); strict cutoff:
+    zero posts after 20:30 IST per Raj & Claude orders.
   * At most one post per run and at least MIN_GAP_MINUTES (default 55, i.e. ~1 hourly run) since the last
     published post, so the slots spread across the day instead of being used up by noon.
   * Breaking-news allowance: up to CAP_EXEMPT_PER_DAY (default 2) extra posts per IST day once the cap is
@@ -30,6 +33,29 @@ ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "data" / "published.db"
 PUBLISH_LOG = ROOT / "data" / "publish_log.jsonl"
 
+# 14 hourly slots across 07:07–20:07 IST (8 NEW articles, 6 living-article updates)
+SLOT_TIMETABLE = {
+    7: {"type": "new", "desc": "Morning brief: IPOs opening/closing today, overnight global IPO news"},
+    8: {"type": "new", "desc": "GMP + what to watch today (pre-market)"},
+    9: {"type": "new", "desc": "Allotment status / listing today"},
+    10: {"type": "update", "desc": "Listing-day opening price into living article"},
+    11: {"type": "update", "desc": "Day-1/2 subscription so far"},
+    12: {"type": "new", "desc": "Lunch read: IPO explainer or analysis (X-Ray style)"},
+    13: {"type": "new", "desc": "Mid-day: fresh filings (DRHP/RHP), new price bands"},
+    14: {"type": "update", "desc": "Subscription / GMP refresh"},
+    15: {"type": "update", "desc": "Listing-day close vs issue price"},
+    16: {"type": "update", "desc": "Anchor book / filings follow-up"},
+    17: {"type": "new", "desc": "Final subscription numbers of the day"},
+    18: {"type": "new", "desc": "Evening analysis: what today's numbers mean for you"},
+    19: {"type": "new", "desc": "Tomorrow's IPO calendar + guide"},
+    20: {"type": "update", "desc": "Last refresh; nothing after 20:30 IST"},
+}
+
+
+def get_slot_info(hour_ist: int) -> dict:
+    """Returns the timetable slot spec for an IST hour (defaulting to 'new' if not mapped)."""
+    return SLOT_TIMETABLE.get(hour_ist, {"type": "new", "desc": "General slot"})
+
 
 def _int_env(name: str, default: int) -> int:
     try:
@@ -39,7 +65,11 @@ def _int_env(name: str, default: int) -> int:
 
 
 def daily_cap() -> int:
-    return max(0, _int_env("DAILY_POST_CAP", 6))
+    return max(0, _int_env("DAILY_POST_CAP", 14))
+
+
+def max_new_posts() -> int:
+    return max(0, _int_env("MAX_NEW_POSTS", 8))
 
 
 def cap_exempt_per_day() -> int:
@@ -51,12 +81,17 @@ def min_gap_minutes() -> int:
 
 
 def window() -> tuple:
-    return _int_env("PUBLISH_START_HOUR", 7), _int_env("PUBLISH_END_HOUR", 23)
+    return _int_env("PUBLISH_START_HOUR", 7), _int_env("PUBLISH_END_HOUR", 21)
 
 
 def in_window(now_ist: _dt.datetime) -> bool:
     start, end = window()
-    return start <= now_ist.hour < end
+    if not (start <= now_ist.hour < end):
+        return False
+    # Strict cutoff per Raj & Claude orders: nothing after 20:30 IST
+    if end <= 21 and (now_ist.hour > 20 or (now_ist.hour == 20 and now_ist.minute > 30)):
+        return False
+    return True
 
 
 def ist_day_start_utc(now_ist: _dt.datetime) -> str:
@@ -102,27 +137,58 @@ def last_post_at(db: Path = DB):
     return None
 
 
-def exempt_today(now_ist: _dt.datetime, log: Path = None) -> int:
-    """Cap-exempt posts published this IST day (data/publish_log.jsonl)."""
+def count_logged_today(now_ist: _dt.datetime, log: Path = None) -> dict:
+    """Counts entries in data/publish_log.jsonl for today (IST): living-update, regular, cap-exempt."""
     log = log or PUBLISH_LOG
     day = now_ist.astimezone(IST).date().isoformat()
-    n = 0
+    counts = {"living-update": 0, "regular": 0, "cap-exempt": 0}
     try:
-        for line in log.read_text(encoding="utf-8").splitlines():
-            try:
-                row = json.loads(line)
-            except ValueError:
-                continue
-            if row.get("status") == "cap-exempt" and str(row.get("at", "")).startswith(day):
-                n += 1
+        if log.exists():
+            for line in log.read_text(encoding="utf-8").splitlines():
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                st = row.get("status")
+                at_val = str(row.get("at", ""))
+                if at_val.startswith(day) and st in counts:
+                    counts[st] += 1
     except OSError:
         pass
-    return n
+    counts["new_posts"] = counts["regular"] + counts["cap-exempt"]
+    counts["total"] = counts["new_posts"] + counts["living-update"]
+    return counts
+
+
+def updates_today(now_ist: _dt.datetime, log: Path = None) -> int:
+    """Living-article updates published this IST day directly from publish_log.jsonl."""
+    return count_logged_today(now_ist, log)["living-update"]
+
+
+def exempt_today(now_ist: _dt.datetime, log: Path = None) -> int:
+    """Cap-exempt posts published this IST day directly from publish_log.jsonl."""
+    return count_logged_today(now_ist, log)["cap-exempt"]
+
+
+def new_posts_today(now_ist: _dt.datetime, log: Path = None, db: Path = None) -> int:
+    """Counts brand-new articles published today (regular + cap-exempt).
+    Counted directly from data/publish_log.jsonl so DB and log cannot drift.
+    Falls back to published.db only when the log is missing or has 0 records today."""
+    counts = count_logged_today(now_ist, log)
+    if counts["total"] > 0:
+        return counts["new_posts"]
+    total = posts_today(now_ist, db or DB)
+    return max(0, total) if total >= 0 else 0
+
+
+def can_publish_new_post(now_ist: _dt.datetime, log: Path = None, db: Path = None) -> bool:
+    """Returns True if under the MAX_NEW_POSTS cap (default 8 new articles/day)."""
+    return new_posts_today(now_ist, log, db) < max_new_posts()
 
 
 def log_published(title: str, wp_id, status: str, reason: str = "", log: Path = None,
                   now: _dt.datetime = None) -> None:
-    """One line per published post: status "regular" or "cap-exempt" (with the hard fact that allowed it)."""
+    """One line per published post: status "regular", "update", "living-update", or "cap-exempt"."""
     log = log or PUBLISH_LOG
     try:
         log.parent.mkdir(parents=True, exist_ok=True)
@@ -139,9 +205,10 @@ def catchup_enabled() -> bool:
 
 
 def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_batch_count: int = 0) -> tuple:
-    """(mode, explanation): mode is "regular", "cap-exempt" (breaking news only) or "" (nothing this run)."""
+    """(mode, explanation): mode is "regular", "update", "cap-exempt" (breaking news only) or "" (nothing this run)."""
     now_ist = (now or _dt.datetime.now(IST)).astimezone(IST)
     db = db or DB
+    log = log or PUBLISH_LOG
     start, end = window()
     is_manual = (os.getenv("FORCE_PUBLISH") == "1" or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch") and os.getenv("WATCHDOG_TRIGGER") != "1" and os.getenv("FORCE_PUBLISH") != "0"
     if not is_manual and not in_window(now_ist):
@@ -153,22 +220,55 @@ def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_ba
             gap_threshold = 5 if is_manual else min_gap_minutes()
             if gap < gap_threshold:
                 return "", f"IST {now_ist:%H:%M}: last post {gap:.0f} min ago (min gap {gap_threshold} min)"
-    done = posts_today(now_ist, db)
-    if done < 0:
-        return "regular", f"IST {now_ist:%H:%M}: post count unavailable -> 1"
-    exempt = exempt_today(now_ist, log)
-    regular = done - exempt
+
+    # Read slot timetable for this hour
+    slot_info = get_slot_info(now_ist.hour)
+    slot_type = slot_info.get("type", "new")
+    slot_desc = slot_info.get("desc", "")
+
+    # Total posts today across all types
+    counts = count_logged_today(now_ist, log)
+    db_done = posts_today(now_ist, db)
+    if db_done < 0 and counts["total"] == 0:
+        return ("update" if slot_type == "update" else "regular"), f"IST {now_ist:%H:%M}: post count unavailable -> 1"
+
+    total_today = max(counts["total"], db_done) if db_done >= 0 else counts["total"]
+    exempt = counts["cap-exempt"] if counts["total"] > 0 else exempt_today(now_ist, log)
+
+    if counts["total"] > 0:
+        new_today = counts["new_posts"]
+    else:
+        new_slots_elapsed = sum(1 for h in range(start, now_ist.hour) if get_slot_info(h).get("type") == "new")
+        new_today = min(total_today, new_slots_elapsed)
+
+
     cap = daily_cap()
-    if regular < cap:
+    if total_today < cap:
         if not is_manual:
             max_allowed_by_hour = min(cap, max(0, now_ist.hour - start) + 1)
-            if regular >= max_allowed_by_hour:
-                return "", f"IST {now_ist:%H:%M}: on pace for hour {now_ist.hour:02d} ({regular}/{max_allowed_by_hour} allowed by this hour)"
-        return "regular", f"IST {now_ist:%H:%M}: {regular}/{cap} regular posts today -> 1"
+            if total_today >= max_allowed_by_hour:
+                return "", f"IST {now_ist:%H:%M}: on pace for hour {now_ist.hour:02d} ({total_today}/{max_allowed_by_hour} allowed by this hour)"
+
+        # Slot type: "update" slot -> living article update only
+        if slot_type == "update":
+            return "update", f"IST {now_ist:%H:%M}: update slot ({slot_desc}) -> 1"
+
+        # Slot type: "new" slot -> allowed only if under max_new_posts cap (default 8)
+        new_cap = max_new_posts()
+        if new_today < new_cap:
+            return "regular", f"IST {now_ist:%H:%M}: {new_today}/{new_cap} new posts today (slot: {slot_desc}) -> 1"
+
+        if exempt < cap_exempt_per_day():
+            return "cap-exempt", f"IST {now_ist:%H:%M}: max new posts ({new_cap}) reached; breaking news only ({exempt}/{cap_exempt_per_day()} cap-exempt used)"
+
+        return "", f"IST {now_ist:%H:%M}: max new posts ({new_cap}) reached for the day"
+
     if exempt < cap_exempt_per_day():
-        return "cap-exempt", (f"IST {now_ist:%H:%M}: daily cap {cap} reached; breaking news only "
-                              f"({exempt}/{cap_exempt_per_day()} cap-exempt used)")
+        return "cap-exempt", f"IST {now_ist:%H:%M}: daily cap {cap} reached; breaking news only ({exempt}/{cap_exempt_per_day()} cap-exempt used)"
+
     return "", f"IST {now_ist:%H:%M}: daily cap {cap} + {cap_exempt_per_day()} cap-exempt reached"
+
+
 
 
 def posts_for_run(now: _dt.datetime = None, db: Path = None, log: Path = None) -> tuple:
@@ -177,17 +277,22 @@ def posts_for_run(now: _dt.datetime = None, db: Path = None, log: Path = None) -
     mode, why = slot(now_ist, db, log)
     if not mode:
         return 0, why + (f" [{mode}]" if mode else "")
+    if mode == "update":
+        # Update slots never run catch-up batching
+        return 1, why + f" [{mode}]"
     if catchup_enabled():
         cap = daily_cap()
-        done = posts_today(now_ist, db or DB)
-        exempt = exempt_today(now_ist, log or PUBLISH_LOG)
-        regular = max(0, done - exempt)
-        remaining = max(0, cap - regular)
+        counts = count_logged_today(now_ist, log or PUBLISH_LOG)
+        total_today = counts["total"] if counts["total"] > 0 else posts_today(now_ist, db or DB)
+        new_today = new_posts_today(now_ist, log or PUBLISH_LOG, db or DB)
+        new_remaining = max(0, max_new_posts() - new_today)
+        total_remaining = max(0, cap - total_today)
         start, end = window()
         max_allowed_by_hour = min(cap, max(0, now_ist.hour - start) + 1)
-        if remaining >= 2 and regular < max_allowed_by_hour - 1:
-            return 2, why.replace("-> 1", f"-> 2 (catch-up: {regular}/{max_allowed_by_hour} by hour {now_ist.hour:02d})") + f" [{mode}]"
+        if total_remaining >= 2 and new_remaining >= 2 and total_today < max_allowed_by_hour - 1:
+            return 2, why.replace("-> 1", f"-> 2 (catch-up: {total_today}/{max_allowed_by_hour} by hour {now_ist.hour:02d}, {new_today}/{max_new_posts()} new)") + f" [{mode}]"
     return 1, why + (f" [{mode}]" if mode else "")
+
 
 
 if __name__ == "__main__":

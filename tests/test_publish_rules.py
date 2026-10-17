@@ -84,7 +84,7 @@ def test_rule_switch(monkeypatch):
 def test_publish_workflow_wires_the_gate():
     from pathlib import Path
     pub = (Path(__file__).resolve().parents[1] / ".github/workflows/publish.yml").read_text(encoding="utf-8")
-    assert "DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '6' }}" in pub and 'if [ "$MAX_POSTS_PER_RUN" = "0" ]' in pub
+    assert "DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '14' }}" in pub and 'if [ "$MAX_POSTS_PER_RUN" = "0" ]' in pub
     assert "id: pace" in pub and pub.count("if: steps.pace.outputs.n != '0'") == 5     # no installs without a slot
     src = (Path(__file__).resolve().parents[1] / "run_pipeline.py").read_text(encoding="utf-8")
     assert "rules.check_same_company(" in src and "rules.ensure_primary_source(" in src and src.count("rules.log_skip(") >= 5

@@ -37,7 +37,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
-          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '6' }}
+          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '14' }}
           NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
           OWNER_ALERT_TO: ${{ secrets.OWNER_ALERT_TO }}
           DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}

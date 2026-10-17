@@ -176,3 +176,86 @@ def test_get_post_content(monkeypatch):
     monkeypatch.setattr(urllib.request, "urlopen", mock_urlopen)
     content = LA.get_post_content(5200)
     assert content == "<p>Existing body text.</p>"
+
+
+def test_substantive_word_count():
+    html_sample = "<p>Hexaware Technologies filed its updated DRHP with SEBI for a ₹9,950 crore issue.</p>"
+    count = LA.substantive_word_count(html_sample)
+    assert count >= 10
+
+
+def test_living_article_safety_guard_blocks_excessive_text_reduction(tmp_path, monkeypatch):
+    monkeypatch.setattr(LA, "DATA_DIR", tmp_path)
+    
+    # 1. Existing post with 100 substantive words
+    existing_text = "<p>" + " ".join([f"word{i}" for i in range(100)]) + "</p>"
+    
+    # 2. Updated content with only 50 substantive words (50% drop, > 20% threshold)
+    shortened_update = "<p>" + " ".join([f"short{i}" for i in range(50)]) + "</p>"
+    
+    # Must be blocked by safety guard
+    success = LA.update_living_post(
+        post_id=999,
+        updated_content=shortened_update,
+        existing_content=existing_text,
+        what_changed="Truncated test update"
+    )
+    assert success is False
+
+    # Check jsonl log records the safety block
+    log_file = tmp_path / "living_update_log.jsonl"
+    assert log_file.exists()
+    lines = log_file.read_text(encoding="utf-8").strip().splitlines()
+    assert len(lines) == 1
+    import json
+    entry = json.loads(lines[0])
+    assert entry["skipped"] is True
+    assert entry["post_id"] == 999
+    assert "Safety block" in entry["reason"]
+
+
+def test_living_article_safety_guard_allows_update_and_logs(tmp_path, monkeypatch):
+    import urllib.request
+    from io import BytesIO
+
+    class MockResp:
+        def __init__(self, data):
+            self.data = data
+            self.status = 200
+        def read(self):
+            return self.data
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            pass
+
+    def mock_urlopen(req, timeout=15):
+        payload = b'{"id": 999, "link": "https://ipobulletin.com/hexaware-ipo/"}'
+        return MockResp(payload)
+
+    monkeypatch.setattr(urllib.request, "urlopen", mock_urlopen)
+    monkeypatch.setattr(LA, "DATA_DIR", tmp_path)
+
+    existing_text = "<p>" + " ".join([f"word{i}" for i in range(100)]) + "</p>"
+    growing_update = "<p>" + " ".join([f"word{i}" for i in range(120)]) + "</p>"
+
+    success = LA.update_living_post(
+        post_id=999,
+        updated_content=growing_update,
+        existing_content=existing_text,
+        what_changed="Subscription added",
+        old_facts="Bidding opens",
+        new_facts="Day 1 subscribed 2.5x"
+    )
+    assert success is True
+
+    log_file = tmp_path / "living_update_log.jsonl"
+    assert log_file.exists()
+    lines = log_file.read_text(encoding="utf-8").strip().splitlines()
+    assert len(lines) == 1
+    import json
+    entry = json.loads(lines[0])
+    assert entry["skipped"] is False
+    assert entry["post_id"] == 999
+    assert entry["what_changed"] == "Subscription added"
+    assert entry["new_facts"] == "Day 1 subscribed 2.5x"

@@ -2,9 +2,9 @@ name: Autonomous 24/7 IPO Bulletin Publisher
 
 on:
   schedule:
-    # Hourly at :07 IST (01:37 UTC) from 07:07 to 22:07 IST (01:37 to 16:37 UTC) = 16 runs/day.
-    # The Hourly Governor in content/publish_pace.py strictly limits regular posts to 1 per hour (target 10/day).
-    - cron: '37 1-16 * * *'
+    # Hourly at :07 IST (01:37 UTC) from 07:07 to 20:07 IST (01:37 to 14:37 UTC) = 14 slots/day.
+    # 14 hourly slots: max 8 NEW articles, 6 living-article updates; nothing after 20:30 IST.
+    - cron: '37 1-14 * * *'
   workflow_dispatch:
     inputs:
       topic:
@@ -62,13 +62,14 @@ jobs:
           WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
           WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
           PUBLISH_LAYER: 'L1'
-          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '6' }}
+          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '14' }}
+          MAX_NEW_POSTS: ${{ vars.MAX_NEW_POSTS || '8' }}
           MIN_GAP_MINUTES: ${{ vars.MIN_GAP_MINUTES || '25' }}
           CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'off' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           FORCE_PUBLISH: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.force != 'false') && '1' || '' }}
           WATCHDOG_TRIGGER: ${{ (github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && github.event.inputs.force == 'false')) && '1' || '0' }}
-          PUBLISH_END_HOUR: ${{ vars.PUBLISH_END_HOUR || '24' }}
+          PUBLISH_END_HOUR: ${{ vars.PUBLISH_END_HOUR || '21' }}
           PUBLISH_SOURCE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.source || github.event_name }}
         run: |
           N=$(python3 -m content.publish_pace 2>pace_why.txt) || N=1
@@ -146,14 +147,15 @@ jobs:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           # Daily cap per IST day + cap-exempt breaking news (content/publish_pace.py); skips are logged to
           # data/skipped_posts.jsonl, published posts to data/publish_log.jsonl
-          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '6' }}
+          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '14' }}
+          MAX_NEW_POSTS: ${{ vars.MAX_NEW_POSTS || '8' }}
           MIN_GAP_MINUTES: ${{ vars.MIN_GAP_MINUTES || '25' }}
           CATCHUP_POSTS: ${{ vars.CATCHUP_POSTS || 'off' }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           FORCE_PUBLISH: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.force != 'false') && '1' || '' }}
           WATCHDOG_TRIGGER: ${{ (github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && github.event.inputs.force == 'false')) && '1' || '0' }}
           FORCE_TOPIC: ${{ github.event.inputs.topic || '' }}
-          PUBLISH_END_HOUR: ${{ vars.PUBLISH_END_HOUR || '24' }}
+          PUBLISH_END_HOUR: ${{ vars.PUBLISH_END_HOUR || '21' }}
           # Same rule for scheduled, manual, phone and watchdog runs (work order B8: no force -> 0 override)
           SAME_COMPANY_HOURS: ${{ vars.SAME_COMPANY_HOURS || '48' }}
           PRIMARY_SOURCE_RULE: ${{ vars.PRIMARY_SOURCE_RULE || 'off' }}
@@ -191,7 +193,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '6' }}
+          DAILY_POST_CAP: ${{ vars.DAILY_POST_CAP || '14' }}
           NEWS_SMTP_PASSWORD: ${{ secrets.NEWS_SMTP_PASSWORD }}
           OWNER_ALERT_TO: ${{ secrets.OWNER_ALERT_TO }}
           DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}

@@ -10,7 +10,7 @@ outages and an L2 (WordPress observer) failure.
    with L1 / L2, and reports its outcome (with the tokens used) to WordPress.
 
 Env (Secret Manager): WORDPRESS_URL, WORDPRESS_USERNAME, WORDPRESS_APP_PASSWORD. Vertex AI: VERTEX_PROJECT (+
-VERTEX_LOCATION) with the job's service account, no API key. Optional: DAILY_POST_CAP (15), L3_DAILY_TOKEN_CAP
+VERTEX_LOCATION) with the job's service account, no API key. Optional: DAILY_POST_CAP (14), L3_DAILY_TOKEN_CAP
 (150000), L3_MIN_MINUTE (40), L3_TOKENS_PER_ATTEMPT (15000).
 """
 from __future__ import annotations
@@ -66,8 +66,8 @@ def tokens_used_today(outcomes: dict, day: str) -> int:
 def check(now: _dt.datetime, get: Callable = wp_get) -> tuple:
     """(run?, reason, generation attempts allowed). Cheap: a few REST reads, no model call."""
     now = now.astimezone(IST)
-    if not 7 <= now.hour < 23:
-        return False, f"IST {now:%H:%M}: outside 07:00-23:00", 0
+    if not 7 <= now.hour < 21 or (now.hour == 20 and now.minute > 30):
+        return False, f"IST {now:%H:%M}: outside 07:00-20:30 window", 0
     slot_start = now.replace(minute=0, second=0, microsecond=0)
     if now.minute < _int("L3_MIN_MINUTE", 40):
         return False, f"IST {now:%H:%M}: too early in the slot (L1 / L2 still have time)", 0
@@ -78,7 +78,7 @@ def check(now: _dt.datetime, get: Callable = wp_get) -> tuple:
             {"after": _utc(now.replace(hour=0, minute=0, second=0, microsecond=0)), "per_page": 100, "_fields": "id"}))
     except Exception as e:
         return False, f"WordPress not reachable ({type(e).__name__}); nothing to publish to", 0
-    if len(today or []) >= _int("DAILY_POST_CAP", 6):
+    if len(today or []) >= _int("DAILY_POST_CAP", 14):
         return False, f"daily cap reached ({len(today)} posts today)", 0
     try:
         used = tokens_used_today(get("ipob-publisher/v1/outcome", auth=True), now.strftime("%Y-%m-%d"))

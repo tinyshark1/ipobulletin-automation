@@ -2,8 +2,8 @@
 Publisher health: opens / updates / closes the GitHub issue "Publisher stalled" (GitHub emails the owner).
 
 Unhealthy when the 2 most recent publish runs failed, when no post went out for more than 3 h inside the
-publishing window (07:00-23:00 IST; the night gap is normal; PUBLISH_STALE_HOURS overrides the 3 h), or when
-more than DAILY_POST_CAP + CAP_EXEMPT_PER_DAY (15 + 2 = 17) posts went out in one IST day.
+publishing window (07:00-21:00 IST; the night gap is normal; PUBLISH_STALE_HOURS overrides the 3 h), or when
+more than DAILY_POST_CAP + CAP_EXEMPT_PER_DAY (14 + 2 = 16) posts went out in one IST day.
 Recovered (issue closed) when the latest run succeeded and the newest post is fresh.
 
     python3 tools/publisher_health.py --current success|failure   # end of each publish run (if: always())
@@ -31,7 +31,7 @@ TITLE = "Publisher stalled"
 WORKFLOW = "publish.yml"
 MAX_AGE_H = 3.0                 # max gap between posts inside the publishing window
 IST = _dt.timezone(_dt.timedelta(hours=5, minutes=30))
-WINDOW = (7, 23)                # IST hours, same as content/publish_pace.py
+WINDOW = (7, 21)                # IST hours, same as content/publish_pace.py
 MISSED_SLOT_MINUTES = 90        # publishing guarantee: no post for 90 min inside the window while under the cap
 
 
@@ -44,9 +44,9 @@ def missed_slot_minutes() -> int:
 
 def daily_cap() -> int:
     try:
-        return int(os.getenv("DAILY_POST_CAP") or 15)
+        return int(os.getenv("DAILY_POST_CAP") or 14)
     except ValueError:
-        return 15
+        return 14
 
 
 def max_age_hours() -> float:
@@ -58,15 +58,15 @@ def max_age_hours() -> float:
 
 def max_per_day() -> int:
     try:
-        return int(os.getenv("DAILY_POST_CAP") or 15) + int(os.getenv("CAP_EXEMPT_PER_DAY") or 2)
+        return int(os.getenv("DAILY_POST_CAP") or 14) + int(os.getenv("CAP_EXEMPT_PER_DAY") or 2)
     except ValueError:
-        return 17
+        return 16
 
 
 def window_age_hours(age_h: float, now: _dt.datetime = None) -> float:
-    """Hours without a post that count: only time inside today's 07:00-23:00 IST window."""
+    """Hours without a post that count: only time inside today's 07:00-21:00 IST window."""
     now = (now or _dt.datetime.now(IST)).astimezone(IST)
-    if not WINDOW[0] <= now.hour < WINDOW[1]:
+    if not (WINDOW[0] <= now.hour < WINDOW[1]) or (now.hour == 20 and now.minute > 30):
         return 0.0
     since_open = (now - now.replace(hour=WINDOW[0], minute=0, second=0, microsecond=0)).total_seconds() / 3600
     return min(age_h, since_open)
@@ -159,10 +159,10 @@ def assess(runs: list, current: str = "", run_url: str = "", post=None, now: _dt
     if fails >= 2:
         reasons.append(f"{fails} publish runs in a row failed")
     if stale:
-        reasons.append(f"no post for {gap:.1f} h inside 07:00-23:00 IST (limit {limit:.0f} h); newest post is "
+        reasons.append(f"no post for {gap:.1f} h inside {WINDOW[0]:02d}:00-{WINDOW[1]:02d}:00 IST (limit {limit:.0f} h); newest post is "
                        f"{post[2]:.1f} h old")
     if missed:
-        reasons.append(f"missed slot: no post for {gap * 60:.0f} min inside 07:00-23:00 IST while today's count "
+        reasons.append(f"missed slot: no post for {gap * 60:.0f} min inside {WINDOW[0]:02d}:00-{WINDOW[1]:02d}:00 IST while today's count "
                        f"({today if today is not None else 'unknown'}) is below the cap of {daily_cap()}")
     if too_many:
         reasons.append(f"{today} posts today (IST), more than the {max_per_day()} allowed")
