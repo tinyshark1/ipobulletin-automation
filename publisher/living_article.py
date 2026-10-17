@@ -984,3 +984,15 @@ def refresh_active_ipo_living_article(
         }
     return None
 
+
+def update_living_ipo_article(post_id: int, update_text: str,
+                              updated_title: Optional[str] = None,
+                              facts_changed: bool = True) -> bool:
+    """Convenience helper: fetches existing post content, builds semantic timeline update, and patches post."""
+    existing_html = get_post_content(post_id)
+    if not existing_html:
+        return False
+    new_html = build_living_article_update(existing_html, update_text)
+    return update_living_post(post_id, new_html, updated_title=updated_title, facts_changed=facts_changed)
+
+

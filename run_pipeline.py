@@ -271,14 +271,28 @@ def _run():
         rss_items = rss_future.result()
         social_items = social_future.result()
 
-    total_found = len(hermes_items) + len(trending_items) + len(google_items) + len(rss_items) + len(social_items)
-    print(f"[OK] Found {len(hermes_items)} Hermes directives, {len(trending_items)} Google Trends topics, {len(google_items)} Buzzing News topics, {len(rss_items)} RSS stories, and {len(social_items)} social pulse items ({total_found} total)")
+    # 2.05 Poll official regulatory & exchange filings (SEBI DRHP/approvals, NSE/BSE announcements)
+    filing_items = []
+    try:
+        from research.filings_monitor import process_fresh_filings, route_filing_to_pipeline
+        fresh_filings = process_fresh_filings()
+        for f in fresh_filings:
+            route_res = route_filing_to_pipeline(f)
+            if route_res.get("action") == "candidate_for_publish":
+                filing_items.append(route_res["candidate"])
+            elif route_res.get("action") == "updated_living_article":
+                print(f"[FILINGS-MONITOR] Live updated canonical article for {f.get('company')}")
+    except Exception as e_filings:
+        print(f"[FILINGS-MONITOR] Polling skipped or notice: {e_filings}")
 
-    # Prioritize Hermes editorial directives FIRST!
-    all_items = hermes_items + trending_items + google_items + rss_items + social_items
+    total_found = len(hermes_items) + len(filing_items) + len(trending_items) + len(google_items) + len(rss_items) + len(social_items)
+    print(f"[OK] Found {len(hermes_items)} Hermes directives, {len(filing_items)} official filings, {len(trending_items)} Google Trends topics, {len(google_items)} Buzzing News topics, {len(rss_items)} RSS stories, and {len(social_items)} social pulse items ({total_found} total)")
+
+    # Prioritize Hermes editorial directives and breaking official filings FIRST!
+    all_items = hermes_items + filing_items + trending_items + google_items + rss_items + social_items
     if recovery:
         # Freshest news first (stale stories are dropped below), then NSE's upcoming issues.
-        news = sorted(trending_items + google_items + rss_items + social_items, key=_news_time, reverse=True)
+        news = sorted(filing_items + trending_items + google_items + rss_items + social_items, key=_news_time, reverse=True)
         all_items = hermes_items + news + nse_upcoming_items()
     verify_target = max(3, MAX_POSTS_PER_RUN) if recovery else MAX_POSTS_PER_RUN
     run_outcome.note("candidates", len(all_items))
@@ -811,6 +825,20 @@ def _run():
             record_published(item.get("url", ""), title, wp_id, category, entity=entity_name)
             pace.log_published(title, wp_id, pace_mode or "regular", exempt_reason)
             run_outcome.note_published(wp_id, title)
+            if item.get("priority") == "breaking_filing" or item.get("is_breaking"):
+                try:
+                    from research.filings_monitor import log_first_to_publish_event
+                    log_first_to_publish_event(
+                        company=item.get("company") or entity_name,
+                        event_type=item.get("event_type", "breaking_filing"),
+                        source=item.get("source", "Regulator"),
+                        source_timestamp=item.get("published_at") or datetime.now(timezone.utc).isoformat(),
+                        publish_timestamp=datetime.now(timezone.utc).isoformat(),
+                        source_url=item.get("url", ""),
+                        was_first=True,
+                    )
+                except Exception as e_metric:
+                    print(f"[FILINGS-MONITOR] Telemetry logging skipped: {e_metric}")
             if item.get("evergreen"):
                 from research import evergreen_bank
                 evergreen_bank.mark_used(item.get("company") or item.get("title", ""))
