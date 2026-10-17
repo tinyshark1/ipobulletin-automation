@@ -652,8 +652,19 @@ def _run():
                             if existing_content:
                                 merged_content = build_living_article_update(existing_content, content_html)
                                 from quality.publish_rules import hard_new_facts, looks_like_hard_news
-                                facts_changed = bool(hard_new_facts(title, content_html, target_entity, []) or looks_like_hard_news(item))
-                                if update_living_post(wp_id, merged_content, facts_changed=facts_changed):
+                                facts_list = hard_new_facts(title, content_html, target_entity, [])
+                                facts_changed = bool(facts_list or looks_like_hard_news(item))
+                                what_changed_desc = f"Lifecycle update: {title}"
+                                new_facts_str = ", ".join(facts_list) if facts_list else (title if facts_changed else "Lifecycle progress")
+                                if update_living_post(
+                                    wp_id,
+                                    merged_content,
+                                    facts_changed=facts_changed,
+                                    existing_content=existing_content,
+                                    what_changed=what_changed_desc,
+                                    old_facts="Prior lifecycle milestone",
+                                    new_facts=new_facts_str
+                                ):
                                     print(f"[OK] Routed incremental story to living post #{wp_id} for '{target_entity}'.")
                                     pace.log_published(title, wp_id, "living-update", "incremental lifecycle update")
                                     run_outcome.note_published(wp_id, f"[LIVING UPDATE] {title}")

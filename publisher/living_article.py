@@ -211,14 +211,106 @@ def build_living_article_update(existing_html: str, new_update_text: str,
     return wrapped_timeline + "\n\n" + existing_html
 
 
-def update_living_post(post_id: int, updated_content: str,
-                       updated_title: Optional[str] = None,
-                       facts_changed: bool = False) -> bool:
+def substantive_word_count(html_str: str) -> int:
+    """Strips HTML tags and whitespace, returning the substantive word count."""
+    if not html_str:
+        return 0
+    clean = re.sub(r"<[^>]+>", " ", html_str)
+    clean = _html.unescape(clean)
+    words = [w for w in clean.split() if len(w) > 1 or w.isalnum()]
+    return len(words)
+
+
+def log_living_article_update(
+    post_id: int,
+    what_changed: str,
+    old_facts: str = "",
+    new_facts: str = "",
+    skipped: bool = False,
+    reason: str = "",
+    now: Optional[_dt.datetime] = None
+) -> None:
+    """
+    Logs living article updates:
+    - Appends entry to data/living_update_log.jsonl
+    - Appends 48h tracking record to h-a-exchange/antigravity-notes/DAILY_<date>.md
+    """
+    t = (now or _dt.datetime.now(IST)).astimezone(IST)
+    entry = {
+        "timestamp": t.isoformat(),
+        "post_id": post_id,
+        "what_changed": what_changed,
+        "old_facts": old_facts,
+        "new_facts": new_facts,
+        "skipped": skipped,
+        "reason": reason,
+    }
+    # 1. JSONL log
+    try:
+        log_path = DATA_DIR / "living_update_log.jsonl"
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        with log_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except Exception as e:
+        print(f"[LIVING-ARTICLE] Could not write living update log: {e}")
+
+    # 2. Daily note log
+    try:
+        today_str = t.strftime("%Y-%m-%d")
+        daily_path = ROOT / "h-a-exchange" / "antigravity-notes" / f"DAILY_{today_str}.md"
+        status_label = "BLOCKED" if skipped else "UPDATED"
+        line = f"- [LIVING {status_label}] Post #{post_id} at {t.strftime('%H:%M')} IST: {what_changed} | Old: '{old_facts}' -> New: '{new_facts}'"
+        if skipped and reason:
+            line += f" ({reason})"
+        if daily_path.exists():
+            text = daily_path.read_text(encoding="utf-8")
+            header = "\n### Living Article In-Place Updates (48h Log)\n"
+            if header.strip() not in text:
+                text += header
+            text += line + "\n"
+            daily_path.write_text(text, encoding="utf-8")
+    except Exception as e:
+        print(f"[LIVING-ARTICLE] Could not append to DAILY: {e}")
+
+
+def update_living_post(
+    post_id: int,
+    updated_content: str,
+    updated_title: Optional[str] = None,
+    facts_changed: bool = False,
+    existing_content: Optional[str] = None,
+    what_changed: str = "In-place lifecycle update",
+    old_facts: str = "",
+    new_facts: str = ""
+) -> bool:
     """
     Updates the published post in WordPress via REST API.
-    dateModified and IndexNow ping are only touched when facts actually change (facts_changed=True)
-    to prevent search engines from flagging fake freshness.
+    Safety Guard (Claude Orders 17 Oct):
+    - If updated_content drops >20% of existing substantive text length, skip update and log safety block.
+    - Logs every in-place update (post ID, what changed, old vs new key facts) to DAILY and JSONL.
     """
+    # 1. Text reduction safety guard (first 48h safety)
+    if existing_content is None:
+        existing_content = get_post_content(post_id)
+
+    if existing_content:
+        old_words = substantive_word_count(existing_content)
+        new_words = substantive_word_count(updated_content)
+        if old_words > 0 and new_words < old_words * 0.8:
+            drop_pct = round((old_words - new_words) / old_words * 100, 1)
+            reason = f"Safety block: text dropped {drop_pct}% (>20%) from {old_words} to {new_words} words"
+            print(f"[LIVING-ARTICLE] {reason} for post #{post_id}. Skipping update.")
+            log_living_article_update(
+                post_id=post_id,
+                what_changed=what_changed,
+                old_facts=f"{old_words} words ({old_facts or 'prior text'})",
+                new_facts=f"{new_words} words ({new_facts or 'abbreviated text'})",
+                skipped=True,
+                reason=reason
+            )
+            return False
+
+    # 2. REST API update
     try:
         base, get_auth = _wp()
         payload: Dict[str, Any] = {"content": updated_content}
@@ -241,6 +333,15 @@ def update_living_post(post_id: int, updated_content: str,
                 res_data = json.loads(resp.read().decode("utf-8"))
                 permalink = res_data.get("link", "")
                 print(f"[LIVING-ARTICLE] Successfully updated post #{post_id} (facts_changed={facts_changed}): {permalink}")
+
+                # Log successful update to DAILY & JSONL
+                log_living_article_update(
+                    post_id=post_id,
+                    what_changed=what_changed,
+                    old_facts=old_facts,
+                    new_facts=new_facts,
+                    skipped=False
+                )
 
                 # Notify IndexNow ONLY when facts actually changed
                 if facts_changed and permalink:

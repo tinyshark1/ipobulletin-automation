@@ -43,10 +43,11 @@ def test_only_inside_the_ist_window(tmp_path, monkeypatch):
     monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
     monkeypatch.delenv("FORCE_PUBLISH", raising=False)
     db = db_with(tmp_path, [])
-    assert pace.posts_for_run(at(6, 59), db)[0] == 0 and "outside the publishing window 07:00-23:00" in pace.posts_for_run(at(6, 59), db)[1]
+    assert pace.posts_for_run(at(6, 59), db)[0] == 0 and "outside the publishing window" in pace.posts_for_run(at(6, 59), db)[1]
     assert pace.posts_for_run(at(7, 7), db)[0] == 1
-    assert pace.posts_for_run(at(22, 59), db)[0] == 1
-    assert pace.posts_for_run(at(23, 7), db)[0] == 0
+    assert pace.posts_for_run(at(20, 7), db)[0] == 1
+    assert pace.posts_for_run(at(20, 31), db)[0] == 0
+    assert pace.posts_for_run(at(21, 7), db)[0] == 0
 
 
 def test_about_an_hour_between_posts_one_per_run(tmp_path, monkeypatch):
@@ -59,11 +60,11 @@ def test_about_an_hour_between_posts_one_per_run(tmp_path, monkeypatch):
     assert pace.posts_for_run(at(10, 2), db)[0] == 1                      # a slightly early run (55 min) too
 
 
-def test_fifteen_slots_spread_over_the_day_never_by_noon(tmp_path, monkeypatch):
-    """Simulate the hourly runs at :07 from midnight: posts only 07:07-22:07, one per run, 15 in total."""
+def test_fourteen_slots_spread_over_the_day_never_by_noon(tmp_path, monkeypatch):
+    """Simulate the hourly runs at :07 from midnight: posts only 07:07-20:07, one per run, 14 in total."""
     monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
     monkeypatch.delenv("FORCE_PUBLISH", raising=False)
-    monkeypatch.setenv("DAILY_POST_CAP", "15")
+    monkeypatch.setenv("DAILY_POST_CAP", "14")
     db = db_with(tmp_path, [])
     times = []
     for h in range(24):
@@ -74,17 +75,29 @@ def test_fifteen_slots_spread_over_the_day_never_by_noon(tmp_path, monkeypatch):
             con.commit()
             con.close()
             times.append(h)
-    assert len(times) == 15 and times[0] == 7 and times[-1] == 21
-    assert pace.slot(at(22), db)[0] == "cap-exempt"                       # after the cap: breaking news only
-    assert sum(1 for h in times if h < 12) == 5                           # not used up by noon
+    assert len(times) == 14 and times[0] == 7 and times[-1] == 20
+    assert pace.slot(at(20, 31), db)[0] == ""                             # after 20:30 IST: blocked
+    assert pace.slot(at(21), db)[0] == ""                                # after window: blocked
+    assert sum(1 for h in times if h < 12) == 5                           # not used up by noon (7, 8, 9, 10, 11)
 
 
-def test_daily_post_cap_defaults_to_six(monkeypatch):
+def test_timetable_slot_types():
+    new_slots = [h for h, info in pace.SLOT_TIMETABLE.items() if info["type"] == "new"]
+    update_slots = [h for h, info in pace.SLOT_TIMETABLE.items() if info["type"] == "update"]
+    assert len(new_slots) == 8
+    assert len(update_slots) == 6
+    assert len(pace.SLOT_TIMETABLE) == 14
+    assert 7 in new_slots and 8 in new_slots and 9 in new_slots
+    assert 10 in update_slots and 11 in update_slots
+    assert 20 in update_slots
+
+
+def test_daily_post_cap_defaults_to_fourteen(monkeypatch):
     monkeypatch.delenv("DAILY_POST_CAP", raising=False)
-    assert pace.daily_cap() == 6
+    assert pace.daily_cap() == 14
 
 
-def test_default_daily_cap_six_enforces_six_regular_slots(tmp_path, monkeypatch):
+def test_default_daily_cap_fourteen_enforces_fourteen_regular_slots(tmp_path, monkeypatch):
     monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
     monkeypatch.delenv("FORCE_PUBLISH", raising=False)
     monkeypatch.delenv("DAILY_POST_CAP", raising=False)
@@ -98,23 +111,23 @@ def test_default_daily_cap_six_enforces_six_regular_slots(tmp_path, monkeypatch)
             con.commit()
             con.close()
             times.append(h)
-    assert len(times) == 6 and times[0] == 7 and times[-1] == 12
-    assert pace.slot(at(13), db)[0] == "cap-exempt"
+    assert len(times) == 14 and times[0] == 7 and times[-1] == 20
+    assert pace.slot(at(20, 31), db)[0] == ""
 
 
 def test_cap_is_per_ist_calendar_day_not_utc(tmp_path):
-    # 15 posts on 2 Oct IST, the last at 22:07 IST (16:37 UTC); IST midnight resets, UTC midnight (05:30 IST) does not
-    db = db_with(tmp_path, [utc(at(8))] * 14 + [utc(at(22))])
-    assert pace.posts_today(at(22, 59), db) == 15
+    # 14 posts on 2 Oct IST, the last at 20:07 IST; IST midnight resets, UTC midnight (05:30 IST) does not
+    db = db_with(tmp_path, [utc(at(8))] * 13 + [utc(at(20))])
+    assert pace.posts_today(at(20, 15), db) == 14
     assert pace.posts_today(at(7, 7, day=3), db) == 0
     assert pace.posts_for_run(at(7, 7, day=3), db)[0] == 1
 
 
 def test_cap_then_two_cap_exempt_slots(tmp_path, monkeypatch):
-    monkeypatch.setenv("DAILY_POST_CAP", "15")
-    db = db_with(tmp_path, [utc(at(8))] * 15)
+    monkeypatch.setenv("DAILY_POST_CAP", "14")
+    db = db_with(tmp_path, [utc(at(8))] * 14)
     mode, why = pace.slot(at(15), db)
-    assert mode == "cap-exempt" and "daily cap 15 reached; breaking news only (0/2" in why
+    assert mode == "cap-exempt" and "daily cap 14 reached; breaking news only (0/2" in why
     pace.log_published("Acme IPO allotment out", 1, "cap-exempt", "new hard fact: allotment", now=at(15))
     pace.log_published("Beta IPO lists at 12% premium", 2, "cap-exempt", "new hard fact: listing", now=at(17))
     pace.log_published("Gamma IPO preview", 3, "regular", now=at(17))
@@ -124,7 +137,7 @@ def test_cap_then_two_cap_exempt_slots(tmp_path, monkeypatch):
     con.commit()
     con.close()
     mode, why = pace.slot(at(19), db)
-    assert mode == "" and "daily cap 15 + 2 cap-exempt reached" in why
+    assert mode == "" and "daily cap 14 + 2 cap-exempt reached" in why
 
 
 def test_counts_only_today_in_ist(tmp_path):
@@ -134,7 +147,7 @@ def test_counts_only_today_in_ist(tmp_path):
 
 
 def test_missing_db_means_normal_pace(tmp_path):
-    n, why = pace.posts_for_run(_dt.datetime(2026, 10, 1, 21, 7, tzinfo=IST), tmp_path / "none.db")
+    n, why = pace.posts_for_run(_dt.datetime(2026, 10, 1, 20, 7, tzinfo=IST), tmp_path / "none.db")
     assert n == 1 and "unavailable" in why
 
 
@@ -160,18 +173,18 @@ def test_two_failures_in_a_row_is_stalled():
 
 def test_gap_over_three_hours_inside_the_window_is_stalled():
     a = health.assess(runs("success"), post=(1, "u", 3.4), now=at(15))
-    assert a["stalled"] and "no post for 3.4 h inside 07:00-23:00 IST" in a["reasons"][0] and not a["recovered"]
+    assert a["stalled"] and "no post for 3.4 h inside 07:00-21:00 IST" in a["reasons"][0] and not a["recovered"]
 
 
-def test_night_gap_and_up_to_17_a_day_are_healthy():
+def test_night_gap_and_up_to_16_a_day_are_healthy():
     assert not health.assess(runs("success"), post=(1, "u", 1.0), now=at(15), today=8)["stalled"]
-    assert not health.assess(runs("success"), post=(1, "u", 2.9), now=at(15), today=15)["stalled"]  # cap reached
+    assert not health.assess(runs("success"), post=(1, "u", 2.9), now=at(15), today=14)["stalled"]  # cap reached
     assert not health.assess(runs("success"), post=(1, "u", 9.0), now=at(5))["stalled"]        # night: not counted
     assert not health.assess(runs("success"), post=(1, "u", 9.5), now=at(8, 10))["stalled"]   # only 70 min of window
     assert health.assess(runs("success"), post=(1, "u", 9.5), now=at(10, 30))["stalled"]
-    assert not health.assess(runs("success"), post=(1, "u", 0.5), now=at(15), today=17)["stalled"]
-    a = health.assess(runs("success"), post=(1, "u", 0.5), now=at(15), today=18)
-    assert a["stalled"] and "18 posts today (IST), more than the 17 allowed" in a["reasons"][0]
+    assert not health.assess(runs("success"), post=(1, "u", 0.5), now=at(15), today=16)["stalled"]
+    a = health.assess(runs("success"), post=(1, "u", 0.5), now=at(15), today=17)
+    assert a["stalled"] and "17 posts today (IST), more than the 16 allowed" in a["reasons"][0]
 
 
 def test_missed_slot_alert_after_90_minutes_under_the_cap(monkeypatch):
@@ -179,7 +192,7 @@ def test_missed_slot_alert_after_90_minutes_under_the_cap(monkeypatch):
     a = health.assess(runs("success"), post=(1, "u", 1.6), now=at(15), today=6)
     assert a["stalled"] and "missed slot: no post for 96 min" in a["reasons"][0] and not a["recovered"]
     assert not health.assess(runs("success"), post=(1, "u", 1.4), now=at(15), today=6)["stalled"]
-    assert not health.assess(runs("success"), post=(1, "u", 1.6), now=at(23, 30), today=6)["stalled"]  # after 23:00
+    assert not health.assess(runs("success"), post=(1, "u", 1.6), now=at(21, 30), today=6)["stalled"]  # after window / 20:30
 
 
 def test_current_run_counts_first():

@@ -70,7 +70,45 @@ def detect_story_type(title: str, topic_info: Dict[str, Any]) -> str:
     return STORY_IPO
 
 
-def validate_indian_fy_quarter(month: int, text: str) -> Tuple[bool, str, str]:
+GLOBAL_US_KEYWORDS = {
+    "us", "usa", "wall street", "nyse", "nasdaq", "sec", "fed", "federal reserve",
+    "tesla", "apple", "microsoft", "alphabet", "google", "amazon", "meta", "nvidia",
+    "anthropic", "openai", "arm", "reddit", "stripe", "klarna", "shein", "tiktok", "bytedance",
+    "global", "european", "stoxx", "dow", "s&p"
+}
+
+
+def is_global_or_us_story(story_type: str, entity: str = "", text: str = "") -> bool:
+    """Detects whether a story or entity is global/US rather than Indian equities/IPO."""
+    if story_type == STORY_GLOBAL_IPO:
+        return True
+    
+    e_lower = (entity or "").lower()
+    for kw in GLOBAL_US_KEYWORDS:
+        if re.search(r"\b" + re.escape(kw) + r"\b", e_lower):
+            return True
+            
+    t_head = (text[:1000] if text else "").lower()
+    if any(re.search(r"\b" + re.escape(kw) + r"\b", t_head) for kw in ["nasdaq", "nyse", "wall street", "us sec", "s&p 500"]):
+        return True
+        
+    return False
+
+
+# Matches bare "Q3 results/earnings/numbers/performance"
+# But NEVER touches "Q3 FY26", "Q3 2026", "Q3 results for FY26", etc.
+Q3_INDIAN_PATTERN = re.compile(
+    r"\bQ3(?!\s*(?:FY|20\d\d))\s+(results|earnings|numbers|performance)\b(?!\s+(?:for|in|of)?\s*(?:FY|20\d\d))",
+    re.I
+)
+
+
+def validate_indian_fy_quarter(
+    month: int,
+    text: str,
+    story_type: str = STORY_IPO,
+    entity: str = ""
+) -> Tuple[bool, str, str]:
     """
     Indian Financial Year (April 1 to March 31):
     - Q1: April - June (reported in July/Aug)
@@ -78,21 +116,34 @@ def validate_indian_fy_quarter(month: int, text: str) -> Tuple[bool, str, str]:
     - Q3: October - December (reported in Jan/Feb)
     - Q4: January - March (reported in April/May)
 
-    In October, earnings being announced are Q2 results, NEVER Q3 results.
+    Per Claude Orders (17 Oct):
+    - In October, Indian company earnings being announced are Q2 results, NEVER Q3 results.
+    - Global/US companies legitimately report calendar Q3 in October (Jul-Sep), so NEVER touch global stories.
+    - Never touch explicit fiscal years like "Q3 FY26" or "Q3 2026".
+    - Apply ONLY when story_type is an Indian company IPO or market move AND text says "Q3 results/earnings" without FY/2026.
     """
+    if is_global_or_us_story(story_type, entity, text):
+        return True, "", text
+
+    if story_type not in (STORY_IPO, STORY_MARKET_MOVE, STORY_LISTING_DAY):
+        return True, "", text
+
     issues = []
     fixed_text = text
     
     if month in (10, 11): # October, November
-        # Flag if "Q3 results" or "Q3 earnings" appears
-        if re.search(r"\bQ3\s+(?:results|earnings|numbers|performance)\b", text, re.I):
+        if Q3_INDIAN_PATTERN.search(fixed_text):
             issues.append(f"Month is {month} (October/November); Indian FY earnings announced now are Q2, not Q3.")
-            fixed_text = re.sub(r"\bQ3(\s+(?:results|earnings|numbers|performance))\b", r"Q2\1", fixed_text, flags=re.I)
+            fixed_text = Q3_INDIAN_PATTERN.sub(r"Q2 \1", fixed_text)
             
     elif month in (1, 2): # January, February
-        if re.search(r"\bQ4\s+(?:results|earnings)\b", text, re.I):
-            issues.append(f"Month is {month}; earnings announced now are Q3, not Q4.")
-            fixed_text = re.sub(r"\bQ4(\s+(?:results|earnings))\b", r"Q3\1", fixed_text, flags=re.I)
+        q4_pattern = re.compile(
+            r"\bQ4(?!\s*(?:FY|20\d\d))\s+(results|earnings)\b(?!\s+(?:for|in|of)?\s*(?:FY|20\d\d))",
+            re.I
+        )
+        if q4_pattern.search(fixed_text):
+            issues.append(f"Month is {month}; Indian FY earnings announced now are Q3, not Q4.")
+            fixed_text = q4_pattern.sub(r"Q3 \1", fixed_text)
 
     return (len(issues) == 0, "; ".join(issues), fixed_text)
 
@@ -111,7 +162,7 @@ def score_and_edit_article(
     - Evaluates Specificity (1-10)
     - Checks Flesch Reading Ease (>= 50)
     - Cleans banned corporate phrases
-    - Enforces Indian FY quarter accuracy (Oct = Q2)
+    - Enforces Indian FY quarter accuracy (Oct = Q2 for Indian companies only)
     - Cleans inappropriate template sections (e.g. no lot economics in market moves)
     """
     cleaned_html = content_html
@@ -127,15 +178,22 @@ def score_and_edit_article(
         notes.append(f"Replaced {len(banned_found)} banned corporate phrase(s)")
 
     # 2. Fact Check: Indian FY Quarter Validation
-    q_ok, q_msg, cleaned_html = validate_indian_fy_quarter(publish_month, cleaned_html)
+    q_ok, q_msg, cleaned_html = validate_indian_fy_quarter(
+        publish_month, cleaned_html, story_type=story_type, entity=entity
+    )
     if not q_ok:
         notes.append(f"Corrected quarter mismatch: {q_msg}")
         
-    # Also check title for quarter error
+    # Also check title for quarter error (Indian companies only, bare Q3 results/earnings)
     title_fixed = title
-    if publish_month in (10, 11) and re.search(r"\bQ3\b", title_fixed):
-        title_fixed = re.sub(r"\bQ3\b", "Q2", title_fixed)
-        notes.append("Corrected 'Q3' to 'Q2' in headline")
+    if (
+        not is_global_or_us_story(story_type, entity, title)
+        and story_type in (STORY_IPO, STORY_MARKET_MOVE, STORY_LISTING_DAY)
+        and publish_month in (10, 11)
+    ):
+        if Q3_INDIAN_PATTERN.search(title_fixed):
+            title_fixed = Q3_INDIAN_PATTERN.sub(r"Q2 \1", title_fixed)
+            notes.append("Corrected bare 'Q3' to 'Q2' in Indian earnings headline")
 
     # 3. Clean inappropriate template artifacts for non-IPO posts
     if story_type in (STORY_MARKET_MOVE, STORY_EXPLAINER_GUIDE):
@@ -185,6 +243,10 @@ def score_and_edit_article(
 
     overall_score = round((hook_score + clarity_score + specificity_score) / 3.0, 1)
 
+    executed_skills = ["writing-engine-v2-editor-pass"]
+    if not q_ok or title_fixed != title:
+        executed_skills.append("indian-fy-quarter-validator")
+
     return {
         "title": title_fixed,
         "content_html": cleaned_html,
@@ -194,12 +256,7 @@ def score_and_edit_article(
         "specificity_score": specificity_score,
         "notes": notes,
         "story_type": story_type,
-        "skills_executed": [
-            "fintech-editorial-writer-v2",
-            "ipo-fact-checker",
-            "thumbnail-art-director",
-            "seo-growth-auditor"
-        ]
+        "skills_executed": executed_skills
     }
 
 

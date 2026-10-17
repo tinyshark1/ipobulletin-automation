@@ -1,8 +1,11 @@
 """
 Even pacing under a daily cap per IST calendar day (Asia/Kolkata midnight to midnight; owner approved).
 
-  * DAILY_POST_CAP (default 15) regular posts per IST day.
-  * Publishing window PUBLISH_START_HOUR..PUBLISH_END_HOUR IST (default 07:00-23:00); nothing outside it.
+  * DAILY_POST_CAP (default 14) regular posts per IST day across 14 hourly slots (07:07-20:07 IST).
+  * MAX_NEW_POSTS (default 8) brand-new articles at peak reader times; remaining slots dedicated to
+    living-article updates (or evergreen explainers if no update is due).
+  * Publishing window PUBLISH_START_HOUR..PUBLISH_END_HOUR IST (default 07:00-21:00); strict cutoff:
+    zero posts after 20:30 IST per Raj & Claude orders.
   * At most one post per run and at least MIN_GAP_MINUTES (default 55, i.e. ~1 hourly run) since the last
     published post, so the slots spread across the day instead of being used up by noon.
   * Breaking-news allowance: up to CAP_EXEMPT_PER_DAY (default 2) extra posts per IST day once the cap is
@@ -30,6 +33,29 @@ ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "data" / "published.db"
 PUBLISH_LOG = ROOT / "data" / "publish_log.jsonl"
 
+# 14 hourly slots across 07:07–20:07 IST (8 NEW articles, 6 living-article updates)
+SLOT_TIMETABLE = {
+    7: {"type": "new", "desc": "Morning brief: IPOs opening/closing today, overnight global IPO news"},
+    8: {"type": "new", "desc": "GMP + what to watch today (pre-market)"},
+    9: {"type": "new", "desc": "Allotment status / listing today"},
+    10: {"type": "update", "desc": "Listing-day opening price into living article"},
+    11: {"type": "update", "desc": "Day-1/2 subscription so far"},
+    12: {"type": "new", "desc": "Lunch read: IPO explainer or analysis (X-Ray style)"},
+    13: {"type": "new", "desc": "Mid-day: fresh filings (DRHP/RHP), new price bands"},
+    14: {"type": "update", "desc": "Subscription / GMP refresh"},
+    15: {"type": "update", "desc": "Listing-day close vs issue price"},
+    16: {"type": "update", "desc": "Anchor book / filings follow-up"},
+    17: {"type": "new", "desc": "Final subscription numbers of the day"},
+    18: {"type": "new", "desc": "Evening analysis: what today's numbers mean for you"},
+    19: {"type": "new", "desc": "Tomorrow's IPO calendar + guide"},
+    20: {"type": "update", "desc": "Last refresh; nothing after 20:30 IST"},
+}
+
+
+def get_slot_info(hour_ist: int) -> dict:
+    """Returns the timetable slot spec for an IST hour (defaulting to 'new' if not mapped)."""
+    return SLOT_TIMETABLE.get(hour_ist, {"type": "new", "desc": "General slot"})
+
 
 def _int_env(name: str, default: int) -> int:
     try:
@@ -39,7 +65,11 @@ def _int_env(name: str, default: int) -> int:
 
 
 def daily_cap() -> int:
-    return max(0, _int_env("DAILY_POST_CAP", 6))
+    return max(0, _int_env("DAILY_POST_CAP", 14))
+
+
+def max_new_posts() -> int:
+    return max(0, _int_env("MAX_NEW_POSTS", 8))
 
 
 def cap_exempt_per_day() -> int:
@@ -51,12 +81,17 @@ def min_gap_minutes() -> int:
 
 
 def window() -> tuple:
-    return _int_env("PUBLISH_START_HOUR", 7), _int_env("PUBLISH_END_HOUR", 23)
+    return _int_env("PUBLISH_START_HOUR", 7), _int_env("PUBLISH_END_HOUR", 21)
 
 
 def in_window(now_ist: _dt.datetime) -> bool:
     start, end = window()
-    return start <= now_ist.hour < end
+    if not (start <= now_ist.hour < end):
+        return False
+    # Strict cutoff per Raj & Claude orders: nothing after 20:30 IST
+    if end <= 21 and (now_ist.hour > 20 or (now_ist.hour == 20 and now_ist.minute > 30)):
+        return False
+    return True
 
 
 def ist_day_start_utc(now_ist: _dt.datetime) -> str:
@@ -118,6 +153,33 @@ def exempt_today(now_ist: _dt.datetime, log: Path = None) -> int:
     except OSError:
         pass
     return n
+
+
+def new_posts_today(now_ist: _dt.datetime, log: Path = None, db: Path = None) -> int:
+    """Counts brand-new articles published today (excluding living-article updates)."""
+    log = log or PUBLISH_LOG
+    day = now_ist.astimezone(IST).date().isoformat()
+    n_updates = 0
+    try:
+        if log.exists():
+            for line in log.read_text(encoding="utf-8").splitlines():
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if row.get("status") == "living-update" and str(row.get("at", "")).startswith(day):
+                    n_updates += 1
+    except Exception:
+        pass
+    total = posts_today(now_ist, db or DB)
+    if total < 0:
+        return 0
+    return max(0, total - n_updates)
+
+
+def can_publish_new_post(now_ist: _dt.datetime, log: Path = None, db: Path = None) -> bool:
+    """Returns True if under the MAX_NEW_POSTS cap (default 8 new articles/day)."""
+    return new_posts_today(now_ist, log, db) < max_new_posts()
 
 
 def log_published(title: str, wp_id, status: str, reason: str = "", log: Path = None,
