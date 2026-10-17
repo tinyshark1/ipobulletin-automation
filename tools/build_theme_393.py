@@ -10,6 +10,7 @@ OUTPUT_ZIP = Path(r"C:\Users\Raj K Verma\Desktop\1010\themes\ipobulletin-v3.9.3.
 DIST_ZIP = ROOT / "wp-plugin" / "dist" / "ipobulletin-v3.9.3.zip"
 
 BUILD_DIR = ROOT / "scratch" / "theme_build_393"
+LIVE_THEME_SLUG = "ipobulletin-v3.9.2"
 
 
 def build_theme():
@@ -29,19 +30,25 @@ def build_theme():
     if not subdirs:
         raise RuntimeError("No theme folder found in extracted zip")
     theme_dir = subdirs[0]
-    target_dir = BUILD_DIR / "ipobulletin-v3.9.3"
-    theme_dir.rename(target_dir)
+
+    # CRITICAL FIX (Claude blocker): Keep exact live theme slug so WordPress
+    # performs an in-place upgrade and does not reset Customizer settings or menus.
+    if theme_dir.name != LIVE_THEME_SLUG:
+        raise RuntimeError(f"Expected extracted theme folder '{LIVE_THEME_SLUG}', found '{theme_dir.name}'")
+    target_dir = theme_dir
 
     # 1. Patch style.css
     style_file = target_dir / "style.css"
     style_content = style_file.read_text(encoding="utf-8")
     
     # Bump version
-    style_content = re.sub(
+    style_content, count = re.subn(
         r"(Version:\s*)3\.9\.\d+",
         r"\g<1>3.9.3",
         style_content
     )
+    if count == 0:
+        raise RuntimeError("Version: 3.9.x string not found in style.css")
 
     # Mobile responsive fixes
     mobile_fixes_css = """
@@ -98,48 +105,74 @@ def build_theme():
     core_file = target_dir / "inc" / "ipo-core.php"
     core_content = core_file.read_text(encoding="utf-8")
 
-    # Fix A: Remove double "IPOs IPOs" bug
+    # Fix A: Remove double "IPOs IPOs" bug - fail if not matched exactly
     old_printf = "printf( esc_html__( 'View all %s IPOs', 'ipo-bulletin' ), esc_html( $panel['label'] ) );"
     new_printf = "printf( esc_html__( 'View all %s', 'ipo-bulletin' ), esc_html( $panel['label'] ) );"
-    if old_printf in core_content:
-        core_content = core_content.replace(old_printf, new_printf)
-        print("[THEME] Fixed double 'IPOs IPOs' label in inc/ipo-core.php")
-    else:
-        print("[WARN] Double 'IPOs IPOs' string pattern not found directly; checking regex")
-        core_content = re.sub(
-            r"printf\(\s*esc_html__\(\s*'View all %s IPOs',\s*'ipo-bulletin'\s*\),\s*esc_html\(\s*\$panel\['label'\]\s*\)\s*\);",
-            "printf( esc_html__( 'View all %s', 'ipo-bulletin' ), esc_html( $panel['label'] ) );",
-            core_content
-        )
+    if old_printf not in core_content:
+        raise RuntimeError(f"Exact string pattern {old_printf!r} not found in inc/ipo-core.php")
+    core_content = core_content.replace(old_printf, new_printf, 1)
+    print("[THEME] Fixed double 'IPOs IPOs' label in inc/ipo-core.php")
 
-    # Fix B: Wrap upcoming table in .upcoming-table-scroll wrapper
-    old_table_block = """					<?php else : ?>
-						<table class="sa-table upcoming-table">"""
-    new_table_block = """					<?php else : ?>
-						<div class="upcoming-table-scroll">
-						<table class="sa-table upcoming-table">"""
+    # Fix B: Wrap upcoming table in .upcoming-table-scroll wrapper - fail if not matched exactly
+    nl = "\r\n" if "\r\n" in core_content else "\n"
+    open_table = '\t\t\t\t\t\t<table class="sa-table upcoming-table">'
+    wrapped_open_table = f'\t\t\t\t\t\t<div class="upcoming-table-scroll">{nl}\t\t\t\t\t\t<table class="sa-table upcoming-table">'
 
-    old_table_end = """						</table>
-					<?php endif; ?>"""
-    new_table_end = """						</table>
-						</div>
-					<?php endif; ?>"""
+    close_table = f'\t\t\t\t\t\t</table>{nl}\t\t\t\t\t<?php endif; ?>'
+    wrapped_close_table = f'\t\t\t\t\t\t</table>{nl}\t\t\t\t\t\t</div>{nl}\t\t\t\t\t<?php endif; ?>'
 
-    if old_table_block in core_content and old_table_end in core_content:
-        core_content = core_content.replace(old_table_block, new_table_block, 1)
-        core_content = core_content.replace(old_table_end, new_table_end, 1)
-        print("[THEME] Wrapped upcoming-table in .upcoming-table-scroll container")
-    else:
-        print("[WARN] upcoming-table markup pattern not matched exactly; applying regex wrap")
-        core_content = re.sub(
-            r'(<table class="sa-table upcoming-table">[\s\S]*?</table>)',
-            r'<div class="upcoming-table-scroll">\n\1\n</div>',
-            core_content
-        )
+    if open_table not in core_content:
+        raise RuntimeError(f"Exact open_table pattern not found in inc/ipo-core.php")
+    if close_table not in core_content:
+        raise RuntimeError(f"Exact close_table pattern not found in inc/ipo-core.php")
+
+    core_content = core_content.replace(open_table, wrapped_open_table, 1)
+    core_content = core_content.replace(close_table, wrapped_close_table, 1)
+    print("[THEME] Wrapped upcoming-table in .upcoming-table-scroll container")
 
     core_file.write_text(core_content, encoding="utf-8")
 
-    # 3. Package new zip
+    # 3. Patch assets/js/main.js: Fix intermittent tab failure from deferred caching
+    js_file = target_dir / "assets" / "js" / "main.js"
+    js_content = js_file.read_text(encoding="utf-8")
+
+    js_nl = "\r\n" if "\r\n" in js_content else "\n"
+    old_dom_start = "document.addEventListener('DOMContentLoaded', function () {"
+    new_dom_start = "function ipobInitAll() {"
+    if old_dom_start not in js_content:
+        raise RuntimeError("Exact DOMContentLoaded listener start not found in assets/js/main.js")
+    
+    closing_dom = f"{js_nl}{js_nl}}});{js_nl}"
+    if closing_dom not in js_content:
+        closing_dom = f"{js_nl}{js_nl}}});"
+        if closing_dom not in js_content:
+            raise RuntimeError("Exact closing '});' for DOMContentLoaded not found in assets/js/main.js")
+
+    new_closing_dom = f"""{js_nl}{js_nl}}}
+if (document.readyState === 'loading') {{
+  document.addEventListener('DOMContentLoaded', ipobInitAll);
+}} else {{
+  ipobInitAll();
+}}{js_nl}"""
+
+    js_content = js_content.replace(old_dom_start, new_dom_start, 1)
+    js_content = js_content.replace(closing_dom, new_closing_dom, 1)
+    js_file.write_text(js_content, encoding="utf-8")
+    print("[THEME] Patched assets/js/main.js with document.readyState caching guard for tabs")
+
+    # 4. Patch functions.php: Eliminate duplicate meta description on static pages when AIOSEO is active
+    fn_file = target_dir / "functions.php"
+    fn_content = fn_file.read_text(encoding="utf-8")
+
+    old_aioseo_check = "if ( $custom && ! did_action( 'aioseo_head' ) ) {"
+    new_aioseo_check = "if ( $custom && ! did_action( 'aioseo_head' ) && ! function_exists( 'aioseo' ) && ! defined( 'AIOSEO_VERSION' ) && ! class_exists( 'AIOSEO\\\\Plugin\\\\AIOSEO' ) ) {"
+    if old_aioseo_check not in fn_content:
+        raise RuntimeError(f"Exact string pattern {old_aioseo_check!r} not found in functions.php")
+    fn_content = fn_content.replace(old_aioseo_check, new_aioseo_check, 1)
+    fn_file.write_text(fn_content, encoding="utf-8")
+    print("[THEME] Patched functions.php with strict AIOSEO guard to eliminate duplicate meta descriptions")
+
+    # 5. Package new zip
     DIST_ZIP.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_ZIP.parent.mkdir(parents=True, exist_ok=True)
 
