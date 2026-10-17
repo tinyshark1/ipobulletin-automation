@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-03T09:26:03",
-   "slug": "vans-electroengineerings-ipo-valuation-peer-benchmarks-grey-market-signals",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "9b9f9f276619092d",
-   "story": "gmp",
-   "sector": null,
-   "scene_id": "product:electronics_mfg",
-   "setting": "in Delhi NCR",
-   "shot": "high-angle overhead shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a worker assembling small electronic components on a circuit board",
-   "hint_source": "llm",
-   "hint_sector": "electronics_mfg",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-03T17:47:24",
    "slug": "nifty-50-downturn-why-50-of-stocks-are-in-bear-territory-investor-outlook",
    "model": "gemini-3.1-flash-image",
@@ -2783,17 +2765,36 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "COREWEAVE CEO'S B STOCK SALE \u00b7 SHARES"
+  },
+  {
+   "date": "2026-10-17T03:58:33",
+   "slug": "gold-fofs-fresh-investment-halt",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "186125a795c7e7e8",
+   "story": "ipo_open",
+   "sector": "jewellery",
+   "scene_id": "story:ipo_open:0",
+   "setting": "in Coimbatore",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.502
+  "2026-10": 11.569
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 198
+  "2026-10": 199
  },
- "provider_seq": 202,
+ "provider_seq": 203,
  "spend": {
   "2026-10": 0.0576
  },

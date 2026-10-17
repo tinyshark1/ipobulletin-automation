@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5758,
+      "title": "Gold FoFs: Fresh Investment Halt Before Diwali Signals for Investors",
+      "link": "https://ipobulletin.com/market-analysis/gold-fofs-fresh-investment-halt/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-17 03:58:39 AM IST"
+    },
+    {
       "id": 5752,
       "title": "Ujjivan SFB: ₹409 Cr Fundraise, Q2 Profit Jumps 200%, Valuation Impact",
       "link": "https://ipobulletin.com/market-analysis/ujjivan-sfb-fundraise-q2-profit/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/hdfc-life-q2-results-net-profit-up-14-vnb-grows-12-margin-expansion/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-16 01:58:15 AM IST"
-    },
-    {
-      "id": 5633,
-      "title": "Adani Power & Bajaj Holdings Share Price & News: Technical Momentum Drives Analyst Focus",
-      "link": "https://ipobulletin.com/market-analysis/adani-power-bajaj-holdings-share-price-news-technical-momentum-drives-analyst-focus/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-15 03:59:17 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-17 02:59:10 AM IST",
+  "last_updated_at": "2026-10-17 03:58:39 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 02:59:10 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 03:58:39 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-17T09:28:39+05:30",
+      "outcome": "published",
+      "reason": "#5758",
+      "run_id": "39000691576",
+      "run_number": "1476",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 189,
+        "posts": [
+          5758
+        ]
+      }
+    },
     {
       "at": "2026-10-17T08:29:10+05:30",
       "outcome": "published",
@@ -1050,15 +1069,6 @@
           5504
         ]
       }
-    },
-    {
-      "at": "2026-10-13T18:58:13+05:30",
-      "outcome": "not_due",
-      "reason": "IST 18:58: on pace for hour 18 (12/12 allowed by this hour)",
-      "run_id": "38405177539",
-      "run_number": "1366",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
