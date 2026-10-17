@@ -5,3 +5,4 @@
 {"at": "2026-10-12T06:40:16+05:30", "checked": 1285, "mismatches": [], "drafted": [], "redirects": true, "dry_run": false}
 {"at": "2026-10-13T06:41:00+05:30", "checked": 1300, "mismatches": [], "drafted": [], "redirects": true, "dry_run": false}
 {"at": "2026-10-15T06:51:29+05:30", "checked": 1316, "mismatches": [], "drafted": [], "redirects": true, "dry_run": false}
+{"at": "2026-10-17T10:31:49+05:30", "checked": 1337, "mismatches": [{"id": 5668, "reason": "'JHS Svendgaard Retail Ventures Limited' is listed on NSE on 26 Jun 2024; cannot publish it as an upcoming IPO / DRHP story (already listed)"}], "drafted": [5668], "redirects": true, "dry_run": false}
