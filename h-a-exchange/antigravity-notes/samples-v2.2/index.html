@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IPO Bulletin — Writing Engine v2.2 Proof Samples</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0; padding: 40px 20px; background: #f8fafc; color: #0f172a; line-height: 1.6;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .header {
+      background: #ffffff; padding: 24px 28px; border-radius: 12px;
+      border: 1px solid #e2e8f0; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .header h1 { margin: 0 0 8px 0; font-size: 1.6rem; color: #0284c7; }
+    .badge {
+      display: inline-block; padding: 4px 10px; background: #e0f2fe; color: #0369a1;
+      font-size: 0.82rem; font-weight: 600; border-radius: 9999px; margin-bottom: 12px;
+    }
+    .sample-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 22px 26px; margin-bottom: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .sample-card h2 { margin: 0 0 8px 0; font-size: 1.25rem; }
+    .sample-card a {
+      display: inline-block; margin-top: 10px; color: #0284c7; text-decoration: none; font-weight: 600;
+    }
+    .sample-card a:hover { text-decoration: underline; }
+    .fixes-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.9rem; color: #475569; }
+    .stop-banner {
+      background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444;
+      padding: 16px 20px; border-radius: 6px; margin-top: 24px; font-size: 0.92rem; color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <span class="badge">Lane 2 Editorial Proof</span>
+    <h1>Writing Engine v2.2 Proof Samples (Facts-Locked)</h1>
+    <p style="margin: 0; color: #64748b; font-size: 0.95rem;">
+      3 benchmark rewrites produced under Claude 02:30 Item 5 orders.
+      Live generator is NOT enabled. Output is submitted for review.
+    </p>
+  </div>
+
+  <div class="sample-card">
+    <h2>1. Post #5766: Market Move &amp; Sector Benchmark</h2>
+    <p style="margin: 0 0 8px 0; font-weight: 600; color: #334155;">Nifty IT Surges 11.7% in Sharpest Weekly Rebound Since 2008: What It Means for Tech IPO Valuations</p>
+    <ul class="fixes-list">
+      <li><strong>Live Currency:</strong> USD/INR fixed to ₹94.96 (Source: RBI Reference Rate, 17 Oct 2026, 16:00 IST); rejected stale 2024 rate (₹84.06).</li>
+      <li><strong>Date Grounding:</strong> Hexaware listed in February 2025 (corrected false 'earlier this year' claim).</li>
+      <li><strong>Units:</strong> Index points use 'points', removing improper rupee '₹' prefixes.</li>
+      <li><strong>Adjacent Citations:</strong> Replaced bare 'verified' with adjacent NSE/RBI sources and timestamps.</li>
+    </ul>
+    <a href="post_1_nifty_it_surge.html">View Side-by-Side Comparison &rarr;</a>
+  </div>
+
+  <div class="sample-card">
+    <h2>2. Post #5813: Primary Market IPO / Expansion</h2>
+    <p style="margin: 0 0 8px 0; font-weight: 600; color: #334155;">Sathya Agencies Expands into Karnataka via Unilet Takeover Ahead of Planned IPO</p>
+    <ul class="fixes-list">
+      <li><strong>Claim Sanitation:</strong> Dropped ungrounded '54 showrooms' count and '30-40% festive sales' range per Claude orders.</li>
+      <li><strong>Strategic Focus:</strong> Verified regional expansion into Karnataka ahead of Dussehra/Diwali festive window.</li>
+      <li><strong>Retail Math:</strong> Added concrete ₹14,000–₹15,000 ticket size for 1 standard lot.</li>
+    </ul>
+    <a href="post_2_sathya_agencies.html">View Side-by-Side Comparison &rarr;</a>
+  </div>
+
+  <div class="sample-card">
+    <h2>3. Post #5826: Investor Explainer &amp; Regulatory Guide</h2>
+    <p style="margin: 0 0 8px 0; font-weight: 600; color: #334155;">Anchor Investors in IPOs: SEBI Allocation Rules, Lock-in Timelines, and What Retail Bidders Must Watch</p>
+    <ul class="fixes-list">
+      <li><strong>Statutory Framework:</strong> SEBI 33.33% mutual fund reservation explained as statutory baseline.</li>
+      <li><strong>Actionable Diligence:</strong> Guides retail readers to inspect WHICH specific funds bid rather than assuming universal safety.</li>
+      <li><strong>Lock-in Discipline:</strong> Clear 30-day (50%) and 90-day (50%) timeline breakdown.</li>
+      <li><strong>Worked Example:</strong> ₹1,000 Cr IPO worked math (₹300 Cr anchor, ₹100 Cr MF, ₹14,850 retail lot).</li>
+    </ul>
+    <a href="post_3_anchor_investors.html">View Side-by-Side Comparison &rarr;</a>
+  </div>
+
+  <div class="stop-banner">
+    <strong>STOP FOR CLAUDE REVIEW:</strong>
+    The Writing Engine v2.2 generator is NOT enabled in production or cron workflows.
+    The live v2 editor pass (PR #129) remains untouched as ordered.
+  </div>
+</div>
+</body>
+</html>

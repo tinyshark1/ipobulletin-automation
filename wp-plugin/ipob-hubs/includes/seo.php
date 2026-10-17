@@ -72,10 +72,11 @@ function ipob_hubs_core_page_seo() {
 	$year = gmdate( 'Y' );
 	if ( is_front_page() ) {
 		return array(
-			'title'       => 'IPO GMP Today, Upcoming IPOs & Allotment Status | IPO Bulletin',
+			'title'       => 'IPO GMP Today, Upcoming IPOs & Allotment | IPO Bulletin',
 			'description' => "Track live IPO GMP today, upcoming Mainboard and SME IPO calendar {$year}, subscription status, registrar allotment check, and NSE/BSE listing gains.",
 		);
 	}
+
 	if ( ! is_page() ) {
 		return null;
 	}
@@ -574,14 +575,14 @@ add_action( 'template_redirect', function () {
 		// 1. Upgrade generic slogan H1 on the homepage to concise SEO H1 (<= 60 chars).
 		$html = preg_replace(
 			'#<h1([^>]*)>\s*Every IPO move,\s*tracked the moment it happens\.\s*</h1>#i',
-			'<h1$1>IPO GMP Today, Upcoming IPOs &amp; Allotment Status</h1>',
+			'<h1$1>IPO GMP Today, Upcoming IPOs &amp; Allotment</h1>',
 			$html,
 			1
 		);
 		// 2. Ensure homepage document title tag adheres strictly to 50–60 chars target.
 		$html = preg_replace(
 			'#<title[^>]*>.*?</title>#is',
-			'<title>IPO GMP Today, Upcoming IPOs &amp; Allotment Status | IPO Bulletin</title>',
+			'<title>IPO GMP Today, Upcoming IPOs &amp; Allotment | IPO Bulletin</title>',
 			$html,
 			1
 		);
@@ -762,8 +763,9 @@ add_action( 'template_redirect', function () {
 	$core       = $is_subpage ? ipob_hubs_core_page_seo() : null;
 	ob_start( function ( $html ) use ( $is_subpage, $title, $core ) {
 		if ( $is_subpage ) {
+			$curr_year   = gmdate( 'Y' );
 			$h1_upgrades = array(
-				'#<h1>\s*Upcoming IPOs.*?\s*</h1>#is'               => '<h1>Upcoming IPOs 2026: Dates, Price Bands &amp; Filings</h1>',
+				'#<h1>\s*Upcoming IPOs.*?\s*</h1>#is'               => '<h1>Upcoming IPOs ' . $curr_year . ': Dates, Price Bands &amp; Filings</h1>',
 				'#<h1>\s*Open IPOs.*?\s*</h1>#is'                   => '<h1>Open IPOs Today: Live Bidding &amp; Subscription</h1>',
 				'#<h1>\s*IPO GMP updates.*?\s*</h1>#is'             => '<h1>IPO GMP Today: Live Grey Market Premium &amp; Gains</h1>',
 				'#<h1>\s*Recently listed IPOs.*?\s*</h1>#is'        => '<h1>Recently Listed IPOs: Listing Price &amp; Gains %</h1>',

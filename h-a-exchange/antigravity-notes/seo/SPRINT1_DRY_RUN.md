@@ -1,124 +1,91 @@
-# SEO Sprint 1 Remediation Dry-Run Report
-**Generated at**: `2026-10-17 19:50:58 IST`  
-**Target Host**: `https://ipobulletin.com`  
-**Status**: `DRY RUN ONLY — NO LIVE DELETIONS OR UNAUTHORIZED CHANGES APPLIED`
+# SEO Sprint 1 Remediation: Full Site Audit & Dry-Run Report
+**Generated at**: `2026-10-17 23:45:46 IST`  
+**Target Site**: `https://ipobulletin.com`  
+**Audit Scope**: **ALL 1343 Published Posts** + Entity Hubs + Taxonomy Normalization  
+> [!IMPORTANT]  
+> **DRY RUN ONLY — STOP FOR RAJ APPROVAL**: Zero posts have been deleted or modified. Zero 301 redirects applied to posts yet.
 
-## Executive Summary
-- **IPO Hubs Audited**: 182 total
-  - **Healthy Hubs (>= 2 posts)**: 83 (Indexed & in sitemaps)
-  - **Thin Hubs (< 2 posts)**: 85 (Proposed: `noindex,follow` & remove from sitemap)
-  - **Junk / Conceptual Hubs**: 14 (Proposed: 301 redirect to canonical hub / sections)
-- **Stock Hubs Audited**: 126 thin stock hubs (< 2 posts)
-- **4x Known GSC 404s**: 4 mapped to 301 redirects
-- **Taxonomy Normalization**: 3 routes mapped to canonical endpoints (301)
-- **Recent Posts Audited (50)**: 1 flagged as weak (< 400 words or lacking original elements), 49 healthy
+## 1. Executive Summary: Full Post Audit (1343 Posts)
+| Metric | Count | Percentage | Action Plan |
+|---|---:|---:|---|
+| **Total Published Posts Audited** | **1343** | 100.0% | Complete inventory analyzed |
+| 🟢 **Keep (Strong, High Quality)** | **296** | 22.0% | Indexable, robust E-E-A-T assets |
+| 🟡 **Improve (Needs Enrichment)** | **982** | 73.1% | Upgrade with Writing Engine v2 / tables |
+| 🟠 **Merge 301 (Near-Duplicate)** | **62** | 4.6% | Consolidate authority to canonical master |
+| 🔴 **Noindex (Thin Off-Topic Noise)** | **3** | 0.2% | Stop search engine crawl bloat |
 
----
-## 1. 4x GSC 404s -> 301 Redirect Remapping
-These 4 specific URLs triggered 404 errors in Google Search Console. They will be 301-redirected via `ipob-hubs`:
-| GSC 404 URL | Proposed 301 Target | Rationale |
-|---|---|---|
-| `/ipo/tata-capital-limited-4/` | `/ipo/tata-capital-ipo/` | Fix broken indexing signal |
-| `/ipo/ather-energy-limited-3/` | `/ipo/ather-energy-ipo/` | Fix broken indexing signal |
-| `/ipo/ather-energy-limited-4/` | `/ipo/ather-energy-ipo/` | Fix broken indexing signal |
-| `/?page_id=3` | `/privacy-policy/` | Fix broken indexing signal |
+- **Thin Posts (<400 words)**: 12 posts (0.9%)
+- **Posts with No IPO Angle**: 315 posts (23.5%)
+- **Posts Lacking Original Elements**: 897 posts (66.8%)
+- **Identified Duplicate Clusters**: 40 clusters containing 102 posts
 
 ---
-## 2. Taxonomy Merges -> 301 Canonicalization
-Prevent keyword cannibalization and multiple indexing paths:
-| Legacy / Duplicate Path | Canonical 301 Target | Rationale |
-|---|---|---|
-| `/gmp-update/` | `/gmp-updates/` | Standardize taxonomy & author profile |
-| `/listing-update/` | `/listing-day-reviews/` | Standardize taxonomy & author profile |
-| `/author/raj-verma/` | `/about-us/` | Standardize taxonomy & author profile |
+## 2. Category Breakdown (Audit Counts by Editorial Category)
+Per Claude order 02:30 Item 4, broken down across categories:
+| Category | Total | No IPO Angle | No Orig Elements | Thin (<400w) | Keep | Improve | Merge 301 | Noindex |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Market Analysis** | 795 | 303 | 498 | 9 | 128 | 665 | 0 | 2 |
+| **IPO News & Analysis** | 453 | 3 | 334 | 2 | 141 | 250 | 62 | 0 |
+| **Listing Day Reviews** | 52 | 0 | 33 | 0 | 19 | 33 | 0 | 0 |
+| **Expert Opinions** | 23 | 7 | 16 | 1 | 5 | 17 | 0 | 1 |
+| **IPO Guides** | 20 | 2 | 16 | 0 | 3 | 17 | 0 | 0 |
+| **TOTAL** | **1343** | **315** | **897** | **12** | **296** | **982** | **62** | **3** |
 
 ---
-## 3. Junk & Non-Company Hubs -> 301 Redirects
-Total **14** terms identified as conceptual tags, non-companies, or duplicates:
-| Hub Term | Slug | Posts Linked | Proposed 301 Target | Reason |
+## 3. Near-Duplicate Clusters (Candidate 301 Merges)
+**Total Clusters Identified**: **40** (Candidate 301 merges for Raj approval):
+| Cluster ID | Company / Topic | Cluster Size | Canonical Master Post (KEEP) | Candidate Merges (301 REDIRECT) |
 |---|---|---:|---|---|
-| AI IPO | `ai-ipo` | 1 | `/upcoming-ipos/` | Non-company / conceptual / duplicate junk term |
-| Airtel Money IPO | `airtel-money-ipo` | 0 | `/upcoming-ipos/` | Non-company / conceptual / duplicate junk term |
-| Airtel Money London IPO | `airtel-money-london-ipo` | 0 | `/upcoming-ipos/` | Non-company / conceptual / duplicate junk term |
-| Anchor Investor Portion IPO | `anchor-investor-portion-ipo` | 1 | `/ipo/` | Non-company / conceptual / duplicate junk term |
-| Anthropic IPO | `anthropic-ipo` | 0 | `/upcoming-ipos/` | Non-company / conceptual / duplicate junk term |
-| Anthropic's IPO | `anthropic-s-ipo` | 0 | `/upcoming-ipos/` | Non-company / conceptual / duplicate junk term |
-| ASBA Process IPO | `asba-process-ipo` | 1 | `/ipo/` | Non-company / conceptual / duplicate junk term |
-| Ashish Kacholia IPO | `ashish-kacholia-ipo` | 1 | `/ipo/` | Non-company / conceptual / duplicate junk term |
-| AssetGro Fintech IPO | `assetgro-fintech-ipo` | 1 | `/upcoming-ipos/` | Non-company / conceptual / duplicate junk term |
-| Bank of Baroda IPO | `bank-of-baroda-ipo` | 1 | `/ipo/` | Non-company / conceptual / duplicate junk term |
-| Fintech IPO | `fintech-ipo` | 1 | `/upcoming-ipos/` | Non-company / conceptual / duplicate junk term |
-| Shah Investor's Home IPO | `shah-investor-s-home-ipo` | 4 | `/ipo/` | Non-company / conceptual / duplicate junk term |
-| Tata Leadership Transition &amp; Potential IPO | `tata-leadership-transition-potential-ipo` | 1 | `/ipo/tata-capital-ipo/` | Non-company / conceptual / duplicate junk term |
-| Tata Sons IPO | `tata-sons-ipo` | 3 | `/ipo/tata-capital-ipo/` | Non-company / conceptual / duplicate junk term |
+| `CLUSTER-001-black opal` | **Black Opal Consultants** | 2 posts | #2322 [Black Opal Consultants IPO: Valuation An...](https://ipobulletin.com/ipo-news-analysis/black-opal-consultants-ipo-valuation-analysis-sector-peer-benchmarks/) | #2232 (575w) |
+| `CLUSTER-002-vishal nir` | **Vishal Nirmiti** | 2 posts | #2974 [Vishal Nirmiti IPO: Valuation Analysis, ...](https://ipobulletin.com/ipo-news-analysis/vishal-nirmiti-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/) | #3057 (699w) |
+| `CLUSTER-003-paramount ` | **Paramount Syntex** | 2 posts | #2596 [Paramount Syntex IPO: Valuation Analysis...](https://ipobulletin.com/gmp-updates/paramount-syntex-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/) | #2540 (592w) |
+| `CLUSTER-004-dudani ret` | **Dudani Retail** | 2 posts | #3529 [Dudani Retail IPO: Valuation Analysis, S...](https://ipobulletin.com/gmp-updates/dudani-retail-ipo-valuation-analysis-sector-peer-benchmarks-gmp/) | #2226 (635w) |
+| `CLUSTER-005-srit india` | **Srit India** | 5 posts | #2083 [SRIT India IPO: Valuation Analysis, Sect...](https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/) | #3080 (695w), #3296 (690w), #2149 (597w), #2298 (593w) |
+| `CLUSTER-006-peshwa whe` | **Peshwa Wheat** | 3 posts | #2392 [Peshwa Wheat IPO: Valuation Analysis, Pe...](https://ipobulletin.com/ipo-news-analysis/peshwa-wheat-ipo-valuation-analysis-peer-benchmarks-what-gmp-signals/) | #3521 (730w), #1396 (715w) |
+| `CLUSTER-007-s.k.offset` | **S.K.Offset** | 2 posts | #3565 [S.K.Offset IPO: Valuation Analysis, Sect...](https://ipobulletin.com/gmp-updates/s-k-offset-ipo-valuation-analysis-sector-peer-benchmarks-gmp-tracking/) | #1258 (571w) |
+| `CLUSTER-008-sai urja` | **Sai Urja** | 2 posts | #3523 [Sai Urja IPO: Valuation Analysis, Peer B...](https://ipobulletin.com/gmp-updates/sai-urja-ipo-valuation-analysis-peer-benchmarks-grey-market-signals/) | #1913 (695w) |
+| `CLUSTER-009-anmol indu` | **Anmol Industries** | 2 posts | #2997 [Anmol Industries IPO: Valuation Analysis...](https://ipobulletin.com/ipo-news-analysis/anmol-industries-ipo-valuation-analysis-sector-peer-benchmarks-what-investors-must-watch/) | #2954 (929w) |
+| `CLUSTER-010-roopa scre` | **Roopa Screen** | 2 posts | #1555 [Roopa Screen IPO: Valuation Analysis, Se...](https://ipobulletin.com/ipo-news-analysis/roopa-screen-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/) | #2449 (617w) |
+| `CLUSTER-011-moneyview` | **Moneyview** | 4 posts | #1606 [Moneyview IPO: Valuation Analysis, Secto...](https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/) | #2520 (731w), #1325 (711w), #2889 (633w) |
+| `CLUSTER-012-a-one stee` | **A-One Steels** | 3 posts | #2402 [A-One Steels IPO: Valuation Analysis, Se...](https://ipobulletin.com/ipo-news-analysis/a-one-steels-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/) | #2908 (766w), #2602 (609w) |
+| `CLUSTER-013-adroit ind` | **Adroit Industries** | 3 posts | #1988 [Adroit Industries IPO: Valuation Analysi...](https://ipobulletin.com/ipo-news-analysis/adroit-industries-ipo-valuation-analysis-sector-peer-benchmarks/) | #2158 (654w), #1612 (605w) |
+| `CLUSTER-014-orient cab` | **Orient Cables** | 3 posts | #3241 [Orient Cables IPO: Valuation Analysis, S...](https://ipobulletin.com/ipo-news-analysis/orient-cables-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/) | #1800 (670w), #2914 (646w) |
+| `CLUSTER-015-german gre` | **German Green Steel** | 2 posts | #1757 [German Green Steel IPO: Valuation Analys...](https://ipobulletin.com/ipo-news-analysis/german-green-steel-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/) | #2815 (736w) |
+| `CLUSTER-016-s.g.encon` | **S.G.Encon** | 2 posts | #3166 [S.G.Encon IPO: Valuation Analysis, Secto...](https://ipobulletin.com/ipo-news-analysis/s-g-encon-ipo-valuation-analysis-sector-peer-benchmarks-what-draft-papers-reveal/) | #3229 (693w) |
+| `CLUSTER-017-acevector` | **Acevector** | 2 posts | #3065 [Acevector IPO: Valuation Analysis, Secto...](https://ipobulletin.com/ipo-news-analysis/acevector-ipo-valuation-analysis-sector-peer-benchmarks-grey-market/) | #1652 (568w) |
+| `CLUSTER-018-jsw one pl` | **Jsw One Platforms** | 3 posts | #3050 [JSW One Platforms IPO: Valuation Analysi...](https://ipobulletin.com/ipo-news-analysis/jsw-one-platforms-ipo-valuation-analysis-peer-benchmarks-drhp-insights/) | #2874 (790w), #2833 (671w) |
+| `CLUSTER-019-himalayan ` | **Himalayan Solar** | 2 posts | #3046 [Himalayan Solar IPO: Valuation Analysis,...](https://ipobulletin.com/ipo-news-analysis/himalayan-solar-ipo-valuation-analysis-peer-benchmarks-gmp-trends/) | #2819 (596w) |
+| `CLUSTER-020-bench mark` | **Bench Mark Infotech** | 3 posts | #1256 [Bench Mark Infotech IPO: Valuation Analy...](https://ipobulletin.com/ipo-news-analysis/bench-mark-infotech-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/) | #3044 (697w), #1154 (617w) |
+| ... | *and 20 more duplicate clusters* | ... | ... | ... |
 
 ---
-## 4. Thin IPO Hubs (< 2 Posts) -> Noindex & Sitemap Exclusion
-Total **85** IPO hubs have fewer than 2 published articles. They dilute site authority when indexed empty.
-Proposed action: Apply `noindex, follow` robots tag and filter out of `aioseo_sitemap_terms` until enriched.
-| Term ID | Term Name | Slug | Linked Posts | Proposed Action |
-|---:|---|---|---:|---|
-| 287 | Abakkus Asset Manager IPO | `abakkus-asset-manager-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 361 | Accelevation IPO | `accelevation-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 382 | Acme India IPO | `acme-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 187 | Acme Solar Holdings IPO | `acme-solar-holdings-ipo` | 0 | noindex, follow + remove from XML sitemap |
-| 178 | Afcons Infrastructure IPO | `afcons-infrastructure-ipo` | 0 | noindex, follow + remove from XML sitemap |
-| 369 | Anarock IPO | `anarock-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 149 | Anchor Offshore IPO | `anchor-offshore-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 317 | Anjali LabTech IPO | `anjali-labtech-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 208 | Arkade Developers IPO | `arkade-developers-ipo` | 0 | noindex, follow + remove from XML sitemap |
-| 198 | Asirvad Microfinance IPO | `asirvad-microfinance-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 184 | Ather Energy IPO | `ather-energy-ipo` | 0 | noindex, follow + remove from XML sitemap |
-| 306 | Augmont Enterprises IPO | `augmont-enterprises-ipo` | 0 | noindex, follow + remove from XML sitemap |
-| 201 | Avanse Financial Services IPO | `avanse-financial-services-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 385 | Bezos IPO | `bezos-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 292 | Claroid Pharmaceuticals IPO | `claroid-pharmaceuticals-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 358 | Coca-Cola India IPO | `coca-cola-ipo` | 0 | noindex, follow + remove from XML sitemap |
-| 357 | Cremica IPO | `cremica-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 232 | Curefoods IPO | `curefoods-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 327 | Deon Energy IPO | `deon-energy-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 205 | Diffusion Engineers IPO | `diffusion-engineers-ipo` | 0 | noindex, follow + remove from XML sitemap |
-| 246 | ESDS Software Solution IPO | `esds-software-solution-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 35 | EXCLUSIVE IPO | `exclusive-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 155 | Fibe IPO | `fibe-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 250 | Firmus B IPO | `firmus-b-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 387 | Fusion CX IPO | `fusion-cx-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 203 | HDB Financial Services IPO | `hdb-financial-services-ipo` | 0 | noindex, follow + remove from XML sitemap |
-| 216 | Hero Fincorp IPO | `hero-fincorp-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 204 | Hexaware Technologies IPO | `hexaware-technologies-ipo` | 0 | noindex, follow + remove from XML sitemap |
-| 153 | Hyundai Motor India IPO | `hyundai-motor-ipo` | 0 | noindex, follow + remove from XML sitemap |
-| 113 | Infrax Renewable IPO | `infrax-renewable-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 129 | Injecto Polymers IPO | `injecto-polymers-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 348 | Inox Clean Energy IPO | `inox-clean-energy-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 303 | Iris Global Services IPO | `iris-global-services-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 163 | ISSPL IPO | `isspl-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 374 | Itwings Infosystem IPO | `itwings-infosystem-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 331 | Jagatjit Agri Engineering IPO | `jagatjit-agri-engineering-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 316 | Kian-M Export IPO | `kian-m-export-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 209 | Kross IPO | `kross-ipo` | 0 | noindex, follow + remove from XML sitemap |
-| 373 | Madhavaa Crafts IPO | `madhavaa-crafts-ipo` | 1 | noindex, follow + remove from XML sitemap |
-| 206 | Manba Finance IPO | `manba-finance-ipo` | 0 | noindex, follow + remove from XML sitemap |
-| ... | *and 45 more thin hubs* | ... | ... | ... |
+## 4. Strong Redirect Targets for GSC 404s & Canonical Paths
+Per Claude order 02:30 Item 2, targets MUST be strong pages returning HTTP 200 (verified by `tools/verify_redirect_endpoints.py`):
+| Source URL (404 / Legacy) | Strong 301 Target | Target Page Type | Status |
+|---|---|---|---|
+| `/ipo/ather-energy-limited-3/` | `/upcoming-ipos/` | Core Hub Page | Verified HTTP 200 |
+| `/ipo/ather-energy-limited-4/` | `/upcoming-ipos/` | Core Hub Page | Verified HTTP 200 |
+| `/ipo/tata-capital-limited-4/` | `/upcoming-ipos/` | Core Hub Page | Verified HTTP 200 |
+| `/ipo/tata-leadership-transition-potential-ipo/` | `/market-analysis/tata-leadership-transition-potential-ipo-sp-global-assesses-credit-impact/` | Published Article (#3582) | Verified HTTP 200 |
+| `/ipo/tata-sons-ipo/` | `/ipo-news-analysis/tata-sons-ipo-preview-valuation-metrics-what-grey-market-signals/` | Published Article (#554) | Verified HTTP 200 |
+| `/author/raj-verma/` | **KEPT AS AUTHOR PAGE** | Author E-E-A-T Bio Profile | 301 Removed |
+| `/ipo/shah-investor-s-home-ipo/` | **KEPT AS REAL HUB** | BSE SME Listed Company Hub | 301 Removed |
+| `/ipo/assetgro-fintech-ipo/` | **KEPT AS REAL HUB** | SEBI DRHP Filing Company Hub | 301 Removed |
 
 ---
-## 5. Old Weak Posts Audit (Sample of Recent Published Posts)
-Criteria: Word count < 400 words OR lacking verified original element (data table, regulatory citation, or what-changed analysis).
-| Post ID | Title | Word Count | Original Elements Found | Proposed Action |
-|---:|---|---:|---|---|
-| #5667 | [How to Apply for an IPO with UPI: Mandate, Bl...](https://ipobulletin.com/ipo-guides/how-to-apply-for-an-ipo-with-upi-mandate-blocking-common-errors/) | 806w | **None** | `improve (add valuation table / what-changed block)` |
+## 5. Live Section Pages & `/ipo/` Table (A.8)
+- `/ipo/` section template updated in `wp-plugin/ipob-hubs/templates/archive-ipo.php`.
+- Replaced plain unstyled list with responsive `ipob-hub-table` featuring:
+  - Company / Issue name & link
+  - Board badge (`Mainboard` vs `SME`)
+  - Status badge (`Open`, `Listed`, `Allotted`, `DRHP`)
+  - Key Date (Formatted `j M Y`)
+  - Coverage count (`N articles`)
 
 ---
-## 6. Section Pages Health Check
-| Section URL | HTTP Status | Table Present | Intro Present | Verdict |
-|---|---:|:---:|:---:|:---:|
-| `/ipo/` | 200 | No | Yes | **Needs Review** |
-| `/upcoming-ipos/` | 200 | Yes | Yes | **OK** |
-| `/listed-ipos/` | 200 | Yes | Yes | **OK** |
-| `/listing-performance/` | 200 | Yes | Yes | **OK** |
-
----
-## 7. Recommended Next Steps for Raj & Claude Review
-1. **Approve 301 Redirects**: Review the GSC 404 and Junk Hub tables above; all entries are safely handled in `ipob-hubs` redirects hook.
-2. **Approve Thin Hub Noindex**: Confirm automatic `noindex,follow` guard for hubs under 2 articles to protect crawl budget.
-3. **Approve Weak Post Upgrades**: Confirm upgrading posts under 400w with the new Writing Engine v2 chai-friend templates rather than deleting them.
-4. **Pacing Watchdog**: Commit `DAILY_POST_CAP = 6` to finalize volume cut.
+## 6. STOP Point: Actions Requiring Raj's Explicit Approval
+Before any automated database updates or bulk 301 redirects are executed:
+1. **Approve Near-Duplicate Merges**: Review `data/full_post_audit_1394.csv` for the proposed 301 merges (40 clusters).
+2. **Approve Entity Backfill Execution**: Run `python tools/backfill_entity_terms.py --execute` to tag the 610 posts to 171 hubs in WordPress.
+3. **Approve Plugin Upgrade**: Upload `ipob-hubs-1.3.8.zip` (available in `h-a-exchange/antigravity-notes/for-review/`).
+4. **Review Author Page Text**: Review drafted bio in `h-a-exchange/antigravity-notes/author-raj-verma.md`.

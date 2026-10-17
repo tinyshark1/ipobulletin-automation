@@ -51,26 +51,25 @@ function ipob_hubs_find_by_old_slug( $taxonomy, $slug ) {
 }
 
 // Static 301 redirect map for known GSC 404 URLs, junk hubs & legacy endpoints
+// Targets must be strong pages: published articles or hubs with >= 2 posts, never empty/noindexed pages
 const IPOB_HUBS_LEGACY_301_MAP = array(
-	'ipo/tata-capital-limited-4'                    => 'ipo/tata-capital-ipo',
-	'ipo/ather-energy-limited-3'                    => 'ipo/ather-energy-ipo',
-	'ipo/ather-energy-limited-4'                    => 'ipo/ather-energy-ipo',
+	'ipo/tata-capital-limited-4'                    => 'upcoming-ipos',
+	'ipo/ather-energy-limited-3'                    => 'upcoming-ipos',
+	'ipo/ather-energy-limited-4'                    => 'upcoming-ipos',
 	'ipo/anthropic-ipo'                             => 'upcoming-ipos',
 	'ipo/anthropic-s-ipo'                           => 'upcoming-ipos',
 	'ipo/airtel-money-ipo'                          => 'upcoming-ipos',
 	'ipo/airtel-money-london-ipo'                   => 'upcoming-ipos',
 	'ipo/fintech-ipo'                               => 'upcoming-ipos',
-	'ipo/tata-leadership-transition-potential-ipo' => 'ipo/tata-capital-ipo',
-	'ipo/tata-sons-ipo'                             => 'ipo/tata-capital-ipo',
+	'ipo/tata-leadership-transition-potential-ipo' => 'market-analysis/tata-leadership-transition-potential-ipo-sp-global-assesses-credit-impact',
+	'ipo/tata-sons-ipo'                             => 'ipo-news-analysis/tata-sons-ipo-preview-valuation-metrics-what-grey-market-signals',
 	'ipo/bank-of-baroda-ipo'                        => 'ipo',
-	'ipo/shah-investor-s-home-ipo'                  => 'ipo',
 	'ipo/anchor-investor-portion-ipo'               => 'ipo',
 	'ipo/asba-process-ipo'                          => 'ipo',
 	'ipo/ai-ipo'                                    => 'upcoming-ipos',
 	'ipo/ashish-kacholia-ipo'                       => 'ipo',
-	'ipo/assetgro-fintech-ipo'                      => 'upcoming-ipos',
-	'author/raj-verma'                              => 'about-us',
 );
+
 
 
 // Redirect legacy /?page_id=3 to /privacy-policy/
@@ -86,10 +85,6 @@ add_action( 'template_redirect', function () {
 	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 	if ( '' === $path ) {
 		return;
-	}
-	if ( 'author/raj-verma' === $path || 0 === strpos( $path, 'author/raj-verma/' ) ) {
-		wp_safe_redirect( home_url( '/about-us/' ), 301 );
-		exit;
 	}
 	if ( 0 === strpos( $path, 'gmp-update/' ) ) {
 		$new_path = preg_replace( '#^gmp-update/#', 'gmp-updates/', $path );
@@ -134,9 +129,32 @@ add_action( 'template_redirect', function () {
 				}
 			}
 			if ( $term ) {
-				$url = get_term_link( $term );
-				if ( ! is_wp_error( $url ) ) {
-					wp_safe_redirect( $url, 301 );
+				// Target must be a strong page: >= 2 posts, or best published article, else /listed-ipos/
+				if ( (int) $term->count >= 2 ) {
+					$url = get_term_link( $term );
+					if ( ! is_wp_error( $url ) ) {
+						wp_safe_redirect( $url, 301 );
+						exit;
+					}
+				} else {
+					$posts = get_posts( array(
+						'post_type'   => 'post',
+						'post_status' => 'publish',
+						'numberposts' => 1,
+						'tax_query'   => array(
+							array(
+								'taxonomy' => $tax,
+								'field'    => 'term_id',
+								'terms'    => $term->term_id,
+							),
+						),
+					) );
+					if ( ! empty( $posts ) ) {
+						wp_safe_redirect( get_permalink( $posts[0]->ID ), 301 );
+						exit;
+					}
+					// Fallback to listed-ipos instead of empty/noindexed hub
+					wp_safe_redirect( home_url( '/listed-ipos/' ), 301 );
 					exit;
 				}
 			}

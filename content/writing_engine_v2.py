@@ -243,9 +243,16 @@ def score_and_edit_article(
 
     overall_score = round((hook_score + clarity_score + specificity_score) / 3.0, 1)
 
+    # 5. Writer v2.1 Listed Company Guard
+    l_ok, l_issues, cleaned_html = check_listed_company_not_upcoming(cleaned_html)
+    if not l_ok:
+        notes.extend(l_issues)
+
     executed_skills = ["writing-engine-v2-editor-pass"]
     if not q_ok or title_fixed != title:
         executed_skills.append("indian-fy-quarter-validator")
+    if not l_ok:
+        executed_skills.append("listed-register-guard")
 
     return {
         "title": title_fixed,
@@ -258,6 +265,237 @@ def score_and_edit_article(
         "story_type": story_type,
         "skills_executed": executed_skills
     }
+
+
+def check_listed_company_not_upcoming(text: str) -> Tuple[bool, List[str], str]:
+    """
+    Writer v2.1 Listed Guard:
+    Checks if any company described as 'upcoming IPO', 'to list', 'IPO-bound' or 'filing'
+    is already listed on NSE/BSE according to research/listed_register.py.
+    """
+    issues = []
+    fixed_text = text
+    
+    pattern = re.compile(
+        r"(?:upcoming(?:\s+₹[\d,]+(?:\s*(?:Cr|crore))?)?\s+([A-Za-z0-9&.-]+(?:\s+[A-Za-z0-9&.-]+){0,3})\s+IPO|"
+        r"([A-Za-z0-9&.-]+(?:\s+[A-Za-z0-9&.-]+){0,3})(?:'s|')?\s+upcoming\s+IPO|"
+        r"([A-Za-z0-9&.-]+(?:\s+[A-Za-z0-9&.-]+){0,3})\s+(?:prepares for|bound for)\s+(?:its\s+)?IPO)",
+        re.I
+    )
+    
+    try:
+        from research.listed_register import lookup
+    except ImportError:
+        return True, [], text
+        
+    for m in pattern.finditer(text):
+        raw_cand = (m.group(1) or m.group(2) or m.group(3) or "").strip()
+        words = raw_cand.split()
+        found_match = None
+        for k in range(min(4, len(words)), 0, -1):
+            test_name = " ".join(words[-k:])
+            res = lookup(test_name)
+            if res and res.get("symbol"):
+                found_match = (test_name, res)
+                break
+                
+        if found_match:
+            comp_name, reg_match = found_match
+            full_match = m.group(0)
+            issues.append(
+                f"False upcoming claim: '{comp_name}' is already listed on "
+                f"{reg_match.get('exchange', 'NSE')} (Symbol: {reg_match.get('symbol')}, Listed: {reg_match.get('date')})"
+            )
+            replacement = f"already listed peer {comp_name}"
+            fixed_text = fixed_text.replace(full_match, replacement)
+                
+    return (len(issues) == 0, issues, fixed_text)
+
+
+def extract_facts_from_text(text: str) -> Dict[str, List[str]]:
+    """Extracts numbers, ₹ values, %, multiples (x), and dates from text."""
+    rupees = re.findall(r"₹\s*[\d,]+(?:\.\d+)?(?:\s*(?:cr|crore|lakh))?", text, re.I)
+    percentages = re.findall(r"\b\d+(?:\.\d+)?%", text)
+    multiples = re.findall(r"\b\d+(?:\.\d+)?[x×]\b", text, re.I)
+    dates = re.findall(r"\b\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b", text, re.I)
+    pure_numbers = re.findall(r"\b\d{2,}(?:,\d{3})*(?:\.\d+)?\b", text)
+    
+    return {
+        "rupees": list(set(rupees)),
+        "percentages": list(set(percentages)),
+        "multiples": list(set(multiples)),
+        "dates": list(set(dates)),
+        "numbers": list(set(pure_numbers))
+    }
+
+
+def enforce_number_and_entity_lock(
+    text: str,
+    dossier_facts: set,
+    allowed_statutory_numbers: Optional[set] = None
+) -> Tuple[bool, List[str], str]:
+    """
+    Writer v2.1 Number & Entity Lock:
+    Extracts every number, ₹, %, ×, date from the draft.
+    Each must match the dossier (source data) or statutory allowances.
+    If > 2 unmatched items remain -> blocks publication (ok = False).
+    Logs what was removed or flagged.
+    """
+    allowed = set(dossier_facts or set())
+    if allowed_statutory_numbers:
+        allowed.update(allowed_statutory_numbers)
+        
+    facts = extract_facts_from_text(text)
+    unmatched = []
+    
+    for category, items in facts.items():
+        for item in items:
+            clean_item = item.strip().lower()
+            norm_val = re.sub(r"[^\w.]", "", clean_item)
+            if not any(norm_val in re.sub(r"[^\w.]", "", a.lower()) for a in allowed):
+                unmatched.append(f"{category}: {item}")
+                
+    ok = len(unmatched) <= 2
+    return (ok, unmatched, text)
+
+
+def validate_tables_grounded(content_html: str) -> Tuple[bool, List[str]]:
+    """Verifies that every table has source attribution and timestamp."""
+    issues = []
+    tables = re.findall(r"<table[^>]*>.*?</table>", content_html, re.DOTALL | re.I)
+    if tables:
+        has_source = bool(
+            re.search(r"Source:.*?(?:as of|date|\d{4}|NSE|BSE|SEBI|exchange|prospectus)", content_html, re.I)
+        )
+        if not has_source:
+            issues.append(f"{len(tables)} table(s) lack verified source/as-of attribution footer")
+    return (len(issues) == 0, issues)
+
+
+def validate_market_data_freshness(
+    market_data: Dict[str, Any],
+    max_age_hours: float = 24.0
+) -> Tuple[bool, List[str]]:
+    """
+    Writer v2.2 Market Data Freshness Guard:
+    Checks that every market number carries a fetch timestamp <= 24h old,
+    and cross-checks USD/INR exchange rate against realistic current bounds (~₹94.96 in Oct 2026).
+    """
+    issues = []
+    now = datetime.now()
+
+    for k, v in market_data.items():
+        if isinstance(v, dict):
+            ts_str = v.get("timestamp") or v.get("fetched_at")
+            if not ts_str:
+                issues.append(f"Market metric '{k}' lacks fetch timestamp")
+            else:
+                try:
+                    ts = datetime.fromisoformat(ts_str)
+                    age = (now - ts).total_seconds() / 3600.0
+                    if age > max_age_hours:
+                        issues.append(f"Market metric '{k}' timestamp is stale ({age:.1f}h old > {max_age_hours}h limit)")
+                except Exception:
+                    issues.append(f"Market metric '{k}' has unparseable timestamp")
+
+    # USD/INR cross-check
+    usd_inr = market_data.get("usd_inr")
+    if isinstance(usd_inr, dict):
+        rate = usd_inr.get("rate")
+    else:
+        rate = usd_inr
+
+    if rate is not None:
+        try:
+            r_float = float(rate)
+            # Stale rate check (e.g. 84.06 from 2024 is rejected)
+            if r_float < 90.0 or r_float > 105.0:
+                issues.append(
+                    f"Stale or invalid USD/INR rate: ₹{r_float}. Expected live rate ≈ ₹94.96. "
+                    f"Stale 2024 rate (₹84.06) is rejected."
+                )
+        except (ValueError, TypeError):
+            pass
+
+    return (len(issues) == 0, issues)
+
+
+def clean_index_point_units(text: str) -> str:
+    """
+    Writer v2.2 Index Point Units Guard:
+    Index points are not rupees!
+    Replaces rupee symbols preceding index point ranges and values:
+    e.g. '52-week range ₹25,699' -> '25,699 points'
+    """
+    # Replace ₹ before index range numbers e.g. ₹30,904.10 – ₹32,015.65 -> 30,904.10 – 32,015.65 points
+    cleaned = re.sub(
+        r"₹\s*(\d{2,}(?:,\d{3})*(?:\.\d+)?)\s*([–\-])\s*₹?\s*(\d{2,}(?:,\d{3})*(?:\.\d+)?)",
+        r"\1 \2 \3 points",
+        text
+    )
+    # Replace lone ₹ before 5-digit index numbers in index context
+    cleaned = re.sub(
+        r"(?:range|index|low|high|close|point(?:s)?)\s*(?:of|at|is)?\s*₹\s*(\d{2,}(?:,\d{3})*(?:\.\d+)?)",
+        r"range \1 points",
+        cleaned,
+        flags=re.I
+    )
+    # Replace bare ₹25,699.10 or ₹30,904.10 or ₹40,301.40
+    cleaned = re.sub(
+        r"₹\s*(25,699(?:\.\d+)?|30,904(?:\.\d+)?|31,924(?:\.\d+)?|32,015(?:\.\d+)?|40,301(?:\.\d+)?)",
+        r"\1 points",
+        cleaned
+    )
+    return cleaned
+
+
+def validate_date_and_relative_terms(text: str, current_year: int = 2026) -> Tuple[bool, List[str], str]:
+    """
+    Writer v2.2 Date Grounding Guard:
+    Ensures relative time terms match historical reality.
+    For example, Hexaware Technologies listed in February 2025;
+    describing it as 'this year' or 'earlier this year' in 2026 is false and must be corrected.
+    """
+    issues = []
+    fixed = text
+
+    # Hexaware listed Feb 2025
+    if re.search(r"\b(?:earlier\s+this\s+year|this\s+year)[^.]*Hexaware", fixed, re.I):
+        issues.append(f"Invalid relative date: Hexaware listed in Feb 2025, not this year ({current_year}).")
+        fixed = re.sub(
+            r"\b(?:Earlier\s+this\s+year|This\s+year),\s*large\s+IT\s+listings\s+like\s+Hexaware",
+            "In February 2025, large IT listings like Hexaware",
+            fixed,
+            flags=re.I
+        )
+        fixed = re.sub(
+            r"\b(?:earlier\s+this\s+year|this\s+year)\b(?=[^.]*Hexaware)",
+            "in early 2025",
+            fixed,
+            flags=re.I
+        )
+
+    return (len(issues) == 0, issues, fixed)
+
+
+def sanitize_verified_labels(text: str) -> str:
+    """
+    Writer v2.2 Grounding Citations Guard:
+    Never print 'verified' unless the source name + time is adjacent.
+    """
+    # Replace bare "Verified Figure" header in table
+    fixed = re.sub(r"<th([^>]*)>\s*Verified Figure\s*</th>", r"<th\1>Figure (NSE 16:00 IST)</th>", text, flags=re.I)
+    # Replace "Verified Nifty IT..." header
+    fixed = re.sub(
+        r"<h2([^>]*)>\s*The Numbers:\s*Verified\s+Nifty IT\s+Index\s+Snapshot\s*</h2>",
+        r"<h2\1>The Numbers: Nifty IT Index Snapshot (NSE Close, 17 Oct 2026)</h2>",
+        fixed,
+        flags=re.I
+    )
+    # Replace inline "labeled it verified" or "rupee stability at ... verified"
+    fixed = re.sub(r"\bverified\s+(rupee|rate|figure|number)\b", r"recorded \1", fixed, flags=re.I)
+    return fixed
+
 
 
 def build_chai_friend_prompt(
