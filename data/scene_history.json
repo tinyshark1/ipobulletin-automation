@@ -1,42 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-03T17:48:20",
-   "slug": "vedanta-group-unpacking-dividend-strategies-shareholder-payouts",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "55561e16c6c4cdc3",
-   "story": "ipo_open",
-   "sector": "power_steel",
-   "scene_id": "product:aluminium_copper",
-   "setting": "in Bengaluru",
-   "shot": "wide establishing shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "stacked aluminium ingots gleaming in a smelter warehouse",
-   "hint_source": "keyword",
-   "hint_sector": "aluminium_copper",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
-   "date": "2026-10-03T17:56:26",
-   "slug": "carlsberg-india-ipo-sebi-nod-market-entry-valuation-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "624aaa1715434b09",
-   "story": "regulation",
-   "sector": "exchanges",
-   "scene_id": "story:regulation:3",
-   "setting": "in Pune",
-   "shot": "wide establishing shot",
-   "light": "bright midday light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-03T18:26:01",
    "slug": "gold-retail-price-trends-global-market-influences-on-oct-3",
    "model": "gemini-3.1-flash-image",
@@ -2785,24 +2749,62 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "GARY MARCUS'S AI BUBBLE WARNIN \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-17T05:59:38",
+   "slug": "us-dollar-weekly-loss-fed",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "24240c8d0d496901",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Surat",
+   "shot": "high-angle overhead shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "traders in a busy financial exchange, watching multiple screens with charts and data, talking on phones",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "US DOLLAR WEEKLY LOSS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-17T06:00:58",
+   "slug": "european-equities-strong-earnings-offset",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "2323250725071b09",
+   "story": "results",
+   "sector": "it_software",
+   "scene_id": "product:financial_services",
+   "setting": "in Jaipur",
+   "shot": "over-the-shoulder shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "financial traders watching multiple screens with stock charts and data, some on phones",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "EUROPEAN EQUITIES \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.636
+  "2026-10": 11.714
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 200
+  "2026-10": 202
  },
- "provider_seq": 204,
+ "provider_seq": 206,
  "spend": {
-  "2026-10": 0.058
+  "2026-10": 0.06
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 76,
-   "profile": 46
+   "vision": 78,
+   "profile": 48
   }
  }
 }

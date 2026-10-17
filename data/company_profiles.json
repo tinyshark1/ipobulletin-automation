@@ -53,6 +53,12 @@
   "updated": "2026-10-13",
   "what_it_does": "bankers in suits and ties around a large conference table, reviewing financial charts and reports on laptops"
  },
+ "european equities": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-10-17",
+  "what_it_does": "financial traders watching multiple screens with stock charts and data, some on phones"
+ },
  "eventions": {
   "confidence": "high",
   "sector": "event_management",
@@ -214,6 +220,12 @@
   "sector": "music_entertainment",
   "updated": "2026-10-16",
   "what_it_does": "musicians recording vocals in a soundproof studio, a mixing engineer at a console, and a video editor cutting footage"
+ },
+ "us dollar weekly loss": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-10-17",
+  "what_it_does": "traders in a busy financial exchange, watching multiple screens with charts and data, talking on phones"
  },
  "vaibhav vyapaar": {
   "confidence": "high",
