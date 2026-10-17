@@ -135,3 +135,65 @@ def test_prepublish_gate_seo_integration():
     # The title should be auto-repaired to plain-English
     assert "Price Band, Valuation & GMP" in gate.title
     assert any("simplified title SEO/jargon" in f for f in gate.fixes)
+
+
+def test_ipob_hubs_core_page_seo_lengths():
+    """Verify all core hub page SEO titles, descriptions, and H1s conform to display limits."""
+    from pathlib import Path
+    import re
+
+    seo_php = Path(__file__).resolve().parent.parent / "wp-plugin" / "ipob-hubs" / "includes" / "seo.php"
+    content = seo_php.read_text(encoding="utf-8")
+
+    # 1. Isolate ipob_hubs_core_page_seo function content
+    start = content.find("function ipob_hubs_core_page_seo()")
+    end = content.find("function ipob_hubs_archive_view()", start)
+    core_content = content[start:end]
+
+    # Check title lengths in core map
+    matches = re.findall(r"'title'\s*=>\s*(?:\"([^\"]+)\"|'([^']+)')", core_content)
+    titles = [m[0] or m[1] for m in matches]
+    assert len(titles) >= 10
+    for t in titles:
+        # replace dynamic {$year} with 2026 for length checking
+        t_clean = t.replace("{$year}", "2026")
+        assert 45 <= len(t_clean) <= 62, f"Title length {len(t_clean)} out of target 50-60 chars: '{t_clean}'"
+
+    # Check description lengths in core map
+    desc_matches = re.findall(r"'description'\s*=>\s*(?:\"([^\"]+)\"|'([^']+)')", core_content)
+    descs = [m[0] or m[1] for m in desc_matches]
+    assert len(descs) >= 10
+    for d in descs:
+        d_clean = d.replace("{$year}", "2026")
+        assert 135 <= len(d_clean) <= 165, f"Description length {len(d_clean)} out of target 140-160 chars: '{d_clean}'"
+
+    # 3. Check H1 upgrade lengths (must be <= 65 chars)
+    h1_replacements = re.findall(r"<h1>(.*?)</h1>", content)
+    assert len(h1_replacements) >= 8
+    for h in h1_replacements:
+        # ignore HTML entities in length
+        h_clean = h.replace("&amp;", "&")
+        assert len(h_clean) <= 65, f"H1 length {len(h_clean)} exceeds 65 chars: '{h_clean}'"
+
+
+def test_ipo_calendar_updater_utility_page_titles():
+    """Verify that automated utility tracker push titles conform to concise SEO standards (<= 50 chars)."""
+    from pathlib import Path
+    import re
+
+    updater_py = Path(__file__).resolve().parent.parent / "research" / "ipo_calendar_updater.py"
+    content = updater_py.read_text(encoding="utf-8")
+
+    # Extract all push_page_update calls in update_all_utility_trackers
+    start = content.find("def update_all_utility_trackers():")
+    end = content.find("if not os.getenv(\"PYTEST_CURRENT_TEST\"):")
+    block = content[start:end]
+
+    titles = re.findall(r'push_page_update\(\s*[A-Z_]+,\s*(?:f?"([^"]+)"|\'([^\']+)\')', block)
+    parsed_titles = [t[0] or t[1] for t in titles]
+    assert len(parsed_titles) >= 8, f"Found only {len(parsed_titles)} push titles in block"
+    for title in parsed_titles:
+        clean = title.replace("{yr}", "2026")
+        assert len(clean) <= 50, f"Utility page push title too long ({len(clean)} chars): '{clean}'"
+
+

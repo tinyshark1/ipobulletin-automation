@@ -1544,98 +1544,98 @@ def update_all_utility_trackers():
 
     print("[4/4] Pushing live updates to WordPress...")
     sync_global_layout_widget()
-    cal_title = f"IPO Calendar {yr}: Live, Upcoming Mainboard & SME IPO Dates, Price Band & Listing Schedule"
+    cal_title = f"IPO Calendar {yr}: Issue & Listing Dates"
     cal_excerpt = (
-        f"Live Indian IPO Calendar {yr} for Mainboard and SME IPOs on NSE and BSE. "
-        "Track confirmed IPO open and close dates, price bands, lot size, allotment dates, and T+3 listing schedule."
+        f"Live Indian IPO Calendar {yr} for Mainboard and SME IPOs. "
+        "Track confirmed open and close dates, price bands, lot sizes, and T+3 listing dates on NSE and BSE."
     )
     c_ok = push_page_update(CALENDAR_PAGE_ID, cal_title, calendar_html, excerpt=cal_excerpt)
 
     open_excerpt = (
-        "Live list of currently open Mainboard and SME IPOs in India, IPOs opening next, "
-        "price bands, minimum lot size, live GMP today, and the upcoming SEBI DRHP/RHP IPO pipeline."
+        "Live list of open Mainboard and SME IPOs in India accepting bids today. "
+        "Real-time subscription status, price bands, lot size, and live GMP updates."
     )
     o_ok = push_page_update(
         OPEN_IPOS_PAGE_ID,
-        "Open IPOs in India: Live Mainboard & SME Bidding, Upcoming Dates & SEBI Pipeline",
+        "Open IPOs Today: Live Bidding & Dates",
         open_ipos_html,
         excerpt=open_excerpt,
     )
 
     gmp_excerpt = (
         "Real-time IPO Grey Market Premium (GMP) tracker for active and upcoming Indian Mainboard "
-        "and SME IPOs, showing issue price band, GMP in ₹, and implied listing gain %."
+        "and SME IPOs, showing issue price band, GMP in Rs, and listing gain %."
     )
     g_ok = push_page_update(
         GMP_PAGE_ID,
-        f"Live IPO GMP Tracker {yr}: Grey Market Premium Today, Price Band & Implied Listing Price",
+        f"Live IPO GMP Tracker {yr}: Premium Today",
         gmp_html,
         excerpt=gmp_excerpt,
     )
 
     sub_excerpt = (
         "Track live IPO subscription status today across Qualified Institutional Buyers (QIB), "
-        "Non-Institutional Investors (sNII/bNII), and Retail categories on NSE and BSE."
+        "Non-Institutional Investors (NII), and Retail categories on NSE/BSE."
     )
     s_ok = push_page_update(
         SUBSCRIPTION_PAGE_ID,
-        "IPO Subscription Status Live: QIB, NII (HNI) & Retail Bidding Multiples Today",
+        "IPO Subscription Status: Live Demand Today",
         sub_html,
         excerpt=sub_excerpt,
     )
 
     contact_excerpt = (
         "Contact the IPO Bulletin editorial, research, compliance, and grievance redressal desks "
-        "for Mainboard & SME IPO data corrections, SEBI RHP/DRHP updates, and media inquiries."
+        "for Mainboard & SME IPO data corrections and SEBI filing updates."
     )
     push_page_update(
         CONTACT_PAGE_ID,
-        "Contact IPO Bulletin: Editorial Desk, IPO Data Corrections & Grievance Redressal",
+        "Contact Us: Editorial & Data Desk",
         contact_html,
         excerpt=contact_excerpt,
     )
 
     about_excerpt = (
         "Learn about IPO Bulletin (ipobulletin.com), India's independent platform for Mainboard & SME IPO news, "
-        "SEBI DRHP/RHP analysis, live Grey Market Premium (GMP) tracking, subscription data, and NSE/BSE equity research."
+        "SEBI DRHP/RHP analysis, live GMP, and equity research."
     )
     push_page_update(
         ABOUT_PAGE_ID,
-        "About IPO Bulletin: India's Mainboard & SME IPO News, Live GMP & Equity Research Desk",
+        "About Us: India's IPO Research Desk",
         about_html,
         excerpt=about_excerpt,
     )
 
     # Sync SEO excerpts, titles & automated content on theme-template hub pages (IDs 13, 14, 16, 17, 1235)
     upcoming_excerpt = (
-        f"Complete list of upcoming IPOs in India for {yr} across NSE and BSE. "
-        "Check Mainboard and SME IPO issue dates, price bands, issue size in ₹ Crore, lot sizes, and SEBI DRHP/RHP approvals."
+        f"Track upcoming Mainboard and SME IPOs in India for {yr}. "
+        "Get issue dates, price bands, lot sizes, issue sizes, and SEBI DRHP/RHP draft prospectus filings."
     )
     u_ok = push_page_update(
         UPCOMING_IPOS_PAGE_ID,
-        f"Upcoming IPOs in India {yr}: Mainboard & SME Issue Dates, Price Bands & SEBI Filings",
+        f"Upcoming IPOs {yr}: Dates & Price Bands",
         upcoming_ipos_html,
         excerpt=upcoming_excerpt,
     )
     push_page_update(
         GMP_UPDATES_PAGE_ID,
-        "IPO GMP Today: Live Grey Market Premium, Implied Listing Price & Estimated Gains",
-        excerpt="Check live IPO GMP today (Grey Market Premium) for all open and upcoming Mainboard and SME IPOs in India. Compare daily GMP trends, upper price bands, and estimated listing gains.",
+        "IPO GMP Today: Grey Market Premium & Gains",
+        excerpt="Live IPO Grey Market Premium (GMP) updates today for Mainboard and SME IPOs. Compare live GMP rates, upper price bands, and estimated listing day gains.",
     )
     push_page_update(
         LISTED_IPOS_PAGE_ID,
-        f"Recently Listed IPOs in India {yr}: NSE & BSE Listing Price, Issue Price & Gains %",
-        excerpt="Track recently listed Mainboard and SME IPOs on NSE and BSE. Compare IPO issue price vs. listing day open price, listing gains percentage, 52-week high/low, and live stock price.",
+        "Recently Listed IPOs: Listing Price & Gains",
+        excerpt="Track recently listed Mainboard and SME IPOs on NSE and BSE. Compare issue price vs listing price, listing gains %, 52-week high/low, and live returns.",
     )
     push_page_update(
         CHECK_ALLOTMENT_PAGE_ID,
-        "Check IPO Allotment Status Online: Link Intime (MUFG), KFintech, Bigshare, BSE & NSE",
-        excerpt="Check Mainboard and SME IPO allotment status online by PAN, Application Number, or DP Client ID on Link Intime (MUFG Intime), KFintech, Bigshare, Purva Sharegistry, BSE, and NSE.",
+        "Check IPO Allotment Status Online",
+        excerpt="Check Mainboard and SME IPO allotment status online by PAN, Application Number, or DP Client ID on Link Intime, KFintech, Bigshare, BSE, and NSE.",
     )
     push_page_update(
         INDIAN_INDICES_PAGE_ID,
-        "Live Indian Stock Market Indices: NIFTY 50, BSE SENSEX, Bank Nifty & Sector Performance",
-        excerpt="Track live Indian stock market indices today including NIFTY 50, BSE SENSEX, Nifty Bank, Nifty IT, Nifty Midcap 100, Smallcap, and India VIX with real-time point and % changes.",
+        "Live Indian Stock Market Indices Today",
+        excerpt="Track live Indian stock market indices today including NIFTY 50, BSE SENSEX, Nifty Bank, and India VIX with real-time point and percentage changes.",
     )
 
     if not os.getenv("PYTEST_CURRENT_TEST"):
