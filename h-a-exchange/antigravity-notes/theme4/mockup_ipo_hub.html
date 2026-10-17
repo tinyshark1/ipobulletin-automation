@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme 4.0 Mockup: Living IPO Hub Page | IPO Bulletin</title>
+<style>
+  :root {
+    --bg-dark: #0a0f1d;
+    --card-dark: #111827;
+    --border-dark: #1f2937;
+    --text-primary-dark: #f8fafc;
+    --text-secondary-dark: #94a3b8;
+
+    --bg-light: #f8fafc;
+    --card-light: #ffffff;
+    --border-light: #e2e8f0;
+    --text-primary-light: #0f172a;
+    --text-secondary-light: #64748b;
+
+    --accent: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+
+  body {
+    background: #050811;
+    color: #fff;
+    font-family: var(--font);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .controls-panel {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .controls-btn {
+    background: #1f2937;
+    border: 1px solid #374151;
+    color: #f8fafc;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .controls-btn.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  .preview-wrapper {
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 1200px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  }
+  .preview-wrapper.mobile-mode {
+    max-width: 390px;
+    border: 6px solid #1f2937;
+    border-radius: 36px;
+  }
+
+  .site-canvas {
+    background: var(--bg-dark);
+    color: var(--text-primary-dark);
+    min-height: 900px;
+    position: relative;
+    padding: 24px 20px 80px;
+  }
+  .site-canvas.light-mode {
+    background: var(--bg-light);
+    color: var(--text-primary-light);
+  }
+
+  /* Breadcrumb & Meta */
+  .breadcrumbs {
+    font-size: 0.8rem;
+    color: var(--text-secondary-dark);
+    margin-bottom: 12px;
+  }
+  .light-mode .breadcrumbs { color: var(--text-secondary-light); }
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--green);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  h1.ipo-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0 0 12px 0;
+  }
+
+  /* Quick Actions Bar */
+  .quick-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .act-btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+  }
+  .act-btn-primary { background: var(--blue); color: #fff; }
+  .act-btn-secondary { background: rgba(255,255,255,0.08); color: inherit; border: 1px solid var(--border-dark); }
+  .light-mode .act-btn-secondary { background: #e2e8f0; border-color: var(--border-light); }
+
+  /* Key Facts Box (Above the fold) */
+  .key-facts-card {
+    background: var(--card-dark);
+    border: 1px solid var(--border-dark);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .light-mode .key-facts-card {
+    background: var(--card-light);
+    border-color: var(--border-light);
+    border-left-color: var(--accent);
+  }
+  .key-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .kf-item span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-secondary-dark);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .light-mode .kf-item span { color: var(--text-secondary-light); }
+  .kf-item strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  /* Living Article Update Box */
+  .ipob-update-timeline {
+    border-left: 2px solid var(--blue);
+    padding-left: 16px;
+    margin: 24px 0;
+  }
+  .ipob-update {
+    background: rgba(59, 130, 246, 0.05);
+    border: 1px solid var(--border-dark);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+  }
+  .light-mode .ipob-update {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+  }
+  .ipob-update-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .ipob-update-badge { color: var(--blue); }
+  .ipob-update-time { color: var(--text-secondary-dark); }
+  .light-mode .ipob-update-time { color: var(--text-secondary-light); }
+
+  /* Comments Options Section */
+  .comments-container {
+    margin-top: 40px;
+    border-top: 1px solid var(--border-dark);
+    padding-top: 24px;
+  }
+  .light-mode .comments-container { border-color: var(--border-light); }
+  .option-toggle {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .comment-box {
+    background: var(--card-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .light-mode .comment-box {
+    background: var(--card-light);
+    border-color: var(--border-light);
+  }
+  .comment-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .comment-body {
+    font-size: 0.88rem;
+    color: var(--text-secondary-dark);
+  }
+  .light-mode .comment-body { color: var(--text-secondary-light); }
+  .sebi-disclaimer-pill {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--red);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="controls-panel">
+  <span style="font-size: 0.85rem; font-weight: bold; color: var(--accent);">Theme 4.0 Living IPO Page Controls:</span>
+  <button class="controls-btn active" id="btnDesktop" onclick="setDevice('desktop')">Desktop View (1200px)</button>
+  <button class="controls-btn" id="btnMobile" onclick="setDevice('mobile')">Mobile Phone (390px)</button>
+  <span style="border-left: 1px solid #374151; height: 20px;"></span>
+  <button class="controls-btn active" id="btnDark" onclick="setTheme('dark')">Dark Mode</button>
+  <button class="controls-btn" id="btnLight" onclick="setTheme('light')">Light Mode</button>
+  <span style="border-left: 1px solid #374151; height: 20px;"></span>
+  <a href="index.html" style="color: #94a3b8; font-size: 0.85rem; text-decoration: none;">← Back to Hub</a>
+</div>
+
+<div class="preview-wrapper" id="previewWrapper">
+  <div class="site-canvas" id="siteCanvas">
+    
+    <div class="breadcrumbs">Home > Upcoming IPOs > Jio Platforms Limited IPO</div>
+
+    <div class="status-chip">
+      <span style="width: 8px; height: 8px; background: var(--green); border-radius: 50%;"></span>
+      Bidding Closes in 4h 18m • Day 3 Active
+    </div>
+
+    <h1 class="ipo-title">Reliance Jio Platforms Limited IPO: Valuation, Price Band & Allotment Status</h1>
+
+    <div class="quick-actions">
+      <button class="act-btn act-btn-primary">🎯 1-Tap Allotment Status</button>
+      <button class="act-btn act-btn-secondary">⭐ Follow IPO Alerts</button>
+      <button class="act-btn act-btn-secondary">📑 Read RHP Summary</button>
+    </div>
+
+    <!-- Above the fold Key Facts -->
+    <div class="key-facts-card">
+      <strong style="color: var(--accent); font-size: 0.85rem; text-transform: uppercase;">Key Issue Parameters (Above Fold)</strong>
+      <div class="key-facts-grid">
+        <div class="kf-item"><span>Price Band</span><strong>₹1,065 - ₹1,119</strong></div>
+        <div class="kf-item"><span>Issue Size</span><strong>₹30,213 Cr</strong></div>
+        <div class="kf-item"><span>Lot Size</span><strong>13 Shares</strong></div>
+        <div class="kf-item"><span>Current GMP</span><strong style="color: var(--green);">₹240 (+21.4%)</strong></div>
+        <div class="kf-item"><span>Listing Date</span><strong>28 Oct 2026</strong></div>
+      </div>
+    </div>
+
+    <!-- Live Update Timeline (Newest First) -->
+    <h3 style="font-size: 1.1rem; margin: 20px 0 10px;">📢 Living Coverage Timeline</h3>
+    <div class="ipob-update-timeline">
+      <div class="ipob-update">
+        <div class="ipob-update-header">
+          <span class="ipob-update-badge">Live Update • Day 3</span>
+          <span class="ipob-update-time">17 Oct 2026, 07:15 AM IST</span>
+        </div>
+        <div class="ipob-update-body">
+          QIB institutional book officially covered 14.2x ahead of afternoon bidding cutoff. Total subscription stands at 8.4x.
+        </div>
+      </div>
+      <div class="ipob-update">
+        <div class="ipob-update-header">
+          <span class="ipob-update-badge">Regulatory Notice</span>
+          <span class="ipob-update-time">15 Oct 2026, 05:40 PM IST</span>
+        </div>
+        <div class="ipob-update-body">
+          Anchor allotment finalized: 48 domestic mutual funds allocated ₹9,063 crore at ₹1,119 per share.
+        </div>
+      </div>
+    </div>
+
+    <!-- Comments Options Section (Item 14) -->
+    <div class="comments-container">
+      <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Community & Investor Questions (Moderated)</h3>
+      <p style="font-size: 0.82rem; color: var(--text-secondary-dark); margin-bottom: 16px;">
+        Choose preview mode for Raj decision:
+      </p>
+
+      <div class="option-toggle">
+        <button class="controls-btn active" id="btnOptA" onclick="showOption('optA')">Option A: Moderated Discussion Board</button>
+        <button class="controls-btn" id="btnOptB" onclick="showOption('optB')">Option B: Helpfulness & Question Box</button>
+      </div>
+
+      <!-- Option A Preview -->
+      <div id="optionASection">
+        <div class="sebi-disclaimer-pill">
+          ⚠️ SEBI Compliance Rule: No stock tips, price targets, or trading recommendations allowed. All comments are moderated before appearing.
+        </div>
+        <div class="comment-box">
+          <div class="comment-header">
+            <span>Ramesh K. (Retail Investor)</span>
+            <span style="color: var(--text-secondary-dark);">2 hours ago</span>
+          </div>
+          <div class="comment-body">
+            Will the refund mandate release on Tuesday if allotment is not received?
+          </div>
+        </div>
+        <div class="comment-box">
+          <div class="comment-header">
+            <span style="color: var(--accent);">IPO Bulletin Editorial Team ✓</span>
+            <span style="color: var(--text-secondary-dark);">1 hour ago</span>
+          </div>
+          <div class="comment-body">
+            Yes, under SEBI's T+3 norms, ASBA bank funds must be unblocked by 22 October 2026.
+          </div>
+        </div>
+      </div>
+
+      <!-- Option B Preview -->
+      <div id="optionBSection" style="display: none;">
+        <div class="comment-box" style="text-align: center; padding: 24px;">
+          <h4 style="margin: 0 0 10px 0;">Was this IPO analysis helpful?</h4>
+          <div style="display: flex; justify-content: center; gap: 14px; margin-bottom: 20px;">
+            <button class="act-btn act-btn-secondary">👍 Yes, very helpful (412)</button>
+            <button class="act-btn act-btn-secondary">👎 Needs more data (18)</button>
+          </div>
+          <div style="max-width: 500px; margin: 0 auto; text-align: left;">
+            <label style="font-size: 0.82rem; font-weight: bold; display: block; margin-bottom: 6px;">Have a question about this IPO? (Answered in our FAQ updates)</label>
+            <input type="text" placeholder="e.g. When will share transfer complete?" style="width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border-dark); background: var(--bg-dark); color: #fff; box-sizing: border-box; margin-bottom: 8px;">
+            <button class="act-btn act-btn-primary" style="width: 100%;">Submit Question for Editorial Review</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function setDevice(device) {
+    const wrap = document.getElementById('previewWrapper');
+    const bD = document.getElementById('btnDesktop');
+    const bM = document.getElementById('btnMobile');
+    if (device === 'mobile') {
+      wrap.classList.add('mobile-mode');
+      bM.classList.add('active');
+      bD.classList.remove('active');
+    } else {
+      wrap.classList.remove('mobile-mode');
+      bD.classList.add('active');
+      bM.classList.remove('active');
+    }
+  }
+
+  function setTheme(theme) {
+    const canvas = document.getElementById('siteCanvas');
+    const bD = document.getElementById('btnDark');
+    const bL = document.getElementById('btnLight');
+    if (theme === 'light') {
+      canvas.classList.add('light-mode');
+      bL.classList.add('active');
+      bD.classList.remove('active');
+    } else {
+      canvas.classList.remove('light-mode');
+      bD.classList.add('active');
+      bL.classList.remove('active');
+    }
+  }
+
+  function showOption(opt) {
+    const sA = document.getElementById('optionASection');
+    const sB = document.getElementById('optionBSection');
+    const bA = document.getElementById('btnOptA');
+    const bB = document.getElementById('btnOptB');
+    if (opt === 'optA') {
+      sA.style.display = 'block';
+      sB.style.display = 'none';
+      bA.classList.add('active');
+      bB.classList.remove('active');
+    } else {
+      sA.style.display = 'none';
+      sB.style.display = 'block';
+      bB.classList.add('active');
+      bA.classList.remove('active');
+    }
+  }
+</script>
+</body>
+</html>

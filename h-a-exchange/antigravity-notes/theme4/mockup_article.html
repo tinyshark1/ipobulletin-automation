@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme 4.0 Mockup: News & Analysis Article | IPO Bulletin</title>
+<style>
+  :root {
+    --bg-dark: #0a0f1d;
+    --card-dark: #111827;
+    --border-dark: #1f2937;
+    --text-primary-dark: #f8fafc;
+    --text-secondary-dark: #94a3b8;
+
+    --bg-light: #f8fafc;
+    --card-light: #ffffff;
+    --border-light: #e2e8f0;
+    --text-primary-light: #0f172a;
+    --text-secondary-light: #64748b;
+
+    --accent: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+
+  body {
+    background: #050811;
+    color: #fff;
+    font-family: var(--font);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .controls-panel {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .controls-btn {
+    background: #1f2937;
+    border: 1px solid #374151;
+    color: #f8fafc;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .controls-btn.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  .preview-wrapper {
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 1200px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  }
+  .preview-wrapper.mobile-mode {
+    max-width: 390px;
+    border: 6px solid #1f2937;
+    border-radius: 36px;
+  }
+
+  .site-canvas {
+    background: var(--bg-dark);
+    color: var(--text-primary-dark);
+    min-height: 900px;
+    position: relative;
+    padding: 24px 20px 80px;
+  }
+  .site-canvas.light-mode {
+    background: var(--bg-light);
+    color: var(--text-primary-light);
+  }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 36px;
+    margin-top: 20px;
+  }
+  .mobile-mode .article-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-badge {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--blue);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h1.art-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0 0 12px 0;
+  }
+  .byline-row {
+    font-size: 0.82rem;
+    color: var(--text-secondary-dark);
+    margin-bottom: 18px;
+  }
+  .light-mode .byline-row { color: var(--text-secondary-light); }
+
+  /* Featured Image Card */
+  .featured-image-box {
+    background: #111827;
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .light-mode .featured-image-box { border-color: var(--border-light); }
+  .featured-img-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .featured-caption {
+    font-size: 0.75rem;
+    color: var(--text-secondary-dark);
+    padding: 8px 14px;
+    background: rgba(0,0,0,0.2);
+  }
+
+  /* What Changed Box */
+  .what-changed-callout {
+    background: rgba(245, 158, 11, 0.08);
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin-bottom: 24px;
+    font-size: 0.92rem;
+  }
+
+  /* Article Prose */
+  .article-body p {
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+  .article-body h2 {
+    font-size: 1.35rem;
+    margin: 28px 0 12px 0;
+    border-bottom: 1px solid var(--border-dark);
+    padding-bottom: 6px;
+  }
+  .light-mode .article-body h2 { border-color: var(--border-light); }
+
+  /* Data Table */
+  .art-table-scroll {
+    overflow-x: auto;
+    width: 100%;
+    margin: 18px 0;
+  }
+  table.art-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  table.art-table th, table.art-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-dark);
+    text-align: left;
+  }
+  .light-mode table.art-table th, .light-mode table.art-table td { border-color: var(--border-light); }
+  table.art-table th { background: var(--card-dark); color: var(--text-secondary-dark); text-transform: uppercase; font-size: 0.72rem; }
+  .light-mode table.art-table th { background: #f1f5f9; color: var(--text-secondary-light); }
+
+  /* Sidebar Table of Contents */
+  .toc-box {
+    background: var(--card-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    padding: 18px;
+    position: sticky;
+    top: 20px;
+    font-size: 0.85rem;
+  }
+  .light-mode .toc-box { background: var(--card-light); border-color: var(--border-light); }
+  .mobile-mode .toc-box { display: none; }
+  .toc-title { font-weight: 700; color: var(--accent); text-transform: uppercase; margin-bottom: 12px; font-size: 0.75rem; }
+  .toc-list { list-style: none; padding: 0; margin: 0; }
+  .toc-list li { margin-bottom: 8px; }
+  .toc-list a { color: inherit; text-decoration: none; }
+
+  /* SEBI Compliance Banner */
+  .sebi-banner {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 32px 0;
+    font-size: 0.82rem;
+  }
+  .sebi-banner strong { color: var(--red); display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="controls-panel">
+  <span style="font-size: 0.85rem; font-weight: bold; color: var(--accent);">Theme 4.0 News Article Controls:</span>
+  <button class="controls-btn active" id="btnDesktop" onclick="setDevice('desktop')">Desktop View (1200px)</button>
+  <button class="controls-btn" id="btnMobile" onclick="setDevice('mobile')">Mobile Phone (390px)</button>
+  <span style="border-left: 1px solid #374151; height: 20px;"></span>
+  <button class="controls-btn active" id="btnDark" onclick="setTheme('dark')">Dark Mode</button>
+  <button class="controls-btn" id="btnLight" onclick="setTheme('light')">Light Mode</button>
+  <span style="border-left: 1px solid #374151; height: 20px;"></span>
+  <a href="index.html" style="color: #94a3b8; font-size: 0.85rem; text-decoration: none;">← Back to Hub</a>
+</div>
+
+<div class="preview-wrapper" id="previewWrapper">
+  <div class="site-canvas" id="siteCanvas">
+    
+    <span class="cat-badge">Primary Market Analysis</span>
+    <h1 class="art-title">Tonbo Imaging IPO Subscribed 7.78x on Day 2: QIB Interest Surges</h1>
+    <div class="byline-row">By Research Bureau • Published: 16 Oct 2026, 04:30 PM IST • 4 Mins Read</div>
+
+    <!-- Featured Image: 1600x900 Data Card -->
+    <div class="featured-image-box">
+      <div class="featured-img-placeholder">
+        <span style="color: var(--accent); font-weight: bold; font-size: 0.8rem; margin-bottom: 8px;">TYPE B DATA CARD (1600×900)</span>
+        <h3 style="margin: 0 0 6px 0; font-size: 1.25rem;">Tonbo Imaging Limited — Day 2 Subscription Status</h3>
+        <p style="color: #94a3b8; font-size: 0.85rem; margin: 0;">QIB Book: 11.45x • NII: 8.20x • Retail: 4.35x • Total: 7.78x</p>
+      </div>
+      <div class="featured-caption">Verified primary market data chart • Source: NSE Official Bid Book • Programmatic SVG Card</div>
+    </div>
+
+    <!-- What Changed Box -->
+    <div class="what-changed-callout">
+      <strong style="color: var(--accent); display: block; margin-bottom: 4px;">⚡ What Changed in Today's Session:</strong>
+      Institutional QIB book expanded rapidly from 1.2x at morning open to 11.45x at close, while retail quota reached full subscription within the first 90 minutes.
+    </div>
+
+    <div class="article-layout">
+      <!-- Main Content -->
+      <div class="article-body">
+        <p>Bidding for the initial public offering of Tonbo Imaging India Limited gained significant momentum on Friday, closing the second day of the offering with 7.78 times total subscription.</p>
+
+        <h2 id="sec-sub">Category-Wise Subscription Breakdown</h2>
+        <div class="art-table-scroll">
+          <table class="art-table">
+            <thead>
+              <tr>
+                <th>Investor Category</th>
+                <th>Shares Offered</th>
+                <th>Shares Bid For</th>
+                <th>Multiple</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>QIB (Institutions)</strong></td>
+                <td>1,824,000</td>
+                <td>20,884,800</td>
+                <td><span style="color: var(--green); font-weight: bold;">11.45x</span></td>
+              </tr>
+              <tr>
+                <td><strong>NII / HNI (>₹2L)</strong></td>
+                <td>912,000</td>
+                <td>7,478,400</td>
+                <td><span style="color: var(--green); font-weight: bold;">8.20x</span></td>
+              </tr>
+              <tr>
+                <td><strong>Retail Individual</strong></td>
+                <td>2,128,000</td>
+                <td>9,256,800</td>
+                <td><span style="color: var(--blue); font-weight: bold;">4.35x</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="sec-gmp">Grey Market Sentiment & Valuation Multiples</h2>
+        <p>According to verified primary dealers, Tonbo Imaging shares command an unofficial grey market premium of ₹500 against the upper price band of ₹700, reflecting an anticipated listing gain of approximately 71.4%.</p>
+
+        <!-- SEBI Statutory Disclaimer -->
+        <div class="sebi-banner">
+          <strong>SEBI Compliance Safe Harbor Notice</strong>
+          This report is published solely for educational and informational purposes based on public regulatory filings (RHP) and official exchange bid books. Grey Market Premium (GMP) is unregulated and should not be relied upon as investment advice.
+        </div>
+      </div>
+
+      <!-- Desktop Sidebar TOC -->
+      <div class="toc-sidebar">
+        <div class="toc-box">
+          <div class="toc-title">Table of Contents</div>
+          <ul class="toc-list">
+            <li><a href="#sec-sub">• Subscription Breakdown</a></li>
+            <li><a href="#sec-gmp">• GMP & Valuation</a></li>
+            <li><a href="#sec-peers">• Peer Comparisons</a></li>
+            <li><a href="#sec-timeline">• Allotment Schedule</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function setDevice(device) {
+    const wrap = document.getElementById('previewWrapper');
+    const bD = document.getElementById('btnDesktop');
+    const bM = document.getElementById('btnMobile');
+    if (device === 'mobile') {
+      wrap.classList.add('mobile-mode');
+      bM.classList.add('active');
+      bD.classList.remove('active');
+    } else {
+      wrap.classList.remove('mobile-mode');
+      bD.classList.add('active');
+      bM.classList.remove('active');
+    }
+  }
+
+  function setTheme(theme) {
+    const canvas = document.getElementById('siteCanvas');
+    const bD = document.getElementById('btnDark');
+    const bL = document.getElementById('btnLight');
+    if (theme === 'light') {
+      canvas.classList.add('light-mode');
+      bL.classList.add('active');
+      bD.classList.remove('active');
+    } else {
+      canvas.classList.remove('light-mode');
+      bD.classList.add('active');
+      bL.classList.remove('active');
+    }
+  }
+</script>
+</body>
+</html>

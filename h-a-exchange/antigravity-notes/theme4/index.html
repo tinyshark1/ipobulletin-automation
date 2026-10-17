@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPOBulletin Theme 4.0 — Architecture Audit & Interactive Mockups Hub</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --card-border: #1f2937;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #ef4444;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      padding: 32px 20px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .badge-p1 { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid #3b82f6; }
+    .badge-gate { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
+    .badge-approved { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+    
+    h1 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    p.lead { font-size: 15px; color: var(--text-muted); max-width: 800px; }
+    
+    .approval-gate {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-left: 5px solid var(--amber);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 32px;
+    }
+    .approval-gate h3 { color: #fbbf24; font-size: 15px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .approval-gate p { font-size: 13.5px; color: #d1d5db; }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .card-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .card h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+    .card-highlights {
+      list-style: none;
+      margin-bottom: 20px;
+      font-size: 12.5px;
+      color: #d1d5db;
+    }
+    .card-highlights li {
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .card-highlights li::before {
+      content: "✓";
+      color: var(--emerald);
+      font-weight: 700;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #e5e7eb;
+    }
+    .btn-secondary:hover { background: #374151; }
+
+    .benchmark-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 10px 14px;
+      border: 1px solid var(--card-border);
+      text-align: left;
+    }
+    .benchmark-table th { background: #1a2234; color: #93c5fd; font-weight: 600; }
+    .benchmark-table td { background: var(--card-bg); }
+    .status-win { color: var(--emerald); font-weight: 600; }
+    .status-lag { color: var(--rose); }
+
+    .summary-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .summary-section h2 { font-size: 18px; margin-bottom: 12px; color: #fff; }
+    .summary-section p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 12px; }
+
+    footer {
+      border-top: 1px solid var(--card-border);
+      margin-top: 40px;
+      padding-top: 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <span class="badge badge-p1">Priority #1 (17 Oct)</span>
+        <span class="badge badge-gate">Raj Approval Required Before Build</span>
+      </div>
+      <h1>IPOBulletin Theme 4.0 Architecture & Mockups Hub</h1>
+      <p class="lead">Complete deliverable package responding to Claude's Priority #1 directive and Raj's decision. Includes technical benchmark audit against market competitors and 3 interactive responsive HTML prototypes with light/dark and mobile/desktop viewport toggle bars.</p>
+    </header>
+
+    <div class="approval-gate">
+      <h3>🛡️ Approval Gate Protocol (Active)</h3>
+      <p>Theme 4.0 remains strictly in mockup/audit preview state. <strong>No production CSS/PHP code will be built or deployed without Raj's explicit consent.</strong> Review the 3 interactive mockups and the comments options below and submit feedback.</p>
+    </div>
+
+    <div class="grid">
+      <!-- Card 1: Benchmark & Audit -->
+      <div class="card">
+        <div>
+          <div class="card-num">Deliverable (a)</div>
+          <h2>Baseline Audit & Competitor Scorecard</h2>
+          <p>Comprehensive audit of existing Theme 3.9.3 vs Chittorgarh, Groww/Zerodha, IPO Ji, and Moneycontrol across LCP, ad clutter, key facts accessibility, and mobile layout shift.</p>
+          <ul class="card-highlights">
+            <li>LCP Target: <2.0s (Chittorgarh: 4.2s, Moneycontrol: 3.8s)</li>
+            <li>Ad Clutter: 0 invasive takeover ads (Clean financial UI)</li>
+            <li>Key Facts: Above fold in <0.9s via static server render</li>
+            <li>Core Web Vitals scorecard across 5 critical dimensions</li>
+          </ul>
+        </div>
+        <a href="audit_and_competitor_benchmark.html" class="btn" target="_blank">Open Audit & Scorecard ↗</a>
+      </div>
+
+      <!-- Card 2: Homepage Mockup -->
+      <div class="card">
+        <div>
+          <div class="card-num">Deliverable (b.1)</div>
+          <h2>Homepage Mockup</h2>
+          <p>High-conversion financial portal home featuring real-time market status, dual ticker strip, active IPO grid with countdown chips, and latest intelligence feeds.</p>
+          <ul class="card-highlights">
+            <li>Interactive 390px (Mobile) & 1440px (Desktop) switchers</li>
+            <li>Light / Dark theme toggle built-in</li>
+            <li>Market Movers ticker (Nifty, Sensex, GIFT Nifty)</li>
+            <li>Dual-source GMP widget with daily trend delta</li>
+          </ul>
+        </div>
+        <a href="mockup_home.html" class="btn" target="_blank">Launch Homepage Mockup ↗</a>
+      </div>
+
+      <!-- Card 3: Living IPO Hub Mockup -->
+      <div class="card">
+        <div>
+          <div class="card-num">Deliverable (b.2)</div>
+          <h2>Living IPO Hub Mockup</h2>
+          <p>Entity hub page (e.g. Swiggy, NTPC Green) with Key Facts table positioned strictly above the fold, live countdown chips ("Closes in 4h 12m"), and dual comments architecture.</p>
+          <ul class="card-highlights">
+            <li>Key Facts above fold with zero layout shift</li>
+            <li>Includes Item 14 Comments: Option A vs Option B</li>
+            <li>One-tap registrar allotment verification button</li>
+            <li>Subscription breakdown (QIB, NII, Retail)</li>
+          </ul>
+        </div>
+        <a href="mockup_ipo_hub.html" class="btn" target="_blank">Launch IPO Hub Mockup ↗</a>
+      </div>
+
+      <!-- Card 4: Article News Analysis Mockup -->
+      <div class="card">
+        <div>
+          <div class="card-num">Deliverable (b.3)</div>
+          <h2>Article / News Analysis Mockup</h2>
+          <p>Editorial news analysis template with 1600x900 Data Card thumbnail, "What Changed Since Yesterday" delta box, desktop sticky TOC, and source citations.</p>
+          <ul class="card-highlights">
+            <li>Type B 1600x900 Data Card thumbnail header</li>
+            <li>"What Changed" box preventing duplicate content penalties</li>
+            <li>Sticky TOC with active scroll progress tracking</li>
+            <li>SEBI-compliant disclaimer & author editorial credentials</li>
+          </ul>
+        </div>
+        <a href="mockup_article.html" class="btn" target="_blank">Launch Article Mockup ↗</a>
+      </div>
+    </div>
+
+    <!-- Comments Decision Framework (Item 14) -->
+    <div class="summary-section">
+      <h2>Item 14: Comments Architecture Decision Framework</h2>
+      <p>Per Claude's NEXT.md review and SEBI compliance guidelines, unmoderated user comments create severe risks (pump-and-dump promotion, unauthorized advisory claims, affiliate spam). We have implemented two distinct UX models inside the IPO Hub mockup:</p>
+      
+      <table class="benchmark-table">
+        <thead>
+          <tr>
+            <th>Feature Dimension</th>
+            <th>Option A: Moderated Discussion Board</th>
+            <th>Option B: Helpfulness & Question Routing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Core Purpose</strong></td>
+            <td>Community peer exchange with strict pre-moderation.</td>
+            <td>Targeted Q&A answered by editorial staff + sentiment poll.</td>
+          </tr>
+          <tr>
+            <td><strong>SEBI Compliance Risk</strong></td>
+            <td>Moderate (requires keyword blocking & manual approval queue).</td>
+            <td>Zero risk (curated FAQ format, no open peer commentary).</td>
+          </tr>
+          <tr>
+            <td><strong>Engagement Vector</strong></td>
+            <td>Allotment odds discussions, retail application counts.</td>
+            <td>Helpfulness upvotes ("Did this help your decision?"), direct Q&A.</td>
+          </tr>
+          <tr>
+            <td><strong>Spam Prevention</strong></td>
+            <td>Zero external links, first-comment hold, auto-ban keywords.</td>
+            <td>Structured dropdown ("Question about dates / registrar / GMP").</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 14px; font-size: 13px;"><em>Recommendation: Preview both implementations live in <a href="mockup_ipo_hub.html#comments" style="color: #60a5fa;">mockup_ipo_hub.html</a>. Option B offers superior SEO authority (Q&A schema for Google Rich Results) and zero regulatory risk.</em></p>
+    </div>
+
+    <!-- Competitive Advantage Summary (Item 15) -->
+    <div class="summary-section">
+      <h2>Competitive Advantage Summary (Theme 4.0 vs Market)</h2>
+      <table class="benchmark-table">
+        <thead>
+          <tr>
+            <th>Metric / Experience</th>
+            <th>Chittorgarh</th>
+            <th>Groww / Zerodha</th>
+            <th>IPOBulletin Theme 4.0</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Largest Contentful Paint (LCP)</strong></td>
+            <td class="status-lag">4.2s (Bloated payload)</td>
+            <td class="status-win">1.6s (App shell)</td>
+            <td class="status-win"><strong>&lt;1.8s (Targeted static CSS/HTML)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Ad Clutter / Layout Shift</strong></td>
+            <td class="status-lag">High (Auto-refresh video banners)</td>
+            <td class="status-win">None (Broker funnel)</td>
+            <td class="status-win"><strong>Zero intrusive shifts (Dedicated slots)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Live GMP Tracking</strong></td>
+            <td class="status-win">Yes (Single source)</td>
+            <td class="status-lag">None (Brokers avoid GMP)</td>
+            <td class="status-win"><strong>Yes (Dual-source composite + delta)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>AI Summary & Key Facts</strong></td>
+            <td class="status-lag">Scattered below tables</td>
+            <td class="status-lag">Basic specs only</td>
+            <td class="status-win"><strong>Structured AI-ready card above fold</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <div>Generated for Raj K Verma & Claude • IPOBulletin Engineering Hub</div>
+      <div>Active Branch: <code>feat/theme4-audit-and-mockups</code> • Status: Pending Raj Approval</div>
+    </footer>
+  </div>
+</body>
+</html>

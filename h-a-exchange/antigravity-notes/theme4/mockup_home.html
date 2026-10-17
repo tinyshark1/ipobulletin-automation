@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme 4.0 Mockup: Homepage | IPO Bulletin</title>
+<style>
+  :root {
+    --bg-dark: #0a0f1d;
+    --card-dark: #111827;
+    --border-dark: #1f2937;
+    --text-primary-dark: #f8fafc;
+    --text-secondary-dark: #94a3b8;
+
+    --bg-light: #f8fafc;
+    --card-light: #ffffff;
+    --border-light: #e2e8f0;
+    --text-primary-light: #0f172a;
+    --text-secondary-light: #64748b;
+
+    --accent: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+
+  body {
+    background: #050811;
+    color: #fff;
+    font-family: var(--font);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .controls-panel {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .controls-btn {
+    background: #1f2937;
+    border: 1px solid #374151;
+    color: #f8fafc;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .controls-btn.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  /* Preview Frame Container */
+  .preview-wrapper {
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 1200px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  }
+  .preview-wrapper.mobile-mode {
+    max-width: 390px;
+    border: 6px solid #1f2937;
+    border-radius: 36px;
+  }
+
+  /* Mockup Content Styling (Dynamic Light/Dark) */
+  .site-canvas {
+    background: var(--bg-dark);
+    color: var(--text-primary-dark);
+    transition: background 0.2s, color 0.2s;
+    min-height: 900px;
+    position: relative;
+    padding-bottom: 70px;
+  }
+  .site-canvas.light-mode {
+    background: var(--bg-light);
+    color: var(--text-primary-light);
+  }
+
+  /* Site Header */
+  .site-header {
+    border-bottom: 1px solid var(--border-dark);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .light-mode .site-header {
+    border-color: var(--border-light);
+  }
+  .site-logo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .site-logo span {
+    color: var(--accent);
+  }
+  .desktop-nav {
+    display: flex;
+    gap: 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .mobile-mode .desktop-nav {
+    display: none;
+  }
+
+  /* Ticker Strip */
+  .market-ticker {
+    background: rgba(17, 24, 39, 0.6);
+    border-bottom: 1px solid var(--border-dark);
+    padding: 8px 20px;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .light-mode .market-ticker {
+    background: #f1f5f9;
+    border-color: var(--border-light);
+  }
+  .ticker-item {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .val-up { color: var(--green); font-weight: 700; }
+  .val-down { color: var(--red); font-weight: 700; }
+
+  /* Hero Section */
+  .hero-box {
+    padding: 24px 20px;
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.05) 0%, transparent 100%);
+  }
+  .radar-tag {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .hero-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 0 0 10px 0;
+  }
+  .hero-meta {
+    font-size: 0.82rem;
+    color: var(--text-secondary-dark);
+  }
+  .light-mode .hero-meta {
+    color: var(--text-secondary-light);
+  }
+
+  /* IPO Tabs Section */
+  .tab-section {
+    padding: 10px 20px 24px;
+  }
+  .tab-bar {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--border-dark);
+    padding-bottom: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .light-mode .tab-bar {
+    border-color: var(--border-light);
+  }
+  .tab-item {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-item.active {
+    background: var(--blue);
+    color: #fff;
+  }
+  .tab-item:not(.active) {
+    background: rgba(255,255,255,0.04);
+    color: var(--text-secondary-dark);
+  }
+  .light-mode .tab-item:not(.active) {
+    background: #e2e8f0;
+    color: var(--text-secondary-light);
+  }
+
+  /* Table Cards */
+  .table-card {
+    background: var(--card-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    margin-top: 16px;
+    overflow: hidden;
+  }
+  .light-mode .table-card {
+    background: var(--card-light);
+    border-color: var(--border-light);
+  }
+  .table-scroll {
+    overflow-x: auto;
+    width: 100%;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+  table.data-table th, table.data-table td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-dark);
+    white-space: nowrap;
+  }
+  .light-mode table.data-table th, .light-mode table.data-table td {
+    border-color: var(--border-light);
+  }
+  table.data-table th {
+    font-size: 0.72rem;
+    color: var(--text-secondary-dark);
+    text-transform: uppercase;
+  }
+  .light-mode table.data-table th {
+    color: var(--text-secondary-light);
+  }
+
+  /* Bottom Mobile Quick Nav */
+  .bottom-nav {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--card-dark);
+    border-top: 1px solid var(--border-dark);
+    padding: 8px 10px;
+    justify-content: space-around;
+  }
+  .light-mode .bottom-nav {
+    background: #fff;
+    border-color: var(--border-light);
+  }
+  .mobile-mode .bottom-nav {
+    display: flex;
+  }
+  .bottom-nav-item {
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-secondary-dark);
+  }
+  .light-mode .bottom-nav-item {
+    color: var(--text-secondary-light);
+  }
+  .bottom-nav-item.active {
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<div class="controls-panel">
+  <span style="font-size: 0.85rem; font-weight: bold; color: var(--accent);">Theme 4.0 Interactive Mockup Controls:</span>
+  <button class="controls-btn active" id="btnDesktop" onclick="setDevice('desktop')">Desktop View (1200px)</button>
+  <button class="controls-btn" id="btnMobile" onclick="setDevice('mobile')">Mobile Phone (390px)</button>
+  <span style="border-left: 1px solid #374151; height: 20px;"></span>
+  <button class="controls-btn active" id="btnDark" onclick="setTheme('dark')">Dark Mode</button>
+  <button class="controls-btn" id="btnLight" onclick="setTheme('light')">Light Mode</button>
+  <span style="border-left: 1px solid #374151; height: 20px;"></span>
+  <a href="index.html" style="color: #94a3b8; font-size: 0.85rem; text-decoration: none;">← Back to Hub</a>
+</div>
+
+<div class="preview-wrapper" id="previewWrapper">
+  <div class="site-canvas" id="siteCanvas">
+    
+    <!-- Top Market Ticker Strip -->
+    <div class="market-ticker">
+      <div class="ticker-item"><span>NIFTY 50:</span> <span class="val-up">24,850 (+0.42%)</span></div>
+      <div class="ticker-item"><span>SENSEX:</span> <span class="val-up">81,320 (+0.38%)</span></div>
+      <div class="ticker-item"><span>USD/INR:</span> <span class="val-up">₹84.14</span></div>
+      <div class="ticker-item"><span>BRENT CRUDE:</span> <span class="val-down">$74.20 (-0.8%)</span></div>
+      <div class="ticker-item"><span>GIFT NIFTY:</span> <span class="val-up">24,910 (+0.25%)</span></div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="site-header">
+      <div class="site-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+        IPO <span>BULLETIN</span>
+      </div>
+      <nav class="desktop-nav">
+        <span>Open IPOs</span>
+        <span>Upcoming</span>
+        <span>Live GMP</span>
+        <span>Allotment Status</span>
+        <span>Analysis</span>
+      </nav>
+      <div style="font-size: 0.85rem; font-weight: bold; color: var(--accent);">
+        Search 🔍
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero-box">
+      <span class="radar-tag">🔴 Primary Market Radar</span>
+      <h2 class="hero-title">Tonbo Imaging IPO Subscribed 7.78x on Day 2: QIB Interest Surges Above 11x</h2>
+      <div class="hero-meta">Bidding Closes 19 Oct 2026 • Verified Regulatory Bid Book Data • 3 Mins Read</div>
+    </div>
+
+    <!-- Main Tabs Section -->
+    <div class="tab-section">
+      <div class="tab-bar">
+        <div class="tab-item active">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Open IPOs (4)
+        </div>
+        <div class="tab-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Upcoming IPOs (6)
+        </div>
+        <div class="tab-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          Live GMP Tracker
+        </div>
+        <div class="tab-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          Recently Listed
+        </div>
+      </div>
+
+      <!-- Contained Table Card (Fixes Mobile Overflow) -->
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Price Band</th>
+                <th>Dates</th>
+                <th>GMP (Est. Listing)</th>
+                <th>Subscription</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tonbo Imaging Limited</strong></td>
+                <td>₹665 - ₹700</td>
+                <td>15 - 19 Oct</td>
+                <td><span style="color: var(--green); font-weight: bold;">₹500 (+71.4%)</span></td>
+                <td><span style="color: var(--accent); font-weight: bold;">7.78x</span></td>
+                <td><button style="background: var(--blue); border: none; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">Check Allotment</button></td>
+              </tr>
+              <tr>
+                <td><strong>Bonfiglioli Transmissions</strong></td>
+                <td>₹558 - ₹586</td>
+                <td>15 - 19 Oct</td>
+                <td><span style="color: var(--green); font-weight: bold;">₹127 (+21.7%)</span></td>
+                <td>0.99x</td>
+                <td><button style="background: var(--blue); border: none; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">Check Allotment</button></td>
+              </tr>
+              <tr>
+                <td><strong>Sahajanand Medical Tech</strong></td>
+                <td>₹327 - ₹344</td>
+                <td>15 - 19 Oct</td>
+                <td><span style="color: var(--green); font-weight: bold;">₹38 (+11.1%)</span></td>
+                <td>0.83x</td>
+                <td><button style="background: var(--blue); border: none; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">Check Allotment</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Quick Navigation -->
+    <div class="bottom-nav">
+      <div class="bottom-nav-item active">🔥 Open</div>
+      <div class="bottom-nav-item">📅 Upcoming</div>
+      <div class="bottom-nav-item">📊 GMP</div>
+      <div class="bottom-nav-item">🎯 Allotment</div>
+      <div class="bottom-nav-item">⭐ Watchlist</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function setDevice(device) {
+    const wrap = document.getElementById('previewWrapper');
+    const bD = document.getElementById('btnDesktop');
+    const bM = document.getElementById('btnMobile');
+    if (device === 'mobile') {
+      wrap.classList.add('mobile-mode');
+      bM.classList.add('active');
+      bD.classList.remove('active');
+    } else {
+      wrap.classList.remove('mobile-mode');
+      bD.classList.add('active');
+      bM.classList.remove('active');
+    }
+  }
+
+  function setTheme(theme) {
+    const canvas = document.getElementById('siteCanvas');
+    const bD = document.getElementById('btnDark');
+    const bL = document.getElementById('btnLight');
+    if (theme === 'light') {
+      canvas.classList.add('light-mode');
+      bL.classList.add('active');
+      bD.classList.remove('active');
+    } else {
+      canvas.classList.remove('light-mode');
+      bD.classList.add('active');
+      bL.classList.remove('active');
+    }
+  }
+</script>
+</body>
+</html>
