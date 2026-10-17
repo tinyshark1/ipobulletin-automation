@@ -144,7 +144,6 @@ def build_theme():
     
     closing_dom = f"{js_nl}{js_nl}}});{js_nl}"
     if closing_dom not in js_content:
-        # Check without trailing newline
         closing_dom = f"{js_nl}{js_nl}}});"
         if closing_dom not in js_content:
             raise RuntimeError("Exact closing '});' for DOMContentLoaded not found in assets/js/main.js")
@@ -161,7 +160,19 @@ if (document.readyState === 'loading') {{
     js_file.write_text(js_content, encoding="utf-8")
     print("[THEME] Patched assets/js/main.js with document.readyState caching guard for tabs")
 
-    # 4. Package new zip
+    # 4. Patch functions.php: Eliminate duplicate meta description on static pages when AIOSEO is active
+    fn_file = target_dir / "functions.php"
+    fn_content = fn_file.read_text(encoding="utf-8")
+
+    old_aioseo_check = "if ( $custom && ! did_action( 'aioseo_head' ) ) {"
+    new_aioseo_check = "if ( $custom && ! did_action( 'aioseo_head' ) && ! function_exists( 'aioseo' ) && ! defined( 'AIOSEO_VERSION' ) && ! class_exists( 'AIOSEO\\\\Plugin\\\\AIOSEO' ) ) {"
+    if old_aioseo_check not in fn_content:
+        raise RuntimeError(f"Exact string pattern {old_aioseo_check!r} not found in functions.php")
+    fn_content = fn_content.replace(old_aioseo_check, new_aioseo_check, 1)
+    fn_file.write_text(fn_content, encoding="utf-8")
+    print("[THEME] Patched functions.php with strict AIOSEO guard to eliminate duplicate meta descriptions")
+
+    # 5. Package new zip
     DIST_ZIP.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_ZIP.parent.mkdir(parents=True, exist_ok=True)
 

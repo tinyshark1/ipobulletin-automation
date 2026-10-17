@@ -72,3 +72,11 @@ def test_tabs_ready_state_caching_guard():
         js = z.read(f"{LIVE_SLUG}/assets/js/main.js").decode("utf-8", errors="replace")
         assert "document.readyState === 'loading'" in js
         assert "DOMContentLoaded" in js
+
+
+def test_duplicate_meta_description_fallback_guarded():
+    """Ensure functions.php does not output raw meta description when AIOSEO is active."""
+    with zipfile.ZipFile(THEME_ZIP, "r") as z:
+        fn_php = z.read(f"{LIVE_SLUG}/functions.php").decode("utf-8")
+        assert "function_exists( 'aioseo' )" in fn_php
+        assert "defined( 'AIOSEO_VERSION' )" in fn_php
