@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5450,
+      "title": "[LIVING UPDATE] HD Fire Protect IPO: Valuation Insights & Grey Market's Listing Outlook",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBTZlFDamVWNmtsMlAwdnFWdzY4TWNjT2VjLVVXOXNNTTdSLWh5WDVkWHBaY0NoV01uZzdPMms0ZUtybnpNYXRjQkkwWEtyODJIUi1yTVl6aWdBRXhvYWx5TTFKdnJnQ3REaG1BaV84dy0wdzA3dnZFZVpB?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-17 03:58:46 PM IST"
+    },
+    {
       "id": 5386,
       "title": "[LIVING UPDATE] Vaibhav Vyapaar IPO: Subscription 3.08x, Price Band ₹51–₹54 & Listing on Oct 21",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1fWU8tWnlVczZKaU55a3lQMGpQYkFCSVAzRXlKZkVHZ1VEaGtCSmpyUXRvek5hQWRaOU51OExOdlFqcVpzSG9zeGxUdzJYQXJQT1E?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/coreweave-ceo-s-1b-stock/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-17 01:59:16 AM IST"
-    },
-    {
-      "id": 5727,
-      "title": "Small-Cap AI Stock Surges 250% in 2026: Key Triggers & Market Impact",
-      "link": "https://ipobulletin.com/market-analysis/small-cap-ai-stock-surges-key/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-16 03:59:07 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-17 02:58:53 PM IST",
+  "last_updated_at": "2026-10-17 03:58:46 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 02:58:53 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 03:58:46 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-17T21:28:46+05:30",
+      "outcome": "published",
+      "reason": "#5450",
+      "run_id": "39047268814",
+      "run_number": "1491",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 2,
+        "recovery": true,
+        "candidates": 177,
+        "posts": [
+          5450
+        ]
+      }
+    },
     {
       "at": "2026-10-17T20:28:53+05:30",
       "outcome": "published",
@@ -1102,22 +1121,6 @@
       "run_number": "1380",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-13T23:58:30+05:30",
-      "outcome": "no_candidate",
-      "reason": "no verified story and no fallback topic",
-      "run_id": "38446854850",
-      "run_number": "1379",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 120
-      }
     }
   ]
 }
