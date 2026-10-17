@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-03T08:25:48",
-   "slug": "itwings-infosystem-ipo-business-model-key-risks-what-investors-must-watch",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "969656498bcd2c0c",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:data_centre",
-   "setting": "in Pune",
-   "shot": "low-angle shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "server racks humming in a cool, dark room",
-   "hint_source": "llm",
-   "hint_sector": "data_centre",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-03T09:26:03",
    "slug": "vans-electroengineerings-ipo-valuation-peer-benchmarks-grey-market-signals",
    "model": "gemini-2.5-flash-image",
@@ -2782,23 +2764,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SMALL-CAP AI \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-10-17T01:59:10",
+   "slug": "coreweave-ceo-s-1b-stock",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "07174d4d4d4d4507",
+   "story": "stock_move",
+   "sector": "data_centre",
+   "scene_id": "product:ai_tech",
+   "setting": "in Chennai",
+   "shot": "eye-level candid shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "COREWEAVE CEO'S B STOCK SALE \u00b7 SHARES"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.463
+  "2026-10": 11.502
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 197
+  "2026-10": 198
  },
- "provider_seq": 201,
+ "provider_seq": 202,
  "spend": {
-  "2026-10": 0.0572
+  "2026-10": 0.0576
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 74,
+   "vision": 75,
    "profile": 46
   }
  }

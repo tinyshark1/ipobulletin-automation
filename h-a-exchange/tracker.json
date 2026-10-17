@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5747,
+      "title": "CoreWeave CEO's $1B Stock Sale: Market Impact, AI Sector Doubts & Valuation",
+      "link": "https://ipobulletin.com/market-analysis/coreweave-ceo-s-1b-stock/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-17 01:59:16 AM IST"
+    },
+    {
       "id": 5727,
       "title": "Small-Cap AI Stock Surges 250% in 2026: Key Triggers & Market Impact",
       "link": "https://ipobulletin.com/market-analysis/small-cap-ai-stock-surges-key/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/cemindia-projects-%e2%82%b91400-cr-qip-oversubscribed-2-3x-price-market-impact/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-15 03:01:14 PM IST"
-    },
-    {
-      "id": 5620,
-      "title": "Nilesh Shah on PSU Divestment: Hindustan Zinc's ₹62,000 Cr Lesson for IDBI Bank",
-      "link": "https://ipobulletin.com/expert-opinions/nilesh-shah-on-psu-divestment-hindustan-zincs-%e2%82%b962000-cr-lesson-for-idbi-bank/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-15 01:59:09 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-16 03:59:07 PM IST",
+  "last_updated_at": "2026-10-17 01:59:16 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-16 03:59:07 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 01:59:16 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-17T07:29:16+05:30",
+      "outcome": "published",
+      "reason": "#5747",
+      "run_id": "38992952038",
+      "run_number": "1474",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 191,
+        "posts": [
+          5747
+        ]
+      }
+    },
     {
       "at": "2026-10-16T23:11:47+05:30",
       "outcome": "no_candidate",
@@ -1030,25 +1049,6 @@
       "run_number": "1365",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-13T18:29:52+05:30",
-      "outcome": "published",
-      "reason": "#5499",
-      "run_id": "38401073991",
-      "run_number": "1364",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170,
-        "posts": [
-          5499
-        ]
-      }
     }
   ]
 }
