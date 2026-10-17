@@ -56,3 +56,15 @@
 .ipob-hub-latest h2 { margin: 0 0 8px; font-size: 1.1rem; }
 .ipob-hub-latest ul { margin: 0; padding-left: 1.2em; }
 .ipob-hub-latest-date { opacity: .7; font-size: .9em; white-space: nowrap; }
+.ipob-table-container { width: 100%; overflow-x: auto; margin: 16px 0 24px; -webkit-overflow-scrolling: touch; }
+.ipob-archive-table th, .ipob-archive-table td { padding: 10px 12px; vertical-align: middle; }
+.ipob-archive-table th:nth-child(2), .ipob-archive-table td:nth-child(2),
+.ipob-archive-table th:nth-child(3), .ipob-archive-table td:nth-child(3) { text-align: center; }
+.ipob-archive-table th:nth-child(4), .ipob-archive-table td:nth-child(4) { text-align: center; }
+.ipob-archive-table th:last-child, .ipob-archive-table td:last-child { text-align: right; }
+.ipob-company-cell { font-weight: 600; min-width: 180px; }
+.ipob-company-cell a { color: inherit; text-decoration: none; }
+.ipob-company-cell a:hover { text-decoration: underline; }
+.ipob-muted { opacity: .45; }
+.ipob-empty-state { opacity: .75; font-style: italic; padding: 16px 0; }
+

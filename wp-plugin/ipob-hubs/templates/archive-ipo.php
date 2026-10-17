@@ -43,19 +43,54 @@ $base = home_url( '/ipo/' );
 		<button type="submit">Filter</button>
 	</form>
 
-	<?php if ( $view['items'] ) : ?>
-		<ul class="ipob-hub-list">
-			<?php foreach ( $view['items'] as $it ) : ?>
-				<li>
-					<a href="<?php echo esc_url( $it['url'] ); ?>"><?php echo esc_html( $it['name'] ); ?></a>
-					<?php if ( $it['board'] ) : ?><span class="ipob-badge"><?php echo 'sme' === $it['board'] ? 'SME' : 'Mainboard'; ?></span><?php endif; ?>
-					<?php if ( $it['status'] ) : ?><span class="ipob-badge ipob-status-<?php echo esc_attr( $it['status'] ); ?>"><?php echo esc_html( ipob_hubs_status_label( $it['status'] ) ); ?></span><?php endif; ?>
-					<?php if ( $it['date'] ) : ?><time datetime="<?php echo esc_attr( $it['date'] ); ?>"><?php echo esc_html( wp_date( 'j M Y', strtotime( $it['date'] ) ) ); ?></time><?php endif; ?>
-					<span class="ipob-hub-count"><?php echo esc_html( sprintf( _n( '%d article', '%d articles', $it['posts'], 'ipob-hubs' ), $it['posts'] ) ); ?></span>
-				</li>
-			<?php endforeach; ?>
-		</ul>
+	<?php if ( ! empty( $view['items'] ) ) : ?>
+		<div class="ipob-table-container">
+			<table class="ipob-hub-table ipob-archive-table">
+				<thead>
+					<tr>
+						<th scope="col">Company / Issue</th>
+						<th scope="col">Board</th>
+						<th scope="col">Status</th>
+						<th scope="col">Key Date</th>
+						<th scope="col">Coverage</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $view['items'] as $it ) : ?>
+						<tr>
+							<td class="ipob-company-cell">
+								<a href="<?php echo esc_url( $it['url'] ); ?>" class="ipob-hub-link"><?php echo esc_html( $it['name'] ); ?></a>
+							</td>
+							<td>
+								<?php if ( ! empty( $it['board'] ) ) : ?>
+									<span class="ipob-badge"><?php echo 'sme' === $it['board'] ? 'SME' : 'Mainboard'; ?></span>
+								<?php else : ?>
+									<span class="ipob-muted">—</span>
+								<?php endif; ?>
+							</td>
+							<td>
+								<?php if ( ! empty( $it['status'] ) ) : ?>
+									<span class="ipob-badge ipob-status-<?php echo esc_attr( $it['status'] ); ?>"><?php echo esc_html( ipob_hubs_status_label( $it['status'] ) ); ?></span>
+								<?php else : ?>
+									<span class="ipob-muted">—</span>
+								<?php endif; ?>
+							</td>
+							<td>
+								<?php if ( ! empty( $it['date'] ) ) : ?>
+									<time datetime="<?php echo esc_attr( $it['date'] ); ?>"><?php echo esc_html( wp_date( 'j M Y', strtotime( $it['date'] ) ) ); ?></time>
+								<?php else : ?>
+									<span class="ipob-muted">—</span>
+								<?php endif; ?>
+							</td>
+							<td>
+								<span class="ipob-hub-count"><?php echo esc_html( sprintf( _n( '%d article', '%d articles', $it['posts'], 'ipob-hubs' ), $it['posts'] ) ); ?></span>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		</div>
 	<?php else : ?>
-		<p>No IPO hubs match these filters yet.</p>
+		<p class="ipob-empty-state">No IPO hubs match these filters yet.</p>
 	<?php endif; ?>
 </article>

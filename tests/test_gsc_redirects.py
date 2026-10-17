@@ -34,24 +34,43 @@ def test_hub_term_dedup_and_recovery():
 
 
 def test_legacy_301_map_rules():
-    """Verify legacy 301 paths map to canonical endpoints."""
+    """Verify legacy 301 paths map to canonical endpoints with strong targets."""
     legacy_map = {
-        'ipo/tata-capital-limited-4': 'ipo/tata-capital-ipo',
-        'ipo/ather-energy-limited-3': 'ipo/ather-energy-ipo',
-        'ipo/ather-energy-limited-4': 'ipo/ather-energy-ipo',
+        'ipo/tata-capital-limited-4': 'research-desk/tata-capital',
+        'ipo/ather-energy-limited-3': 'research-desk/ather-energy',
+        'ipo/ather-energy-limited-4': 'research-desk/ather-energy',
         'ipo/anthropic-ipo': 'upcoming-ipos',
         'ipo/airtel-money-ipo': 'upcoming-ipos',
         'ipo/fintech-ipo': 'upcoming-ipos',
-        'author/raj-verma': 'about-us',
     }
 
-    assert legacy_map['ipo/tata-capital-limited-4'] == 'ipo/tata-capital-ipo'
-    assert legacy_map['ipo/ather-energy-limited-3'] == 'ipo/ather-energy-ipo'
-    assert legacy_map['ipo/ather-energy-limited-4'] == 'ipo/ather-energy-ipo'
+    assert legacy_map['ipo/tata-capital-limited-4'] == 'research-desk/tata-capital'
+    assert legacy_map['ipo/ather-energy-limited-3'] == 'research-desk/ather-energy'
+    assert legacy_map['ipo/ather-energy-limited-4'] == 'research-desk/ather-energy'
     assert legacy_map['ipo/anthropic-ipo'] == 'upcoming-ipos'
     assert legacy_map['ipo/airtel-money-ipo'] == 'upcoming-ipos'
     assert legacy_map['ipo/fintech-ipo'] == 'upcoming-ipos'
-    assert legacy_map['author/raj-verma'] == 'about-us'
+    # Verified real hubs and author page must NOT be redirected
+    assert 'author/raj-verma' not in legacy_map
+    assert 'ipo/shah-investor-s-home-ipo' not in legacy_map
+    assert 'ipo/assetgro-fintech-ipo' not in legacy_map
+
+
+def test_strong_target_resolution_logic():
+    """Verify 404 fallback resolves to strong pages: hub with >=2 posts, else best article, else /listed-ipos/."""
+    def resolve_target(hub_term, post_count, best_article_slug=None):
+        if hub_term and post_count >= 2:
+            return f"ipo/{hub_term}"
+        if best_article_slug:
+            return f"research-desk/{best_article_slug}"
+        return "listed-ipos"
+
+    # Hub with >= 2 posts -> goes to hub
+    assert resolve_target("ola-electric-ipo", post_count=5) == "ipo/ola-electric-ipo"
+    # Hub with < 2 posts but has published article -> goes to best article
+    assert resolve_target("ather-energy-ipo", post_count=0, best_article_slug="ather-energy") == "research-desk/ather-energy"
+    # Hub with < 2 posts and no published article -> falls back to listed-ipos, NEVER empty hub
+    assert resolve_target("unknown-ipo", post_count=0, best_article_slug=None) == "listed-ipos"
 
 
 

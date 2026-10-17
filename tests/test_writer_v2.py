@@ -135,3 +135,71 @@ def test_proof_samples_exist():
         p = base / fname
         assert p.exists(), f"Sample {fname} must exist"
         assert p.stat().st_size > 1000, f"Sample {fname} must not be empty"
+
+
+def test_v2_1_proof_samples_exist():
+    base = Path(__file__).resolve().parent.parent / "h-a-exchange" / "antigravity-notes" / "samples-v2.1"
+    for fname in ["post_1_nifty_it_surge.html", "post_2_sathya_agencies.html", "post_3_anchor_investors.html", "index.html"]:
+        p = base / fname
+        assert p.exists(), f"Sample v2.1 {fname} must exist"
+        assert p.stat().st_size > 1000, f"Sample v2.1 {fname} must not be empty"
+
+
+def test_check_listed_company_not_upcoming():
+    from content.writing_engine_v2 import check_listed_company_not_upcoming
+    
+    # False claim: Hexaware is already listed
+    text = "<p>Investors are awaiting Hexaware Technologies' upcoming IPO next month.</p>"
+    ok, issues, fixed = check_listed_company_not_upcoming(text)
+    assert not ok
+    assert len(issues) >= 1
+    assert "Hexaware" in issues[0]
+    assert "already listed" in fixed
+
+    # Legitimate unlisted company -> passes
+    ok2, issues2, fixed2 = check_listed_company_not_upcoming("<p>Investors are tracking Sathya Agencies' upcoming IPO.</p>")
+    assert ok2
+    assert len(issues2) == 0
+
+
+def test_number_and_entity_lock():
+    from content.writing_engine_v2 import enforce_number_and_entity_lock
+
+    dossier = {"31,924.10", "11.7%", "84.06", "17 October 2026", "1,204.30"}
+    
+    # Grounded text passes
+    grounded_text = "Nifty IT closed at 31,924.10, surging 11.7% on 17 October 2026."
+    ok, unmatched, _ = enforce_number_and_entity_lock(grounded_text, dossier)
+    assert ok
+    assert len(unmatched) == 0
+
+    # Fabricated numbers fail when > 2 unmatched
+    ungrounded_text = "Nifty IT hit 41,250 points, rising 18.5%, with 8,400 crore inflows and 24x multiple."
+    ok_bad, unmatched_bad, _ = enforce_number_and_entity_lock(ungrounded_text, dossier)
+    assert not ok_bad
+    assert len(unmatched_bad) > 2
+
+
+def test_validate_tables_grounded():
+    from content.writing_engine_v2 import validate_tables_grounded
+
+    valid_table = """
+    <table>
+      <tr><th>Metric</th><th>Value</th></tr>
+      <tr><td>Nifty IT</td><td>31,924.10</td></tr>
+    </table>
+    <p>Source: National Stock Exchange (NSE) Market Feed as of October 17, 2026</p>
+    """
+    ok, issues = validate_tables_grounded(valid_table)
+    assert ok
+
+    invalid_table = """
+    <table>
+      <tr><th>Company</th><th>P/E</th></tr>
+      <tr><td>Fake Corp</td><td>25x</td></tr>
+    </table>
+    """
+    ok_bad, issues_bad = validate_tables_grounded(invalid_table)
+    assert not ok_bad
+    assert len(issues_bad) == 1
+

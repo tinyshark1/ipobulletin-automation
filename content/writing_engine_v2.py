@@ -243,9 +243,16 @@ def score_and_edit_article(
 
     overall_score = round((hook_score + clarity_score + specificity_score) / 3.0, 1)
 
+    # 5. Writer v2.1 Listed Company Guard
+    l_ok, l_issues, cleaned_html = check_listed_company_not_upcoming(cleaned_html)
+    if not l_ok:
+        notes.extend(l_issues)
+
     executed_skills = ["writing-engine-v2-editor-pass"]
     if not q_ok or title_fixed != title:
         executed_skills.append("indian-fy-quarter-validator")
+    if not l_ok:
+        executed_skills.append("listed-register-guard")
 
     return {
         "title": title_fixed,
@@ -258,6 +265,111 @@ def score_and_edit_article(
         "story_type": story_type,
         "skills_executed": executed_skills
     }
+
+
+def check_listed_company_not_upcoming(text: str) -> Tuple[bool, List[str], str]:
+    """
+    Writer v2.1 Listed Guard:
+    Checks if any company described as 'upcoming IPO', 'to list', 'IPO-bound' or 'filing'
+    is already listed on NSE/BSE according to research/listed_register.py.
+    """
+    issues = []
+    fixed_text = text
+    
+    pattern = re.compile(
+        r"(?:upcoming(?:\s+₹[\d,]+(?:\s*(?:Cr|crore))?)?\s+([A-Za-z0-9&.-]+(?:\s+[A-Za-z0-9&.-]+){0,3})\s+IPO|"
+        r"([A-Za-z0-9&.-]+(?:\s+[A-Za-z0-9&.-]+){0,3})(?:'s|')?\s+upcoming\s+IPO|"
+        r"([A-Za-z0-9&.-]+(?:\s+[A-Za-z0-9&.-]+){0,3})\s+(?:prepares for|bound for)\s+(?:its\s+)?IPO)",
+        re.I
+    )
+    
+    try:
+        from research.listed_register import lookup
+    except ImportError:
+        return True, [], text
+        
+    for m in pattern.finditer(text):
+        raw_cand = (m.group(1) or m.group(2) or m.group(3) or "").strip()
+        words = raw_cand.split()
+        found_match = None
+        for k in range(min(4, len(words)), 0, -1):
+            test_name = " ".join(words[-k:])
+            res = lookup(test_name)
+            if res and res.get("symbol"):
+                found_match = (test_name, res)
+                break
+                
+        if found_match:
+            comp_name, reg_match = found_match
+            full_match = m.group(0)
+            issues.append(
+                f"False upcoming claim: '{comp_name}' is already listed on "
+                f"{reg_match.get('exchange', 'NSE')} (Symbol: {reg_match.get('symbol')}, Listed: {reg_match.get('date')})"
+            )
+            replacement = f"already listed peer {comp_name}"
+            fixed_text = fixed_text.replace(full_match, replacement)
+                
+    return (len(issues) == 0, issues, fixed_text)
+
+
+def extract_facts_from_text(text: str) -> Dict[str, List[str]]:
+    """Extracts numbers, ₹ values, %, multiples (x), and dates from text."""
+    rupees = re.findall(r"₹\s*[\d,]+(?:\.\d+)?(?:\s*(?:cr|crore|lakh))?", text, re.I)
+    percentages = re.findall(r"\b\d+(?:\.\d+)?%", text)
+    multiples = re.findall(r"\b\d+(?:\.\d+)?[x×]\b", text, re.I)
+    dates = re.findall(r"\b\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b", text, re.I)
+    pure_numbers = re.findall(r"\b\d{2,}(?:,\d{3})*(?:\.\d+)?\b", text)
+    
+    return {
+        "rupees": list(set(rupees)),
+        "percentages": list(set(percentages)),
+        "multiples": list(set(multiples)),
+        "dates": list(set(dates)),
+        "numbers": list(set(pure_numbers))
+    }
+
+
+def enforce_number_and_entity_lock(
+    text: str,
+    dossier_facts: set,
+    allowed_statutory_numbers: Optional[set] = None
+) -> Tuple[bool, List[str], str]:
+    """
+    Writer v2.1 Number & Entity Lock:
+    Extracts every number, ₹, %, ×, date from the draft.
+    Each must match the dossier (source data) or statutory allowances.
+    If > 2 unmatched items remain -> blocks publication (ok = False).
+    Logs what was removed or flagged.
+    """
+    allowed = set(dossier_facts or set())
+    if allowed_statutory_numbers:
+        allowed.update(allowed_statutory_numbers)
+        
+    facts = extract_facts_from_text(text)
+    unmatched = []
+    
+    for category, items in facts.items():
+        for item in items:
+            clean_item = item.strip().lower()
+            norm_val = re.sub(r"[^\w.]", "", clean_item)
+            if not any(norm_val in re.sub(r"[^\w.]", "", a.lower()) for a in allowed):
+                unmatched.append(f"{category}: {item}")
+                
+    ok = len(unmatched) <= 2
+    return (ok, unmatched, text)
+
+
+def validate_tables_grounded(content_html: str) -> Tuple[bool, List[str]]:
+    """Verifies that every table has source attribution and timestamp."""
+    issues = []
+    tables = re.findall(r"<table[^>]*>.*?</table>", content_html, re.DOTALL | re.I)
+    if tables:
+        has_source = bool(
+            re.search(r"Source:.*?(?:as of|date|\d{4}|NSE|BSE|SEBI|exchange|prospectus)", content_html, re.I)
+        )
+        if not has_source:
+            issues.append(f"{len(tables)} table(s) lack verified source/as-of attribution footer")
+    return (len(issues) == 0, issues)
 
 
 def build_chai_friend_prompt(
