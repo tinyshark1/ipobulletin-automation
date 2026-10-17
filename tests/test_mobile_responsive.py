@@ -1,9 +1,9 @@
 import zipfile
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 THEME_ZIP = ROOT / "wp-plugin" / "dist" / "ipobulletin-v3.9.3.zip"
+LIVE_SLUG = "ipobulletin-v3.9.2"
 
 
 def test_theme_393_zip_exists():
@@ -11,44 +11,64 @@ def test_theme_393_zip_exists():
     assert THEME_ZIP.stat().st_size > 100_000
 
 
+def test_theme_folder_name_equals_live_slug():
+    """Ensure top-level folder inside zip strictly matches the live theme slug.
+    
+    If the folder name changes in WordPress, WP treats it as a brand new theme,
+    which drops Customizer settings, active widgets, and menu location assignments.
+    """
+    with zipfile.ZipFile(THEME_ZIP, "r") as z:
+        top_folders = set(name.split("/")[0] for name in z.namelist() if "/" in name)
+        assert top_folders == {LIVE_SLUG}, f"Expected top-level folder to be {{{LIVE_SLUG}}}, got {top_folders}"
+        assert all(name.startswith(f"{LIVE_SLUG}/") for name in z.namelist())
+
+
 def test_double_ipos_label_fixed():
     with zipfile.ZipFile(THEME_ZIP, "r") as z:
-        core_php = z.read("ipobulletin-v3.9.3/inc/ipo-core.php").decode("utf-8")
+        core_php = z.read(f"{LIVE_SLUG}/inc/ipo-core.php").decode("utf-8")
         # Ensure the buggy format string is removed
         assert "View all %s IPOs" not in core_php, "Found uncorrected 'View all %s IPOs' which causes 'Mainboard IPOs IPOs'"
         assert "View all %s" in core_php, "Corrected 'View all %s' format string not found"
 
 
-def test_upcoming_table_scroll_container_present():
+def test_upcoming_table_scroll_container_real_containment():
+    """Assert real wrapper opens before and closes after upcoming-table in built ipo-core.php."""
     with zipfile.ZipFile(THEME_ZIP, "r") as z:
-        core_php = z.read("ipobulletin-v3.9.3/inc/ipo-core.php").decode("utf-8")
-        assert "upcoming-table-scroll" in core_php, "Missing .upcoming-table-scroll wrapper around upcoming IPOs table"
+        core_php = z.read(f"{LIVE_SLUG}/inc/ipo-core.php").decode("utf-8")
+        
+        wrapper_open = '<div class="upcoming-table-scroll">'
+        table_open = '<table class="sa-table upcoming-table">'
+        table_close = '</table>'
+        wrapper_close = '</div>'
+
+        open_wrapper_idx = core_php.find(wrapper_open)
+        open_table_idx = core_php.find(table_open)
+        
+        assert open_wrapper_idx != -1, f"Missing {wrapper_open} in built inc/ipo-core.php"
+        assert open_table_idx != -1, f"Missing {table_open} in built inc/ipo-core.php"
+        assert open_wrapper_idx < open_table_idx, f"Wrapper must open BEFORE table"
+
+        close_table_idx = core_php.find(table_close, open_table_idx)
+        close_wrapper_idx = core_php.find(wrapper_close, close_table_idx)
+
+        assert close_table_idx != -1, f"Missing {table_close} after table opening"
+        assert close_wrapper_idx != -1, f"Missing {wrapper_close} after table closing"
+        assert close_table_idx < close_wrapper_idx, f"Wrapper must close AFTER table"
 
 
 def test_mobile_responsive_css_rules():
     with zipfile.ZipFile(THEME_ZIP, "r") as z:
-        style_css = z.read("ipobulletin-v3.9.3/style.css").decode("utf-8")
+        style_css = z.read(f"{LIVE_SLUG}/style.css").decode("utf-8")
         assert "Version: 3.9.3" in style_css
         assert ".upcoming-table-scroll" in style_css
         assert "overflow-x: auto" in style_css
         assert "overflow: hidden" in style_css or "overflow:hidden" in style_css
-        # Check scroll hint on tabs section
         assert ".ipo-tabs-section::after" in style_css or "linear-gradient" in style_css
 
 
-def test_mobile_table_layout_containment():
-    """Simulates 390px mobile container to ensure table is contained within scroll wrapper."""
-    mock_html = """
-    <div class="upcoming-panel" style="max-width: 390px; padding: 14px; box-sizing: border-box; overflow: hidden;">
-        <div class="upcoming-table-scroll" style="max-width: 100%; overflow-x: auto;">
-            <table class="sa-table upcoming-table" style="width: 420px; white-space: nowrap;">
-                <tr><th>Company</th><th>IPO Date</th><th>IPO Size</th></tr>
-                <tr><td>Reliance Jio Platforms Limited</td><td>21-23 Oct</td><td>₹30,213 Cr</td></tr>
-            </table>
-        </div>
-    </div>
-    """
-    assert "upcoming-table-scroll" in mock_html
-    assert "overflow-x: auto" in mock_html
-    # Outer panel has overflow hidden so blowout does not escape
-    assert "overflow: hidden" in mock_html
+def test_tabs_ready_state_caching_guard():
+    """Ensure assets/js/main.js has document.readyState check so delayed/deferred execution initializes tabs."""
+    with zipfile.ZipFile(THEME_ZIP, "r") as z:
+        js = z.read(f"{LIVE_SLUG}/assets/js/main.js").decode("utf-8", errors="replace")
+        assert "document.readyState === 'loading'" in js
+        assert "DOMContentLoaded" in js
