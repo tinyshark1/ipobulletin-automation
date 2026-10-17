@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5450,
+      "title": "[LIVING UPDATE] HD Fire Protect IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBTZlFDamVWNmtsMlAwdnFWdzY4TWNjT2VjLVVXOXNNTTdSLWh5WDVkWHBaY0NoV01uZzdPMms0ZUtybnpNYXRjQkkwWEtyODJIUi1yTVl6aWdBRXhvYWx5TTFKdnJnQ3REaG1BaV84dy0wdzA3dnZFZVpB?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-17 10:59:13 AM IST"
+    },
+    {
       "id": 5493,
       "title": "[LIVING UPDATE] Shellz India IPO: Price Band ₹170–₹179, Issue Opens Oct 15, GMP Status",
       "link": "https://ipocentral.in/shellz-india-ipo-gmp-price-allotment/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/zetwerk-ipo-subscription-booked-day/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-16 12:58:37 PM IST"
-    },
-    {
-      "id": 5696,
-      "title": "Rupee in Focus: RBI Intervention, Crude Oil & Forex Outflows Impact",
-      "link": "https://ipobulletin.com/market-analysis/rupee-focus-rbi-intervention-crude/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-16 11:59:35 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-17 09:59:55 AM IST",
+  "last_updated_at": "2026-10-17 10:59:13 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 09:59:55 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 10:59:13 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-17T16:29:13+05:30",
+      "outcome": "published",
+      "reason": "#5450",
+      "run_id": "39026838393",
+      "run_number": "1484",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 180,
+        "posts": [
+          5450
+        ]
+      }
+    },
     {
       "at": "2026-10-17T15:29:55+05:30",
       "outcome": "published",
@@ -1082,22 +1101,6 @@
         "posts": [
           5518
         ]
-      }
-    },
-    {
-      "at": "2026-10-13T21:26:45+05:30",
-      "outcome": "api_error",
-      "reason": "gemini-2.0-flash: ClientError 404 NOT_FOUND. {'error': {'code': 404, 'message': 'Publisher model `projects/501 (x2); gemini-2.5-pro: ClientError 404 NOT_FOUND. {'error': {'code': 404, 'message': 'Publisher model `projects/501; gemini-flash-lite-latest: HTTP 503",
-      "run_id": "38425894493",
-      "run_number": "1373",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 6,
-        "recovery": false,
-        "candidates": 119
       }
     }
   ]
