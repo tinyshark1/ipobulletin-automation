@@ -161,6 +161,7 @@ if (document.readyState === 'loading') {{
     print("[THEME] Patched assets/js/main.js with document.readyState caching guard for tabs")
 
     # 4. Patch functions.php: Eliminate duplicate meta description on static pages when AIOSEO is active
+    # and disable standalone analytics.php (Site Kit is the sole tracking source)
     fn_file = target_dir / "functions.php"
     fn_content = fn_file.read_text(encoding="utf-8")
 
@@ -169,14 +170,59 @@ if (document.readyState === 'loading') {{
     if old_aioseo_check not in fn_content:
         raise RuntimeError(f"Exact string pattern {old_aioseo_check!r} not found in functions.php")
     fn_content = fn_content.replace(old_aioseo_check, new_aioseo_check, 1)
-    fn_file.write_text(fn_content, encoding="utf-8")
-    print("[THEME] Patched functions.php with strict AIOSEO guard to eliminate duplicate meta descriptions")
 
-    # 5. Package new zip
+    old_analytics_req = "require_once get_template_directory() . '/inc/analytics.php';"
+    new_analytics_req = (
+        "// Standalone analytics disabled: Google Site Kit manages primary GA4 (GT-T5JNTPMZ) to prevent double-counting tag emission.\n"
+        "// require_once get_template_directory() . '/inc/analytics.php';"
+    )
+    if old_analytics_req not in fn_content:
+        raise RuntimeError(f"Exact string pattern {old_analytics_req!r} not found in functions.php")
+    fn_content = fn_content.replace(old_analytics_req, new_analytics_req, 1)
+    fn_file.write_text(fn_content, encoding="utf-8")
+    print("[THEME] Patched functions.php: strict AIOSEO guard added, standalone analytics.php require disabled")
+
+    # 5. Patch inc/analytics.php: Guard against Site Kit and eliminate hardcoded default GA4 ID
+    analytics_file = target_dir / "inc" / "analytics.php"
+    analytics_content = analytics_file.read_text(encoding="utf-8")
+
+    old_tracking_start = "function ipob_output_head_tracking() {\n\t$ga4_id = trim( get_theme_mod( 'ipob_ga4_id', 'G-5SSGH8LG5W' ) );\n\tif ( empty( $ga4_id ) ) {\n\t\t$ga4_id = 'G-5SSGH8LG5W';\n\t}"
+    if old_tracking_start not in analytics_content:
+        old_tracking_start_crlf = "function ipob_output_head_tracking() {\r\n\t$ga4_id = trim( get_theme_mod( 'ipob_ga4_id', 'G-5SSGH8LG5W' ) );\r\n\tif ( empty( $ga4_id ) ) {\r\n\t\t$ga4_id = 'G-5SSGH8LG5W';\r\n\t}"
+        if old_tracking_start_crlf not in analytics_content:
+            raise RuntimeError("Exact ipob_output_head_tracking signature not found in inc/analytics.php")
+        old_tracking_start = old_tracking_start_crlf
+
+    new_tracking_start = (
+        "function ipob_output_head_tracking() {\n"
+        "\t// If Google Site Kit is active, return early (prevent double-counting)\n"
+        "\tif ( defined( 'GOOGLESITEKIT_VERSION' ) || class_exists( 'Google\\\\Site_Kit\\\\Plugin' ) || did_action( 'googlesitekit_head' ) ) {\n"
+        "\t\treturn;\n"
+        "\t}\n"
+        "\t$ga4_id = trim( get_theme_mod( 'ipob_ga4_id', '' ) );\n"
+        "\tif ( empty( $ga4_id ) ) {\n"
+        "\t\treturn;\n"
+        "\t}"
+    )
+    if "\r\n" in analytics_content:
+        new_tracking_start = new_tracking_start.replace("\n", "\r\n")
+
+    analytics_content = analytics_content.replace(old_tracking_start, new_tracking_start, 1)
+
+    # Purge any remaining occurrence of the hardcoded default ID across settings, controls, and docstrings
+    analytics_content = analytics_content.replace("'G-5SSGH8LG5W'", "''")
+    analytics_content = analytics_content.replace("G-5SSGH8LG5W", "G-XXXXXXXXXX")
+
+    analytics_file.write_text(analytics_content, encoding="utf-8")
+    print("[THEME] Patched inc/analytics.php: Site Kit guard active, hardcoded GA4 default removed")
+
+    # 6. Package new zip
+    REVIEW_ZIP = ROOT / "h-a-exchange" / "antigravity-notes" / "for-review" / "ipobulletin-v3.9.3.zip"
+    REVIEW_ZIP.parent.mkdir(parents=True, exist_ok=True)
     DIST_ZIP.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_ZIP.parent.mkdir(parents=True, exist_ok=True)
 
-    for out_path in [OUTPUT_ZIP, DIST_ZIP]:
+    for out_path in [OUTPUT_ZIP, DIST_ZIP, REVIEW_ZIP]:
         if out_path.exists():
             out_path.unlink()
         with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as z_out:
