@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 10:59:13 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-17T16:38:47+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'HD Fire Protect IPO: 15% Subscribed, 32% GMP & Valuation Insights'",
+      "run_id": "39027478958",
+      "run_number": "1485",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 119
+      }
+    },
+    {
       "at": "2026-10-17T16:29:13+05:30",
       "outcome": "published",
       "reason": "#5450",
@@ -1083,25 +1099,6 @@
       "run_number": "1375",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-13T21:28:54+05:30",
-      "outcome": "published",
-      "reason": "#5518",
-      "run_id": "38426375820",
-      "run_number": "1374",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 3,
-        "recovery": true,
-        "candidates": 181,
-        "posts": [
-          5518
-        ]
-      }
     }
   ]
 }
