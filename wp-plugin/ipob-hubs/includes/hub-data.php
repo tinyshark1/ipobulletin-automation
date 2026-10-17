@@ -218,6 +218,6 @@ function ipob_hubs_simple_view( $term ) {
 		'constituents' => $is_index ? ipob_hubs_index_constituents( $term ) : array(),
 		'const_as_of'  => $is_index ? (string) get_term_meta( $term->term_id, 'constituents_as_of', true ) : '',
 		'const_source' => $is_index ? (string) get_term_meta( $term->term_id, 'constituents_source', true ) : '',
-		'indexable'    => $is_index ? ( count( $posts ) >= 1 && ! empty( $meta['symbol'] ) ) : ( count( $posts ) >= 2 && ( ! empty( $data['quote'] ) || ! empty( $data['overview'] ) ) ),
+		'indexable'    => $is_index ? ( count( $posts ) >= 1 && ! empty( $meta['symbol'] ) ) : ( count( $posts ) >= 2 && ( ! empty( $meta['nse_symbol'] ) || ! empty( $meta['bse_code'] ) ) ),
 	);
 }

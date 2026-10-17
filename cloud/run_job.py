@@ -78,7 +78,7 @@ def check(now: _dt.datetime, get: Callable = wp_get) -> tuple:
             {"after": _utc(now.replace(hour=0, minute=0, second=0, microsecond=0)), "per_page": 100, "_fields": "id"}))
     except Exception as e:
         return False, f"WordPress not reachable ({type(e).__name__}); nothing to publish to", 0
-    if len(today or []) >= _int("DAILY_POST_CAP", 15):
+    if len(today or []) >= _int("DAILY_POST_CAP", 6):
         return False, f"daily cap reached ({len(today)} posts today)", 0
     try:
         used = tokens_used_today(get("ipob-publisher/v1/outcome", auth=True), now.strftime("%Y-%m-%d"))
