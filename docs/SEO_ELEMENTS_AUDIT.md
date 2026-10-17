@@ -5,7 +5,7 @@
 
 | Page | Title (Chars) | Meta Desc (Chars) | H1 (Count) | Noindex | Status |
 |---|---|---|---|---|---|
-| Homepage | 93 chars | 188 chars | 1 tag(s) | Indexable | 3 issues |
+| Homepage | ERROR | ERROR | ERROR | Unknown | FAIL |
 | Upcoming IPOs | 108 chars | 185 chars (2x DUP) | 1 tag(s) | Indexable | 3 issues |
 | Open IPOs | 105 chars | 171 chars (2x DUP) | 1 tag(s) | Indexable | 3 issues |
 | Listed IPOs | 109 chars | 178 chars (2x DUP) | 1 tag(s) | Indexable | 3 issues |
@@ -16,10 +16,7 @@
 ## Detailed Issues & Actionable Recommendations
 
 ### Homepage (`https://ipobulletin.com/`)
-- **Title too long (93 chars; target 50–60 chars)**
-- **Meta description too long (188 chars; target 140–160 chars)**
-- **<h1> tag too long (94 chars; target <= 70 chars)**
-  - *Recommended Title*: Shorten to 50–60 chars.
+- **Fetch failed: The read operation timed out**
 
 ### Upcoming IPOs (`https://ipobulletin.com/upcoming-ipos/`)
 - **Title too long (108 chars; target 50–60 chars)**

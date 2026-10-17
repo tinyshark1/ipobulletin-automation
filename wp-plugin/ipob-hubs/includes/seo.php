@@ -72,8 +72,8 @@ function ipob_hubs_core_page_seo() {
 	$year = gmdate( 'Y' );
 	if ( is_front_page() ) {
 		return array(
-			'title'       => 'IPO GMP Today, Upcoming IPOs & Allotment | IPO Bulletin',
-			'description' => "Track live IPO GMP today, upcoming Mainboard and SME IPO calendar {$year}, subscription status, registrar allotment check, and NSE/BSE listing gains on IPO Bulletin.",
+			'title'       => 'IPO GMP Today, Upcoming IPOs & Allotment Status | IPO Bulletin',
+			'description' => "Track live IPO GMP today, upcoming Mainboard and SME IPO calendar {$year}, subscription status, registrar allotment check, and NSE/BSE listing gains.",
 		);
 	}
 	if ( ! is_page() ) {
@@ -82,15 +82,15 @@ function ipob_hubs_core_page_seo() {
 	$slug = get_post_field( 'post_name', get_queried_object_id() );
 	$map  = array(
 		'ipo-calendar'         => array(
-			'title'       => "IPO Calendar {$year} India: Dates & Price Bands | IPO Bulletin",
+			'title'       => "IPO Calendar {$year}: Issue & Listing Dates | IPO Bulletin",
 			'description' => "Live Indian IPO Calendar {$year} for Mainboard and SME IPOs. Track confirmed open and close dates, price bands, lot sizes, and T+3 listing dates on NSE and BSE.",
 		),
 		'open-ipos'            => array(
-			'title'       => 'Open IPOs in India: Live Bidding & Subscription | IPO Bulletin',
+			'title'       => 'Open IPOs Today: Live Bidding & Dates | IPO Bulletin',
 			'description' => 'Live list of open Mainboard and SME IPOs in India accepting bids today. Real-time subscription status, price bands, lot size, and live GMP updates.',
 		),
 		'upcoming-ipos'        => array(
-			'title'       => "Upcoming IPOs in India {$year}: Dates & Price Band | IPO Bulletin",
+			'title'       => "Upcoming IPOs {$year}: Dates & Price Bands | IPO Bulletin",
 			'description' => "Track upcoming Mainboard and SME IPOs in India for {$year}. Get issue dates, price bands, lot sizes, issue sizes, and SEBI DRHP/RHP draft prospectus filings.",
 		),
 		'gmp-updates'          => array(
@@ -102,7 +102,7 @@ function ipob_hubs_core_page_seo() {
 			'description' => 'Track recently listed Mainboard and SME IPOs on NSE and BSE. Compare issue price vs listing price, listing gains %, 52-week high/low, and live returns.',
 		),
 		'check-allotment'      => array(
-			'title'       => 'IPO Allotment Status Check Online (PAN) | IPO Bulletin',
+			'title'       => 'Check IPO Allotment Status Online | IPO Bulletin',
 			'description' => 'Check Mainboard and SME IPO allotment status online by PAN, Application Number, or DP Client ID on Link Intime, KFintech, Bigshare, BSE, and NSE.',
 		),
 		'indian-indices'       => array(
@@ -110,7 +110,7 @@ function ipob_hubs_core_page_seo() {
 			'description' => 'Track live Indian stock market indices today including NIFTY 50, BSE SENSEX, Nifty Bank, and India VIX with real-time point and percentage changes.',
 		),
 		'gmp-tracker'          => array(
-			'title'       => "Live IPO GMP Tracker {$year}: Grey Market Premium | IPO Bulletin",
+			'title'       => "Live IPO GMP Tracker {$year}: Premium Today | IPO Bulletin",
 			'description' => 'Real-time IPO Grey Market Premium (GMP) tracker for active and upcoming Indian Mainboard and SME IPOs, showing issue price band, GMP in Rs, and listing gain %.',
 		),
 		'subscription-tracker' => array(
@@ -118,11 +118,11 @@ function ipob_hubs_core_page_seo() {
 			'description' => 'Track live IPO subscription status today across Qualified Institutional Buyers (QIB), Non-Institutional Investors (NII), and Retail categories on NSE/BSE.',
 		),
 		'about-us'             => array(
-			'title'       => 'About IPO Bulletin: Indian IPO & Market Desk | IPO Bulletin',
+			'title'       => "About Us: India's IPO Research Desk | IPO Bulletin",
 			'description' => "Learn about IPO Bulletin (ipobulletin.com), India's independent platform for Mainboard & SME IPO news, SEBI DRHP/RHP analysis, live GMP, and equity research.",
 		),
 		'contact-us'           => array(
-			'title'       => 'Contact IPO Bulletin: Editorial & Data Desk | IPO Bulletin',
+			'title'       => 'Contact Us: Editorial & Data Desk | IPO Bulletin',
 			'description' => 'Contact the IPO Bulletin editorial, research, compliance, and grievance redressal desks for Mainboard & SME IPO data corrections and SEBI filing updates.',
 		),
 	);
@@ -571,10 +571,17 @@ add_action( 'template_redirect', function () {
 		return;
 	}
 	ob_start( function ( $html ) {
-		// 1. Upgrade generic slogan H1 on the homepage to descriptive SEO H1.
+		// 1. Upgrade generic slogan H1 on the homepage to concise SEO H1 (<= 60 chars).
 		$html = preg_replace(
 			'#<h1([^>]*)>\s*Every IPO move,\s*tracked the moment it happens\.\s*</h1>#i',
-			'<h1$1>IPO Bulletin: Live Indian IPO News, Grey Market Premium (GMP), Subscription &amp; Allotment Status</h1>',
+			'<h1$1>IPO GMP Today, Upcoming IPOs &amp; Allotment Status</h1>',
+			$html,
+			1
+		);
+		// 2. Ensure homepage document title tag adheres strictly to 50–60 chars target.
+		$html = preg_replace(
+			'#<title[^>]*>.*?</title>#is',
+			'<title>IPO GMP Today, Upcoming IPOs &amp; Allotment Status | IPO Bulletin</title>',
 			$html,
 			1
 		);
@@ -631,7 +638,7 @@ add_action( 'template_redirect', function () {
 		$count    = 0;
 		$replaced = preg_replace(
 			'#(<div\s+class=["\']section-head["\']>\s*)<h1>Open IPOs</h1>(\s*<span\s+class=["\']meta["\']>)(.*?)(</span>\s*</div>)(.*?)(</(?:section|main)>)#is',
-			'$1<h1>Open IPOs in India: Live Mainboard &amp; SME Bidding, Upcoming Dates &amp; SEBI Pipeline</h1>$2Live open issues, confirmed upcoming schedule &amp; next-months IPO pipeline$4' . "\n\t\t" . $injected . "\n\t" . '$6',
+			'$1<h1>Open IPOs Today: Live Bidding &amp; Subscription</h1>$2Live open issues, confirmed upcoming schedule &amp; next-months IPO pipeline$4' . "\n\t\t" . $injected . "\n\t" . '$6',
 			$html,
 			1,
 			$count
@@ -752,17 +759,29 @@ add_action( 'template_redirect', function () {
 	}
 	$is_subpage = is_page() && ! is_front_page();
 	$title      = $is_subpage ? trim( wp_strip_all_tags( get_the_title( get_queried_object_id() ) ) ) : '';
-	ob_start( function ( $html ) use ( $is_subpage, $title ) {
+	$core       = $is_subpage ? ipob_hubs_core_page_seo() : null;
+	ob_start( function ( $html ) use ( $is_subpage, $title, $core ) {
 		if ( $is_subpage ) {
 			$h1_upgrades = array(
-				'#<h1>\s*Upcoming IPOs\s*</h1>#i'               => '<h1>Upcoming IPOs in India: Mainboard &amp; SME Issue Dates, Price Bands &amp; SEBI Filings</h1>',
-				'#<h1>\s*IPO GMP updates\s*</h1>#i'             => '<h1>IPO GMP Today: Live Grey Market Premium, Implied Listing Price &amp; Gains</h1>',
-				'#<h1>\s*Recently listed IPOs\s*</h1>#i'        => '<h1>Recently Listed IPOs in India: NSE &amp; BSE Listing Price, Gains % &amp; Live Returns</h1>',
-				'#<h1>\s*Check IPO Allotment Status\s*</h1>#i'  => '<h1>Check IPO Allotment Status Online: Link Intime, KFintech, Bigshare, BSE &amp; NSE</h1>',
-				'#<h1>\s*Indian indices\s*</h1>#i'              => '<h1>Live Indian Stock Market Indices: NIFTY 50, BSE SENSEX, Bank Nifty &amp; Sector Performance</h1>',
+				'#<h1>\s*Upcoming IPOs.*?\s*</h1>#is'               => '<h1>Upcoming IPOs 2026: Dates, Price Bands &amp; Filings</h1>',
+				'#<h1>\s*Open IPOs.*?\s*</h1>#is'                   => '<h1>Open IPOs Today: Live Bidding &amp; Subscription</h1>',
+				'#<h1>\s*IPO GMP updates.*?\s*</h1>#is'             => '<h1>IPO GMP Today: Live Grey Market Premium &amp; Gains</h1>',
+				'#<h1>\s*Recently listed IPOs.*?\s*</h1>#is'        => '<h1>Recently Listed IPOs: Listing Price &amp; Gains %</h1>',
+				'#<h1>\s*Check IPO Allotment Status.*?\s*</h1>#is'  => '<h1>Check IPO Allotment Status: Link Intime &amp; KFintech</h1>',
+				'#<h1>\s*Indian indices.*?\s*</h1>#is'              => '<h1>Live Indian Stock Market Indices: NIFTY 50 &amp; SENSEX</h1>',
+				'#<h1>\s*About IPO Bulletin.*?\s*</h1>#is'          => '<h1>About IPO Bulletin: India’s IPO Research Desk</h1>',
+				'#<h1>\s*Contact IPO Bulletin.*?\s*</h1>#is'        => '<h1>Contact IPO Bulletin: Editorial &amp; Grievance Desk</h1>',
 			);
 			foreach ( $h1_upgrades as $pattern => $replacement ) {
 				$html = preg_replace( $pattern, $replacement, $html, 1 );
+			}
+			if ( $core && ! empty( $core['title'] ) ) {
+				$html = preg_replace(
+					'#<title[^>]*>.*?</title>#is',
+					'<title>' . esc_html( $core['title'] ) . '</title>',
+					$html,
+					1
+				);
 			}
 		}
 		if ( $is_subpage && '' !== $title ) {
