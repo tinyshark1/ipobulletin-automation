@@ -525,7 +525,7 @@ Return strictly valid JSON format with these exact keys:
                                               location=os.getenv("VERTEX_LOCATION", "asia-south1"))
                     else:
                         client = genai.Client(vertexai=True, api_key=key) if vertex else genai.Client(api_key=key)
-                    models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-pro"] if vertex else ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-pro"]
+                    models_to_try = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-pro"]
                     models_to_try = backup_first(models_to_try)
                     for m_name in models_to_try:
                         if _retry.skip_model(f"{m_name}/{'vertex' if vertex else 'direct'}"):
@@ -1248,6 +1248,29 @@ def generate_article(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any
                 )
             except Exception as np_err:
                 print(f"[WARN] Could not apply Neil Patel SEO elements: {np_err}")
+
+            # Apply Writing Engine v2 (Chai-friend voice, Editor score, Fact-checker quarter audit, Skills executed)
+            try:
+                from content.writing_engine_v2 import detect_story_type, score_and_edit_article
+                story_type = detect_story_type(article.get("title", ""), topic_info)
+                curr_month = datetime.now().month
+                v2_result = score_and_edit_article(
+                    title=article.get("title", ""),
+                    content_html=cleaned_html,
+                    story_type=story_type,
+                    entity=entity_name,
+                    publish_month=curr_month,
+                )
+                if v2_result.get("title"):
+                    article["title"] = v2_result["title"]
+                cleaned_html = v2_result["content_html"]
+                article["_editor_score"] = v2_result.get("overall_score", 9.0)
+                article["_skills_executed"] = v2_result.get("skills_executed", [])
+                article["_story_type"] = story_type
+                if v2_result.get("notes"):
+                    print(f"[WRITER-V2] {'; '.join(v2_result['notes'])} (Score: {article['_editor_score']}/10)")
+            except Exception as v2_err:
+                print(f"[WARN] Could not apply Writing Engine v2 pass: {v2_err}")
             # Inject Schema.org JSON-LD (NewsArticle, FAQPage, BreadcrumbList, FinancialProduct, Dataset)
             try:
                 from seo.ai_schema_builder import inject_schema_into_html

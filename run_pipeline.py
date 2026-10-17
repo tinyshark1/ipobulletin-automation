@@ -478,6 +478,13 @@ def _run():
             rules.log_skip(item.get("title", ""), stale, source_url=item.get("url", ""))
             continue
 
+        # Off-mission topic: European equities, investor biography, or generic global macro
+        ok_mission, mission_why = rules.check_off_mission_topic(item.get("title", ""), item.get("summary", ""))
+        if not ok_mission:
+            print(f"[SKIP OFF-MISSION] {mission_why}: '{(item.get('title') or '')[:60]}' not generated.")
+            rules.log_skip(item.get("title", ""), mission_why, source_url=item.get("url", ""))
+            continue
+
         # A. AI Content Generation Grounded in Verified Dossier
         dossier = item.get("verified_dossier")
         article_data = generate_article(item, dossier=dossier)
@@ -505,6 +512,9 @@ def _run():
         content_html = article_data.get("content_html", "")
         image_query = article_data.get("image_query", title)
         entity_name = dossier.get("entity") if dossier else ""
+        skills_ran = article_data.get("_skills_executed", [])
+        if skills_ran:
+            print(f"[SKILLS] Executed: {', '.join(skills_ran)} | Editor Score: {article_data.get('_editor_score', 'N/A')}/10")
 
         # Pre-publish collision check: Ensure title or entity was not published by a concurrent process
         if is_duplicate(item.get("url", ""), title, entity=entity_name):
