@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-04T05:14:58",
-   "slug": "investor-watch-key-ex-record-dates-for-bonus-splits-dividends-this-week",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "3e1ebc3c07373e3e",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:neutral:1",
-   "setting": "in Ahmedabad",
-   "shot": "medium shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-04T09:28:06",
    "slug": "odisha-patnaiks-mismanagement-claim-majhi-govts-economic-focus",
    "model": "gemini-3.1-flash-image",
@@ -2790,24 +2772,43 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-10-18T08:01:04",
+   "slug": "sanjay-doshi-manufacturing-healthcare-financialisation",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "0303c36343c7c3ed",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Indore",
+   "shot": "wide establishing shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a person in a suit speaking into a microphone at a financial conference, with charts on a screen",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SANJAY DOSHI \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.859
+  "2026-10": 11.898
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 205
+  "2026-10": 206
  },
- "provider_seq": 209,
+ "provider_seq": 210,
  "spend": {
-  "2026-10": 0.062
+  "2026-10": 0.063
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 80,
-   "profile": 50
+   "vision": 81,
+   "profile": 51
   }
  }
 }
