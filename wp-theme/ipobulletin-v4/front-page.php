@@ -1,0 +1,244 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) exit;
+get_header();
+
+// Fetch latest posts for hero and feed
+$latest_posts = get_posts( array(
+	'numberposts' => 7,
+	'post_status' => 'publish',
+) );
+
+$hero_post = ! empty( $latest_posts ) ? $latest_posts[0] : null;
+$feed_posts = array_slice( $latest_posts, 1 );
+
+// Live open IPOs query
+$open_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_open_ipos() : array();
+$upcoming_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_upcoming_ipos( 6 ) : array();
+$market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_market_status() : array();
+?>
+
+<main class="container">
+	<h1 class="site-main-heading">IPO GMP Today, Upcoming IPOs &amp; Allotment</h1>
+	<!-- HERO SECTION (PHONE FIRST 390PX) -->
+	<section class="hero-section">
+		<div class="hero-grid">
+			<?php if ( $hero_post ) : ?>
+			<div class="hero-card">
+				<div>
+					<div class="hero-pill-row">
+						<span class="badge-teal">⭐ Top Market Story</span>
+						<span style="font-size:12px; color:var(--text-muted); font-weight:600;">
+							<?php echo esc_html( get_the_date( 'j M Y', $hero_post->ID ) ); ?>
+						</span>
+					</div>
+					<h2 class="hero-title">
+						<a href="<?php echo esc_url( get_permalink( $hero_post->ID ) ); ?>">
+							<?php echo esc_html( get_the_title( $hero_post->ID ) ); ?>
+						</a>
+					</h2>
+					<p class="hero-sub">
+						<?php echo esc_html( wp_trim_words( get_the_excerpt( $hero_post->ID ), 24 ) ); ?>
+					</p>
+				</div>
+
+				<div class="hero-trust-row">
+					<span class="trust-item">✍️ By <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>" style="font-weight:600; text-decoration:underline;">Team IPO Bulletin</a></span>
+					<?php if ( get_post_meta( $hero_post->ID, '_ipob_data_as_of', true ) ) : ?>
+						<span class="trust-item">📊 Data: NSE/BSE</span>
+					<?php endif; ?>
+					<span class="trust-item">⏱️ <?php echo esc_html( get_the_time( 'H:i', $hero_post->ID ) ); ?> IST</span>
+				</div>
+			</div>
+			<?php endif; ?>
+
+			<!-- MARKET STATUS CARD -->
+			<div class="market-quick-card">
+				<div class="market-status-bar">
+					<span style="font-weight:700; color:var(--text-main);">Live Primary Pulse</span>
+					<?php if ( ! empty( $market['status'] ) && 'Open' === $market['status'] ) : ?>
+						<span class="status-pill-open"><span class="pulse-dot"></span> Trading Active</span>
+					<?php else : ?>
+						<span class="status-pill-closed" style="font-size:12px; color:var(--text-muted); font-weight:600;">Market closed</span>
+					<?php endif; ?>
+				</div>
+				<div class="quick-stat-row">
+					<span class="quick-stat-label">USD / INR</span>
+					<span class="quick-stat-val tnum"><?php echo ( ! empty( $market['usdinr'] ) && '—' !== $market['usdinr'] ) ? ( '₹' . esc_html( $market['usdinr'] ) ) : '—'; ?></span>
+				</div>
+				<div class="quick-stat-row">
+					<span class="quick-stat-label">Nifty 50</span>
+					<span class="quick-stat-val tnum">
+						<?php echo esc_html( $market['nifty50'] ?? '—' ); ?>
+						<?php if ( ! empty( $market['nifty_chg'] ) && '—' !== $market['nifty_chg'] ) : ?>
+							<?php $is_down = strpos( $market['nifty_chg'], '-' ) === 0; ?>
+							<span style="color:var(<?php echo $is_down ? '--color-loss' : '--color-gain'; ?>); font-size:12px;"><?php echo esc_html( $market['nifty_chg'] ); ?></span>
+						<?php endif; ?>
+					</span>
+				</div>
+				<div class="quick-stat-row">
+					<span class="quick-stat-label">Sensex</span>
+					<span class="quick-stat-val tnum">
+						<?php echo esc_html( $market['sensex'] ?? '—' ); ?>
+						<?php if ( ! empty( $market['sensex_chg'] ) && '—' !== $market['sensex_chg'] ) : ?>
+							<?php $is_down = strpos( $market['sensex_chg'], '-' ) === 0; ?>
+							<span style="color:var(<?php echo $is_down ? '--color-loss' : '--color-gain'; ?>); font-size:12px;"><?php echo esc_html( $market['sensex_chg'] ); ?></span>
+						<?php endif; ?>
+					</span>
+				</div>
+				<div class="quick-stat-row">
+					<span class="quick-stat-label">Pipeline Active</span>
+					<span class="quick-stat-val tnum"><?php echo esc_html( count( $upcoming_ipos ) + count( $open_ipos ) ); ?> Issues Tracked</span>
+				</div>
+				<div style="margin-top:14px; text-align:center;">
+					<a href="<?php echo esc_url( home_url( '/ipo-calendar/' ) ); ?>" class="see-all-link" style="font-size:13px; font-weight:700;">
+						View IPO calendar →
+					</a>
+				</div>
+				<div style="font-size:11px; color:var(--text-muted); margin-top:8px; text-align:center;">
+					Data as of <?php echo esc_html( $market['timestamp'] ?? '—' ); ?>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- OPEN IPOS SECTION -->
+	<section style="margin-top:20px;">
+		<div class="section-title-row">
+			<h2 class="section-title">🟢 Current Open Public Issues</h2>
+			<a href="<?php echo esc_url( home_url( '/open-ipos/' ) ); ?>" class="see-all-link">View All Open IPOs →</a>
+		</div>
+
+		<?php if ( ! empty( $open_ipos ) ) : ?>
+		<div class="ipo-card-grid">
+			<?php foreach ( array_slice( $open_ipos, 0, 3 ) as $ipo ) : ?>
+			<div class="ipo-card">
+				<div>
+					<div class="ipo-card-header">
+						<h3 class="ipo-name"><?php echo esc_html( $ipo['name'] ?? 'IPO Issue' ); ?></h3>
+						<span class="badge-board <?php echo esc_attr( strtolower( $ipo['board'] ?? 'mainboard' ) ); ?>">
+							<?php echo esc_html( $ipo['board'] ?? 'Mainboard' ); ?>
+						</span>
+					</div>
+					<div class="ipo-card-metrics">
+						<div>
+							<div class="metric-box-label">Price Band</div>
+							<div class="metric-box-val tnum"><?php echo esc_html( $ipo['price_band'] ?? 'TBA' ); ?></div>
+						</div>
+						<div>
+							<div class="metric-box-label">Lot Size</div>
+							<div class="metric-box-val tnum"><?php echo esc_html( $ipo['lot_size'] ?? 'TBA' ); ?> Shares</div>
+						</div>
+					</div>
+					<?php
+					$sub_text = ( ! empty( $ipo['subscription'] ) && '—' !== $ipo['subscription'] ) ? $ipo['subscription'] : '—';
+					$sub_pct = floatval( $ipo['subscription'] ?? 0 );
+					$fill_width = ( $sub_pct > 0 ) ? min( 100, max( 5, round( $sub_pct * 25 ) ) ) : 0;
+					$gmp_text = ( ! empty( $ipo['gmp'] ) && '—' !== $ipo['gmp'] ) ? $ipo['gmp'] : '—';
+					?>
+					<div class="sub-progress-wrap">
+						<div class="sub-progress-label">
+							<span>Subscription</span>
+							<span class="tnum" style="color:var(--brand-accent);"><?php echo esc_html( $sub_text ); ?></span>
+						</div>
+						<div class="sub-progress-bar">
+							<div class="sub-progress-fill" style="width: <?php echo esc_attr( $fill_width ); ?>%;"></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="gmp-badge-row">
+					<span style="color:var(--text-muted); font-size:12px;">Grey Market Premium</span>
+					<span class="gmp-val-highlight tnum"><?php echo esc_html( $gmp_text ); ?></span>
+				</div>
+			</div>
+			<?php endforeach; ?>
+		</div>
+		<?php else : ?>
+		<div class="empty-state-box">
+			<div class="empty-state-icon">📋</div>
+			<p>No Mainboard or SME public issues are actively open for bidding today.</p>
+			<p style="font-size:13px; margin-top:4px;"><a href="<?php echo esc_url( home_url( '/upcoming-ipos/' ) ); ?>" style="color:var(--brand-accent); text-decoration:underline;">Check upcoming issues opening next week →</a></p>
+		</div>
+		<?php endif; ?>
+	</section>
+
+	<!-- UPCOMING IPOS TABLE PREVIEW -->
+	<section style="margin-top:36px;">
+		<div class="section-title-row">
+			<h2 class="section-title">📅 Upcoming IPOs Pipeline (<?php echo gmdate( 'Y' ); ?>)</h2>
+			<a href="<?php echo esc_url( home_url( '/upcoming-ipos/' ) ); ?>" class="see-all-link">Full Table & Filters →</a>
+		</div>
+
+		<div class="ipob-table-wrapper">
+			<div class="table-scroll-hint"><span class="swipe-icon">👉</span> Scroll / swipe table horizontally to view all columns</div>
+			<table class="ipob-table">
+				<thead>
+					<tr>
+						<th>Company / Issue</th>
+						<th>Board</th>
+						<th>Issue Dates</th>
+						<th>Price Band</th>
+						<th>Issue Size</th>
+						<th>Expected GMP</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php if ( ! empty( $upcoming_ipos ) ) : ?>
+						<?php foreach ( $upcoming_ipos as $u ) : ?>
+						<tr>
+							<td><strong><?php echo esc_html( $u['name'] ?? '' ); ?></strong></td>
+							<td><span class="badge-board"><?php echo esc_html( $u['board'] ?? 'Mainboard' ); ?></span></td>
+							<td class="tnum"><?php echo esc_html( $u['dates'] ?? 'TBA' ); ?></td>
+							<td class="tnum"><?php echo esc_html( $u['price_band'] ?? 'TBA' ); ?></td>
+							<td class="tnum"><?php echo esc_html( $u['size'] ?? 'TBA' ); ?></td>
+							<td class="tnum" style="color:var(--color-gain); font-weight:700;"><?php echo esc_html( ( ! empty( $u['gmp'] ) && 'Estimating' !== $u['gmp'] ) ? $u['gmp'] : '—' ); ?></td>
+						</tr>
+						<?php endforeach; ?>
+					<?php else : ?>
+						<tr>
+							<td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">
+								Regulatory filings calendar updating. Check SEBI DRHP feed below.
+							</td>
+						</tr>
+					<?php endif; ?>
+				</tbody>
+	<!-- FULL IPO CORE TABS & ALLOTMENT SECTIONS (PORTED FROM V3.9.1) -->
+	<div class="full-width-modules" style="margin-top:32px;">
+		<?php
+		if ( function_exists( 'ipob_render_ipo_tabs_section' ) ) ipob_render_ipo_tabs_section();
+		if ( function_exists( 'ipob_render_allotment_status_section' ) ) ipob_render_allotment_status_section();
+		?>
+	</div>
+
+	<!-- RECENT ANALYSIS FEED -->
+	<section style="margin-top:36px;">
+		<div class="section-title-row">
+			<h2 class="section-title">📰 Latest Market & IPO Research</h2>
+			<a href="<?php echo esc_url( home_url( '/category/market-analysis/' ) ); ?>" class="see-all-link">View Archive →</a>
+		</div>
+
+		<div class="ipo-card-grid">
+			<?php foreach ( $feed_posts as $post_item ) : ?>
+			<article class="ipo-card">
+				<div>
+					<span class="badge-teal" style="margin-bottom:8px;">Market Analysis</span>
+					<h3 class="ipo-name" style="margin:8px 0; font-size:16px;">
+						<a href="<?php echo esc_url( get_permalink( $post_item->ID ) ); ?>">
+							<?php echo esc_html( get_the_title( $post_item->ID ) ); ?>
+						</a>
+					</h3>
+					<p style="font-size:14px; color:var(--text-muted); line-height:1.5;">
+						<?php echo esc_html( wp_trim_words( get_the_excerpt( $post_item->ID ), 16 ) ); ?>
+					</p>
+				</div>
+				<div style="margin-top:14px; pt:10px; border-top:1px solid var(--border-light); font-size:12px; color:var(--text-muted); display:flex; justify-content:space-between;">
+					<span><?php echo esc_html( get_the_date( 'j M Y', $post_item->ID ) ); ?></span>
+					<span>By Team IPO Bulletin</span>
+				</div>
+			</article>
+			<?php endforeach; ?>
+		</div>
+	</section>
+</main>
+
+<?php get_footer(); ?>

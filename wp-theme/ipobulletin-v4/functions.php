@@ -1,0 +1,457 @@
+<?php
+/**
+ * IPO Bulletin v4 (Theme 4.0 Style 2: Modern Fintech)
+ */
+
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+/** ---------- Load feature modules ---------- */
+require_once get_template_directory() . '/inc/class-ipo-data.php';
+require_once get_template_directory() . '/inc/admin-settings.php';
+require_once get_template_directory() . '/inc/market-pulse.php';
+require_once get_template_directory() . '/inc/ipo-watch.php';
+require_once get_template_directory() . '/inc/live-prices.php';
+require_once get_template_directory() . '/inc/spotlight.php';
+require_once get_template_directory() . '/inc/market-status.php';
+require_once get_template_directory() . '/inc/live-indices.php';
+require_once get_template_directory() . '/inc/market-movers.php';
+require_once get_template_directory() . '/inc/ipo-performance.php';
+require_once get_template_directory() . '/inc/ipo-core.php';
+require_once get_template_directory() . '/inc/crypto.php';
+require_once get_template_directory() . '/inc/ticker-news.php';
+require_once get_template_directory() . '/inc/stock-action.php';
+require_once get_template_directory() . '/inc/cron-refresh.php';
+// Standalone analytics disabled: Google Site Kit manages primary GA4 (GT-T5JNTPMZ) to prevent double counting.
+
+/** ---------- Theme setup ---------- */
+function ipob_v4_setup() {
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'responsive-embeds' );
+
+	register_nav_menus( array(
+		'primary' => __( 'Primary Menu', 'ipobulletin' ),
+		'footer'  => __( 'Footer Menu', 'ipobulletin' ),
+	) );
+}
+add_action( 'after_setup_theme', 'ipob_v4_setup' );
+
+/** ---------- Enqueue Assets ---------- */
+function ipob_v4_assets() {
+	// Google Fonts with display=swap (Core Web Vitals requirement)
+	wp_enqueue_style(
+		'ipob-v4-fonts',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap',
+		array(),
+		null
+	);
+
+	$style_path = get_stylesheet_directory() . '/style.css';
+	$style_ver  = file_exists( $style_path ) ? filemtime( $style_path ) : '4.0.0';
+	wp_enqueue_style( 'ipob-v4-style', get_stylesheet_uri(), array(), $style_ver );
+
+	$script_path = get_template_directory() . '/assets/js/main.js';
+	$script_ver  = file_exists( $script_path ) ? filemtime( $script_path ) : '4.0.0';
+	wp_enqueue_script( 'ipob-v4-main', get_template_directory_uri() . '/assets/js/main.js', array(), $script_ver, true );
+
+	// Localize AJAX parameters for feedback widget
+	wp_localize_script( 'ipob-v4-main', 'ipobSettings', array(
+		'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+		'nonce'   => wp_create_nonce( 'ipob_feedback_nonce' ),
+	) );
+}
+add_action( 'wp_enqueue_scripts', 'ipob_v4_assets' );
+
+/** ---------- Chart.js Lazy Loader (Only on demand) ---------- */
+function ipob_v4_enqueue_chart_js() {
+	if ( is_front_page() || is_singular( 'post' ) || is_page( array( 'listing-performance', 'market-data' ) ) ) {
+		// Enqueue chart.js dynamically via script tag with defer
+		wp_enqueue_script(
+			'chartjs-lazy',
+			'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js',
+			array(),
+			'4.4.1',
+			array( 'strategy' => 'defer', 'in_footer' => true )
+		);
+	}
+}
+add_action( 'wp_enqueue_scripts', 'ipob_v4_enqueue_chart_js' );
+
+/** ---------- SEO Clean Head Tags: Defer to AIOSEO ---------- */
+// Theme does not output its own meta description or canonical if AIOSEO or Rank Math is active.
+add_filter( 'document_title_separator', function () { return '|'; } );
+
+/** ---------- AJAX Handlers for Option B Feedback ---------- */
+add_action( 'wp_ajax_ipob_article_feedback', 'ipob_handle_article_feedback' );
+add_action( 'wp_ajax_nopriv_ipob_article_feedback', 'ipob_handle_article_feedback' );
+
+function ipob_handle_article_feedback() {
+	check_ajax_referer( 'ipob_feedback_nonce', 'nonce' );
+	$post_id = intval( $_POST['post_id'] ?? 0 );
+	$vote    = sanitize_text_field( $_POST['vote'] ?? '' );
+
+	if ( $post_id <= 0 || ! in_array( $vote, array( 'yes', 'no' ), true ) || 'publish' !== get_post_status( $post_id ) ) {
+		wp_send_json_error( array( 'message' => 'Invalid feedback submission.' ) );
+	}
+
+	$ip       = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) );
+	$ip_hash  = substr( md5( $ip ), 0, 16 );
+	$vote_key = 'ipob_vote_' . $post_id . '_' . $ip_hash;
+
+	if ( get_transient( $vote_key ) ) {
+		wp_send_json_error( array( 'message' => 'You have already voted on this article today.' ) );
+	}
+
+	$meta_key = ( 'yes' === $vote ) ? '_ipob_helpful_yes' : '_ipob_helpful_no';
+	$current  = intval( get_post_meta( $post_id, $meta_key, true ) );
+	update_post_meta( $post_id, $meta_key, $current + 1 );
+	set_transient( $vote_key, 1, DAY_IN_SECONDS );
+
+	wp_send_json_success( array( 'message' => 'Thank you for your feedback!' ) );
+}
+
+add_action( 'wp_ajax_ipob_ask_question', 'ipob_handle_ask_question' );
+add_action( 'wp_ajax_nopriv_ipob_ask_question', 'ipob_handle_ask_question' );
+
+function ipob_handle_ask_question() {
+	check_ajax_referer( 'ipob_feedback_nonce', 'nonce' );
+	$post_id  = intval( $_POST['post_id'] ?? 0 );
+	$email    = sanitize_email( $_POST['email'] ?? '' );
+	$question = sanitize_textarea_field( $_POST['question'] ?? '' );
+
+	if ( $post_id <= 0 || empty( $question ) || 'publish' !== get_post_status( $post_id ) ) {
+		wp_send_json_error( array( 'message' => 'Please provide a valid question for a published article.' ) );
+	}
+
+	// Rate limit: 3 per IP-hash per hour (REMOTE_ADDR only, no XFF)
+	$ip       = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) );
+	$ip_hash  = md5( $ip );
+	$rate_key = 'ipob_q_limit_' . substr( $ip_hash, 0, 20 );
+
+	$count = (int) get_transient( $rate_key );
+	if ( $count >= 3 ) {
+		wp_send_json_error( array( 'message' => 'Too many submissions. Please try again later.' ) );
+	}
+
+	// Cap at 1,000 characters
+	if ( mb_strlen( $question ) > 1000 ) {
+		$question = mb_substr( $question, 0, 1000 );
+	}
+
+	// Save as WP comment with comment_approved = 0 and comment_type = 'ipob_question'
+	$current_user_id = get_current_user_id();
+	$comment_data    = array(
+		'comment_post_ID'      => $post_id,
+		'comment_content'      => $question,
+		'comment_type'         => 'ipob_question',
+		'comment_author'       => ! empty( $email ) ? substr( $email, 0, strpos( $email, '@' ) ) : 'Reader',
+		'comment_author_email' => $email,
+		'comment_author_IP'    => $ip,
+		'comment_approved'     => 0,
+		'comment_agent'        => sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ?? '' ) ),
+		'comment_date'         => current_time( 'mysql' ),
+		'comment_date_gmt'     => current_time( 'mysql', 1 ),
+		'user_id'              => $current_user_id,
+	);
+
+	$comment_id = wp_insert_comment( $comment_data );
+	if ( ! $comment_id ) {
+		wp_send_json_error( array( 'message' => 'Failed to save question. Please try again.' ) );
+	}
+
+	set_transient( $rate_key, $count + 1, HOUR_IN_SECONDS );
+
+	wp_send_json_success( array( 'message' => 'Thanks — we read every question; answers may appear in a future update.' ) );
+}
+
+// Ensure ipob_question comment types never appear in standard public comment lists
+add_filter( 'comments_template_query_args', 'ipob_filter_comments_exclude_questions' );
+function ipob_filter_comments_exclude_questions( $args ) {
+	$not_in = isset( $args['type__not_in'] ) ? (array) $args['type__not_in'] : array();
+	$args['type__not_in'] = array_unique( array_merge( $not_in, array( 'ipob_question' ) ) );
+	return $args;
+}
+
+// Hook user deletion to purge any ipob_question comments for that user
+add_action( 'deleted_user', 'ipob_purge_user_questions_on_delete' );
+function ipob_purge_user_questions_on_delete( $user_id ) {
+	$user = get_userdata( $user_id );
+	$questions = get_comments( array(
+		'type'    => 'ipob_question',
+		'status'  => 'all',
+		'user_id' => $user_id,
+	) );
+	foreach ( $questions as $q ) {
+		wp_delete_comment( $q->comment_ID, true );
+	}
+	if ( $user && ! empty( $user->user_email ) ) {
+		$questions_email = get_comments( array(
+			'type'         => 'ipob_question',
+			'status'       => 'all',
+			'author_email' => $user->user_email,
+		) );
+		foreach ( $questions_email as $q ) {
+			wp_delete_comment( $q->comment_ID, true );
+		}
+	}
+}
+
+/** ---------- Helper: Live Market Data with Timestamp ---------- */
+function ipob_get_live_market_status() {
+	$indices = function_exists( 'ipob_get_ticker_indices' ) ? ipob_get_ticker_indices() : array();
+
+	$timestamp = '';
+	if ( ! empty( $indices['NIFTY 50']['time'] ) ) {
+		$timestamp = wp_date( 'j M Y, H:i', (int) $indices['NIFTY 50']['time'], new DateTimeZone( 'Asia/Kolkata' ) ) . ' IST';
+	} elseif ( ! empty( $indices['SENSEX']['time'] ) ) {
+		$timestamp = wp_date( 'j M Y, H:i', (int) $indices['SENSEX']['time'], new DateTimeZone( 'Asia/Kolkata' ) ) . ' IST';
+	} elseif ( class_exists( 'IPOB_Data' ) ) {
+		$bundle = IPOB_Data::get_site_bundle();
+		if ( ! empty( $bundle['generated_at'] ) ) {
+			$ts = strtotime( $bundle['generated_at'] );
+			if ( $ts ) {
+				$timestamp = wp_date( 'j M Y, H:i', $ts, new DateTimeZone( 'Asia/Kolkata' ) ) . ' IST';
+			}
+		}
+	}
+	if ( empty( $timestamp ) ) {
+		$timestamp = '—';
+	}
+
+	$is_open = function_exists( 'ipob_is_market_open' ) ? ipob_is_market_open( 'nse' ) : false;
+	$status  = $is_open ? 'Open' : 'Closed';
+
+	$nifty50_val = ! empty( $indices['NIFTY 50']['value'] ) ? number_format( (float) $indices['NIFTY 50']['value'], 2 ) : '—';
+	$nifty50_pct = isset( $indices['NIFTY 50']['change_pct'] ) ? sprintf( '%+.2f%%', $indices['NIFTY 50']['change_pct'] ) : '—';
+
+	$sensex_val = ! empty( $indices['SENSEX']['value'] ) ? number_format( (float) $indices['SENSEX']['value'], 2 ) : '—';
+	$sensex_pct = isset( $indices['SENSEX']['change_pct'] ) ? sprintf( '%+.2f%%', $indices['SENSEX']['change_pct'] ) : '—';
+
+	$usdinr_val = ! empty( $indices['USDINR']['value'] ) ? number_format( (float) $indices['USDINR']['value'], 2 ) : '—';
+
+	return array(
+		'status'     => $status,
+		'usdinr'     => $usdinr_val,
+		'nifty50'    => $nifty50_val,
+		'nifty_chg'  => $nifty50_pct,
+		'sensex'     => $sensex_val,
+		'sensex_chg' => $sensex_pct,
+		'timestamp'  => $timestamp,
+	);
+}
+
+/** ---------- Custom Comment Callback for Theme 4.0 ---------- */
+function ipob_v4_comment_callback( $comment, $args, $depth ) {
+	$tag = ( 'div' === $args['style'] ) ? 'div' : 'li';
+	?>
+	<<?php echo $tag; ?> id="comment-<?php comment_ID(); ?>" <?php comment_class( empty( $args['has_children'] ) ? '' : 'parent' ); ?>>
+		<article id="div-comment-<?php comment_ID(); ?>" class="comment-card" style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px; padding:16px; margin-bottom:12px;">
+			<div class="comment-meta-row" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+				<div style="display:flex; align-items:center; gap:8px;">
+					<div class="author-avatar" style="width:28px; height:28px; padding:0; overflow:hidden; background:transparent;">
+						<img src="<?php echo esc_url( function_exists( 'ipob_get_reader_avatar_url' ) ? ipob_get_reader_avatar_url( $comment->user_id ) : '' ); ?>" alt="<?php echo esc_attr( get_comment_author( $comment ) ); ?>" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+					</div>
+					<strong style="font-size:13px; color:var(--text-main);"><?php echo esc_html( get_comment_author( $comment ) ); ?></strong>
+					<span class="badge-teal" style="font-size:10px; padding:1px 5px;">Signed-in reader</span>
+					<span style="font-size:12px; color:var(--text-muted);">• <?php printf( esc_html__( '%s ago', 'ipobulletin' ), human_time_diff( get_comment_time( 'U' ), current_time( 'timestamp' ) ) ); ?></span>
+				</div>
+				<div>
+					<button type="button" class="ipob-report-btn js-ipob-report-comment" data-comment-id="<?php comment_ID(); ?>" title="Report this comment for spam or guidelines violation">Report</button>
+				</div>
+			</div>
+
+			<?php if ( '0' == $comment->comment_approved ) : ?>
+				<div class="ipob-notice ipob-notice-success" style="font-size:12px; margin-bottom:8px; padding:6px 10px;">
+					<em>Your comment is awaiting editorial moderation before appearing publicly.</em>
+				</div>
+			<?php endif; ?>
+
+			<div class="comment-body" style="font-size:14px; line-height:1.6; color:var(--text-main);">
+				<?php comment_text(); ?>
+			</div>
+
+			<?php if ( $depth < 2 ) : ?>
+				<div class="comment-reply" style="margin-top:8px;">
+					<?php
+					comment_reply_link( array_merge( $args, array(
+						'depth'     => $depth,
+						'max_depth' => 2,
+						'reply_text' => 'Reply ↩',
+					) ) );
+					?>
+				</div>
+			<?php endif; ?>
+		</article>
+	<?php
+}
+
+/** ---------- Serve /llms.txt and /llms-full.txt ---------- */
+add_action( 'parse_request', 'ipob_serve_llms_txt' );
+function ipob_serve_llms_txt( $wp ) {
+	$req_uri = $_SERVER['REQUEST_URI'] ?? '';
+	$path    = trim( parse_url( $req_uri, PHP_URL_PATH ) ?: '', '/' );
+
+	if ( 'llms.txt' === $path || 'llms-full.txt' === $path ) {
+		$filename  = ( 'llms-full.txt' === $path ) ? 'llms-full.txt' : 'llms.txt';
+		$file_path = get_template_directory() . '/assets/' . $filename;
+		if ( file_exists( $file_path ) ) {
+			status_header( 200 );
+			header( 'Content-Type: text/plain; charset=utf-8' );
+			header( 'X-Robots-Tag: index, follow' );
+			readfile( $file_path );
+			exit;
+		}
+	}
+}
+
+add_action( 'init', 'ipob_register_llms_rewrites' );
+function ipob_register_llms_rewrites() {
+	add_rewrite_rule( '^llms\.txt$', 'index.php?ipob_llms=1', 'top' );
+	add_rewrite_rule( '^llms-full\.txt$', 'index.php?ipob_llms=2', 'top' );
+}
+
+add_filter( 'query_vars', function( $vars ) {
+	$vars[] = 'ipob_llms';
+	return $vars;
+} );
+
+add_action( 'after_switch_theme', function() {
+	ipob_register_llms_rewrites();
+	flush_rewrite_rules();
+} );
+
+/** ---------- Search Configuration & Pagination (10 per page) ---------- */
+add_action( 'pre_get_posts', 'ipob_search_query_limit' );
+function ipob_search_query_limit( $query ) {
+	if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
+		$query->set( 'posts_per_page', 10 );
+	}
+}
+
+/** ---------- Search Robots: Noindex, Follow on Search Pages ---------- */
+add_filter( 'wp_robots', 'ipob_search_robots_noindex' );
+function ipob_search_robots_noindex( $robots ) {
+	if ( is_search() ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+	}
+	return $robots;
+}
+
+add_action( 'wp_head', 'ipob_search_meta_robots_tag', 1 );
+function ipob_search_meta_robots_tag() {
+	if ( is_search() ) {
+		echo '<meta name="robots" content="noindex, follow" />' . "\n";
+	}
+}
+
+/** ---------- 301 Redirects: Fix Legacy 404s and Consolidate Categories ---------- */
+add_action( 'template_redirect', 'ipob_seo_redirects', 1 );
+function ipob_seo_redirects() {
+	if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		return;
+	}
+
+	$uri = isset( $_SERVER['REQUEST_URI'] ) ? untrailingslashit( strtok( $_SERVER['REQUEST_URI'], '?' ) ) : '';
+	if ( empty( $uri ) ) {
+		return;
+	}
+
+	$redirects = array(
+		'/subscription'        => '/category/subscription-update/',
+		'/listings'            => '/listed-ipos/',
+		'/results'             => '/category/financial-results/',
+		'/financial-results'   => '/category/financial-results/',
+		'/about-us-2'          => '/about-us/',
+		'/category/gmp-update' => '/category/gmp-updates/',
+	);
+
+	if ( isset( $redirects[ $uri ] ) ) {
+		wp_safe_redirect( home_url( $redirects[ $uri ] ), 301 );
+		exit;
+	}
+}
+
+/** ---------- Guaranteed Template Include Filter for Dedicated Pages & Aliases ---------- */
+add_filter( 'template_include', 'ipob_v4_template_include' );
+function ipob_v4_template_include( $template ) {
+	if ( is_admin() ) {
+		return $template;
+	}
+
+	if ( is_page( 'upcoming-ipos' ) || is_page( 'ipo-calendar' ) ) {
+		$tpl = locate_template( array( 'page-upcoming-ipos.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
+	if ( is_page( 'open-ipos' ) ) {
+		$tpl = locate_template( array( 'page-open-ipos.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
+	if ( is_page( 'listed-ipos' ) ) {
+		$tpl = locate_template( array( 'page-listed-ipos.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
+	if ( is_page( 'gmp-updates' ) || is_page( 'gmp-tracker' ) ) {
+		$tpl = locate_template( array( 'page-gmp-updates.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
+	if ( is_page( 'check-allotment' ) ) {
+		$tpl = locate_template( array( 'page-check-allotment.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
+	if ( is_page( 'listing-performance' ) ) {
+		$tpl = locate_template( array( 'page-listing-performance.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
+	if ( is_page( 'market-data' ) ) {
+		$tpl = locate_template( array( 'page-market-data.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
+	if ( is_page( 'indian-indices' ) ) {
+		$tpl = locate_template( array( 'page-indian-indices.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
+	if ( is_page( 'global-indices' ) ) {
+		$tpl = locate_template( array( 'page-global-indices.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
+	if ( is_page( 'cryptocurrencies' ) ) {
+		$tpl = locate_template( array( 'page-cryptocurrencies.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
+
+	return $template;
+}
+
+/** ---------- Auto-create detail pages on theme switch ---------- */
+add_action( 'after_switch_theme', 'ipob_create_ipo_detail_pages' );
+function ipob_create_ipo_detail_pages() {
+	$pages = array(
+		'upcoming-ipos'       => 'Upcoming IPOs',
+		'open-ipos'           => 'Open IPOs',
+		'gmp-updates'         => 'IPO GMP Updates',
+		'listed-ipos'         => 'Recently Listed IPOs',
+		'listing-performance' => 'IPO Listing Performance & Post-Listing Returns',
+		'global-indices'      => 'Global Indices',
+		'cryptocurrencies'    => 'Cryptocurrencies',
+		'market-data'         => 'Market Data',
+		'check-allotment'     => 'Check Allotment Status',
+		'indian-indices'      => 'Indian Indices',
+	);
+	foreach ( $pages as $slug => $title ) {
+		if ( ! get_page_by_path( $slug ) ) {
+			wp_insert_post( array(
+				'post_type'    => 'page',
+				'post_title'   => $title,
+				'post_name'    => $slug,
+				'post_content' => '',
+				'post_status'  => 'publish',
+			) );
+		}
+	}
+}
+
+
+
