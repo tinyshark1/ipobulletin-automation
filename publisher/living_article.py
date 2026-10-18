@@ -403,9 +403,8 @@ def update_living_post(
         payload: Dict[str, Any] = {"content": updated_content}
         if updated_title:
             payload["title"] = updated_title
-        if facts_changed:
-            now_iso = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
-            payload["date_gmt"] = now_iso
+        # Item 27 / ORDERS_2330: Never overwrite 'date' or 'date_gmt'.
+        # WordPress automatically updates 'post_modified' and 'post_modified_gmt'.
 
         data = json.dumps(payload).encode("utf-8")
         url = f"{base}/wp-json/wp/v2/posts/{post_id}"
