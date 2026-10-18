@@ -66,9 +66,12 @@ def _passes_entity_filters(entity: str) -> bool:
         "watch", "ipo watch", "date", "price", "gmp", "review", "analysis", "details", "platform",
         "multibagger", "penny stock", "small caps", "large caps", "mid caps",
         "stocks", "shares", "india", "investors", "allotment status",
-        "stock market holiday", "market holiday", "holiday", "trading holiday"
+        "stock market holiday", "market holiday", "holiday", "trading holiday",
+        "shareholder quota", "employee quota", "quota", "quotas", "asba", "asba process",
+        "upi mandate", "lot size", "cut-off price", "book building", "anchor investor",
+        "anchor investors", "offer for sale", "fresh issue", "drhp vs rhp", "lock-in rules"
     }
-    if entity.lower() in disallowed or "holiday" in entity.lower():
+    if entity.lower() in disallowed or "holiday" in entity.lower() or "quota" in entity.lower():
         return False
     # 4. Length constraints: between 2 and 45 chars, max 6 words
     if len(entity) < 2 or len(entity) > 45 or len(entity.split()) > 6:

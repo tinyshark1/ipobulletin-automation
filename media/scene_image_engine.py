@@ -338,6 +338,8 @@ GUARDRAILS = (
 def classify_story(title: str, category: str = "") -> str:
     t = f" {title.lower()} {category.lower()} "
     rules = [
+        ("guide", ["guide", "explainer", "how to", "basics", "understanding", "quota", "shareholder quota",
+                    "asba", "upi mandate", "lot size", "cut-off price", "book building", "lock-in", "categories"]),
         ("allotment", ["allotment", "basis of allotment", "allotted"]),
         ("merger", ["merger", "merges", "amalgamation", "acquisition", "acquires", "takeover", "swap ratio",
                     "demerger", "share swap"]),
@@ -1072,6 +1074,8 @@ MARKET_TOPICS = [("nifty", "NIFTY"), ("sensex", "SENSEX"), ("bank nifty", "BANK 
 
 def story_tag(company: str, title: str, story: str, sentiment: str) -> str:
     """Composited label text: 'BLUE ORIGIN · IPO', 'TCS · Q2 RESULTS', 'NIFTY · MARKET OUTLOOK'."""
+    if story == "guide":
+        return "INVESTOR EDUCATION · GUIDE"
     if story == "results":
         q = re.search(r"\b(q[1-4])\b", title, re.I)
         tag = f"{q.group(1).upper()} RESULTS" if q else "RESULTS"
