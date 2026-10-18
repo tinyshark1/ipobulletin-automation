@@ -828,7 +828,7 @@ def _run():
             if os.getenv("HUB_TERMS", "on").lower() not in ("off", "0", "false", "no"):
                 try:
                     from publisher.hub_terms import tag_published_post
-                    tag_published_post(wp_id, title, content_html, company=entity_name or None)
+                    tag_published_post(wp_id, title, content_html, company=entity_name or None, category=category)
                 except Exception as e_hub:
                     print(f"[HUBS] hub tagging skipped: {type(e_hub).__name__}")
             newly_published.append({"id": wp_id, "title": title, "link": wp_link})

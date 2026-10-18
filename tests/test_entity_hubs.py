@@ -238,3 +238,47 @@ def test_backfill_db_source_and_cli_defaults(tmp_path, monkeypatch):
     con.commit()
     assert BF.posts_from_db(db) == [{"id": 3726, "title": "Shiva Cement IPO opens", "date": "2026-09-30 10:00:00"}]
     assert BF.main(["--source", "db", "--execute"]) == 2                 # execute only against WordPress
+
+
+# ------------------------------------------------------------------ Item 21: Guide & Quota Hub Suppression
+def test_guide_and_quota_headlines_never_create_ipo_hubs(emap):
+    # Educational guides, rules, and quotas must never create an ipob_ipo hub term
+    r1 = ET.resolve_terms("Employee Reservation Quota in IPOs: Rules, Eligibility & Benefits",
+                          company="Employee Reservation Quota", emap=emap)
+    assert r1["ipo"] is None
+
+    r2 = ET.resolve_terms("IPO Allotment Process Explained: Step-by-Step Guide",
+                          company="IPO Allotment Process", emap=emap)
+    assert r2["ipo"] is None
+
+    # Category guard explicitly suppresses ipob_ipo hub generation
+    r3 = ET.resolve_terms("Hero Motors IPO Guide: Everything You Need to Know",
+                          company="Hero Motors", emap=emap, category="ipo-guides")
+    assert r3["ipo"] is None
+
+
+def test_guide_titles_never_extract_companies_and_get_clean_story_tag():
+    from research.verifier import extract_entity_name
+    from media.product_hint import is_company
+    from media.scene_image_engine import classify_story, story_tag
+
+    # 1. Guide titles must not extract fake company names
+    assert extract_entity_name("Shareholder Quota in IPOs: How Parent-Company Investors Get a Separate Pool") == ""
+    assert extract_entity_name("Offer for Sale vs Fresh Issue: Where Your IPO Money Actually Goes") == ""
+    assert extract_entity_name("Employee Quota in IPOs: Discounts, Limits and Eligibility") == ""
+
+    # 2. Guide topics must not be considered companies
+    assert is_company("Shareholder Quota") is False
+    assert is_company("Offer for Sale") is False
+    assert is_company("Anchor Investors") is False
+
+    # 3. Guide stories classify as 'guide' and produce neutral topic branding, never company names
+    story = classify_story("Shareholder Quota in IPOs: How Parent-Company Investors Get a Separate Pool", "IPO Guides")
+    assert story == "guide"
+    tag = story_tag("", "Shareholder Quota in IPOs: How Parent-Company Investors Get a Separate Pool", "guide", "NEUTRAL")
+    assert tag == "INVESTOR EDUCATION · GUIDE"
+    # Even if an entity was passed, guide story type forces neutral educational topic branding
+    tag_with_company = story_tag("Zetwerk", "Shareholder Quota in IPOs", "guide", "NEUTRAL")
+    assert tag_with_company == "INVESTOR EDUCATION · GUIDE"
+
+

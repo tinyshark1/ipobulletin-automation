@@ -272,6 +272,10 @@ MARKET_ENTITIES = {
     "nifty 50", "sensex", "gift nifty", "bank nifty", "sebi", "rbi", "crude oil", "gold", "indian rupee",
     "fii & dii flows", "asian markets", "stock market today", "primary market debuts", "us markets",
     "indian indices", "indian markets", "top stocks",
+    "shareholder quota", "employee quota", "asba", "asba process", "upi mandate", "lot size",
+    "retail quota", "qib", "nii", "snii", "bnii", "anchor investors", "anchor investor",
+    "offer for sale", "fresh issue", "book building", "price band", "cut-off price",
+    "drhp", "rhp", "promoter lock-in", "pre-ipo", "listing day rules", "ipo guides", "guide",
 }
 
 

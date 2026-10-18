@@ -259,3 +259,52 @@ def test_living_article_safety_guard_allows_update_and_logs(tmp_path, monkeypatc
     assert entry["post_id"] == 999
     assert entry["what_changed"] == "Subscription added"
     assert entry["new_facts"] == "Day 1 subscribed 2.5x"
+
+
+def test_living_article_update_never_overwrites_publish_date(tmp_path, monkeypatch):
+    """Verifies living article updates never send date or date_gmt, preserving original publish date."""
+    import urllib.request
+    import json
+
+    captured_payloads = []
+
+    class MockResp:
+        def __init__(self, data):
+            self.data = data
+            self.status = 200
+        def read(self):
+            return self.data
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            pass
+
+    def mock_urlopen(req, timeout=15):
+        if req.data:
+            captured_payloads.append(json.loads(req.data.decode("utf-8")))
+        payload = b'{"id": 5702, "link": "https://ipobulletin.com/zetwerk-ipo/"}'
+        return MockResp(payload)
+
+    monkeypatch.setattr(urllib.request, "urlopen", mock_urlopen)
+    monkeypatch.setattr(LA, "DATA_DIR", tmp_path)
+
+    existing_text = "<p>" + " ".join([f"word{i}" for i in range(100)]) + "</p>"
+    growing_update = "<p>" + " ".join([f"word{i}" for i in range(110)]) + "</p>"
+
+    # Update with facts_changed=True
+    success = LA.update_living_post(
+        post_id=5702,
+        updated_content=growing_update,
+        existing_content=existing_text,
+        facts_changed=True,
+        what_changed="Day 2 subscription updated"
+    )
+    assert success is True
+    assert len(captured_payloads) >= 1
+    wp_payload = captured_payloads[0]
+
+    # Crucial assertion: original publish date must NEVER be overwritten
+    assert "date" not in wp_payload, "Living update must never overwrite publish date"
+    assert "date_gmt" not in wp_payload, "Living update must never overwrite date_gmt"
+    assert "content" in wp_payload
+

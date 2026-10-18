@@ -1350,12 +1350,13 @@ def get_or_generate_image(title: str, category: str, slug: str, ticker: str = ""
         try:
             from media.scene_image_engine import generate_scene_image
             company = ""
-            try:
-                from research.verifier import extract_entity_name
-                company = extract_entity_name(title) or ""
-            except Exception:
-                pass
-            scene = generate_scene_image(title, category, slug, sector_hint=search_hint, out_dir=ASSETS_DIR,
+            if category.lower() not in ("ipo guides", "guides", "ipo-guides"):
+                try:
+                    from research.verifier import extract_entity_name
+                    company = extract_entity_name(title) or ""
+                except Exception:
+                    pass
+            scene = generate_scene_image(title, category, slug, sector_hint=search_hint if not company == "" else "", out_dir=ASSETS_DIR,
                                          company_name=company, article_text=article_text)
             if scene and scene.get("path"):
                 print(f"[OK] Scene image ({scene.get('model')}): {scene['combo'].get('scene_id')} / {scene['combo'].get('setting')}")
