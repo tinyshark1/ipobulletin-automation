@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5947,
+      "title": "IPO Bulletin: Non-Financial Topic – Article Generation Skipped",
+      "link": "https://ipobulletin.com/market-analysis/ipo-bulletin-non-financial-topic-article/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-18 12:58:27 PM IST"
+    },
+    {
       "id": 5927,
       "title": "Employee IPO Quota: Eligibility, Discounts & Application Process Explained",
       "link": "https://ipobulletin.com/ipo-guides/employee-ipo-quota-eligibility-discounts/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-revenue-slowdown-reshapes/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-17 01:58:51 PM IST"
-    },
-    {
-      "id": 5386,
-      "title": "[LIVING UPDATE] Vaibhav Vyapaar IPO: ₹51-54 Price Band, 3.08x Subscribed & GMP Today",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1fWU8tWnlVczZKaU55a3lQMGpQYkFCSVAzRXlKZkVHZ1VEaGtCSmpyUXRvek5hQWRaOU51OExOdlFqcVpzSG9zeGxUdzJYQXJQT1E?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-17 12:58:43 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-18 12:01:29 PM IST",
+  "last_updated_at": "2026-10-18 12:58:27 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 12:01:29 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 12:58:27 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-18T18:28:27+05:30",
+      "outcome": "published",
+      "reason": "#5947",
+      "run_id": "39129392358",
+      "run_number": "1505",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 145,
+        "posts": [
+          5947
+        ]
+      }
+    },
     {
       "at": "2026-10-18T17:31:29+05:30",
       "outcome": "published",
@@ -1216,25 +1235,6 @@
         "candidates": 175,
         "posts": [
           5549
-        ]
-      }
-    },
-    {
-      "at": "2026-10-15T07:28:29+05:30",
-      "outcome": "published",
-      "reason": "#5544",
-      "run_id": "38668344902",
-      "run_number": "1438",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 173,
-        "posts": [
-          5544
         ]
       }
     }

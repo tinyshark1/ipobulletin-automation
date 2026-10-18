@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-04T16:23:45",
-   "slug": "india-vix-volatility-index-trends-market-stability-signals",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7d7df8dbda7c1593",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:neutral:3",
-   "setting": "in Ahmedabad",
-   "shot": "wide establishing shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-04T16:24:29",
    "slug": "acme-universal-ipo-market-debut-anticipation-investor-readiness",
    "model": "gemini-3.1-flash-image",
@@ -2792,24 +2774,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "EMPLOYEE \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-18T12:58:22",
+   "slug": "ipo-bulletin-non-financial-topic-article",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7838b6262527073e",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_media",
+   "setting": "in Jaipur",
+   "shot": "eye-level candid shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "journalists at computer workstations writing and editing financial articles, with charts and stock tickers on screens",
+   "hint_source": "profile",
+   "hint_sector": "financial_media",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "IPO BULLETIN \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.965
+  "2026-10": 12.032
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 207
+  "2026-10": 208
  },
- "provider_seq": 211,
+ "provider_seq": 212,
  "spend": {
-  "2026-10": 0.064
+  "2026-10": 0.065
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 82,
-   "profile": 52
+   "vision": 83,
+   "profile": 53
   }
  }
 }

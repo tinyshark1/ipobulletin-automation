@@ -168,6 +168,14 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/NTPC-Green-Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "CC BY-SA 4.0",
       "recorded": "2026-10-11"
+    },
+    "bulletin": {
+      "name": "IPO Bulletin",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Bulletin_of_Applied_Transgender_Studies.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Logo_of_the_Bulletin_of_Applied_Transgender_Studies.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY-SA 4.0",
+      "recorded": "2026-10-18"
     }
   }
 }
