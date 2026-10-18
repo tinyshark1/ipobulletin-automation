@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5549,
+      "title": "[LIVING UPDATE] Paras Healthcare IPO: Price Band ₹660–₹693, Issue Dates, Lot Size, GMP & RHP Details",
+      "link": "https://ipocentral.in/paras-healthcare-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-18 06:34:43 AM IST"
+    },
+    {
       "id": 5576,
       "title": "[LIVING UPDATE] Sahajanand Medical IPO: ₹475 Cr Issue, Price Band ₹327–₹344 & GMP Signals",
       "link": "https://ipowatch.in/sahajanand-medical-technologies-ipo-gmp-grey-market-premium/",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/shellz-india-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-17 08:59:40 AM IST"
-    },
-    {
-      "id": 5789,
-      "title": "Nicholas Sleep's Investment Principles: Patience, Conviction & Long-Term Alpha Generation",
-      "link": "https://ipobulletin.com/expert-opinions/nicholas-sleep-s-investment-principles/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-17 07:59:23 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-18 06:02:37 AM IST",
+  "last_updated_at": "2026-10-18 06:34:43 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 06:02:37 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 06:34:43 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-18T12:04:43+05:30",
+      "outcome": "published",
+      "reason": "#5549",
+      "run_id": "39104432753",
+      "run_number": "1498",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 119,
+        "posts": [
+          5549
+        ]
+      }
+    },
     {
       "at": "2026-10-18T11:32:37+05:30",
       "outcome": "published",
@@ -1170,15 +1189,6 @@
       "reason": "IST 03:58: outside the publishing window 07:00-24:00",
       "run_id": "38477996697",
       "run_number": "1387",
-      "event": "schedule",
-      "source": "schedule"
-    },
-    {
-      "at": "2026-10-14T03:30:03+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 03:30: outside the publishing window 07:00-24:00",
-      "run_id": "38474678551",
-      "run_number": "1386",
       "event": "schedule",
       "source": "schedule"
     }
