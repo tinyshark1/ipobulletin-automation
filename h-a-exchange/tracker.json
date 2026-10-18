@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5574,
+      "title": "[LIVING UPDATE] Tonbo Imaging IPO: GMP Signals 71-72% Listing Gain, Day 1 Subscription at 33%",
+      "link": "https://ipowatch.in/tonbo-imaging-ipo-gmp-grey-market-premium/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-18 08:57:46 AM IST"
+    },
+    {
       "id": 5900,
       "title": "Sanjay Doshi: Manufacturing, Healthcare, Financialisation to Drive India's Wealth",
       "link": "https://ipobulletin.com/expert-opinions/sanjay-doshi-manufacturing-healthcare-financialisation/",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBTZlFDamVWNmtsMlAwdnFWdzY4TWNjT2VjLVVXOXNNTTdSLWh5WDVkWHBaY0NoV01uZzdPMms0ZUtybnpNYXRjQkkwWEtyODJIUi1yTVl6aWdBRXhvYWx5TTFKdnJnQ3REaG1BaV84dy0wdzA3dnZFZVpB?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-10-17 10:59:13 AM IST"
-    },
-    {
-      "id": 5493,
-      "title": "[LIVING UPDATE] Shellz India IPO: Price Band ₹170–₹179, Issue Opens Oct 15, GMP Status",
-      "link": "https://ipocentral.in/shellz-india-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-17 09:59:55 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-18 08:01:12 AM IST",
+  "last_updated_at": "2026-10-18 08:57:46 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 08:01:12 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 08:57:46 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-18T14:27:46+05:30",
+      "outcome": "published",
+      "reason": "#5574",
+      "run_id": "39113386741",
+      "run_number": "1500",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 160,
+        "posts": [
+          5574
+        ]
+      }
+    },
     {
       "at": "2026-10-18T13:31:12+05:30",
       "outcome": "published",
@@ -1192,15 +1211,6 @@
           5534
         ]
       }
-    },
-    {
-      "at": "2026-10-14T04:28:32+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 04:28: outside the publishing window 07:00-24:00",
-      "run_id": "38481283068",
-      "run_number": "1388",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
