@@ -248,11 +248,18 @@ def score_and_edit_article(
     if not l_ok:
         notes.extend(l_issues)
 
+    # 6. Writer v2.3 Trading Calendar Guard (Bans trading claims on weekends/holidays)
+    cleaned_html, t_issues = sanitize_trading_day_mentions(cleaned_html, dt=datetime.now())
+    if t_issues:
+        notes.extend(t_issues)
+
     executed_skills = ["writing-engine-v2-editor-pass"]
     if not q_ok or title_fixed != title:
         executed_skills.append("indian-fy-quarter-validator")
     if not l_ok:
         executed_skills.append("listed-register-guard")
+    if t_issues:
+        executed_skills.append("trading-calendar-guard")
 
     return {
         "title": title_fixed,
@@ -495,6 +502,57 @@ def sanitize_verified_labels(text: str) -> str:
     # Replace inline "labeled it verified" or "rupee stability at ... verified"
     fixed = re.sub(r"\bverified\s+(rupee|rate|figure|number)\b", r"recorded \1", fixed, flags=re.I)
     return fixed
+
+
+def sanitize_trading_day_mentions(
+    content_html: str,
+    dt: Optional[datetime] = None
+) -> Tuple[str, List[str]]:
+    """
+    Writer v2.3 Trading Calendar Guard:
+    Bans and replaces 'during trading on <weekday>' when that day is not a trading day (weekends or holidays).
+    Replaces with 'As of <last trading date>' (e.g. 'As of Friday, October 16, 2026').
+    """
+    from content.trading_calendar import is_trading_day, get_last_trading_date
+    if dt is None:
+        dt = datetime.now()
+
+    cleaned = content_html
+    issues = []
+    last_td = get_last_trading_date(dt)
+    last_td_str = last_td.strftime("%A, %B %d, %Y")
+
+    # Match "during trading on <Weekday>" or "during <Weekday>'s trading session"
+    pattern = re.compile(
+        r"\b(?:[Dd]uring\s+trading\s+on|[Dd]uring\s+(?:the\s+)?trading\s+session\s+on|[Dd]uring\s+(?:the\s+)?(?:morning|afternoon|midday)?\s*session\s+on)\s+(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b",
+        re.I
+    )
+
+    def _replace_match(m):
+        weekday_found = m.group(1).title()
+        # Weekends are never trading days
+        if weekday_found in ("Saturday", "Sunday"):
+            issues.append(f"Banned weekend trading claim on {weekday_found} replaced with 'As of {last_td_str}'")
+            return f"As of {last_td_str}"
+        # If dt is not a trading day (holiday) and matches current weekday:
+        if not is_trading_day(dt) and weekday_found.lower() == dt.strftime("%A").lower():
+            issues.append(f"Banned non-trading day claim on {weekday_found} replaced with 'As of {last_td_str}'")
+            return f"As of {last_td_str}"
+        return m.group(0)
+
+    cleaned = pattern.sub(_replace_match, cleaned)
+
+    # Also catch "During <Weekday>'s trading" e.g. "During Sunday's trading"
+    possessive_pattern = re.compile(
+        r"\b[Dd]uring\s+(Saturday|Sunday)'s\s+trading(?:\s+session)?\b",
+        re.I
+    )
+    if possessive_pattern.search(cleaned):
+        cleaned = possessive_pattern.sub(f"As of {last_td_str}", cleaned)
+        issues.append(f"Banned possessive weekend trading claim replaced with 'As of {last_td_str}'")
+
+    return cleaned, issues
+
 
 
 

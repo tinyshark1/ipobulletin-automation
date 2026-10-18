@@ -262,3 +262,51 @@ def test_validate_date_and_relative_terms():
     assert "Earlier this year" not in fixed
 
 
+def test_trading_calendar_guard():
+    from datetime import datetime, date
+    from content.trading_calendar import is_trading_day, get_last_trading_date, get_dateline_trading_phrase
+    from content.writing_engine_v2 import sanitize_trading_day_mentions
+
+    # 1. Weekends: Saturday and Sunday
+    sunday = datetime(2026, 10, 18, 12, 0)
+    saturday = datetime(2026, 10, 17, 12, 0)
+    friday = datetime(2026, 10, 16, 12, 0)
+    assert not is_trading_day(sunday)
+    assert not is_trading_day(saturday)
+    assert is_trading_day(friday)
+
+    assert get_last_trading_date(sunday) == date(2026, 10, 16)
+    assert get_last_trading_date(saturday) == date(2026, 10, 16)
+
+    # 2. Dateline phrase on Sunday -> "As of Friday, October 16, 2026"
+    assert get_dateline_trading_phrase(sunday) == "As of Friday, October 16, 2026"
+    assert get_dateline_trading_phrase(friday) == "During trading on Friday"
+
+    # 3. Exchange Holiday: Dussehra (Tuesday, 20 Oct 2026)
+    dussehra = datetime(2026, 10, 20, 10, 0)
+    assert not is_trading_day(dussehra)
+    assert get_last_trading_date(dussehra) == date(2026, 10, 19) # Monday 19 Oct
+
+    # 4. Sanitizer rewriting "During trading on Sunday"
+    raw_html = "<p><strong>MUMBAI</strong> — During trading on Sunday, market participants monitored fresh filings.</p>"
+    cleaned, issues = sanitize_trading_day_mentions(raw_html, dt=sunday)
+    assert "During trading on Sunday" not in cleaned
+    assert "As of Friday, October 16, 2026" in cleaned
+    assert len(issues) > 0
+
+    # 5. Sanitizer rewriting "During trading on Tuesday" on Dussehra holiday
+    raw_holiday = "<p><strong>MUMBAI</strong> — During trading on Tuesday, primary market sentiment remained stable.</p>"
+    cleaned_h, issues_h = sanitize_trading_day_mentions(raw_holiday, dt=dussehra)
+    assert "During trading on Tuesday" not in cleaned_h
+    assert "As of Monday, October 19, 2026" in cleaned_h
+    assert len(issues_h) > 0
+
+    # 6. Regular trading day: "During trading on Wednesday" remains untouched
+    wednesday = datetime(2026, 10, 21, 10, 0)
+    raw_wed = "<p><strong>MUMBAI</strong> — During trading on Wednesday, Nifty moved higher.</p>"
+    cleaned_w, issues_w = sanitize_trading_day_mentions(raw_wed, dt=wednesday)
+    assert "During trading on Wednesday" in cleaned_w
+    assert len(issues_w) == 0
+
+
+
