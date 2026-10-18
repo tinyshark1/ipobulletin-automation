@@ -223,14 +223,6 @@
   "name": "Fascinate Textiles Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FASCINATE&series=SME&type=Past"
  },
- "fusioncx": {
-  "dates": [
-   "2026-10-14",
-   "2026-10-16"
-  ],
-  "name": "Fusion CX Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FUSIONCX&series=EQ&type=Active"
- },
  "gajaalternativeassetmanagement": {
   "dates": [
    "2026-08-19",
@@ -622,14 +614,6 @@
   ],
   "name": "Qualiance International Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=QUALIANCE&series=SME&type=Past"
- },
- "ravitaengineeringservices": {
-  "dates": [
-   "2026-10-14",
-   "2026-10-16"
-  ],
-  "name": "Ravita Engineering Services Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RAVITA&series=SME&type=Active"
  },
  "raysofbeliefforprofitsocialenterprisefpse": {
   "dates": [
