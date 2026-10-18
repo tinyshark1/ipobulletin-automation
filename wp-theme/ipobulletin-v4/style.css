@@ -1317,3 +1317,84 @@ a[href*="/category/uncategorized/"] {
   color: var(--text-muted);
 }
 
+/* ==========================================================================
+   Registrar Directory Table & Mobile Layout (rc10)
+   ========================================================================== */
+.registrar-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.registrar-table td {
+  padding: 14px 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-color);
+}
+.registrar-table tr:last-child td {
+  border-bottom: none;
+}
+.btn-registrar-check {
+  display: inline-block;
+  padding: 8px 16px;
+  background: var(--brand-accent);
+  color: #FFFFFF !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+.btn-registrar-check:hover {
+  opacity: 0.9;
+}
+
+/* Mobile 360px and 390px responsive design */
+@media (max-width: 640px) {
+  .registrar-table thead {
+    display: none;
+  }
+  .registrar-table,
+  .registrar-table tbody,
+  .registrar-table tr,
+  .registrar-table td {
+    display: block;
+    width: 100%;
+  }
+  .registrar-table tr.registrar-card {
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+  }
+  .registrar-table td {
+    padding: 3px 0 !important;
+    border: none !important;
+  }
+  .registrar-table td.reg-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+  .registrar-table td.reg-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .registrar-table td.reg-action {
+    text-align: left !important;
+    margin-top: 6px;
+  }
+  .registrar-table .btn-registrar-check {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    box-sizing: border-box;
+  }
+}
+

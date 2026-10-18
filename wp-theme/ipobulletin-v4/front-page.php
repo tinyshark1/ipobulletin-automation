@@ -147,7 +147,7 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 				</div>
 
 				<div class="gmp-badge-row">
-					<span style="color:var(--text-muted); font-size:12px;">Grey Market Premium</span>
+					<span style="color:var(--text-muted); font-size:12px;">Grey Market Premium <span style="font-size:10px; font-weight:600; color:#d97706; background:rgba(245,158,11,0.12); padding:1px 4px; border-radius:3px;">Unofficial</span></span>
 					<span class="gmp-val-highlight tnum"><?php echo esc_html( $gmp_text ); ?></span>
 				</div>
 			</div>
@@ -179,7 +179,7 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 						<th>Issue Dates</th>
 						<th>Price Band</th>
 						<th>Issue Size</th>
-						<th>Expected GMP</th>
+						<th>Expected GMP <span style="font-size:10px; font-weight:600; color:#d97706; background:rgba(245,158,11,0.12); padding:1px 4px; border-radius:3px;">Unofficial</span></th>
 					</tr>
 				</thead>
 				<tbody>

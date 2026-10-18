@@ -381,20 +381,32 @@ function ipob_v4_template_include( $template ) {
 		return $template;
 	}
 
-	if ( is_page( 'upcoming-ipos' ) || is_page( 'ipo-calendar' ) ) {
+	if ( is_page( 'upcoming-ipos' ) ) {
 		$tpl = locate_template( array( 'page-upcoming-ipos.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
+	if ( is_page( 'ipo-calendar' ) ) {
+		$tpl = locate_template( array( 'page-ipo-calendar.php', 'page-upcoming-ipos.php' ) );
 		if ( ! empty( $tpl ) ) return $tpl;
 	}
 	if ( is_page( 'open-ipos' ) ) {
 		$tpl = locate_template( array( 'page-open-ipos.php' ) );
 		if ( ! empty( $tpl ) ) return $tpl;
 	}
+	if ( is_page( 'subscription-tracker' ) ) {
+		$tpl = locate_template( array( 'page-subscription-tracker.php', 'page-open-ipos.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
 	if ( is_page( 'listed-ipos' ) ) {
 		$tpl = locate_template( array( 'page-listed-ipos.php' ) );
 		if ( ! empty( $tpl ) ) return $tpl;
 	}
-	if ( is_page( 'gmp-updates' ) || is_page( 'gmp-tracker' ) ) {
+	if ( is_page( 'gmp-updates' ) ) {
 		$tpl = locate_template( array( 'page-gmp-updates.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
+	if ( is_page( 'gmp-tracker' ) ) {
+		$tpl = locate_template( array( 'page-gmp-tracker.php', 'page-gmp-updates.php' ) );
 		if ( ! empty( $tpl ) ) return $tpl;
 	}
 	if ( is_page( 'check-allotment' ) ) {

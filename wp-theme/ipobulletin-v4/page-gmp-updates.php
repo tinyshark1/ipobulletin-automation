@@ -108,7 +108,7 @@ usort( $rows, function( $a, $b ) use ( $status_order ) {
 					<th>Segment</th>
 					<th>Status</th>
 					<th>Price Band</th>
-					<th>GMP (₹)</th>
+					<th>GMP (₹) <span style="font-size:10px; font-weight:600; color:#d97706; background:rgba(245,158,11,0.12); padding:1px 4px; border-radius:3px;">Unofficial</span></th>
 					<th>Est. Listing Price</th>
 					<th>Est. Gain %</th>
 					<th>Close Date</th>

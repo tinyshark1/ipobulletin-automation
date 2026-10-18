@@ -498,31 +498,44 @@ function ipob_render_allotment_status_section() {
 		),
 	);
 	?>
-	<section class="allotment-section" id="allotment-status">
-		<div class="section-head">
-			<h2><?php esc_html_e( 'Check your IPO allotment status', 'ipo-bulletin' ); ?></h2>
-			<span class="meta"><?php esc_html_e( 'Direct landing pages for all official registrars & exchanges — opens in a new tab', 'ipo-bulletin' ); ?></span>
-		</div>
-		<div class="allotment-box">
-			<p><?php esc_html_e( "Check your application allotment status directly across official stock exchange portals. Select 'Equity', choose your IPO from the dropdown, and enter your PAN or Application Number.", 'ipo-bulletin' ); ?></p>
-			<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
-				<a href="https://www.bseindia.com/investors/appli_check.aspx" target="_blank" rel="noopener" class="allotment-btn">
-					<?php esc_html_e( 'BSE Application Status Portal', 'ipo-bulletin' ); ?> ↗
-				</a>
-				<a href="https://www.nseindia.com/products/dynaContent/equities/ipos/ipo_login.jsp" target="_blank" rel="noopener" class="allotment-btn" style="background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;">
-					<?php esc_html_e( 'NSE Bid / Allotment Verification', 'ipo-bulletin' ); ?> ↗
-				</a>
+	<section class="allotment-section" id="allotment-status" style="margin-top:16px;">
+		<div class="allotment-exchange-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:28px;">
+			<div class="allotment-card" style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:20px;">
+				<h3 style="font-size:16px; font-weight:700; margin-bottom:8px; color:var(--text-main);">BSE India Application Status</h3>
+				<p style="font-size:13px; color:var(--text-muted); margin-bottom:16px; line-height:1.5;">Check allotment across all BSE-listed equity and SME issues using PAN or Application Number.</p>
+				<a href="https://www.bseindia.com/investors/appli_check.aspx" target="_blank" rel="noopener" class="portal-btn" style="display:inline-block; padding:8px 16px; background:var(--brand-accent); color:#ffffff; font-weight:600; text-decoration:none; border-radius:6px; font-size:13px;">Open BSE Portal ↗</a>
+			</div>
+			<div class="allotment-card" style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:20px;">
+				<h3 style="font-size:16px; font-weight:700; margin-bottom:8px; color:var(--text-main);">NSE Application &amp; Bid Verification</h3>
+				<p style="font-size:13px; color:var(--text-muted); margin-bottom:16px; line-height:1.5;">Direct verification for NSE Mainboard and NSE Emerge SME IPO investor applications.</p>
+				<a href="https://www.nseindia.com/products/dynaContent/equities/ipos/ipo_login.jsp" target="_blank" rel="noopener" class="portal-btn" style="display:inline-block; padding:8px 16px; background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-weight:600; text-decoration:none; border-radius:6px; font-size:13px;">Open NSE Portal ↗</a>
 			</div>
 		</div>
-		<h3 class="allotment-sub-head"><?php esc_html_e( 'Or go directly to your IPO registrar\'s allotment page', 'ipo-bulletin' ); ?></h3>
-		<div class="registrar-grid">
-			<?php foreach ( $registrars as $r ) : ?>
-				<a href="<?php echo esc_url( $r['url'] ); ?>" target="_blank" rel="noopener" class="registrar-card">
-					<span><?php echo esc_html( $r['name'] ); ?></span>
-					<span style="font-size:11px;color:#94a3b8;"><?php echo esc_html( $r['desc'] ); ?></span>
-					<span class="registrar-link">Check Status ↗</span>
-				</a>
-			<?php endforeach; ?>
+
+		<h3 class="allotment-sub-head" style="font-size:18px; font-weight:700; margin:24px 0 12px; color:var(--text-main);"><?php esc_html_e( 'Official Registrar Allotment Portals', 'ipo-bulletin' ); ?></h3>
+		<p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Direct verified portals for all SEBI-registered IPO Registrars and Share Transfer Agents (RTAs):</p>
+
+		<div class="ipob-table-wrapper">
+			<table class="ipob-table registrar-table" id="ipob-registrar-table">
+				<thead>
+					<tr>
+						<th>Registrar / RTA</th>
+						<th>Portal Description</th>
+						<th style="text-align:right;">Direct Access</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $registrars as $r ) : ?>
+						<tr class="registrar-card">
+							<td class="reg-name"><strong><?php echo esc_html( $r['name'] ); ?></strong></td>
+							<td class="reg-desc" style="color:var(--text-muted); font-size:13px;"><?php echo esc_html( $r['desc'] ); ?></td>
+							<td class="reg-action" style="text-align:right;">
+								<a href="<?php echo esc_url( $r['url'] ); ?>" target="_blank" rel="noopener" class="portal-btn btn-registrar-check" style="display:inline-block; padding:6px 14px; background:var(--brand-accent); color:#ffffff; font-size:12px; font-weight:600; text-decoration:none; border-radius:4px; white-space:nowrap;">Check Status ↗</a>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
 		</div>
 	</section>
 	<?php

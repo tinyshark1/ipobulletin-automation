@@ -30,7 +30,7 @@ $open_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_open_ipos() : array();
 					<th>Price Band</th>
 					<th>Lot Size</th>
 					<th>Subscription</th>
-					<th>Grey Market Premium</th>
+					<th>Grey Market Premium <span style="font-size:10px; font-weight:600; color:#d97706; background:rgba(245,158,11,0.12); padding:1px 4px; border-radius:3px;">Unofficial</span></th>
 					<th>Closing Date</th>
 				</tr>
 			</thead>

@@ -66,14 +66,18 @@ function ipob_render_settings_page() {
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Community GMP feed', 'ipo-bulletin' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Community GMP & Scrape Feeds', 'ipo-bulletin' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="enable_community_gmp_feed" value="1" <?php checked( ! empty( $settings['enable_community_gmp_feed'] ) ); ?>>
-							<?php esc_html_e( 'Permit the free community GMP feed to populate the site while no IPO Guru key is set', 'ipo-bulletin' ); ?>
+							<?php esc_html_e( 'Permit community-run fallback feeds to populate secondary data while no dedicated aggregator key is active', 'ipo-bulletin' ); ?>
 						</label>
-						<p class="description">
-							<?php esc_html_e( 'Pulls IPO pipeline dates, issue details, and grey market estimates from api.ipobulletin.com and IPO Guru. Grey market estimates are unofficial and tracked for informational sentiment only. Uncheck this to hide unofficial GMP data; the ticker and GMP columns will display their standard empty states instead.', 'ipo-bulletin' ); ?>
+						<p class="description" style="margin-top:8px; line-height:1.5;">
+							<strong><?php esc_html_e( 'Active Community-Run Sources (Baseline v3.9.1 Parity):', 'ipo-bulletin' ); ?></strong><br>
+							&bull; <strong>krupashree1996/ipo-exchange-scrape</strong> — Community GitHub daily scraper for official NSE/BSE issues.<br>
+							&bull; <strong>awesome-et/IPOFetch</strong> — Community GitHub repository scraping informal InvestorGain grey market estimates.<br>
+							&bull; <strong>api.ipoalerts.in</strong> — Third-party community IPO alert API.<br>
+							<em><?php esc_html_e( 'Grey market premiums are unofficial informal dealer quotes and are labeled as "Unofficial" across all public tables. These interim community feeds will be superseded by IPO Bulletin\'s proprietary in-house GMP aggregator.', 'ipo-bulletin' ); ?></em>
 						</p>
 					</td>
 				</tr>
