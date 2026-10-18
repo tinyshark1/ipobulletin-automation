@@ -274,21 +274,20 @@ function ipob_get_live_market_status() {
 }
 
 /**
- * Suppress IPO hub details box and Follow forms on IPO guides and explainers (category ipo-guides / guides).
- * Also suppress duplicate inline bylines inside post_content.
+ * Clean up content hierarchy safely without regex-induced truncation (ORDERS_URGENT).
+ * Duplicate inline byline cards, follow forms, and hub boxes are hidden purely via CSS.
  */
 add_filter( 'the_content', function( $content ) {
 	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
 		return $content;
 	}
-	if ( has_category( 'ipo-guides' ) || has_category( 'guides' ) ) {
-		$content = preg_replace( '/<aside[^>]*class=["\'][^"\']*ipob-hub-details-box[^"\']*["\'][^>]*>.*?<\/aside>/is', '', $content );
-		$content = preg_replace( '/<form[^>]*class=["\'][^"\']*ipob-follow[^"\']*["\'][^>]*>.*?<\/form>/is', '', $content );
-	}
-	// Suppress duplicate byline card across all posts
-	$content = preg_replace( '/<div[^>]*class=["\'][^"\']*ipob-editorial-byline-card[^"\']*["\'][^>]*>.*?<\/div>\s*<\/div>/is', '', $content );
 	// Downgrade any accidental <h1> inside the body to <h2> to maintain strict single-H1 hierarchy
-	$content = preg_replace( '/<h1([^>]*)>(.*?)<\/h1>/is', '<h2$1>$2</h2>', $content );
+	if ( false !== stripos( $content, '<h1' ) ) {
+		$new_content = preg_replace( '/<h1([^>]*)>(.*?)<\/h1>/is', '<h2$1>$2</h2>', $content );
+		if ( null !== $new_content ) {
+			$content = $new_content;
+		}
+	}
 	return $content;
 }, 99 );
 
@@ -516,10 +515,11 @@ function ipob_create_ipo_detail_pages() {
 }
 
 /**
- * Item 14 (ORDERS_2330): OpenGraph & Twitter Image Integration with AIOSEO.
- * When AIOSEO 5.x is active, it outputs og:title/description/url but omits og:image/twitter:image.
- * Hook aioseo_facebook_tags and aioseo_twitter_tags to supply the featured image (or fallback site image).
- * Also hooks wp_head at priority 99 as a fail-safe to emit og:image if still missing, never duplicating.
+ * OpenGraph & Twitter Image Integration with SEO plugins (ORDERS_2330, rc12 Item 5).
+ * When AIOSEO is active, hook aioseo_facebook_tags and aioseo_twitter_tags to supply
+ * the featured image or category placeholder image if AIOSEO has not set one.
+ * If an SEO plugin is present, the theme NEVER outputs its own meta tags to prevent duplicates.
+ * Only if NO SEO plugin is detected does the wp_head fail-safe emit og:image and twitter:image.
  */
 add_filter( 'aioseo_facebook_tags', function( $facebookTags ) {
 	if ( ! is_array( $facebookTags ) ) {
@@ -529,6 +529,9 @@ add_filter( 'aioseo_facebook_tags', function( $facebookTags ) {
 		$img = '';
 		if ( is_singular() && has_post_thumbnail() ) {
 			$img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+		}
+		if ( empty( $img ) && is_singular() && function_exists( 'ipob_get_category_placeholder_url' ) ) {
+			$img = ipob_get_category_placeholder_url( get_the_ID() );
 		}
 		if ( empty( $img ) ) {
 			$img = get_template_directory_uri() . '/assets/logo-full.webp';
@@ -552,6 +555,9 @@ add_filter( 'aioseo_twitter_tags', function( $twitterTags ) {
 		if ( is_singular() && has_post_thumbnail() ) {
 			$img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
 		}
+		if ( empty( $img ) && is_singular() && function_exists( 'ipob_get_category_placeholder_url' ) ) {
+			$img = ipob_get_category_placeholder_url( get_the_ID() );
+		}
 		if ( empty( $img ) ) {
 			$img = get_template_directory_uri() . '/assets/logo-full.webp';
 		}
@@ -568,41 +574,88 @@ add_action( 'wp_head', function() {
 	if ( $emitted ) {
 		return;
 	}
-	// Check if og:image was already output by an active SEO plugin
-	$has_seo = did_action( 'aioseo_head' ) || defined( 'WPSEO_VERSION' );
-	if ( ! $has_seo ) {
-		$og_img = '';
-		if ( is_singular() && has_post_thumbnail() ) {
-			$og_img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
-		}
-		if ( empty( $og_img ) ) {
-			$og_img = get_template_directory_uri() . '/assets/logo-full.webp';
-		}
-		echo '<meta property="og:image" content="' . esc_url( $og_img ) . '" />' . "\n";
-		echo '<meta name="twitter:image" content="' . esc_url( $og_img ) . '" />' . "\n";
-		echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
-		$emitted = true;
+	// Do NOT output duplicate tags if any recognized SEO plugin is active.
+	// AIOSEO, Yoast, Rank Math, SEOPress, Jetpack handle meta tags.
+	if ( defined( 'AIOSEO_VERSION' ) || function_exists( 'aioseo' ) || defined( 'WPSEO_VERSION' ) || function_exists( 'rank_math' ) ) {
+		return;
 	}
+	$og_img = '';
+	if ( is_singular() && has_post_thumbnail() ) {
+		$og_img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+	}
+	if ( empty( $og_img ) && is_singular() && function_exists( 'ipob_get_category_placeholder_url' ) ) {
+		$og_img = ipob_get_category_placeholder_url( get_the_ID() );
+	}
+	if ( empty( $og_img ) ) {
+		$og_img = get_template_directory_uri() . '/assets/logo-full.webp';
+	}
+	echo '<meta property="og:image" content="' . esc_url( $og_img ) . '" />' . "\n";
+	echo '<meta name="twitter:image" content="' . esc_url( $og_img ) . '" />' . "\n";
+	echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
+	$emitted = true;
 }, 99 );
 
 /**
- * Safe post thumbnail retriever for Theme v4 (rc11).
+ * Return neutral category placeholder image URL based on post categories (rc12 Item 3).
+ */
+function ipob_get_category_placeholder_url( $post_id ) {
+	$categories = get_the_category( $post_id );
+	$slugs = '';
+	if ( ! empty( $categories ) && is_array( $categories ) ) {
+		foreach ( $categories as $cat ) {
+			$slugs .= ' ' . strtolower( $cat->slug ) . ' ' . strtolower( $cat->name );
+		}
+	}
+	$theme_url = get_template_directory_uri();
+
+	if ( strpos( $slugs, 'guide' ) !== false || strpos( $slugs, 'education' ) !== false ) {
+		return $theme_url . '/assets/images/category-guides.svg';
+	}
+	if ( strpos( $slugs, 'analysis' ) !== false || strpos( $slugs, 'market' ) !== false || strpos( $slugs, 'insight' ) !== false ) {
+		return $theme_url . '/assets/images/category-market-analysis.svg';
+	}
+	if ( strpos( $slugs, 'upcoming' ) !== false || strpos( $slugs, 'mainboard' ) !== false || strpos( $slugs, 'sme' ) !== false ) {
+		return $theme_url . '/assets/images/category-upcoming-ipos.svg';
+	}
+	if ( strpos( $slugs, 'gmp' ) !== false || strpos( $slugs, 'premium' ) !== false || strpos( $slugs, 'grey' ) !== false ) {
+		return $theme_url . '/assets/images/category-gmp-updates.svg';
+	}
+
+	return $theme_url . '/assets/images/category-default.svg';
+}
+
+/**
+ * Return neutral category placeholder image HTML element.
+ */
+function ipob_get_category_placeholder_html( $post_id, $class = 'post-card-thumb' ) {
+	$placeholder_url = ipob_get_category_placeholder_url( $post_id );
+	$title = esc_attr( get_the_title( $post_id ) );
+	return sprintf(
+		'<img src="%s" class="%s ipob-cat-placeholder" alt="%s" loading="lazy" width="600" height="338" />',
+		esc_url( $placeholder_url ),
+		esc_attr( $class ),
+		$title
+	);
+}
+
+/**
+ * Safe post thumbnail retriever for Theme v4 (rc12).
  * Ensures company-labelled thumbnails are never rendered on unrelated posts.
- * If a post has no valid matching image, returns empty string so container collapses cleanly.
+ * If a post has no valid matching image or thumbnail, falls back to neutral category placeholder.
  */
 function ipob_get_safe_post_thumbnail_html( $post_id, $size = 'medium_large', $class = 'post-card-thumb' ) {
 	if ( ! has_post_thumbnail( $post_id ) ) {
-		return '';
+		return ipob_get_category_placeholder_html( $post_id, $class );
 	}
 
 	$thumb_id = get_post_thumbnail_id( $post_id );
 	if ( ! $thumb_id ) {
-		return '';
+		return ipob_get_category_placeholder_html( $post_id, $class );
 	}
 
 	$post = get_post( $post_id );
 	if ( ! $post ) {
-		return '';
+		return ipob_get_category_placeholder_html( $post_id, $class );
 	}
 
 	$post_title = strtolower( $post->post_title );
@@ -637,8 +690,8 @@ function ipob_get_safe_post_thumbnail_html( $post_id, $size = 'medium_large', $c
 			// This image is company-labelled. It MUST ONLY appear on posts about this company.
 			$post_matches_company = ( strpos( $post_title, $company_name ) !== false || strpos( $post_title, $company_slug ) !== false || strpos( $post_slug, $company_slug ) !== false );
 			if ( ! $post_matches_company ) {
-				// Mismatch: reject company-labelled image on unrelated post!
-				return '';
+				// Mismatch: reject company-labelled image on unrelated post, fall back to neutral category placeholder!
+				return ipob_get_category_placeholder_html( $post_id, $class );
 			}
 		}
 	}
@@ -649,9 +702,114 @@ function ipob_get_safe_post_thumbnail_html( $post_id, $size = 'medium_large', $c
 		'alt'     => esc_attr( get_the_title( $post_id ) ),
 	) );
 
-	return $html ?: '';
+	if ( ! empty( $html ) ) {
+		return $html;
+	}
+
+	return ipob_get_category_placeholder_html( $post_id, $class );
 }
 
+/**
+ * Native contact form shortcode [ipob_contact_form] for Theme v4 (rc13).
+ * Provides clean contact form with honeypot spam protection, nonce verification,
+ * 5 submissions/hour rate limiting (REMOTE_ADDR hash), consent notice, and clean typography.
+ */
+function ipob_render_contact_form_shortcode() {
+	ob_start();
+	?>
+	<div class="ipob-contact-card">
+		<form class="ipob-contact-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+			<input type="hidden" name="action" value="ipob_contact_submit">
+			<?php wp_nonce_field( 'ipob_contact_submit', 'ipob_contact_nonce' ); ?>
+			<div style="position:absolute;left:-9999px;" aria-hidden="true">
+				<label>Leave this field empty<input type="text" name="ipob_contact_website" tabindex="-1" autocomplete="off"></label>
+			</div>
+			<div class="ipob-form-row">
+				<label for="ipob-contact-name"><?php esc_html_e( 'Name', 'ipobulletin' ); ?></label>
+				<input type="text" id="ipob-contact-name" name="ipob_contact_name" class="ipob-input" placeholder="Your full name" required>
+			</div>
+			<div class="ipob-form-row">
+				<label for="ipob-contact-email"><?php esc_html_e( 'Email', 'ipobulletin' ); ?></label>
+				<input type="email" id="ipob-contact-email" name="ipob_contact_email" class="ipob-input" placeholder="name@example.com" required>
+			</div>
+			<div class="ipob-form-row">
+				<label for="ipob-contact-message"><?php esc_html_e( 'Message', 'ipobulletin' ); ?></label>
+				<textarea id="ipob-contact-message" name="ipob_contact_message" class="ipob-textarea" rows="5" placeholder="How can we help you?" required></textarea>
+			</div>
+			<div class="ipob-contact-consent">
+				<p><?php printf( esc_html__( 'We use your details only to reply. See %s.', 'ipobulletin' ), '<a href="' . esc_url( home_url( '/privacy-policy/' ) ) . '" class="ipob-privacy-link">' . esc_html__( 'Privacy Policy', 'ipobulletin' ) . '</a>' ); ?></p>
+			</div>
+			<button type="submit" class="btn btn-primary ipob-contact-submit-btn"><?php esc_html_e( 'Send message', 'ipobulletin' ); ?></button>
+			<?php if ( isset( $_GET['contact'] ) ) : ?>
+				<?php if ( $_GET['contact'] === '1' ) : ?>
+					<div class="ipob-contact-alert is-success" role="alert">
+						<?php esc_html_e( 'Thanks — your message has been sent. We\'ll get back to you soon.', 'ipobulletin' ); ?>
+					</div>
+				<?php elseif ( $_GET['contact'] === 'rate_limit' ) : ?>
+					<div class="ipob-contact-alert is-error" role="alert">
+						<?php esc_html_e( 'Too many messages sent. Please wait an hour before submitting again.', 'ipobulletin' ); ?>
+					</div>
+				<?php else : ?>
+					<div class="ipob-contact-alert is-error" role="alert">
+						<?php esc_html_e( 'Something went wrong — please fill in all fields with a valid email.', 'ipobulletin' ); ?>
+					</div>
+				<?php endif; ?>
+			<?php endif; ?>
+		</form>
+	</div>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'ipob_contact_form', 'ipob_render_contact_form_shortcode' );
 
+/**
+ * Handle contact form submission for Theme v4 (rc13).
+ * Verifies nonce, checks honeypot, applies 5/hour rate limit per IP hash (REMOTE_ADDR),
+ * and delivers email to editorial desk (contact@ipobulletin.com with Cc to profrajverma@gmail.com, raj@ipobulletin.com).
+ */
+function ipob_handle_contact_submit() {
+	$redirect = wp_get_referer() ? wp_get_referer() : home_url( '/' );
 
+	// Nonce & honeypot verification
+	if (
+		! isset( $_POST['ipob_contact_nonce'] ) || ! wp_verify_nonce( $_POST['ipob_contact_nonce'], 'ipob_contact_submit' )
+		|| ! empty( $_POST['ipob_contact_website'] ) // honeypot tripped
+	) {
+		wp_safe_redirect( add_query_arg( 'contact', '0', $redirect ) );
+		exit;
+	}
 
+	// Rate limiting: 5 submissions per IP-hash per hour (REMOTE_ADDR only)
+	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$ip_hash = 'ipob_cf_' . md5( $ip );
+	$rate_count = (int) get_transient( $ip_hash );
+	if ( $rate_count >= 5 ) {
+		wp_safe_redirect( add_query_arg( 'contact', 'rate_limit', $redirect ) );
+		exit;
+	}
+
+	$name    = isset( $_POST['ipob_contact_name'] ) ? sanitize_text_field( wp_unslash( $_POST['ipob_contact_name'] ) ) : '';
+	$email   = isset( $_POST['ipob_contact_email'] ) ? sanitize_email( wp_unslash( $_POST['ipob_contact_email'] ) ) : '';
+	$message = isset( $_POST['ipob_contact_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['ipob_contact_message'] ) ) : '';
+
+	if ( $name && is_email( $email ) && $message ) {
+		// Increment rate limit counter (expires in 1 hour)
+		set_transient( $ip_hash, $rate_count + 1, HOUR_IN_SECONDS );
+
+		$to      = 'contact@ipobulletin.com';
+		$subject = sprintf( '[%s] New contact form message from %s', get_bloginfo( 'name' ), $name );
+		$body    = "Name: {$name}\nEmail: {$email}\n\nMessage:\n{$message}";
+		$headers = array(
+			'Reply-To: ' . $name . ' <' . $email . '>',
+			'Cc: profrajverma@gmail.com, raj@ipobulletin.com',
+		);
+		wp_mail( $to, $subject, $body, $headers );
+		wp_safe_redirect( add_query_arg( 'contact', '1', $redirect ) );
+		exit;
+	}
+
+	wp_safe_redirect( add_query_arg( 'contact', '0', $redirect ) );
+	exit;
+}
+add_action( 'admin_post_ipob_contact_submit', 'ipob_handle_contact_submit' );
+add_action( 'admin_post_nopriv_ipob_contact_submit', 'ipob_handle_contact_submit' );

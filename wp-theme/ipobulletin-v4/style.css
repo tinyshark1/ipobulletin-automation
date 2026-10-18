@@ -4,7 +4,7 @@ Theme URI: https://ipobulletin.com/
 Author: IPO Bulletin Team
 Author URI: https://ipobulletin.com/about-us/
 Description: Modern Fintech Theme for IPO Bulletin (Theme 4.0 Style 2: Teal/Navy, High Contrast, Core Web Vitals Optimized)
-Version: 4.0.0-rc11
+Version: 4.0.0-rc13
 License: GNU General Public License v2 or later
 Text Domain: ipobulletin
 */
@@ -1582,5 +1582,183 @@ a[href*="/category/uncategorized/"] {
     align-items: center;
   }
 }
+
+/* rc12 content hygiene: safely suppress duplicate editorial bylines, guide hub boxes & follow forms */
+.article-body .ipob-editorial-byline-card,
+.entry-content .ipob-editorial-byline-card {
+  display: none !important;
+}
+
+body.category-ipo-guides .ipob-hub-details-box,
+body.category-guides .ipob-hub-details-box,
+body.category-ipo-guides form.ipob-follow,
+body.category-guides form.ipob-follow {
+  display: none !important;
+}
+
+/* Category placeholder images styling */
+.ipob-cat-placeholder {
+  object-fit: cover;
+  background-color: #0F172A;
+}
+
+/* ==========================================================================
+   Contact Form ([ipob_contact_form]) & Contact Directory - Theme 4.0 Style 2
+   ========================================================================== */
+.ipob-contact-card {
+  max-width: 560px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 32px 28px 24px;
+  box-shadow: var(--shadow-card);
+  margin: 24px 0 32px;
+}
+
+.ipob-contact-form {
+  width: 100%;
+}
+
+.ipob-form-row {
+  margin-bottom: 18px;
+}
+
+.ipob-form-row label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  font-family: var(--font-headline);
+}
+
+.ipob-form-row input,
+.ipob-form-row textarea,
+.ipob-input,
+.ipob-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-size: 14.5px;
+  font-family: var(--font-body);
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ipob-form-row input:focus,
+.ipob-form-row textarea:focus,
+.ipob-input:focus,
+.ipob-textarea:focus {
+  outline: none;
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.ipob-contact-consent {
+  margin: 14px 0 18px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.ipob-contact-consent p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.ipob-privacy-link {
+  color: var(--brand-accent);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.ipob-privacy-link:hover {
+  color: var(--accent-hover);
+}
+
+.ipob-contact-submit-btn {
+  width: auto;
+  min-width: 160px;
+  font-weight: 600;
+  font-size: 14.5px;
+  cursor: pointer;
+}
+
+.ipob-contact-alert {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ipob-contact-alert.is-success {
+  background: rgba(16, 185, 129, 0.1);
+  color: #065F46;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.ipob-contact-alert.is-error {
+  background: rgba(239, 68, 68, 0.08);
+  color: #991B1B;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+[data-theme="dark"] .ipob-contact-alert.is-success {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34D399;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+[data-theme="dark"] .ipob-contact-alert.is-error {
+  background: rgba(239, 68, 68, 0.15);
+  color: #F87171;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* Contact Directory Cards */
+.ipob-contact-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.ipob-contact-card-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.ipob-contact-card-item h3 {
+  font-size: 0.95rem;
+  margin: 0 0 0.4rem;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.ipob-contact-card-item p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+  line-height: 1.4;
+}
+
+.ipob-contact-card-item a {
+  font-size: 0.88rem;
+  color: var(--brand-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+
 
 
