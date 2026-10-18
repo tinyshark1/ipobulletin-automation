@@ -238,3 +238,21 @@ def test_backfill_db_source_and_cli_defaults(tmp_path, monkeypatch):
     con.commit()
     assert BF.posts_from_db(db) == [{"id": 3726, "title": "Shiva Cement IPO opens", "date": "2026-09-30 10:00:00"}]
     assert BF.main(["--source", "db", "--execute"]) == 2                 # execute only against WordPress
+
+
+# ------------------------------------------------------------------ Item 21: Guide & Quota Hub Suppression
+def test_guide_and_quota_headlines_never_create_ipo_hubs(emap):
+    # Educational guides, rules, and quotas must never create an ipob_ipo hub term
+    r1 = ET.resolve_terms("Employee Reservation Quota in IPOs: Rules, Eligibility & Benefits",
+                          company="Employee Reservation Quota", emap=emap)
+    assert r1["ipo"] is None
+
+    r2 = ET.resolve_terms("IPO Allotment Process Explained: Step-by-Step Guide",
+                          company="IPO Allotment Process", emap=emap)
+    assert r2["ipo"] is None
+
+    # Category guard explicitly suppresses ipob_ipo hub generation
+    r3 = ET.resolve_terms("Hero Motors IPO Guide: Everything You Need to Know",
+                          company="Hero Motors", emap=emap, category="ipo-guides")
+    assert r3["ipo"] is None
+

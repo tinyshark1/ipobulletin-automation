@@ -124,6 +124,8 @@ NOT_A_NAME = re.compile(
     r"\b(ipos|funding|round|valuation|target|face|faces|scrutiny|plans?|eyes|files|filing|sets|gets|raises?|"
     r"why|how|what|top|best|upcoming|week|today|market|markets|sector|stocks?|shares?|news|update|wrap|"
     r"ipo|report|reports|large|below|above|big|small|mega|can|will|should|is|are|backed|shelves|pulls|pre|lock|"
+    r"quota|quotas|employee|employees|reservation|reservations|rules?|guides?|explained|explanation|benefits?|"
+    r"eligibility|process|hni|snii|bnii|retail|qib|discount|discounts|allotment|application|investor|investors|"
     r"january|february|march|april|may|june|july|august|september|october|november|december)\b|[$₹%\d]", re.I)
 LEADING_QUESTION = re.compile(r"^(?:can|will|should|is|are|does|did|why|how|what)\s+", re.I)
 
@@ -136,7 +138,7 @@ def plausible_name(name: str) -> bool:
     return all(w[0].isupper() or not w[0].isalpha() or w.lower() in ("and", "of", "&") for w in words)
 
 
-def resolve_terms(title: str, content: str = "", company: Optional[str] = None, emap: Optional[Dict] = None) -> Dict:
+def resolve_terms(title: str, content: str = "", company: Optional[str] = None, emap: Optional[Dict] = None, category: Optional[str] = None) -> Dict:
     emap = emap or load_map()
     out: Dict = {"ipo": None, "stock": None, "indices": match_indices(title, emap), "confidence": 1.0, "review": None}
     if company is None:
@@ -158,6 +160,15 @@ def resolve_terms(title: str, content: str = "", company: Optional[str] = None, 
     ipo_story = bool(IPO_WORDS.search(title or ""))
     listing_of_recent_ipo = bool(rec and rec.get("ipo") and LISTING_WORDS.search(title or ""))
     confs = []
+
+    # Category guard: educational guides and explainers must never create an ipob_ipo hub term
+    is_guide = bool(category and any(g in str(category).lower() for g in ("ipo-guide", "guide", "education", "knowledge")))
+    if not is_guide and re.search(r"\b(guide|explained|rules|quota|reservation|eligibility|process)\b", title or "", re.I):
+        if not (rec and rec.get("ipo")):
+            is_guide = True
+
+    if is_guide:
+        ipo_story = listing_of_recent_ipo = False
 
     if (ipo_story or listing_of_recent_ipo) and not rec and not plausible_name(clean_company(company)):
         out["review"] = f"IPO headline but '{company}' does not look like a single company name"

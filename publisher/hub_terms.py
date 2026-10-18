@@ -142,10 +142,12 @@ def log_review(post_id: Optional[int], title: str, reason: str, path: Path = REV
         pass
 
 
-def tag_published_post(post_id: int, title: str, content_html: str = "", company: Optional[str] = None) -> Dict:
+def tag_published_post(post_id: int, title: str, content_html: str = "", company: Optional[str] = None, category: Optional[str] = None) -> Dict:
     """Pipeline hook: resolve + assign; logs posts that need a human look."""
     from research.entity_terms import resolve_terms
-    resolved = resolve_terms(title, content_html, company)
+    if category and any(g in str(category).lower() for g in ("ipo-guide", "guide", "education", "knowledge")):
+        print(f"[HUBS] post {post_id} belongs to guide category '{category}'; suppressing IPO hub creation")
+    resolved = resolve_terms(title, content_html, company, category=category)
     if resolved.get("review"):
         log_review(post_id, title, resolved["review"])
     assigned = assign_terms(post_id, resolved)

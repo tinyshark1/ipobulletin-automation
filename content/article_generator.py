@@ -201,10 +201,23 @@ Every article MUST follow this exact semantic HTML structure:
    - 3 to 4 bullet points listing factual items a reader should verify themselves (e.g. valuation vs listed peers, use of proceeds, promoter holding after issue, key risk factors in the RHP)
    - NO "Suitable For", NO risk rating, NO verdict, NO "subscribe / avoid / apply" language — IPO Bulletin is not a SEBI-registered investment adviser or research analyst
 
-11. SOURCES FOOTER:
-   At the very end of the article (after the SEBI disclaimer), append a small "Sources" footer paragraph in muted small text listing the actual sources referenced in this article:
-   - Format: "Sources referenced: Chittorgarh, Moneycontrol, Livemint, BSE India filings, Screener.in" (list only the sources genuinely used — never pad with sources not referenced)
-   - This transparency is what differentiates IPO Bulletin from unverified AI-generated financial content
+11. SOURCES FOOTER & REGULATORY CITATIONS:
+   At the very end of the article (after the SEBI disclaimer), append a small "Sources" footer paragraph in muted small text listing the actual sources and regulations referenced in this article:
+   - Specific Regulatory Citations: NEVER output vague generic strings like "Sources referenced: SEBI ICDR Regulations, NSE India, BSE India, IPO Bulletin Research". Citations MUST name the exact regulation and section (e.g. "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, Regulation 33(1)" or "SEBI Master Circular on Primary Markets").
+   - Format: "Sources referenced: Chittorgarh, Moneycontrol, Livemint, BSE India filings, Screener.in, SEBI ICDR Regulations, 2018, Regulation 33" (list only the sources genuinely referenced).
+   - This transparency is what differentiates IPO Bulletin from unverified AI-generated financial content.
+
+12. MANDATORY IPO MECHANICS & REGULATORY FACT SHEET (GROUND TRUTH):
+   When authoring IPO articles, guides, or explainers, you must strictly ground all technical statements in verified SEBI regulatory provisions:
+   - Employee Reservation Quota:
+     * Governed by SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018 (ICDR Regulations, Regulation 33 / Regulation 254).
+     * The aggregate value of reservation for eligible employees cannot exceed 5% of the post-issue capital (NEVER say "10% of issue size").
+     * Employee bid limit: Maximum application value per employee is ₹5 lakh. Allotment up to ₹2 lakh is considered under the primary reservation; allotment above ₹2 lakh (up to ₹5 lakh) is permitted ONLY if the employee reservation portion is undersubscribed.
+     * Lock-in: Equity shares allotted to employees under an IPO reservation carry NO lock-in period (unless explicitly stipulated in the company's offer document/RHP). NEVER claim a 6-month lock-in on employee quota.
+   - Listing Timeline:
+     * Standard IPO listing timeline is strictly T+3 trading days since 1 December 2023 (SEBI circular SEBI/HO/CFD/TPD1/CIR/P/2023/140), where T = issue closing date. Bidding takes place on T-2 to T. NEVER cite obsolete T+6 timelines.
+   - Guides & Explainers Integrity:
+     * Educational guides and explainers must explain statutory mechanics objectively and cite specific legal sections without creating company entity tags.
 
 STYLE & WORD COUNT (S1 FINTECH EDITORIAL WRITER):
 - Target word count: 800 to 1,200 words of substantive, data-dense plain-English financial journalism.
@@ -442,6 +455,20 @@ def generate_article_gemini(topic_info: Dict[str, Any], dossier: Optional[Dict[s
     current_day_str = now.strftime("%A")
     current_time_str = now.strftime("%I:%M %p IST")
 
+    from content.trading_calendar import is_trading_day, get_last_trading_date, get_dateline_trading_phrase
+    trading_active = is_trading_day(now)
+    dateline_trading_phrase = get_dateline_trading_phrase(now)
+
+    trading_rule_block = ""
+    if not trading_active:
+        last_trading_str = get_last_trading_date(now).strftime("%A, %B %d, %Y")
+        trading_rule_block = f"""
+CRITICAL TRADING CALENDAR GUARD:
+Today is {current_day_str}, which is a NON-TRADING DAY (Indian stock exchanges NSE and BSE are closed on weekends and official exchange holidays).
+- STRICT BAN: DO NOT write 'During trading on {current_day_str}' under any circumstances.
+- When referencing the last market movements or quotes, you MUST write '{dateline_trading_phrase}' instead.
+"""
+
     dossier_block = ""
     if dossier:
         snippets_text = "\n".join(f"  * {s}" for s in dossier.get("ground_truth_snippets", []))
@@ -480,6 +507,7 @@ Original URL / Reference: {topic_info.get('url')}
 Summary / Context: {topic_info.get('summary')}
 {dossier_block}
 {internal_links_block}
+{trading_rule_block}
 Synthesize this topic using insights from the 50-platform intelligence network (including The Hindu, Chittorgarh, IPOWatch, Moneycontrol, Livemint, Motilal Oswal, Screener.in, and BSE/NSE filings).
 
 MANDATORY HEADLINE DIFFERENTIATION (ZERO-COPY SYNDICATION RULE):
@@ -493,7 +521,7 @@ MANDATORY HEADLINE DIFFERENTIATION (ZERO-COPY SYNDICATION RULE):
 
 MANDATORY JOURNALISTIC DATELINE & DATE REQUIREMENTS (THE HINDU STYLE):
 1. The very first line of content_html MUST start with:
-   <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — During trading on {current_day_str}, ...</p>
+   <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — {dateline_trading_phrase}, ...</p>
 2. Anchor all events, filings, OFS bidding windows, and board meeting dates to verified facts. NEVER write vague time words like 'recently' or 'yesterday'.
 3. In the timeline table, specify verified dates or explicit "Pending official confirmation" notices. NEVER hallucinate dates.
 4. Ensure all paragraphs and headings are left-aligned (text-align: left;) and table numbers are right-aligned (text-align: right;).
@@ -666,6 +694,20 @@ def generate_article_claude(topic_info: Dict[str, Any], dossier: Optional[Dict[s
     current_day_str = now.strftime("%A")
     current_time_str = now.strftime("%I:%M %p IST")
 
+    from content.trading_calendar import is_trading_day, get_last_trading_date, get_dateline_trading_phrase
+    trading_active = is_trading_day(now)
+    dateline_trading_phrase = get_dateline_trading_phrase(now)
+
+    trading_rule_block = ""
+    if not trading_active:
+        last_trading_str = get_last_trading_date(now).strftime("%A, %B %d, %Y")
+        trading_rule_block = f"""
+CRITICAL TRADING CALENDAR GUARD:
+Today is {current_day_str}, which is a NON-TRADING DAY (Indian stock exchanges NSE and BSE are closed on weekends and official exchange holidays).
+- STRICT BAN: DO NOT write 'During trading on {current_day_str}' under any circumstances.
+- When referencing the last market movements or quotes, you MUST write '{dateline_trading_phrase}' instead.
+"""
+
     dossier_block = ""
     if dossier:
         snippets_text = "\n".join(f"  * {s}" for s in dossier.get("ground_truth_snippets", []))
@@ -696,6 +738,7 @@ Source: {topic_info.get('source')}
 URL: {topic_info.get('url')}
 Context: {topic_info.get('summary')}
 {dossier_block}
+{trading_rule_block}
 
 MANDATORY HEADLINE DIFFERENTIATION (ZERO-COPY SYNDICATION RULE):
 1. NEVER COPY THE RAW TITLE: The Title above is a raw news wire headline. Formulate an ORIGINAL, distinctive headline.
@@ -704,7 +747,7 @@ MANDATORY HEADLINE DIFFERENTIATION (ZERO-COPY SYNDICATION RULE):
 
 MANDATORY DATELINE & TIMELINESS (THE HINDU STYLE):
 1. The first paragraph of content_html MUST start with:
-   <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — During trading on {current_day_str}, ...</p>
+   <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — {dateline_trading_phrase}, ...</p>
 2. Anchor all events and dates to verified facts. NEVER write vague words like 'recently' or 'yesterday'.
 3. In the timeline table, specify verified dates or explicit "Pending official confirmation" notices. NEVER hallucinate dates.
 4. All body paragraphs and headings must be left-aligned (text-align: left;), with financial table numbers right-aligned.
