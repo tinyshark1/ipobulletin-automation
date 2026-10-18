@@ -264,49 +264,96 @@ def test_validate_date_and_relative_terms():
 
 def test_trading_calendar_guard():
     from datetime import datetime, date
-    from content.trading_calendar import is_trading_day, get_last_trading_date, get_dateline_trading_phrase
+    from zoneinfo import ZoneInfo
+    from content.trading_calendar import is_trading_day, get_last_trading_date, get_dateline_trading_phrase, IST
     from content.writing_engine_v2 import sanitize_trading_day_mentions
 
     # 1. Weekends: Saturday and Sunday
-    sunday = datetime(2026, 10, 18, 12, 0)
-    saturday = datetime(2026, 10, 17, 12, 0)
-    friday = datetime(2026, 10, 16, 12, 0)
+    sunday = datetime(2026, 10, 18, 12, 0, tzinfo=IST)
+    saturday = datetime(2026, 10, 17, 12, 0, tzinfo=IST)
+    friday_midday = datetime(2026, 10, 16, 12, 0, tzinfo=IST)
     assert not is_trading_day(sunday)
     assert not is_trading_day(saturday)
-    assert is_trading_day(friday)
+    assert is_trading_day(friday_midday)
 
     assert get_last_trading_date(sunday) == date(2026, 10, 16)
     assert get_last_trading_date(saturday) == date(2026, 10, 16)
 
     # 2. Dateline phrase on Sunday -> "As of Friday, October 16, 2026"
     assert get_dateline_trading_phrase(sunday) == "As of Friday, October 16, 2026"
-    assert get_dateline_trading_phrase(friday) == "During trading on Friday"
 
-    # 3. Exchange Holiday: Dussehra (Tuesday, 20 Oct 2026)
-    dussehra = datetime(2026, 10, 20, 10, 0)
+    # 3. Time of day on Monday:
+    monday_morning = datetime(2026, 10, 19, 7, 7, tzinfo=IST)
+    monday_open = datetime(2026, 10, 19, 9, 14, tzinfo=IST)
+    monday_midday = datetime(2026, 10, 19, 11, 30, tzinfo=IST)
+    monday_close = datetime(2026, 10, 19, 15, 45, tzinfo=IST)
+
+    assert is_trading_day(monday_morning)
+    assert get_dateline_trading_phrase(monday_morning) == "Ahead of Monday's session"
+    assert get_dateline_trading_phrase(monday_open) == "Ahead of Monday's session"
+    assert get_dateline_trading_phrase(monday_midday) == "During trading on Monday"
+    assert get_dateline_trading_phrase(monday_close) == "At Monday's close"
+
+    # 4. Exchange Holiday: Dussehra (Tuesday, 20 Oct 2026)
+    dussehra = datetime(2026, 10, 20, 10, 0, tzinfo=IST)
     assert not is_trading_day(dussehra)
-    assert get_last_trading_date(dussehra) == date(2026, 10, 19) # Monday 19 Oct
+    assert get_last_trading_date(dussehra) == date(2026, 10, 19)  # Monday 19 Oct
+    assert get_dateline_trading_phrase(dussehra) == "As of Monday, October 19, 2026"
 
-    # 4. Sanitizer rewriting "During trading on Sunday"
+    # 5. Good Friday (Friday, 3 Apr 2026) -> Previous trading date is Thursday 2 Apr 2026
+    good_friday = datetime(2026, 4, 3, 10, 0, tzinfo=IST)
+    assert not is_trading_day(good_friday)
+    assert get_last_trading_date(good_friday) == date(2026, 4, 2)
+    assert get_dateline_trading_phrase(good_friday) == "As of Thursday, April 02, 2026"
+
+    # 6. Sanitizer rewriting "During trading on Sunday"
     raw_html = "<p><strong>MUMBAI</strong> — During trading on Sunday, market participants monitored fresh filings.</p>"
     cleaned, issues = sanitize_trading_day_mentions(raw_html, dt=sunday)
     assert "During trading on Sunday" not in cleaned
     assert "As of Friday, October 16, 2026" in cleaned
     assert len(issues) > 0
 
-    # 5. Sanitizer rewriting "During trading on Tuesday" on Dussehra holiday
+    # 7. Sanitizer rewriting "During trading on Monday" before market open (07:07 slot)
+    raw_mon_pre = "<p><strong>MUMBAI</strong> — During trading on Monday, primary market sentiment remained focused on filings.</p>"
+    cleaned_m, issues_m = sanitize_trading_day_mentions(raw_mon_pre, dt=monday_morning)
+    assert "During trading on Monday" not in cleaned_m
+    assert "Ahead of Monday's session" in cleaned_m
+    assert len(issues_m) > 0
+
+    # 8. Sanitizer rewriting "During trading on Tuesday" on Dussehra holiday
     raw_holiday = "<p><strong>MUMBAI</strong> — During trading on Tuesday, primary market sentiment remained stable.</p>"
     cleaned_h, issues_h = sanitize_trading_day_mentions(raw_holiday, dt=dussehra)
     assert "During trading on Tuesday" not in cleaned_h
     assert "As of Monday, October 19, 2026" in cleaned_h
     assert len(issues_h) > 0
 
-    # 6. Regular trading day: "During trading on Wednesday" remains untouched
-    wednesday = datetime(2026, 10, 21, 10, 0)
+    # 9. Regular trading hours: "During trading on Wednesday" remains untouched
+    wednesday_midday = datetime(2026, 10, 21, 11, 0, tzinfo=IST)
     raw_wed = "<p><strong>MUMBAI</strong> — During trading on Wednesday, Nifty moved higher.</p>"
-    cleaned_w, issues_w = sanitize_trading_day_mentions(raw_wed, dt=wednesday)
+    cleaned_w, issues_w = sanitize_trading_day_mentions(raw_wed, dt=wednesday_midday)
     assert "During trading on Wednesday" in cleaned_w
     assert len(issues_w) == 0
+
+
+def test_2027_trading_calendar_fallback(caplog):
+    """Verifies that an unlisted year (2027) logs a warning and falls back to weekend-only logic without crashing."""
+    import logging
+    from datetime import datetime, date
+    from zoneinfo import ZoneInfo
+    from content.trading_calendar import is_trading_day, get_last_trading_date, IST
+
+    sunday_2027 = datetime(2027, 3, 14, 12, 0, tzinfo=IST)
+    monday_2027 = datetime(2027, 3, 15, 12, 0, tzinfo=IST)
+
+    with caplog.at_level(logging.WARNING):
+        # Sunday should be identified as non-trading day via weekend fallback
+        assert not is_trading_day(sunday_2027)
+        # Monday should be identified as trading day via weekend fallback
+        assert is_trading_day(monday_2027)
+        # Last trading date from Sunday is Friday 12 Mar 2027
+        assert get_last_trading_date(sunday_2027) == date(2027, 3, 12)
+
+    assert any("No official exchange holiday calendar registered for year 2027" in record.message for record in caplog.records)
 
 
 
