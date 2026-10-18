@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5868,
+      "title": "Why Sensex Fell 548 Pts: Oil Spike, FII Outflows & Market Outlook",
+      "link": "https://ipobulletin.com/market-analysis/sensex-fell-pts-oil-spike/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-18 02:59:02 AM IST"
+    },
+    {
       "id": 5544,
       "title": "[LIVING UPDATE] Jio Platforms IPO: SEBI RHP Filed, Offer Opens Oct 21, Valuation Insights",
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-reliance-industries-jio-financial-tata-tech-hdb-financial-and-wipro/articleshow/134954445.cms",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/nifty-it-weekly-surge-strong/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-17 05:00:16 AM IST"
-    },
-    {
-      "id": 5758,
-      "title": "Gold FoFs: Fresh Investment Halt Before Diwali Signals for Investors",
-      "link": "https://ipobulletin.com/market-analysis/gold-fofs-fresh-investment-halt/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-17 03:58:39 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-18 01:59:22 AM IST",
+  "last_updated_at": "2026-10-18 02:59:02 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 01:59:22 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 02:59:02 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-18T08:29:02+05:30",
+      "outcome": "published",
+      "reason": "#5868",
+      "run_id": "39091881820",
+      "run_number": "1494",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 187,
+        "posts": [
+          5868
+        ]
+      }
+    },
     {
       "at": "2026-10-18T07:29:22+05:30",
       "outcome": "published",
@@ -1130,15 +1149,6 @@
       "reason": "IST 02:02: outside the publishing window 07:00-24:00",
       "run_id": "38463595625",
       "run_number": "1383",
-      "event": "schedule",
-      "source": "schedule"
-    },
-    {
-      "at": "2026-10-14T01:30:53+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 01:30: outside the publishing window 07:00-24:00",
-      "run_id": "38459368033",
-      "run_number": "1382",
       "event": "schedule",
       "source": "schedule"
     }

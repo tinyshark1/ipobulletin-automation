@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-04T02:35:58",
-   "slug": "sebi-position-limit-review-signals-deeper-commodity-market-liquidity",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "10939a4271191c9c",
-   "story": "regulation",
-   "sector": "exchanges",
-   "scene_id": "story:regulation:0",
-   "setting": "in Indore",
-   "shot": "low-angle shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-04T05:14:58",
    "slug": "investor-watch-key-ex-record-dates-for-bonus-splits-dividends-this-week",
    "model": "gemini-2.5-flash-image",
@@ -2789,17 +2771,36 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SATHYA AGENCIES: KARNATAKA EXP \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-18T02:58:57",
+   "slug": "sensex-fell-pts-oil-spike",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0126acd8d0103030",
+   "story": "market_wrap",
+   "sector": null,
+   "scene_id": "story:market_wrap:0",
+   "setting": "in Bengaluru",
+   "shot": "wide establishing shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.792
+  "2026-10": 11.859
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 204
+  "2026-10": 205
  },
- "provider_seq": 208,
+ "provider_seq": 209,
  "spend": {
   "2026-10": 0.062
  },
