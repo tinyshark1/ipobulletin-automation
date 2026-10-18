@@ -356,4 +356,50 @@ def test_2027_trading_calendar_fallback(caplog):
     assert any("No official exchange holiday calendar registered for year 2027" in record.message for record in caplog.records)
 
 
+def test_all_16_official_nse_2026_holidays():
+    """Verifies all 16 official NSE trading holidays for 2026 per official exchange circular."""
+    from datetime import date
+    from content.trading_calendar import is_trading_holiday, NSE_TRADING_HOLIDAYS_BY_YEAR
+
+    expected_16_holidays = [
+        date(2026, 1, 15),   # Maharashtra Municipal / Local Elections
+        date(2026, 1, 26),   # Republic Day
+        date(2026, 3, 3),    # Holi
+        date(2026, 3, 26),   # Ram Navami
+        date(2026, 3, 31),   # Mahavir Jayanti
+        date(2026, 4, 3),    # Good Friday
+        date(2026, 4, 14),   # Dr. Baba Saheb Ambedkar Jayanti
+        date(2026, 5, 1),    # Maharashtra Day
+        date(2026, 5, 28),   # Bakri Id / Id-Ul-Zuha
+        date(2026, 6, 26),   # Muharram
+        date(2026, 9, 14),   # Ganesh Chaturthi
+        date(2026, 10, 2),   # Mahatma Gandhi Jayanti
+        date(2026, 10, 20),  # Dussehra
+        date(2026, 11, 10),  # Diwali Balipratipada
+        date(2026, 11, 24),  # Guru Nanak Jayanti
+        date(2026, 12, 25),  # Christmas
+    ]
+
+    holidays_2026 = NSE_TRADING_HOLIDAYS_BY_YEAR[2026]
+    assert len(holidays_2026) == 16, f"Expected 16 holidays, found {len(holidays_2026)}"
+
+    for d in expected_16_holidays:
+        is_hol, name = is_trading_holiday(d)
+        assert is_hol, f"Expected {d} to be recognized as trading holiday"
+        assert name is not None
+
+    # Confirm non-holidays are NOT in the list
+    non_holidays = [
+        date(2026, 2, 16),  # Mahashivratri (not NSE holiday)
+        date(2026, 3, 20),  # Id-ul-Fitr (not NSE holiday)
+        date(2026, 5, 27),  # Wrong Bakri Id date (correct is 28 May)
+        date(2026, 8, 25),  # Milad-un-Nabi (not NSE holiday)
+        date(2026, 11, 8),  # Sunday / Muhurat only
+    ]
+    for d in non_holidays:
+        is_hol, _ = is_trading_holiday(d)
+        assert not is_hol, f"Expected {d} NOT to be a weekday exchange trading holiday"
+
+
+
 

@@ -25,23 +25,25 @@ MARKET_OPEN_TIME = datetime.time(9, 15)
 MARKET_CLOSE_TIME = datetime.time(15, 30)
 
 # Official NSE/BSE Trading Holidays by Year (Cash / Equity Segment)
-# Official NSE Circular: https://www.nseindia.com/resources/exchange-communication-trading-holidays
+# Official NSE Circular Reference: Ref No: NSE/CMTR/65542 / Exchange Communication Trading Holidays
+# URL: https://www.nseindia.com/resources/exchange-communication-trading-holidays
+# Summary: https://cleartax.in/s/stock-market-holidays
+# Exact 16 Official Trading Holidays for 2026 (Excluding weekends like Independence Day 15 Aug on Saturday):
 NSE_TRADING_HOLIDAYS_BY_YEAR: Dict[int, Dict[datetime.date, str]] = {
     2026: {
+        datetime.date(2026, 1, 15): "Maharashtra Municipal / Local Elections",
         datetime.date(2026, 1, 26): "Republic Day",
-        datetime.date(2026, 2, 16): "Mahashivratri",
         datetime.date(2026, 3, 3): "Holi",
-        datetime.date(2026, 3, 20): "Id-Ul-Fitr (Ramzan Id)",
+        datetime.date(2026, 3, 26): "Ram Navami",
+        datetime.date(2026, 3, 31): "Mahavir Jayanti",
         datetime.date(2026, 4, 3): "Good Friday",
         datetime.date(2026, 4, 14): "Dr. Baba Saheb Ambedkar Jayanti",
         datetime.date(2026, 5, 1): "Maharashtra Day",
-        datetime.date(2026, 5, 27): "Bakri Id / Id-Ul-Zuha",  # Late May 2026 per lunar calendar / exchange circular
+        datetime.date(2026, 5, 28): "Bakri Id / Id-Ul-Zuha",
         datetime.date(2026, 6, 26): "Muharram",
-        datetime.date(2026, 8, 15): "Independence Day",
-        datetime.date(2026, 8, 25): "Milad-un-Nabi (Id-e-Milad)",
+        datetime.date(2026, 9, 14): "Ganesh Chaturthi",
         datetime.date(2026, 10, 2): "Mahatma Gandhi Jayanti",
         datetime.date(2026, 10, 20): "Dussehra",
-        datetime.date(2026, 11, 8): "Diwali Laxmi Pujan",  # Sunday (Muhurat trading conducted in evening only)
         datetime.date(2026, 11, 10): "Diwali Balipratipada",
         datetime.date(2026, 11, 24): "Guru Nanak Jayanti",
         datetime.date(2026, 12, 25): "Christmas",
