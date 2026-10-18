@@ -18,7 +18,7 @@
 			<div>
 				<div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
 					<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/logo-icon.webp' ); ?>" alt="IPO Bulletin" width="28" height="28" style="border-radius:4px; object-fit:contain; flex-shrink:0;">
-					<strong style="font-family:var(--font-headline); font-size:18px;"><span class="footer-logo-ipo" style="color:var(--text-main);">IPO</span><span class="logo-accent">Bulletin</span></strong>
+					<strong style="font-family:var(--font-headline); font-size:18px;"><span class="footer-logo-ipo">IPO</span><span class="logo-accent">Bulletin</span></strong>
 				</div>
 				<p style="font-size:13px; line-height:1.6; max-width:320px; color:var(--text-muted);">
 					Independent, data-driven Indian IPO intelligence, grey market analysis, and SEBI filing tracking by the IPO Bulletin research desk.

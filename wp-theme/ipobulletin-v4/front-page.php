@@ -55,7 +55,18 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 					<?php if ( get_post_meta( $hero_post->ID, '_ipob_data_as_of', true ) ) : ?>
 						<span class="trust-item">📊 Data: NSE/BSE</span>
 					<?php endif; ?>
-					<span class="trust-item">⏱️ <?php echo esc_html( get_the_time( 'H:i', $hero_post->ID ) ); ?> IST</span>
+					<?php
+					$hero_time = get_the_time( 'H:i', $hero_post );
+					if ( empty( $hero_time ) && ! empty( $hero_post->post_date ) ) {
+						$hero_ts = strtotime( str_replace( 'T', ' ', $hero_post->post_date ) );
+						if ( $hero_ts ) {
+							$hero_time = date( 'H:i', $hero_ts );
+						}
+					}
+					?>
+					<?php if ( ! empty( $hero_time ) ) : ?>
+						<span class="trust-item">⏱️ <?php echo esc_html( $hero_time ); ?> IST</span>
+					<?php endif; ?>
 				</div>
 			</div>
 			<?php endif; ?>
@@ -135,7 +146,10 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 						</div>
 						<div>
 							<div class="metric-box-label">Lot Size</div>
-							<div class="metric-box-val tnum"><?php echo esc_html( $ipo['lot_size'] ?? 'TBA' ); ?> Shares</div>
+							<div class="metric-box-val tnum"><?php
+								$lot_val = trim( (string) ( $ipo['lot_size'] ?? '' ) );
+								echo ( empty( $lot_val ) || '—' === $lot_val || 'TBA' === $lot_val ) ? 'Lot size n/a' : ( esc_html( $lot_val ) . ' Shares' );
+							?></div>
 						</div>
 					</div>
 					<?php
@@ -225,9 +239,14 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 		<div class="ipo-card-grid">
 			<?php foreach ( $feed_posts as $post_item ) : ?>
 			<article class="ipo-card">
-				<?php if ( has_post_thumbnail( $post_item->ID ) ) : ?>
+				<?php
+				$card_thumb = function_exists( 'ipob_get_safe_post_thumbnail_html' )
+					? ipob_get_safe_post_thumbnail_html( $post_item->ID, 'medium_large', 'post-card-thumb' )
+					: ( has_post_thumbnail( $post_item->ID ) ? get_the_post_thumbnail( $post_item->ID, 'medium_large', array( 'class' => 'post-card-thumb', 'loading' => 'lazy', 'alt' => esc_attr( get_the_title( $post_item->ID ) ) ) ) : '' );
+				?>
+				<?php if ( ! empty( $card_thumb ) ) : ?>
 					<a href="<?php echo esc_url( get_permalink( $post_item->ID ) ); ?>" style="display:block; margin-bottom:12px; border-radius:8px; overflow:hidden;">
-						<?php echo get_the_post_thumbnail( $post_item->ID, 'medium_large', array( 'class' => 'post-card-thumb', 'loading' => 'lazy', 'alt' => esc_attr( get_the_title( $post_item->ID ) ) ) ); ?>
+						<?php echo $card_thumb; ?>
 					</a>
 				<?php endif; ?>
 				<div>

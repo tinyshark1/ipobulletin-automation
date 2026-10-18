@@ -54,16 +54,14 @@ $comment_mode = get_theme_mod( 'ipob_comment_system', 'option_b' );
 					<strong>Editorial Note:</strong> Independent primary market intelligence. Not SEBI-registered investment advice. Verify all figures with the offer document (RHP) before bidding.
 				</div>
 
-				<?php if ( has_post_thumbnail() ) : ?>
+				<?php
+				$featured_html = function_exists( 'ipob_get_safe_post_thumbnail_html' )
+					? ipob_get_safe_post_thumbnail_html( get_the_ID(), 'large', 'article-featured-image' )
+					: ( has_post_thumbnail() ? get_the_post_thumbnail( get_the_ID(), 'large', array( 'class' => 'article-featured-image', 'loading' => 'eager', 'alt' => esc_attr( get_the_title() ) ) ) : '' );
+				?>
+				<?php if ( ! empty( $featured_html ) ) : ?>
 				<div class="article-featured-image-wrap" style="margin:20px 0 24px; border-radius:var(--radius-md); overflow:hidden; aspect-ratio:16/9; background:var(--bg-card); border:1px solid var(--border-color);">
-					<?php
-					the_post_thumbnail( 'large', array(
-						'class'         => 'article-featured-image',
-						'style'         => 'width:100%; height:100%; object-fit:cover; display:block;',
-						'fetchpriority' => 'high',
-						'loading'       => 'eager',
-					) );
-					?>
+					<?php echo $featured_html; ?>
 				</div>
 				<?php endif; ?>
 			</header>

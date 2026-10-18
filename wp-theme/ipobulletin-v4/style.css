@@ -4,7 +4,7 @@ Theme URI: https://ipobulletin.com/
 Author: IPO Bulletin Team
 Author URI: https://ipobulletin.com/about-us/
 Description: Modern Fintech Theme for IPO Bulletin (Theme 4.0 Style 2: Teal/Navy, High Contrast, Core Web Vitals Optimized)
-Version: 4.0.0-rc10
+Version: 4.0.0-rc11
 License: GNU General Public License v2 or later
 Text Domain: ipobulletin
 */
@@ -479,6 +479,8 @@ header.site-header {
   background: var(--bg-page);
   border: 1px solid var(--border-color);
   color: var(--text-muted);
+  white-space: nowrap !important;
+  flex-shrink: 0;
 }
 .badge-board.mainboard { background: rgba(30, 58, 138, 0.1); color: var(--brand-primary); }
 .badge-board.sme { background: rgba(13, 148, 136, 0.1); color: var(--brand-accent); }
@@ -959,17 +961,22 @@ table.ipob-table tr:hover td { background: var(--bg-card-hover); }
 }
 .btn-signup:hover { background: var(--accent-hover); }
 
-/* FOOTER */
-footer.site-footer {
-  background: var(--bg-surface);
-  border-top: 1px solid var(--border-color);
+/* FOOTER (Institutional Contrast - Theme 4.0 Style 2) */
+footer.site-footer,
+.site-footer {
+  background: linear-gradient(180deg, #0D172A 0%, #070D19 100%) !important;
+  border-top: 1px solid rgba(56, 189, 248, 0.2) !important;
   padding: 48px 0 32px;
   margin-top: 60px;
   font-size: 14px;
-  color: var(--text-muted);
+  color: #CBD5E1 !important;
 }
-.footer-logo-ipo { color: var(--text-main); }
-[data-theme="dark"] .footer-logo-ipo { color: #FFFFFF !important; }
+.footer-logo-ipo {
+  color: #FFFFFF !important;
+}
+[data-theme="dark"] .footer-logo-ipo {
+  color: #FFFFFF !important;
+}
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -982,20 +989,72 @@ footer.site-footer {
 @media (min-width: 900px) {
   .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; }
 }
-.footer-col-title {
+.site-footer .footer-col-title,
+.site-footer h4 {
   font-family: var(--font-headline);
   font-size: 15px;
   font-weight: 700;
-  color: var(--text-main);
+  color: #F8FAFC !important;
   margin-bottom: 14px;
 }
-.footer-nav { list-style: none; }
-.footer-nav li { margin-bottom: 8px; }
-.footer-disclaimer-box {
+.site-footer p {
+  color: #CBD5E1 !important;
+}
+.site-footer .footer-nav {
+  list-style: none;
+}
+.site-footer .footer-nav li {
+  margin-bottom: 8px;
+}
+.site-footer .footer-nav li a {
+  color: #CBD5E1 !important;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.site-footer .footer-nav li a:hover {
+  color: var(--brand-accent) !important;
+}
+.site-footer .footer-disclaimer-box {
   padding-top: 24px;
-  border-top: 1px solid var(--border-light);
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
   font-size: 12px;
   line-height: 1.6;
+  color: #94A3B8 !important;
+}
+
+/* Primary Action Buttons (Theme 4.0 Style 2) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-accent);
+  color: #FFFFFF !important;
+  font-family: var(--font-headline);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 22px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(13, 148, 136, 0.2);
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(13, 148, 136, 0.3);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Post card thumb & image collapse rules */
+.post-card-thumb:empty,
+.post-card-thumb[src=""],
+.article-featured-image-wrap:empty {
+  display: none !important;
 }
 
 /* ==========================================================================
@@ -1508,4 +1567,20 @@ a[href*="/category/uncategorized/"] {
     box-sizing: border-box;
   }
 }
+
+/* Mobile 390px badge nowrap and shrink rules (rc11) */
+@media (max-width: 390px) {
+  .badge-board {
+    font-size: 10px !important;
+    padding: 2px 5px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    letter-spacing: -0.01em;
+  }
+  .ipo-card-header {
+    gap: 6px;
+    align-items: center;
+  }
+}
+
 

@@ -254,13 +254,13 @@ function ipob_get_live_market_status() {
 	$is_open = function_exists( 'ipob_is_market_open' ) ? ipob_is_market_open( 'nse' ) : false;
 	$status  = $is_open ? 'Open' : 'Closed';
 
-	$nifty50_val = ! empty( $indices['NIFTY 50']['value'] ) ? number_format( (float) $indices['NIFTY 50']['value'], 2 ) : '23,146.15';
-	$nifty50_pct = isset( $indices['NIFTY 50']['change_pct'] ) ? sprintf( '%+.2f%%', $indices['NIFTY 50']['change_pct'] ) : '+0.65%';
+	$nifty50_val = ! empty( $indices['NIFTY 50']['value'] ) ? number_format( (float) $indices['NIFTY 50']['value'], 2 ) : '—';
+	$nifty50_pct = isset( $indices['NIFTY 50']['change_pct'] ) ? sprintf( '%+.2f%%', $indices['NIFTY 50']['change_pct'] ) : '';
 
-	$sensex_val = ! empty( $indices['SENSEX']['value'] ) ? number_format( (float) $indices['SENSEX']['value'], 2 ) : '74,729.27';
-	$sensex_pct = isset( $indices['SENSEX']['change_pct'] ) ? sprintf( '%+.2f%%', $indices['SENSEX']['change_pct'] ) : '+0.56%';
+	$sensex_val = ! empty( $indices['SENSEX']['value'] ) ? number_format( (float) $indices['SENSEX']['value'], 2 ) : '—';
+	$sensex_pct = isset( $indices['SENSEX']['change_pct'] ) ? sprintf( '%+.2f%%', $indices['SENSEX']['change_pct'] ) : '';
 
-	$usdinr_val = ! empty( $indices['USDINR']['value'] ) ? number_format( (float) $indices['USDINR']['value'], 2 ) : '84.05';
+	$usdinr_val = ! empty( $indices['USDINR']['value'] ) ? number_format( (float) $indices['USDINR']['value'], 2 ) : '—';
 
 	return array(
 		'status'     => $status,
@@ -584,6 +584,73 @@ add_action( 'wp_head', function() {
 		$emitted = true;
 	}
 }, 99 );
+
+/**
+ * Safe post thumbnail retriever for Theme v4 (rc11).
+ * Ensures company-labelled thumbnails are never rendered on unrelated posts.
+ * If a post has no valid matching image, returns empty string so container collapses cleanly.
+ */
+function ipob_get_safe_post_thumbnail_html( $post_id, $size = 'medium_large', $class = 'post-card-thumb' ) {
+	if ( ! has_post_thumbnail( $post_id ) ) {
+		return '';
+	}
+
+	$thumb_id = get_post_thumbnail_id( $post_id );
+	if ( ! $thumb_id ) {
+		return '';
+	}
+
+	$post = get_post( $post_id );
+	if ( ! $post ) {
+		return '';
+	}
+
+	$post_title = strtolower( $post->post_title );
+	$post_slug  = strtolower( $post->post_name );
+
+	// Retrieve image metadata and filename
+	$attached_file = strtolower( (string) get_post_meta( $thumb_id, '_wp_attached_file', true ) );
+	$thumb_post    = get_post( $thumb_id );
+	$thumb_title   = $thumb_post ? strtolower( $thumb_post->post_title ) : '';
+	$thumb_alt     = strtolower( (string) get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) );
+
+	$company_rules = array(
+		'black opal'        => 'black-opal',
+		'cremica'           => 'cremica',
+		'tata capital'      => 'tata-capital',
+		'ather energy'      => 'ather',
+		'ntpc green'        => 'ntpc',
+		'swiggy'            => 'swiggy',
+		'hyundai'           => 'hyundai',
+		'bajaj housing'     => 'bajaj-housing',
+		'waaree'            => 'waaree',
+		'bonfiglioli'       => 'bonfiglioli',
+		'zetwerk'           => 'zetwerk',
+		'paras healthcare'  => 'paras',
+		'coreweave'         => 'coreweave',
+		'rainbow childrens' => 'rainbow',
+	);
+
+	foreach ( $company_rules as $company_name => $company_slug ) {
+		$img_matches_company = ( strpos( $attached_file, $company_slug ) !== false || strpos( $thumb_title, $company_name ) !== false || strpos( $thumb_alt, $company_name ) !== false );
+		if ( $img_matches_company ) {
+			// This image is company-labelled. It MUST ONLY appear on posts about this company.
+			$post_matches_company = ( strpos( $post_title, $company_name ) !== false || strpos( $post_title, $company_slug ) !== false || strpos( $post_slug, $company_slug ) !== false );
+			if ( ! $post_matches_company ) {
+				// Mismatch: reject company-labelled image on unrelated post!
+				return '';
+			}
+		}
+	}
+
+	$html = get_the_post_thumbnail( $post_id, $size, array(
+		'class'   => $class,
+		'loading' => 'eager',
+		'alt'     => esc_attr( get_the_title( $post_id ) ),
+	) );
+
+	return $html ?: '';
+}
 
 
 
