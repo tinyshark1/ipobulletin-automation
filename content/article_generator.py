@@ -442,6 +442,20 @@ def generate_article_gemini(topic_info: Dict[str, Any], dossier: Optional[Dict[s
     current_day_str = now.strftime("%A")
     current_time_str = now.strftime("%I:%M %p IST")
 
+    from content.trading_calendar import is_trading_day, get_last_trading_date, get_dateline_trading_phrase
+    trading_active = is_trading_day(now)
+    dateline_trading_phrase = get_dateline_trading_phrase(now)
+
+    trading_rule_block = ""
+    if not trading_active:
+        last_trading_str = get_last_trading_date(now).strftime("%A, %B %d, %Y")
+        trading_rule_block = f"""
+CRITICAL TRADING CALENDAR GUARD:
+Today is {current_day_str}, which is a NON-TRADING DAY (Indian stock exchanges NSE and BSE are closed on weekends and official exchange holidays).
+- STRICT BAN: DO NOT write 'During trading on {current_day_str}' under any circumstances.
+- When referencing the last market movements or quotes, you MUST write '{dateline_trading_phrase}' instead.
+"""
+
     dossier_block = ""
     if dossier:
         snippets_text = "\n".join(f"  * {s}" for s in dossier.get("ground_truth_snippets", []))
@@ -480,6 +494,7 @@ Original URL / Reference: {topic_info.get('url')}
 Summary / Context: {topic_info.get('summary')}
 {dossier_block}
 {internal_links_block}
+{trading_rule_block}
 Synthesize this topic using insights from the 50-platform intelligence network (including The Hindu, Chittorgarh, IPOWatch, Moneycontrol, Livemint, Motilal Oswal, Screener.in, and BSE/NSE filings).
 
 MANDATORY HEADLINE DIFFERENTIATION (ZERO-COPY SYNDICATION RULE):
@@ -493,7 +508,7 @@ MANDATORY HEADLINE DIFFERENTIATION (ZERO-COPY SYNDICATION RULE):
 
 MANDATORY JOURNALISTIC DATELINE & DATE REQUIREMENTS (THE HINDU STYLE):
 1. The very first line of content_html MUST start with:
-   <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — During trading on {current_day_str}, ...</p>
+   <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — {dateline_trading_phrase}, ...</p>
 2. Anchor all events, filings, OFS bidding windows, and board meeting dates to verified facts. NEVER write vague time words like 'recently' or 'yesterday'.
 3. In the timeline table, specify verified dates or explicit "Pending official confirmation" notices. NEVER hallucinate dates.
 4. Ensure all paragraphs and headings are left-aligned (text-align: left;) and table numbers are right-aligned (text-align: right;).
@@ -666,6 +681,20 @@ def generate_article_claude(topic_info: Dict[str, Any], dossier: Optional[Dict[s
     current_day_str = now.strftime("%A")
     current_time_str = now.strftime("%I:%M %p IST")
 
+    from content.trading_calendar import is_trading_day, get_last_trading_date, get_dateline_trading_phrase
+    trading_active = is_trading_day(now)
+    dateline_trading_phrase = get_dateline_trading_phrase(now)
+
+    trading_rule_block = ""
+    if not trading_active:
+        last_trading_str = get_last_trading_date(now).strftime("%A, %B %d, %Y")
+        trading_rule_block = f"""
+CRITICAL TRADING CALENDAR GUARD:
+Today is {current_day_str}, which is a NON-TRADING DAY (Indian stock exchanges NSE and BSE are closed on weekends and official exchange holidays).
+- STRICT BAN: DO NOT write 'During trading on {current_day_str}' under any circumstances.
+- When referencing the last market movements or quotes, you MUST write '{dateline_trading_phrase}' instead.
+"""
+
     dossier_block = ""
     if dossier:
         snippets_text = "\n".join(f"  * {s}" for s in dossier.get("ground_truth_snippets", []))
@@ -696,6 +725,7 @@ Source: {topic_info.get('source')}
 URL: {topic_info.get('url')}
 Context: {topic_info.get('summary')}
 {dossier_block}
+{trading_rule_block}
 
 MANDATORY HEADLINE DIFFERENTIATION (ZERO-COPY SYNDICATION RULE):
 1. NEVER COPY THE RAW TITLE: The Title above is a raw news wire headline. Formulate an ORIGINAL, distinctive headline.
@@ -704,7 +734,7 @@ MANDATORY HEADLINE DIFFERENTIATION (ZERO-COPY SYNDICATION RULE):
 
 MANDATORY DATELINE & TIMELINESS (THE HINDU STYLE):
 1. The first paragraph of content_html MUST start with:
-   <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — During trading on {current_day_str}, ...</p>
+   <p style="text-align: left;"><strong>MUMBAI / NEW DELHI, {current_date_str.upper()}</strong> — {dateline_trading_phrase}, ...</p>
 2. Anchor all events and dates to verified facts. NEVER write vague words like 'recently' or 'yesterday'.
 3. In the timeline table, specify verified dates or explicit "Pending official confirmation" notices. NEVER hallucinate dates.
 4. All body paragraphs and headings must be left-aligned (text-align: left;), with financial table numbers right-aligned.
