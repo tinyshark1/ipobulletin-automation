@@ -68,6 +68,7 @@ const IPOB_HUBS_LEGACY_301_MAP = array(
 	'ipo/asba-process-ipo'                          => 'ipo',
 	'ipo/ai-ipo'                                    => 'upcoming-ipos',
 	'ipo/ashish-kacholia-ipo'                       => 'ipo',
+	'contact-us-2'                                  => 'contact-us',
 );
 
 

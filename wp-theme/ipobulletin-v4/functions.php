@@ -414,6 +414,7 @@ function ipob_seo_redirects() {
 		'/results'             => '/category/financial-results/',
 		'/financial-results'   => '/category/financial-results/',
 		'/about-us-2'          => '/about-us/',
+		'/contact-us-2'        => '/contact-us/',
 		'/category/gmp-update' => '/category/gmp-updates/',
 	);
 

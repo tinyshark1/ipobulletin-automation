@@ -368,6 +368,7 @@ const IPOB_HUBS_REDIRECTED_PAGE_SLUGS = array(
 	'global-indices',
 	'cryptocurrencies',
 	'listing-performance',
+	'contact-us-2',
 );
 
 const IPOB_HUBS_REDIRECTED_CATEGORY_SLUGS = array(

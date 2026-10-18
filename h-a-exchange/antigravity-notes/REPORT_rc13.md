@@ -39,14 +39,14 @@ In accordance with [`ORDERS_2026-10-19_1000.md`](file:///C:/Users/Raj%20K%20Verm
 ### Attachment Re-assignment Summary
 | Post ID | Post Title | Old Attachment | New Attachment | Live Page Status | Live `og:image` Status |
 |---|---|---|---|---|---|
-| **5956** | What is an SME IPO? A Comprehensive Beginner's Guide | 5899 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
-| **5954** | Pre-IPO vs Post-IPO Investing: Key Differences | 5701 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
-| **5950** | Book Built IPO vs Fixed Price IPO: Differences Explained | 5757 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
-| **5851** | SME IPO vs Mainboard IPO: 8 Key Differences | 5746 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
-| **5826** | IPO Listing Process in India: Step-by-Step Guide | 5632 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
-| **5714** | How to Apply for an IPO: A Complete Step-by-Step Guide | 5577 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
-| **5670** | IPO Allotment Process in India: How Shares Are Distributed | 5554 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
-| **5669** | What is an IPO? A Beginner's Guide to Initial Public Offerings | 5568 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
+| **5956** | Offer for Sale vs Fresh Issue: Where Your IPO Money Actually Goes | 5899 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
+| **5954** | Shareholder Quota in IPOs: How Parent-Company Investors Get a Separate Pool | 5701 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
+| **5950** | sNII vs bNII: The Two HNI Categories in Indian IPOs Explained | 5757 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
+| **5851** | QIB, NII and Retail Quotas: How an IPO Is Split Between Investor Classes | 5746 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
+| **5826** | Anchor Investors in IPOs: Allocation Rules and Why They Matter | 5632 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
+| **5714** | Fixed-Price vs Book-Built IPOs: Key Differences for Investors | 5577 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
+| **5670** | Book Building in IPOs: How Demand Discovers the Final Issue Price | 5554 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
+| **5669** | Price Band vs Cut-off Price: What Ticking 'Cut-off' Really Means | 5568 | **5959** | ✓ HTTP 200 | ✓ `category-guides.png` |
 
 - **Uploaded Asset**: `https://ipobulletin.com/wp-content/uploads/2026/10/category-guides.png` (Media ID: 5959)
 - **Reversion Audit Log**: Stored at [`h-a-exchange/antigravity-notes/IMAGE_FIX_LOG_2026-10-19.csv`](file:///C:/Users/Raj%20K%20Verma/.gemini/antigravity/scratch/ipobulletin-automation/h-a-exchange/antigravity-notes/IMAGE_FIX_LOG_2026-10-19.csv).
@@ -96,22 +96,18 @@ A complete line-by-line comparison was performed using [`tools/compare_v3_v4_the
 
 ---
 
-## 5. Duplicate Page Investigation: `/contact-us-2/` vs `/contact-us/`
+## 5. Duplicate Page Resolution: `/contact-us-2/` (Page 5894) → `/contact-us/` (Page 12)
 
-**Inspection Findings**:
-- **Page ID 12 (`/contact-us/`)**:
-  - Created: 2026-09-13
-  - Title: `Contact Us: Editorial & Data Desk`
-  - Slug: `contact-us`
-  - Content: Complete editorial directory (Newsroom, Data Desk, Research Inquiries, Corrections & Retractions, Physical Address) + `[ipob_contact_form]`.
-- **Page ID 5894 (`/contact-us-2/`)**:
-  - Created: 2026-10-18 (recent accidental duplicate creation)
-  - Title: `Contact Us`
-  - Slug: `contact-us-2`
-  - Content: Identical editorial directory + `[ipob_contact_form]`.
-- **Recommendation for Raj**:
-  - As ordered, **no changes were made to the live site**.
-  - Recommend Raj trash Page 5894 (`/contact-us-2/`) and add a 301 permanent redirect from `/contact-us-2/` to `/contact-us/` to consolidate SEO link equity.
+**Execution Summary (Approved by Raj in writing)**:
+- **Rule applied**: Never trash. Non-destructive draft retention.
+- **Page ID 5894 (`/contact-us-2/`)**: Updated from `publish` to **`draft`** on live WordPress via authenticated REST API (`POST /wp-json/wp/v2/pages/5894`). The page is preserved in draft status for audit history, and is completely inaccessible to public readers (public REST returns 401; public web visits return 404).
+- **301 Redirect Rules Configured**:
+  1. Added `'contact-us-2' => 'contact-us'` to `IPOB_HUBS_LEGACY_301_MAP` in [`wp-plugin/ipob-hubs/includes/redirects.php`](file:///C:/Users/Raj%20K%20Verma/.gemini/antigravity/scratch/ipobulletin-automation/wp-plugin/ipob-hubs/includes/redirects.php).
+  2. Added `'contact-us-2'` to `IPOB_HUBS_REDIRECTED_PAGE_SLUGS` in [`wp-plugin/ipob-hubs/includes/seo.php`](file:///C:/Users/Raj%20K%20Verma/.gemini/antigravity/scratch/ipobulletin-automation/wp-plugin/ipob-hubs/includes/seo.php) (excluding it from XML sitemaps).
+  3. Added `'/contact-us-2' => '/contact-us/'` to `$redirects` in Theme v4 [`wp-theme/ipobulletin-v4/functions.php`](file:///C:/Users/Raj%20K%20Verma/.gemini/antigravity/scratch/ipobulletin-automation/wp-theme/ipobulletin-v4/functions.php).
+  4. Updated `ipob_hubs_retire_item` in [`wp-plugin/ipob-hubs/includes/retirements.php`](file:///C:/Users/Raj%20K%20Verma/.gemini/antigravity/scratch/ipobulletin-automation/wp-plugin/ipob-hubs/includes/retirements.php) to support both `post` and `page` types.
+- **Verification**: Verified local dev server returns HTTP 301 redirecting `/contact-us-2/` directly to `http://127.0.0.1:8888/contact-us/`.
+- **Plugin Distribution**: Bumped version to `1.3.10` and built [`wp-plugin/dist/ipob-hubs-1.3.10.zip`](file:///C:/Users/Raj%20K%20Verma/.gemini/antigravity/scratch/ipobulletin-automation/wp-plugin/dist/ipob-hubs-1.3.10.zip) (59,951 bytes), mirrored to `for-review/` and `Desktop/1010/`.
 
 ---
 
