@@ -558,6 +558,13 @@ def _run():
         if skills_ran:
             print(f"[SKILLS] Executed: {', '.join(skills_ran)} | Editor Score: {article_data.get('_editor_score', 'N/A')}/10")
 
+        # Hard gate: Block generation failure phrases, refusal text, insufficient length, or low financial relevance
+        ok_gen, gen_why = rules.check_generation_failure(title, content_html)
+        if not ok_gen:
+            print(f"[BLOCKED GENERATION FAILURE] {gen_why}: '{title[:60]}'")
+            rules.log_skip(title, f"BLOCKED_FAILURE_MESSAGE: {gen_why}", entity_name, source_url=item.get("url", ""))
+            continue
+
         # Pre-publish collision check: Ensure title or entity was not published by a concurrent process
         if is_duplicate(item.get("url", ""), title, entity=entity_name):
             print(f"[BLOCKED COLLISION] Title '{title[:50]}' was already published. Retrying with next topic.")
@@ -679,7 +686,8 @@ def _run():
             print(f"[QUALITY] {gate.summary()}")
             if gate.status == "reject":
                 # Check if this post can be routed as an update to an existing canonical living post
-                living_block = any("update living post instead" in b for b in (gate.blocks or []))
+                is_gen_failure = any("generation failure" in b for b in (gate.blocks or []))
+                living_block = not is_gen_failure and any("update living post instead" in b for b in (gate.blocks or []))
                 if living_block:
                     try:
                         from publisher.living_article import (
