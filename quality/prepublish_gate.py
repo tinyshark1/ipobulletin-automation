@@ -604,6 +604,11 @@ def review_article(title: str, content_html: str, item: Optional[Dict[str, Any]]
     res = GateResult("publish", html, title=title, fixes=fixes)
 
     # blocks
+    from quality.publish_rules import check_generation_failure
+    gen_ok, gen_reason = check_generation_failure(title, html)
+    if not gen_ok:
+        res.blocks.append(f"generation failure / non-financial refusal: {gen_reason}")
+
     if len(text.split()) < 250:
         res.blocks.append(f"article only {len(text.split())} words after clean-up")
 

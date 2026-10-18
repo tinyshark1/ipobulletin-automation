@@ -81,6 +81,60 @@ def check_off_mission_topic(title: str, summary: str = "") -> Tuple[bool, str]:
     return True, ""
 
 
+# ---- Generation failure & AI refusal hard gate ----------------------------------------------------------------
+GENERATION_FAILURE_PATTERNS = [
+    re.compile(r"Article Generation Skipped", re.I),
+    re.compile(r"Non-Financial Topic", re.I),
+    re.compile(r"\bI cannot\b", re.I),
+    re.compile(r"\bI am unable\b", re.I),
+    re.compile(r"\bAs an AI\b", re.I),
+    re.compile(r"\bas a language model\b", re.I),
+    re.compile(r"\bprovided topic\b", re.I),
+    re.compile(r"\binsufficient data\b", re.I),
+    re.compile(r"Generation Skipped", re.I),
+    re.compile(r"\bcannot generate an article\b", re.I),
+    re.compile(r"\bnot a financial topic\b", re.I),
+    re.compile(r"\bdeclined to generate\b", re.I),
+    re.compile(r"\bunable to produce an article\b", re.I),
+    re.compile(r"\bI apologize, but\b", re.I),
+]
+
+FINANCIAL_RELEVANCE_WORDS = re.compile(
+    r"\b(ipo|drhp|rhp|sebi|nse|bse|allotment|price band|issue|shares|equity|valuation|gmp|grey market|listing|investor|investors|subscription|subscribed|anchor|promoter|market cap|bidding|lot size|crore|retail|nii|qib|nifty|sensex)\b",
+    re.I
+)
+
+MIN_ARTICLE_WORDS = 300
+MIN_ARTICLE_CHARS = 1500
+MIN_FINANCIAL_CONCEPTS = 3
+
+
+def check_generation_failure(title: str, content_html: str) -> Tuple[bool, str]:
+    """Hard gate blocking drafts containing generation-failure phrases, refusal text,
+    insufficient length, or low IPO/financial relevance.
+    """
+    comb = f"{title}\n{content_html}"
+    for pat in GENERATION_FAILURE_PATTERNS:
+        match = pat.search(comb)
+        if match:
+            return False, f"generation-failure phrase detected: '{match.group(0)}'"
+
+    # Extract plain text
+    text = re.sub(r"<[^>]+>", " ", content_html or "")
+    text = re.sub(r"\s+", " ", text).strip()
+    words = text.split()
+
+    if len(words) < MIN_ARTICLE_WORDS or len(text) < MIN_ARTICLE_CHARS:
+        return False, f"insufficient length ({len(words)} words, {len(text)} chars; minimum is {MIN_ARTICLE_WORDS} words / {MIN_ARTICLE_CHARS} chars)"
+
+    # Financial / IPO relevance score
+    found_concepts = set(m.group(0).lower() for m in FINANCIAL_RELEVANCE_WORDS.finditer(f"{title} {text}"))
+    if len(found_concepts) < MIN_FINANCIAL_CONCEPTS:
+        return False, f"insufficient financial/IPO relevance score ({len(found_concepts)} concepts found; minimum is {MIN_FINANCIAL_CONCEPTS})"
+
+    return True, ""
+
+
 # ---- 1. same company within 48 h ------------------------------------------------------------------------------
 _RECENT: Dict[str, List[Dict]] = {}
 
