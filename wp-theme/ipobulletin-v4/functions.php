@@ -287,6 +287,8 @@ add_filter( 'the_content', function( $content ) {
 	}
 	// Suppress duplicate byline card across all posts
 	$content = preg_replace( '/<div[^>]*class=["\'][^"\']*ipob-editorial-byline-card[^"\']*["\'][^>]*>.*?<\/div>\s*<\/div>/is', '', $content );
+	// Downgrade any accidental <h1> inside the body to <h2> to maintain strict single-H1 hierarchy
+	$content = preg_replace( '/<h1([^>]*)>(.*?)<\/h1>/is', '<h2$1>$2</h2>', $content );
 	return $content;
 }, 99 );
 
@@ -512,6 +514,77 @@ function ipob_create_ipo_detail_pages() {
 		}
 	}
 }
+
+/**
+ * Item 14 (ORDERS_2330): OpenGraph & Twitter Image Integration with AIOSEO.
+ * When AIOSEO 5.x is active, it outputs og:title/description/url but omits og:image/twitter:image.
+ * Hook aioseo_facebook_tags and aioseo_twitter_tags to supply the featured image (or fallback site image).
+ * Also hooks wp_head at priority 99 as a fail-safe to emit og:image if still missing, never duplicating.
+ */
+add_filter( 'aioseo_facebook_tags', function( $facebookTags ) {
+	if ( ! is_array( $facebookTags ) ) {
+		$facebookTags = array();
+	}
+	if ( empty( $facebookTags['og:image'] ) ) {
+		$img = '';
+		if ( is_singular() && has_post_thumbnail() ) {
+			$img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+		}
+		if ( empty( $img ) ) {
+			$img = get_template_directory_uri() . '/assets/logo-full.webp';
+		}
+		if ( ! empty( $img ) ) {
+			$facebookTags['og:image']            = esc_url_raw( $img );
+			$facebookTags['og:image:secure_url'] = esc_url_raw( $img );
+			$facebookTags['og:image:width']      = '1200';
+			$facebookTags['og:image:height']     = '675';
+		}
+	}
+	return $facebookTags;
+} );
+
+add_filter( 'aioseo_twitter_tags', function( $twitterTags ) {
+	if ( ! is_array( $twitterTags ) ) {
+		$twitterTags = array();
+	}
+	if ( empty( $twitterTags['twitter:image'] ) ) {
+		$img = '';
+		if ( is_singular() && has_post_thumbnail() ) {
+			$img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+		}
+		if ( empty( $img ) ) {
+			$img = get_template_directory_uri() . '/assets/logo-full.webp';
+		}
+		if ( ! empty( $img ) ) {
+			$twitterTags['twitter:image'] = esc_url_raw( $img );
+			$twitterTags['twitter:card']  = 'summary_large_image';
+		}
+	}
+	return $twitterTags;
+} );
+
+add_action( 'wp_head', function() {
+	static $emitted = false;
+	if ( $emitted ) {
+		return;
+	}
+	// Check if og:image was already output by an active SEO plugin
+	$has_seo = did_action( 'aioseo_head' ) || defined( 'WPSEO_VERSION' );
+	if ( ! $has_seo ) {
+		$og_img = '';
+		if ( is_singular() && has_post_thumbnail() ) {
+			$og_img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+		}
+		if ( empty( $og_img ) ) {
+			$og_img = get_template_directory_uri() . '/assets/logo-full.webp';
+		}
+		echo '<meta property="og:image" content="' . esc_url( $og_img ) . '" />' . "\n";
+		echo '<meta name="twitter:image" content="' . esc_url( $og_img ) . '" />' . "\n";
+		echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
+		$emitted = true;
+	}
+}, 99 );
+
 
 
 

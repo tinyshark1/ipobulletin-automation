@@ -8,21 +8,6 @@ $market = ipob_get_live_market_status();
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="icon" type="image/webp" href="<?php echo esc_url( get_template_directory_uri() . '/assets/logo-icon.webp' ); ?>">
-	<?php
-	// Output og:image and twitter:image if not already emitted by an SEO plugin
-	if ( ! function_exists( 'aioseo' ) && ! did_action( 'aioseo_head' ) && ! defined( 'WPSEO_VERSION' ) ) {
-		$og_img = '';
-		if ( is_singular() && has_post_thumbnail() ) {
-			$og_img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
-		}
-		if ( empty( $og_img ) ) {
-			$og_img = get_template_directory_uri() . '/assets/logo-full.webp';
-		}
-		echo '<meta property="og:image" content="' . esc_url( $og_img ) . '" />' . "\n";
-		echo '<meta name="twitter:image" content="' . esc_url( $og_img ) . '" />' . "\n";
-		echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
-	}
-	?>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
