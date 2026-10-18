@@ -474,8 +474,16 @@ class IPOB_Data {
 	/** Helper for v4 templates: returns array of upcoming IPOs */
 	public static function get_upcoming_ipos( $limit = 50 ) {
 		$snapshot = self::get_merged_snapshot();
-		$upcoming = array_values( array_filter( (array) $snapshot, function( $r ) {
-			return strtolower( $r['status'] ?? '' ) === 'upcoming';
+		$today = current_time( 'Y-m-d' );
+		$upcoming = array_values( array_filter( (array) $snapshot, function( $r ) use ( $today ) {
+			$st = strtolower( $r['status'] ?? '' );
+			if ( 'open' === $st || 'closed' === $st || 'listed' === $st ) {
+				return false;
+			}
+			if ( ! empty( $r['open_date'] ) && $r['open_date'] <= $today ) {
+				return false;
+			}
+			return 'upcoming' === $st;
 		} ) );
 
 		$formatted = array();
@@ -485,7 +493,7 @@ class IPOB_Data {
 			$band = $u['price_band'] ?: ( ( $low && $high ) ? "₹$low–₹$high" : ( $high ? "₹$high" : '—' ) );
 
 			$gmp_str = '—';
-			if ( isset( $u['gmp'] ) && $u['gmp'] !== null && $u['gmp'] !== '' ) {
+			if ( isset( $u['gmp'] ) && $u['gmp'] !== null && $u['gmp'] !== '' && '—' !== $u['gmp'] ) {
 				$gmp_str = '₹' . $u['gmp'];
 				if ( isset( $u['gmp_percent'] ) && $u['gmp_percent'] !== null ) {
 					$gmp_str .= ' (' . $u['gmp_percent'] . '%)';
@@ -504,7 +512,7 @@ class IPOB_Data {
 				'board'       => ucfirst( $u['board'] ?? 'mainboard' ),
 				'dates'       => $dates,
 				'price_band'  => $band,
-				'size'        => ! empty( $u['issue_size'] ) ? ( ( is_numeric( $u['issue_size'] ) ? ( $u['issue_size'] . ' Cr' ) : $u['issue_size'] ) ) : '—',
+				'size'        => ! empty( $u['issue_size'] ) ? ( function_exists( 'ipob_format_crore' ) ? ipob_format_crore( $u['issue_size'] ) : ( is_numeric( $u['issue_size'] ) ? ( '₹' . $u['issue_size'] . ' Cr' ) : $u['issue_size'] ) ) : '—',
 				'gmp'         => $gmp_str,
 				'slug'        => $u['slug'] ?? sanitize_title( $u['name'] ),
 			);
@@ -521,13 +529,13 @@ class IPOB_Data {
 
 		$formatted = array();
 		foreach ( $open as $o ) {
-			$gmp_str = '—';
-			if ( isset( $o['gmp'] ) && $o['gmp'] !== null && $o['gmp'] !== '' ) {
+			$gmp_str = 'GMP n/a';
+			if ( isset( $o['gmp'] ) && $o['gmp'] !== null && $o['gmp'] !== '' && '—' !== $o['gmp'] ) {
 				$gmp_str = '₹' . $o['gmp'];
 			}
 
 			$sub_str = '—';
-			if ( isset( $o['subscription'] ) && $o['subscription'] !== null && $o['subscription'] !== '' ) {
+			if ( isset( $o['subscription'] ) && $o['subscription'] !== null && $o['subscription'] !== '' && '—' !== $o['subscription'] ) {
 				$sub_str = function_exists( 'ipob_format_subscription' ) ?
 				           ipob_format_subscription( $o['subscription'] ) :
 				           ( $o['subscription'] . 'x' );

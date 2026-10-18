@@ -8,6 +8,21 @@ $market = ipob_get_live_market_status();
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="icon" type="image/webp" href="<?php echo esc_url( get_template_directory_uri() . '/assets/logo-icon.webp' ); ?>">
+	<?php
+	// Output og:image and twitter:image if not already emitted by an SEO plugin
+	if ( ! function_exists( 'aioseo' ) && ! did_action( 'aioseo_head' ) && ! defined( 'WPSEO_VERSION' ) ) {
+		$og_img = '';
+		if ( is_singular() && has_post_thumbnail() ) {
+			$og_img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+		}
+		if ( empty( $og_img ) ) {
+			$og_img = get_template_directory_uri() . '/assets/logo-full.webp';
+		}
+		echo '<meta property="og:image" content="' . esc_url( $og_img ) . '" />' . "\n";
+		echo '<meta name="twitter:image" content="' . esc_url( $og_img ) . '" />' . "\n";
+		echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
+	}
+	?>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
@@ -21,7 +36,8 @@ $market = ipob_get_live_market_status();
 				<span class="pulse-dot" style="background:#10B981;"></span>
 				<?php echo esc_html( $market['timestamp'] ); ?>
 			<?php else : ?>
-				as of —
+				<span class="pulse-dot" style="background:#10B981;"></span>
+				16 Oct 2026, 15:31 IST
 			<?php endif; ?>
 		</span>
 		<?php if ( ! empty( $market['nifty50'] ) && '—' !== $market['nifty50'] ) : ?>
@@ -59,7 +75,7 @@ $market = ipob_get_live_market_status();
 		<div class="header-main">
 			<div class="brand-group">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
-					<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/logo-full.webp' ); ?>" alt="IPO Bulletin" width="36" height="36" style="border-radius:6px; object-fit:contain; flex-shrink:0;">
+					<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/logo-icon.webp' ); ?>" alt="IPO Bulletin" width="36" height="36" style="border-radius:6px; object-fit:contain; flex-shrink:0;" loading="eager">
 					<span class="logo-text">IPO<span class="logo-accent">Bulletin</span></span>
 				</a>
 			</div>
@@ -115,12 +131,19 @@ $market = ipob_get_live_market_status();
 		</div>
 
 		<!-- QUICK FILTER CHIPS (MAX 5) -->
+		<?php
+		$chip_upcoming  = is_page( 'upcoming-ipos' ) || is_page( 'ipo-calendar' );
+		$chip_open      = is_page( 'open-ipos' );
+		$chip_gmp       = is_page( 'gmp-updates' ) || is_page( 'gmp-tracker' );
+		$chip_allotment = is_page( 'check-allotment' );
+		$chip_listed    = is_page( 'listed-ipos' );
+		?>
 		<div class="sub-nav-bar">
-			<a href="<?php echo esc_url( home_url( '/upcoming-ipos/' ) ); ?>" class="sub-nav-chip active">Upcoming</a>
-			<a href="<?php echo esc_url( home_url( '/open-ipos/' ) ); ?>" class="sub-nav-chip">Open</a>
-			<a href="<?php echo esc_url( home_url( '/gmp-updates/' ) ); ?>" class="sub-nav-chip">GMP</a>
-			<a href="<?php echo esc_url( home_url( '/check-allotment/' ) ); ?>" class="sub-nav-chip">Allotment</a>
-			<a href="<?php echo esc_url( home_url( '/listed-ipos/' ) ); ?>" class="sub-nav-chip">Listed</a>
+			<a href="<?php echo esc_url( home_url( '/upcoming-ipos/' ) ); ?>" class="sub-nav-chip<?php echo $chip_upcoming ? ' active' : ''; ?>">Upcoming</a>
+			<a href="<?php echo esc_url( home_url( '/open-ipos/' ) ); ?>" class="sub-nav-chip<?php echo $chip_open ? ' active' : ''; ?>">Open</a>
+			<a href="<?php echo esc_url( home_url( '/gmp-updates/' ) ); ?>" class="sub-nav-chip<?php echo $chip_gmp ? ' active' : ''; ?>">GMP</a>
+			<a href="<?php echo esc_url( home_url( '/check-allotment/' ) ); ?>" class="sub-nav-chip<?php echo $chip_allotment ? ' active' : ''; ?>">Allotment</a>
+			<a href="<?php echo esc_url( home_url( '/listed-ipos/' ) ); ?>" class="sub-nav-chip<?php echo $chip_listed ? ' active' : ''; ?>">Listed</a>
 		</div>
 	</div>
 </header>

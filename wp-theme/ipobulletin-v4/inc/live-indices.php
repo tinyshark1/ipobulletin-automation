@@ -92,7 +92,7 @@ function ipob_fetch_yahoo_quote( $symbol ) {
 /** The 3 headline indices for the homepage ticker. Cached 5 minutes. */
 function ipob_get_ticker_indices() {
 	$cached = get_transient( 'ipob_ticker_indices' );
-	if ( false !== $cached ) return $cached;
+	if ( false !== $cached && ! empty( $cached ) ) return $cached;
 
 	$symbols = array(
 		'NIFTY 50'   => '^NSEI',
@@ -105,7 +105,16 @@ function ipob_get_ticker_indices() {
 		if ( $q ) $out[ $label ] = $q;
 	}
 
-	set_transient( 'ipob_ticker_indices', $out, 5 * MINUTE_IN_SECONDS );
+	if ( ! empty( $out ) ) {
+		set_transient( 'ipob_ticker_indices', $out, 5 * MINUTE_IN_SECONDS );
+		set_transient( 'ipob_ticker_indices_stale', $out, WEEK_IN_SECONDS );
+		return $out;
+	}
+
+	$stale = get_transient( 'ipob_ticker_indices_stale' );
+	if ( false !== $stale && ! empty( $stale ) ) {
+		return $stale;
+	}
 	return $out;
 }
 

@@ -13,7 +13,16 @@ $feed_posts = array_slice( $latest_posts, 1 );
 
 // Live open IPOs query
 $open_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_open_ipos() : array();
-$upcoming_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_upcoming_ipos( 6 ) : array();
+$upcoming_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_upcoming_ipos( 10 ) : array();
+
+// Filter upcoming: strictly future issues that are not currently open
+$open_names = array_map( function( $o ) { return strtolower( trim( $o['name'] ?? '' ) ); }, $open_ipos );
+$upcoming_ipos = array_values( array_filter( $upcoming_ipos, function( $u ) use ( $open_names ) {
+	$uname = strtolower( trim( $u['name'] ?? '' ) );
+	return ! in_array( $uname, $open_names, true );
+} ) );
+$upcoming_ipos = array_slice( $upcoming_ipos, 0, 6 );
+
 $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_market_status() : array();
 ?>
 
@@ -133,7 +142,7 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 					$sub_text = ( ! empty( $ipo['subscription'] ) && '—' !== $ipo['subscription'] ) ? $ipo['subscription'] : '—';
 					$sub_pct = floatval( $ipo['subscription'] ?? 0 );
 					$fill_width = ( $sub_pct > 0 ) ? min( 100, max( 5, round( $sub_pct * 25 ) ) ) : 0;
-					$gmp_text = ( ! empty( $ipo['gmp'] ) && '—' !== $ipo['gmp'] ) ? $ipo['gmp'] : '—';
+					$gmp_text = ( ! empty( $ipo['gmp'] ) && '—' !== $ipo['gmp'] ) ? $ipo['gmp'] : 'GMP n/a';
 					?>
 					<div class="sub-progress-wrap">
 						<div class="sub-progress-label">
@@ -166,7 +175,7 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 	<section style="margin-top:36px;">
 		<div class="section-title-row">
 			<h2 class="section-title">📅 Upcoming IPOs Pipeline (<?php echo gmdate( 'Y' ); ?>)</h2>
-			<a href="<?php echo esc_url( home_url( '/upcoming-ipos/' ) ); ?>" class="see-all-link">Full Table & Filters →</a>
+			<a href="<?php echo esc_url( home_url( '/upcoming-ipos/' ) ); ?>" class="see-all-link">Full Table &amp; Filters →</a>
 		</div>
 
 		<div class="ipob-table-wrapper">
@@ -190,7 +199,7 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 							<td><span class="badge-board"><?php echo esc_html( $u['board'] ?? 'Mainboard' ); ?></span></td>
 							<td class="tnum"><?php echo esc_html( $u['dates'] ?? 'TBA' ); ?></td>
 							<td class="tnum"><?php echo esc_html( $u['price_band'] ?? 'TBA' ); ?></td>
-							<td class="tnum"><?php echo esc_html( $u['size'] ?? 'TBA' ); ?></td>
+							<td class="tnum"><?php echo esc_html( function_exists( 'ipob_format_crore' ) ? ipob_format_crore( $u['size'] ?? '' ) : ( $u['size'] ?? '—' ) ); ?></td>
 							<td class="tnum" style="color:var(--color-gain); font-weight:700;"><?php echo esc_html( ( ! empty( $u['gmp'] ) && 'Estimating' !== $u['gmp'] ) ? $u['gmp'] : '—' ); ?></td>
 						</tr>
 						<?php endforeach; ?>
@@ -202,24 +211,25 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 						</tr>
 					<?php endif; ?>
 				</tbody>
-	<!-- FULL IPO CORE TABS & ALLOTMENT SECTIONS (PORTED FROM V3.9.1) -->
-	<div class="full-width-modules" style="margin-top:32px;">
-		<?php
-		if ( function_exists( 'ipob_render_ipo_tabs_section' ) ) ipob_render_ipo_tabs_section();
-		if ( function_exists( 'ipob_render_allotment_status_section' ) ) ipob_render_allotment_status_section();
-		?>
-	</div>
+			</table>
+		</div>
+	</section>
 
 	<!-- RECENT ANALYSIS FEED -->
 	<section style="margin-top:36px;">
 		<div class="section-title-row">
-			<h2 class="section-title">📰 Latest Market & IPO Research</h2>
+			<h2 class="section-title">📰 Latest Market &amp; IPO Research</h2>
 			<a href="<?php echo esc_url( home_url( '/category/market-analysis/' ) ); ?>" class="see-all-link">View Archive →</a>
 		</div>
 
 		<div class="ipo-card-grid">
 			<?php foreach ( $feed_posts as $post_item ) : ?>
 			<article class="ipo-card">
+				<?php if ( has_post_thumbnail( $post_item->ID ) ) : ?>
+					<a href="<?php echo esc_url( get_permalink( $post_item->ID ) ); ?>" style="display:block; margin-bottom:12px; border-radius:8px; overflow:hidden;">
+						<?php echo get_the_post_thumbnail( $post_item->ID, 'medium_large', array( 'class' => 'post-card-thumb', 'loading' => 'lazy', 'alt' => esc_attr( get_the_title( $post_item->ID ) ) ) ); ?>
+					</a>
+				<?php endif; ?>
 				<div>
 					<span class="badge-teal" style="margin-bottom:8px;">Market Analysis</span>
 					<h3 class="ipo-name" style="margin:8px 0; font-size:16px;">

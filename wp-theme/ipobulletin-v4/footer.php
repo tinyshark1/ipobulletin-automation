@@ -17,11 +17,11 @@
 		<div class="footer-grid">
 			<div>
 				<div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
-					<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/logo-full.webp' ); ?>" alt="IPO Bulletin" width="28" height="28" style="border-radius:4px; object-fit:contain; flex-shrink:0;">
+					<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/logo-icon.webp' ); ?>" alt="IPO Bulletin" width="28" height="28" style="border-radius:4px; object-fit:contain; flex-shrink:0;">
 					<strong style="font-family:var(--font-headline); font-size:18px;"><span class="footer-logo-ipo" style="color:var(--text-main);">IPO</span><span class="logo-accent">Bulletin</span></strong>
 				</div>
-				<p style="font-size:13px; line-height:1.6; max-width:380px;">
-					Independent, data-driven Indian IPO coverage, grey market analysis, and capital market disclosures by the IPO Bulletin editorial team.
+				<p style="font-size:13px; line-height:1.6; max-width:320px; color:var(--text-muted);">
+					Independent, data-driven Indian IPO intelligence, grey market analysis, and SEBI filing tracking by the IPO Bulletin research desk.
 				</p>
 			</div>
 
@@ -37,7 +37,18 @@
 			</div>
 
 			<div>
-				<h4 class="footer-col-title">Editorial & Trust</h4>
+				<h4 class="footer-col-title">Research &amp; Guides</h4>
+				<ul class="footer-nav">
+					<li><a href="<?php echo esc_url( home_url( '/category/ipo-guides/' ) ); ?>">IPO Guides &amp; FAQs</a></li>
+					<li><a href="<?php echo esc_url( home_url( '/category/subscription-update/' ) ); ?>">Subscription Updates</a></li>
+					<li><a href="<?php echo esc_url( home_url( '/category/ipo-news-analysis/' ) ); ?>">News &amp; Analysis</a></li>
+					<li><a href="<?php echo esc_url( home_url( '/ipo-calendar/' ) ); ?>">IPO Calendar</a></li>
+					<li><a href="<?php echo esc_url( home_url( '/listing-performance/' ) ); ?>">Listing Performance</a></li>
+				</ul>
+			</div>
+
+			<div>
+				<h4 class="footer-col-title">Editorial &amp; Trust</h4>
 				<ul class="footer-nav">
 					<li><a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About us</a></li>
 					<?php if ( get_page_by_path( 'editorial-policy' ) ) : ?>

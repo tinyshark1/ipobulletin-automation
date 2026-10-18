@@ -4,7 +4,7 @@ Theme URI: https://ipobulletin.com/
 Author: IPO Bulletin Team
 Author URI: https://ipobulletin.com/about-us/
 Description: Modern Fintech Theme for IPO Bulletin (Theme 4.0 Style 2: Teal/Navy, High Contrast, Core Web Vitals Optimized)
-Version: 4.0.0-rc9
+Version: 4.0.0-rc10
 License: GNU General Public License v2 or later
 Text Domain: ipobulletin
 */
@@ -660,25 +660,131 @@ table.ipob-table tr:hover td { background: var(--bg-card-hover); }
   margin: 20px 0;
 }
 
-/* ARTICLE BODY */
-.article-body {
-  font-size: 16px;
-  line-height: 1.75;
-  color: var(--text-main);
+/* ARTICLE BODY & TYPOGRAPHY */
+.article-body,
+.entry-content,
+.ipob-post-article {
+  font-size: 18px !important;
+  line-height: 1.8 !important;
+  color: var(--text-main) !important;
 }
-.article-body p { margin-bottom: 20px; }
+.article-body p,
+.entry-content p {
+  font-size: 18px !important;
+  line-height: 1.8 !important;
+  color: var(--text-main) !important;
+  margin-bottom: 22px;
+}
 .article-body h2 {
   font-family: var(--font-headline);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
-  margin: 32px 0 14px;
+  margin: 36px 0 16px;
   letter-spacing: -0.3px;
+  color: var(--text-main);
 }
 .article-body h3 {
   font-family: var(--font-headline);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
-  margin: 24px 0 10px;
+  margin: 28px 0 12px;
+  color: var(--text-main);
+}
+.article-body strong,
+.entry-content strong {
+  color: var(--text-main);
+}
+.article-body a,
+.entry-content a {
+  color: var(--brand-accent);
+  text-decoration: underline;
+}
+
+/* Post Cards & Featured Thumbnails */
+.article-featured-image-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  margin: 20px 0 24px;
+}
+.article-featured-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.post-card-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: block;
+  transition: transform 0.2s ease;
+}
+.ipo-card:hover .post-card-thumb {
+  transform: scale(1.02);
+}
+
+/* Table styling in article body & dark mode contrast */
+.article-body table,
+.entry-content table,
+.table-responsive-wrapper table {
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.6;
+  border-collapse: collapse;
+  margin: 20px 0;
+  color: var(--text-main);
+}
+.article-body th,
+.entry-content th,
+.table-responsive-wrapper th {
+  background: var(--bg-card);
+  color: var(--text-main);
+  padding: 12px 14px;
+  font-weight: 700;
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+.article-body td,
+.entry-content td,
+.table-responsive-wrapper td {
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+[data-theme="dark"] .article-body table,
+[data-theme="dark"] .entry-content table,
+[data-theme="dark"] .table-responsive-wrapper table {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+[data-theme="dark"] .article-body th,
+[data-theme="dark"] .entry-content th,
+[data-theme="dark"] .table-responsive-wrapper th {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #334155;
+}
+[data-theme="dark"] .article-body td,
+[data-theme="dark"] .entry-content td,
+[data-theme="dark"] .table-responsive-wrapper td {
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+/* Suppress duplicate byline and suppress hub/follow boxes on guides */
+.article-body .ipob-editorial-byline-card {
+  display: none !important;
+}
+.category-ipo-guides .ipob-hub-details-box,
+.category-ipo-guides .ipob-follow,
+.category-guides .ipob-hub-details-box,
+.category-guides .ipob-follow {
+  display: none !important;
 }
 
 /* OPTION B FEEDBACK / QUESTION WIDGET */
@@ -870,7 +976,12 @@ footer.site-footer {
   gap: 32px;
   margin-bottom: 32px;
 }
-@media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+@media (min-width: 600px) and (max-width: 899px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+@media (min-width: 900px) {
+  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; }
+}
 .footer-col-title {
   font-family: var(--font-headline);
   font-size: 15px;

@@ -123,6 +123,11 @@ if ( 'listed' === $hub_status ) {
 	<div class="ipo-card-grid">
 		<?php while ( have_posts() ) : the_post(); ?>
 		<article class="ipo-card">
+			<?php if ( has_post_thumbnail() ) : ?>
+				<a href="<?php the_permalink(); ?>" style="display:block; margin-bottom:12px; border-radius:8px; overflow:hidden;">
+					<?php the_post_thumbnail( 'medium_large', array( 'class' => 'post-card-thumb', 'loading' => 'lazy', 'alt' => esc_attr( get_the_title() ) ) ); ?>
+				</a>
+			<?php endif; ?>
 			<div>
 				<div class="hero-pill-row">
 					<span class="badge-teal"><?php echo esc_html( get_the_date( 'j M Y' ) ); ?></span>

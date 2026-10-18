@@ -750,9 +750,11 @@ function ipob_render_open_ipos_content() {
 							<tr>
 								<td class="watch-name ipob-newsable" data-company="<?php echo esc_attr( $row['name'] ); ?>" tabindex="0" title="<?php esc_attr_e( 'Tap for latest news', 'ipo-bulletin' ); ?>">
 									<?php echo esc_html( $row['name'] ); ?> <span class="news-dot">📰</span>
-									<a href="<?php echo esc_url( home_url( '/#allotment-status' ) ); ?>" class="allotment-link" onclick="event.stopPropagation();">
-										<?php esc_html_e( 'Check Allotment ↗', 'ipo-bulletin' ); ?>
-									</a>
+									<?php if ( ! empty( $row['close_date'] ) && strtotime( $row['close_date'] ) < current_time( 'timestamp' ) ) : ?>
+										<a href="<?php echo esc_url( home_url( '/check-allotment/' ) ); ?>" class="allotment-link" onclick="event.stopPropagation();">
+											<?php esc_html_e( 'Check Allotment ↗', 'ipo-bulletin' ); ?>
+										</a>
+									<?php endif; ?>
 								</td>
 								<td class="num"><?php echo esc_html( $row['price_band'] ? $row['price_band'] : '—' ); ?></td>
 								<td><?php echo esc_html( ipob_format_single_date( $row['open_date'] ) ); ?></td>

@@ -49,6 +49,23 @@ $comment_mode = get_theme_mod( 'ipob_comment_system', 'option_b' );
 						</div>
 					</div>
 				</div>
+
+				<div class="article-top-disclosure" style="font-size:13px; color:var(--text-main); margin-top:14px; padding:10px 14px; background:var(--bg-card); border:1px solid var(--border-color); border-left:4px solid var(--brand-accent); border-radius:var(--radius-sm); line-height:1.5;">
+					<strong>Editorial Note:</strong> Independent primary market intelligence. Not SEBI-registered investment advice. Verify all figures with the offer document (RHP) before bidding.
+				</div>
+
+				<?php if ( has_post_thumbnail() ) : ?>
+				<div class="article-featured-image-wrap" style="margin:20px 0 24px; border-radius:var(--radius-md); overflow:hidden; aspect-ratio:16/9; background:var(--bg-card); border:1px solid var(--border-color);">
+					<?php
+					the_post_thumbnail( 'large', array(
+						'class'         => 'article-featured-image',
+						'style'         => 'width:100%; height:100%; object-fit:cover; display:block;',
+						'fetchpriority' => 'high',
+						'loading'       => 'eager',
+					) );
+					?>
+				</div>
+				<?php endif; ?>
 			</header>
 
 			<!-- AUDIO PLAYER SLOT (SHOWN ONLY WHEN AUDIO FILE EXISTS) -->
@@ -76,9 +93,9 @@ $comment_mode = get_theme_mod( 'ipob_comment_system', 'option_b' );
 				<?php the_content(); ?>
 			</div>
 
-			<!-- EDITORIAL ACCOUNTABILITY & TRANSPARENCY -->
-			<div class="author-compliance-notice" style="margin-top:32px;">
-				<strong>Editorial Policy:</strong> IPO figures come from NSE/BSE/SEBI data where available. This article was written with AI assistance. GMP is unofficial. Not investment advice. <a href="<?php echo esc_url( home_url( '/editorial-policy/' ) ); ?>">Read our Editorial Policy</a>.
+			<!-- SEBI STATUTORY COMPLIANCE & RISK NOTICE -->
+			<div class="article-sebi-notice" style="margin:28px 0; padding:14px 18px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-sm); font-size:12px; line-height:1.6; color:var(--text-muted);">
+				<strong>SEBI Regulatory Compliance &amp; Risk Disclosure:</strong> IPO Bulletin is a financial publishing and data analysis portal. It is not registered as an Investment Adviser (IA) or Research Analyst (RA) with SEBI. Content published here is solely for educational and research purposes. Grey Market Premium (GMP) data is unofficial and informal. Equity investments in initial public offerings carry risk of capital loss. Always consult a certified financial advisor.
 			</div>
 
 			<!-- OPTION B FEEDBACK & QUESTION WIDGET (OPEN TO ALL READERS) -->
