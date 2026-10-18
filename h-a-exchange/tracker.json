@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5702,
+      "title": "[LIVING UPDATE] Zetwerk IPO Subscription: 25% Booked on Day 2, ₹143–₹151 Price Band & GMP",
+      "link": "https://ipowatch.in/zetwerk-ipo-subscription-status/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-18 09:58:03 AM IST"
+    },
+    {
       "id": 5574,
       "title": "[LIVING UPDATE] Tonbo Imaging IPO: GMP Signals 71-72% Listing Gain, Day 1 Subscription at 33%",
       "link": "https://ipowatch.in/tonbo-imaging-ipo-gmp-grey-market-premium/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/sathya-agencies-karnataka-expansion-fuels/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-17 11:59:05 AM IST"
-    },
-    {
-      "id": 5450,
-      "title": "[LIVING UPDATE] HD Fire Protect IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBTZlFDamVWNmtsMlAwdnFWdzY4TWNjT2VjLVVXOXNNTTdSLWh5WDVkWHBaY0NoV01uZzdPMms0ZUtybnpNYXRjQkkwWEtyODJIUi1yTVl6aWdBRXhvYWx5TTFKdnJnQ3REaG1BaV84dy0wdzA3dnZFZVpB?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-17 10:59:13 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-18 08:57:46 AM IST",
+  "last_updated_at": "2026-10-18 09:58:03 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 08:57:46 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 09:58:03 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-18T15:28:03+05:30",
+      "outcome": "published",
+      "reason": "#5702",
+      "run_id": "39117316366",
+      "run_number": "1501",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 153,
+        "posts": [
+          5702
+        ]
+      }
+    },
     {
       "at": "2026-10-18T14:27:46+05:30",
       "outcome": "published",
@@ -1192,25 +1211,6 @@
       "run_number": "1435",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-14T23:36:27+05:30",
-      "outcome": "published",
-      "reason": "#5534",
-      "run_id": "38612039919",
-      "run_number": "1434",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 114,
-        "posts": [
-          5534
-        ]
-      }
     }
   ]
 }
