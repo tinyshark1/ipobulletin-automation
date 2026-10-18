@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5544,
+      "title": "[LIVING UPDATE] Jio Platforms IPO: SEBI RHP Filed, Offer Opens Oct 21, Valuation Insights",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-reliance-industries-jio-financial-tata-tech-hdb-financial-and-wipro/articleshow/134954445.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-18 01:59:22 AM IST"
+    },
+    {
       "id": 5386,
       "title": "[LIVING UPDATE] Vaibhav Vyapaar IPO: 3.08x Subscription, ₹51-54 Price Band & Listing Outlook",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1fWU8tWnlVczZKaU55a3lQMGpQYkFCSVAzRXlKZkVHZ1VEaGtCSmpyUXRvek5hQWRaOU51OExOdlFqcVpzSG9zeGxUdzJYQXJQT1E?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/gold-fofs-fresh-investment-halt/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-17 03:58:39 AM IST"
-    },
-    {
-      "id": 5752,
-      "title": "Ujjivan SFB: ₹409 Cr Fundraise, Q2 Profit Jumps 200%, Valuation Impact",
-      "link": "https://ipobulletin.com/market-analysis/ujjivan-sfb-fundraise-q2-profit/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-17 02:59:10 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-17 04:58:11 PM IST",
+  "last_updated_at": "2026-10-18 01:59:22 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-17 04:58:11 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 01:59:22 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-18T07:29:22+05:30",
+      "outcome": "published",
+      "reason": "#5544",
+      "run_id": "39088334819",
+      "run_number": "1493",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 193,
+        "posts": [
+          5544
+        ]
+      }
+    },
     {
       "at": "2026-10-17T22:28:11+05:30",
       "outcome": "published",
@@ -1120,15 +1139,6 @@
       "reason": "IST 01:30: outside the publishing window 07:00-24:00",
       "run_id": "38459368033",
       "run_number": "1382",
-      "event": "schedule",
-      "source": "schedule"
-    },
-    {
-      "at": "2026-10-14T01:03:00+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 01:03: outside the publishing window 07:00-24:00",
-      "run_id": "38455698120",
-      "run_number": "1381",
       "event": "schedule",
       "source": "schedule"
     }
