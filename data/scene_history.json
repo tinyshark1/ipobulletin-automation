@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-04T09:28:06",
-   "slug": "odisha-patnaiks-mismanagement-claim-majhi-govts-economic-focus",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9f1e3631a6667000",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:education",
-   "setting": "in Mumbai",
-   "shot": "medium shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "students in a bright classroom with laptops",
-   "hint_source": "keyword",
-   "hint_sector": "education",
-   "hint_confidence": "medium",
-   "logo": true
-  },
-  {
    "date": "2026-10-04T16:23:45",
    "slug": "india-vix-volatility-index-trends-market-stability-signals",
    "model": "gemini-3.1-flash-image",
@@ -2791,24 +2773,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SANJAY DOSHI \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-18T12:01:23",
+   "slug": "employee-ipo-quota-eligibility-discounts",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "246f574be9494302",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Delhi NCR",
+   "shot": "over-the-shoulder shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "office workers at desks on computers, some looking at stock charts, others filling out forms",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "EMPLOYEE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 11.898
+  "2026-10": 11.965
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 206
+  "2026-10": 207
  },
- "provider_seq": 210,
+ "provider_seq": 211,
  "spend": {
-  "2026-10": 0.063
+  "2026-10": 0.064
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 81,
-   "profile": 51
+   "vision": 82,
+   "profile": 52
   }
  }
 }

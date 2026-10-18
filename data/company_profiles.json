@@ -53,6 +53,12 @@
   "updated": "2026-10-13",
   "what_it_does": "bankers in suits and ties around a large conference table, reviewing financial charts and reports on laptops"
  },
+ "employee": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-10-18",
+  "what_it_does": "office workers at desks on computers, some looking at stock charts, others filling out forms"
+ },
  "european equities": {
   "confidence": "high",
   "sector": "financial_services",

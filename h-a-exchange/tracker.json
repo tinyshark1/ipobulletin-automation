@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5927,
+      "title": "Employee IPO Quota: Eligibility, Discounts & Application Process Explained",
+      "link": "https://ipobulletin.com/ipo-guides/employee-ipo-quota-eligibility-discounts/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-18 12:01:29 PM IST"
+    },
+    {
       "id": 5702,
       "title": "[LIVING UPDATE] Zetwerk IPO Subscription: 25% Booked on Day 2, ₹143–₹151 Price Band & GMP",
       "link": "https://ipowatch.in/zetwerk-ipo-subscription-status/",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1fWU8tWnlVczZKaU55a3lQMGpQYkFCSVAzRXlKZkVHZ1VEaGtCSmpyUXRvek5hQWRaOU51OExOdlFqcVpzSG9zeGxUdzJYQXJQT1E?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-10-17 12:58:43 PM IST"
-    },
-    {
-      "id": 5813,
-      "title": "Sathya Agencies: Karnataka Expansion Fuels IPO Ambitions & Festive Sales",
-      "link": "https://ipobulletin.com/market-analysis/sathya-agencies-karnataka-expansion-fuels/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-17 11:59:05 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-18 09:58:03 AM IST",
+  "last_updated_at": "2026-10-18 12:01:29 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 09:58:03 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 12:01:29 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-18T17:31:29+05:30",
+      "outcome": "published",
+      "reason": "#5927",
+      "run_id": "39125244673",
+      "run_number": "1504",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 5,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 148,
+        "posts": [
+          5927
+        ]
+      }
+    },
     {
       "at": "2026-10-18T17:10:58+05:30",
       "outcome": "held",
@@ -1218,15 +1237,6 @@
           5544
         ]
       }
-    },
-    {
-      "at": "2026-10-15T06:17:24+05:30",
-      "outcome": "outside_window",
-      "reason": "IST 06:17: outside the publishing window 07:00-24:00",
-      "run_id": "38662004864",
-      "run_number": "1437",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
