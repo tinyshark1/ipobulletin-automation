@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-05T01:40:22",
-   "slug": "paramount-syntex-ipo-qib-book-hits-119x-subscription-closes-today",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "7f7b5f7f1d4f371b",
-   "story": "subscription",
-   "sector": null,
-   "scene_id": "product:textiles",
-   "setting": "in Indore",
-   "shot": "low-angle shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "threads of fabric being woven into textiles",
-   "hint_source": "llm",
-   "hint_sector": "textiles",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-05T03:52:56",
    "slug": "googles-gemini-4-argon-ai-power-play-targets-finance-coding-legal-sectors",
    "model": "gemini-3.1-flash-image",
@@ -2795,24 +2777,43 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "TECH MAHINDRA: Q2 RESULTS TRIG \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-19T13:59:28",
+   "slug": "shellz-india-ipo-subscription-final",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "cdcc540f0f0e57b5",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:food_manufacturing",
+   "setting": "in Bengaluru",
+   "shot": "low-angle shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "chocolatiers in aprons decorating chocolates on a conveyor belt in a factory",
+   "hint_source": "profile",
+   "hint_sector": "food_manufacturing",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SHELLZ INDIA \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.11
+  "2026-10": 12.149
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 210
+  "2026-10": 211
  },
- "provider_seq": 214,
+ "provider_seq": 215,
  "spend": {
-  "2026-10": 0.066
+  "2026-10": 0.067
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 84,
-   "profile": 54
+   "vision": 85,
+   "profile": 55
   }
  }
 }

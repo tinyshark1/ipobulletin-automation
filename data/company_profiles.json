@@ -227,6 +227,12 @@
   "updated": "2026-10-13",
   "what_it_does": "economists at desks with computers, charts, and financial newspapers, discussing market data"
  },
+ "shellz india": {
+  "confidence": "high",
+  "sector": "food_manufacturing",
+  "updated": "2026-10-19",
+  "what_it_does": "chocolatiers in aprons decorating chocolates on a conveyor belt in a factory"
+ },
  "srit india limited": {
   "confidence": "medium",
   "sector": "software",
