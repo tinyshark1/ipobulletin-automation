@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-04T16:24:29",
-   "slug": "acme-universal-ipo-market-debut-anticipation-investor-readiness",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "11090e0e0e2c0c19",
-   "story": "listing_day",
-   "sector": null,
-   "scene_id": "story:neutral:0",
-   "setting": "in Coimbatore",
-   "shot": "close-up detail shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-04T17:40:19",
    "slug": "moneyview-debuts-strong-what-upi-volume-slip-means-for-fintech-sector",
    "model": "gemini-3.1-flash-image",
@@ -2793,17 +2775,36 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "IPO BULLETIN \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-19T03:58:39",
+   "slug": "rbi-trillion-liquidity-infusion-signals",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "9898181872dbdb19",
+   "story": "regulation",
+   "sector": null,
+   "scene_id": "story:regulation:3",
+   "setting": "in Pune",
+   "shot": "eye-level candid shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "RBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.032
+  "2026-10": 12.071
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 208
+  "2026-10": 209
  },
- "provider_seq": 212,
+ "provider_seq": 213,
  "spend": {
   "2026-10": 0.065
  },

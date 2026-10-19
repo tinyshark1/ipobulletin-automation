@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5988,
+      "title": "RBI: ₹1 Trillion Liquidity Infusion Signals Banking System Support",
+      "link": "https://ipobulletin.com/market-analysis/rbi-trillion-liquidity-infusion-signals/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-19 03:58:46 AM IST"
+    },
+    {
       "id": 5656,
       "title": "[LIVING UPDATE] 6 Stocks Break 200 DMA: Technical Uptrend Signals & Market Impact",
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/positive-breakout-these-8-stocks-cross-above-their-200-dmas/slideshow/134980669.cms",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1fWU8tWnlVczZKaU55a3lQMGpQYkFCSVAzRXlKZkVHZ1VEaGtCSmpyUXRvek5hQWRaOU51OExOdlFqcVpzSG9zeGxUdzJYQXJQT1E?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-10-17 04:58:11 PM IST"
-    },
-    {
-      "id": 5450,
-      "title": "[LIVING UPDATE] HD Fire Protect IPO: Valuation Insights & Grey Market's Listing Outlook",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBTZlFDamVWNmtsMlAwdnFWdzY4TWNjT2VjLVVXOXNNTTdSLWh5WDVkWHBaY0NoV01uZzdPMms0ZUtybnpNYXRjQkkwWEtyODJIUi1yTVl6aWdBRXhvYWx5TTFKdnJnQ3REaG1BaV84dy0wdzA3dnZFZVpB?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-17 03:58:46 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-19 02:58:49 AM IST",
+  "last_updated_at": "2026-10-19 03:58:46 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-19 02:58:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-19 03:58:46 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-19T09:28:46+05:30",
+      "outcome": "published",
+      "reason": "#5988",
+      "run_id": "39197043113",
+      "run_number": "1513",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 146,
+        "posts": [
+          5988
+        ]
+      }
+    },
     {
       "at": "2026-10-19T08:28:49+05:30",
       "outcome": "published",
@@ -1205,28 +1224,6 @@
         "candidates": 168,
         "posts": [
           5584
-        ]
-      }
-    },
-    {
-      "at": "2026-10-15T12:30:58+05:30",
-      "outcome": "published",
-      "reason": "#5578",
-      "run_id": "38695348802",
-      "run_number": "1443",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [
-          5574,
-          5576
-        ],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          5578
         ]
       }
     }
