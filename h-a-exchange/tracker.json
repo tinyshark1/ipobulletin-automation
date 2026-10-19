@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5576,
+      "title": "[LIVING UPDATE] Sahajanand Medical IPO: ₹475 Cr Issue, Price Band ₹327–₹344 & GMP Signals",
+      "link": "https://ipowatch.in/sahajanand-medical-technologies-ipo-gmp-grey-market-premium/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-19 05:58:32 AM IST"
+    },
+    {
       "id": 5584,
       "title": "[LIVING UPDATE] Bonfiglioli Transmissions IPO: GMP at 30%, Day 1 Subscription & Anchor Investor Details",
       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNeHpRUkNULXRGYkZaLUZSZlFwdjA4UW10SFBfWXlXaDRvZGFCVi1wVU5uSE9HZ0FFaFFES1NvZnBFMmxTZzhRcjRUanZGaTZPVnl4NHBLUjNNVV9HbmZ1djBuNl9WQUhSZXdqekhWY1h0VTczNjZsRnZWWkJfelhGVFJfYmpaSE1yNnc?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/sensex-fell-pts-oil-spike/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-18 02:59:02 AM IST"
-    },
-    {
-      "id": 5544,
-      "title": "[LIVING UPDATE] Jio Platforms IPO: SEBI RHP Filed, Offer Opens Oct 21, Valuation Insights",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-reliance-industries-jio-financial-tata-tech-hdb-financial-and-wipro/articleshow/134954445.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-18 01:59:22 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-19 04:57:45 AM IST",
+  "last_updated_at": "2026-10-19 05:58:32 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-19 04:57:45 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-19 05:58:32 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-19T11:28:32+05:30",
+      "outcome": "published",
+      "reason": "#5576",
+      "run_id": "39207196976",
+      "run_number": "1515",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 151,
+        "posts": [
+          5576
+        ]
+      }
+    },
     {
       "at": "2026-10-19T10:27:45+05:30",
       "outcome": "published",
@@ -1205,25 +1224,6 @@
         "candidates": 177,
         "posts": [
           5597
-        ]
-      }
-    },
-    {
-      "at": "2026-10-15T14:32:40+05:30",
-      "outcome": "published",
-      "reason": "#5590",
-      "run_id": "38709284025",
-      "run_number": "1445",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          5590
         ]
       }
     }
