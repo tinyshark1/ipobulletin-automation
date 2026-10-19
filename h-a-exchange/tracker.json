@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5574,
+      "title": "[LIVING UPDATE] Tonbo Imaging IPO: GMP Signals 71-72% Listing Gain, Day 1 Subscription at 33%",
+      "link": "https://ipowatch.in/tonbo-imaging-ipo-gmp-grey-market-premium/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-19 06:46:16 AM IST"
+    },
+    {
       "id": 5576,
       "title": "[LIVING UPDATE] Sahajanand Medical IPO: ₹475 Cr Issue, Price Band ₹327–₹344 & GMP Signals",
       "link": "https://ipowatch.in/sahajanand-medical-technologies-ipo-gmp-grey-market-premium/",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1fWU8tWnlVczZKaU55a3lQMGpQYkFCSVAzRXlKZkVHZ1VEaGtCSmpyUXRvek5hQWRaOU51OExOdlFqcVpzSG9zeGxUdzJYQXJQT1E?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-10-18 03:59:43 AM IST"
-    },
-    {
-      "id": 5868,
-      "title": "Why Sensex Fell 548 Pts: Oil Spike, FII Outflows & Market Outlook",
-      "link": "https://ipobulletin.com/market-analysis/sensex-fell-pts-oil-spike/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-18 02:59:02 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-19 05:58:32 AM IST",
+  "last_updated_at": "2026-10-19 06:46:16 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-19 05:58:32 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-19 06:46:16 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-19T12:16:16+05:30",
+      "outcome": "published",
+      "reason": "#5574",
+      "run_id": "39211649608",
+      "run_number": "1516",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 106,
+        "posts": [
+          5574
+        ]
+      }
+    },
     {
       "at": "2026-10-19T11:28:32+05:30",
       "outcome": "published",
@@ -1205,25 +1224,6 @@
         "candidates": 178,
         "posts": [
           5603
-        ]
-      }
-    },
-    {
-      "at": "2026-10-15T15:28:59+05:30",
-      "outcome": "published",
-      "reason": "#5597",
-      "run_id": "38716669301",
-      "run_number": "1446",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          5597
         ]
       }
     }
