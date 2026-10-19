@@ -123,9 +123,13 @@ if ( 'listed' === $hub_status ) {
 	<div class="ipo-card-grid">
 		<?php while ( have_posts() ) : the_post(); ?>
 		<article class="ipo-card">
-			<?php if ( has_post_thumbnail() ) : ?>
+			<?php
+			$card_thumb = function_exists( 'ipob_get_safe_post_thumbnail_html' )
+				? ipob_get_safe_post_thumbnail_html( get_the_ID(), 'medium_large', 'post-card-thumb' )
+				: ( has_post_thumbnail() ? get_the_post_thumbnail( get_the_ID(), 'medium_large', array( 'class' => 'post-card-thumb', 'loading' => 'lazy', 'alt' => esc_attr( get_the_title() ) ) ) : '' );
+			if ( ! empty( $card_thumb ) ) : ?>
 				<a href="<?php the_permalink(); ?>" style="display:block; margin-bottom:12px; border-radius:8px; overflow:hidden;">
-					<?php the_post_thumbnail( 'medium_large', array( 'class' => 'post-card-thumb', 'loading' => 'lazy', 'alt' => esc_attr( get_the_title() ) ) ); ?>
+					<?php echo $card_thumb; ?>
 				</a>
 			<?php endif; ?>
 			<div>

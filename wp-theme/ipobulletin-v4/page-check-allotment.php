@@ -10,7 +10,7 @@ get_header();
 	<header style="margin-bottom:24px;">
 		<span class="badge-teal" style="margin-bottom:8px;">Official Allotment Portals</span>
 		<h1 class="hero-title">Check IPO Allotment Status Online</h1>
-		<p class="hero-sub">Direct, verified access to official registrar portals and exchange query engines for all Mainboard &amp; SME IPOs.</p>
+		<p class="hero-sub">Direct links to official registrar portals and exchange pages for all Mainboard &amp; SME IPOs.</p>
 	</header>
 
 	<main id="main-content" role="main">

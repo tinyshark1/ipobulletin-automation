@@ -224,6 +224,11 @@ function ipob_format_crore( $val ) {
 	}
 }
 
+/** ---------- Helper: Live Automated Current Time (IST) ---------- */
+function ipob_get_current_ist_time() {
+	return wp_date( 'j M Y, H:i', current_time( 'timestamp' ), new DateTimeZone( 'Asia/Kolkata' ) ) . ' IST';
+}
+
 /** ---------- Helper: Live Market Data with Timestamp ---------- */
 function ipob_get_live_market_status() {
 	$indices = function_exists( 'ipob_get_ticker_indices' ) ? ipob_get_ticker_indices() : array();
@@ -247,7 +252,7 @@ function ipob_get_live_market_status() {
 		if ( ! empty( $latest ) ) {
 			$timestamp = wp_date( 'j M Y, H:i', get_post_time( 'U', true, $latest[0]->ID ), new DateTimeZone( 'Asia/Kolkata' ) ) . ' IST';
 		} else {
-			$timestamp = '16 Oct 2026, 15:31 IST';
+			$timestamp = ipob_get_current_ist_time();
 		}
 	}
 

@@ -109,4 +109,49 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
   }
+
+  // 4. Automated Live IST Clock (ticking in real-time, resilient to page caching)
+  var clockEl = document.querySelector('[data-ist-clock]');
+  if (clockEl) {
+    var istFormatter = null;
+    try {
+      istFormatter = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
+    } catch (e) {
+      istFormatter = null;
+    }
+
+    function updateLiveIST() {
+      var now = new Date();
+      var formatted = '';
+      if (istFormatter) {
+        try {
+          formatted = istFormatter.format(now) + ' IST';
+        } catch (e) {
+          formatted = '';
+        }
+      }
+      if (!formatted) {
+        var utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        var ist = new Date(utc + (3600000 * 5.5));
+        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        var h = String(ist.getHours()).padStart(2, '0');
+        var m = String(ist.getMinutes()).padStart(2, '0');
+        formatted = ist.getDate() + ' ' + months[ist.getMonth()] + ' ' + ist.getFullYear() + ', ' + h + ':' + m + ' IST';
+      }
+      if (clockEl.textContent !== formatted) {
+        clockEl.textContent = formatted;
+      }
+    }
+
+    updateLiveIST();
+    setInterval(updateLiveIST, 1000);
+  }
 });

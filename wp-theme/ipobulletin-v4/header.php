@@ -16,15 +16,22 @@ $market = ipob_get_live_market_status();
 <!-- TICKER STRIP -->
 <div class="ticker-bar">
 	<div class="ticker-inner">
-		<span class="ticker-timestamp">
-			<?php if ( ! empty( $market['timestamp'] ) && '—' !== $market['timestamp'] ) : ?>
-				<span class="pulse-dot" style="background:#10B981;"></span>
-				<?php echo esc_html( $market['timestamp'] ); ?>
-			<?php else : ?>
-				<span class="pulse-dot" style="background:#10B981;"></span>
-				16 Oct 2026, 15:31 IST
-			<?php endif; ?>
+		<span class="ticker-timestamp" id="ipob-ticker-clock" title="Current Indian Standard Time (IST)">
+			<span class="pulse-dot" style="background:#10B981;"></span>
+			<span class="ticker-clock-time" data-ist-clock><?php echo esc_html( function_exists( 'ipob_get_current_ist_time' ) ? ipob_get_current_ist_time() : ( wp_date( 'j M Y, H:i', current_time( 'timestamp' ), new DateTimeZone( 'Asia/Kolkata' ) ) . ' IST' ) ); ?></span>
 		</span>
+		<script>
+		(function(){
+			try {
+				var el = document.querySelector('[data-ist-clock]');
+				if (el) {
+					var d = new Date();
+					var f = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+					el.textContent = f.format(d) + ' IST';
+				}
+			} catch(e){}
+		})();
+		</script>
 		<?php if ( ! empty( $market['nifty50'] ) && '—' !== $market['nifty50'] ) : ?>
 			<div class="ticker-item" data-tooltip="NSE delayed data as of <?php echo esc_attr( $market['timestamp'] ); ?>" title="NSE delayed data as of <?php echo esc_attr( $market['timestamp'] ); ?>">
 				<span class="ticker-label">NIFTY 50</span>

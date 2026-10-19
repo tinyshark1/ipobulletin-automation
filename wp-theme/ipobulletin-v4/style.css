@@ -4,7 +4,7 @@ Theme URI: https://ipobulletin.com/
 Author: IPO Bulletin Team
 Author URI: https://ipobulletin.com/about-us/
 Description: Modern Fintech Theme for IPO Bulletin (Theme 4.0 Style 2: Teal/Navy, High Contrast, Core Web Vitals Optimized)
-Version: 4.0.0-rc13
+Version: 4.0.0-rc14
 License: GNU General Public License v2 or later
 Text Domain: ipobulletin
 */
@@ -402,6 +402,17 @@ header.site-header {
 .pulse-dot {
   width: 8px; height: 8px; border-radius: 50%;
   background: currentColor;
+  display: inline-block;
+  animation: ipob-pulse 2s infinite ease-in-out;
+}
+@keyframes ipob-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot {
+    animation: none;
+  }
 }
 .quick-stat-row {
   display: flex;
