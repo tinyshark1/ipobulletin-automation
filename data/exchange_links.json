@@ -133,15 +133,6 @@
   "name": "Bonfiglioli Transmissions Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BONFIG&series=EQ&type=Active"
  },
- "caliberminingandlogistics": {
-  "dates": [
-   "2026-07-17",
-   "2026-07-21",
-   "2026-07-24"
-  ],
-  "name": "Caliber Mining and Logistics Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CMLL&series=EQ&type=Past"
- },
  "coreintegraconsultingservices": {
   "dates": [
    "2026-09-23",
@@ -222,6 +213,14 @@
   ],
   "name": "Fascinate Textiles Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FASCINATE&series=SME&type=Past"
+ },
+ "fusioncx": {
+  "dates": [
+   "2026-10-14",
+   "2026-10-16"
+  ],
+  "name": "Fusion CX Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FUSIONCX&series=EQ&type=Past"
  },
  "gajaalternativeassetmanagement": {
   "dates": [
@@ -614,6 +613,14 @@
   ],
   "name": "Qualiance International Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=QUALIANCE&series=SME&type=Past"
+ },
+ "ravitaengineeringservices": {
+  "dates": [
+   "2026-10-14",
+   "2026-10-16"
+  ],
+  "name": "Ravita Engineering Services Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RAVITA&series=SME&type=Past"
  },
  "raysofbeliefforprofitsocialenterprisefpse": {
   "dates": [

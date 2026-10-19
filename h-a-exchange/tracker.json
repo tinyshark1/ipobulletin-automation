@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6031,
+      "title": "Core4 Engineers IPO: Price Band ₹88–₹93, Lot Size, Retail Investment & SME Details",
+      "link": "https://ipobulletin.com/ipo-news-analysis/core4-engineers-ipo-price-band/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-19 12:00:55 PM IST"
+    },
+    {
       "id": 5360,
       "title": "[LIVING UPDATE] Ravita Engg. IPO: Price Band ₹105–₹112, Issue Size & Key Offer Details",
       "link": "https://ipowatch.in/ravita-engg-nse-sme-ipo-review-by-dilip-davda/",
@@ -98,21 +105,33 @@
       "link": "https://ipowatch.in/tonbo-imaging-ipo-gmp-grey-market-premium/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-18 08:57:46 AM IST"
-    },
-    {
-      "id": 5900,
-      "title": "Sanjay Doshi: Manufacturing, Healthcare, Financialisation to Drive India's Wealth",
-      "link": "https://ipobulletin.com/expert-opinions/sanjay-doshi-manufacturing-healthcare-financialisation/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-18 08:01:12 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-19 10:57:45 AM IST",
+  "last_updated_at": "2026-10-19 12:00:55 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-19 10:57:45 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-19 12:00:55 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-19T17:30:55+05:30",
+      "outcome": "published",
+      "reason": "#6031",
+      "run_id": "39248427350",
+      "run_number": "1522",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 181,
+        "posts": [
+          6031
+        ]
+      }
+    },
     {
       "at": "2026-10-19T16:27:45+05:30",
       "outcome": "published",
@@ -1215,25 +1234,6 @@
         "candidates": 182,
         "posts": [
           5626
-        ]
-      }
-    },
-    {
-      "at": "2026-10-15T19:29:09+05:30",
-      "outcome": "published",
-      "reason": "#5620",
-      "run_id": "38747019468",
-      "run_number": "1451",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 181,
-        "posts": [
-          5620
         ]
       }
     }
