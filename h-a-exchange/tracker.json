@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5975,
+      "title": "HDFC Bank, ICICI Bank Q2 Results: Asset Quality Improves, Nifty Rises 0.65%",
+      "link": "https://ipobulletin.com/market-analysis/hdfc-bank-icici-bank-q2/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-19 01:58:59 AM IST"
+    },
+    {
       "id": 5947,
       "title": "IPO Bulletin: Non-Financial Topic – Article Generation Skipped",
       "link": "https://ipobulletin.com/market-analysis/ipo-bulletin-non-financial-topic-article/",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1fWU8tWnlVczZKaU55a3lQMGpQYkFCSVAzRXlKZkVHZ1VEaGtCSmpyUXRvek5hQWRaOU51OExOdlFqcVpzSG9zeGxUdzJYQXJQT1E?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-10-17 02:58:53 PM IST"
-    },
-    {
-      "id": 5833,
-      "title": "Anthropic IPO: Revenue Slowdown Reshapes Valuation Analysis",
-      "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-revenue-slowdown-reshapes/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-17 01:58:51 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-18 12:58:27 PM IST",
+  "last_updated_at": "2026-10-19 01:58:59 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-18 12:58:27 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-19 01:58:59 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-19T07:28:59+05:30",
+      "outcome": "published",
+      "reason": "#5975",
+      "run_id": "39187647890",
+      "run_number": "1511",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 138,
+        "posts": [
+          5975
+        ]
+      }
+    },
     {
       "at": "2026-10-18T20:27:49+05:30",
       "outcome": "api_error",
@@ -1210,25 +1229,6 @@
         "candidates": 103,
         "posts": [
           5569
-        ]
-      }
-    },
-    {
-      "at": "2026-10-15T10:29:49+05:30",
-      "outcome": "published",
-      "reason": "#5562",
-      "run_id": "38684185290",
-      "run_number": "1441",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 180,
-        "posts": [
-          5562
         ]
       }
     }
