@@ -77,5 +77,19 @@
       "reason": "Issue closed, awaiting allotment and listing"
     },
     "updated_at": "2026-10-19T15:28:13.203123+05:30"
+  },
+  "5360": {
+    "hash": "2038002b10a6d39e575adc631cce78ab60f1b2e74ba8f3807a056282f5275cef",
+    "facts": {
+      "milestone": "awaiting-listing",
+      "total_sub": "0.00x",
+      "qib_sub": "0.00x",
+      "nii_sub": "0.00x",
+      "registrar": "MUFG Intime India Private Limited",
+      "price_band": "{'min': 105.0, 'max': 112.0, 'currency': 'INR'}",
+      "issue_size": "{'shares': None, 'amount': None} Cr",
+      "reason": "Issue closed, awaiting allotment and listing"
+    },
+    "updated_at": "2026-10-19T16:27:42.553719+05:30"
   }
 }
