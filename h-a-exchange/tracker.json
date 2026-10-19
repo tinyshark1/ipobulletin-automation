@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6038,
+      "title": "IPO 'Objects of the Issue' Explained: How to Read Where Your Money Goes",
+      "link": "https://ipobulletin.com/ipo-guides/ipo-objects-issue-explained-read/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-19 01:03:29 PM IST"
+    },
+    {
       "id": 6031,
       "title": "Core4 Engineers IPO: Price Band ₹88–₹93, Lot Size, Retail Investment & SME Details",
       "link": "https://ipobulletin.com/ipo-news-analysis/core4-engineers-ipo-price-band/",
@@ -98,21 +105,33 @@
       "link": "https://ipowatch.in/zetwerk-ipo-subscription-status/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-18 09:58:03 AM IST"
-    },
-    {
-      "id": 5574,
-      "title": "[LIVING UPDATE] Tonbo Imaging IPO: GMP Signals 71-72% Listing Gain, Day 1 Subscription at 33%",
-      "link": "https://ipowatch.in/tonbo-imaging-ipo-gmp-grey-market-premium/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-18 08:57:46 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-19 12:00:55 PM IST",
+  "last_updated_at": "2026-10-19 01:03:29 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-19 12:00:55 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-19 01:03:29 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-19T18:33:29+05:30",
+      "outcome": "published",
+      "reason": "#6038",
+      "run_id": "39256039765",
+      "run_number": "1523",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 5,
+        "drafts": [],
+        "api_errors": 1,
+        "recovery": true,
+        "candidates": 176,
+        "posts": [
+          6038
+        ]
+      }
+    },
     {
       "at": "2026-10-19T17:30:55+05:30",
       "outcome": "published",
@@ -1216,25 +1235,6 @@
         "api_errors": 0,
         "recovery": false,
         "candidates": 121
-      }
-    },
-    {
-      "at": "2026-10-15T20:31:14+05:30",
-      "outcome": "published",
-      "reason": "#5626",
-      "run_id": "38756245601",
-      "run_number": "1452",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 182,
-        "posts": [
-          5626
-        ]
       }
     }
   ]
