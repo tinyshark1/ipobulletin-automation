@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5574,
+      "title": "[LIVING UPDATE] Tonbo Imaging IPO Subscription: 140x Booked, QIB vs Retail Demand & GMP Today",
+      "link": "https://ipowatch.in/tonbo-imaging-ipo-gmp-grey-market-premium/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-20 11:56:16 AM IST"
+    },
+    {
       "id": 5702,
       "title": "[LIVING UPDATE] Zetwerk IPO Subscription: 25% Booked on Day 2, ₹143–₹151 Price Band & GMP",
       "link": "https://ipowatch.in/zetwerk-ipo-subscription-status/",
@@ -98,21 +105,33 @@
       "link": "https://ipowatch.in/zetwerk-ipo-subscription-status/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-19 08:57:34 AM IST"
-    },
-    {
-      "id": 6010,
-      "title": "Tech Mahindra: Q2 Results Trigger 22% Rally, Profit Booking & Future Outlook",
-      "link": "https://ipobulletin.com/market-analysis/tech-mahindra-q2-results-trigger/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-19 08:00:25 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-20 08:57:35 AM IST",
+  "last_updated_at": "2026-10-20 11:56:16 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-20 08:57:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-20 11:56:16 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-20T17:26:16+05:30",
+      "outcome": "published",
+      "reason": "#5574",
+      "run_id": "39418300314",
+      "run_number": "1540",
+      "event": "workflow_dispatch",
+      "source": "wp-admin",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 113,
+        "posts": [
+          5574
+        ]
+      }
+    },
     {
       "at": "2026-10-20T16:27:45+05:30",
       "outcome": "not_due",
@@ -1211,25 +1230,6 @@
         "candidates": 190,
         "posts": [
           5727
-        ]
-      }
-    },
-    {
-      "at": "2026-10-16T20:31:06+05:30",
-      "outcome": "published",
-      "reason": "#5720",
-      "run_id": "38919854068",
-      "run_number": "1471",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 191,
-        "posts": [
-          5720
         ]
       }
     }
