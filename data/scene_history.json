@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-05T06:59:48",
-   "slug": "swiggy-ipo-valuation-analysis-quick-commerce-metrics-key-risks",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "6f6c2f1537164e4d",
-   "story": "ipo_open",
-   "sector": "retail",
-   "scene_id": "product:retail",
-   "setting": "in Coimbatore",
-   "shot": "over-the-shoulder shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "shoppers with trolleys in a bright supermarket aisle",
-   "hint_source": "keyword",
-   "hint_sector": "retail",
-   "hint_confidence": "high",
-   "logo": true
-  },
-  {
    "date": "2026-10-05T07:52:39",
    "slug": "dove-soft-ipo-sme-market-entry-ai-led-engagement-strategy",
    "model": "gemini-2.5-flash-image",
@@ -2798,23 +2780,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "NIKKEI 225 \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-20T11:58:43",
+   "slug": "meta-platforms-q3-results-ai",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "2720108830293193",
+   "story": "results",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Kolkata",
+   "shot": "medium shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "META PLATFORMS Q3 RESULTS \u00b7 Q3 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.283
+  "2026-10": 12.322
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 213
+  "2026-10": 214
  },
- "provider_seq": 217,
+ "provider_seq": 218,
  "spend": {
-  "2026-10": 0.0684
+  "2026-10": 0.0688
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 87,
+   "vision": 88,
    "profile": 56
   }
  }

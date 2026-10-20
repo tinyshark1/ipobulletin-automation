@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6129,
+      "title": "Meta Platforms Q3 Results: AI Spending, Muse Adoption & Revenue Growth Focus",
+      "link": "https://ipobulletin.com/market-analysis/meta-platforms-q3-results-ai/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-20 11:58:50 AM IST"
+    },
+    {
       "id": 5574,
       "title": "[LIVING UPDATE] Tonbo Imaging IPO Subscription: 140x Booked, QIB vs Retail Demand & GMP Today",
       "link": "https://ipowatch.in/tonbo-imaging-ipo-gmp-grey-market-premium/",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/ashish-kacholia-mukul-agrawal-others-invest-rs-120-crore-in-ipo-bound-fusion-cx/articleshow/134867844.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-10-19 09:58:16 AM IST"
-    },
-    {
-      "id": 5702,
-      "title": "[LIVING UPDATE] Zetwerk IPO Subscription: 25% Booked on Day 2, ₹143–₹151 Price Band & GMP",
-      "link": "https://ipowatch.in/zetwerk-ipo-subscription-status/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-19 08:57:34 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-20 11:56:16 AM IST",
+  "last_updated_at": "2026-10-20 11:58:50 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-20 11:56:16 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-20 11:58:50 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-20T17:28:50+05:30",
+      "outcome": "published",
+      "reason": "#6129",
+      "run_id": "39418556074",
+      "run_number": "1541",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 174,
+        "posts": [
+          6129
+        ]
+      }
+    },
     {
       "at": "2026-10-20T17:26:16+05:30",
       "outcome": "published",
@@ -1212,25 +1231,6 @@
         "api_errors": 0,
         "recovery": false,
         "candidates": 128
-      }
-    },
-    {
-      "at": "2026-10-16T21:29:07+05:30",
-      "outcome": "published",
-      "reason": "#5727",
-      "run_id": "38928015032",
-      "run_number": "1472",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 190,
-        "posts": [
-          5727
-        ]
       }
     }
   ]
