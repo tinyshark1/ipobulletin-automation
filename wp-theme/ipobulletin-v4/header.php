@@ -33,7 +33,7 @@ $market = ipob_get_live_market_status();
 		})();
 		</script>
 		<?php if ( ! empty( $market['nifty50'] ) && '—' !== $market['nifty50'] ) : ?>
-			<div class="ticker-item" data-tooltip="NSE delayed data as of <?php echo esc_attr( $market['timestamp'] ); ?>" title="NSE delayed data as of <?php echo esc_attr( $market['timestamp'] ); ?>">
+			<div class="ticker-item" data-tooltip="NSE benchmark index as of <?php echo esc_attr( $market['timestamp'] ); ?>" title="NSE benchmark index as of <?php echo esc_attr( $market['timestamp'] ); ?>">
 				<span class="ticker-label">NIFTY 50</span>
 				<span class="ticker-val tnum"><?php echo esc_html( $market['nifty50'] ); ?></span>
 				<?php if ( ! empty( $market['nifty_chg'] ) && '—' !== $market['nifty_chg'] ) : ?>
@@ -42,13 +42,53 @@ $market = ipob_get_live_market_status();
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>
+		<?php if ( ! empty( $market['banknifty'] ) && '—' !== $market['banknifty'] ) : ?>
+			<div class="ticker-item" data-tooltip="NSE banking sector index as of <?php echo esc_attr( $market['timestamp'] ); ?>" title="NSE banking sector index as of <?php echo esc_attr( $market['timestamp'] ); ?>">
+				<span class="ticker-label">BANK NIFTY</span>
+				<span class="ticker-val tnum"><?php echo esc_html( $market['banknifty'] ); ?></span>
+				<?php if ( ! empty( $market['banknifty_chg'] ) && '—' !== $market['banknifty_chg'] ) : ?>
+					<?php $is_down = strpos( $market['banknifty_chg'], '-' ) === 0; ?>
+					<span class="ticker-delta <?php echo $is_down ? 'down' : 'up'; ?>"><?php echo esc_html( $market['banknifty_chg'] ); ?></span>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
 		<?php if ( ! empty( $market['sensex'] ) && '—' !== $market['sensex'] ) : ?>
-			<div class="ticker-item" data-tooltip="BSE delayed data as of <?php echo esc_attr( $market['timestamp'] ); ?>" title="BSE delayed data as of <?php echo esc_attr( $market['timestamp'] ); ?>">
+			<div class="ticker-item" data-tooltip="BSE benchmark index as of <?php echo esc_attr( $market['timestamp'] ); ?>" title="BSE benchmark index as of <?php echo esc_attr( $market['timestamp'] ); ?>">
 				<span class="ticker-label">SENSEX</span>
 				<span class="ticker-val tnum"><?php echo esc_html( $market['sensex'] ); ?></span>
 				<?php if ( ! empty( $market['sensex_chg'] ) && '—' !== $market['sensex_chg'] ) : ?>
 					<?php $is_down = strpos( $market['sensex_chg'], '-' ) === 0; ?>
 					<span class="ticker-delta <?php echo $is_down ? 'down' : 'up'; ?>"><?php echo esc_html( $market['sensex_chg'] ); ?></span>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
+		<?php if ( ! empty( $market['vix'] ) && '—' !== $market['vix'] ) : ?>
+			<div class="ticker-item" data-tooltip="India Volatility Index as of <?php echo esc_attr( $market['timestamp'] ); ?>" title="India Volatility Index as of <?php echo esc_attr( $market['timestamp'] ); ?>">
+				<span class="ticker-label">INDIA VIX</span>
+				<span class="ticker-val tnum"><?php echo esc_html( $market['vix'] ); ?></span>
+				<?php if ( ! empty( $market['vix_chg'] ) && '—' !== $market['vix_chg'] ) : ?>
+					<?php $is_down = strpos( $market['vix_chg'], '-' ) === 0; ?>
+					<span class="ticker-delta <?php echo $is_down ? 'down' : 'up'; ?>"><?php echo esc_html( $market['vix_chg'] ); ?></span>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
+		<?php if ( ! empty( $market['gold'] ) && '—' !== $market['gold'] ) : ?>
+			<div class="ticker-item" data-tooltip="Gold (COMEX $/oz) as of <?php echo esc_attr( $market['timestamp'] ); ?>" title="Gold (COMEX $/oz) as of <?php echo esc_attr( $market['timestamp'] ); ?>">
+				<span class="ticker-label">GOLD</span>
+				<span class="ticker-val tnum">$<?php echo esc_html( $market['gold'] ); ?></span>
+				<?php if ( ! empty( $market['gold_chg'] ) && '—' !== $market['gold_chg'] ) : ?>
+					<?php $is_down = strpos( $market['gold_chg'], '-' ) === 0; ?>
+					<span class="ticker-delta <?php echo $is_down ? 'down' : 'up'; ?>"><?php echo esc_html( $market['gold_chg'] ); ?></span>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
+		<?php if ( ! empty( $market['crude'] ) && '—' !== $market['crude'] ) : ?>
+			<div class="ticker-item" data-tooltip="Brent Crude Oil ($/bbl) as of <?php echo esc_attr( $market['timestamp'] ); ?>" title="Brent Crude Oil ($/bbl) as of <?php echo esc_attr( $market['timestamp'] ); ?>">
+				<span class="ticker-label">CRUDE</span>
+				<span class="ticker-val tnum">$<?php echo esc_html( $market['crude'] ); ?></span>
+				<?php if ( ! empty( $market['crude_chg'] ) && '—' !== $market['crude_chg'] ) : ?>
+					<?php $is_down = strpos( $market['crude_chg'], '-' ) === 0; ?>
+					<span class="ticker-delta <?php echo $is_down ? 'down' : 'up'; ?>"><?php echo esc_html( $market['crude_chg'] ); ?></span>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>

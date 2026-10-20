@@ -262,19 +262,39 @@ function ipob_get_live_market_status() {
 	$nifty50_val = ! empty( $indices['NIFTY 50']['value'] ) ? number_format( (float) $indices['NIFTY 50']['value'], 2 ) : '—';
 	$nifty50_pct = isset( $indices['NIFTY 50']['change_pct'] ) ? sprintf( '%+.2f%%', $indices['NIFTY 50']['change_pct'] ) : '';
 
+	$banknifty_val = ! empty( $indices['BANK NIFTY']['value'] ) ? number_format( (float) $indices['BANK NIFTY']['value'], 2 ) : '—';
+	$banknifty_pct = isset( $indices['BANK NIFTY']['change_pct'] ) ? sprintf( '%+.2f%%', $indices['BANK NIFTY']['change_pct'] ) : '';
+
 	$sensex_val = ! empty( $indices['SENSEX']['value'] ) ? number_format( (float) $indices['SENSEX']['value'], 2 ) : '—';
 	$sensex_pct = isset( $indices['SENSEX']['change_pct'] ) ? sprintf( '%+.2f%%', $indices['SENSEX']['change_pct'] ) : '';
+
+	$vix_val = ! empty( $indices['INDIA VIX']['value'] ) ? number_format( (float) $indices['INDIA VIX']['value'], 2 ) : '—';
+	$vix_pct = isset( $indices['INDIA VIX']['change_pct'] ) ? sprintf( '%+.2f%%', $indices['INDIA VIX']['change_pct'] ) : '';
+
+	$gold_val = ! empty( $indices['GOLD']['value'] ) ? number_format( (float) $indices['GOLD']['value'], 2 ) : '—';
+	$gold_pct = isset( $indices['GOLD']['change_pct'] ) ? sprintf( '%+.2f%%', $indices['GOLD']['change_pct'] ) : '';
+
+	$crude_val = ! empty( $indices['BRENT CRUDE']['value'] ) ? number_format( (float) $indices['BRENT CRUDE']['value'], 2 ) : '—';
+	$crude_pct = isset( $indices['BRENT CRUDE']['change_pct'] ) ? sprintf( '%+.2f%%', $indices['BRENT CRUDE']['change_pct'] ) : '';
 
 	$usdinr_val = ! empty( $indices['USDINR']['value'] ) ? number_format( (float) $indices['USDINR']['value'], 2 ) : '—';
 
 	return array(
-		'status'     => $status,
-		'usdinr'     => $usdinr_val,
-		'nifty50'    => $nifty50_val,
-		'nifty_chg'  => $nifty50_pct,
-		'sensex'     => $sensex_val,
-		'sensex_chg' => $sensex_pct,
-		'timestamp'  => $timestamp,
+		'status'        => $status,
+		'usdinr'        => $usdinr_val,
+		'nifty50'       => $nifty50_val,
+		'nifty_chg'     => $nifty50_pct,
+		'banknifty'     => $banknifty_val,
+		'banknifty_chg' => $banknifty_pct,
+		'sensex'        => $sensex_val,
+		'sensex_chg'    => $sensex_pct,
+		'vix'           => $vix_val,
+		'vix_chg'       => $vix_pct,
+		'gold'          => $gold_val,
+		'gold_chg'      => $gold_pct,
+		'crude'         => $crude_val,
+		'crude_chg'     => $crude_pct,
+		'timestamp'     => $timestamp,
 	);
 }
 

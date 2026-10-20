@@ -95,9 +95,13 @@ function ipob_get_ticker_indices() {
 	if ( false !== $cached && ! empty( $cached ) ) return $cached;
 
 	$symbols = array(
-		'NIFTY 50'   => '^NSEI',
-		'BANK NIFTY' => '^NSEBANK',
-		'SENSEX'     => '^BSESN',
+		'NIFTY 50'    => '^NSEI',
+		'BANK NIFTY'  => '^NSEBANK',
+		'SENSEX'      => '^BSESN',
+		'INDIA VIX'   => '^INDIAVIX',
+		'GOLD'        => 'GC=F',
+		'BRENT CRUDE' => 'BZ=F',
+		'USDINR'      => 'INR=X',
 	);
 	$out = array();
 	foreach ( $symbols as $label => $symbol ) {
@@ -157,6 +161,7 @@ function ipob_get_all_indian_indices() {
 		'SENSEX'            => '^BSESN',
 		'NIFTY 50'          => '^NSEI',
 		'NIFTY BANK'        => '^NSEBANK',
+		'INDIA VIX'         => '^INDIAVIX',
 		'NIFTY IT'          => '^CNXIT',
 		'NIFTY AUTO'        => '^CNXAUTO',
 		'NIFTY NEXT 50'     => '^NSMIDCP',
