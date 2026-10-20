@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-05T05:09:06",
-   "slug": "jio-platforms-ipo-valuation-analysis-issue-size-key-investor-insights",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "21332329338783c0",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:neutral:2",
-   "setting": "in Chennai",
-   "shot": "close-up detail shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-05T06:59:48",
    "slug": "swiggy-ipo-valuation-analysis-quick-commerce-metrics-key-risks",
    "model": "gemini-3.1-flash-image",
@@ -2797,24 +2779,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INDIAN STEELMAKERS \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-20T03:58:47",
+   "slug": "nikkei-japan-s-index-fell",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "cfbeec5b5b4d6333",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Kolkata",
+   "shot": "eye-level candid shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "traders watching multiple computer screens displaying stock charts and financial data in a trading room",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "NIKKEI 225 \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.216
+  "2026-10": 12.283
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 212
+  "2026-10": 213
  },
- "provider_seq": 216,
+ "provider_seq": 217,
  "spend": {
-  "2026-10": 0.0674
+  "2026-10": 0.0684
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 86,
-   "profile": 55
+   "vision": 87,
+   "profile": 56
   }
  }
 }

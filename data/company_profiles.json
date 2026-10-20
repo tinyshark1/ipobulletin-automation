@@ -149,6 +149,12 @@
   "updated": "2026-10-17",
   "what_it_does": "people in an office reviewing financial charts on computer screens and printed reports"
  },
+ "nikkei 225": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-10-20",
+  "what_it_does": "traders watching multiple computer screens displaying stock charts and financial data in a trading room"
+ },
  "ntpc": {
   "confidence": "high",
   "sector": "power_generation",

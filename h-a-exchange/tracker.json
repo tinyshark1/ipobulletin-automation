@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6078,
+      "title": "Nikkei 225: Why Japan's Index Fell on Higher Yields & Inflation Fears",
+      "link": "https://ipobulletin.com/market-analysis/nikkei-japan-s-index-fell/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-20 03:58:53 AM IST"
+    },
+    {
       "id": 5482,
       "title": "[LIVING UPDATE] Asian Markets: AI Chip Sell-off Drags Kospi Down 2%, Global Tech Impact",
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZDZBM1pYcUNfelRkWE5NNC1Ja0laMUZPTm5Yei0wWGVpV3BVR3RVNDh0cHQ5ZXRDTFJpdm1wNU8wRTlkN3A2aE1LeEt2dEctUmREeXBRajEzUG1tNXc1YUxqV2ttOUFRS1pPRWhiZnJNd184SDJRV1QyVWJlMGJ4NndIZnU?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/positive-breakout-these-8-stocks-cross-above-their-200-dmas/slideshow/134980669.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-10-19 02:58:49 AM IST"
-    },
-    {
-      "id": 5975,
-      "title": "HDFC Bank, ICICI Bank Q2 Results: Asset Quality Improves, Nifty Rises 0.65%",
-      "link": "https://ipobulletin.com/market-analysis/hdfc-bank-icici-bank-q2/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-19 01:58:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-20 03:00:23 AM IST",
+  "last_updated_at": "2026-10-20 03:58:53 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-20 03:00:23 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-20 03:58:53 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-20T09:28:53+05:30",
+      "outcome": "published",
+      "reason": "#6078",
+      "run_id": "39366925490",
+      "run_number": "1531",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          6078
+        ]
+      }
+    },
     {
       "at": "2026-10-20T08:30:23+05:30",
       "outcome": "published",
@@ -1218,22 +1237,6 @@
         "posts": [
           5676
         ]
-      }
-    },
-    {
-      "at": "2026-10-16T13:44:36+05:30",
-      "outcome": "not_due",
-      "reason": "not due: slot 2026-10-16T13 already has post #5670",
-      "run_id": "38872325140",
-      "run_number": "1463",
-      "event": "workflow_dispatch",
-      "source": "manual",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 0
       }
     }
   ]
