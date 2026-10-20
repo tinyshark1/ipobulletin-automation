@@ -17,6 +17,8 @@ const IPOB_HUBS_OPT_NOINDEX = 'ipob_noindex_ids';
  * Seeds the option on activation or plugin update if the option does not exist or is empty.
  * Never overwrites an existing non-empty option.
  */
+add_action( 'init', 'ipob_hubs_maybe_seed_noindex', 5 );
+
 function ipob_hubs_maybe_seed_noindex() {
 	$current = get_option( IPOB_HUBS_OPT_NOINDEX, null );
 	if ( null === $current || false === $current || ( is_array( $current ) && empty( $current ) ) ) {
