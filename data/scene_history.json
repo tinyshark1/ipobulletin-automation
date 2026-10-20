@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-05T03:52:56",
-   "slug": "googles-gemini-4-argon-ai-power-play-targets-finance-coding-legal-sectors",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "aaaa7979d6ef6d3f",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:industrial_gases",
-   "setting": "in Indore",
-   "shot": "eye-level candid shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "rows of steel industrial gas cylinders beside a tall air separation plant",
-   "hint_source": "keyword",
-   "hint_sector": "industrial_gases",
-   "hint_confidence": "high",
-   "logo": false
-  },
-  {
    "date": "2026-10-05T05:09:06",
    "slug": "jio-platforms-ipo-valuation-analysis-issue-size-key-investor-insights",
    "model": "gemini-3.1-flash-image",
@@ -2796,23 +2778,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SHELLZ INDIA \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-20T01:59:12",
+   "slug": "indian-steelmakers-q2-earnings-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "57549c86a767c7cf",
+   "story": "results",
+   "sector": "power_steel",
+   "scene_id": "product:aluminium_copper",
+   "setting": "in Hyderabad",
+   "shot": "high-angle overhead shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "stacked aluminium ingots gleaming in a smelter warehouse",
+   "hint_source": "keyword",
+   "hint_sector": "aluminium_copper",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INDIAN STEELMAKERS \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.149
+  "2026-10": 12.216
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 211
+  "2026-10": 212
  },
- "provider_seq": 215,
+ "provider_seq": 216,
  "spend": {
-  "2026-10": 0.067
+  "2026-10": 0.0674
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 85,
+   "vision": 86,
    "profile": 55
   }
  }

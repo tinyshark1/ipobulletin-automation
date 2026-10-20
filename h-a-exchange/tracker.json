@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6065,
+      "title": "Indian Steelmakers: Q2 Earnings Outlook vs Non-Ferrous Peers & Volume Impact",
+      "link": "https://ipobulletin.com/market-analysis/indian-steelmakers-q2-earnings-outlook/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-20 01:59:19 AM IST"
+    },
+    {
       "id": 6046,
       "title": "SBI Mutual Fund: B-30 Penetration Strategy Signals AUM Growth & Market Share",
       "link": "https://ipobulletin.com/market-analysis/sbi-mutual-fund-b-30-penetration/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/ipo-bulletin-non-financial-topic-article/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-18 12:58:27 PM IST"
-    },
-    {
-      "id": 5927,
-      "title": "Employee IPO Quota: Eligibility, Discounts & Application Process Explained",
-      "link": "https://ipobulletin.com/ipo-guides/employee-ipo-quota-eligibility-discounts/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-18 12:01:29 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-19 02:01:22 PM IST",
+  "last_updated_at": "2026-10-20 01:59:19 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-19 02:01:22 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-20 01:59:19 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-20T07:29:19+05:30",
+      "outcome": "published",
+      "reason": "#6065",
+      "run_id": "39356199693",
+      "run_number": "1529",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          6065
+        ]
+      }
+    },
     {
       "at": "2026-10-19T20:29:08+05:30",
       "outcome": "not_due",
@@ -1214,25 +1233,6 @@
         "candidates": 188,
         "posts": [
           5664
-        ]
-      }
-    },
-    {
-      "at": "2026-10-16T08:28:18+05:30",
-      "outcome": "published",
-      "reason": "#5656",
-      "run_id": "38842994197",
-      "run_number": "1456",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 184,
-        "posts": [
-          5656
         ]
       }
     }
