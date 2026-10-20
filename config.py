@@ -29,6 +29,24 @@ MAX_POSTS_PER_RUN = int(os.getenv("MAX_POSTS_PER_RUN", "3"))
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 
+# Centralized Model Registry per Claude PLAN_18OCT_INTEGRATION.md
+# Single source of truth for all AI models used across the pipeline
+MODELS = {
+    "writer": os.getenv("MODEL_WRITER", "gemini-3.8-flash"),
+    "editor": os.getenv("MODEL_EDITOR", "gemini-3.8-flash"),
+    "fact_check": os.getenv("MODEL_FACT_CHECK", "gemini-3.5-flash-lite"),
+    "classification": os.getenv("MODEL_CLASSIFICATION", "gemini-3.5-flash-lite"),
+    "image": os.getenv("MODEL_IMAGE", "gemini-2.5-flash-image"),
+    "tts": os.getenv("MODEL_TTS", "en-IN-Journey-D"),
+}
+
+# Fallback chain for text generation (strictly within Gemini 3.x series per Claude)
+MODEL_FALLBACK_CHAIN = [
+    MODELS["writer"],
+    "gemini-flash-latest",
+    "gemini-3.5-flash-lite",
+]
+
 # Content Categories mapped to WordPress category names / slugs
 CATEGORIES = {
     "ipo_news": {

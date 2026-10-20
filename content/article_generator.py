@@ -5,7 +5,7 @@ import os
 import urllib.request
 import urllib.parse
 from typing import Dict, Any, Optional, Tuple
-from config import GEMINI_API_KEY, ANTHROPIC_API_KEY, CATEGORIES, MASTER_PLATFORMS
+from config import GEMINI_API_KEY, ANTHROPIC_API_KEY, CATEGORIES, MASTER_PLATFORMS, MODELS, MODEL_FALLBACK_CHAIN
 
 import re
 from datetime import datetime
@@ -422,7 +422,7 @@ def inject_contextual_internal_links(html_content: str, title: str = "", entity:
 
 
 def generate_article_gemini(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
-    """Generates an SEO & GEO optimized article using Gemini 3.6 Flash with verified ground truth."""
+    """Generates an SEO & GEO optimized article using Gemini 3.8 Flash (per Claude PLAN_18OCT_INTEGRATION.md) with verified ground truth."""
     if not GEMINI_API_KEY and not vertex_project():
         print("[ERROR] GEMINI_API_KEY is not set.")
         return None
@@ -525,7 +525,7 @@ Return strictly valid JSON format with these exact keys:
                                               location=os.getenv("VERTEX_LOCATION", "asia-south1"))
                     else:
                         client = genai.Client(vertexai=True, api_key=key) if vertex else genai.Client(api_key=key)
-                    models_to_try = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-pro"]
+                    models_to_try = list(MODEL_FALLBACK_CHAIN)
                     models_to_try = backup_first(models_to_try)
                     for m_name in models_to_try:
                         if _retry.skip_model(f"{m_name}/{'vertex' if vertex else 'direct'}"):
@@ -608,11 +608,7 @@ Return strictly valid JSON format with these exact keys:
         }
     }
 
-    GEMINI_MODELS = [
-        "gemini-flash-lite-latest",
-        "gemini-flash-latest",
-        "gemini-3-flash-preview",
-    ]
+    GEMINI_MODELS = list(MODEL_FALLBACK_CHAIN)
 
     for model_name in backup_first(GEMINI_MODELS):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
@@ -944,7 +940,7 @@ RULES:
             force_vertex = any(os.getenv(v, "").lower() in ("1", "on", "true", "yes") for v in ("GEMINI_IMAGE_VERTEX", "GEMINI_USE_VERTEX"))
             client = genai.Client(vertexai=True, api_key=key) if (force_vertex or key.startswith("AQ.")) else genai.Client(api_key=key)
             cfg = types.GenerateContentConfig(temperature=0.5, response_mime_type="application/json")
-            resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt, config=cfg)
+            resp = client.models.generate_content(model=MODELS.get("fact_check", "gemini-3.5-flash-lite"), contents=prompt, config=cfg)
             if resp and resp.text:
                 res = json.loads(resp.text.strip())
                 new_title = res.get("title", "").strip()
@@ -958,7 +954,8 @@ RULES:
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.5, "responseMimeType": "application/json"}
     }
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key={GEMINI_API_KEY}"
+    headline_model = MODELS.get("fact_check", "gemini-3.5-flash-lite")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{headline_model}:generateContent?key={GEMINI_API_KEY}"
     try:
         req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=15) as resp:

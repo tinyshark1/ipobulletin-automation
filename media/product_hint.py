@@ -27,9 +27,10 @@ from __future__ import annotations
 
 import os
 import re
+from config import MODELS
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 
-HINT_MODEL = "gemini-2.5-flash"
+HINT_MODEL = MODELS.get("fact_check", "gemini-3.5-flash-lite")
 HINT_MAX_TOKENS = 60
 HINT_EST_COST = 0.0005          # generous estimate for one short call, used for the budget check
 BODY_CHARS = 4000
