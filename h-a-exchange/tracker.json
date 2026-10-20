@@ -3,6 +3,13 @@
   "recent_publishes": [
     {
       "id": 5574,
+      "title": "[LIVING UPDATE] Tonbo Imaging IPO: Day 3 Subscription, GMP & ₹852 Cr Issue Outlook",
+      "link": "https://ipowatch.in/tonbo-imaging-ipo-gmp-grey-market-premium/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-20 07:58:39 AM IST"
+    },
+    {
+      "id": 5574,
       "title": "[LIVING UPDATE] Tonbo Imaging IPO: 10x Demand, 75% GMP & Listing Outlook",
       "link": "https://ipowatch.in/tonbo-imaging-ipo-gmp-grey-market-premium/",
       "environment": "cloud (github-actions)",
@@ -98,21 +105,35 @@
       "link": "https://ipowatch.in/tonbo-imaging-ipo-gmp-grey-market-premium/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-19 06:46:16 AM IST"
-    },
-    {
-      "id": 5576,
-      "title": "[LIVING UPDATE] Sahajanand Medical IPO: ₹475 Cr Issue, Price Band ₹327–₹344 & GMP Signals",
-      "link": "https://ipowatch.in/sahajanand-medical-technologies-ipo-gmp-grey-market-premium/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-19 05:58:32 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-20 06:33:27 AM IST",
+  "last_updated_at": "2026-10-20 07:58:39 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-20 06:33:27 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-20 07:58:39 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-20T13:28:39+05:30",
+      "outcome": "published",
+      "reason": "#5574",
+      "run_id": "39389886102",
+      "run_number": "1536",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [
+          6098
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          5574
+        ]
+      }
+    },
     {
       "at": "2026-10-20T12:03:27+05:30",
       "outcome": "published",
@@ -1215,25 +1236,6 @@
         "candidates": 193,
         "posts": [
           5702
-        ]
-      }
-    },
-    {
-      "at": "2026-10-16T17:29:35+05:30",
-      "outcome": "published",
-      "reason": "#5696",
-      "run_id": "38897138222",
-      "run_number": "1467",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 190,
-        "posts": [
-          5696
         ]
       }
     }
