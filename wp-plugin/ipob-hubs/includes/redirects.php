@@ -53,9 +53,9 @@ function ipob_hubs_find_by_old_slug( $taxonomy, $slug ) {
 // Static 301 redirect map for known GSC 404 URLs, junk hubs & legacy endpoints
 // Targets must be strong pages: published articles or hubs with >= 2 posts, never empty/noindexed pages
 const IPOB_HUBS_LEGACY_301_MAP = array(
-	'ipo/tata-capital-limited-4'                    => 'upcoming-ipos',
-	'ipo/ather-energy-limited-3'                    => 'upcoming-ipos',
-	'ipo/ather-energy-limited-4'                    => 'upcoming-ipos',
+	'ipo/tata-capital-limited-4'                    => 'listed-ipos',
+	'ipo/ather-energy-limited-3'                    => 'listed-ipos',
+	'ipo/ather-energy-limited-4'                    => 'listed-ipos',
 	'ipo/anthropic-ipo'                             => 'upcoming-ipos',
 	'ipo/anthropic-s-ipo'                           => 'upcoming-ipos',
 	'ipo/airtel-money-ipo'                          => 'upcoming-ipos',
@@ -68,6 +68,9 @@ const IPOB_HUBS_LEGACY_301_MAP = array(
 	'ipo/asba-process-ipo'                          => 'ipo',
 	'ipo/ai-ipo'                                    => 'upcoming-ipos',
 	'ipo/ashish-kacholia-ipo'                       => 'ipo',
+	'contact-us-2'                                  => 'contact-us',
+	'gmp-update'                                    => 'gmp-updates',
+	'gmp-update/feed'                               => 'gmp-updates',
 );
 
 
@@ -85,6 +88,10 @@ add_action( 'template_redirect', function () {
 	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 	if ( '' === $path ) {
 		return;
+	}
+	if ( 'gmp-update' === $path || 'gmp-update/feed' === $path ) {
+		wp_safe_redirect( home_url( '/gmp-updates/' ), 301 );
+		exit;
 	}
 	if ( 0 === strpos( $path, 'gmp-update/' ) ) {
 		$new_path = preg_replace( '#^gmp-update/#', 'gmp-updates/', $path );

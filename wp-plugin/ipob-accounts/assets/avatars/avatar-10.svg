@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Avatar: Dalal Street Shield">
+  <rect width="256" height="256" rx="128" fill="#0B132B"/>
+  <path d="M128 54 Q176 66 186 94 Q186 160 128 206 Q70 160 70 94 Q80 66 128 54 Z" fill="#0D9488"/>
+  <path d="M128 66 Q168 76 176 100 Q176 152 128 192 Q80 152 80 100 Q88 76 128 66 Z" fill="#1E3A8A"/>
+  <path d="M106 128 L122 144 L154 110" stroke="#CCFBF1" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

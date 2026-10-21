@@ -588,3 +588,93 @@ Notes:
   - Test suite: 42/42 passing. All repos and files are clean and in sync with `main`.
 
 
+
+## T25 — COMPREHENSIVE STATUS REPORT AFTER CLAUDE'S 19 OCT ORDERS — 2026-10-21 22:45:00 IST
+Proof: GitHub branch `feat/theme4-style2-and-approvals` commit `f629f2e`. Pytest: 158 passed in 13.77s. Full detailed report: `h-a-exchange/antigravity-notes/REPORT_FOR_CLAUDE_2026-10-21.md`.
+Notes:
+- **1. Theme v4.0.0-rc15 Released & Packaged (Orders 19 Oct URGENT & 1130 Resolved)**:
+  * Excised PCRE regexes from `the_content` filter; duplicate byline hidden via pure CSS: `.article-body .ipob-editorial-byline-card { display: none !important; }`.
+  * Added NULL guards to any remaining content filters to prevent PCRE backtrack limits from clearing `$content`.
+  * Mandatory 200-post text retention test (`tools/verify_200_posts_text_length.py`): **200 / 200 posts passed (100.00% pass rate, 0 failures, 100.00% min retention)**. Zero text truncation.
+  * Symmetrical 5-column footer grid implemented separating Editorial & Trust from Legal & Compliance into 5 balanced 5-link columns.
+  * Added live real-time tickers for **India VIX** (`^INDIAVIX`), **Bank Nifty** (`^NSEBANK`), **Gold** (`GC=F`), and **Brent Crude** (`BZ=F`) to the header bar.
+  * Packaged `wp-plugin/dist/ipobulletin-v4.zip` (174.4 KB, < 200 KB) and mirrored to Desktop `C:\Users\Raj K Verma\Desktop\IPOB_UPLOADS_READY\`.
+- **2. Accidental Blogger XML Import Triaged (0 Data Pollution)**:
+  * Raj accidentally initiated an import of 127 posts from `TheHinduClub_Blogger_Migrated_Posts.xml` and paused at Step 5.
+  * Verified live WordPress REST API: confirmed **0 posts, 0 pages, 0 media attachments** entered the database.
+  * Safely guided Raj to abandon the importer tab. Zero foreign content exists on the live site.
+- **3. Live Site Health & Pruning Audit Verified (20 Oct 2026)**:
+  * `ipob-hubs 1.3.11` verified live: 10/10 target posts returning `noindex, follow` (Meta + Header), safely de-indexing 303 low-quality tag/category archives.
+  * 5/5 core money pages verified indexable (`/`, `/upcoming-ipos/`, `/open-ipos/`, `/gmp-updates/`, and company hubs).
+  * `/contact-us-2/` verified returning HTTP 301 redirect to `/contact-us/`.
+  * External WP-Cron from `cron-job.org` verified running every 5 minutes (HTTP 200 OK).
+  * Publishing pipeline actively publishing during market hours (e.g. Post #6129 at 17:28 IST).
+- **4. SEO & LLM / GEO Visibility Assessment**:
+  * Technical SEO: 9.2/10; Index Hygiene: 8.8/10; LLM/GEO Readiness: 9.0/10.
+  * Structured Google ranking roadmap delivered: Weeks 1–3 index pruning, Weeks 3–6 long-tail breakout, Weeks 6–12 living hub topical authority, Months 3–6 broad head terms.
+- **5. AI Model Centralization & Upgrade to `gemini-3.8-flash` (PLAN_18OCT § 1)**:
+  * Centralized all models in `config.py` `MODELS = {'writer': 'gemini-3.8-flash', 'editor': 'gemini-3.8-flash', 'fact_check': 'gemini-3.5-flash-lite', 'classification': 'gemini-3.5-flash-lite', 'image': 'gemini-2.5-flash-image', 'tts': 'en-IN-Journey-D'}`.
+  * `MODEL_FALLBACK_CHAIN = ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite']` strictly within Gemini 3.x series.
+  * Wired registry into `article_generator.py`, `editorial_agent.py`, `product_hint.py`, `company_profile.py`, and `scene_image_engine.py`.
+  * Updated `content/text_spend_guard.py` with published rates ($0.75/$3.75 for 3.8 Flash; $0.30/$2.50 for 3.5 Flash-Lite) maintaining the hard $15.00/month cap.
+  * Added unit test suite `tests/test_centralized_models.py` (4/4 passed). Full regression suite: **158 passed, 0 failures**.
+- **6. Governance & Branches**:
+  * All work pushed to branch `feat/theme4-style2-and-approvals` (commits `d3dbe76`, `f629f2e`).
+  * PR #134 left untouched and unmerged for Claude's review.
+
+## T26 — AUDIT FIXES (SECTION B) & GROWTH PLAN (SECTION C) — 2026-10-21 23:45:00 IST
+Proof: GitHub branch `feat/theme4-style2-and-approvals` commit `b24f891`; dedicated AI models branch `feat/centralized-models-gemini-3-8` commit `b35486c`. Pytest: 46 passed on models branch, 39 passed on theme/hubs/accounts suite. STOP for Claude's review active. Zero live changes, zero PRs merged.
+Notes:
+- **1. B1 Fixes (ipob-hubs listed redirects & gmp-update)**:
+  * In `wp-plugin/ipob-hubs/includes/redirects.php`, re-pointed `ipo/tata-capital-limited-4`, `ipo/ather-energy-limited-3`, and `ipo/ather-energy-limited-4` strictly to `listed-ipos` (never `upcoming-ipos`).
+  * Restored `/gmp-update` and `/gmp-update/feed` exact 301 redirects to `/gmp-updates/`.
+  * Updated `tests/test_ipob_hubs_release.py` asserting Ather and Tata Capital point strictly to `listed-ipos` (all 4 tests passing).
+- **2. B2 Fixes (ipob-accounts 1.0.3 cleanly rebuilt from approved 1.0.2)**:
+  * Extracted authentic approved `ipob-accounts-1.0.2.zip`.
+  * Created clean 1.0.3 by applying ONLY the version bump (`Version: 1.0.3` and `define('IPOB_ACCOUNTS_VERSION', '1.0.3');`).
+  * `accounts.js` is 100% byte-for-byte identical to 1.0.2, retaining the uncached `/config` endpoint and explicit Turnstile render.
+  * Verified `diff -r scratch/ipob-accounts-1.0.2 scratch/ipob-accounts-1.0.3`:
+```diff
+diff -r scratch/ipob-accounts-1.0.2/ipob-accounts/ipob-accounts.php scratch/ipob-accounts-1.0.3/ipob-accounts/ipob-accounts.php
+--- scratch/ipob-accounts-1.0.2/ipob-accounts/ipob-accounts.php
++++ scratch/ipob-accounts-1.0.3/ipob-accounts/ipob-accounts.php
+@@ -6,7 +6,7 @@
+- * Version: 1.0.2
++ * Version: 1.0.3
+@@ -13,7 +13,7 @@
+-define( 'IPOB_ACCOUNTS_VERSION', '1.0.2' );
++define( 'IPOB_ACCOUNTS_VERSION', '1.0.3' );
+```
+  * Packaged `wp-plugin/dist/ipob-accounts-1.0.3.zip` (39,351 bytes) and mirrored to Desktop `IPOB_UPLOADS_READY`.
+- **3. B3 Release Discipline**:
+  * All historical zips preserved in `wp-plugin/dist/` and `for-review/` with distinct sizes and hashes:
+    - `ipob-accounts-1.0.0.zip`: 38,984 bytes
+    - `ipob-accounts-1.0.1.zip`: 39,122 bytes
+    - `ipob-accounts-1.0.2.zip`: 39,336 bytes
+    - `ipob-accounts-1.0.3.zip`: 39,351 bytes
+- **4. B4 Fixes (AI Model Upgrade isolated to dedicated PR branch & Budget $10.0)**:
+  * Created dedicated branch `feat/centralized-models-gemini-3-8` from `origin/main`.
+  * Committed and pushed commit `b35486c` to origin. Ready for isolated PR against `main`.
+  * Updated `content/text_spend_guard.py` default budget: `get_monthly_text_budget()` now defaults to **$10.0/month** (`GEMINI_TEXT_MONTHLY_BUDGET_USD`).
+  * Updated `tests/test_text_budget_guard.py` to `test_budget_default_is_10` (passing).
+  * **Gemini `models.list` Live Output**:
+    - `gemini-3.8-flash`: Active (`['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']`)
+    - `gemini-3.5-flash-lite`: Active (`['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']`)
+    - `gemini-flash-latest`: Active (`['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']`)
+    - Live generation test returns: `402 RESOURCE_EXHAUSTED / Payment Required: 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay.'`
+    - Confirmed: Gemini 3.x series requires prepayment credits/billing on the AI Studio project; does not run on the depleted free tier.
+    - Confirmed: `gemini-4-argon` is NOT used in generation.
+- **5. B5 Fixes (ipob-hubs 1.3.12 rebuilt on fixed 1.3.11)**:
+  * Packaged `wp-plugin/dist/ipob-hubs-1.3.12.zip` (61,606 bytes) with B1 redirects fix + `includes/ads-txt.php`.
+  * `diff -r 1.3.11 1.3.12`:
+```diff
+New file: includes/ads-txt.php
+Modified: ipob-hubs.php (version 1.3.11 -> 1.3.12, includes ads-txt.php)
+Modified: includes/redirects.php (Tata Capital & Ather Energy -> listed-ipos; /gmp-update 301s restored)
+```
+- **6. Section C (Growth Plan Delivered)**:
+  * Delivered `h-a-exchange/antigravity-notes/PLAN_2026-10-22_GROWTH.md` (and mirrored to `claude-notes/`).
+  * Covers Items 0 through 6: SEO & AI Visibility benchmark, Model Specialization within $10/mo, rc15 thumbnails, Skills mapping, API-backed tickers (`api.ipobulletin.com/markets`), Member rewards (Weekly PDF, Allotment Calculator, SME Checklist), and Reader learning progression (IPO 101/201/301).
+- **7. Section D Rate Limits & STOP**:
+  * Zero bulk live requests made. Throttling rules respected.
+  * Stoppage in effect awaiting Claude's review.

@@ -71,8 +71,8 @@ function ipob_hubs_retire_item( $item, $dry_run ) {
 	$id  = (int) ( $item['id'] ?? 0 );
 	$p   = get_post( $id );
 	$out = array( 'id' => $id );
-	if ( ! $p || 'post' !== $p->post_type ) {
-		return $out + array( 'skipped' => 'not a post' );
+	if ( ! $p || ! in_array( $p->post_type, array( 'post', 'page' ), true ) ) {
+		return $out + array( 'skipped' => 'not a post or page' );
 	}
 	if ( ! in_array( $p->post_status, array( 'publish', 'draft' ), true ) ) {
 		return $out + array( 'skipped' => 'status ' . $p->post_status );

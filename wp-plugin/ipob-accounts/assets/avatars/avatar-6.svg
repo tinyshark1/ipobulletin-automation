@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Avatar: Experienced Male Analyst">
+  <rect width="256" height="256" rx="128" fill="#F1F5F9"/>
+  <circle cx="128" cy="112" r="48" fill="#8C5332"/>
+  <path d="M82 86 Q128 55 174 86 Q174 66 154 56 Q128 48 102 56 Q82 66 82 86 Z" fill="#1E293B"/>
+  <circle cx="112" cy="112" r="4" fill="#0F172A"/>
+  <circle cx="144" cy="112" r="4" fill="#0F172A"/>
+  <path d="M110 128 Q128 124 146 128 Q138 136 128 136 Q118 136 110 128 Z" fill="#1E293B"/>
+  <path d="M120 142 Q128 146 136 142" stroke="#5E351E" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M62 240 Q62 182 128 182 Q194 182 194 240 Z" fill="#334155"/>
+</svg>

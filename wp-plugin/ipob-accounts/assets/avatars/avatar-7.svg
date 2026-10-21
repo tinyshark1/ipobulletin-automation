@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Avatar: Candlestick Chart">
+  <rect width="256" height="256" rx="128" fill="#0F172A"/>
+  <!-- Candle 1: Loss / Red-Coral -->
+  <line x1="88" y1="70" x2="88" y2="186" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+  <rect x="76" y="96" width="24" height="60" rx="4" fill="#EF4444"/>
+  <!-- Candle 2: Gain / Fresh Teal -->
+  <line x1="136" y1="50" x2="136" y2="206" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/>
+  <rect x="124" y="74" width="24" height="90" rx="4" fill="#0D9488"/>
+  <!-- Candle 3: Small Gain / Mint -->
+  <line x1="184" y1="80" x2="184" y2="176" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+  <rect x="172" y="104" width="24" height="48" rx="4" fill="#10B981"/>
+</svg>

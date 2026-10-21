@@ -25,11 +25,13 @@ def test_legacy_301_map_no_broken_targets():
         if em:
             source, target = em.group(1), em.group(2)
             assert not target.startswith("research-desk"), f"Target {target} for {source} uses broken research-desk base!"
-            # Ather Energy and Tata Capital should point to strong published endpoints or upcoming-ipos
+            # Ather Energy and Tata Capital are listed companies and must point strictly to listed-ipos (Claude ORDERS_2026-10-21_2330 B1)
             if "ather-energy" in source:
-                assert target in ("upcoming-ipos", "listed-ipos") or "ipo-news" in target
+                assert target == "listed-ipos", f"Ather Energy source {source} must redirect to listed-ipos, got {target}"
             if "tata-capital" in source:
-                assert target in ("upcoming-ipos", "listed-ipos") or "market-analysis" in target or "ipo-news" in target
+                assert target == "listed-ipos", f"Tata Capital source {source} must redirect to listed-ipos, got {target}"
+            if "gmp-update" in source:
+                assert target == "gmp-updates", f"gmp-update source {source} must redirect to gmp-updates, got {target}"
 
 
 def test_homepage_title_length_le_60():
@@ -52,3 +54,18 @@ def test_upcoming_ipos_h1_dynamic_year():
     )
     # Check that it uses dynamic year variable
     assert "Upcoming IPOs ' . $curr_year ." in content or "Upcoming IPOs ' . $year ." in content
+
+
+def test_ads_txt_serving_registered():
+    """Verify that ads.txt serving is ported to ipob-hubs with dynamic settings and no hardcoded pub IDs."""
+    hubs_php = (ROOT / "wp-plugin" / "ipob-hubs" / "ipob-hubs.php").read_text(encoding="utf-8")
+    assert "require_once IPOB_HUBS_DIR . 'includes/ads-txt.php';" in hubs_php, "ads-txt.php is not included in ipob-hubs.php!"
+
+    ads_txt_php = (ROOT / "wp-plugin" / "ipob-hubs" / "includes" / "ads-txt.php").read_text(encoding="utf-8")
+    assert "add_rewrite_rule( '^ads\\.txt$', 'index.php?ipob_ads_txt=1', 'top' );" in ads_txt_php
+    assert "IPOB_HUBS_OPT_ADS_TXT = 'ipob_ads_txt_content';" in ads_txt_php
+    assert "template_redirect" in ads_txt_php
+
+    # Verify zero hardcoded publisher IDs (must be entered by user in settings, never hardcoded)
+    m = re.findall(r"pub-\d+", ads_txt_php)
+    assert len(m) == 0, f"Found hardcoded AdSense publisher IDs in ads-txt.php: {m}"

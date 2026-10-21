@@ -77,6 +77,7 @@ import hashlib
 import io
 import json
 import os
+from config import MODELS
 import random
 import re
 from pathlib import Path
@@ -97,7 +98,7 @@ HISTORY_KEEP = 150          # combinations / hashes remembered
 AVOID_RECENT = 40           # a scene/setting pair is not reused within this many images
 DHASH_MIN_DISTANCE = 8      # 64-bit dHash; <= this many differing bits = "too similar"
 
-DEFAULT_MODELS = "gemini-2.5-flash-image,gemini-3.1-flash-image"
+DEFAULT_MODELS = f"{MODELS.get('image', 'gemini-2.5-flash-image')},gemini-3.1-flash-image"
 # Approximate list price per generated image in USD (1K output). Unknown models are charged
 # at the highest rate so the budget cap errs on the safe side.
 MODEL_COST_USD = {"gemini-2.5-flash-image": 0.039, "gemini-3.1-flash-image": 0.067}
@@ -998,7 +999,7 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
 
 
 MAX_VISION_REGENS = 2
-VISION_MODEL = "gemini-2.5-flash"
+VISION_MODEL = MODELS.get("fact_check", "gemini-3.5-flash-lite")
 VISION_EST_COST = 0.0004
 VISION_MIN_SUBJECT = 6
 VISION_MIN_CUE = 4
