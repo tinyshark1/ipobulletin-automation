@@ -43,7 +43,7 @@ MODELS = {
 # Fallback chain for text generation (strictly within Gemini 3.x series per Claude)
 MODEL_FALLBACK_CHAIN = [
     MODELS["writer"],
-    "gemini-flash-latest",
+    "gemini-3.5-flash",
     "gemini-3.5-flash-lite",
 ]
 

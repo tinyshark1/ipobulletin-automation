@@ -45,7 +45,7 @@ def test_model_fallback_chain_strictly_3x():
     chain = config.MODEL_FALLBACK_CHAIN
     assert chain == [
         "gemini-3.8-flash",
-        "gemini-flash-latest",
+        "gemini-3.5-flash",
         "gemini-3.5-flash-lite",
     ], "Fallback chain must strictly remain within Gemini 3.x series per Claude"
 
