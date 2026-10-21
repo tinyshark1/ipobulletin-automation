@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Avatar: Tech Investor Man">
+  <rect width="256" height="256" rx="128" fill="#F0F9FF"/>
+  <circle cx="128" cy="112" r="48" fill="#D49B74"/>
+  <path d="M80 92 Q128 58 176 92 Q176 72 156 60 Q128 52 100 60 Q80 72 80 92 Z" fill="#1A202C"/>
+  <rect x="100" y="104" width="22" height="16" rx="4" fill="none" stroke="#1E3A8A" stroke-width="3"/>
+  <rect x="134" y="104" width="22" height="16" rx="4" fill="none" stroke="#1E3A8A" stroke-width="3"/>
+  <line x1="122" y1="112" x2="134" y2="112" stroke="#1E3A8A" stroke-width="3"/>
+  <circle cx="111" cy="112" r="3" fill="#1A202C"/>
+  <circle cx="145" cy="112" r="3" fill="#1A202C"/>
+  <path d="M120 134 Q128 140 136 134" stroke="#9C6644" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M60 240 Q60 180 128 180 Q196 180 196 240 Z" fill="#1E3A8A"/>
+</svg>

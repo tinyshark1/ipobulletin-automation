@@ -46,7 +46,7 @@ def save_text_spend(data: Dict[str, Any]) -> None:
         print(f"[TEXT GUARD] Could not save text spend: {e}")
 
 def get_monthly_text_budget() -> float:
-    return float(os.getenv("GEMINI_TEXT_MONTHLY_BUDGET_USD", "15.0"))
+    return float(os.getenv("GEMINI_TEXT_MONTHLY_BUDGET_USD", "10.0"))
 
 def get_current_text_spend(data: Dict[str, Any] = None) -> float:
     if data is None:

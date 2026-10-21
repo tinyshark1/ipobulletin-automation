@@ -25,11 +25,13 @@ def test_legacy_301_map_no_broken_targets():
         if em:
             source, target = em.group(1), em.group(2)
             assert not target.startswith("research-desk"), f"Target {target} for {source} uses broken research-desk base!"
-            # Ather Energy and Tata Capital should point to strong published endpoints or upcoming-ipos
+            # Ather Energy and Tata Capital are listed companies and must point strictly to listed-ipos (Claude ORDERS_2026-10-21_2330 B1)
             if "ather-energy" in source:
-                assert target in ("upcoming-ipos", "listed-ipos") or "ipo-news" in target
+                assert target == "listed-ipos", f"Ather Energy source {source} must redirect to listed-ipos, got {target}"
             if "tata-capital" in source:
-                assert target in ("upcoming-ipos", "listed-ipos") or "market-analysis" in target or "ipo-news" in target
+                assert target == "listed-ipos", f"Tata Capital source {source} must redirect to listed-ipos, got {target}"
+            if "gmp-update" in source:
+                assert target == "gmp-updates", f"gmp-update source {source} must redirect to gmp-updates, got {target}"
 
 
 def test_homepage_title_length_le_60():
