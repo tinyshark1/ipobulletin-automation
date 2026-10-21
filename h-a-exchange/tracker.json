@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6187,
+      "title": "SEBI SME IPO Reforms: Easing Entry, Financing for SMEs as Rates Rise",
+      "link": "https://ipobulletin.com/2026/10/sebi-sme-ipo-reforms-easing.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-21 06:59:36 AM IST"
+    },
+    {
       "id": 6129,
       "title": "[LIVING UPDATE] Meta Platforms Q3 Results: AI Spending, Muse Adoption & Revenue Growth Focus",
       "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/metas-ai-spending-muse-assistant-adoption-in-focus-for-quarterly-results/articleshow/135068976.cms",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/nikkei-japan-s-index-fell/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-20 03:58:53 AM IST"
-    },
-    {
-      "id": 5482,
-      "title": "[LIVING UPDATE] Asian Markets: AI Chip Sell-off Drags Kospi Down 2%, Global Tech Impact",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZDZBM1pYcUNfelRkWE5NNC1Ja0laMUZPTm5Yei0wWGVpV3BVR3RVNDh0cHQ5ZXRDTFJpdm1wNU8wRTlkN3A2aE1LeEt2dEctUmREeXBRajEzUG1tNXc1YUxqV2ttOUFRS1pPRWhiZnJNd184SDJRV1QyVWJlMGJ4NndIZnU?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-20 03:00:23 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-21 04:59:16 AM IST",
+  "last_updated_at": "2026-10-21 06:59:36 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-21 04:59:16 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-21 06:59:36 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-21T12:29:36+05:30",
+      "outcome": "published",
+      "reason": "#6187",
+      "run_id": "39558654490",
+      "run_number": "1555",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          6187
+        ]
+      }
+    },
     {
       "at": "2026-10-21T12:02:08+05:30",
       "outcome": "no_candidate",
@@ -1201,25 +1220,6 @@
         "candidates": 180,
         "posts": [
           5450
-        ]
-      }
-    },
-    {
-      "at": "2026-10-17T15:29:55+05:30",
-      "outcome": "published",
-      "reason": "#5493",
-      "run_id": "39023048666",
-      "run_number": "1483",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          5493
         ]
       }
     }
