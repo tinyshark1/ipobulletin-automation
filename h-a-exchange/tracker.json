@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6129,
+      "title": "[LIVING UPDATE] Meta Platforms Q3 Results: AI Spending, Muse Adoption & Revenue Growth Focus",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/metas-ai-spending-muse-assistant-adoption-in-focus-for-quarterly-results/articleshow/135068976.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-21 04:59:16 AM IST"
+    },
+    {
       "id": 6167,
       "title": "SFC Environmental IPO: Price Band ₹313–₹330, ₹667.5 Cr Issue Opens Oct 27",
       "link": "https://ipobulletin.com/2026/10/sfc-environmental-ipo-price-band.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZDZBM1pYcUNfelRkWE5NNC1Ja0laMUZPTm5Yei0wWGVpV3BVR3RVNDh0cHQ5ZXRDTFJpdm1wNU8wRTlkN3A2aE1LeEt2dEctUmREeXBRajEzUG1tNXc1YUxqV2ttOUFRS1pPRWhiZnJNd184SDJRV1QyVWJlMGJ4NndIZnU?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-10-20 03:00:23 AM IST"
-    },
-    {
-      "id": 6065,
-      "title": "Indian Steelmakers: Q2 Earnings Outlook vs Non-Ferrous Peers & Volume Impact",
-      "link": "https://ipobulletin.com/market-analysis/indian-steelmakers-q2-earnings-outlook/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-20 01:59:19 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-21 03:59:46 AM IST",
+  "last_updated_at": "2026-10-21 04:59:16 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-21 03:59:46 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-21 04:59:16 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-21T10:29:16+05:30",
+      "outcome": "published",
+      "reason": "#6129",
+      "run_id": "39546888584",
+      "run_number": "1552",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 166,
+        "posts": [
+          6129
+        ]
+      }
+    },
     {
       "at": "2026-10-21T09:29:46+05:30",
       "outcome": "published",
@@ -1207,25 +1226,6 @@
         "candidates": 173,
         "posts": [
           5789
-        ]
-      }
-    },
-    {
-      "at": "2026-10-17T12:29:00+05:30",
-      "outcome": "published",
-      "reason": "#5783",
-      "run_id": "39011787805",
-      "run_number": "1480",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          5783
         ]
       }
     }
