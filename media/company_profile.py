@@ -21,12 +21,13 @@ import datetime as _dt
 import json
 import os
 import re
+from config import MODELS
 from pathlib import Path
 from typing import Callable, Dict, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "company_profiles.json"
-MODEL = "gemini-2.5-flash"
+MODEL = MODELS.get("fact_check", "gemini-3.5-flash-lite")
 EST_COST = 0.0006
 TRUSTED = ("high", "medium")
 EMPTY = {"what_it_does": None, "sector": None, "story_type": None, "sentiment": None, "confidence": "low",

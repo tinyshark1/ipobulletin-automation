@@ -14,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional, Dict, Any, List
 from dotenv import load_dotenv
+from config import MODELS, MODEL_FALLBACK_CHAIN
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
@@ -96,7 +97,8 @@ Focus on either an active upcoming IPO, a high-interest PSU disinvestment/OFS, o
             force_vertex = any(os.getenv(v, "").lower() in ("1", "on", "true", "yes") for v in ("GEMINI_IMAGE_VERTEX", "GEMINI_USE_VERTEX"))
             client = genai.Client(vertexai=True, api_key=key) if (force_vertex or key.startswith("AQ.")) else genai.Client(api_key=key)
             cfg = types.GenerateContentConfig(temperature=0.4, response_mime_type="application/json", system_instruction=HERMES_SYSTEM_PROMPT)
-            resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt, config=cfg)
+            primary_model = MODELS.get("writer", "gemini-3.8-flash")
+            resp = client.models.generate_content(model=primary_model, contents=prompt, config=cfg)
             if resp and resp.text:
                 text_content = resp.text.strip()
                 if text_content.startswith("```json"):
@@ -104,13 +106,13 @@ Focus on either an active upcoming IPO, a high-interest PSU disinvestment/OFS, o
                 if text_content.endswith("```"):
                     text_content = text_content[:-3]
                 data = json.loads(text_content.strip())
-                print(f"[HERMES BRAIN] Proposal generated via gemini-2.5-flash (Vertex)")
+                print(f"[HERMES BRAIN] Proposal generated via {primary_model} (Vertex)")
                 return data
         except Exception:
             pass
 
     if GEMINI_API_KEY:
-        models = ["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3-flash-preview"]
+        models = list(MODEL_FALLBACK_CHAIN)
         payload = {
             "contents": [{"parts": [{"text": HERMES_SYSTEM_PROMPT + "\n\n" + prompt}]}],
             "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"}
