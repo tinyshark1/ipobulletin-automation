@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-05T09:53:17",
-   "slug": "ather-energy-ipo-ev-market-share-gross-margins-3100-cr-issue-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "747664363d753414",
-   "story": "ipo_open",
-   "sector": "ev",
-   "scene_id": "product:ev",
-   "setting": "in Delhi NCR",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "an electric car charging at a modern charging bay",
-   "hint_source": "keyword",
-   "hint_sector": "ev",
-   "hint_confidence": "high",
-   "logo": false
-  },
-  {
    "date": "2026-10-05T10:52:31",
    "slug": "tata-capital-ipo-rbi-mandate-14-lakh-cr-loan-book-valuation-outlook",
    "model": "gemini-3.1-flash-image",
@@ -2800,24 +2782,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "AI SECTOR \u00b7 LISTING"
+  },
+  {
+   "date": "2026-10-21T03:59:41",
+   "slug": "sfc-environmental-ipo-price-band",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "531b1747462bb296",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:plastics_pipes",
+   "setting": "in Delhi NCR",
+   "shot": "over-the-shoulder shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "engineers in hard hats and safety vests inspecting water treatment plant machinery with pipes and tanks",
+   "hint_source": "profile",
+   "hint_sector": "plastics_pipes",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "SFC ENVIRONMENTAL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.389
+  "2026-10": 12.428
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 215
+  "2026-10": 216
  },
- "provider_seq": 219,
+ "provider_seq": 220,
  "spend": {
-  "2026-10": 0.0692
+  "2026-10": 0.0702
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 89,
-   "profile": 56
+   "vision": 90,
+   "profile": 57
   }
  }
 }

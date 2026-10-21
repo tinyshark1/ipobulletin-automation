@@ -233,6 +233,12 @@
   "updated": "2026-10-13",
   "what_it_does": "economists at desks with computers, charts, and financial newspapers, discussing market data"
  },
+ "sfc environmental": {
+  "confidence": "medium",
+  "sector": "environmental_technology",
+  "updated": "2026-10-21",
+  "what_it_does": "engineers in hard hats and safety vests inspecting water treatment plant machinery with pipes and tanks"
+ },
  "shellz india": {
   "confidence": "high",
   "sector": "food_manufacturing",
