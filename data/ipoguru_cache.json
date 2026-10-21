@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-10-20T18:49:40.782622+05:30",
-    "last_call_timestamp": "2026-10-20T18:49:40.782622+05:30",
-    "calls_today": 2,
-    "call_date_ist": "2026-10-20",
+    "updated_at": "2026-10-21T11:30:05.733149+05:30",
+    "last_call_timestamp": "2026-10-21T11:30:05.733149+05:30",
+    "calls_today": 1,
+    "call_date_ist": "2026-10-21",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -13,98 +13,41 @@
   },
   "gmp": [
     {
-      "slug": "zetwerk-manufacturing-business-ipo",
-      "name": "Zetwerk Manufacturing Business",
+      "slug": "jio-platforms-ipo",
+      "name": "Jio Platforms",
       "type": "Mainboard",
       "status": "Open",
       "stage": "live",
       "dates_tba": false,
-      "price_band": "143-151",
-      "issue_price": "151",
+      "price_band": "1065-1119",
+      "issue_price": "1119",
       "gmp": {
-        "price": "3.5",
-        "percentage": "2.32",
+        "price": "253",
+        "percentage": "22.61",
         "kostak": null,
-        "subject_to_sauda": "400,,5600",
-        "estimated_listing_price": 154.5,
-        "updated_at": "2026-10-19T14:54:03.000000Z",
-        "updated_at_label": "19 Oct 2026, 08:24 PM IST"
+        "subject_to_sauda": "2500,6000,17000",
+        "estimated_listing_price": 1372,
+        "updated_at": "2026-10-21T05:54:08.000000Z",
+        "updated_at_label": "21 Oct 2026, 11:24 AM IST"
       }
     },
     {
-      "slug": "sahajanand-medical-technologies-ipo",
-      "name": "Sahajanand Medical Technologies",
+      "slug": "paras-healthcare-ipo",
+      "name": "Paras Healthcare",
       "type": "Mainboard",
       "status": "Open",
       "stage": "live",
       "dates_tba": false,
-      "price_band": "327-344",
-      "issue_price": "344",
+      "price_band": "660-693",
+      "issue_price": "693",
       "gmp": {
-        "price": "24",
-        "percentage": "6.98",
+        "price": "52",
+        "percentage": "7.50",
         "kostak": null,
-        "subject_to_sauda": "500,,7000",
-        "estimated_listing_price": 368,
-        "updated_at": "2026-10-19T14:54:03.000000Z",
-        "updated_at_label": "19 Oct 2026, 08:24 PM IST"
-      }
-    },
-    {
-      "slug": "bonfiglioli-transmissions-ipo",
-      "name": "Bonfiglioli Transmissions",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "558-586",
-      "issue_price": "586",
-      "gmp": {
-        "price": "127",
-        "percentage": "21.67",
-        "kostak": null,
-        "subject_to_sauda": "2300,,32200",
-        "estimated_listing_price": 713,
-        "updated_at": "2026-10-19T14:54:03.000000Z",
-        "updated_at_label": "19 Oct 2026, 08:24 PM IST"
-      }
-    },
-    {
-      "slug": "tonbo-imaging-india-ipo",
-      "name": "Tonbo Imaging India",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "665-700",
-      "issue_price": "700",
-      "gmp": {
-        "price": "515",
-        "percentage": "73.57",
-        "kostak": null,
-        "subject_to_sauda": "8200,,114800",
-        "estimated_listing_price": 1215,
-        "updated_at": "2026-10-19T14:54:03.000000Z",
-        "updated_at_label": "19 Oct 2026, 08:24 PM IST"
-      }
-    },
-    {
-      "slug": "shellz-india-sme-ipo",
-      "name": "Shellz India",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "170-179",
-      "issue_price": "179",
-      "gmp": {
-        "price": "46",
-        "percentage": "25.70",
-        "kostak": null,
-        "subject_to_sauda": "28000",
-        "estimated_listing_price": 225,
-        "updated_at": "2026-10-19T14:54:03.000000Z",
-        "updated_at_label": "19 Oct 2026, 08:24 PM IST"
+        "subject_to_sauda": "800,,11200",
+        "estimated_listing_price": 745,
+        "updated_at": "2026-10-21T05:54:08.000000Z",
+        "updated_at_label": "21 Oct 2026, 11:24 AM IST"
       }
     }
   ],
