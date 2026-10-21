@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6210,
+      "title": "EAAA India Alternatives IPO: Price Band ₹1,585–₹1,665, Dates, GMP",
+      "link": "https://ipobulletin.com/2026/10/eaaa-india-alternatives-ipo-price.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-21 11:58:26 AM IST"
+    },
+    {
       "id": 6193,
       "title": "Transrail Lighting: ₹927 Cr Orders & NOPL Stake Drive 10% Rally",
       "link": "https://ipobulletin.com/2026/10/transrail-lighting-orders-nopl-stake.html",
@@ -98,21 +105,33 @@
       "link": "https://ipowatch.in/sahajanand-medical-technologies-ipo-gmp-grey-market-premium/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-20 05:57:49 AM IST"
-    },
-    {
-      "id": 5584,
-      "title": "[LIVING UPDATE] Bonfiglioli Transmissions IPO: GMP at 30%, Day 1 Subscription & Anchor Investor Details",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNeHpRUkNULXRGYkZaLUZSZlFwdjA4UW10SFBfWXlXaDRvZGFCVi1wVU5uSE9HZ0FFaFFES1NvZnBFMmxTZzhRcjRUanZGaTZPVnl4NHBLUjNNVV9HbmZ1djBuNl9WQUhSZXdqekhWY1h0VTczNjZsRnZWWkJfelhGVFJfYmpaSE1yNnc?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-20 04:58:01 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-21 07:58:52 AM IST",
+  "last_updated_at": "2026-10-21 11:58:26 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-21 07:58:52 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-21 11:58:26 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-21T17:28:26+05:30",
+      "outcome": "published",
+      "reason": "#6210",
+      "run_id": "39595717838",
+      "run_number": "1560",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 167,
+        "posts": [
+          6210
+        ]
+      }
+    },
     {
       "at": "2026-10-21T16:27:39+05:30",
       "outcome": "not_due",
@@ -1195,25 +1214,6 @@
         "candidates": 176,
         "posts": [
           5386
-        ]
-      }
-    },
-    {
-      "at": "2026-10-17T19:28:51+05:30",
-      "outcome": "published",
-      "reason": "#5833",
-      "run_id": "39038627467",
-      "run_number": "1488",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          5833
         ]
       }
     }

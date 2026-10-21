@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-05T12:57:23",
-   "slug": "eventions-ipo-sme-debut-awaits-listing-grey-market-signals-pending",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "435b53564f1b11cb",
-   "story": "listing_day",
-   "sector": null,
-   "scene_id": "story:neutral:5",
-   "setting": "in Jaipur",
-   "shot": "medium shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-05T13:54:35",
    "slug": "market-dynamics-bajaj-finance-orient-cables-rally-hdfc-bank-in-focus",
    "model": "gemini-2.5-flash-image",
@@ -2802,24 +2784,43 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "TRANSRAIL LIGHTING \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-21T11:58:20",
+   "slug": "eaaa-india-alternatives-ipo-price",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "ac2d33538e8c878e",
+   "story": "ipo_open",
+   "sector": "nbfc",
+   "scene_id": "story:ipo_open:3",
+   "setting": "in Delhi NCR",
+   "shot": "wide establishing shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "EAAA INDIA ALTERNATIVES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.495
+  "2026-10": 12.562
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 217
+  "2026-10": 218
  },
- "provider_seq": 221,
+ "provider_seq": 222,
  "spend": {
-  "2026-10": 0.0708
+  "2026-10": 0.0714
  },
  "extra_calls": {
   "2026-10": {
    "vision": 90,
-   "profile": 58
+   "profile": 59
   }
  }
 }
