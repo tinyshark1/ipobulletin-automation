@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-05T07:52:39",
-   "slug": "dove-soft-ipo-sme-market-entry-ai-led-engagement-strategy",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "071b4565673f0f0f",
-   "story": "sme",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Jaipur",
-   "shot": "over-the-shoulder shot",
-   "light": "cool fluorescent office light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false
-  },
-  {
    "date": "2026-10-05T09:53:17",
    "slug": "ather-energy-ipo-ev-market-share-gross-margins-3100-cr-issue-outlook",
    "model": "gemini-3.1-flash-image",
@@ -2799,23 +2781,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "META PLATFORMS Q3 RESULTS \u00b7 Q3 RESULTS"
+  },
+  {
+   "date": "2026-10-21T01:58:51",
+   "slug": "ai-sector-debut-flop-ignites",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "338c1c1c9d11216c",
+   "story": "listing_day",
+   "sector": "data_centre",
+   "scene_id": "product:ai_tech",
+   "setting": "in Indore",
+   "shot": "close-up detail shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "AI SECTOR \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.322
+  "2026-10": 12.389
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 214
+  "2026-10": 215
  },
- "provider_seq": 218,
+ "provider_seq": 219,
  "spend": {
-  "2026-10": 0.0688
+  "2026-10": 0.0692
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 88,
+   "vision": 89,
    "profile": 56
   }
  }
