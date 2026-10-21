@@ -95,6 +95,12 @@
   "updated": "2026-10-10",
   "what_it_does": "engineers inspecting red industrial fire sprinkler valves and suppression pipes in a testing workshop"
  },
+ "igi q2 results pat": {
+  "confidence": "high",
+  "sector": "gemology",
+  "updated": "2026-10-21",
+  "what_it_does": "gemologists examining diamonds under microscopes, using specialized tools, and operating certification equipment in a laboratory"
+ },
  "indian equities": {
   "confidence": "high",
   "sector": "financial_services",

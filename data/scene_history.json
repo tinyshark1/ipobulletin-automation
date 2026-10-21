@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-05T13:54:35",
-   "slug": "market-dynamics-bajaj-finance-orient-cables-rally-hdfc-bank-in-focus",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "33fb3b8697434383",
-   "story": "ipo_open",
-   "sector": "banking",
-   "scene_id": "product:cables_wires",
-   "setting": "in Kochi",
-   "shot": "wide establishing shot",
-   "light": "bright midday light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "large drums of coiled electrical cable in a factory",
-   "hint_source": "keyword",
-   "hint_sector": "cables_wires",
-   "hint_confidence": "high",
-   "logo": false
-  },
-  {
    "date": "2026-10-05T14:46:12",
    "slug": "ipo-shares-14-billion-lock-in-expiry-what-investors-must-watch",
    "model": "gemini-3.1-flash-image",
@@ -2803,24 +2785,43 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "EAAA INDIA ALTERNATIVES \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-21T13:58:57",
+   "slug": "igi-q2-results-pat-jumps",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "10194d2d63cd3d74",
+   "story": "results",
+   "sector": "jewellery",
+   "scene_id": "product:jewellery",
+   "setting": "in Mumbai",
+   "shot": "wide establishing shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "gemologists examining diamonds under microscopes, using specialized tools, and operating certification equipment in a laboratory",
+   "hint_source": "profile",
+   "hint_sector": "jewellery",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "IGI Q2 RESULTS: PAT \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.562
+  "2026-10": 12.629
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 218
+  "2026-10": 219
  },
- "provider_seq": 222,
+ "provider_seq": 223,
  "spend": {
-  "2026-10": 0.0714
+  "2026-10": 0.0724
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 90,
-   "profile": 59
+   "vision": 91,
+   "profile": 60
   }
  }
 }

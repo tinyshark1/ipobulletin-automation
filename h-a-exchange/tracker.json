@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6223,
+      "title": "IGI Q2 Results: PAT Jumps 43% to ₹185 Cr, Revenue Up 31%",
+      "link": "https://ipobulletin.com/2026/10/igi-q2-results-pat-jumps.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-21 01:59:03 PM IST"
+    },
+    {
       "id": 6217,
       "title": "Why Aye Finance Q2 Profit Soared 148%: ₹7,597 Cr AUM Growth Explained",
       "link": "https://ipobulletin.com/2026/10/aye-finance-q2-profit-soared.html",
@@ -98,21 +105,33 @@
       "link": "https://ipowatch.in/tonbo-imaging-ipo-gmp-grey-market-premium/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-20 07:58:39 AM IST"
-    },
-    {
-      "id": 5574,
-      "title": "[LIVING UPDATE] Tonbo Imaging IPO: 10x Demand, 75% GMP & Listing Outlook",
-      "link": "https://ipowatch.in/tonbo-imaging-ipo-gmp-grey-market-premium/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-20 06:33:27 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-21 12:58:37 PM IST",
+  "last_updated_at": "2026-10-21 01:59:03 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-21 12:58:37 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-21 01:59:03 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-21T19:29:03+05:30",
+      "outcome": "published",
+      "reason": "#6223",
+      "run_id": "39612407237",
+      "run_number": "1563",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 171,
+        "posts": [
+          6223
+        ]
+      }
+    },
     {
       "at": "2026-10-21T18:28:37+05:30",
       "outcome": "published",
@@ -1195,25 +1214,6 @@
         "candidates": 176,
         "posts": [
           5386
-        ]
-      }
-    },
-    {
-      "at": "2026-10-17T21:28:46+05:30",
-      "outcome": "published",
-      "reason": "#5450",
-      "run_id": "39047268814",
-      "run_number": "1491",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 2,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          5450
         ]
       }
     }
