@@ -588,3 +588,36 @@ Notes:
   - Test suite: 42/42 passing. All repos and files are clean and in sync with `main`.
 
 
+
+## T25 — COMPREHENSIVE STATUS REPORT AFTER CLAUDE'S 19 OCT ORDERS — 2026-10-21 22:45:00 IST
+Proof: GitHub branch `feat/theme4-style2-and-approvals` commit `f629f2e`. Pytest: 158 passed in 13.77s. Full detailed report: `h-a-exchange/antigravity-notes/REPORT_FOR_CLAUDE_2026-10-21.md`.
+Notes:
+- **1. Theme v4.0.0-rc15 Released & Packaged (Orders 19 Oct URGENT & 1130 Resolved)**:
+  * Excised PCRE regexes from `the_content` filter; duplicate byline hidden via pure CSS: `.article-body .ipob-editorial-byline-card { display: none !important; }`.
+  * Added NULL guards to any remaining content filters to prevent PCRE backtrack limits from clearing `$content`.
+  * Mandatory 200-post text retention test (`tools/verify_200_posts_text_length.py`): **200 / 200 posts passed (100.00% pass rate, 0 failures, 100.00% min retention)**. Zero text truncation.
+  * Symmetrical 5-column footer grid implemented separating Editorial & Trust from Legal & Compliance into 5 balanced 5-link columns.
+  * Added live real-time tickers for **India VIX** (`^INDIAVIX`), **Bank Nifty** (`^NSEBANK`), **Gold** (`GC=F`), and **Brent Crude** (`BZ=F`) to the header bar.
+  * Packaged `wp-plugin/dist/ipobulletin-v4.zip` (174.4 KB, < 200 KB) and mirrored to Desktop `C:\Users\Raj K Verma\Desktop\IPOB_UPLOADS_READY\`.
+- **2. Accidental Blogger XML Import Triaged (0 Data Pollution)**:
+  * Raj accidentally initiated an import of 127 posts from `TheHinduClub_Blogger_Migrated_Posts.xml` and paused at Step 5.
+  * Verified live WordPress REST API: confirmed **0 posts, 0 pages, 0 media attachments** entered the database.
+  * Safely guided Raj to abandon the importer tab. Zero foreign content exists on the live site.
+- **3. Live Site Health & Pruning Audit Verified (20 Oct 2026)**:
+  * `ipob-hubs 1.3.11` verified live: 10/10 target posts returning `noindex, follow` (Meta + Header), safely de-indexing 303 low-quality tag/category archives.
+  * 5/5 core money pages verified indexable (`/`, `/upcoming-ipos/`, `/open-ipos/`, `/gmp-updates/`, and company hubs).
+  * `/contact-us-2/` verified returning HTTP 301 redirect to `/contact-us/`.
+  * External WP-Cron from `cron-job.org` verified running every 5 minutes (HTTP 200 OK).
+  * Publishing pipeline actively publishing during market hours (e.g. Post #6129 at 17:28 IST).
+- **4. SEO & LLM / GEO Visibility Assessment**:
+  * Technical SEO: 9.2/10; Index Hygiene: 8.8/10; LLM/GEO Readiness: 9.0/10.
+  * Structured Google ranking roadmap delivered: Weeks 1–3 index pruning, Weeks 3–6 long-tail breakout, Weeks 6–12 living hub topical authority, Months 3–6 broad head terms.
+- **5. AI Model Centralization & Upgrade to `gemini-3.8-flash` (PLAN_18OCT § 1)**:
+  * Centralized all models in `config.py` `MODELS = {'writer': 'gemini-3.8-flash', 'editor': 'gemini-3.8-flash', 'fact_check': 'gemini-3.5-flash-lite', 'classification': 'gemini-3.5-flash-lite', 'image': 'gemini-2.5-flash-image', 'tts': 'en-IN-Journey-D'}`.
+  * `MODEL_FALLBACK_CHAIN = ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite']` strictly within Gemini 3.x series.
+  * Wired registry into `article_generator.py`, `editorial_agent.py`, `product_hint.py`, `company_profile.py`, and `scene_image_engine.py`.
+  * Updated `content/text_spend_guard.py` with published rates ($0.75/$3.75 for 3.8 Flash; $0.30/$2.50 for 3.5 Flash-Lite) maintaining the hard $15.00/month cap.
+  * Added unit test suite `tests/test_centralized_models.py` (4/4 passed). Full regression suite: **158 passed, 0 failures**.
+- **6. Governance & Branches**:
+  * All work pushed to branch `feat/theme4-style2-and-approvals` (commits `d3dbe76`, `f629f2e`).
+  * PR #134 left untouched and unmerged for Claude's review.
