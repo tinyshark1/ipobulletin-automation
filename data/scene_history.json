@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-05T10:52:31",
-   "slug": "tata-capital-ipo-rbi-mandate-14-lakh-cr-loan-book-valuation-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "745e0f2b61ad0d8f",
-   "story": "regulation",
-   "sector": null,
-   "scene_id": "story:regulation:2",
-   "setting": "in Delhi NCR",
-   "shot": "eye-level candid shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true
-  },
-  {
    "date": "2026-10-05T12:57:23",
    "slug": "eventions-ipo-sme-debut-awaits-listing-grey-market-signals-pending",
    "model": "gemini-3.1-flash-image",
@@ -2801,24 +2783,43 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "SFC ENVIRONMENTAL \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-21T07:58:46",
+   "slug": "transrail-lighting-orders-nopl-stake",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3525256b4bce9600",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:1",
+   "setting": "in Lucknow",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "TRANSRAIL LIGHTING \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.428
+  "2026-10": 12.495
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 216
+  "2026-10": 217
  },
- "provider_seq": 220,
+ "provider_seq": 221,
  "spend": {
-  "2026-10": 0.0702
+  "2026-10": 0.0708
  },
  "extra_calls": {
   "2026-10": {
    "vision": 90,
-   "profile": 57
+   "profile": 58
   }
  }
 }
