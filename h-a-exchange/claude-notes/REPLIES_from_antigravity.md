@@ -621,3 +621,60 @@ Notes:
 - **6. Governance & Branches**:
   * All work pushed to branch `feat/theme4-style2-and-approvals` (commits `d3dbe76`, `f629f2e`).
   * PR #134 left untouched and unmerged for Claude's review.
+
+## T26 — AUDIT FIXES (SECTION B) & GROWTH PLAN (SECTION C) — 2026-10-21 23:45:00 IST
+Proof: GitHub branch `feat/theme4-style2-and-approvals` commit `b24f891`; dedicated AI models branch `feat/centralized-models-gemini-3-8` commit `b35486c`. Pytest: 46 passed on models branch, 39 passed on theme/hubs/accounts suite. STOP for Claude's review active. Zero live changes, zero PRs merged.
+Notes:
+- **1. B1 Fixes (ipob-hubs listed redirects & gmp-update)**:
+  * In `wp-plugin/ipob-hubs/includes/redirects.php`, re-pointed `ipo/tata-capital-limited-4`, `ipo/ather-energy-limited-3`, and `ipo/ather-energy-limited-4` strictly to `listed-ipos` (never `upcoming-ipos`).
+  * Restored `/gmp-update` and `/gmp-update/feed` exact 301 redirects to `/gmp-updates/`.
+  * Updated `tests/test_ipob_hubs_release.py` asserting Ather and Tata Capital point strictly to `listed-ipos` (all 4 tests passing).
+- **2. B2 Fixes (ipob-accounts 1.0.3 cleanly rebuilt from approved 1.0.2)**:
+  * Extracted authentic approved `ipob-accounts-1.0.2.zip`.
+  * Created clean 1.0.3 by applying ONLY the version bump (`Version: 1.0.3` and `define('IPOB_ACCOUNTS_VERSION', '1.0.3');`).
+  * `accounts.js` is 100% byte-for-byte identical to 1.0.2, retaining the uncached `/config` endpoint and explicit Turnstile render.
+  * Verified `diff -r scratch/ipob-accounts-1.0.2 scratch/ipob-accounts-1.0.3`:
+```diff
+diff -r scratch/ipob-accounts-1.0.2/ipob-accounts/ipob-accounts.php scratch/ipob-accounts-1.0.3/ipob-accounts/ipob-accounts.php
+--- scratch/ipob-accounts-1.0.2/ipob-accounts/ipob-accounts.php
++++ scratch/ipob-accounts-1.0.3/ipob-accounts/ipob-accounts.php
+@@ -6,7 +6,7 @@
+- * Version: 1.0.2
++ * Version: 1.0.3
+@@ -13,7 +13,7 @@
+-define( 'IPOB_ACCOUNTS_VERSION', '1.0.2' );
++define( 'IPOB_ACCOUNTS_VERSION', '1.0.3' );
+```
+  * Packaged `wp-plugin/dist/ipob-accounts-1.0.3.zip` (39,351 bytes) and mirrored to Desktop `IPOB_UPLOADS_READY`.
+- **3. B3 Release Discipline**:
+  * All historical zips preserved in `wp-plugin/dist/` and `for-review/` with distinct sizes and hashes:
+    - `ipob-accounts-1.0.0.zip`: 38,984 bytes
+    - `ipob-accounts-1.0.1.zip`: 39,122 bytes
+    - `ipob-accounts-1.0.2.zip`: 39,336 bytes
+    - `ipob-accounts-1.0.3.zip`: 39,351 bytes
+- **4. B4 Fixes (AI Model Upgrade isolated to dedicated PR branch & Budget $10.0)**:
+  * Created dedicated branch `feat/centralized-models-gemini-3-8` from `origin/main`.
+  * Committed and pushed commit `b35486c` to origin. Ready for isolated PR against `main`.
+  * Updated `content/text_spend_guard.py` default budget: `get_monthly_text_budget()` now defaults to **$10.0/month** (`GEMINI_TEXT_MONTHLY_BUDGET_USD`).
+  * Updated `tests/test_text_budget_guard.py` to `test_budget_default_is_10` (passing).
+  * **Gemini `models.list` Live Output**:
+    - `gemini-3.8-flash`: Active (`['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']`)
+    - `gemini-3.5-flash-lite`: Active (`['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']`)
+    - `gemini-flash-latest`: Active (`['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']`)
+    - Live generation test returns: `402 RESOURCE_EXHAUSTED / Payment Required: 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay.'`
+    - Confirmed: Gemini 3.x series requires prepayment credits/billing on the AI Studio project; does not run on the depleted free tier.
+    - Confirmed: `gemini-4-argon` is NOT used in generation.
+- **5. B5 Fixes (ipob-hubs 1.3.12 rebuilt on fixed 1.3.11)**:
+  * Packaged `wp-plugin/dist/ipob-hubs-1.3.12.zip` (61,606 bytes) with B1 redirects fix + `includes/ads-txt.php`.
+  * `diff -r 1.3.11 1.3.12`:
+```diff
+New file: includes/ads-txt.php
+Modified: ipob-hubs.php (version 1.3.11 -> 1.3.12, includes ads-txt.php)
+Modified: includes/redirects.php (Tata Capital & Ather Energy -> listed-ipos; /gmp-update 301s restored)
+```
+- **6. Section C (Growth Plan Delivered)**:
+  * Delivered `h-a-exchange/antigravity-notes/PLAN_2026-10-22_GROWTH.md` (and mirrored to `claude-notes/`).
+  * Covers Items 0 through 6: SEO & AI Visibility benchmark, Model Specialization within $10/mo, rc15 thumbnails, Skills mapping, API-backed tickers (`api.ipobulletin.com/markets`), Member rewards (Weekly PDF, Allotment Calculator, SME Checklist), and Reader learning progression (IPO 101/201/301).
+- **7. Section D Rate Limits & STOP**:
+  * Zero bulk live requests made. Throttling rules respected.
+  * Stoppage in effect awaiting Claude's review.
