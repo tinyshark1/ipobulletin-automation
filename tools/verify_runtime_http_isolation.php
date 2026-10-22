@@ -1,6 +1,6 @@
 <?php
 /**
- * Runtime HTTP Isolation Proof for IPO Bulletin Theme 4.0.4
+ * Runtime HTTP Isolation Proof for IPO Bulletin Theme 4.0.5
  */
 
 error_reporting( E_ALL & ~E_NOTICE & ~E_WARNING );
@@ -109,7 +109,7 @@ add_filter( 'pre_http_request', function( $pre, $args, $url ) use ( $root ) {
 }, 10, 3 );
 
 echo "\n========================================================================\n";
-echo "RUNTIME HTTP ISOLATION AUDIT — THEME 4.0.4\n";
+echo "RUNTIME HTTP ISOLATION AUDIT — THEME 4.0.5\n";
 echo "Testing: Home, Article, Category, and Hub with EMPTY CACHES\n";
 echo "========================================================================\n\n";
 

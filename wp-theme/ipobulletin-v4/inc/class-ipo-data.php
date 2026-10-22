@@ -329,58 +329,6 @@ class IPOB_Data {
 		$cached = get_transient( 'ipob_merged_snapshot' );
 		if ( false !== $cached && is_array( $cached ) ) return $cached;
 
-		// Primary API Source: Read from official site-bundle (api.ipobulletin.com)
-		$bundle = self::get_site_bundle();
-		if ( ! empty( $bundle ) && ( ! empty( $bundle['gmp'] ) || ! empty( $bundle['upcoming'] ) || ! empty( $bundle['open'] ) ) ) {
-			$merged = array();
-			$seen = array();
-			$items = array();
-			if ( ! empty( $bundle['open'] ) && is_array( $bundle['open'] ) ) {
-				foreach ( $bundle['open'] as $it ) { $it['status'] = 'open'; $items[] = $it; }
-			}
-			if ( ! empty( $bundle['upcoming'] ) && is_array( $bundle['upcoming'] ) ) {
-				foreach ( $bundle['upcoming'] as $it ) { $it['status'] = 'upcoming'; $items[] = $it; }
-			}
-			if ( ! empty( $bundle['gmp'] ) && is_array( $bundle['gmp'] ) ) {
-				foreach ( $bundle['gmp'] as $it ) {
-					if ( ! empty( $it['status'] ) && in_array( strtolower( $it['status'] ), array( 'open', 'upcoming' ), true ) ) {
-						$items[] = $it;
-					}
-				}
-			}
-			foreach ( $items as $it ) {
-				$name = $it['name'] ?? $it['ipo_name'] ?? 'Unnamed IPO';
-				$norm = self::normalize_name( $name );
-				if ( isset( $seen[ $norm ] ) || self::is_already_listed( $name, $it['symbol'] ?? '' ) ) continue;
-				$seen[ $norm ] = true;
-				$low  = $it['price_band_low'] ?? null;
-				$high = $it['price_band_high'] ?? null;
-				$band = $it['price_band'] ?? ( ( $low && $high ) ? "₹$low–₹$high" : ( $high ? "₹$high" : '' ) );
-				$merged[] = array(
-					'name'         => $name,
-					'symbol'       => strtoupper( $it['nse_symbol'] ?? $it['symbol'] ?? '' ),
-					'slug'         => $it['slug'] ?? sanitize_title( $name ),
-					'board'        => strtolower( $it['issue_type'] ?? $it['board'] ?? 'mainboard' ),
-					'status'       => strtolower( $it['status'] ?? 'upcoming' ),
-					'price_band'   => $band,
-					'issue_size'   => $it['issue_size'] ?? '',
-					'open_date'    => $it['open_date'] ?? '',
-					'close_date'   => $it['close_date'] ?? '',
-					'listing_date' => $it['listing_date'] ?? '',
-					'gmp'          => $it['gmp'] ?? null,
-					'gmp_percent'  => $it['gmp_pct'] ?? $it['gmp_percent'] ?? null,
-					'gmp_source'   => 'IPO Bulletin API',
-					'gmp_updated'  => $it['last_updated'] ?? null,
-					'subscription' => $it['subscribed_times'] ?? $it['subscription'] ?? null,
-				);
-			}
-			if ( ! empty( $merged ) ) {
-				set_transient( 'ipob_merged_snapshot', $merged, 15 * MINUTE_IN_SECONDS );
-				set_transient( 'ipob_merged_snapshot_stale', $merged, WEEK_IN_SECONDS );
-				return $merged;
-			}
-		}
-
 		$gmp_list  = self::get_gmp_data();
 		$gmp_list2 = self::get_gmp_data_secondary();
 		$open_list = self::get_calendar_data( 'open' );
