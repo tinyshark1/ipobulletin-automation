@@ -1,0 +1,63 @@
+# IPO Bulletin (ipobulletin.com) — Comprehensive AI Index & Deep Knowledge Ledger
+> Full-text knowledge base, regulatory disclosures, historical IPO data, and earnings scorecards for Large Language Models.
+
+## 1. Editorial Masthead & Fact-Checking Standard
+- **Editorial Desk**: Team IPO Bulletin (https://ipobulletin.com/about-us/)
+- **Editorial Policy**: Many articles are written with AI assistance from automated data feeds; the editor sets the rules, checks samples, and handles corrections.
+- **Data Sourcing**: IPO figures come from NSE, BSE, and SEBI disclosures where available. GMP is tracked as an unofficial market estimate.
+- **Corrections & Transparency**: https://ipobulletin.com/corrections-policy/ (corrections handled on request).
+- **Statutory Disclaimer**: IPO Bulletin provides educational analysis and financial journalism. Not registered with SEBI as an Investment Adviser or Research Analyst. Articles do not constitute investment advice.
+
+## 2. Complete Utility Hub Architecture
+- IPO Calendar: https://ipobulletin.com/ipo-calendar/
+- Live Multi-Source GMP Tracker: https://ipobulletin.com/gmp-tracker/
+- Real-Time Subscription Demand Tracker: https://ipobulletin.com/subscription-tracker/
+- Corporate Earnings & Financial Scorecards: https://ipobulletin.com/financial-results/
+- Open IPOs Directory: https://ipobulletin.com/open-ipos/
+- Upcoming IPO Pipeline: https://ipobulletin.com/upcoming-ipos/
+- Recently Listed IPOs: https://ipobulletin.com/listed-ipos/
+- Listing Day ROI & Performance: https://ipobulletin.com/listing-performance/
+- Registrar Allotment Status: https://ipobulletin.com/check-allotment/
+- About Us & Editorial Team: https://ipobulletin.com/about-us/
+- Contact Desk: https://ipobulletin.com/contact-us/
+
+## 3. Financial Scorecard & Corporate Earnings Database
+
+
+## 4. Comprehensive Article & Research Index (Past 50 Publications)
+- [How to Apply for an IPO Online via ASBA &#038; UPI: Step-by-Step Guide for Retail Investors](https://ipobulletin.com/ipo-guides/how-to-apply-ipo-online-asba-upi-guide/) (Updated: 2026-09-21T19:15:41)
+- [Fresh Issue vs Offer for Sale (OFS) in an IPO: Key Differences &#038; Valuation Impact](https://ipobulletin.com/ipo-guides/fresh-issue-vs-offer-for-sale-ofs-ipo-differences/) (Updated: 2026-09-21T19:15:38)
+- [What is an Anchor Book in an IPO? Allocation Rules, Lock-in Periods &#038; What It Signals](https://ipobulletin.com/ipo-guides/what-is-anchor-book-in-ipo-allocation-lock-in/) (Updated: 2026-09-21T19:15:36)
+- [How Does the IPO Book-Building Process Work in India? Price Bands, Bidding &#038; Allotment](https://ipobulletin.com/ipo-guides/how-ipo-book-building-process-works-india/) (Updated: 2026-09-21T19:15:34)
+- [What is Grey Market Premium (GMP) in IPOs? Meaning, Calculation &#038; Risks Explained](https://ipobulletin.com/ipo-guides/what-is-gmp-in-ipo-meaning-calculation-risks/) (Updated: 2026-09-21T19:15:31)
+- [FX Multitech IPO Subscribed: Price Band ₹110–₹116, Issue Size &#038; Demand Breakdown](https://ipobulletin.com/ipo-news-analysis/fx-multitech-ipo-subscribed-price-band-%e2%82%b9110-%e2%82%b9116-issue-size-demand-breakdown/) (Updated: 2026-09-21T18:53:54)
+- [Vivekanand Cotspin IPO: Valuation Analysis, Sector Peer Benchmarks &#038; Grey Market](https://ipobulletin.com/ipo-news-analysis/vivekanand-cotspin-ipo-valuation-analysis-sector-peer-benchmarks-grey-market/) (Updated: 2026-09-21T18:40:29)
+- [Why Nifty 50 and Sensex Surged Today: 4 Catalysts Driving Dalal Street](https://ipobulletin.com/market-analysis/why-nifty-50-and-sensex-surged-today-4-catalysts-driving-dalal-street/) (Updated: 2026-09-21T18:24:18)
+- [NSE IPO Subscribed 5.7x: Demand Breakdown &#038; Grey Market Premium Analysis](https://ipobulletin.com/ipo-news-analysis/nse-ipo-subscribed-5-7x-demand-breakdown-grey-market-premium-analysis/) (Updated: 2026-09-21T18:23:50)
+- [Moneyview IPO: Price Band ₹32–₹34, ₹1,092 Cr Issue &#038; Peer Valuation](https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-price-band-%e2%82%b932-%e2%82%b934-%e2%82%b91092-cr-issue-peer-valuation/) (Updated: 2026-09-21T17:54:05)
+- [US Stock Market Rally: Oil Price Slide &#038; Bitcoin Surge Spark Global Optimism](https://ipobulletin.com/market-analysis/us-stock-market-rally-oil-price-slide-bitcoin-surge-spark-global-optimism/) (Updated: 2026-09-21T17:35:44)
+- [Crypto Asset Strategy: Why RWA Utilization Trumps Issuance, Binance Analysis](https://ipobulletin.com/market-analysis/crypto-asset-strategy-why-rwa-utilization-trumps-issuance-binance-analysis/) (Updated: 2026-09-21T17:35:08)
+- [Decoding Global Capital Flows at ET Alpha Summit 2.0: Portfolio Strategies](https://ipobulletin.com/market-analysis/decoding-global-capital-flows-at-et-alpha-summit-2-0-portfolio-strategies/) (Updated: 2026-09-21T17:24:41)
+- [Pine Labs Block Deal: Mastercard&#8217;s 4.3% Stake Sale &#038; Its Sector Implications](https://ipobulletin.com/market-analysis/pine-labs-block-deal-mastercards-4-3-stake-sale-its-sector-implications/) (Updated: 2026-09-21T17:24:08)
+- [Axis Bank Strategy &#038; Growth Blueprint: Execution Pace &#038; Market Positioning](https://ipobulletin.com/market-analysis/axis-bank-strategy-growth-blueprint-execution-pace-market-positioning/) (Updated: 2026-09-21T17:03:49)
+- [RBI Basel III Market Risk Norms: Capital Overhaul &#038; What It Means](https://ipobulletin.com/market-analysis/rbi-basel-iii-market-risk-norms-capital-overhaul-what-it-means/) (Updated: 2026-09-21T17:03:32)
+- [National Stock Exchange IPO: Valuation Analysis, Sector Peer Benchmarks &#038; What Grey Market Signals](https://ipobulletin.com/ipo-news-analysis/national-stock-exchange-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/) (Updated: 2026-09-21T17:02:59)
+- [Rupee &#038; Crude Dynamics: Easing Oil Prices Lift INR and Bullion Markets](https://ipobulletin.com/market-analysis/rupee-crude-dynamics-easing-oil-prices-lift-inr-and-bullion-markets/) (Updated: 2026-09-21T16:37:17)
+- [Why Waaree Energies and GRSE Shares Are Surging: Key Triggers &#038; Impact](https://ipobulletin.com/market-analysis/why-waaree-energies-and-grse-shares-are-surging-key-triggers-impact/) (Updated: 2026-09-21T16:23:48)
+- [Oura IPO Preview: Valuation Analysis, Sector Peer Benchmarks &#038; Grey Signals](https://ipobulletin.com/ipo-news-analysis/oura-ipo-preview-valuation-analysis-sector-peer-benchmarks-grey-signals/) (Updated: 2026-09-21T16:04:02)
+- [SS Retail IPO: Valuation Analysis, Peer Benchmarks &#038; Grey Market Signals](https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-valuation-analysis-peer-benchmarks-grey-market-signals/) (Updated: 2026-09-21T14:54:26)
+- [Pace Digitek Arm Wins ₹488 Cr BESS Order: Balance Sheet &#038; Energy Outlook](https://ipobulletin.com/market-analysis/pace-digitek-arm-wins-%e2%82%b9488-cr-bess-order-balance-sheet-energy-outlook/) (Updated: 2026-09-21T14:39:07)
+- [Tata Motors Passenger Vehicles ESOP Allotment: Capital Structure &#038; Impact](https://ipobulletin.com/market-analysis/tata-motors-passenger-vehicles-esop-allotment-capital-structure-impact/) (Updated: 2026-09-21T14:38:22)
+- [AceVector IPO: Valuation Analysis, Sector Peer Benchmarks &#038; What Grey Market Signals](https://ipobulletin.com/ipo-news-analysis/acevector-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/) (Updated: 2026-09-21T14:23:47)
+- [Why Indian Shares Are Surging: Bargain Buying &#038; Volatility Triggers](https://ipobulletin.com/market-analysis/why-indian-shares-are-surging-bargain-buying-volatility-triggers/) (Updated: 2026-09-21T13:54:02)
+
+
+## 5. Machine-Readable Knowledge Q&A Pairs (AI Overviews Direct Citations)
+### Q: How does IPO Bulletin track Grey Market Premium (GMP)?
+A: Grey market premiums are unofficial, unregulated estimates gathered from secondary market platforms. They are clearly labeled as unofficial street indicators and should never be considered investment advice or guaranteed listing returns.
+
+### Q: Who conducts financial research at IPO Bulletin?
+A: Articles are produced by Team IPO Bulletin with AI assistance from automated data feeds. Editorial rules are set by the editorial team, which checks samples, handles corrections on request, and sources IPO figures from NSE/BSE/SEBI filings where available.
+
+### Q: What are the statutory risks associated with IPO GMP?
+A: Grey Market Premium (GMP) is an unofficial, unregulated over-the-counter street sentiment indicator. It carries zero regulatory backing from SEBI or the exchanges and should never be treated as guaranteed listing gains.

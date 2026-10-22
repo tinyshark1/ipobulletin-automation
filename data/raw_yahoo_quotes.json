@@ -1,0 +1,333 @@
+{
+  "INR=X": {
+    "symbol": "INR=X",
+    "currency": "INR",
+    "regularMarketPrice": 94.45,
+    "previousClose": 94.45,
+    "chartPreviousClose": 94.45,
+    "regularMarketTime": 1792636350,
+    "exchangeTimezoneName": "Europe/London",
+    "full_meta": {
+      "currency": "INR",
+      "symbol": "INR=X",
+      "exchangeName": "CCY",
+      "fullExchangeName": "CCY",
+      "instrumentType": "CURRENCY",
+      "firstTradeDate": 1070236800,
+      "regularMarketTime": 1792636350,
+      "hasPrePostMarketData": false,
+      "gmtoffset": 3600,
+      "timezone": "BST",
+      "exchangeTimezoneName": "Europe/London",
+      "regularMarketPrice": 94.45,
+      "regularMarketChangePercent": 0.0,
+      "fulldayPrice": 94.45,
+      "fulldayChange": 0.0,
+      "fulldayChangePercent": 0.0,
+      "fiftyTwoWeekHigh": 97.0541,
+      "fiftyTwoWeekLow": 85.8629,
+      "regularMarketDayHigh": 94.45,
+      "regularMarketDayLow": 94.45,
+      "regularMarketVolume": 0,
+      "longName": "USD/INR",
+      "shortName": "USD/INR",
+      "chartPreviousClose": 94.45,
+      "previousClose": 94.45,
+      "scale": 4,
+      "priceHint": 4,
+      "currentTradingPeriod": {
+        "pre": {
+          "timezone": "BST",
+          "start": 1792623600,
+          "end": 1792623600,
+          "gmtoffset": 3600
+        },
+        "regular": {
+          "timezone": "BST",
+          "start": 1792623600,
+          "end": 1792709940,
+          "gmtoffset": 3600
+        },
+        "post": {
+          "timezone": "BST",
+          "start": 1792709940,
+          "end": 1792709940,
+          "gmtoffset": 3600
+        }
+      },
+      "tradingPeriods": [
+        [
+          {
+            "timezone": "BST",
+            "start": 1792623600,
+            "end": 1792709940,
+            "gmtoffset": 3600
+          }
+        ]
+      ],
+      "dataGranularity": "1m",
+      "range": "1d",
+      "validRanges": [
+        "1d",
+        "5d",
+        "1mo",
+        "3mo",
+        "6mo",
+        "1y",
+        "2y",
+        "5y",
+        "10y",
+        "ytd",
+        "max"
+      ]
+    }
+  },
+  "BZ=F": {
+    "symbol": "BZ=F",
+    "currency": "USD",
+    "regularMarketPrice": 110.64,
+    "previousClose": 108.82,
+    "chartPreviousClose": 108.82,
+    "regularMarketTime": 1792638236,
+    "exchangeTimezoneName": "America/New_York",
+    "full_meta": {
+      "currency": "USD",
+      "symbol": "BZ=F",
+      "exchangeName": "NYM",
+      "fullExchangeName": "NY Mercantile",
+      "instrumentType": "FUTURE",
+      "firstTradeDate": 1185768000,
+      "regularMarketTime": 1792638236,
+      "hasPrePostMarketData": false,
+      "gmtoffset": -14400,
+      "timezone": "EDT",
+      "exchangeTimezoneName": "America/New_York",
+      "regularMarketPrice": 110.64,
+      "regularMarketChangePercent": 1.672,
+      "fulldayPrice": 110.64,
+      "fulldayChange": 1.82,
+      "fulldayChangePercent": 1.672,
+      "fiftyTwoWeekHigh": 126.1,
+      "fiftyTwoWeekLow": 58.72,
+      "regularMarketDayHigh": 110.67,
+      "regularMarketDayLow": 109.73,
+      "regularMarketVolume": 1300,
+      "longName": "Brent Crude Oil Last Day Financial Futures",
+      "shortName": "Brent Crude Oil Last Day Financ",
+      "chartPreviousClose": 108.82,
+      "previousClose": 108.82,
+      "scale": 3,
+      "priceHint": 2,
+      "currentTradingPeriod": {
+        "pre": {
+          "timezone": "EDT",
+          "end": 1792555200,
+          "start": 1792555200,
+          "gmtoffset": -14400
+        },
+        "regular": {
+          "timezone": "EDT",
+          "end": 1792641540,
+          "start": 1792555200,
+          "gmtoffset": -14400
+        },
+        "post": {
+          "timezone": "EDT",
+          "end": 1792641540,
+          "start": 1792641540,
+          "gmtoffset": -14400
+        }
+      },
+      "tradingPeriods": [
+        [
+          {
+            "timezone": "EDT",
+            "end": 1792641540,
+            "start": 1792555200,
+            "gmtoffset": -14400
+          }
+        ]
+      ],
+      "dataGranularity": "1m",
+      "range": "1d",
+      "validRanges": [
+        "1d",
+        "5d",
+        "1mo",
+        "3mo",
+        "6mo",
+        "1y",
+        "2y",
+        "5y",
+        "10y",
+        "ytd",
+        "max"
+      ]
+    }
+  },
+  "GC=F": {
+    "symbol": "GC=F",
+    "currency": "USD",
+    "regularMarketPrice": 4129.2,
+    "previousClose": 4150.0,
+    "chartPreviousClose": 4150.0,
+    "regularMarketTime": 1792638420,
+    "exchangeTimezoneName": "America/New_York",
+    "full_meta": {
+      "currency": "USD",
+      "symbol": "GC=F",
+      "exchangeName": "CMX",
+      "fullExchangeName": "COMEX",
+      "instrumentType": "FUTURE",
+      "firstTradeDate": 967608000,
+      "regularMarketTime": 1792638420,
+      "hasPrePostMarketData": false,
+      "gmtoffset": -14400,
+      "timezone": "EDT",
+      "exchangeTimezoneName": "America/New_York",
+      "regularMarketPrice": 4129.2,
+      "regularMarketChangePercent": -0.501,
+      "fulldayPrice": 4129.2,
+      "fulldayChange": -20.8,
+      "fulldayChangePercent": -0.501,
+      "fiftyTwoWeekHigh": 5586.2,
+      "fiftyTwoWeekLow": 3901.3,
+      "regularMarketDayHigh": 4164.3,
+      "regularMarketDayLow": 4123.7,
+      "regularMarketVolume": 23709,
+      "shortName": "Gold Dec 26",
+      "chartPreviousClose": 4150.0,
+      "previousClose": 4150.0,
+      "scale": 3,
+      "priceHint": 2,
+      "currentTradingPeriod": {
+        "pre": {
+          "timezone": "EDT",
+          "start": 1792555200,
+          "end": 1792555200,
+          "gmtoffset": -14400
+        },
+        "regular": {
+          "timezone": "EDT",
+          "start": 1792555200,
+          "end": 1792641540,
+          "gmtoffset": -14400
+        },
+        "post": {
+          "timezone": "EDT",
+          "start": 1792641540,
+          "end": 1792641540,
+          "gmtoffset": -14400
+        }
+      },
+      "tradingPeriods": [
+        [
+          {
+            "timezone": "EDT",
+            "start": 1792555200,
+            "end": 1792641540,
+            "gmtoffset": -14400
+          }
+        ]
+      ],
+      "dataGranularity": "1m",
+      "range": "1d",
+      "validRanges": [
+        "1d",
+        "5d",
+        "1mo",
+        "3mo",
+        "6mo",
+        "1y",
+        "2y",
+        "5y",
+        "10y",
+        "ytd",
+        "max"
+      ]
+    }
+  },
+  "^NSEI": {
+    "symbol": "^NSEI",
+    "currency": "INR",
+    "regularMarketPrice": 22811.3,
+    "previousClose": 22888.9,
+    "chartPreviousClose": 22888.9,
+    "regularMarketTime": 1792576800,
+    "exchangeTimezoneName": "Asia/Kolkata",
+    "full_meta": {
+      "currency": "INR",
+      "symbol": "^NSEI",
+      "exchangeName": "NSI",
+      "fullExchangeName": "NSE",
+      "instrumentType": "INDEX",
+      "firstTradeDate": 1190000700,
+      "regularMarketTime": 1792576800,
+      "hasPrePostMarketData": false,
+      "gmtoffset": 19800,
+      "timezone": "IST",
+      "exchangeTimezoneName": "Asia/Kolkata",
+      "regularMarketPrice": 22811.3,
+      "regularMarketChangePercent": -0.339,
+      "fulldayPrice": 22811.3,
+      "fulldayChange": -77.6,
+      "fulldayChangePercent": -0.339,
+      "fiftyTwoWeekHigh": 26373.2,
+      "fiftyTwoWeekLow": 22179.9,
+      "regularMarketDayHigh": 23120.9,
+      "regularMarketDayLow": 22649.9,
+      "regularMarketVolume": 0,
+      "longName": "NIFTY 50",
+      "shortName": "NIFTY 50",
+      "chartPreviousClose": 22888.9,
+      "previousClose": 22888.9,
+      "scale": 3,
+      "priceHint": 2,
+      "currentTradingPeriod": {
+        "pre": {
+          "timezone": "IST",
+          "end": 1792640700,
+          "start": 1792640700,
+          "gmtoffset": 19800
+        },
+        "regular": {
+          "timezone": "IST",
+          "end": 1792663200,
+          "start": 1792640700,
+          "gmtoffset": 19800
+        },
+        "post": {
+          "timezone": "IST",
+          "end": 1792663200,
+          "start": 1792663200,
+          "gmtoffset": 19800
+        }
+      },
+      "tradingPeriods": [
+        [
+          {
+            "timezone": "IST",
+            "end": 1792576800,
+            "start": 1792554300,
+            "gmtoffset": 19800
+          }
+        ]
+      ],
+      "dataGranularity": "1m",
+      "range": "1d",
+      "validRanges": [
+        "1d",
+        "5d",
+        "1mo",
+        "3mo",
+        "6mo",
+        "1y",
+        "2y",
+        "5y",
+        "10y",
+        "ytd",
+        "max"
+      ]
+    }
+  }
+}
