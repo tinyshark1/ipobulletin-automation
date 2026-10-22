@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-10-21T18:55:27.865124+05:30",
-    "last_call_timestamp": "2026-10-21T18:55:27.865124+05:30",
-    "calls_today": 2,
-    "call_date_ist": "2026-10-21",
+    "updated_at": "2026-10-22T11:36:02.550565+05:30",
+    "last_call_timestamp": "2026-10-22T11:36:02.550565+05:30",
+    "calls_today": 1,
+    "call_date_ist": "2026-10-22",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -22,13 +22,13 @@
       "price_band": "1065-1119",
       "issue_price": "1119",
       "gmp": {
-        "price": "249",
-        "percentage": "22.25",
+        "price": "247",
+        "percentage": "22.07",
         "kostak": null,
-        "subject_to_sauda": "2300,6000,17000",
-        "estimated_listing_price": 1368,
-        "updated_at": "2026-10-21T13:06:07.000000Z",
-        "updated_at_label": "21 Oct 2026, 06:36 PM IST"
+        "subject_to_sauda": "2000,6000,17000",
+        "estimated_listing_price": 1366,
+        "updated_at": "2026-10-22T05:54:04.000000Z",
+        "updated_at_label": "22 Oct 2026, 11:24 AM IST"
       }
     },
     {
@@ -41,13 +41,13 @@
       "price_band": "660-693",
       "issue_price": "693",
       "gmp": {
-        "price": "35",
-        "percentage": "5.05",
+        "price": "18",
+        "percentage": "2.60",
         "kostak": null,
-        "subject_to_sauda": "800,,11200",
-        "estimated_listing_price": 728,
-        "updated_at": "2026-10-21T13:06:07.000000Z",
-        "updated_at_label": "21 Oct 2026, 06:36 PM IST"
+        "subject_to_sauda": "400,,5600",
+        "estimated_listing_price": 711,
+        "updated_at": "2026-10-22T05:54:04.000000Z",
+        "updated_at_label": "22 Oct 2026, 11:24 AM IST"
       }
     }
   ],
