@@ -273,16 +273,22 @@ function ipob_get_live_market_status() {
 
 	$gold_val = ( isset( $indices['GOLD']['value'] ) && '—' !== $indices['GOLD']['value'] && null !== $indices['GOLD']['value'] )
 		? number_format( (float) $indices['GOLD']['value'], 2 ) : '—';
-	$gold_pct = ( isset( $indices['GOLD']['change_pct'] ) && null !== $indices['GOLD']['change_pct'] )
-		? sprintf( '%+.2f%%', (float) $indices['GOLD']['change_pct'] ) : '';
+	// FX and Commodities: When previousClose equals price (or 0.00% change), show '—' per Claude ORDERS_2026-10-22_2000_REVIEW2
+	$gold_pct_raw  = $indices['GOLD']['change_pct'] ?? null;
+	$gold_pct      = ( null !== $gold_pct_raw && '—' !== $gold_pct_raw && 0.0 !== (float) $gold_pct_raw )
+		? sprintf( '%+.2f%%', (float) $gold_pct_raw ) : ( ( null !== $gold_pct_raw && '—' !== $gold_pct_raw ) ? '—' : '' );
 
 	$crude_val = ( isset( $indices['BRENT CRUDE']['value'] ) && '—' !== $indices['BRENT CRUDE']['value'] && null !== $indices['BRENT CRUDE']['value'] )
 		? number_format( (float) $indices['BRENT CRUDE']['value'], 2 ) : '—';
-	$crude_pct = ( isset( $indices['BRENT CRUDE']['change_pct'] ) && null !== $indices['BRENT CRUDE']['change_pct'] )
-		? sprintf( '%+.2f%%', (float) $indices['BRENT CRUDE']['change_pct'] ) : '';
+	$crude_pct_raw = $indices['BRENT CRUDE']['change_pct'] ?? null;
+	$crude_pct     = ( null !== $crude_pct_raw && '—' !== $crude_pct_raw && 0.0 !== (float) $crude_pct_raw )
+		? sprintf( '%+.2f%%', (float) $crude_pct_raw ) : ( ( null !== $crude_pct_raw && '—' !== $crude_pct_raw ) ? '—' : '' );
 
-	$usdinr_val = ( isset( $indices['USDINR']['value'] ) && '—' !== $indices['USDINR']['value'] && null !== $indices['USDINR']['value'] )
+	$usdinr_val     = ( isset( $indices['USDINR']['value'] ) && '—' !== $indices['USDINR']['value'] && null !== $indices['USDINR']['value'] )
 		? number_format( (float) $indices['USDINR']['value'], 2 ) : '—';
+	$usdinr_pct_raw = $indices['USDINR']['change_pct'] ?? null;
+	$usdinr_pct     = ( null !== $usdinr_pct_raw && '—' !== $usdinr_pct_raw && 0.0 !== (float) $usdinr_pct_raw )
+		? sprintf( '%+.2f%%', (float) $usdinr_pct_raw ) : ( ( null !== $usdinr_pct_raw && '—' !== $usdinr_pct_raw ) ? '—' : '' );
 
 	return array(
 		'status'           => $status,
@@ -292,6 +298,7 @@ function ipob_get_live_market_status() {
 		'stale_age'        => $indices['_stale_age'] ?? '',
 		'status_text'      => $indices['_status_text'] ?? 'Live',
 		'usdinr'           => $usdinr_val,
+		'usdinr_chg'       => $usdinr_pct,
 		'usdinr_asof'      => $indices['USDINR']['as_of'] ?? $timestamp,
 		'usdinr_source'    => $indices['USDINR']['source'] ?? $source,
 		'nifty50'          => $nifty50_val,

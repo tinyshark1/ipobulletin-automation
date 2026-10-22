@@ -89,7 +89,10 @@ def generate_markets_feed(rate_limit_sec: float = 2.0) -> Dict[str, Any]:
             price = float(meta["regularMarketPrice"])
             prev = meta.get("previousClose") or meta.get("chartPreviousClose") or price
             prev = float(prev) if prev else price
-            chg_pct = round(((price - prev) / prev * 100), 2) if prev else 0.0
+            if cfg["type"] in ("forex", "commodity") and (abs(price - prev) < 1e-6 or prev == 0.0):
+                chg_pct = None  # Show '—' for flat/untraded previousClose == price per Claude review
+            else:
+                chg_pct = round(((price - prev) / prev * 100), 2) if prev else 0.0
 
             t = meta.get("regularMarketTime")
             dt_str = (
