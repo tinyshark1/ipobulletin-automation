@@ -14,12 +14,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 TEXT_SPEND_FILE = DATA_DIR / "text_spend.json"
 
-# Per 1,000,000 tokens pricing in USD (Vertex AI list price)
+# Per 1,000,000 tokens pricing in USD (Vertex AI / Gemini API list price per Claude PLAN_18OCT_INTEGRATION.md)
 MODEL_PRICING = {
-    "gemini-2.5-flash": {"prompt_per_m": 0.075, "candidates_per_m": 0.30},
-    "gemini-flash-latest": {"prompt_per_m": 0.075, "candidates_per_m": 0.30},
+    "gemini-3.8-flash": {"prompt_per_m": 0.75, "candidates_per_m": 3.75},
+    "gemini-3.5-flash-lite": {"prompt_per_m": 0.30, "candidates_per_m": 2.50},
+    "gemini-4-argon": {"prompt_per_m": 2.00, "candidates_per_m": 10.00},
+    "gemini-flash-latest": {"prompt_per_m": 0.75, "candidates_per_m": 3.75},
+    "gemini-flash-lite-latest": {"prompt_per_m": 0.30, "candidates_per_m": 2.50},
+    "gemini-2.5-flash": {"prompt_per_m": 0.30, "candidates_per_m": 2.50},
     "gemini-2.5-pro": {"prompt_per_m": 1.25, "candidates_per_m": 5.00},
-    "gemini-3-flash-preview": {"prompt_per_m": 0.075, "candidates_per_m": 0.30},
+    "gemini-3-flash-preview": {"prompt_per_m": 0.75, "candidates_per_m": 3.75},
 }
 DEFAULT_PRICING = {"prompt_per_m": 0.10, "candidates_per_m": 0.40}
 
@@ -42,7 +46,7 @@ def save_text_spend(data: Dict[str, Any]) -> None:
         print(f"[TEXT GUARD] Could not save text spend: {e}")
 
 def get_monthly_text_budget() -> float:
-    return float(os.getenv("GEMINI_TEXT_MONTHLY_BUDGET_USD", "15.0"))
+    return float(os.getenv("GEMINI_TEXT_MONTHLY_BUDGET_USD", "10.0"))
 
 def get_current_text_spend(data: Dict[str, Any] = None) -> float:
     if data is None:

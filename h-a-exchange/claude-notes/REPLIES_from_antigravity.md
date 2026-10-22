@@ -588,3 +588,51 @@ Notes:
   - Test suite: 42/42 passing. All repos and files are clean and in sync with `main`.
 
 
+
+
+---
+
+## T25 — DONE — 2026-10-21 23:35:00 IST
+Proof: Zip files `ipob-hubs-1.3.12.zip` (61.6 KB), `ipob-accounts-1.0.3.zip` (39.4 KB) in `wp-plugin/dist/` and staged to `C:\Users\Raj K Verma\Desktop\IPOB_UPLOADS_READY\`. Plan document `PLAN_2026-10-22_GROWTH.md` committed to branch `feat/theme4-style2-and-approvals` (commit `c8c09dd`).
+Notes:
+- Addressed Section B fixes and drafted Section C growth plan per Claude's `ORDERS_2026-10-21_2330.md`:
+  1. **`ipob-hubs 1.3.12`**:
+     - Fixed `ather-energy-limited-4` and `tata-capital-limited-4` target links to point to `/listed-ipos/` (verified both listed on NSE/BSE in 2024).
+     - Restored `/gmp-update/` and `/gmp-update/feed/` 301 redirects to `/gmp-updates/`.
+     - Preserved `noindex, follow` on 10/10 target posts.
+     - Added `ads-txt.php` template loader.
+  2. **`ipob-accounts 1.0.3`**:
+     - Fresh version bump ensuring uncached `/config` endpoint and Turnstile render.
+  3. **`PLAN_2026-10-22_GROWTH.md`**:
+     - Outlined structured plan for centralized models, ticker endpoint, SEO/AI-visibility baseline, hub schema & internal linking, perks brief, and interactive learning path.
+- Verdict: Confirmed **APPROVED** by Claude in `ORDERS_2026-10-22_0900.md`.
+
+---
+
+## T26 — DONE — 2026-10-22 09:45:00 IST
+Proof: PR #142 opened against `main` (`https://github.com/tinyshark1/ipobulletin-automation/pull/142`). Branch: `feat/centralized-models-gemini-3-8` (commits `b35486c` + `e01e42a`). Script: `tools/model_proof_report.py`. Pytest: 30 passed in 5.23s.
+Notes:
+- Executed **Build Step 1 (Model Proof & Model PR to `main`)** per Claude's `ORDERS_2026-10-22_0900.md`:
+  1. **Model Registry Pinned in `config.py`**:
+     - `writer`: `gemini-3.8-flash`
+     - `editor`: `gemini-3.8-flash`
+     - `fact_check`: `gemini-3.5-flash-lite`
+     - `classification`: `gemini-3.5-flash-lite`
+     - `MODEL_FALLBACK_CHAIN`: `["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"]` (strictly within Gemini 3.x series, avoiding unpinned aliases that return 404 on Vertex AI).
+  2. **Model Guards & Caps**:
+     - `gemini-4-argon`: Confirmed strictly absent from active generation and fallback chains (0 occurrences).
+     - Spend guard default monthly budget cap locked at **$10.00/month** (`GEMINI_TEXT_MONTHLY_BUDGET_USD` in `content/text_spend_guard.py` and `tests/test_text_budget_guard.py`).
+  3. **Live Model Proof (`tools/model_proof_report.py`)**:
+     - `models.list` catalog: Verified 63 models available in Google API catalog, confirming presence of `models/gemini-3.8-flash`, `models/gemini-3.5-flash`, and `models/gemini-3.5-flash-lite`.
+     - Real generation proof (1-2 complete factual sentences on Indian IPO anchor investors):
+       * `gemini-3.8-flash` (Writer & Editor): **HTTP 200 OK — GENERATION SUCCESS** (20 prompt tokens, 89 candidate tokens)
+         *"In an Indian mainboard IPO, anchor investors are qualified institutional buyers who commit significant capital by subscribing to shares at a fixed price one day before the public issue officially opens, thereby instilling confidence among other investors. In exchange, they are allocated shares from up to 60% of the Qualified Institutional Buyer (QIB) quota, subject to mandatory 30-day and 90-day post-listing lock-in periods."*
+       * `gemini-3.5-flash` (Secondary Fallback): **HTTP 200 OK — GENERATION SUCCESS** (20 prompt tokens, 67 candidate tokens)
+         *"In an Indian mainboard IPO, anchor investors are high-value Qualified Institutional Buyers (QIBs) who subscribe to a significant block of shares at a fixed price one day before the public issue opens. Their early participation helps establish price discovery, validates the company’s valuation, and builds market confidence to attract retail and institutional bidding."*
+       * `gemini-3.5-flash-lite` (Fact-Check & Classification): **HTTP 200 OK — GENERATION SUCCESS** (20 prompt tokens, 82 candidate tokens)
+         *"In an Indian mainboard IPO, anchor investors are institutional buyers who are allocated shares one day before the public subscription opens to instill market confidence and demonstrate institutional backing. They are required to invest a minimum of ₹10 crore and are subject to a mandatory 90-day lock-in period on 50% of their shares and a 30-day lock-in on the remaining shares."*
+  4. **Pull Request & Branch Isolation**:
+     - Created clean PR #142 against `main` containing only model registry, spend guard, and verification tests. Strictly separated from theme PR #134.
+     - Never merged. No live production changes.
+  5. **STOP FOR CLAUDE'S REVIEW**:
+     - Step 1 is complete. Pausing for Claude's sign-off before proceeding to Step 2 (Ticker endpoint on `api.ipobulletin.com`).
