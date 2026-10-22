@@ -1,4 +1,4 @@
-{"updated":"2026-10-21","sources":{"nse_main":{"ok":true,"fetched":"2026-10-21","rows":2608},"nse_sme":{"ok":true,"fetched":"2026-10-21","rows":581},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-10-22","sources":{"nse_main":{"ok":true,"fetched":"2026-10-22","rows":2611},"nse_sme":{"ok":true,"fetched":"2026-10-22","rows":582},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -767,6 +767,7 @@
 {"name":"Frontier Springs Limited","symbol":"FRONTSP","exchange":"NSE","board":"main","listed":"2026-04-20","source":"nse_main","first_seen":null},
 {"name":"Firstsource Solutions Limited","symbol":"FSL","exchange":"NSE","board":"main","listed":"2007-02-22","source":"nse_main","first_seen":null},
 {"name":"Fusion Finance Limited","symbol":"FUSION","exchange":"NSE","board":"main","listed":"2022-11-15","source":"nse_main","first_seen":null},
+{"name":"Fusion CX Limited","symbol":"FUSIONCX","exchange":"NSE","board":"main","listed":"2026-10-22","source":"nse_main","first_seen":null},
 {"name":"Gabriel India Limited","symbol":"GABRIEL","exchange":"NSE","board":"main","listed":"2005-04-20","source":"nse_main","first_seen":null},
 {"name":"Gujarat Ambuja Exports Limited","symbol":"GAEL","exchange":"NSE","board":"main","listed":"2000-10-11","source":"nse_main","first_seen":null},
 {"name":"GAIL (India) Limited","symbol":"GAIL","exchange":"NSE","board":"main","listed":"1997-04-02","source":"nse_main","first_seen":null},
@@ -909,6 +910,7 @@
 {"name":"Halder Venture Limited","symbol":"HALDER","exchange":"NSE","board":"main","listed":"2026-01-19","source":"nse_main","first_seen":null},
 {"name":"Haldyn Glass Limited","symbol":"HALDYNGL","exchange":"NSE","board":"main","listed":"2026-04-20","source":"nse_main","first_seen":null},
 {"name":"HALEOS LABS LIMITED","symbol":"HALEOSLABS","exchange":"NSE","board":"main","listed":"2017-08-17","source":"nse_main","first_seen":null},
+{"name":"Hampton Sky Realty Limited","symbol":"HAMPTON","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
 {"name":"Hampton Sky Realty Limited","symbol":"HAMPTON","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
 {"name":"Happiest Minds Technologies Limited","symbol":"HAPPSTMNDS","exchange":"NSE","board":"main","listed":"2020-09-17","source":"nse_main","first_seen":null},
 {"name":"Happy Forgings Limited","symbol":"HAPPYFORGE","exchange":"NSE","board":"main","listed":"2023-12-27","source":"nse_main","first_seen":null},
@@ -1702,6 +1704,7 @@
 {"name":"Park Medi World Limited","symbol":"PARKHOSPS","exchange":"NSE","board":"main","listed":"2025-12-17","source":"nse_main","first_seen":null},
 {"name":"Apeejay Surrendra Park Hotels Limited","symbol":"PARKHOTELS","exchange":"NSE","board":"main","listed":"2024-02-12","source":"nse_main","first_seen":null},
 {"name":"Parnax Lab Limited","symbol":"PARNAXLAB","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
+{"name":"Parsvnath Developers Limited","symbol":"PARSVNATH","exchange":"NSE","board":"main","listed":"2006-11-30","source":"nse_main","first_seen":null},
 {"name":"Parsvnath Developers Limited","symbol":"PARSVNATH","exchange":"NSE","board":"main","listed":"2006-11-30","source":"nse_main","first_seen":null},
 {"name":"Pashupati Cotspin Limited","symbol":"PASHUPATI","exchange":"NSE","board":"main","listed":"2025-07-17","source":"nse_main","first_seen":null},
 {"name":"Pasupati Acrylon Limited","symbol":"PASUPTAC","exchange":"NSE","board":"main","listed":"2021-10-12","source":"nse_main","first_seen":null},
@@ -3003,6 +3006,7 @@
 {"name":"Rajputana Biodiesel Limited","symbol":"RAJPUTANA","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Rapid Fleet Management Services Limited","symbol":"RAPIDFLEET","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Rappid Valves (India) Limited","symbol":"RAPPID","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
+{"name":"Ravita Engineering Services Limited","symbol":"RAVITA","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Rbm Infracon Limited","symbol":"RBMINFRA","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Ramdevbaba Solvent Limited","symbol":"RBS","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Rajgor Castor Derivatives Limited","symbol":"RCDL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
