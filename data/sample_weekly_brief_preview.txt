@@ -1,0 +1,76 @@
+============================================================
+IPO BULLETIN · WEEKLY MEMBER IPO BRIEF
+Week Ahead
+============================================================
+
+Hello Valued Investor,
+Here is your weekly primary market overview. All figures are sourced from
+official SEBI filings, NSE, and BSE. Allotment numbers are statistical
+estimates only, and grey market figures are strictly unofficial.
+
+------------------------------------------------------------
+1. ISSUES CURRENTLY OPEN FOR BIDDING
+------------------------------------------------------------
+* SolarCraft Energy Solutions SME [SME]
+  Price Band: ₹115 – ₹122 | Lot Size: 1000
+  Issue Size: ₹45.5 Cr | Closes: 2026-10-27
+
+* Rubicon Pharmaceuticals Limited [MAINBOARD]
+  Price Band: ₹485 – ₹510 | Lot Size: 28
+  Issue Size: ₹1200.0 Cr | Closes: 2026-10-26
+
+------------------------------------------------------------
+2. SUBSCRIPTION DEMAND & ALLOTMENT PROBABILITIES
+------------------------------------------------------------
+STATUTORY NOTICE: Allotment chances and subscription probabilities are STATISTICAL ESTIMATES ONLY, calculated from category subscription multiples and regulatory allotment formulas (SEBI ICDR Regulations). Allotment is finalized exclusively by the designated registrar.
+
+* Rubicon Pharmaceuticals Limited (Day 2)
+  Demand: Total 2.95x | Retail 4.85x | NII 3.2x | QIB 1.45x
+  [ESTIMATE ONLY]: 1 in 5 (approx 20.6% probability)
+
+* SolarCraft Energy Solutions SME (Day 2)
+  Demand: Total 3.8x | Retail 6.5x | NII 2.1x | QIB 0.85x
+  [ESTIMATE ONLY]: 1 in 7 (approx 15.3% probability)
+
+------------------------------------------------------------
+3. UPCOMING ISSUES OPENING NEXT
+------------------------------------------------------------
+* Aura Semiconductor Limited [MAINBOARD]
+  Price Band: ₹240 – ₹255 | Opens: 2026-10-26
+  Issue Size: ₹850.0 Cr
+
+* FabIndia Overseas Limited [MAINBOARD]
+  Price Band: ₹380 – ₹400 | Opens: 2026-11-02
+  Issue Size: ₹4000.0 Cr
+
+------------------------------------------------------------
+4. UNOFFICIAL GREY MARKET SNAPSHOT (GMP)
+------------------------------------------------------------
+STATUTORY DISCLAIMER: Grey Market Premium (GMP) is an UNOFFICIAL, unregulated indication reported from private trading channels. GMP is NOT published, endorsed, or audited by SEBI, BSE, or NSE. GMP does not predict or guarantee listing day gains or stock performance.
+
+* Aura Semiconductor Limited: +₹65 (25.5%) [UNOFFICIAL] - Price: ₹255
+* Rubicon Pharmaceuticals Limited: +₹82 (16.1%) [UNOFFICIAL] - Price: ₹510
+* SolarCraft Energy Solutions SME: +₹38 (31.1%) [UNOFFICIAL] - Price: ₹122
+
+------------------------------------------------------------
+5. INVESTOR EDUCATION
+------------------------------------------------------------
+How IPO Allotment Works:
+Under SEBI ICDR regulations, retail investors bidding up to Rs 2 Lakh are
+allotted shares proportionately or via computer lottery in oversubscribed issues.
+Read full guide: https://ipobulletin.com/how-ipo-allotment-works/
+
+------------------------------------------------------------
+REGULATORY NON-ADVICE DISCLOSURE
+------------------------------------------------------------
+DISCLAIMER & NON-ADVISORY DISCLOSURE: IPO Bulletin is a financial information platform. IPO Bulletin is NOT registered with SEBI as an Investment Adviser (IA) or Research Analyst (RA). Content provided in this brief is strictly for informational and educational purposes. Nothing herein constitutes investment advice, a solicitation, or a recommendation to buy or sell securities. Investments in the securities market are subject to market risks; read all offer-related documents carefully.
+
+------------------------------------------------------------
+DPDP CONSENT & 1-CLICK UNSUBSCRIBE
+------------------------------------------------------------
+To unsubscribe in 1 click: https://ipobulletin.com/mailer/unsubscribe?email=investor@example.com&token=tok_preview_123&source=weekly_brief
+Manage email preferences: https://ipobulletin.com/mailer/preferences?email=investor@example.com&token=tok_preview_123
+Data Protection: You received this email based on affirmative consent.
+Under the Digital Personal Data Protection (DPDP) Act 2023, you retain the full right to withdraw consent or delete your profile anytime.
+Grievances: grievance@ipobulletin.com
+============================================================
