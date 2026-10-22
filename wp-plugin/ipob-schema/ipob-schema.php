@@ -3,7 +3,7 @@
  * Plugin Name: IPOB Schema & Structured Data
  * Plugin URI: https://ipobulletin.com/
  * Description: High-precision Schema.org JSON-LD structured data engine for IPO Bulletin. Emits NewsArticle/Article on posts, single Organization and WebSite nodes, BreadcrumbList, and conditional FAQPage only when visible FAQs exist. Seamlessly integrates with or deduplicates AIOSEO.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Team IPO Bulletin
  * Author URI: https://ipobulletin.com/about-us/
  * License: GPLv2 or later
@@ -372,5 +372,6 @@ add_filter( 'the_content', function ( $content ) {
 		return $content;
 	}
 	// Strip hardcoded schema scripts embedded in post body
-	return preg_replace( '#<script[^>]*type=["\']application/ld\+json["\'][^>]*>.*?</script>#si', '', $content );
+	$out = preg_replace( '#<script[^>]*type=["\']application/ld\+json["\'][^>]*>.*?</script>#si', '', $content );
+	return ( null === $out ) ? $content : $out;
 }, 1 );
