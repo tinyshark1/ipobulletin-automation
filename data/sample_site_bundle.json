@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-10-25T17:30:00+05:30",
+  "upcoming": [
+    {
+      "ipo_name": "Aura Semiconductor Limited",
+      "nse_symbol": "AURASEMI",
+      "slug": "aura-semiconductor-ipo",
+      "status": "upcoming",
+      "price_band_low": 240,
+      "price_band_high": 255,
+      "issue_size_cr": 850.0,
+      "open_date": "2026-10-26",
+      "close_date": "2026-10-28",
+      "allotment_date": "2026-10-29",
+      "listing_date": "2026-10-31",
+      "lot_size": 58,
+      "issue_type": "mainboard",
+      "qib_shares": 1666666,
+      "nii_shares": 500000,
+      "retail_shares": 1166666
+    },
+    {
+      "ipo_name": "FabIndia Overseas Limited",
+      "nse_symbol": "FABINDIA",
+      "slug": "fabindia-ipo",
+      "status": "upcoming",
+      "price_band_low": 380,
+      "price_band_high": 400,
+      "issue_size_cr": 4000.0,
+      "open_date": "2026-11-02",
+      "close_date": "2026-11-05",
+      "allotment_date": "2026-11-06",
+      "listing_date": "2026-11-10",
+      "lot_size": 35,
+      "issue_type": "mainboard",
+      "qib_shares": 5000000,
+      "nii_shares": 1500000,
+      "retail_shares": 3500000
+    },
+    {
+      "ipo_name": "SolarCraft Energy Solutions SME",
+      "nse_symbol": "SOLARCRAFT",
+      "slug": "solarcraft-energy-sme",
+      "status": "open",
+      "price_band_low": 115,
+      "price_band_high": 122,
+      "issue_size_cr": 45.5,
+      "open_date": "2026-10-23",
+      "close_date": "2026-10-27",
+      "allotment_date": "2026-10-28",
+      "listing_date": "2026-10-30",
+      "lot_size": 1000,
+      "issue_type": "sme"
+    },
+    {
+      "ipo_name": "Rubicon Pharmaceuticals Limited",
+      "nse_symbol": "RUBICON",
+      "slug": "rubicon-pharma-ipo",
+      "status": "open",
+      "price_band_low": 485,
+      "price_band_high": 510,
+      "issue_size_cr": 1200.0,
+      "open_date": "2026-10-22",
+      "close_date": "2026-10-26",
+      "allotment_date": "2026-10-27",
+      "listing_date": "2026-10-29",
+      "lot_size": 28,
+      "issue_type": "mainboard"
+    }
+  ],
+  "gmp": [
+    {
+      "ipo_name": "Aura Semiconductor Limited",
+      "gmp": 65,
+      "gmp_pct": 25.49,
+      "price": 255,
+      "last_updated": "2026-10-25 16:00:00",
+      "rating": "Positive"
+    },
+    {
+      "ipo_name": "Rubicon Pharmaceuticals Limited",
+      "gmp": 82,
+      "gmp_pct": 16.08,
+      "price": 510,
+      "last_updated": "2026-10-25 16:30:00",
+      "rating": "Moderate"
+    },
+    {
+      "ipo_name": "SolarCraft Energy Solutions SME",
+      "gmp": 38,
+      "gmp_pct": 31.15,
+      "price": 122,
+      "last_updated": "2026-10-25 15:00:00",
+      "rating": "High"
+    }
+  ],
+  "subscription_snapshot": [
+    {
+      "ipo_name": "Rubicon Pharmaceuticals Limited",
+      "day": "Day 2",
+      "qib_x": 1.45,
+      "nii_x": 3.20,
+      "retail_x": 4.85,
+      "total_x": 2.95,
+      "estimated_retail_allotment_chance": "1 in 5 (approx 20.6% probability)"
+    },
+    {
+      "ipo_name": "SolarCraft Energy Solutions SME",
+      "day": "Day 2",
+      "qib_x": 0.85,
+      "nii_x": 2.10,
+      "retail_x": 6.50,
+      "total_x": 3.80,
+      "estimated_retail_allotment_chance": "1 in 7 (approx 15.3% probability)"
+    }
+  ]
+}
