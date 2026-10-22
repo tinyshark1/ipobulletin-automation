@@ -273,6 +273,7 @@ MARKET_ENTITIES = {
     "nifty 50", "sensex", "gift nifty", "bank nifty", "sebi", "rbi", "crude oil", "gold", "indian rupee",
     "fii & dii flows", "asian markets", "stock market today", "primary market debuts", "us markets",
     "indian indices", "indian markets", "top stocks",
+    "shareholder quota", "offer for sale", "anchor investors", "employee quota", "retail quota",
 }
 
 

@@ -1,0 +1,71 @@
+{
+  "updated_at": "2026-10-22T02:32:34Z",
+  "updated_at_ist": "22 Oct 2026, 08:02 IST",
+  "source": "Yahoo Finance via IPO Bulletin API",
+  "status": "ok",
+  "indices": {
+    "NIFTY 50": {
+      "value": 22811.35,
+      "change_pct": -0.34,
+      "status": "closed",
+      "currency": "INR",
+      "time": 1792576868,
+      "as_of": "21 Oct 2026, 15:31 IST",
+      "source": "Yahoo Finance (^NSEI)"
+    },
+    "BANK NIFTY": {
+      "value": 54976.9,
+      "change_pct": -0.92,
+      "status": "closed",
+      "currency": "INR",
+      "time": 1792576868,
+      "as_of": "21 Oct 2026, 15:31 IST",
+      "source": "Yahoo Finance (^NSEBANK)"
+    },
+    "SENSEX": {
+      "value": 73709.69,
+      "change_pct": -0.19,
+      "status": "closed",
+      "currency": "INR",
+      "time": 1792576950,
+      "as_of": "21 Oct 2026, 15:32 IST",
+      "source": "Yahoo Finance (^BSESN)"
+    },
+    "INDIA VIX": {
+      "value": 15.68,
+      "change_pct": 6.11,
+      "status": "active",
+      "currency": "pts",
+      "time": 1792577603,
+      "as_of": "21 Oct 2026, 15:43 IST",
+      "source": "Yahoo Finance (^INDIAVIX)"
+    },
+    "GOLD": {
+      "value": 4131.7,
+      "change_pct": -0.44,
+      "status": "active",
+      "currency": "USD/oz",
+      "time": 1792635757,
+      "as_of": "22 Oct 2026, 07:52 IST",
+      "source": "Yahoo Finance (GC=F)"
+    },
+    "BRENT CRUDE": {
+      "value": 110.19,
+      "change_pct": 1.26,
+      "status": "active",
+      "currency": "USD/bbl",
+      "time": 1792635753,
+      "as_of": "22 Oct 2026, 07:52 IST",
+      "source": "Yahoo Finance (BZ=F)"
+    },
+    "USDINR": {
+      "value": 94.45,
+      "change_pct": 0.0,
+      "status": "active",
+      "currency": "INR",
+      "time": 1792636350,
+      "as_of": "22 Oct 2026, 08:02 IST",
+      "source": "Yahoo Finance (INR=X)"
+    }
+  }
+}
