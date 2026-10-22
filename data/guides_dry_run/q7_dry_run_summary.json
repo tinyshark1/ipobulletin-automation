@@ -1,0 +1,15 @@
+{
+  "batch": "Q7 Guides Dry Run",
+  "model": "gemini-3.8-flash",
+  "pricing_per_m": {
+    "prompt_per_m": 0.75,
+    "candidates_per_m": 3.75
+  },
+  "guides_count": 2,
+  "total_prompt_tokens": 1397,
+  "total_candidate_tokens": 4911,
+  "total_tokens": 6308,
+  "total_cost_usd": 0.019464,
+  "spend_under_week_cap_1_dollar": true,
+  "all_passed_q6_gate": true
+}
