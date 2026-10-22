@@ -579,3 +579,12 @@ def repair_title(title: str, category: str = "", entity: str = "") -> str:
     t = re.sub(r"[,:–—\-]\s*$", "", t).strip()
     return t
 
+
+
+# ---- 7. SEBI regulatory compliance & numeric factuality gate (Q6) -----------------------------
+def check_sebi_rules(title: str, content_html: str, category: str = "", metadata: Optional[Dict[str, Any]] = None) -> Tuple[bool, str]:
+    """Validates draft text against SEBI ICDR rules table (data/rules_sebi.json).
+    Blocks publishing if an unbacked, illegal, or erroneous numeric claim is made."""
+    from quality.sebi_quality_gate import verify_sebi_rules
+    ok, reason, _ = verify_sebi_rules(title, content_html, category=category, metadata=metadata)
+    return ok, reason

@@ -1,0 +1,178 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-10-22",
+  "regulator": "Securities and Exchange Board of India (SEBI)",
+  "rules": [
+    {
+      "rule_id": "SEBI-ICDR-253-ANCHOR-LOCKIN",
+      "rule_name": "Anchor Investor Lock-in Period",
+      "category": "Anchor Allocation",
+      "source": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018",
+      "section": "Regulation 253(1) (amended April 2022)",
+      "allowed_values": {
+        "first_tranche_percent": 50,
+        "first_tranche_days": 30,
+        "second_tranche_percent": 50,
+        "second_tranche_days": 90
+      },
+      "invalid_patterns": [
+        "\\b(?:15|45|60|180|365)\\s*days?\\s*(?:anchor\\s*)?lock-?in",
+        "anchor\\s*lock-?in\\s*(?:of\\s*)?(?:15|45|60|180|365)\\s*days?",
+        "100%\\s*anchor\\s*(?:shares?\\s*)?lock-?in\\s*(?:for\\s*)?30\\s*days?"
+      ],
+      "description": "50% of shares allotted to anchor investors are locked in for 30 days from date of allotment; the remaining 50% are locked in for 90 days."
+    },
+    {
+      "rule_id": "SEBI-CIR-2023-T3-LISTING",
+      "rule_name": "T+3 Listing Timeline",
+      "category": "Listing Mechanics",
+      "source": "SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2023/140",
+      "section": "Clause 2.1 & ICDR Regulation 32(1)",
+      "allowed_values": {
+        "timeline_days": 3,
+        "basis": "T+3 working days after issue closing date"
+      },
+      "invalid_patterns": [
+        "\\bT\\s*\\+\\s*(?:4|5|6|7|8|9|10)\\b",
+        "listing\\s*(?:within|takes|after)\\s*(?:5|6|7|8|9|10)\\s*(?:working\\s*)?days"
+      ],
+      "description": "Listing of shares on stock exchanges must occur within 3 working days (T+3) from the closure of the public issue."
+    },
+    {
+      "rule_id": "SEBI-ICDR-002-RETAIL-LIMIT",
+      "rule_name": "Retail Individual Investor (RII) Maximum Application Ceiling",
+      "category": "Investor Quotas",
+      "source": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018",
+      "section": "Regulation 2(1)(x)",
+      "allowed_values": {
+        "maximum_rupees": 200000,
+        "maximum_lakhs": 2.0
+      },
+      "invalid_patterns": [
+        "retail\\s*(?:investors?|quota|category|application).{0,40}(?:limit|maximum|cap|ceiling|up to|bid up to)\\s*(?:of\\s*)?(?:₹|rs\\.?|inr)?\\s*(?:1|3|4|5|10)\\s*lakh",
+        "(?:limit|maximum|cap|ceiling|up to|bid up to)\\s*(?:of\\s*)?(?:₹|rs\\.?|inr)?\\s*(?:1|3|4|5|10)\\s*lakh\\s*(?:in|for)?\\s*retail"
+      ],
+      "description": "A Retail Individual Investor is an individual who applies or bids for specified securities for a value of not more than ₹2,00,000 (₹2 lakh)."
+    },
+    {
+      "rule_id": "SEBI-ICDR-033-EMPLOYEE-RESERVATION",
+      "rule_name": "Employee Reservation Maximum Quota",
+      "category": "Reservations",
+      "source": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018",
+      "section": "Regulation 33",
+      "allowed_values": {
+        "max_percentage_post_issue": 5.0,
+        "max_per_employee_rupees": 500000,
+        "max_discount_percentage": 10.0
+      },
+      "invalid_patterns": [
+        "employee\\s*(?:quota|reservation)\\s*(?:of|is|up to)\\s*(?:6|7|8|9|10|12|15|20)%\\s*(?:of|post-issue)",
+        "reserve\\s*(?:more than|up to)?\\s*(?:6|7|8|9|10|12|15|20)%\\s*for\\s*employees?"
+      ],
+      "description": "The reservation for employees cannot exceed 5% of the post-issue capital of the issuer, with a maximum allotment of ₹5,00,000 per employee."
+    },
+    {
+      "rule_id": "SEBI-ICDR-006-QUOTAS-PROFITABLE",
+      "rule_name": "Net Tangible Assets & Profitability Route Quota Allocation",
+      "category": "Allocation Quotas",
+      "source": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018",
+      "section": "Regulation 6(1) and Regulation 32(1)",
+      "allowed_values": {
+        "retail_minimum_percent": 35.0,
+        "nii_minimum_percent": 15.0,
+        "qib_maximum_percent": 50.0
+      },
+      "invalid_patterns": [
+        "retail\\s*quota\\s*(?:under\\s*regulation\\s*6\\(1\\)|profitability route)\\s*(?:is|reserved at)\\s*(?:10|15|20|25)%",
+        "qib\\s*portion\\s*(?:under\\s*6\\(1\\))?\\s*(?:is|reserved at)\\s*(?:75|80)%"
+      ],
+      "description": "For issues under Regulation 6(1): Retail Individual Investors not less than 35%; Non-Institutional Investors not less than 15%; QIBs not more than 50%."
+    },
+    {
+      "rule_id": "SEBI-ICDR-006-QUOTAS-QIB-ROUTE",
+      "rule_name": "QIB Route (Alternative Eligibility) Quota Allocation",
+      "category": "Allocation Quotas",
+      "source": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018",
+      "section": "Regulation 6(2) and Regulation 32(2)",
+      "allowed_values": {
+        "retail_maximum_percent": 10.0,
+        "nii_maximum_percent": 15.0,
+        "qib_minimum_percent": 75.0
+      },
+      "invalid_patterns": [
+        "6\\(2\\).{0,60}retail\\s*(?:quota|portion|allocation|is|reserved at).{0,30}(?:35|50)%",
+        "retail\\s*(?:quota|portion|allocation).{0,60}6\\(2\\).{0,30}(?:35|50)%",
+        "unprofitable\\s*(?:route)?\\s*(?:under\\s*6\\(2\\))?.{0,60}retail\\s*(?:quota|portion|allocation).{0,30}(?:35|50)%",
+        "qib\\s*(?:quota|portion)\\s*(?:under\\s*6\\(2\\))\\s*(?:is|reserved at)\\s*(?:50)%"
+      ],
+      "description": "For issues under Regulation 6(2) (loss-making or not meeting 3-year profitability): At least 75% to QIBs, maximum 15% to NII, maximum 10% to Retail."
+    },
+    {
+      "rule_id": "SEBI-ICDR-127-PRICE-BAND-SPREAD",
+      "rule_name": "Price Band 20% Spread Restriction",
+      "category": "Price Band",
+      "source": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018",
+      "section": "Regulation 127",
+      "allowed_values": {
+        "max_spread_percentage": 20.0,
+        "formula": "Cap Price <= 1.20 * Floor Price"
+      },
+      "invalid_patterns": [
+        "price\\s*band\\s*spread\\s*(?:exceeds?|is|of)\\s*(?:25|30|40|50)%",
+        "cap\\s*price\\s*is\\s*(?:more than\\s*)?120%\\s*above\\s*floor"
+      ],
+      "description": "The cap on the price band shall not be more than 120% of the floor price (i.e. maximum 20% spread)."
+    },
+    {
+      "rule_id": "SEBI-EXCHANGE-TRADING-DAYS",
+      "rule_name": "NSE/BSE Trading Days & Weekend Restrictions",
+      "category": "Exchange Mechanics",
+      "source": "SEBI & Stock Exchange Bye-Laws / Market Operations Calendar",
+      "section": "BSE Trading Bye-Laws & NSE Operating Hours",
+      "allowed_values": {
+        "trading_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "weekend_trading": false
+      },
+      "invalid_patterns": [
+        "trading\\s*(?:on\\s*)?(?:this\\s*)?sunday",
+        "market\\s*(?:open|trading|session)\\s*(?:on\\s*)?(?:this\\s*)?sunday",
+        "nse\\s*(?:bidding|trading)\\s*(?:on\\s*)?(?:this\\s*)?sunday",
+        "bse\\s*(?:bidding|trading)\\s*(?:on\\s*)?(?:this\\s*)?sunday",
+        "markets?\\s*will\\s*trade\\s*(?:on\\s*)?(?:this\\s*)?sunday",
+        "trading\\s*(?:on\\s*)?(?:this\\s*)?saturday\\b(?!.*muhurat)",
+        "market\\s*open\\s*(?:on\\s*)?(?:this\\s*)?saturday\\b(?!.*muhurat)"
+      ],
+      "description": "Regular trading and IPO bidding on NSE and BSE occurs Monday through Friday only. Weekend trading on Saturday/Sunday is strictly prohibited (except pre-notified Muhurat trading or disaster recovery live tests)."
+    },
+    {
+      "rule_id": "SEBI-ICDR-TAXONOMY-NO-GUIDE-HUBS",
+      "rule_name": "No IPO Hub Taxonomy For Educational Guides",
+      "category": "Site Taxonomy & Editorial Standards",
+      "source": "Editorial Policy & SEBI Investor Education Taxonomy Standard",
+      "section": "Internal Architecture Rule § 4",
+      "allowed_values": {
+        "guide_post_has_ipo_hub": false
+      },
+      "invalid_patterns": [
+        "/ipo-guides/.*/ipo/"
+      ],
+      "description": "Educational guide posts under /ipo-guides/ must never be linked as or treated as an individual company IPO hub."
+    },
+    {
+      "rule_id": "SEBI-ICDR-128-MIN-BIDDING-DAYS",
+      "rule_name": "Minimum Issue Bidding Window",
+      "category": "Issue Schedule",
+      "source": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018",
+      "section": "Regulation 128",
+      "allowed_values": {
+        "minimum_working_days": 3,
+        "maximum_working_days_standard": 10
+      },
+      "invalid_patterns": [
+        "issue\\s*(?:open|bidding\\s*window)\\s*(?:for\\s*only|for)\\s*(?:1|2)\\s*days?",
+        "ipo\\s*bidding\\s*open\\s*(?:for\\s*)?1\\s*day"
+      ],
+      "description": "An initial public offer shall be kept open for at least three working days and not more than ten working days in case of price revision."
+    }
+  ]
+}

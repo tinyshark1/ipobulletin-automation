@@ -609,6 +609,12 @@ def review_article(title: str, content_html: str, item: Optional[Dict[str, Any]]
     if not gen_ok:
         res.blocks.append(f"generation failure / non-financial refusal: {gen_reason}")
 
+    # SEBI regulatory compliance & numeric factuality gate (Q6)
+    from quality.sebi_quality_gate import verify_sebi_rules
+    sebi_ok, sebi_reason, sebi_rule = verify_sebi_rules(title, html, category=category, metadata=item)
+    if not sebi_ok:
+        res.blocks.append(sebi_reason)
+
     if len(text.split()) < 250:
         res.blocks.append(f"article only {len(text.split())} words after clean-up")
 
