@@ -1,0 +1,36 @@
+name: Markets Ticker Feed Ingestion
+
+on:
+  schedule:
+    # Every 5 mins Mon-Fri during Indian market hours (03:00 to 10:30 UTC = 08:30 to 16:00 IST)
+    - cron: '*/5 3-10 * * 1-5'
+    # Hourly during off-market hours and weekends for commodities & forex
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  update-markets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch Market Feed (Strict 2s Rate-Limit)
+        run: |
+          python cloud/markets_feed.py --fetch --rate-limit 2.0
+
+      - name: Verify Feed Health
+        run: |
+          python cloud/markets_feed.py --check-health
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: markets-feed-json
+          path: data/markets.json
+          retention-days: 7
