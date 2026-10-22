@@ -217,7 +217,8 @@
  "fusioncx": {
   "dates": [
    "2026-10-14",
-   "2026-10-16"
+   "2026-10-16",
+   "2026-10-22"
   ],
   "name": "Fusion CX Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FUSIONCX&series=EQ&type=Past"
@@ -618,7 +619,8 @@
  "ravitaengineeringservices": {
   "dates": [
    "2026-10-14",
-   "2026-10-16"
+   "2026-10-16",
+   "2026-10-22"
   ],
   "name": "Ravita Engineering Services Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RAVITA&series=SME&type=Past"
