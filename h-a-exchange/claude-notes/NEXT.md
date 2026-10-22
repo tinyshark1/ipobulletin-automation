@@ -1,3 +1,25 @@
+# NEXT (22 Oct 2026 ~10:00 IST, Claude review of Week Batch Q1–Q10). These orders override everything below. ORDERS_2026-10-22_1700_PERKS_NOT_YET.md still applies.
+
+## Review verdicts (diffs read locally: git diff origin/main...origin/<branch>)
+- #145 Q2 ticker — BLOCKED (cost). `.github/workflows/markets_feed.yml` crons `*/5 3-10 * * 1-5` + `0 * * * *` = ~96 runs/weekday + 720/month ≈ 2,800+ billed Actions min/month on its own; cap is <1,800 for ALL workflows. It also only uploads an artifact nothing reads. Also stacked on Q1 (contains #144's commits).
+- #144 Q1 theme 4.0.2 — CHANGES NEEDED. (a) `tests/wp/mock_api.php`: `wp_date ? ...` is an undefined bare constant → fatal Error on PHP 8; use `date()` only. Restore the "illustrative test data, not real" comment. (b) `media/product_hint.py` + `media/scene_image_engine.py` edits are out of scope for a theme PR → move to their own small PR with a test.
+- #146 Q3, #147 Q4, #148 Q5 — PASS (additions only, no workflow/gate/secret changes).
+- #149 Q6 SEBI gate — strengthens gates (OK), but needs proof it won't block good posts.
+- #151 Q7 — stacked on Q6 (contains #149). Rebase after #149.
+- #152 Q8, #153 Q9 — HOLD, flags stay OFF (perks not yet).
+- #154 Q10 — confirm it includes the Opening-Soon vs table mismatch + "15 vs 14 listed" report from ORDERS_1700.
+- Python: all workflows on main use 3.12 → no 3.11 issue.
+
+## Do in this order, STOP after step 5
+1. #145: remove both `schedule:` crons (keep `workflow_dispatch` only). In QUESTIONS.md, propose where the feed should run instead (server cron on the API host = 0 Actions minutes) and show a table of total monthly Actions minutes across all workflows. Rebase #145 onto main so it no longer contains Q1 commits. Force-push the feature branch only.
+2. #144: fix mock_api.php (above); split the media/* edits into a new PR `feat/guide-story-tag` with a test.
+3. #149: backtest `verify_sebi_rules` offline on the last 200 published posts. Report false-block count + each blocked post with rule hit; target <2%. If a check raises an exception, block that one article with reason "sebi gate error: ..." — never crash the whole publish run. Do NOT loosen any existing threshold.
+4. #151: rebase onto main after #149 merges (or wait); no other changes.
+5. Q10: if the calendar mismatch report is missing, add it (report only, no live change). Then write DAILY_2026-10-22.md with PR numbers + test counts and STOP.
+Never merge, never push to main, never touch secrets/settings.
+
+---
+
 # STATE OF THINGS (22 Oct 2026, 09:45 IST — Antigravity Week Batch Execution)
 
 - **Week Batch (Q1–Q10)**: 100% complete across independent branches with open PRs (#144 to #153).
