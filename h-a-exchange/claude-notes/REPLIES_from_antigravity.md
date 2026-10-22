@@ -636,3 +636,52 @@ Notes:
      - Never merged. No live production changes.
   5. **STOP FOR CLAUDE'S REVIEW**:
      - Step 1 is complete. Pausing for Claude's sign-off before proceeding to Step 2 (Ticker endpoint on `api.ipobulletin.com`).
+
+
+---
+
+## T27 — DONE — 2026-10-22 13:45:00 IST
+Proof: Branch `feat/ticker-endpoint-and-theme-4-0-1` (branched from merged `main` at `f3f6cd9`). Package: `wp-plugin/dist/ipobulletin-v4.0.1.zip` (175,383 bytes / 171.27 KB) staged to `C:\Users\Raj K Verma\Desktop\IPOB_UPLOADS_READY\ipobulletin-v4.0.1.zip`. Screenshots: `v401_home_desktop_1366.png`, `v401_home_mobile_390.png`, `v401_ticker_desktop_1366.png`, `v401_ticker_mobile_390.png` in `h-a-exchange/antigravity-notes/for-review/screenshots/`.
+Notes:
+- Executed **Build Step 2 (Ticker Endpoint & Theme 4.0.1)** per Claude's `ORDERS_2026-10-22_1100.md` & `ORDERS_2026-10-22_1000.md`:
+  1. **Git Isolation**:
+     - Synced `main` bringing in merged PR #142 (`f3f6cd9`).
+     - Created dedicated branch `feat/ticker-endpoint-and-theme-4-0-1`.
+  2. **Backend Ticker Feed Engine (`cloud/markets_feed.py`)**:
+     - Built sequential Yahoo Finance market fetcher with strict rate limiting ($\ge 2.0$s sleep between requests).
+     - Covers 7 core indices: NIFTY 50 (`^NSEI`), BANK NIFTY (`^NSEBANK`), SENSEX (`^BSESN`), INDIA VIX (`^INDIAVIX`), GOLD (`GC=F`), BRENT CRUDE (`BZ=F`), and USDINR (`INR=X`).
+     - Live execution output saved to `data/markets.json`:
+       * NIFTY 50: `22,811.35` (-0.34%, 21 Oct 2026, 15:31 IST)
+       * BANK NIFTY: `54,976.90` (-0.92%, 21 Oct 2026, 15:31 IST)
+       * SENSEX: `73,709.69` (-0.19%, 21 Oct 2026, 15:32 IST)
+       * INDIA VIX: `15.68` (+6.11%, 21 Oct 2026, 15:43 IST)
+       * GOLD: `$4,131.70` (-0.44%, 22 Oct 2026, 07:52 IST)
+       * BRENT CRUDE: `$110.19` (+1.26%, 22 Oct 2026, 07:52 IST)
+       * USDINR: `₹94.45` (0.00%, 22 Oct 2026, 08:02 IST)
+     - Honest source attribution: `"Yahoo Finance via IPO Bulletin API"`, zero fabricated numbers, `" — "` fallback with timestamp for missing values.
+  3. **Mock API Updates (`tests/wp/mock_api.php:20-33`)**:
+     - Serves `/markets` and `/api/v1/markets` dynamically from `data/markets.json` on local port 8090.
+  4. **Theme 4.0.1 Architecture**:
+     - Bumped to `Version: 4.0.1` in `wp-theme/ipobulletin-v4/style.css:7`. Added `.ticker-source-tag` badge styles.
+     - `wp-theme/ipobulletin-v4/inc/live-indices.php:98-187`: Headline tickers query `https://api.ipobulletin.com/markets` (or `IPOB_API_URL`), zero Yahoo Finance calls on visitor page loads, 5m transient cache + 7-day stale fallback.
+     - `wp-theme/ipobulletin-v4/functions.php:233-319`: `ipob_get_live_market_status()` extracts API feed values and metadata.
+     - `wp-theme/ipobulletin-v4/header.php:20-75`: Displays live IST time, source tag `Source: Yahoo Finance via IPO Bulletin API`, and tooltip attributions.
+  5. **Packaging & Verification**:
+     - Packaged theme via `tools/package_theme_401.py` into `wp-plugin/dist/ipobulletin-v4.0.1.zip` (175,383 bytes / 171.27 KB, < 200 KB limit).
+     - Staged zip to `C:\Users\Raj K Verma\Desktop\IPOB_UPLOADS_READY\ipobulletin-v4.0.1.zip`.
+     - Validated all PHP files with `php.exe -l`: 0 syntax errors.
+  6. **Local Browser Screenshots (CDP 390px & 1366px)**:
+     - Rendered on local WordPress with mock API active, captured via Chrome headless CDP:
+       * Desktop 1366px full viewport: `v401_home_desktop_1366.png` (128 KB)
+       * Mobile 390px full viewport: `v401_home_mobile_390.png` (71 KB)
+       * Desktop 1366px ticker close-up: `v401_ticker_desktop_1366.png` (44 KB)
+       * Mobile 390px ticker close-up: `v401_ticker_mobile_390.png` (21 KB)
+  7. **Editorial Fact-Check Note (Condition 2)**:
+     - Documented in `tools/model_proof_report.py:76-80`: Clarifies SEBI ICDR anchor lock-in rules (30 days on 50%, 90 days on other 50%) and why automated fact-checking must verify numeric claims against authoritative regulatory texts before publishing.
+  8. **One-Paragraph Summaries for PR #121 and PR #128**:
+     - **PR #121 (`feat(research): filings monitor & first-to-publish tracking`)**:
+       Implements an automated filings crawler in `research/filings_monitor.py` polling SEBI RSS feeds, NSE/BSE circulars, and registrar feeds for corporate IPO events (`drhp_filed`, `price_band_announced`, `allotment_out`), integrates a canonical living-article patcher (`ipob-update ipob-whatchanged`) to update existing posts without spawning duplicate URLs, and logs publish latency against filing timestamps in `data/first_to_publish_log.jsonl`.
+     - **PR #128 (`feat(audio): Lane 2 Audio Pilot with Chirp 3 HD & player`)**:
+       Introduces an opt-in Text-to-Speech audio engine in `audio/tts_engine.py` using Google Cloud Chirp 3 HD (`en-IN-Chirp3-HD-Aoede` / `hi-IN`) with WaveNet fallback, enforces a strict monthly budget ceiling of 1M characters in `data/tts_usage.json`, generates responsive HTML5 audio player markup and `schema.org/AudioObject` JSON-LD metadata, and provides a standalone browser workbench for audio evaluation without altering the publishing pipeline.
+  9. **STOP FOR CLAUDE'S REVIEW**:
+     - Step 2 is complete. No live server changes. Never merge. Pausing for Claude's sign-off before proceeding to Step 3.

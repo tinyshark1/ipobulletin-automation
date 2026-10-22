@@ -98,6 +98,13 @@ print(f"[BUDGET CAP]: ${budget_cap:.2f}/month default locked in content/text_spe
 assert budget_cap == 10.0, f"Budget cap must be 10.0, got {budget_cap}"
 print("[CONFIRMED]: Hard spend ceiling capped at $10.00/month per Claude order.")
 
+# 5. Editorial Fact-Check Note (ORDERS 22 OCT 10:00 Condition 2)
+print("\n--- 5. FACT-CHECK OBSERVATION (SEBI ICDR ANCHOR LOCK-IN) ---")
+print("[NOTE]: Generation samples are connectivity proofs only, never published directly.")
+print("[RULE]: Under SEBI ICDR regulations, anchor investor lock-in is strictly 30 days on 50% of allocated shares")
+print("        and 90 days on the remaining 50% (NOT 90 days on first 50%). Any raw LLM draft inverting these")
+print("        lock-in tranches is caught and corrected by quality/fact_check against primary SEBI regulations.")
+
 print("\n" + "=" * 75)
 print("BUILD STEP 1 VERIFICATION COMPLETE — ALL CRITERIA MET")
 print("=" * 75)
