@@ -114,6 +114,15 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-22 02:02:29 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-22T18:28:45+05:30",
+      "outcome": "failed",
+      "reason": "run ended (failure) without recording an outcome; see the run log",
+      "run_id": "39782709435",
+      "run_number": "1581",
+      "event": "workflow_dispatch",
+      "source": "wp-observer"
+    },
+    {
       "at": "2026-10-22T17:50:18+05:30",
       "outcome": "failed",
       "reason": "run ended (failure) without recording an outcome; see the run log",
@@ -1074,22 +1083,6 @@
       "reason": "WordPress connection failed: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
       "run_id": "39138264331",
       "run_number": "1507",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 1,
-        "recovery": true,
-        "candidates": 0
-      }
-    },
-    {
-      "at": "2026-10-18T19:28:04+05:30",
-      "outcome": "api_error",
-      "reason": "WordPress connection failed: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
-      "run_id": "39133802973",
-      "run_number": "1506",
       "event": "workflow_dispatch",
       "source": "wp-observer",
       "details": {
