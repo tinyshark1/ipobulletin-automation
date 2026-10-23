@@ -1,15 +1,23 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-10-23T18:34:08.709374+05:30",
-    "last_call_timestamp": "2026-10-23T18:34:08.709374+05:30",
+    "updated_at": "2026-10-24T00:54:36.885488+05:30",
+    "last_call_timestamp": "2026-10-24T00:54:36.885488+05:30",
     "calls_today": 2,
-    "call_date_ist": "2026-10-23",
+    "call_date_ist": "2026-10-24",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
     "attribution_url": "https://www.ipoguru.in/",
-    "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/)."
+    "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
+    "ipos_stale_since": null,
+    "last_good_counts": {
+      "ipos": 1,
+      "gmp": 1
+    },
+    "calendar_date_ist": "2026-10-24",
+    "calendar_updated_at": "2026-10-24T00:53:34.885488+05:30",
+    "gmp_stale_since": null
   },
   "gmp": [
     {
@@ -27,49 +35,50 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 93,
-        "updated_at": "2026-10-23T12:30:27.000000Z",
-        "updated_at_label": "23 Oct 2026, 06:00 PM IST"
-      }
-    },
-    {
-      "slug": "jio-platforms-ipo",
-      "name": "Jio Platforms",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "1065-1119",
-      "issue_price": "1119",
-      "gmp": {
-        "price": "250",
-        "percentage": "22.34",
-        "kostak": null,
-        "subject_to_sauda": "2000,4000,14000",
-        "estimated_listing_price": 1369,
-        "updated_at": "2026-10-23T12:30:27.000000Z",
-        "updated_at_label": "23 Oct 2026, 06:00 PM IST"
-      }
-    },
-    {
-      "slug": "paras-healthcare-ipo",
-      "name": "Paras Healthcare",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "660-693",
-      "issue_price": "693",
-      "gmp": {
-        "price": "15",
-        "percentage": "2.16",
-        "kostak": null,
-        "subject_to_sauda": "0",
-        "estimated_listing_price": 708,
-        "updated_at": "2026-10-23T12:30:27.000000Z",
-        "updated_at_label": "23 Oct 2026, 06:00 PM IST"
+        "updated_at": "2026-10-23T19:06:07.000000Z",
+        "updated_at_label": "24 Oct 2026, 12:36 AM IST"
       }
     }
   ],
-  "ipos": [],
+  "ipos": [
+    {
+      "slug": "core4-engineers-sme-ipo",
+      "name": "Core4 Engineers",
+      "display_name": "Core4 Engineers",
+      "type": "SME",
+      "sub_type": "BSE SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/core4-engineers-sme-ipo.webp",
+      "open_date": "2026-10-23",
+      "close_date": "2026-10-27",
+      "allotment_date": "2026-10-28",
+      "listing_date": "2026-10-30",
+      "price_band": "88-93",
+      "price_min": 88,
+      "price_max": 93,
+      "issue_price": "93",
+      "issue_size": "54.82",
+      "lot_size": 1200,
+      "min_investment": 111600,
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": "0",
+        "estimated_listing_price": 93,
+        "updated_at": "2026-10-23T19:06:07.000000Z",
+        "updated_at_label": "24 Oct 2026, 12:36 AM IST"
+      },
+      "subscription_total": "0.07",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/core4-engineers-sme-ipo"
+    }
+  ],
   "subscriptions": {}
 }
