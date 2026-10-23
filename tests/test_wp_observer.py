@@ -79,5 +79,9 @@ def test_gemini_key_is_write_only_and_never_in_a_url():
 
 def test_evergreen_post_is_safe():
     assert "'post_category' => $cat ? array( $cat ) : array()" in G and "'IPO Guides'" in G
-    assert "ipob_publisher_get_today_count() >= (int) get_option( 'ipob_publisher_daily_cap', 10 )" in G
-    assert "ipob_publisher_slot_lock( $slot, 'L2', 900 )" in G and "get_page_by_path( sanitize_title(" in G
+    assert "ipob_publisher_get_today_count() >= $cap" in G
+    assert "ipob_publisher_slot_lock( $slot, 'L2', 900 )" in G and "get_page_by_path( $target_slug" in G
+    assert "'gemini-3.8-flash', 'gemini-3.5-flash'" in G
+    assert "outside 07:00-20:30 IST" in G
+    assert "maximum 2 fallback evergreen posts reached" in G
+    assert "Never fall back to recycling recent post thumbnails" in G

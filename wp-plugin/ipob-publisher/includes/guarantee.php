@@ -161,14 +161,29 @@ function ipob_publisher_observe( $dry = false, $now = null ) {
 		$out['detail'] = 'observer disabled in settings';
 		return $out;
 	}
-	if ( $hour < 7 || $hour >= 23 ) {
-		$out['detail'] = 'outside 07:00-23:00 IST';
+	if ( $hour < 7 || $hour > 20 || ( 20 === $hour && $minute > 30 ) ) {
+		$out['detail'] = 'outside 07:00-20:30 IST';
 		return $out;
 	}
-	$cap = (int) get_option( 'ipob_publisher_daily_cap', 10 );
+	$cap = (int) get_option( 'ipob_publisher_daily_cap', 14 );
 	if ( ipob_publisher_get_today_count() >= $cap ) {
 		$out['detail'] = 'daily cap reached';
 		return $out;
+	}
+	// Cap fallback evergreen guides at maximum 2 per IST day
+	$evergreen_today = (int) get_option( 'ipob_publisher_evergreen_today_count_' . $now->format( 'Y-m-d' ), 0 );
+	if ( $evergreen_today >= 2 ) {
+		$out['detail'] = 'maximum 2 fallback evergreen posts reached for today';
+		return $out;
+	}
+	// Minimum 25 minutes gap since last published post
+	$latest = ipob_publisher_get_latest_post();
+	if ( $latest && ! empty( $latest['timestamp'] ) ) {
+		$diff_min = ( $now->getTimestamp() - (int) $latest['timestamp'] ) / 60;
+		if ( $diff_min < 25 ) {
+			$out['detail'] = sprintf( 'cooldown: last post was %d min ago (min 25 min gap)', (int) $diff_min );
+			return $out;
+		}
 	}
 	$states = get_option( IPOB_PUBLISHER_L2STATE, array() );
 	$states = is_array( $states ) ? $states : array();
@@ -231,16 +246,18 @@ function ipob_publisher_topic_words( $text ) {
 	} ) ) );
 }
 
-/** Next bank topic: not used in the repeat window, no post with its slug, not covered by a recent title. */
+/** Next bank topic: not used in the 30-day window, no post with its slug, not covered by a recent title or duplicate cluster. */
 function ipob_publisher_pick_topic() {
 	$bank  = ipob_publisher_bank();
-	$days  = (int) ( $bank['repeat_days'] ?? 14 );
+	$days  = 30; // strict 30-day repeat and near-duplicate window per Round 2 orders
 	$used  = get_option( 'ipob_publisher_evergreen_used', array() );
 	$used  = is_array( $used ) ? $used : array();
-	$titles = array_map( 'get_the_title', get_posts( array(
-		'numberposts' => 300, 'post_status' => array( 'publish', 'draft', 'future' ), 'fields' => 'ids',
+	$recent_posts = get_posts( array(
+		'numberposts' => 400, 'post_status' => array( 'publish', 'draft', 'future' ), 'fields' => 'ids',
 		'date_query'  => array( array( 'after' => $days . ' days ago' ) ),
-	) ) );
+	) );
+	$titles = array_map( 'get_the_title', $recent_posts );
+	$slugs  = array_map( function( $pid ) { $p = get_post( $pid ); return $p ? $p->post_name : ''; }, $recent_posts );
 	$topics = (array) ( $bank['topics'] ?? array() );
 	usort( $topics, function ( $a, $b ) use ( $used ) {
 		return strcmp( $used[ $a['id'] ] ?? '0000-00-00', $used[ $b['id'] ] ?? '0000-00-00' );
@@ -250,7 +267,8 @@ function ipob_publisher_pick_topic() {
 		if ( ! empty( $used[ $t['id'] ] ) && ( strtotime( $today ) - strtotime( $used[ $t['id'] ] ) ) < $days * DAY_IN_SECONDS ) {
 			continue;
 		}
-		if ( get_page_by_path( sanitize_title( $t['title'] ), OBJECT, 'post' ) ) {
+		$target_slug = sanitize_title( $t['title'] );
+		if ( in_array( $target_slug, $slugs, true ) || get_page_by_path( $target_slug, OBJECT, 'post' ) ) {
 			continue;
 		}
 		$want    = ipob_publisher_topic_words( $t['topic'] );
@@ -258,7 +276,7 @@ function ipob_publisher_pick_topic() {
 		foreach ( $titles as $title ) {
 			$have = ipob_publisher_topic_words( html_entity_decode( $title ) );
 			if ( strtolower( trim( html_entity_decode( $title ) ) ) === strtolower( $t['title'] )
-				|| ( $want && ! array_diff( $want, $have ) ) ) {
+				|| ( $want && count( array_intersect( $want, $have ) ) >= 2 ) ) {
 				$covered = true;
 				break;
 			}
@@ -290,7 +308,7 @@ function ipob_publisher_gemini_article( $topic, $brief ) {
 		'generationConfig' => array( 'temperature' => 0.4, 'responseMimeType' => 'application/json' ),
 	) );
 	$last = 'no response';
-	foreach ( array( 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.8-flash' ) as $model ) {
+	foreach ( array( 'gemini-3.8-flash', 'gemini-3.5-flash' ) as $model ) {
 		for ( $try = 0; $try < 2; $try++ ) {
 			$res = wp_remote_post( "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent", array(
 				'headers' => array( 'Content-Type' => 'application/json', 'x-goog-api-key' => $key ),
@@ -334,23 +352,18 @@ function ipob_publisher_check_article( $html ) {
 	return '';
 }
 
-/** Featured image: media flagged _ipob_evergreen_pool, else a recent post's featured image (0 when none). */
+/** Featured image: unique media flagged _ipob_evergreen_pool only. Never recycle another post's featured image. */
 function ipob_publisher_pool_image() {
 	$pool = get_posts( array( 'post_type' => 'attachment', 'post_mime_type' => 'image', 'post_status' => 'inherit',
 		'numberposts' => 50, 'fields' => 'ids', 'meta_key' => '_ipob_evergreen_pool', 'meta_value' => '1' ) );
 	if ( ! $pool ) {
-		foreach ( get_posts( array( 'numberposts' => 30, 'fields' => 'ids' ) ) as $pid ) {
-			$thumb = (int) get_post_thumbnail_id( $pid );
-			if ( $thumb ) {
-				$pool[] = $thumb;
-			}
-		}
+		return 0; // Never fall back to recycling recent post thumbnails
 	}
 	$recent = array_map( 'intval', (array) get_option( 'ipob_publisher_pool_recent', array() ) );
 	$fresh  = array_values( array_diff( array_unique( $pool ), $recent ) );
-	$pick   = $fresh ? $fresh[ array_rand( $fresh ) ] : ( $pool ? $pool[ array_rand( $pool ) ] : 0 );
+	$pick   = $fresh ? $fresh[ array_rand( $fresh ) ] : 0;
 	if ( $pick ) {
-		update_option( 'ipob_publisher_pool_recent', array_slice( array_merge( array( $pick ), $recent ), 0, 10 ), 'no' );
+		update_option( 'ipob_publisher_pool_recent', array_slice( array_merge( array( $pick ), $recent ), 0, 15 ), 'no' );
 	}
 	return (int) $pick;
 }
@@ -425,6 +438,9 @@ function ipob_publisher_publish_evergreen( $dry_run = false, $slot = '' ) {
 	$used = is_array( $used ) ? $used : array();
 	$used[ $topic['id'] ] = ipob_publisher_get_ist_time()->format( 'Y-m-d' );
 	update_option( 'ipob_publisher_evergreen_used', $used, 'no' );
+	$today_str = ipob_publisher_get_ist_time()->format( 'Y-m-d' );
+	$evergreen_today_key = 'ipob_publisher_evergreen_today_count_' . $today_str;
+	update_option( $evergreen_today_key, (int) get_option( $evergreen_today_key, 0 ) + 1, 'no' );
 	ipob_publisher_record_outcome( $slot, 'L2', 'published', $topic['title'], array( $id ) );
 	return array_merge( $result, array( 'id' => (int) $id ) );
 }
