@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6129,
+      "title": "[LIVING UPDATE] Meta Platforms Q3 Results: AI Spending, Muse Adoption & Revenue Growth Focus",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/metas-ai-spending-muse-assistant-adoption-in-focus-for-quarterly-results/articleshow/135068976.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-23 08:58:24 AM IST"
+    },
+    {
       "id": 6261,
       "title": "Smallcap & Midcap Indices Slump 4%: Valuation Red Flags Behind the Selloff",
       "link": "https://ipobulletin.com/2026/10/smallcap-midcap-indices-slump-valuation.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/market-analysis/hilton-nasdaq-listing-move-signals/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-20 01:59:19 PM IST"
-    },
-    {
-      "id": 6136,
-      "title": "T+3 IPO: What Shorter Lock-in Means for Investor Liquidity",
-      "link": "https://ipobulletin.com/ipo-guides/t-ipo-what-shorter-lock-in/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-20 01:01:09 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-23 07:59:21 AM IST",
+  "last_updated_at": "2026-10-23 08:58:24 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-23 07:59:21 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-23 08:58:24 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-23T14:28:24+05:30",
+      "outcome": "published",
+      "reason": "#6129",
+      "run_id": "39928239399",
+      "run_number": "1596",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 172,
+        "posts": [
+          6129
+        ]
+      }
+    },
     {
       "at": "2026-10-23T13:29:21+05:30",
       "outcome": "published",
@@ -994,25 +1013,6 @@
         "candidates": 176,
         "posts": [
           6038
-        ]
-      }
-    },
-    {
-      "at": "2026-10-19T17:30:55+05:30",
-      "outcome": "published",
-      "reason": "#6031",
-      "run_id": "39248427350",
-      "run_number": "1522",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 181,
-        "posts": [
-          6031
         ]
       }
     }
