@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IPO Bulletin Mail
  * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup), "Follow this IPO" (double opt-in), welcome-series state and instant Day-0 welcome, signed click / open signals and win-back pause, forward-to-a-friend referral counts, weekly email metrics, bounce suppression and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
- * Version: 2.0.3
+ * Version: 2.0.4
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IPOB_MAIL_VERSION       = '2.0.3';
+const IPOB_MAIL_VERSION       = '2.0.4';
 const IPOB_MAIL_ALERT_PREFIX  = '[IPO Bulletin Alert]';
 const IPOB_MAIL_OPT_SUPPRESS  = 'ipob_mail_suppressed';
 const IPOB_MAIL_OPT_BLOCKED   = 'ipob_mail_blocked_alerts';
@@ -396,12 +396,20 @@ add_action( 'parse_request', function ( $wp ) {
 	ipob_mail_page( 200, 'Email preferences', $notice . $form . '<p class="alt">Prefer no emails at all?</p>' . $button( 'unsubscribe', 'Unsubscribe from all emails' ) );
 }, 0 );
 
-function ipob_mail_page( $status, $title, $body_html ) {
+function ipob_mail_page( $status, $title, $body_html, $no_referrer = true ) {
+	global $wp_query;
+	if ( is_object( $wp_query ) ) {
+		$wp_query->is_404  = false;      // 2.0.4: the theme would otherwise title the tab "Page not found"
+		$wp_query->is_home = false;
+	}
 	status_header( $status );
+	if ( $no_referrer ) {
+		header( 'Referrer-Policy: no-referrer' );   // these URLs carry a signed e/t or k/t key
+	}
 	header( 'Content-Type: text/html; charset=utf-8' );
 	$home = esc_url( home_url( '/' ) );
 	echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark">'
-		. '<title>' . esc_html( $title ) . ' · IPO Bulletin</title><style>'
+		. '<title>' . esc_html( $title ) . ' - IPO Bulletin</title><style>'
 		. ':root{--bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mu:#475569;--ln:#0369a1;--bd:#e2e8f0}'
 		. '@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#111a2e;--tx:#e2e8f0;--mu:#94a3b8;--ln:#7dd3fc;--bd:#1e293b}}'
 		. 'body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}'

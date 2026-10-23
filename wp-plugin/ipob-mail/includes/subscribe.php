@@ -419,6 +419,75 @@ function ipob_mail_sub_client_ip( $server = null ) {
 }
 
 /**
+ * Claim a virtual page for WordPress (ipob-mail 2.0.4).
+ *
+ * A plugin page served at a URL WordPress does not know about still has is_404 = true, so
+ * wp_get_document_title() builds "Page not found | IPO Bulletin" and the theme adds 404 body
+ * classes and may emit a 404 canonical. Clearing is_404 and registering the title filters fixes
+ * the tab title, the body class and the SEO tags at once.
+ *
+ * @param string $title       Exact document title for this page.
+ * @param string $robots      Value for X-Robots-Tag.
+ * @param bool   $no_referrer Send Referrer-Policy: no-referrer (pages whose URL carries k/t).
+ * @return string[] Header lines the caller must send.
+ */
+function ipob_mail_virtual_page_setup( $title, $robots = 'noindex, nofollow', $no_referrer = false ) {
+	global $wp_query;
+	if ( is_object( $wp_query ) ) {
+		$wp_query->is_404     = false;
+		$wp_query->is_home    = false;
+		$wp_query->is_archive = false;
+		$wp_query->is_search  = false;
+	}
+	status_header( 200 );
+	ipob_mail_virtual_page_title_filters( $title );
+	return ipob_mail_virtual_page_headers( $robots, $no_referrer );
+}
+
+/** Header lines for a virtual page (separate so they can be asserted in tests). */
+function ipob_mail_virtual_page_headers( $robots = 'noindex, nofollow', $no_referrer = false ) {
+	$headers = array(
+		'X-Robots-Tag: ' . $robots,     // caching is left to each page (nocache_headers() or its own TTL)
+	);
+	if ( $no_referrer ) {
+		$headers[] = 'Referrer-Policy: no-referrer';
+	}
+	return $headers;
+}
+
+/** Register the title filters, core first and the SEO plugins only when they are present. */
+function ipob_mail_virtual_page_title_filters( $title ) {
+	static $registered = array();
+	if ( isset( $registered[ $title ] ) ) {
+		return;
+	}
+	$registered[ $title ] = true;
+
+	$exact = function () use ( $title ) {
+		return $title;
+	};
+
+	// Core: a non-empty pre_get_document_title short-circuits wp_get_document_title().
+	add_filter( 'pre_get_document_title', $exact, 99 );
+	add_filter(
+		'document_title_parts',
+		function ( $parts ) use ( $title ) {
+			$parts['title'] = $title;
+			unset( $parts['tagline'], $parts['site'] );
+			return $parts;
+		},
+		99
+	);
+
+	// SEO plugins, only if they actually hooked their own title filter.
+	foreach ( array( 'wpseo_title', 'rank_math/frontend/title', 'aioseo_title' ) as $hook ) {
+		if ( has_filter( $hook ) ) {
+			add_filter( $hook, $exact, 99 );
+		}
+	}
+}
+
+/**
  * Validate a sign-up submission.
  * Returns '' when fine, else a machine code: honeypot | token | email | consent | rate.
  */

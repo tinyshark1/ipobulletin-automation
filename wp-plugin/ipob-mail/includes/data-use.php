@@ -100,8 +100,8 @@ add_action(
 			return;
 		}
 
-		status_header( 200 );
-		header( 'X-Robots-Tag: index, follow' );
+		// Indexable and cacheable, but still a virtual page WordPress does not know about.
+		ipob_mail_virtual_page_setup( 'Data Use Notice - IPO Bulletin', 'index, follow', false );
 		header( 'Cache-Control: public, max-age=300' );
 		do_action( 'litespeed_control_set_ttl', 300 );
 

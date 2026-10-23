@@ -26,6 +26,7 @@ $GLOBALS['ipob_t'] = array(
 	'transients' => array(),
 	'mails'      => array(),
 	'welcome'    => array(),
+	'filters'    => array(),
 	'nonce_ok'   => true,
 	'redirects'  => array(),
 );
@@ -37,12 +38,20 @@ function ipob_t_reset() {
 	$GLOBALS['ipob_t']['transients'] = array();
 	$GLOBALS['ipob_t']['mails']      = array();
 	$GLOBALS['ipob_t']['welcome']    = array();
+	$GLOBALS['ipob_t']['filters']    = array();
 	$GLOBALS['ipob_t']['suppressed'] = array();
 	$GLOBALS['ipob_t']['redirects']  = array();
 }
 
 function add_action( ...$a ) {}
-function add_filter( ...$a ) {}
+function add_filter( $tag, $cb, $prio = 10, $args = 1 ) {
+	$GLOBALS['ipob_t']['filters'][ $tag ][] = $cb;
+	return true;
+}
+function has_filter( $tag, $cb = false ) {
+	// Pretend Yoast is installed, so the SEO-plugin branch is exercised.
+	return 'wpseo_title' === $tag;
+}
 function add_shortcode( ...$a ) {}
 function register_post_type( ...$a ) { $GLOBALS['ipob_t']['cpt'] = $a[0]; }
 function post_type_exists( $t ) { return ( $GLOBALS['ipob_t']['cpt'] ?? '' ) === $t; }
@@ -413,7 +422,7 @@ ok( 'the thank-you page shows recent posts when there are any', false !== strpos
 ok( 'the thank-you page has the two buttons', false !== strpos( $thanks, '/upcoming-ipos/' ) && false !== strpos( $thanks, '/ipo-calendar/' ) );
 ok( 'the thank-you page carries no address', ! preg_match( '/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i', $thanks ) );
 $thanks_src = file_get_contents( __DIR__ . '/../includes/thanks.php' );
-ok( 'the thank-you page is noindexed and not cached', false !== strpos( $thanks_src, 'X-Robots-Tag: noindex, nofollow' ) && false !== strpos( $thanks_src, 'nocache_headers()' ) );
+ok( 'the thank-you page is noindexed and not cached', false !== strpos( $thanks_src, "'noindex, nofollow'" ) && false !== strpos( $thanks_src, 'nocache_headers()' ) );
 
 // Fix 1: the promise must not contradict the partner consent box.
 ok( 'the promise matches the opt-in model', false !== strpos( $thanks, 'only share your details with partners if you opt in' ) );
@@ -495,6 +504,54 @@ ok( 'the thanks page without a key shows no opt-in card', false === strpos( ipob
 $plain_thanks = ipob_mail_thanks_html( false, null );
 ok( 'the thanks page says every morning', false !== strpos( $plain_thanks, 'Every morning at about 07:30 IST' ) && false === strpos( $plain_thanks, 'weekday mornings' ) );
 ok( 'the form says every morning', false !== strpos( $form1, 'Every morning at about 07:30 IST' ) && false === strpos( $form1, 'weekday mornings' ) );
+
+// 15. VIRTUAL PAGE TITLES (2.0.4): never "Page not found" -----------------------------------------------
+ipob_t_reset();
+$GLOBALS['wp_query'] = (object) array( 'is_404' => true, 'is_home' => true, 'is_archive' => false, 'is_search' => false );
+
+$headers = ipob_mail_virtual_page_setup( 'Welcome to IPO Bulletin', 'noindex, nofollow', true );
+ok( 'setting up a virtual page clears is_404', false === $GLOBALS['wp_query']->is_404 );
+ok( 'setting up a virtual page clears is_home', false === $GLOBALS['wp_query']->is_home );
+ok( 'the page is noindexed', in_array( 'X-Robots-Tag: noindex, nofollow', $headers, true ), implode( ' | ', $headers ) );
+ok( 'the key-bearing page sends Referrer-Policy: no-referrer', in_array( 'Referrer-Policy: no-referrer', $headers, true ), implode( ' | ', $headers ) );
+
+$no_ref = ipob_mail_virtual_page_headers( 'index, follow', false );
+ok( 'the indexable page does not send no-referrer', ! in_array( 'Referrer-Policy: no-referrer', $no_ref, true ) );
+ok( 'the indexable page is index, follow', in_array( 'X-Robots-Tag: index, follow', $no_ref, true ) );
+
+$pre = $GLOBALS['ipob_t']['filters']['pre_get_document_title'] ?? array();
+ok( 'a pre_get_document_title filter is registered', ! empty( $pre ) );
+ok( 'that filter returns the exact page title', 'Welcome to IPO Bulletin' === call_user_func( end( $pre ) ) );
+ok( 'the title is not a 404 title', false === stripos( (string) call_user_func( end( $pre ) ), 'not found' ) );
+
+$parts_cb = $GLOBALS['ipob_t']['filters']['document_title_parts'] ?? array();
+$parts    = call_user_func( end( $parts_cb ), array( 'title' => 'Page not found', 'site' => 'IPO Bulletin', 'tagline' => 'x' ) );
+ok( 'document_title_parts is overwritten with the page title', 'Welcome to IPO Bulletin' === $parts['title'] );
+ok( 'document_title_parts drops the tagline and site parts', ! isset( $parts['tagline'] ) && ! isset( $parts['site'] ) );
+
+$wpseo = $GLOBALS['ipob_t']['filters']['wpseo_title'] ?? array();
+ok( 'the Yoast title filter is hooked when Yoast is present', ! empty( $wpseo ) && 'Welcome to IPO Bulletin' === call_user_func( end( $wpseo ) ) );
+
+// The three virtual pages use the ordered titles.
+ipob_t_reset();
+$GLOBALS['wp_query'] = (object) array( 'is_404' => true, 'is_home' => true );
+$h_data = ipob_mail_virtual_page_setup( 'Data Use Notice - IPO Bulletin', 'index, follow', false );
+ok( 'the Data Use Notice title is registered', 'Data Use Notice - IPO Bulletin' === call_user_func( end( $GLOBALS['ipob_t']['filters']['pre_get_document_title'] ) ) );
+ok( 'the Data Use Notice is indexable', in_array( 'X-Robots-Tag: index, follow', $h_data, true ) );
+
+ipob_t_reset();
+ipob_mail_virtual_page_setup( 'Partner offers - IPO Bulletin', 'noindex, nofollow', true );
+ok( 'the partners title is registered', 'Partner offers - IPO Bulletin' === call_user_func( end( $GLOBALS['ipob_t']['filters']['pre_get_document_title'] ) ) );
+
+// Guarded source checks: the handlers really use the helper.
+$thanks_src = file_get_contents( __DIR__ . '/../includes/thanks.php' );
+$du_src     = file_get_contents( __DIR__ . '/../includes/data-use.php' );
+$main_src   = file_get_contents( __DIR__ . '/../ipob-mail.php' );
+ok( 'the thank-you handler uses the helper', false !== strpos( $thanks_src, "ipob_mail_virtual_page_setup( 'Welcome to IPO Bulletin'" ) );
+ok( 'the Data Use handler uses the helper', false !== strpos( $du_src, "ipob_mail_virtual_page_setup( 'Data Use Notice - IPO Bulletin'" ) );
+ok( 'ipob_mail_page clears is_404 for its own pages', false !== strpos( $main_src, '$wp_query->is_404  = false;' ) );
+ok( 'ipob_mail_page sends Referrer-Policy: no-referrer', false !== strpos( $main_src, "Referrer-Policy: no-referrer" ) );
+ok( 'the standalone page title uses the " - " separator', false !== strpos( $main_src, "' - IPO Bulletin</title>" ) );
 
 echo "\n" . ( 0 === $fail ? 'ALL TESTS PASSED' : $fail . ' TEST(S) FAILED' ) . "\n";
 

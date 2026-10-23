@@ -1,4 +1,4 @@
-# IPO Bulletin Mail (`ipob-mail`) — v2.0.3
+# IPO Bulletin Mail (`ipob-mail`) — v2.0.4
 
 Small companion plugin for subscriber email sent by the publishing pipeline (`mailer/`).
 
@@ -29,7 +29,7 @@ Small companion plugin for subscriber email sent by the publishing pipeline (`ma
   whether it is autoloaded (it should not be), blocked alert count, unsubscribe count.
 * Personal pages are `no-cache`, `noindex` and excluded from LiteSpeed cache; the address is shown masked.
 
-## Newsletter sign-up (2.0.3)
+## Newsletter sign-up (2.0.4)
 
 The plugin owns sign-up end to end; the theme no longer handles the address.
 
@@ -62,6 +62,13 @@ The plugin owns sign-up end to end; the theme no longer handles the address.
   inbox tip, the optional partner card, the three newest posts and two quick links. `noindex`, never cached, no address,
   dark-mode safe, mobile first. Suppressed or unsubscribed addresses get a neutral page ("Thanks. If this address can
   receive our emails, you will hear from us shortly.").
+* **Virtual pages are claimed from the 404 (2.0.4).** `/email/thanks/`, `/email/data-use/` and the key pages WordPress
+  does not know about used to leave `is_404 = true`, so the tab read "Page not found | IPO Bulletin" and the theme added
+  404 body classes. `ipob_mail_virtual_page_setup()` now clears the 404 flags, sends `200`, and registers
+  `pre_get_document_title` plus `document_title_parts` (and Yoast/Rank Math/AIOSEO title filters when those plugins are
+  present) with the page's own title: "Welcome to IPO Bulletin", "Data Use Notice - IPO Bulletin",
+  "Partner offers - IPO Bulletin". Pages whose URL carries the signed `k`/`t` key also send
+  `Referrer-Policy: no-referrer`, so the key never leaks in a Referer header.
 * **`/email/data-use/`** — Data Use Notice, version `2026-10-24c`, indexable, 300 s cache. States plainly that nothing is
   shared or sold before the opt-in click and links `Stop partner sharing`.
   **Needs legal review before the share/sale wording is relied on.**
@@ -77,7 +84,7 @@ The plugin owns sign-up end to end; the theme no longer handles the address.
   theme release. Until then the plugin rewrites that one form block in the rendered page; delete
   `ipob_mail_sub_rewrite_form()` after the theme ships it.
 
-Tests: `php wp-plugin/ipob-mail/tests/test-subscribe.php` (143 assertions) and
+Tests: `php wp-plugin/ipob-mail/tests/test-subscribe.php` (163 assertions) and
 `php wp-plugin/ipob-mail/tests/test-welcome.php` (23) — no WordPress, no database, no email is sent.
 
 ## Install
@@ -86,9 +93,9 @@ the subscriber records and their consent proofs are kept.
 
 **Upload order (WordPress):**
 
-1. `wp-plugin/dist/ipob-mail-2.0.3.zip` -> Plugins -> Add New -> Upload Plugin -> **Replace current with uploaded**.
+1. `wp-plugin/dist/ipob-mail-2.0.4.zip` -> Plugins -> Add New -> Upload Plugin -> **Replace current with uploaded**.
    That single upload is the whole change: no checkboxes, one-step subscribe, partner opt-in, the new thank-you page,
-   the Data Use Notice and the endpoint the Morning Brief reads. (2.0.0, 2.0.1 and 2.0.2 are earlier builds; their zips
+   the Data Use Notice and the endpoint the Morning Brief reads. (2.0.0-2.0.3 are earlier builds; their zips
    are never overwritten.)
 2. If (and only if) the theme is being released: `wp-theme` 4.0.6 with `patch/theme-footer-4.0.6.patch` applied —
    Appearance -> Themes -> Add New -> Upload Theme -> Activate. Without it the plugin's form replacement keeps working.
