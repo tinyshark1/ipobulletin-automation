@@ -187,11 +187,14 @@ add_action(
 			return;
 		}
 
+		// The URL may carry the signed partner key, so keep it out of any Referer header.
+		$no_referrer = isset( $_GET['k'] ) || isset( $_GET['t'] );
+		foreach ( ipob_mail_virtual_page_setup( 'Welcome to IPO Bulletin', 'noindex, nofollow', $no_referrer ) as $header_line ) {
+			header( $header_line );
+		}
 		nocache_headers();
-		header( 'X-Robots-Tag: noindex, nofollow' );
 		do_action( 'litespeed_control_set_nocache', 'ipob-mail thank-you' );
 
-		status_header( 200 );
 		get_header();
 		echo ipob_mail_thanks_html( ipob_mail_thanks_is_neutral(), ipob_mail_thanks_partner_record() ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the builder
 		get_footer();
