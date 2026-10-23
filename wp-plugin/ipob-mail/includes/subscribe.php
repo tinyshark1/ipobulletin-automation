@@ -554,14 +554,18 @@ function ipob_mail_sub_refuse( $public_code, $log_code = '' ) {
 }
 
 /** Success always lands on the thank-you page; the URL carries no address. */
-function ipob_mail_sub_go_thanks( $neutral = false, $id = 0 ) {
+function ipob_mail_sub_go_thanks( $neutral = false, $id = 0, $welcome = '' ) {
 	$url = ipob_mail_sub_thanks_url();
+	$w   = in_array( $welcome, array( 'sent', 'skipped', 'failed' ), true ) ? $welcome : '';
 	if ( $neutral ) {
 		$url = add_query_arg( 'state', 'neutral', $url );
 	} elseif ( $id ) {
 		// The signed partner key lets the thank-you page offer the optional opt-in without an address in the URL.
 		$key = ipob_mail_partners_key( $id );
 		$url = add_query_arg( array( 'k' => $key, 't' => ipob_mail_partners_sig( $key ) ), $url );
+	}
+	if ( '' !== $w ) {
+		$url = add_query_arg( 'w', $w, $url );   // 2.0.6: sent | skipped | failed, so the page promises nothing it cannot keep
 	}
 	wp_safe_redirect( $url );
 	exit;
@@ -755,7 +759,20 @@ function ipob_mail_sub_handle_signup() {
 
 	// Suppressed or unsubscribed: neutral page, so we never claim "You're in" to someone we will not mail.
 	$neutral = empty( $result['ok'] ) && in_array( $result['reason'] ?? '', array( 'suppressed', 'unsubscribed' ), true );
-	ipob_mail_sub_go_thanks( $neutral, $neutral ? 0 : (int) ( $result['id'] ?? 0 ) );
+
+	// 2.0.6: describe what really happened to the welcome email (recorded by ipob_mail_send_welcome_now()).
+	$welcome = '';
+	if ( ! empty( $result['ok'] ) ) {
+		$state = strtolower( (string) ( $result['welcome_result'] ?? '' ) );
+		if ( 'sent' === $state ) {
+			$welcome = 'sent';
+		} elseif ( 0 === strpos( $state, 'skipped:' ) ) {
+			$welcome = 'skipped';
+		} else {
+			$welcome = 'failed';
+		}
+	}
+	ipob_mail_sub_go_thanks( $neutral, $neutral ? 0 : (int) ( $result['id'] ?? 0 ), $welcome );
 }
 
 /**
@@ -803,7 +820,9 @@ function ipob_mail_sub_process_signup( $email, $partners, $ip, $source, $now = n
 	// 2.0.5: only a sign-up that really stored something uses the IP's hourly allowance.
 	ipob_mail_sub_rate_note( $ip, $now );
 
-	return array( 'ok' => true, 'reason' => '', 'already' => (bool) $already, 'welcomed' => (bool) $welcomed, 'id' => (int) $id );
+	$welcome_result = isset( $GLOBALS['ipob_mail_welcome_last']['result'] ) ? (string) $GLOBALS['ipob_mail_welcome_last']['result'] : '';
+
+	return array( 'ok' => true, 'reason' => '', 'already' => (bool) $already, 'welcomed' => (bool) $welcomed, 'welcome_result' => $welcome_result, 'id' => (int) $id );
 }
 add_action( 'admin_post_nopriv_ipob_mail_subscribe', 'ipob_mail_sub_handle_signup' );
 add_action( 'admin_post_ipob_mail_subscribe', 'ipob_mail_sub_handle_signup' );

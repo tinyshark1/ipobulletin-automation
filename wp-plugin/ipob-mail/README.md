@@ -1,4 +1,4 @@
-# IPO Bulletin Mail (`ipob-mail`) — v2.0.5
+# IPO Bulletin Mail (`ipob-mail`) — v2.0.6
 
 Small companion plugin for subscriber email sent by the publishing pipeline (`mailer/`).
 
@@ -29,7 +29,7 @@ Small companion plugin for subscriber email sent by the publishing pipeline (`ma
   whether it is autoloaded (it should not be), blocked alert count, unsubscribe count.
 * Personal pages are `no-cache`, `noindex` and excluded from LiteSpeed cache; the address is shown masked.
 
-## Newsletter sign-up (2.0.5)
+## Newsletter sign-up (2.0.6)
 
 The plugin owns sign-up end to end; the theme no longer handles the address.
 
@@ -66,6 +66,15 @@ The plugin owns sign-up end to end; the theme no longer handles the address.
   inbox tip, the optional partner card, the three newest posts and two quick links. `noindex`, never cached, no address,
   dark-mode safe, mobile first. Suppressed or unsubscribed addresses get a neutral page ("Thanks. If this address can
   receive our emails, you will hear from us shortly.").
+* **The welcome email can no longer fail silently (2.0.6).** Every sign-up writes the outcome to the subscriber
+  record: `_ipob_welcome_last_result` (`sent`, `skipped:not_live`, `skipped:already_welcomed`, `skipped:rate_limited`,
+  `skipped:inactive`, `skipped:invalid`, `template_missing`, `wp_mail_false`), `_ipob_welcome_last_at` (UTC) and, when
+  `wp_mail()` returned false, `_ipob_welcome_last_detail` — the PHPMailer message captured through `wp_mail_failed`
+  (never an address, never a key). The Email subscribers list has a read-only **Welcome** column showing result, time
+  and reason. The 24-hour per-address guard now starts only after a real send, so a failed attempt can be retried
+  immediately instead of going quiet for a day. The thank-you page carries `w=sent|skipped|failed` and only promises
+  "open our welcome email" when the mail was really sent; otherwise it says the address is on the list and points at
+  the Contact page.
 * **Messages by code (2.0.5).** `?brief=rate` -> "Too many tries from your network. Please try again in an hour, or
   write to us on the Contact page." (Contact page linked); `?brief=email` -> "Please enter a valid email address.";
   `?brief=error` -> "Something went wrong on our side. Please try again in a minute."; `?brief=confirmed` unchanged.
@@ -100,8 +109,8 @@ The plugin owns sign-up end to end; the theme no longer handles the address.
   theme release. Until then the plugin rewrites that one form block in the rendered page; delete
   `ipob_mail_sub_rewrite_form()` after the theme ships it.
 
-Tests: `php wp-plugin/ipob-mail/tests/test-subscribe.php` (192 assertions),
-`php wp-plugin/ipob-mail/tests/test-welcome.php` (23) and `php wp-plugin/ipob-mail/tests/test-secret.php` (9) — no
+Tests: `php wp-plugin/ipob-mail/tests/test-subscribe.php` (195 assertions),
+`php wp-plugin/ipob-mail/tests/test-welcome.php` (53) and `php wp-plugin/ipob-mail/tests/test-secret.php` (9) — no
 WordPress, no database, no email is sent.
 
 ## Install
@@ -110,9 +119,9 @@ the subscriber records and their consent proofs are kept.
 
 **Upload order (WordPress):**
 
-1. `wp-plugin/dist/ipob-mail-2.0.5.zip` -> Plugins -> Add New -> Upload Plugin -> **Replace current with uploaded**.
+1. `wp-plugin/dist/ipob-mail-2.0.6.zip` -> Plugins -> Add New -> Upload Plugin -> **Replace current with uploaded**.
    That single upload is the whole change: no checkboxes, one-step subscribe, partner opt-in, the new thank-you page,
-   the Data Use Notice and the endpoint the Morning Brief reads. (2.0.0-2.0.4 are earlier builds; their zips
+   the Data Use Notice and the endpoint the Morning Brief reads. (2.0.0-2.0.5 are earlier builds; their zips
    are never overwritten.)
 2. If (and only if) the theme is being released: `wp-theme` 4.0.6 with `patch/theme-footer-4.0.6.patch` applied —
    Appearance -> Themes -> Add New -> Upload Theme -> Activate. Without it the plugin's form replacement keeps working.

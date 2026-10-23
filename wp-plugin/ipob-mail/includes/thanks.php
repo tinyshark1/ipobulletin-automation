@@ -118,6 +118,10 @@ function ipob_mail_thanks_html( $neutral = false, $partner_record = null ) {
 			. esc_html( get_the_title( $post->ID ) ) . '</a></li>';
 	}
 
+	// 2.0.6: the page only promises a welcome email when one was really sent.
+	$welcome_state = isset( $_GET['w'] ) ? sanitize_key( wp_unslash( (string) $_GET['w'] ) ) : '';
+	$welcome_sent  = ( 'sent' === $welcome_state );
+
 	$while_here = '';
 	if ( '' !== $items ) {
 		$while_here = '<section class="ipob-t-card">'
@@ -160,10 +164,16 @@ function ipob_mail_thanks_html( $neutral = false, $partner_record = null ) {
 		. '<div class="ipob-t-tile"><b>Grey-market moves</b><span>GMP shifts with their sources, always labelled unofficial.</span></div>'
 		. '<div class="ipob-t-tile"><b>Allotment links</b><span>Straight to the registrar the day allotment lands.</span></div>'
 		. '</div>'
-		. '<section class="ipob-t-card">'
-		. '<h2>Do this now (30 seconds)</h2>'
-		. '<p>Open our welcome email (check Spam or Promotions) and move it to your Primary inbox, so '
-		. 'tomorrow&rsquo;s Brief lands where you will see it.</p></section>'
+		. ( $welcome_sent
+			? '<section class="ipob-t-card">'
+				. '<h2>Do this now (30 seconds)</h2>'
+				. '<p>Open our welcome email (check Spam or Promotions) and move it to your Primary inbox, so '
+				. 'tomorrow&rsquo;s Brief lands where you will see it.</p></section>'
+			: '<section class="ipob-t-card">'
+				. '<h2>What happens next</h2>'
+				. '<p>Your address is on the list. If our welcome email does not reach you within a few minutes, '
+				. 'tell us on the <a href="' . esc_url( home_url( '/contact-us' ) ) . '">Contact page</a> and we will '
+				. 'add you by hand.</p></section>' )
 		. $optin
 		. $while_here
 		. '<section class="ipob-t-card"><h2>Our promise</h2>'
