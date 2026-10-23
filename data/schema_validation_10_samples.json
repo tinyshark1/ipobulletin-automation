@@ -1,0 +1,112 @@
+[
+  {
+    "sample_num": 1,
+    "id": 5851,
+    "url": "https://ipobulletin.com/ipo-guides/qib-nii-and-retail-quotas-how-an-ipo-is-split-between-investor-classes/",
+    "title": "QIB, NII and Retail Quotas: How an IPO I...",
+    "article_type": "Article",
+    "has_visible_faqs": true,
+    "faq_count": 3,
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "sample_num": 2,
+    "id": 5752,
+    "url": "https://ipobulletin.com/market-analysis/ujjivan-sfb-fundraise-q2-profit/",
+    "title": "Ujjivan SFB: \u20b9409 Cr Fundraise, Q2 Profi...",
+    "article_type": "NewsArticle",
+    "has_visible_faqs": true,
+    "faq_count": 3,
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "sample_num": 3,
+    "id": 5651,
+    "url": "https://ipobulletin.com/market-analysis/hdfc-life-q2-results-net-profit-up-14-vnb-grows-12-margin-expansion/",
+    "title": "HDFC Life Q2 Results: Net Profit Up 14%,...",
+    "article_type": "NewsArticle",
+    "has_visible_faqs": true,
+    "faq_count": 3,
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "sample_num": 4,
+    "id": 5465,
+    "url": "https://ipobulletin.com/market-analysis/boes-greene-uk-rates-insufficient-inflation-risk-amid-imf-growth-forecast/",
+    "title": "BoE&#8217;s Greene: UK Rates Insufficien...",
+    "article_type": "NewsArticle",
+    "has_visible_faqs": true,
+    "faq_count": 3,
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "sample_num": 5,
+    "id": 5124,
+    "url": "https://ipobulletin.com/market-analysis/anchor-lock-in-expiry-what-30-90-day-rules-mean-for-post-listing-volatility/",
+    "title": "Anchor Lock-In Expiry: What 30/90-Day Ru...",
+    "article_type": "NewsArticle",
+    "has_visible_faqs": true,
+    "faq_count": 3,
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "sample_num": 6,
+    "id": 3697,
+    "url": "https://ipobulletin.com/ipo-news-analysis/roongta-entertainment-ipo-drhp-filed-for-nse-sme-listing-fresh-issue-details/",
+    "title": "Roongta Entertainment IPO: DRHP Filed fo...",
+    "article_type": "NewsArticle",
+    "has_visible_faqs": true,
+    "faq_count": 3,
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "sample_num": 7,
+    "id": 3158,
+    "url": "https://ipobulletin.com/ipo-news-analysis/upcoming-ipo-rush-%e2%82%b93825-crore-public-issues-dalal-street-listing-watch/",
+    "title": "Upcoming IPO Rush: \u20b93,825 Crore Public I...",
+    "article_type": "NewsArticle",
+    "has_visible_faqs": true,
+    "faq_count": 3,
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "sample_num": 8,
+    "id": 2654,
+    "url": "https://ipobulletin.com/ipo-news-analysis/acme-universal-safezone-9-ipo-valuation-analysis-key-issue-details/",
+    "title": "Acme Universal Safezone 9 IPO: Valuation...",
+    "article_type": "NewsArticle",
+    "has_visible_faqs": true,
+    "faq_count": 3,
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "sample_num": 9,
+    "id": 1797,
+    "url": "https://ipobulletin.com/market-analysis/puravankara-land-acquisition-%e2%82%b95200-cr-gdv-deal-growth-strategy/",
+    "title": "Puravankara Land Acquisition: \u20b95,200 Cr ...",
+    "article_type": "NewsArticle",
+    "has_visible_faqs": true,
+    "faq_count": 3,
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "sample_num": 10,
+    "id": 956,
+    "url": "https://ipobulletin.com/expert-opinions/warren-buffett-succession-howard-buffett-takes-berkshire-chair/",
+    "title": "Warren Buffett Succession: Howard Buffet...",
+    "article_type": "NewsArticle",
+    "has_visible_faqs": true,
+    "faq_count": 3,
+    "status": "PASS",
+    "errors": []
+  }
+]
