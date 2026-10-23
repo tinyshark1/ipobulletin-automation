@@ -1,4 +1,4 @@
-# IPO Bulletin Mail (`ipob-mail`) — v2.0.2
+# IPO Bulletin Mail (`ipob-mail`) — v2.0.3
 
 Small companion plugin for subscriber email sent by the publishing pipeline (`mailer/`).
 
@@ -29,79 +29,72 @@ Small companion plugin for subscriber email sent by the publishing pipeline (`ma
   whether it is autoloaded (it should not be), blocked alert count, unsubscribe count.
 * Personal pages are `no-cache`, `noindex` and excluded from LiteSpeed cache; the address is shown masked.
 
-## Newsletter sign-up (2.0.2)
+## Newsletter sign-up (2.0.3)
 
-The plugin now owns sign-up end to end; the theme no longer handles the address.
+The plugin owns sign-up end to end; the theme no longer handles the address.
 
-* **One step, no double opt-in (2.0.1).** A valid submit stores the subscriber **confirmed** immediately and sends
-  **one** welcome email; the reader lands on `/email/thanks/`. There is no confirmation email and no button to press.
-  Old 2.0.0 confirmation links still work: a valid key confirms the pending record and forwards to the same
-  thank-you page.
-* **Form** — `POST` to `admin-post.php?action=ipob_mail_subscribe` with a honeypot field and **two unticked consent
-  boxes**: box 1 (required) covers the Morning Brief, other IPO Bulletin emails and promotions, and references the
-  Data Use Notice and Privacy Policy; box 2 (optional) is the partner share/sale consent and never blocks sign-up.
-  3 attempts per client IP per hour. The address never appears in a URL: redirects carry only a status code.
-* **Why the safeguards stay without double opt-in:** the honeypot and the 3/hour per-IP limit stop scripted bulk
-  sign-ups, the cache-safe form token proves the POST came from a rendered form, the suppression list always wins so
-  an unsubscribed or bounced address is never re-added, the welcome email carries RFC 8058 one-click unsubscribe
-  headers, and a welcome is sent at most once per address per 24 h so nobody can use the form to bomb a stranger's
-  inbox. A repeat sign-up by a confirmed address shows the same thank-you page and sends no second email.
-* **Cache-safe token, not a nonce.** LiteSpeed serves the footer from page cache, so a `wp_nonce_field` baked into
-  cached HTML goes stale and then rejects every visitor. The form instead carries
-  `HMAC(secret, "ipob-sub-form:" + UTC day)` and the day is checked against a rolling 7-day window
-  (`ipob_mail_sub_form_token()` / `ipob_mail_sub_form_token_valid()`). Honeypot, the per-IP limit and double
-  opt-in remain the real protection; the token only stops blind scripted POSTs that never fetched the form.
-* **Client IP.** `REMOTE_ADDR` is used whenever it is a public address. Only when it is private/proxy are
-  `CF-Connecting-IP` and then the first `X-Forwarded-For` entry considered, and only if they pass
-  `filter_var(..., FILTER_VALIDATE_IP)`. A spoofed header on a direct request is ignored, so visitors behind
-  LiteSpeed/Cloudflare are not lumped into one shared 3/hour bucket.
-* **Store** — custom post type `ipob_subscriber` (`post_title` = address). Meta: `_ipob_sub_status`
-  (`pending` → `confirmed`, or `unsubscribed`), `_ipob_consent_text`, `_ipob_consent_version` (`2026-10-24`),
-  `_ipob_consent_at` (UTC ISO-8601), `_ipob_consent_source` (`footer-form:<page>`), `_ipob_signup_ip_hash`.
-  Records from the old theme (`publish`, no status meta) count as already confirmed.
-* **Double opt-in** — a confirmation email with an opaque `?k=<random key>&t=<HMAC>` link (3 days, single use,
-  no address inside). GET shows a **Confirm** button; POST activates — link scanners cannot confirm for a reader.
+* **One step.** A valid submit stores the reader **confirmed** immediately, sends **one** welcome email and redirects to
+  `/email/thanks/`. No confirmation email, no Confirm button. Old 2.0.0 confirmation links still confirm and forward.
+* **No checkboxes.** The form is the email field and the Subscribe button, on the same dark-blue card. Under the button:
+  "By subscribing you agree to our Terms, Privacy Policy and Data Use Notice." Pressing Subscribe is the affirmative
+  action, and that exact sentence is stored with the record: `_ipob_consent_text`, `_ipob_consent_version`
+  (`2026-10-24c`), `_ipob_consent_at` (UTC ISO-8601), `_ipob_consent_source` (`footer-form:<page>`), plus
+  `_ipob_signup_ip_hash`. Partner sharing is stored **no** at sign-up.
+* **Partner sharing is a separate, optional click** — never on the form. The thank-you page shows one card,
+  "Want offers from our partners too? (optional)", with **Yes, include me** and a plain "No thanks" link. The button is a
+  POST to `/email/partners/` carrying an opaque `k` plus HMAC `t` that only that subscriber's record holds, so nobody can
+  opt anyone else in. It stores `yes` with its own wording, version and UTC time (`_ipob_consent_partners*`).
+  A **Stop partner sharing** link (same signed key, POST-confirmed) sits in the welcome email footer and on the
+  Data Use Notice page; it sets `no` and clears the stored partner wording, leaving `_ipob_consent_partners_withdrawn_at`.
+  Nothing is shared or sold unless that button was pressed.
+* **Why the safeguards stay:** honeypot + 3/hour per client IP stop scripted bulk sign-ups; the cache-safe form token
+  proves the POST came from a rendered form; the suppression list always wins, so an unsubscribed or bounced address is
+  never re-added; the welcome carries RFC 8058 one-click unsubscribe headers; a welcome goes out at most once per
+  address per 24 h, so the form cannot be used to bomb a stranger's inbox. A repeat sign-up by a confirmed address shows
+  the same page and sends nothing.
+* **Cache-safe token, not a nonce.** LiteSpeed serves the footer from page cache, so a `wp_nonce_field` baked into cached
+  HTML goes stale and then rejects every visitor. The form carries `HMAC(secret, "ipob-sub-form:" + UTC day)` and accepts
+  it for a rolling 7-day window (`ipob_mail_sub_form_token()` / `ipob_mail_sub_form_token_valid()`).
+* **Client IP.** `REMOTE_ADDR` wins when public; `CF-Connecting-IP`, then the first `X-Forwarded-For` entry, are used only
+  when `REMOTE_ADDR` is private/proxy and only if `filter_var(..., FILTER_VALIDATE_IP)` accepts them.
+* **`/email/thanks/`** — vibrant page inside the theme header/footer: gradient hero, pulsing check badge, CSS-only
+  confetti disabled under `prefers-reduced-motion`, three tiles (07:30 Brief / Grey-market moves / Allotment links), the
+  inbox tip, the optional partner card, the three newest posts and two quick links. `noindex`, never cached, no address,
+  dark-mode safe, mobile first. Suppressed or unsubscribed addresses get a neutral page ("Thanks. If this address can
+  receive our emails, you will hear from us shortly.").
+* **`/email/data-use/`** — Data Use Notice, version `2026-10-24c`, indexable, 300 s cache. States plainly that nothing is
+  shared or sold before the opt-in click and links `Stop partner sharing`.
+  **Needs legal review before the share/sale wording is relied on.**
 * **Endpoint for the Morning Brief** — `GET /wp-json/ipob/v1/subscribers`, application password + `publish_posts`
-  (filter `ipob_mail_subscribers_capability`). Returns only confirmed, non-suppressed addresses as
-  `{"subscribers":[{"email":…,"since":…}],"count":N}`. `?count_only=1` returns counts only:
-  `{"confirmed":…,"pending":…,"unsubscribed":…,"active":…,"total":…}`. Same counts from the CLI:
-  `wp ipob-mail counts` — prints one line, no addresses.
-* **Footer** — `patch/theme-footer-4.0.6.patch` replaces the old GET form with `[ipob_mail_signup]` for the next
-  theme release. Until that ships, the plugin rewrites that one form block in the rendered page (no theme upload
-  needed); delete `ipob_mail_sub_rewrite_form()` after the theme is updated.
-* **Wording** — "weekday mornings at about 07:30 IST", matching `morning-brief.yml` (`cron: 0 2 * * *` = 07:30 IST).
-  The output rewrite also replaces the old banner fragment `at 8:00 AM IST` when it appears.
-* **`/email/thanks/`** — thank-you page served by the plugin inside the theme's header and footer, `noindex`,
-  never cached, no address anywhere. Its promise sentence matches the consent boxes ("we send you IPO Bulletin
-  emails, and only share your details with partners if you ticked the second box") and links the Data Use Notice.
-  A suppressed or unsubscribed address gets a neutral page instead ("Thanks. If this address can receive our emails,
-  you will hear from us shortly."), so the page never claims a subscription we will not honour.
-* **"While you are here"** on that page is a live `WP_Query` for the three newest published posts (title links); it
-  is not sample copy, and the section is skipped when there are no posts.
-* **`/email/data-use/`** — the Data Use Notice (version `2026-10-24b`), indexable, short cache, linked from both
-  consent sentences and from the welcome email footer. **Needs legal review before the share/sale wording is relied on.**
-* **Consent records** — box 1: `_ipob_consent_text` / `_version` (`2026-10-24b`) / `_at` / `_source`. Box 2:
-  `_ipob_consent_partners` (`yes`/`no`), `_ipob_consent_partners_text`, `_ipob_consent_partners_at`. Records created
-  before 2.0.1 have no partners key, which counts as `no` — the ~4 old subscribers never agreed to partner sharing.
-* **Counts** — `?count_only=1` and `wp ipob-mail counts` include `partners_opt_in` (a number only).
+  (filter `ipob_mail_subscribers_capability`): only confirmed, non-suppressed addresses as
+  `{"subscribers":[{"email":…,"since":…}],"count":N}`. `?count_only=1` returns
+  `{"confirmed":…,"pending":…,"unsubscribed":…,"active":…,"partners_opt_in":…,"total":…}` — numbers only.
+  Same via `wp ipob-mail counts`.
+* **Wording** — "**every** morning at about 07:30 IST". `morning-brief.yml` runs `cron: 0 2 * * *` UTC = 07:30 IST every
+  day, weekends included, so "weekday mornings" was wrong. "about" stays because GitHub cron can start a few minutes late.
+  The output rewrite also fixes the old banner fragments `at 8:00 AM IST` and "weekday mornings at about 07:30 IST".
+* **Footer patch** — `patch/theme-footer-4.0.6.patch` replaces the old GET form with `[ipob_mail_signup]` for the next
+  theme release. Until then the plugin rewrites that one form block in the rendered page; delete
+  `ipob_mail_sub_rewrite_form()` after the theme ships it.
 
-Tests: `php wp-plugin/ipob-mail/tests/test-subscribe.php` (120 assertions) and
-`php wp-plugin/ipob-mail/tests/test-welcome.php` (21) — no WordPress, no database, no email is sent.
+Tests: `php wp-plugin/ipob-mail/tests/test-subscribe.php` (143 assertions) and
+`php wp-plugin/ipob-mail/tests/test-welcome.php` (23) — no WordPress, no database, no email is sent.
 
 ## Install
-Upgrading: upload the new zip and choose "Replace current with uploaded"; settings, preferences, the
-unsubscribe list and existing subscribers are kept.
+Upgrading: upload the new zip and choose "Replace current with uploaded"; settings, preferences, the unsubscribe list,
+the subscriber records and their consent proofs are kept.
 
 **Upload order (WordPress):**
 
-1. `wp-plugin/dist/ipob-mail-2.0.0.zip` → Plugins → Add New → Upload Plugin → **Replace current with uploaded**.
-   This is the only upload the newsletter fix needs: it stops the email-in-URL leak, adds the sign-up handler,
-   the confirmation email and the endpoint the Morning Brief reads.
+1. `wp-plugin/dist/ipob-mail-2.0.3.zip` -> Plugins -> Add New -> Upload Plugin -> **Replace current with uploaded**.
+   That single upload is the whole change: no checkboxes, one-step subscribe, partner opt-in, the new thank-you page,
+   the Data Use Notice and the endpoint the Morning Brief reads. (2.0.0, 2.0.1 and 2.0.2 are earlier builds; their zips
+   are never overwritten.)
 2. If (and only if) the theme is being released: `wp-theme` 4.0.6 with `patch/theme-footer-4.0.6.patch` applied —
-   Appearance → Themes → Add New → Upload Theme → Activate. Without it the plugin's form replacement keeps working.
+   Appearance -> Themes -> Add New -> Upload Theme -> Activate. Without it the plugin's form replacement keeps working.
 3. Purge LiteSpeed cache once.
-4. Verify: `GET /wp-json/ipob/v1/subscribers` with the pipeline's application password returns 200 (401 anonymous),
-   and `wp ipob-mail counts` prints one line.
+4. Verify: `GET /wp-json/ipob/v1/subscribers` with the pipeline's application password returns 200 (401 anonymous), and
+   `wp ipob-mail counts` prints one line.
 
 Nothing to add to wp-config.php and no GitHub secret to create: the link secret is generated and fetched
 automatically. (If `IPOB_MAIL_SECRET` was already defined for 1.0/1.1, it keeps being used; it can stay or be removed

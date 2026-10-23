@@ -76,6 +76,14 @@ function ipob_mail_welcome_day0( $email ) {
 		'%%GRIEVANCE%%'       => IPOB_MAIL_GRIEVANCE,
 	);
 
+	// Signed partner-management link for this reader (no address in the URL).
+	if ( function_exists( 'ipob_mail_sub_find' ) && function_exists( 'ipob_mail_partners_url' ) ) {
+		$record = ipob_mail_sub_find( $email );
+		$urls['%%PARTNERS_URL%%'] = $record ? ipob_mail_partners_url( $record->ID ) : home_url( '/email/partners/' );
+	} else {
+		$urls['%%PARTNERS_URL%%'] = home_url( '/email/partners/' );
+	}
+
 	$title = ! empty( $top ) ? get_the_title( $top[0]->ID ) : '';
 	if ( ! empty( $top ) ) {
 		$urls['%%TOP_STORY_URL%%'] = get_permalink( $top[0]->ID );

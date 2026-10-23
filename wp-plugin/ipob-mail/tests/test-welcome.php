@@ -84,7 +84,9 @@ list( $subject, $html, $text ) = $mail;
 
 ok( 'the subject is the ordered one', "You're in — welcome to IPO Bulletin" === $subject, $subject );
 ok( 'the body welcomes the reader', false !== strpos( $html, 'Welcome aboard, and thank you.' ) );
-ok( 'the body says what and when', false !== strpos( $html, 'Weekday mornings at about 07:30 IST' ) );
+ok( 'the body says what and when', false !== strpos( $html, 'Every morning at about 07:30 IST' ) );
+ok( 'the email carries the signed partner link', false !== strpos( $html, '/email/partners/' ) );
+ok( 'the email wording never says weekday mornings', false === strpos( $html, 'Weekday mornings' ) );
 ok( 'the top-story button is present with a post', false !== strpos( $html, "Read today's top story" ) && false !== strpos( $html, 'https://ipobulletin.com/p/4242/' ) );
 ok( 'the deliverability line is present', false !== strpos( $html, 'move it to Primary' ) );
 ok( 'the trust line is present', false !== strpos( $html, 'is investment advice' ) );
