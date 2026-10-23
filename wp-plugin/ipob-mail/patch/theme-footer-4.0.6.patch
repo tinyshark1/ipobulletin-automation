@@ -1,0 +1,26 @@
+# Theme footer change for the next theme release (4.0.6+). Not applied by this PR.
+# Apply from the repo root on the theme branch:
+#   git apply wp-plugin/ipob-mail/patch/theme-footer-4.0.6.patch
+# After the theme ships this, delete ipob_mail_sub_rewrite_form() + its template_redirect hook
+# in wp-plugin/ipob-mail/includes/subscribe.php: the shortcode replaces the auto-rewrite.
+
+--- a/wp-theme/ipobulletin-v4/footer.php
++++ b/wp-theme/ipobulletin-v4/footer.php
+@@ -4,11 +4,12 @@
+ <div class="container">
+ 	<div class="morning-brief-banner">
+ 		<h3 class="morning-brief-title">The Morning Brief: Free Dalal Street Intelligence</h3>
+-		<p class="morning-brief-sub">Get every day's primary market filings, grey market shifts, and allotment links delivered straight to your inbox at 8:00 AM IST.</p>
+-		<form class="signup-form-inline" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get">
+-			<input type="email" name="brief_email" class="signup-input" placeholder="Enter your email address" required>
+-			<button type="submit" class="btn-signup">Subscribe Free</button>
+-		</form>
++		<p class="morning-brief-sub">Get every day's primary market filings, grey market shifts, and allotment links delivered straight to your inbox on weekday mornings at about 07:30 IST.</p>
++		<?php
++		// Sign-up lives in ipob-mail 2.0.0 (POST, nonce, honeypot, consent, double opt-in).
++		// The shortcode renders the same form; nothing here handles the address itself.
++		echo do_shortcode( '[ipob_mail_signup]' );
++		?>
+ 	</div>
+ </div>
+ 

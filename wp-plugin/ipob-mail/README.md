@@ -1,4 +1,4 @@
-# IPO Bulletin Mail (`ipob-mail`) — v1.2.0
+# IPO Bulletin Mail (`ipob-mail`) — v2.0.0
 
 Small companion plugin for subscriber email sent by the publishing pipeline (`mailer/`).
 
@@ -29,12 +29,59 @@ Small companion plugin for subscriber email sent by the publishing pipeline (`ma
   whether it is autoloaded (it should not be), blocked alert count, unsubscribe count.
 * Personal pages are `no-cache`, `noindex` and excluded from LiteSpeed cache; the address is shown masked.
 
-## Install
-Upgrading from 1.0.0 / 1.1.0: upload the new zip and choose "Replace current with uploaded"; settings,
-preferences and the unsubscribe list are kept.
+## Newsletter sign-up (2.0.0)
 
-1. wp-admin → Plugins → Add New → Upload Plugin → `wp-plugin/dist/ipob-mail-1.2.0.zip` → Activate.
-2. Purge LiteSpeed cache once.
+The plugin now owns sign-up end to end; the theme no longer handles the address.
+
+* **Form** — `POST` to `admin-post.php?action=ipob_mail_subscribe` with a honeypot field and an **unticked**
+  consent box that links to the privacy policy. 3 attempts per IP per hour. The address never appears in a URL:
+  redirects carry only `?brief=pending|confirmed|error`.
+* **Cache-safe token, not a nonce.** LiteSpeed serves the footer from page cache, so a `wp_nonce_field` baked into
+  cached HTML goes stale and then rejects every visitor. The form instead carries
+  `HMAC(secret, "ipob-sub-form:" + UTC day)` and the day is checked against a rolling 7-day window
+  (`ipob_mail_sub_form_token()` / `ipob_mail_sub_form_token_valid()`). Honeypot, the per-IP limit and double
+  opt-in remain the real protection; the token only stops blind scripted POSTs that never fetched the form.
+* **Client IP.** `REMOTE_ADDR` is used whenever it is a public address. Only when it is private/proxy are
+  `CF-Connecting-IP` and then the first `X-Forwarded-For` entry considered, and only if they pass
+  `filter_var(..., FILTER_VALIDATE_IP)`. A spoofed header on a direct request is ignored, so visitors behind
+  LiteSpeed/Cloudflare are not lumped into one shared 3/hour bucket.
+* **Store** — custom post type `ipob_subscriber` (`post_title` = address). Meta: `_ipob_sub_status`
+  (`pending` → `confirmed`, or `unsubscribed`), `_ipob_consent_text`, `_ipob_consent_version` (`2026-10-24`),
+  `_ipob_consent_at` (UTC ISO-8601), `_ipob_consent_source` (`footer-form:<page>`), `_ipob_signup_ip_hash`.
+  Records from the old theme (`publish`, no status meta) count as already confirmed.
+* **Double opt-in** — a confirmation email with an opaque `?k=<random key>&t=<HMAC>` link (3 days, single use,
+  no address inside). GET shows a **Confirm** button; POST activates — link scanners cannot confirm for a reader.
+* **Endpoint for the Morning Brief** — `GET /wp-json/ipob/v1/subscribers`, application password + `publish_posts`
+  (filter `ipob_mail_subscribers_capability`). Returns only confirmed, non-suppressed addresses as
+  `{"subscribers":[{"email":…,"since":…}],"count":N}`. `?count_only=1` returns counts only:
+  `{"confirmed":…,"pending":…,"unsubscribed":…,"active":…,"total":…}`. Same counts from the CLI:
+  `wp ipob-mail counts` — prints one line, no addresses.
+* **Footer** — `patch/theme-footer-4.0.6.patch` replaces the old GET form with `[ipob_mail_signup]` for the next
+  theme release. Until that ships, the plugin rewrites that one form block in the rendered page (no theme upload
+  needed); delete `ipob_mail_sub_rewrite_form()` after the theme is updated.
+* **Wording** — "weekday mornings at about 07:30 IST", matching `morning-brief.yml` (`cron: 0 2 * * *` = 07:30 IST).
+
+Tests: `php wp-plugin/ipob-mail/tests/test-subscribe.php` (no WordPress, no database, no email is sent).
+
+## Install
+Upgrading: upload the new zip and choose "Replace current with uploaded"; settings, preferences, the
+unsubscribe list and existing subscribers are kept.
+
+**Upload order (WordPress):**
+
+1. `wp-plugin/dist/ipob-mail-2.0.0.zip` → Plugins → Add New → Upload Plugin → **Replace current with uploaded**.
+   This is the only upload the newsletter fix needs: it stops the email-in-URL leak, adds the sign-up handler,
+   the confirmation email and the endpoint the Morning Brief reads.
+2. If (and only if) the theme is being released: `wp-theme` 4.0.6 with `patch/theme-footer-4.0.6.patch` applied —
+   Appearance → Themes → Add New → Upload Theme → Activate. Without it the plugin's form replacement keeps working.
+3. Purge LiteSpeed cache once.
+4. Verify: `GET /wp-json/ipob/v1/subscribers` with the pipeline's application password returns 200 (401 anonymous),
+   and `wp ipob-mail counts` prints one line.
+
+Nothing to add to wp-config.php and no GitHub secret to create: the link secret is generated and fetched
+automatically. (If `IPOB_MAIL_SECRET` was already defined for 1.0/1.1, it keeps being used; it can stay or be removed
+together with the `MAIL_LINK_SECRET` GitHub secret. Removing it changes the secret, so links in emails sent earlier stop
+working; readers can still unsubscribe from the next email.)
 
 Nothing to add to wp-config.php and no GitHub secret to create: the link secret is generated and fetched
 automatically. (If `IPOB_MAIL_SECRET` was already defined for 1.0/1.1, it keeps being used; it can stay or be removed
