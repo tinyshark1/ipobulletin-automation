@@ -35,11 +35,31 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 			<div class="hero-card">
 				<div>
 					<div class="hero-pill-row">
-						<span class="badge-teal">⭐ Top Market Story</span>
-						<span style="font-size:12px; color:var(--text-muted); font-weight:600;">
-							<?php echo esc_html( get_the_date( 'j M Y', $hero_post->ID ) ); ?>
-						</span>
-					</div>
+							<?php
+							// Hero badge: keep "Top Market Story" unless the hero post is an evergreen IPO Guide.
+							// Real slug verified live: GET /wp-json/wp/v2/categories => {"id":26,"name":"IPO Guides","slug":"ipo-guides"}
+							$hero_badge      = '⭐ Top Market Story';
+							$hero_badge_slug = '';
+							$hero_cats       = get_the_category( $hero_post->ID );
+							if ( ! empty( $hero_cats ) ) {
+								foreach ( $hero_cats as $hero_cat ) {
+									if ( 'ipo-guides' === $hero_cat->slug ) {
+										$hero_badge      = $hero_cat->name;
+										$hero_badge_slug = $hero_cat->slug;
+										break;
+									}
+								}
+							}
+							?>
+							<?php if ( $hero_badge_slug ) : ?>
+								<a class="badge-teal" href="<?php echo esc_url( get_category_link( get_category_by_slug( $hero_badge_slug )->term_id ) ); ?>"><?php echo esc_html( $hero_badge ); ?></a>
+							<?php else : ?>
+								<span class="badge-teal"><?php echo esc_html( $hero_badge ); ?></span>
+							<?php endif; ?>
+							<span style="font-size:12px; color:var(--text-muted); font-weight:600;">
+								<?php echo esc_html( get_the_date( 'j M Y', $hero_post->ID ) ); ?>
+							</span>
+						</div>
 					<h2 class="hero-title">
 						<a href="<?php echo esc_url( get_permalink( $hero_post->ID ) ); ?>">
 							<?php echo esc_html( get_the_title( $hero_post->ID ) ); ?>
@@ -251,7 +271,12 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 					</a>
 				<?php endif; ?>
 				<div>
-					<span class="badge-teal" style="margin-bottom:8px;">Market Analysis</span>
+					<?php
+					$primary_cat = function_exists( 'ipob_get_primary_category' ) ? ipob_get_primary_category( $post_item->ID ) : null;
+					if ( $primary_cat ) :
+					?>
+						<a class="badge-teal" style="margin-bottom:8px;" href="<?php echo esc_url( get_category_link( $primary_cat->term_id ) ); ?>"><?php echo esc_html( $primary_cat->name ); ?></a>
+					<?php endif; ?>
 					<h3 class="ipo-name" style="margin:8px 0; font-size:16px;">
 						<a href="<?php echo esc_url( get_permalink( $post_item->ID ) ); ?>">
 							<?php echo esc_html( get_the_title( $post_item->ID ) ); ?>
