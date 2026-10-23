@@ -113,6 +113,12 @@
   "updated": "2026-10-12",
   "what_it_does": "management consultants around a conference table reviewing charts on laptops"
  },
+ "infosys": {
+  "confidence": "high",
+  "sector": "information_technology",
+  "updated": "2026-10-23",
+  "what_it_does": "software engineers working at desks with dual monitors in a modern technology office"
+ },
  "inwit": {
   "confidence": "high",
   "sector": "telecom_infrastructure",

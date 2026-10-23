@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-05T16:39:58",
-   "slug": "black-opal-consultants-ipo-subscribed-6871x-allotment-status-listing-outlook",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "9999999b9b8f661d",
-   "story": "allotment",
-   "sector": null,
-   "scene_id": "story:neutral:1",
-   "setting": "in Bengaluru",
-   "shot": "eye-level candid shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-06T02:50:28",
    "slug": "indian-ipos-fpis-pump-1-billion-in-september-amidst-secondary-market-exits",
    "model": "gemini-3.1-flash-image",
@@ -2805,24 +2787,43 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SMALLCAP & MIDCAP INDICES \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-23T12:00:39",
+   "slug": "infosys-declares-dividend-record-date",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "240dade90be5c6c7",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:it_services",
+   "setting": "in Jaipur",
+   "shot": "medium shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "software engineers working at desks with dual monitors in a modern technology office",
+   "hint_source": "profile",
+   "hint_sector": "it_services",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "INFOSYS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.668
+  "2026-10": 12.735
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 220
+  "2026-10": 221
  },
- "provider_seq": 224,
+ "provider_seq": 225,
  "spend": {
-  "2026-10": 0.073
+  "2026-10": 0.074
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 91,
-   "profile": 61
+   "vision": 92,
+   "profile": 62
   }
  }
 }
