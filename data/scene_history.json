@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-05T14:46:12",
-   "slug": "ipo-shares-14-billion-lock-in-expiry-what-investors-must-watch",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4517c33769c98bc7",
-   "story": "stock_move",
-   "sector": null,
-   "scene_id": "story:neutral:2",
-   "setting": "in Kolkata",
-   "shot": "close-up detail shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-05T16:39:58",
    "slug": "black-opal-consultants-ipo-subscribed-6871x-allotment-status-listing-outlook",
    "model": "gemini-2.5-flash-image",
@@ -2804,24 +2786,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "IGI Q2 RESULTS: PAT \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-23T07:59:11",
+   "slug": "smallcap-midcap-indices-slump-valuation",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "63090d07070d0c72",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:2",
+   "setting": "in Jaipur",
+   "shot": "wide establishing shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SMALLCAP & MIDCAP INDICES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.629
+  "2026-10": 12.668
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 219
+  "2026-10": 220
  },
- "provider_seq": 223,
+ "provider_seq": 224,
  "spend": {
-  "2026-10": 0.0724
+  "2026-10": 0.073
  },
  "extra_calls": {
   "2026-10": {
    "vision": 91,
-   "profile": 60
+   "profile": 61
   }
  }
 }
