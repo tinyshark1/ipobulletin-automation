@@ -355,6 +355,8 @@ ok( 'the rate code is allowed', 'https://ipobulletin.com/?brief=rate' === ipob_m
 ok( 'the email code is allowed', 'https://ipobulletin.com/?brief=email' === ipob_mail_sub_redirect_target( 'email' ) );
 ok( 'the confirmed code is allowed', 'https://ipobulletin.com/?brief=confirmed' === ipob_mail_sub_redirect_target( 'confirmed' ) );
 ok( 'the retired pending code now falls back', 'https://ipobulletin.com/?brief=error' === ipob_mail_sub_redirect_target( 'pending' ) );
+ok( 'a sign-up result carries the welcome state', array_key_exists( 'welcome_result', ipob_mail_sub_process_signup( 'fresh.reader@example.com', 'no', '203.0.113.5', 'footer-form:home', 900 ) ) );
+ok( 'the thank-you URL can carry the welcome state (never an address)', false !== strpos( file_get_contents( __DIR__ . '/../includes/subscribe.php' ), "add_query_arg( 'w'" ) );
 ok( 'an unknown code falls back to error', 'https://ipobulletin.com/?brief=error' === ipob_mail_sub_redirect_target( 'reader@example.com' ) );
 
 // 7. the form -------------------------------------------------------------------------------------------------
@@ -463,7 +465,14 @@ ok( 'the thank-you page explains what arrives', false !== strpos( $thanks, '07:3
 ok( 'the thank-you hero is gradient and has the pulsing check', false !== strpos( $thanks, 'linear-gradient(135deg,#0f766e' ) && false !== strpos( $thanks, 'ipob-t-check' ) );
 ok( 'CSS confetti exists and respects reduced motion', false !== strpos( $thanks, 'ipob-t-confetti' ) && false !== strpos( $thanks, '@media(prefers-reduced-motion:reduce)' ) );
 ok( 'the thank-you page has the promise', false !== strpos( $thanks, 'Our promise' ) );
-ok( 'the thank-you page has the 30-second step', false !== strpos( $thanks, 'Do this now (30 seconds)' ) );
+// 2.0.6: the 30-second step and the inbox promise appear only when the welcome email was really sent.
+$_GET['w'] = 'sent';
+$thanks_sent = ipob_mail_thanks_html();
+ok( 'with w=sent the page asks the reader to open the welcome email', false !== strpos( $thanks_sent, 'Do this now (30 seconds)' ) && false !== strpos( $thanks_sent, 'Open our welcome email' ) );
+$_GET['w'] = 'skipped';
+$thanks_skip = ipob_mail_thanks_html();
+ok( 'with w=skipped the page promises nothing and sends the reader to Contact', false === strpos( $thanks_skip, 'Open our welcome email' ) && false !== strpos( $thanks_skip, 'What happens next' ) );
+unset( $_GET['w'] );
 ok( 'the thank-you page links the Contact page', false !== strpos( $thanks, '/contact-us/' ) );
 ok( 'the thank-you page shows recent posts when there are any', false !== strpos( $thanks, 'Fresh from the desk' ) );
 ok( 'the thank-you page has the two buttons', false !== strpos( $thanks, '/upcoming-ipos/' ) && false !== strpos( $thanks, '/ipo-calendar/' ) );

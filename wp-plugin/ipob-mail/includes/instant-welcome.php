@@ -48,9 +48,73 @@ function ipob_mail_forward_mailto( $email ) {
 	return 'mailto:?subject=' . rawurlencode( 'IPO news in one short morning email' ) . '&body=' . rawurlencode( $body );
 }
 
+/**
+ * What happened to the last instant welcome for one reader (2.0.6).
+ *
+ * Stored on the subscriber record so a silent failure can never happen again:
+ *   sent | skipped:<reason> | wp_mail_false | template_missing
+ * plus the UTC time and, when wp_mail failed, the PHPMailer message (no address, no key).
+ */
+const IPOB_MAIL_META_WELCOME_RESULT = '_ipob_welcome_last_result';
+const IPOB_MAIL_META_WELCOME_AT     = '_ipob_welcome_last_at';
+const IPOB_MAIL_META_WELCOME_DETAIL = '_ipob_welcome_last_detail';
+
+function ipob_mail_welcome_result_code( $result, $detail = '' ) {
+	$result = (string) $result;
+	$result = str_replace( ' ', '_', $result );          // 'skipped:not live' -> 'skipped:not_live'
+	$result = str_replace( ':', ':', $result );
+	return strtolower( preg_replace( '/[^a-z0-9:_\-]/', '', $result ) );
+}
+
+/** Remember the outcome on the subscriber record (address never stored in the result). */
+function ipob_mail_welcome_record( $email, $result, $detail = '' ) {
+	$result = ipob_mail_welcome_result_code( $result );
+	$at     = gmdate( 'c' );
+	$GLOBALS['ipob_mail_welcome_last'] = array( 'result' => $result, 'detail' => (string) $detail, 'at' => $at );
+	if ( function_exists( 'ipob_mail_sub_find' ) ) {
+		$record = ipob_mail_sub_find( $email );
+		if ( $record && ! empty( $record->ID ) ) {
+			update_post_meta( $record->ID, IPOB_MAIL_META_WELCOME_RESULT, $result );
+			update_post_meta( $record->ID, IPOB_MAIL_META_WELCOME_AT, $at );
+			update_post_meta( $record->ID, IPOB_MAIL_META_WELCOME_DETAIL, (string) $detail );
+		}
+	}
+	return $result;
+}
+
+/** Last recorded outcome for a reader: array( result, at, detail ), or array() when nothing was recorded. */
+function ipob_mail_welcome_last( $email ) {
+	if ( function_exists( 'ipob_mail_sub_find' ) ) {
+		$record = ipob_mail_sub_find( $email );
+		if ( $record && ! empty( $record->ID ) ) {
+			$result = (string) get_post_meta( $record->ID, IPOB_MAIL_META_WELCOME_RESULT, true );
+			if ( '' !== $result ) {
+				return array(
+					'result' => $result,
+					'at'     => (string) get_post_meta( $record->ID, IPOB_MAIL_META_WELCOME_AT, true ),
+					'detail' => (string) get_post_meta( $record->ID, IPOB_MAIL_META_WELCOME_DETAIL, true ),
+				);
+			}
+		}
+	}
+	return array();
+}
+
+$GLOBALS['ipob_mail_mail_error']  = '';
+$GLOBALS['ipob_mail_welcome_last'] = array();
+
+/** wp_mail() reports failures through this hook; keep the message (without any address) for the record. */
+add_action( 'wp_mail_failed', function ( $error ) {
+	if ( is_wp_error( $error ) ) {
+		$message = (string) $error->get_error_message();
+		$message = trim( preg_replace( '/\s+/', ' ', $message ) );
+		$GLOBALS['ipob_mail_mail_error'] = substr( $message, 0, 200 );
+	}
+} );
+
 /** array( subject, html, text ) of Day 0 for one reader, or null when the bundled template is missing. */
 function ipob_mail_welcome_day0( $email ) {
-	$file = dirname( __DIR__ ) . '/templates/welcome-day0.json';
+	$file = apply_filters( 'ipob_mail_welcome_template_path', dirname( __DIR__ ) . '/templates/welcome-day0.json' );
 	$tpl  = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
 	if ( ! is_array( $tpl ) || empty( $tpl['html'] ) ) {
 		return null;
@@ -119,13 +183,18 @@ function ipob_mail_welcome_skip_reason( $email ) {
 
 function ipob_mail_send_welcome_now( $email ) {
 	$email = ipob_mail_normalise( $email );
-	if ( '' !== ipob_mail_welcome_skip_reason( $email ) ) {
+
+	// 2.0.6: every outcome is recorded on the subscriber record, so nothing can fail silently.
+	$reason = ipob_mail_welcome_skip_reason( $email );
+	if ( '' !== $reason ) {
+		ipob_mail_welcome_record( $email, 'skipped:' . $reason );
 		return false;
 	}
+
 	$hash = ipob_mail_hash( $email );
-	set_transient( 'ipob_wel_' . substr( $hash, 0, 32 ), 1, DAY_IN_SECONDS );   // one attempt per address per 24 h
 	$mail = ipob_mail_welcome_day0( $email );
 	if ( ! $mail ) {
+		ipob_mail_welcome_record( $email, 'template_missing' );
 		return false;
 	}
 	list( $subject, $html, $text ) = $mail;
@@ -147,6 +216,8 @@ function ipob_mail_send_welcome_now( $email ) {
 	);
 	remove_action( 'phpmailer_init', $alt );
 	if ( $sent ) {
+		// The 24 h guard starts only after a real send, so a failed attempt can be retried at once.
+		set_transient( 'ipob_wel_' . substr( $hash, 0, 32 ), 1, DAY_IN_SECONDS );
 		$w   = ipob_mail_welcome_state();
 		$row = $w['rows'][ $hash ] ?? array( 'first' => gmdate( 'Y-m-d', time() + 19800 ), 'sent' => array() );   // IST date
 		$row['sent'] = array_values( array_unique( array_merge( array_map( 'intval', (array) $row['sent'] ), array( 0 ) ) ) );
@@ -157,6 +228,10 @@ function ipob_mail_send_welcome_now( $email ) {
 		}
 	} else {
 		ipob_mail_count_key( 'send_failures', 'welcome' );
+		ipob_mail_welcome_record( $email, 'wp_mail_false', (string) $GLOBALS['ipob_mail_mail_error'] );
+	}
+	if ( $sent ) {
+		ipob_mail_welcome_record( $email, 'sent' );
 	}
 	return $sent;
 }
@@ -250,3 +325,43 @@ add_action( 'rest_api_init', function () {
 		),
 	) );
 }, 100 );
+
+// ---- read-only "Welcome" column on Email subscribers (2.0.6) -------------------------------------------------------
+function ipob_mail_sub_type_name() {
+	return defined( 'IPOB_MAIL_SUB_TYPE' ) ? IPOB_MAIL_SUB_TYPE : 'ipob_subscriber';
+}
+
+add_filter( 'manage_' . ipob_mail_sub_type_name() . '_posts_columns', function ( $columns ) {
+	$out = array();
+	foreach ( $columns as $key => $label ) {
+		$out[ $key ] = $label;
+		if ( 'title' === $key ) {
+			$out['ipob_welcome'] = 'Welcome';
+		}
+	}
+	if ( ! isset( $out['ipob_welcome'] ) ) {
+		$out['ipob_welcome'] = 'Welcome';
+	}
+	return $out;
+} );
+
+add_action( 'manage_' . ipob_mail_sub_type_name() . '_posts_custom_column', function ( $column, $post_id ) {
+	if ( 'ipob_welcome' !== $column ) {
+		return;
+	}
+	$result = (string) get_post_meta( $post_id, IPOB_MAIL_META_WELCOME_RESULT, true );
+	if ( '' === $result ) {
+		echo '<span style="color:#646970">not recorded</span>';
+		return;
+	}
+	$at     = (string) get_post_meta( $post_id, IPOB_MAIL_META_WELCOME_AT, true );
+	$detail = (string) get_post_meta( $post_id, IPOB_MAIL_META_WELCOME_DETAIL, true );
+	$colour = 0 === strpos( $result, 'sent' ) ? '#1a7f37' : '#b32d2e';
+	echo '<strong style="color:' . esc_attr( $colour ) . '">' . esc_html( $result ) . '</strong>';
+	if ( '' !== $at ) {
+		echo '<br><span style="color:#646970">' . esc_html( $at ) . ' UTC</span>';
+	}
+	if ( '' !== $detail ) {
+		echo '<br><span style="color:#646970">' . esc_html( $detail ) . '</span>';
+	}
+}, 10, 2 );
