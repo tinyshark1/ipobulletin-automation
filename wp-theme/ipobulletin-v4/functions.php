@@ -434,6 +434,64 @@ function ipob_search_query_limit( $query ) {
 	}
 }
 
+/** ---------- Empty Search Title (N1-FIX) ---------- */
+// An empty search (?s=) otherwise renders an empty title part, giving " - IPO Bulletin".
+add_filter( 'document_title_parts', 'ipob_empty_search_title' );
+function ipob_empty_search_title( $parts ) {
+	if ( is_search() && ! is_admin() && '' === trim( (string) get_search_query( false ) ) ) {
+		$parts['title'] = 'Search IPO Bulletin';
+	}
+	return $parts;
+}
+
+/**
+ * Resolve a post's primary category (N1-FIX).
+ * Order: AIOSEO primary term -> Yoast primary term -> first category by name,
+ * skipping Uncategorized. Returns WP_Term or null.
+ */
+function ipob_get_primary_category( $post_id ) {
+	$post_id = (int) $post_id;
+	if ( $post_id <= 0 ) {
+		return null;
+	}
+
+	if ( function_exists( 'aioseo' ) ) {
+		$term = aioseo()->helpers->getPrimaryTerm( $post_id, 'category' );
+		if ( $term && ! is_wp_error( $term ) ) {
+			return $term;
+		}
+	}
+
+	if ( function_exists( 'WPSEO_Primary_Term' ) ) {
+		$primary = new WPSEO_Primary_Term( 'category', $post_id );
+		$term_id = $primary->get_primary_term();
+		if ( $term_id ) {
+			$term = get_term( $term_id, 'category' );
+			if ( $term && ! is_wp_error( $term ) ) {
+				return $term;
+			}
+		}
+	}
+
+	$cats = get_the_category( $post_id );
+	if ( empty( $cats ) || ! is_array( $cats ) ) {
+		return null;
+	}
+
+	usort( $cats, function( $a, $b ) {
+		return strcmp( $a->name, $b->name );
+	} );
+
+	foreach ( $cats as $cat ) {
+		if ( 'uncategorized' === $cat->slug || 1 === (int) $cat->term_id ) {
+			continue;
+		}
+		return $cat;
+	}
+
+	return null;
+}
+
 /** ---------- Search Robots: Noindex, Follow on Search Pages ---------- */
 add_filter( 'wp_robots', 'ipob_search_robots_noindex' );
 function ipob_search_robots_noindex( $robots ) {
