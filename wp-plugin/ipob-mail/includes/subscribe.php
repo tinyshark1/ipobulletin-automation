@@ -22,6 +22,7 @@ const IPOB_MAIL_SUB_TYPE          = 'ipob_subscriber';
 const IPOB_MAIL_SUB_TTL           = 259200;                 // 3 days to confirm
 const IPOB_MAIL_SUB_RATE_PER_HOUR = 3;                      // sign-up attempts per IP per hour
 const IPOB_MAIL_SUB_CONSENT_VER   = '2026-10-24';
+const IPOB_MAIL_SUB_TOKEN_DAYS    = 7;                      // render token lifetime (cache-safe, see below)
 
 /** Register the store, unless a theme already registered it (older themes did). */
 function ipob_mail_sub_register_type() {
@@ -205,16 +206,85 @@ function ipob_mail_sub_rate_hit( $ip, $now = null ) {
 }
 
 /**
+ * Cache-safe form token.
+ *
+ * A wp_nonce baked into LiteSpeed-cached HTML goes stale within hours and then rejects every
+ * visitor. Instead the form carries HMAC(secret, "ipob-sub-form:" + day) and the day is checked
+ * against a rolling window, so a rendered form keeps working for IPOB_MAIL_SUB_TOKEN_DAYS days
+ * even when the page is served from cache. Honeypot, the per-IP limit and double opt-in remain
+ * the real protection; this only stops blind scripted POSTs that never fetched the form.
+ */
+function ipob_mail_sub_form_sig( $bucket ) {
+	return substr( hash_hmac( 'sha256', 'ipob-sub-form:' . (int) $bucket, ipob_mail_secret() ), 0, 32 );
+}
+
+function ipob_mail_sub_form_token( $now = null ) {
+	$bucket = intdiv( ( $now ?: time() ), DAY_IN_SECONDS );
+	return $bucket . '.' . ipob_mail_sub_form_sig( $bucket );
+}
+
+function ipob_mail_sub_form_token_valid( $token, $now = null ) {
+	if ( ! is_string( $token ) || ! preg_match( '/^(\d{1,9})\.([0-9a-f]{32})$/', $token, $m ) ) {
+		return false;
+	}
+	if ( ! hash_equals( ipob_mail_sub_form_sig( (int) $m[1] ), $m[2] ) ) {
+		return false;
+	}
+	$age = intdiv( ( $now ?: time() ), DAY_IN_SECONDS ) - (int) $m[1];
+	return $age >= 0 && $age < IPOB_MAIL_SUB_TOKEN_DAYS;
+}
+
+/** True for loopback / RFC1918 / link-local addresses, i.e. something that is not the real client. */
+function ipob_mail_sub_is_private_ip( $ip ) {
+	if ( ! filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+		return true;
+	}
+	return false === filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
+}
+
+/**
+ * The client address, without letting a visitor pick it.
+ *
+ * REMOTE_ADDR wins whenever it is a public address. Only when it is private/proxy are
+ * CF-Connecting-IP and then the first X-Forwarded-For entry considered — and only if that value
+ * is a valid IP. A spoofed header on a direct request is therefore ignored.
+ */
+function ipob_mail_sub_client_ip( $server = null ) {
+	$server = is_array( $server ) ? $server : $_SERVER;
+	$remote = isset( $server['REMOTE_ADDR'] ) ? (string) $server['REMOTE_ADDR'] : '';
+
+	if ( '' !== $remote && filter_var( $remote, FILTER_VALIDATE_IP ) && ! ipob_mail_sub_is_private_ip( $remote ) ) {
+		return $remote;
+	}
+
+	$candidates = array();
+	if ( ! empty( $server['HTTP_CF_CONNECTING_IP'] ) ) {
+		$candidates[] = trim( (string) $server['HTTP_CF_CONNECTING_IP'] );
+	}
+	if ( ! empty( $server['HTTP_X_FORWARDED_FOR'] ) ) {
+		$parts        = explode( ',', (string) $server['HTTP_X_FORWARDED_FOR'] );
+		$candidates[] = trim( (string) $parts[0] );
+	}
+	foreach ( $candidates as $candidate ) {
+		if ( filter_var( $candidate, FILTER_VALIDATE_IP ) ) {
+			return $candidate;
+		}
+	}
+
+	return '' !== $remote ? $remote : '0.0.0.0';
+}
+
+/**
  * Validate a sign-up submission.
- * Returns '' when fine, else a machine code: honeypot | nonce | email | consent | rate.
+ * Returns '' when fine, else a machine code: honeypot | token | email | consent | rate.
  */
 function ipob_mail_sub_validate( $post, $ip = '', $now = null ) {
 	if ( ! empty( $post['ipob_sub_extra'] ) ) {              // honeypot: humans never see it
 		return 'honeypot';
 	}
-	$nonce = isset( $post['ipob_sub_nonce'] ) ? (string) $post['ipob_sub_nonce'] : '';
-	if ( ! wp_verify_nonce( $nonce, 'ipob_mail_subscribe' ) ) {
-		return 'nonce';
+	$token = isset( $post['ipob_sub_token'] ) ? (string) $post['ipob_sub_token'] : '';
+	if ( ! ipob_mail_sub_form_token_valid( $token, $now ) ) {
+		return 'token';
 	}
 	$email = isset( $post['brief_email'] ) ? sanitize_email( wp_unslash( (string) $post['brief_email'] ) ) : '';
 	if ( ! is_email( $email ) ) {
@@ -290,7 +360,7 @@ function ipob_mail_signup_form_html() {
 	return $notice
 		. '<form class="signup-form-inline ipob-sub-form" action="' . $action . '" method="post">'
 		. '<input type="hidden" name="action" value="ipob_mail_subscribe">'
-		. wp_nonce_field( 'ipob_mail_subscribe', 'ipob_sub_nonce', true, false )
+		. '<input type="hidden" name="ipob_sub_token" value="' . esc_attr( ipob_mail_sub_form_token() ) . '">'
 		. '<div class="ipob-sub-hp" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">'
 		. '<label for="ipob-sub-extra">Leave this empty</label>'
 		. '<input type="text" id="ipob-sub-extra" name="ipob_sub_extra" value="" tabindex="-1" autocomplete="off">'
@@ -352,7 +422,7 @@ add_action(
 // ---- sign-up POST (admin-post.php?action=ipob_mail_subscribe) ------------------------------------------------
 
 function ipob_mail_sub_handle_signup() {
-	$ip   = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) wp_unslash( $_SERVER['REMOTE_ADDR'] ) : '';
+	$ip   = ipob_mail_sub_client_ip();
 	$code = ipob_mail_sub_validate( $_POST, $ip );
 
 	if ( '' !== $code ) {

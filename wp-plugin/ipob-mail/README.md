@@ -33,9 +33,18 @@ Small companion plugin for subscriber email sent by the publishing pipeline (`ma
 
 The plugin now owns sign-up end to end; the theme no longer handles the address.
 
-* **Form** — `POST` to `admin-post.php?action=ipob_mail_subscribe` with a nonce, a honeypot field and an
-  **unticked** consent box that links to the privacy policy. 3 attempts per IP per hour. The address never
-  appears in a URL: redirects carry only `?brief=pending|confirmed|error`.
+* **Form** — `POST` to `admin-post.php?action=ipob_mail_subscribe` with a honeypot field and an **unticked**
+  consent box that links to the privacy policy. 3 attempts per IP per hour. The address never appears in a URL:
+  redirects carry only `?brief=pending|confirmed|error`.
+* **Cache-safe token, not a nonce.** LiteSpeed serves the footer from page cache, so a `wp_nonce_field` baked into
+  cached HTML goes stale and then rejects every visitor. The form instead carries
+  `HMAC(secret, "ipob-sub-form:" + UTC day)` and the day is checked against a rolling 7-day window
+  (`ipob_mail_sub_form_token()` / `ipob_mail_sub_form_token_valid()`). Honeypot, the per-IP limit and double
+  opt-in remain the real protection; the token only stops blind scripted POSTs that never fetched the form.
+* **Client IP.** `REMOTE_ADDR` is used whenever it is a public address. Only when it is private/proxy are
+  `CF-Connecting-IP` and then the first `X-Forwarded-For` entry considered, and only if they pass
+  `filter_var(..., FILTER_VALIDATE_IP)`. A spoofed header on a direct request is ignored, so visitors behind
+  LiteSpeed/Cloudflare are not lumped into one shared 3/hour bucket.
 * **Store** — custom post type `ipob_subscriber` (`post_title` = address). Meta: `_ipob_sub_status`
   (`pending` → `confirmed`, or `unsubscribed`), `_ipob_consent_text`, `_ipob_consent_version` (`2026-10-24`),
   `_ipob_consent_at` (UTC ISO-8601), `_ipob_consent_source` (`footer-form:<page>`), `_ipob_signup_ip_hash`.

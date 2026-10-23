@@ -172,7 +172,7 @@ function sub_post( $over = array() ) {
 	return array_merge(
 		array(
 			'brief_email'    => 'Reader.One@Example.com',
-			'ipob_sub_nonce' => 'testnonce',
+			'ipob_sub_token' => ipob_mail_sub_form_token(),
 			'ipob_sub_consent' => '1',
 		),
 		$over
@@ -185,14 +185,35 @@ ok( 'valid submission passes', '' === ipob_mail_sub_validate( sub_post(), '1.2.3
 ok( 'honeypot is rejected', 'honeypot' === ipob_mail_sub_validate( sub_post( array( 'ipob_sub_extra' => 'x' ) ), '1.2.3.5' ) );
 ok( 'missing consent is rejected', 'consent' === ipob_mail_sub_validate( sub_post( array( 'ipob_sub_consent' => '' ) ), '1.2.3.6' ) );
 ok( 'bad address is rejected', 'email' === ipob_mail_sub_validate( sub_post( array( 'brief_email' => 'not-an-address' ) ), '1.2.3.7' ) );
-$GLOBALS['ipob_t']['nonce_ok'] = false;
-ok( 'bad nonce is rejected', 'nonce' === ipob_mail_sub_validate( sub_post(), '1.2.3.8' ) );
-$GLOBALS['ipob_t']['nonce_ok'] = true;
+ok( 'a blank token is rejected', 'token' === ipob_mail_sub_validate( sub_post( array( 'ipob_sub_token' => '' ) ), '1.2.3.8' ) );
+
+// FIX 1: the token survives page cache. Minted 5 days ago it still works; 10 days is dead.
+$now  = 1800000000;
+$t5   = ipob_mail_sub_form_token( $now - 5 * DAY_IN_SECONDS );
+$t10  = ipob_mail_sub_form_token( $now - 10 * DAY_IN_SECONDS );
+ok( 'a token minted 5 days ago still passes', '' === ipob_mail_sub_validate( sub_post( array( 'ipob_sub_token' => $t5 ) ), '1.2.3.9', $now ) );
+ok( 'a token minted 10 days ago is refused', 'token' === ipob_mail_sub_validate( sub_post( array( 'ipob_sub_token' => $t10 ) ), '1.2.3.9', $now ) );
+ok( 'a tampered token is refused', 'token' === ipob_mail_sub_validate( sub_post( array( 'ipob_sub_token' => str_replace( '.', '.f', $t5 ) ) ), '1.2.3.9', $now ) );
+ok( 'a token with a forged day is refused', 'token' === ipob_mail_sub_validate( sub_post( array( 'ipob_sub_token' => ( intdiv( $now, DAY_IN_SECONDS ) + 40 ) . '.' . substr( ipob_mail_sub_form_sig( intdiv( $now, DAY_IN_SECONDS ) ), 0, 32 ) ) ), '1.2.3.9', $now ) );
+
+// FIX 2: the client IP cannot be chosen by the visitor.
+ok( 'direct public address is used as-is',
+	'203.0.113.9' === ipob_mail_sub_client_ip( array( 'REMOTE_ADDR' => '203.0.113.9' ) ) );
+ok( 'behind a proxy the CF header is used',
+	'198.51.100.7' === ipob_mail_sub_client_ip( array( 'REMOTE_ADDR' => '10.0.0.5', 'HTTP_CF_CONNECTING_IP' => '198.51.100.7' ) ) );
+ok( 'a spoofed CF header on a direct request is ignored',
+	'203.0.113.9' === ipob_mail_sub_client_ip( array( 'REMOTE_ADDR' => '203.0.113.9', 'HTTP_CF_CONNECTING_IP' => '1.1.1.1' ) ) );
+ok( 'behind a proxy the first X-Forwarded-For entry is used',
+	'198.51.100.8' === ipob_mail_sub_client_ip( array( 'REMOTE_ADDR' => '192.168.1.2', 'HTTP_X_FORWARDED_FOR' => '198.51.100.8, 10.0.0.1' ) ) );
+ok( 'an invalid header falls back to REMOTE_ADDR',
+	'10.0.0.5' === ipob_mail_sub_client_ip( array( 'REMOTE_ADDR' => '10.0.0.5', 'HTTP_CF_CONNECTING_IP' => 'not-an-ip', 'HTTP_X_FORWARDED_FOR' => 'also-bad' ) ) );
+ok( 'no headers at all still yields an address',
+	'0.0.0.0' === ipob_mail_sub_client_ip( array() ) );
 
 ipob_t_reset();
 $codes = array();
 for ( $i = 0; $i < 4; $i++ ) {
-	$codes[] = ipob_mail_sub_validate( sub_post(), '9.9.9.9', 1000 );
+	$codes[] = ipob_mail_sub_validate( sub_post( array( 'ipob_sub_token' => ipob_mail_sub_form_token( 1000 ) ) ), '9.9.9.9', 1000 );
 }
 ok( 'first three attempts in an hour are allowed', array( '', '', '' ) === array_slice( $codes, 0, 3 ), implode( ',', $codes ) );
 ok( 'the fourth attempt in the same hour is rate limited', 'rate' === $codes[3], implode( ',', $codes ) );
@@ -264,7 +285,7 @@ ok( 'an unknown code falls back to error', 'https://ipobulletin.com/?brief=error
 // 7. the form -------------------------------------------------------------------------------------------------
 $form = ipob_mail_signup_form_html();
 ok( 'the form posts (no GET)', false !== strpos( $form, 'method="post"' ) && false === strpos( $form, 'method="get"' ) );
-ok( 'the form carries a nonce field', false !== strpos( $form, 'ipob_sub_nonce' ) );
+ok( 'the form carries a cache-safe token (no nonce)', false !== strpos( $form, 'ipob_sub_token' ) && false === strpos( $form, 'ipob_sub_nonce' ) );
 ok( 'the form carries the honeypot', false !== strpos( $form, 'ipob_sub_extra' ) );
 ok( 'the form posts to admin-post.php with the action', false !== strpos( $form, 'admin-post.php' ) && false !== strpos( $form, 'ipob_mail_subscribe' ) );
 ok( 'consent is unticked by default', false === strpos( $form, 'ipob_sub_consent" value="1" checked' ) && false !== strpos( $form, 'name="ipob_sub_consent"' ) );
