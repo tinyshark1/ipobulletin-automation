@@ -1,4 +1,4 @@
-# IPO Bulletin Mail (`ipob-mail`) — v2.0.0
+# IPO Bulletin Mail (`ipob-mail`) — v2.0.1
 
 Small companion plugin for subscriber email sent by the publishing pipeline (`mailer/`).
 
@@ -29,13 +29,23 @@ Small companion plugin for subscriber email sent by the publishing pipeline (`ma
   whether it is autoloaded (it should not be), blocked alert count, unsubscribe count.
 * Personal pages are `no-cache`, `noindex` and excluded from LiteSpeed cache; the address is shown masked.
 
-## Newsletter sign-up (2.0.0)
+## Newsletter sign-up (2.0.1)
 
 The plugin now owns sign-up end to end; the theme no longer handles the address.
 
-* **Form** — `POST` to `admin-post.php?action=ipob_mail_subscribe` with a honeypot field and an **unticked**
-  consent box that links to the privacy policy. 3 attempts per IP per hour. The address never appears in a URL:
-  redirects carry only `?brief=pending|confirmed|error`.
+* **One step, no double opt-in (2.0.1).** A valid submit stores the subscriber **confirmed** immediately and sends
+  **one** welcome email; the reader lands on `/email/thanks/`. There is no confirmation email and no button to press.
+  Old 2.0.0 confirmation links still work: a valid key confirms the pending record and forwards to the same
+  thank-you page.
+* **Form** — `POST` to `admin-post.php?action=ipob_mail_subscribe` with a honeypot field and **two unticked consent
+  boxes**: box 1 (required) covers the Morning Brief, other IPO Bulletin emails and promotions, and references the
+  Data Use Notice and Privacy Policy; box 2 (optional) is the partner share/sale consent and never blocks sign-up.
+  3 attempts per client IP per hour. The address never appears in a URL: redirects carry only a status code.
+* **Why the safeguards stay without double opt-in:** the honeypot and the 3/hour per-IP limit stop scripted bulk
+  sign-ups, the cache-safe form token proves the POST came from a rendered form, the suppression list always wins so
+  an unsubscribed or bounced address is never re-added, the welcome email carries RFC 8058 one-click unsubscribe
+  headers, and a welcome is sent at most once per address per 24 h so nobody can use the form to bomb a stranger's
+  inbox. A repeat sign-up by a confirmed address shows the same thank-you page and sends no second email.
 * **Cache-safe token, not a nonce.** LiteSpeed serves the footer from page cache, so a `wp_nonce_field` baked into
   cached HTML goes stale and then rejects every visitor. The form instead carries
   `HMAC(secret, "ipob-sub-form:" + UTC day)` and the day is checked against a rolling 7-day window
@@ -60,8 +70,18 @@ The plugin now owns sign-up end to end; the theme no longer handles the address.
   theme release. Until that ships, the plugin rewrites that one form block in the rendered page (no theme upload
   needed); delete `ipob_mail_sub_rewrite_form()` after the theme is updated.
 * **Wording** — "weekday mornings at about 07:30 IST", matching `morning-brief.yml` (`cron: 0 2 * * *` = 07:30 IST).
+  The output rewrite also replaces the old banner fragment `at 8:00 AM IST` when it appears.
+* **`/email/thanks/`** — thank-you page served by the plugin inside the theme's header and footer, `noindex`,
+  never cached, no address anywhere.
+* **`/email/data-use/`** — the Data Use Notice (version `2026-10-24b`), indexable, short cache, linked from both
+  consent sentences and from the welcome email footer. **Needs legal review before the share/sale wording is relied on.**
+* **Consent records** — box 1: `_ipob_consent_text` / `_version` (`2026-10-24b`) / `_at` / `_source`. Box 2:
+  `_ipob_consent_partners` (`yes`/`no`), `_ipob_consent_partners_text`, `_ipob_consent_partners_at`. Records created
+  before 2.0.1 have no partners key, which counts as `no` — the ~4 old subscribers never agreed to partner sharing.
+* **Counts** — `?count_only=1` and `wp ipob-mail counts` include `partners_opt_in` (a number only).
 
-Tests: `php wp-plugin/ipob-mail/tests/test-subscribe.php` (no WordPress, no database, no email is sent).
+Tests: `php wp-plugin/ipob-mail/tests/test-subscribe.php` (110 assertions) and
+`php wp-plugin/ipob-mail/tests/test-welcome.php` (19) — no WordPress, no database, no email is sent.
 
 ## Install
 Upgrading: upload the new zip and choose "Replace current with uploaded"; settings, preferences, the

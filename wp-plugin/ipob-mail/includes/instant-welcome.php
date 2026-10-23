@@ -55,16 +55,36 @@ function ipob_mail_welcome_day0( $email ) {
 	if ( ! is_array( $tpl ) || empty( $tpl['html'] ) ) {
 		return null;
 	}
+	$html = (string) $tpl['html'];
+	$text = (string) $tpl['text'];
+
+	// The "read today's top story" block is optional: drop it when there is no published post.
+	$top = get_posts( array( 'numberposts' => 1, 'post_status' => 'publish', 'post_type' => 'post' ) );
+	if ( empty( $top ) ) {
+		$html = preg_replace( '#<!--TOPSTORY-->.*?<!--/TOPSTORY-->#s', '', $html );
+		$text = preg_replace( '#<!--TOPSTORY-->.*?<!--/TOPSTORY-->#s', '', $text );
+	}
+
 	$urls = array(
 		'%%UNSUBSCRIBE_URL%%' => ipob_mail_unsubscribe_url( $email ),
 		'%%PREFERENCES_URL%%' => ipob_mail_preferences_url( $email ),
 		'%%SHARE_URL%%'       => ipob_mail_share_url( $email ),
 		'%%FORWARD_URL%%'     => ipob_mail_forward_mailto( $email ),
+		'%%DATA_USE_URL%%'    => home_url( '/email/data-use/' ),
+		'%%CONTACT_URL%%'     => home_url( '/contact-us/' ),
+		'%%PRIVACY_URL%%'     => ipob_mail_privacy_url(),
+		'%%GRIEVANCE%%'       => IPOB_MAIL_GRIEVANCE,
 	);
+
+	$title = ! empty( $top ) ? get_the_title( $top[0]->ID ) : '';
+	if ( ! empty( $top ) ) {
+		$urls['%%TOP_STORY_URL%%'] = get_permalink( $top[0]->ID );
+	}
+
 	return array(
 		(string) $tpl['subject'],
-		strtr( (string) $tpl['html'], array_map( 'esc_attr', $urls ) ),
-		strtr( (string) $tpl['text'], $urls ),
+		strtr( strtr( $html, array_map( 'esc_attr', $urls ) ), array( '%%TOP_STORY_TITLE%%' => esc_html( $title ) ) ),
+		strtr( strtr( $text, $urls ), array( '%%TOP_STORY_TITLE%%' => $title ) ),
 	);
 }
 

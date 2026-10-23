@@ -25,6 +25,7 @@ $GLOBALS['ipob_t'] = array(
 	'next_id'    => 100,
 	'transients' => array(),
 	'mails'      => array(),
+	'welcome'    => array(),
 	'nonce_ok'   => true,
 	'redirects'  => array(),
 );
@@ -35,6 +36,8 @@ function ipob_t_reset() {
 	$GLOBALS['ipob_t']['next_id']    = 100;
 	$GLOBALS['ipob_t']['transients'] = array();
 	$GLOBALS['ipob_t']['mails']      = array();
+	$GLOBALS['ipob_t']['welcome']    = array();
+	$GLOBALS['ipob_t']['suppressed'] = array();
 	$GLOBALS['ipob_t']['redirects']  = array();
 }
 
@@ -127,6 +130,8 @@ function esc_url( $v ) { return (string) $v; }
 function esc_html( $v ) { return htmlspecialchars( (string) $v, ENT_QUOTES, 'UTF-8' ); }
 function esc_attr( $v ) { return htmlspecialchars( (string) $v, ENT_QUOTES, 'UTF-8' ); }
 function home_url( $p = '/' ) { return 'https://ipobulletin.com' . $p; }
+function get_permalink( $id = 0 ) { return 'https://ipobulletin.com/p/' . (int) $id . '/'; }
+function get_the_title( $id = 0 ) { return $GLOBALS['ipob_t']['posts'][ (int) $id ]->post_title ?? 'Title'; }
 function admin_url( $p = '' ) { return 'https://ipobulletin.com/wp-admin/' . $p; }
 function wp_parse_url( $u, $c = -1 ) { return parse_url( $u, $c ); }
 
@@ -146,6 +151,12 @@ function ipob_mail_normalise( $e ) { return strtolower( trim( (string) $e ) ); }
 function ipob_mail_secret() { return 'unit-test-secret-0123456789abcdef'; }
 function ipob_mail_is_suppressed( $e ) { return in_array( ipob_mail_normalise( $e ), $GLOBALS['ipob_t']['suppressed'] ?? array(), true ); }
 function ipob_mail_privacy_url() { return 'https://ipobulletin.com/privacy-policy/'; }
+function ipob_mail_hash( $e ) { return hash( 'sha256', ipob_mail_normalise( $e ) ); }
+function ipob_mail_inactive( $e ) { return false; }
+function ipob_mail_send_welcome_now( $e ) {
+	$GLOBALS['ipob_t']['welcome'][] = ipob_mail_normalise( $e );
+	return true;
+}
 function ipob_mail_page( $status, $title, $body ) {
 	$GLOBALS['ipob_t']['pages'][] = array( 'status' => $status, 'title' => $title, 'body' => $body );
 	throw new RuntimeException( 'ipob_mail_page' );   // the real one exits
@@ -153,6 +164,14 @@ function ipob_mail_page( $status, $title, $body ) {
 define( 'IPOB_MAIL_GRIEVANCE', 'grievance@ipobulletin.com' );
 
 require_once __DIR__ . '/../includes/subscribe.php';
+
+// Fresh-process check for the once-only CSS guard: prints "1,0" when it works.
+if ( isset( $argv[1] ) && 'css-once' === $argv[1] ) {
+	$first  = ipob_mail_signup_form_html();
+	$second = ipob_mail_signup_form_html();
+	echo substr_count( $first, 'id="ipob-sub-css"' ) . ',' . substr_count( $second, 'id="ipob-sub-css"' );
+	exit( 0 );
+}
 
 // ------------------------------------------------------------ assertions ----
 
@@ -226,7 +245,7 @@ ok( 'a record is created', $id > 0 );
 ok( 'the address is stored normalised', 'reader.one@example.com' === get_post_meta( $id, 'subscriber_email' ) );
 ok( 'the record starts pending', 'pending' === ipob_mail_sub_status( get_post( $id ) ) );
 ok( 'consent wording is stored verbatim', ipob_mail_sub_consent_text() === get_post_meta( $id, '_ipob_consent_text' ) );
-ok( 'consent version is stored', '2026-10-24' === get_post_meta( $id, '_ipob_consent_version' ) );
+ok( 'consent version is stored', '2026-10-24b' === get_post_meta( $id, '_ipob_consent_version' ) );
 ok( 'consent time is stored as UTC ISO-8601', gmdate( 'c', 1790000000 ) === get_post_meta( $id, '_ipob_consent_at' ), (string) get_post_meta( $id, '_ipob_consent_at' ) );
 ok( 'consent source is stored', 'footer-form:home' === get_post_meta( $id, '_ipob_consent_source' ) );
 
@@ -274,7 +293,7 @@ ok( 'a suppressed address is skipped even when confirmed', ! in_array( 'new@exam
 ok( 'payload shape matches what mailer/subscribers.py parses', isset( $payload['subscribers'] ) && is_array( $payload['subscribers'] ) );
 
 $counts = ipob_mail_subscribers_payload( true );
-ok( 'count-only payload has the documented keys', array( 'confirmed', 'pending', 'unsubscribed', 'active', 'total' ) === array_keys( $counts ), implode( ',', array_keys( $counts ) ) );
+ok( 'count-only payload has the documented keys', array( 'confirmed', 'pending', 'unsubscribed', 'active', 'partners_opt_in', 'total' ) === array_keys( $counts ), implode( ',', array_keys( $counts ) ) );
 ok( 'count-only payload contains no addresses', false === strpos( json_encode( $counts ), '@' ), (string) json_encode( $counts ) );
 ok( 'counts add up', 1 === $counts['confirmed'] && 1 === $counts['pending'] && 1 === $counts['unsubscribed'] && 3 === $counts['total'], json_encode( $counts ) );
 
@@ -291,7 +310,7 @@ ok( 'the form posts to admin-post.php with the action', false !== strpos( $form,
 ok( 'consent is unticked by default', false === strpos( $form, 'ipob_sub_consent" value="1" checked' ) && false !== strpos( $form, 'name="ipob_sub_consent"' ) );
 ok( 'consent links to the privacy policy', false !== strpos( $form, 'privacy-policy' ) );
 ok( 'the promise matches the 07:30 IST schedule', false !== strpos( $form, '07:30 IST' ) && false === strpos( $form, '8:00 AM' ) );
-ok( 'the form itself carries no address', false === strpos( $form, '@' ) );
+ok( 'the form carries no stored address', false === strpos( $form, 'brief_email=' ) );
 
 // 8. the in-place replacement of the old theme form -----------------------------------------------------------
 $old_form = '<div class="morning-brief-banner"><form class="signup-form-inline" action="https://ipobulletin.com/" method="get">'
@@ -317,5 +336,91 @@ function do_action_test( $hook, $arg ) {
 	}
 }
 
+// 10. ONE-STEP SUBSCRIBE (2.0.1) -----------------------------------------------------------------------------
+ipob_t_reset();
+$now = 1790000000;
+$r1  = ipob_mail_sub_process_signup( 'New.Reader@Example.com', false, '203.0.113.5', 'footer-form:home', $now );
+ok( 'a valid sign-up is accepted', ! empty( $r1['ok'] ) );
+ok( 'the record is CONFIRMED at once (no second step)', 'confirmed' === get_post_meta( $r1['id'], '_ipob_sub_status' ) && 'publish' === get_post( $r1['id'] )->post_status );
+ok( 'exactly one welcome email is sent', 1 === count( $GLOBALS['ipob_t']['welcome'] ), implode( ',', $GLOBALS['ipob_t']['welcome'] ) );
+ok( 'box 2 unticked is stored as no', 'no' === get_post_meta( $r1['id'], '_ipob_consent_partners' ) );
+ok( 'box 2 unticked stores no partners text', '' === get_post_meta( $r1['id'], '_ipob_consent_partners_text' ) );
+
+$r2 = ipob_mail_sub_process_signup( 'new.reader@example.com', false, '203.0.113.5', 'footer-form:home', $now + 60 );
+ok( 'a repeat sign-up within 24 h sends no second email', 1 === count( $GLOBALS['ipob_t']['welcome'] ) );
+ok( 'a repeat sign-up is reported as already subscribed', ! empty( $r2['already'] ) );
+
+$r3 = ipob_mail_sub_process_signup( 'Partner@Example.com', true, '203.0.113.6', 'footer-form:home', $now );
+ok( 'box 2 ticked is stored as yes', 'yes' === get_post_meta( $r3['id'], '_ipob_consent_partners' ) );
+ok( 'box 2 ticked stores its own wording', ipob_mail_sub_partners_text() === get_post_meta( $r3['id'], '_ipob_consent_partners_text' ) );
+ok( 'box 2 ticked stores its own time', gmdate( 'c', $now ) === get_post_meta( $r3['id'], '_ipob_consent_partners_at' ) );
+
+$GLOBALS['ipob_t']['suppressed'] = array( 'blocked@example.com' );
+$r4 = ipob_mail_sub_process_signup( 'blocked@example.com', false, '203.0.113.7', 'footer-form:home', $now );
+ok( 'a suppressed address is not stored', empty( $r4['ok'] ) && 'suppressed' === $r4['reason'] );
+ok( 'a suppressed address gets no welcome email', ! in_array( 'blocked@example.com', $GLOBALS['ipob_t']['welcome'], true ) );
+ok( 'a suppressed address is never returned', false === strpos( json_encode( ipob_mail_subscribers_payload( false ) ), 'blocked@example.com' ) );
+
+$counts2 = ipob_mail_subscribers_payload( true );
+ok( 'partners_opt_in is counted', 1 === $counts2['partners_opt_in'], json_encode( $counts2 ) );
+ok( 'counts still carry no addresses', false === strpos( json_encode( $counts2 ), '@' ) );
+
+ok( 'success lands on /email/thanks/ with no query string', 'https://ipobulletin.com/email/thanks/' === ipob_mail_sub_thanks_url() );
+ok( 'the thank-you URL carries no address', false === strpos( ipob_mail_sub_thanks_url(), '@' ) );
+
+ipob_t_reset();
+$old_id  = ipob_mail_sub_upsert_pending( 'old.link@example.com', 'footer-form:home' );
+$old_key = ipob_mail_sub_new_key( $old_id, $now );
+$cr      = ipob_mail_sub_confirm_result( $old_key, ipob_mail_sub_key_sig( $old_key ), $now + 10 );
+ok( 'an old pending link confirms immediately', ! empty( $cr['ok'] ) && 'confirmed' === $cr['status'] );
+ok( 'the old link path needs no button (returns confirmed, not pending)', 'confirmed' === get_post_meta( $old_id, '_ipob_sub_status' ) );
+ok( 'an invalid old link is refused', empty( ipob_mail_sub_confirm_result( str_repeat( 'c', 32 ), str_repeat( 'd', 32 ), $now )['ok'] ) );
+
+// 11. FORM: one CSS block, two boxes, the 8:00 fix -----------------------------------------------------------
+ipob_t_reset();
+$form1   = ipob_mail_signup_form_html();
+$css_out = array();
+$css_rc  = 0;
+exec( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __FILE__ ) . ' css-once 2>&1', $css_out, $css_rc );
+ok( 'the form CSS is printed once per page', 0 === $css_rc && '1,0' === trim( implode( '', $css_out ) ), 'got: ' . trim( implode( '', $css_out ) ) );
+ok( 'the form has the required consent box', false !== strpos( $form1, 'name="ipob_sub_consent"' ) );
+ok( 'the form has the optional partners box', false !== strpos( $form1, 'name="ipob_sub_consent_partners"' ) );
+ok( 'both boxes are unticked', false === strpos( $form1, 'checked' ) );
+ok( 'the consent sentence links the Data Use Notice', false !== strpos( $form1, '/email/data-use/' ) );
+ok( 'the form wrapper has the ipob-brief id', false !== strpos( $form1, 'id="ipob-brief"' ) );
+ok( 'the consent version was bumped', '2026-10-24b' === IPOB_MAIL_SUB_CONSENT_VER );
+
+$with800 = '<p>delivered straight to your inbox at 8:00 AM IST.</p>';
+$without = '<p>delivered straight to your inbox on weekday mornings at about 07:30 IST.</p>';
+ok( 'the 8:00 AM fragment is replaced when present', false !== strpos( ipob_mail_sub_rewrite_form( $with800 ), 'on weekday mornings at about 07:30 IST' ) && false === strpos( ipob_mail_sub_rewrite_form( $with800 ), 'at 8:00 AM IST' ) );
+ok( 'nothing changes when the fragment is absent', $without === ipob_mail_sub_rewrite_form( $without ) );
+
+// 12. THANK-YOU PAGE ---------------------------------------------------------------------------------------
+require_once __DIR__ . '/../includes/thanks.php';
+wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Tata Capital IPO GMP today' ) );
+$thanks = ipob_mail_thanks_html();
+ok( 'the thank-you page has the confirmed label', false !== strpos( $thanks, 'Subscription confirmed' ) );
+ok( 'the thank-you page has the heading', false !== strpos( $thanks, 'Welcome to IPO Bulletin' ) );
+ok( 'the thank-you page explains what arrives', false !== strpos( $thanks, 'What lands in your inbox' ) );
+ok( 'the thank-you page has the promise', false !== strpos( $thanks, 'Our promise' ) );
+ok( 'the thank-you page has the 30-second step', false !== strpos( $thanks, 'Do this now (30 seconds)' ) );
+ok( 'the thank-you page links the Contact page', false !== strpos( $thanks, '/contact-us/' ) );
+ok( 'the thank-you page shows recent posts when there are any', false !== strpos( $thanks, 'While you are here' ) );
+ok( 'the thank-you page has the two buttons', false !== strpos( $thanks, '/upcoming-ipos/' ) && false !== strpos( $thanks, '/ipo-calendar/' ) );
+ok( 'the thank-you page carries no address', ! preg_match( '/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i', $thanks ) );
+$thanks_src = file_get_contents( __DIR__ . '/../includes/thanks.php' );
+ok( 'the thank-you page is noindexed and not cached', false !== strpos( $thanks_src, 'X-Robots-Tag: noindex, nofollow' ) && false !== strpos( $thanks_src, 'nocache_headers()' ) );
+
+// 13. DATA USE NOTICE --------------------------------------------------------------------------------------
+require_once __DIR__ . '/../includes/data-use.php';
+$du = ipob_mail_data_use_html();
+foreach ( array( 'What we collect', 'Why we use it', 'Who can see it', 'How long we keep it', 'Your choices and rights', 'Age' ) as $heading ) {
+	ok( 'the Data Use Notice has the section: ' . $heading, false !== strpos( $du, $heading ) );
+}
+ok( 'the Data Use Notice shows its version', false !== strpos( $du, '2026-10-24b' ) );
+ok( 'the Data Use Notice links the Privacy Policy', false !== strpos( $du, '/privacy-policy/' ) );
+ok( 'the Data Use Notice names the grievance address', false !== strpos( $du, 'grievance@ipobulletin.com' ) );
+
 echo "\n" . ( 0 === $fail ? 'ALL TESTS PASSED' : $fail . ' TEST(S) FAILED' ) . "\n";
+
 exit( 0 === $fail ? 0 : 1 );

@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 const IPOB_MAIL_SUB_TYPE          = 'ipob_subscriber';
 const IPOB_MAIL_SUB_TTL           = 259200;                 // 3 days to confirm
 const IPOB_MAIL_SUB_RATE_PER_HOUR = 3;                      // sign-up attempts per IP per hour
-const IPOB_MAIL_SUB_CONSENT_VER   = '2026-10-24';
+const IPOB_MAIL_SUB_CONSENT_VER   = '2026-10-24b';
 const IPOB_MAIL_SUB_TOKEN_DAYS    = 7;                      // render token lifetime (cache-safe, see below)
 
 /** Register the store, unless a theme already registered it (older themes did). */
@@ -44,9 +44,36 @@ function ipob_mail_sub_register_type() {
 }
 add_action( 'init', 'ipob_mail_sub_register_type', 11 );   // after themes, so their CPT wins if present
 
-/** The exact consent wording shown next to the unticked box; stored verbatim with every record. */
+/** Box 1 (required): stored verbatim with every record. */
 function ipob_mail_sub_consent_text() {
-	return 'I agree to receive the IPO Bulletin Morning Brief and other IPO emails, and I have read the Privacy Policy.';
+	return 'I agree to receive the IPO Bulletin Morning Brief and other emails from IPO Bulletin, including promotions and sponsored offers. I have read the Data Use Notice and the Privacy Policy.';
+}
+
+/** Box 2 (optional, unticked): the partner-sharing consent. */
+function ipob_mail_sub_partners_text() {
+	return 'I also agree that IPO Bulletin may share or sell my email address and sign-up details to selected partners and advertisers for their offers. I can withdraw this at any time.';
+}
+
+/** The Data Use Notice lives at /email/data-use/ (served by includes/data-use.php). */
+function ipob_mail_data_use_url() {
+	return home_url( '/email/data-use/' );
+}
+
+function ipob_mail_sub_thanks_url() {
+	return home_url( '/email/thanks/' );
+}
+
+/**
+ * A consent sentence with its two links inside it, shown once.
+ * The stored record keeps the plain sentence (above), so the proof does not depend on markup.
+ */
+function ipob_mail_sub_consent_line( $sentence ) {
+	$data_use = '<a href="' . esc_url( ipob_mail_data_use_url() ) . '">Data Use Notice</a>';
+	$privacy  = '<a href="' . esc_url( ipob_mail_privacy_url() ) . '">Privacy Policy</a>';
+	$html     = esc_html( $sentence );
+	$html     = str_replace( 'Data Use Notice', $data_use, $html );
+	$html     = str_replace( 'Privacy Policy', $privacy, $html );
+	return $html;
 }
 
 /** pending | confirmed | unsubscribed. Legacy rows (publish, no meta) count as confirmed. */
@@ -111,13 +138,26 @@ function ipob_mail_sub_upsert_pending( $email, $source ) {
 	return (int) $id;
 }
 
-/** Record the consent proof: wording, version, UTC time and where it was given. */
-function ipob_mail_sub_store_consent( $id, $source, $now = null ) {
+/**
+ * Record the consent proof: wording, version, UTC time and where it was given.
+ * Box 2 has its own record; a missing tick is stored as 'no' (never as yes).
+ * Records written before 2.0.1 have no partners key at all, which counts as 'no'.
+ */
+function ipob_mail_sub_store_consent( $id, $source, $now = null, $partners = false ) {
 	$now = $now ?: time();
 	update_post_meta( $id, '_ipob_consent_text', ipob_mail_sub_consent_text() );
 	update_post_meta( $id, '_ipob_consent_version', IPOB_MAIL_SUB_CONSENT_VER );
 	update_post_meta( $id, '_ipob_consent_at', gmdate( 'c', $now ) );
 	update_post_meta( $id, '_ipob_consent_source', $source );
+
+	update_post_meta( $id, '_ipob_consent_partners', $partners ? 'yes' : 'no' );
+	if ( $partners ) {
+		update_post_meta( $id, '_ipob_consent_partners_text', ipob_mail_sub_partners_text() );
+		update_post_meta( $id, '_ipob_consent_partners_at', gmdate( 'c', $now ) );
+	} else {
+		delete_post_meta( $id, '_ipob_consent_partners_text' );
+		delete_post_meta( $id, '_ipob_consent_partners_at' );
+	}
 }
 
 /** Opaque confirmation key on the record, with its issue time. */
@@ -138,6 +178,22 @@ function ipob_mail_sub_confirm_url( $key ) {
 	return home_url( '/email/subscribe/confirm/' ) . '?' . http_build_query(
 		array( 'k' => $key, 't' => ipob_mail_sub_key_sig( $key ) )
 	);
+}
+
+/**
+ * Confirm the record behind an old (2.0.0) link. No button step, no page of its own.
+ *
+ * @return array{ok:bool,id:int,status:string}
+ */
+function ipob_mail_sub_confirm_result( $key, $sig, $now = null ) {
+	$rec = ipob_mail_sub_find_by_key( $key, $sig, $now );
+	if ( ! $rec ) {
+		return array( 'ok' => false, 'id' => 0, 'status' => '' );
+	}
+	if ( 'confirmed' !== ipob_mail_sub_status( $rec ) ) {
+		ipob_mail_sub_confirm( $rec, $now );
+	}
+	return array( 'ok' => true, 'id' => (int) $rec->ID, 'status' => 'confirmed' );
 }
 
 /** The record behind a confirmation key, or null when missing/expired/tampered. */
@@ -313,16 +369,32 @@ function ipob_mail_sub_redirect( $code ) {
 	exit;
 }
 
-/** Confirmation email. One mail, one link, no address in the body's URL. */
-function ipob_mail_sub_send_confirmation( $email, $key ) {
-	$url     = ipob_mail_sub_confirm_url( $key );
-	$privacy = ipob_mail_privacy_url();
-	$subject = 'Confirm your IPO Bulletin Morning Brief subscription';
-	$html    = '<p>One click and you are in: <a href="' . esc_url( $url ) . '">confirm the Morning Brief</a>.</p>'
-		. '<p>The link works for 3 days. If you did not ask for this, ignore this email — nothing happens and your address is not added.</p>'
-		. '<p>Weekday mornings at about 07:30 IST. See our <a href="' . esc_url( $privacy ) . '">Privacy Policy</a>.</p>';
-	$headers = array( 'Content-Type: text/html; charset=UTF-8' );
-	return wp_mail( $email, $subject, $html, $headers );
+/** Success always lands on the thank-you page; the URL carries no address. */
+function ipob_mail_sub_go_thanks() {
+	wp_safe_redirect( ipob_mail_sub_thanks_url() );
+	exit;
+}
+
+/** Bounced or paused addresses count as inactive (instant-welcome owns the real check). */
+function ipob_mail_inactive_safe( $email ) {
+	if ( function_exists( 'ipob_mail_inactive' ) ) {
+		return ipob_mail_inactive( $email );
+	}
+	return false;
+}
+
+/**
+ * The one welcome email. Sent through the plugin's existing Day-0 machinery, which already
+ * enforces "at most once per address per 24 h" and carries the RFC 8058 unsubscribe headers.
+ */
+function ipob_mail_sub_send_welcome( $email ) {
+	if ( function_exists( 'ipob_mail_send_welcome_now' ) ) {
+		$sent = (bool) ipob_mail_send_welcome_now( $email );
+	} else {
+		$sent = false;
+	}
+	set_transient( 'ipob_sub_welcomed_' . substr( ipob_mail_hash( $email ), 0, 32 ), 1, DAY_IN_SECONDS );
+	return $sent;
 }
 
 // ---- the form ------------------------------------------------------------------------------------------------
@@ -341,9 +413,8 @@ function ipob_mail_sub_notice_html() {
 		return '';
 	}
 	$map = array(
-		'pending'   => array( 'is-ok', 'Almost there — check your inbox and click the confirmation link.' ),
 		'confirmed' => array( 'is-ok', 'Subscribed. The Morning Brief arrives on weekday mornings at about 07:30 IST.' ),
-		'error'     => array( 'is-err', 'That did not go through. Please enter a valid email and tick the consent box.' ),
+		'error'     => array( 'is-err', 'That did not go through. Please enter a valid email and tick the first consent box.' ),
 	);
 	if ( ! isset( $map[ $flag ] ) ) {
 		return '';
@@ -351,13 +422,45 @@ function ipob_mail_sub_notice_html() {
 	return '<p class="ipob-sub-notice ' . esc_attr( $map[ $flag ][0] ) . '" role="status">' . esc_html( $map[ $flag ][1] ) . '</p>';
 }
 
-/** The sign-up form itself: POST, nonce, honeypot, unticked consent with the privacy link. */
-function ipob_mail_signup_form_html() {
-	$action  = esc_url( admin_url( 'admin-post.php' ) );
-	$privacy = esc_url( ipob_mail_privacy_url() );
-	$notice  = ipob_mail_sub_notice_html();
+/** Printed once per page: the theme styles .signup-form-inline as one flex row, which squashes this form. */
+function ipob_mail_sub_css() {
+	static $done = false;
+	if ( $done ) {
+		return '';
+	}
+	$done = true;
+	return '<style id="ipob-sub-css">'
+		. '#ipob-brief{scroll-margin-top:90px}'
+		. '.ipob-sub-form{display:block!important;max-width:520px;margin:0 auto;padding:0 4px;text-align:left;'
+		. 'color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}'
+		. '.ipob-sub-form .ipob-sub-label{display:block;font-size:14px;font-weight:600;margin:0 0 6px;color:#f8fafc}'
+		. '.ipob-sub-form input[type=email]{display:block;width:100%;min-height:48px;height:48px;box-sizing:border-box;'
+		. 'padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:#fff;color:#0f172a;font-size:16px;margin:0 0 14px}'
+		. '.ipob-sub-form button[type=submit],.ipob-sub-form .btn-signup{display:block;width:100%;min-height:48px;height:48px;'
+		. 'border:0;border-radius:8px;background:#5eead4;color:#0b1220;font-size:16px;font-weight:700;cursor:pointer;margin:0}'
+		. '.ipob-sub-form button[type=submit]:hover,.ipob-sub-form .btn-signup:hover{background:#99f6e4}'
+		. '.ipob-sub-form .ipob-sub-consent{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px}'
+		. '.ipob-sub-form .ipob-sub-consent input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;margin:3px 0 0}'
+		. '.ipob-sub-form .ipob-sub-consent label{font-size:13px;line-height:1.5;color:#e2e8f0;margin:0}'
+		. '.ipob-sub-form .ipob-sub-consent a{color:#99f6e4;text-decoration:underline}'
+		. '.ipob-sub-form .ipob-sub-fine{margin:12px 0 0;font-size:12px;line-height:1.5;color:#cbd5e1;text-align:center}'
+		. '.ipob-sub-notice{max-width:520px;margin:0 auto 14px;padding:10px 14px;border-radius:8px;font-size:14px;line-height:1.5;text-align:left}'
+		. '.ipob-sub-notice.is-ok{background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#ecfdf5}'
+		. '.ipob-sub-notice.is-err{background:rgba(239,68,68,.18);border:1px solid rgba(239,68,68,.45);color:#fee2e2}'
+		. '@media(max-width:640px){.ipob-sub-form{max-width:100%}.ipob-sub-form input[type=email],.ipob-sub-form .btn-signup{height:48px}}'
+		. '</style>';
+}
 
-	return $notice
+/**
+ * The sign-up form: POST, honeypot, cache-safe token, two unticked consent boxes.
+ * Box 1 is required; box 2 (partner sharing) never blocks the sign-up.
+ */
+function ipob_mail_signup_form_html() {
+	$action = esc_url( admin_url( 'admin-post.php' ) );
+
+	return '<div id="ipob-brief" class="ipob-brief-wrap">'
+		. ipob_mail_sub_css()
+		. ipob_mail_sub_notice_html()
 		. '<form class="signup-form-inline ipob-sub-form" action="' . $action . '" method="post">'
 		. '<input type="hidden" name="action" value="ipob_mail_subscribe">'
 		. '<input type="hidden" name="ipob_sub_token" value="' . esc_attr( ipob_mail_sub_form_token() ) . '">'
@@ -366,15 +469,18 @@ function ipob_mail_signup_form_html() {
 		. '<input type="text" id="ipob-sub-extra" name="ipob_sub_extra" value="" tabindex="-1" autocomplete="off">'
 		. '</div>'
 		. '<label class="ipob-sub-label" for="ipob-sub-email">Email address</label>'
-		. '<input type="email" id="ipob-sub-email" name="brief_email" class="signup-input" placeholder="Enter your email address" required autocomplete="email">'
+		. '<input type="email" id="ipob-sub-email" name="brief_email" class="signup-input" placeholder="you@example.com" required autocomplete="email">'
 		. '<div class="ipob-sub-consent">'
 		. '<input type="checkbox" id="ipob-sub-consent" name="ipob_sub_consent" value="1">'
-		. '<label for="ipob-sub-consent">' . esc_html( ipob_mail_sub_consent_text() )
-		. ' <a href="' . $privacy . '" rel="nofollow">Privacy Policy</a></label>'
+		. '<label for="ipob-sub-consent">' . ipob_mail_sub_consent_line( ipob_mail_sub_consent_text() ) . '</label>'
+		. '</div>'
+		. '<div class="ipob-sub-consent">'
+		. '<input type="checkbox" id="ipob-sub-partners" name="ipob_sub_consent_partners" value="1">'
+		. '<label for="ipob-sub-partners">' . ipob_mail_sub_consent_line( ipob_mail_sub_partners_text() ) . '</label>'
 		. '</div>'
 		. '<button type="submit" class="btn-signup">Subscribe Free</button>'
 		. '<p class="ipob-sub-fine">Weekday mornings at about 07:30 IST. Unsubscribe in one click from any email.</p>'
-		. '</form>';
+		. '</form></div>';
 }
 add_shortcode( 'ipob_mail_signup', 'ipob_mail_signup_form_html' );
 
@@ -387,7 +493,14 @@ add_shortcode( 'ipob_mail_signup', 'ipob_mail_signup_form_html' );
  * patch/theme-footer-4.0.6.patch.
  */
 function ipob_mail_sub_rewrite_form( $html ) {
-	if ( ! is_string( $html ) || false === strpos( $html, 'signup-form-inline' ) || false === strpos( $html, 'brief_email' ) ) {
+	if ( ! is_string( $html ) ) {
+		return $html;
+	}
+	// The banner still promises "at 8:00 AM IST"; the Brief goes out at 07:30. Only that fragment changes.
+	if ( false !== strpos( $html, 'at 8:00 AM IST' ) ) {
+		$html = str_replace( 'at 8:00 AM IST', 'on weekday mornings at about 07:30 IST', $html );
+	}
+	if ( false === strpos( $html, 'signup-form-inline' ) || false === strpos( $html, 'brief_email' ) ) {
 		return $html;
 	}
 	$out = preg_replace_callback(
@@ -429,29 +542,59 @@ function ipob_mail_sub_handle_signup() {
 		ipob_mail_sub_redirect( 'error' );
 	}
 
-	$email = ipob_mail_normalise( sanitize_email( wp_unslash( (string) $_POST['brief_email'] ) ) );
-	$id    = ipob_mail_sub_upsert_pending( $email, ipob_mail_sub_source() );
-	if ( ! $id ) {
+	$email    = ipob_mail_normalise( sanitize_email( wp_unslash( (string) $_POST['brief_email'] ) ) );
+	$partners = ! empty( $_POST['ipob_sub_consent_partners'] );
+
+	$result = ipob_mail_sub_process_signup( $email, $partners, $ip, ipob_mail_sub_source() );
+	if ( empty( $result['ok'] ) && 'store' === ( $result['reason'] ?? '' ) ) {
 		ipob_mail_sub_redirect( 'error' );
 	}
+	ipob_mail_sub_go_thanks();                           // same page for new, repeat and suppressed
+}
 
-	ipob_mail_sub_store_consent( $id, ipob_mail_sub_source() );
-	update_post_meta( $id, '_ipob_signup_ip_hash', substr( hash( 'sha256', 'ipob-sub-ip:' . $ip ), 0, 32 ) );
+/**
+ * The one-step subscribe, without the HTTP parts, so it can be tested.
+ *
+ * Stores the record CONFIRMED at once with the consent evidence, then sends at most one welcome
+ * email per address per 24 h. A suppressed address changes nothing and gets no email; the caller
+ * still shows the thank-you page, so the response never reveals whether an address was on the list.
+ *
+ * @return array{ok:bool,reason:string,already:bool,welcomed:bool,id:int}
+ */
+function ipob_mail_sub_process_signup( $email, $partners, $ip, $source, $now = null ) {
+	$email = ipob_mail_normalise( sanitize_email( (string) $email ) );
 
-	// Already confirmed: treat as success without a second email.
-	$post = get_post( $id );
-	if ( $post && 'confirmed' === ipob_mail_sub_status( $post ) ) {
-		ipob_mail_sub_redirect( 'confirmed' );
+	$existing = ipob_mail_sub_find( $email );
+	$already  = $existing && 'confirmed' === ipob_mail_sub_status( $existing );
+
+	if ( ipob_mail_is_suppressed( $email ) || ipob_mail_inactive_safe( $email ) ) {
+		return array( 'ok' => false, 'reason' => 'suppressed', 'already' => (bool) $already, 'welcomed' => false, 'id' => 0 );
 	}
 
-	$key = ipob_mail_sub_new_key( $id );
-	ipob_mail_sub_send_confirmation( $email, $key );
-	ipob_mail_sub_redirect( 'pending' );
+	$id = ipob_mail_sub_upsert_pending( $email, $source );
+	if ( ! $id ) {
+		return array( 'ok' => false, 'reason' => 'store', 'already' => (bool) $already, 'welcomed' => false, 'id' => 0 );
+	}
+
+	ipob_mail_sub_store_consent( $id, $source, $now, $partners );
+	update_post_meta( $id, '_ipob_signup_ip_hash', substr( hash( 'sha256', 'ipob-sub-ip:' . (string) $ip ), 0, 32 ) );
+
+	$post = get_post( $id );
+	if ( $post && 'confirmed' !== ipob_mail_sub_status( $post ) ) {
+		ipob_mail_sub_confirm( $post, $now );            // one step: confirmed right here
+	}
+
+	$welcomed = false;
+	if ( ! $already ) {
+		$welcomed = ipob_mail_sub_send_welcome( $email );
+	}
+
+	return array( 'ok' => true, 'reason' => '', 'already' => (bool) $already, 'welcomed' => (bool) $welcomed, 'id' => (int) $id );
 }
 add_action( 'admin_post_nopriv_ipob_mail_subscribe', 'ipob_mail_sub_handle_signup' );
 add_action( 'admin_post_ipob_mail_subscribe', 'ipob_mail_sub_handle_signup' );
 
-// ---- /email/subscribe/confirm/ (GET shows a button, POST confirms) -------------------------------------------
+// ---- /email/subscribe/confirm/ (OLD 2.0.0 links only: confirm at once, then the thank-you page) -----------
 
 add_action(
 	'parse_request',
@@ -472,19 +615,9 @@ add_action(
 			ipob_mail_page( 400, 'Link not recognised', '<p>This confirmation link is incomplete or has expired. Enter your address again on the site and we will send a fresh one.</p>' );
 		}
 
-		if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) ) {
-			ipob_mail_sub_confirm( $rec );
-			ipob_mail_page( 200, 'You are subscribed', '<p>The Morning Brief will reach you on weekday mornings at about 07:30 IST. Unsubscribe in one click from any email.</p>' );
-		}
-
-		$self = home_url( '/email/subscribe/confirm/' ) . '?' . http_build_query( array( 'k' => $key, 't' => $sig ) );
-		ipob_mail_page(
-			200,
-			'Confirm your subscription',
-			'<p>One click and you are on the list.</p><form method="post" action="' . esc_url( $self ) . '">'
-			. '<button type="submit">Confirm subscription</button></form>'
-			. '<p>Trouble? Write to <a href="mailto:' . IPOB_MAIL_GRIEVANCE . '">' . IPOB_MAIL_GRIEVANCE . '</a>.</p>'
-		);
+		// Old links (sent by 2.0.0) still work, and there is no button step any more.
+		ipob_mail_sub_confirm_result( $key, $sig );
+		ipob_mail_sub_go_thanks();
 	},
 	0
 );
@@ -501,6 +634,7 @@ function ipob_mail_subscribers_payload( $count_only = false ) {
 	$confirmed = 0;
 	$pending   = 0;
 	$unsub     = 0;
+	$partners  = 0;
 	$rows      = array();
 
 	$posts = get_posts(
@@ -530,6 +664,9 @@ function ipob_mail_subscribers_payload( $count_only = false ) {
 			continue;                                   // suppression always wins
 		}
 		$confirmed++;
+		if ( 'yes' === (string) get_post_meta( $post->ID, '_ipob_consent_partners', true ) ) {
+			$partners++;
+		}
 		if ( ! $count_only ) {
 			$rows[] = array(
 				'email' => $email,
@@ -540,15 +677,16 @@ function ipob_mail_subscribers_payload( $count_only = false ) {
 
 	if ( $count_only ) {
 		return array(
-			'confirmed'    => $confirmed,
-			'pending'      => $pending,
-			'unsubscribed' => $unsub,
-			'active'       => $confirmed,
-			'total'        => $confirmed + $pending + $unsub,
+			'confirmed'       => $confirmed,
+			'pending'         => $pending,
+			'unsubscribed'    => $unsub,
+			'active'          => $confirmed,
+			'partners_opt_in' => $partners,
+			'total'           => $confirmed + $pending + $unsub,
 		);
 	}
 
-	return array( 'subscribers' => $rows, 'count' => $confirmed );
+	return array( 'subscribers' => $rows, 'count' => $confirmed, 'partners_opt_in' => $partners );
 }
 
 /** Application-password only: the same rule the link secret uses. */
