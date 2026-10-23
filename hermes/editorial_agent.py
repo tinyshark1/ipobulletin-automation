@@ -8,11 +8,15 @@ to collaboration/antigravity_inbox.md, and audits pipeline publications.
 import json
 import os
 import re
+import sys
 import urllib.request
 import urllib.parse
 from datetime import datetime
 from pathlib import Path
 from typing import Optional, Dict, Any, List
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from dotenv import load_dotenv
 from config import MODELS, MODEL_FALLBACK_CHAIN
 
