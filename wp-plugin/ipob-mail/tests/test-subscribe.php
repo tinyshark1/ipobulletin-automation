@@ -239,12 +239,56 @@ ok( 'no headers at all still yields an address',
 	'0.0.0.0' === ipob_mail_sub_client_ip( array() ) );
 
 ipob_t_reset();
+// 2.0.5: the counter is fed by successful sign-ups only. Validation itself never increments.
 $codes = array();
-for ( $i = 0; $i < 4; $i++ ) {
+for ( $i = 0; $i < 12; $i++ ) {
 	$codes[] = ipob_mail_sub_validate( sub_post( array( 'ipob_sub_token' => ipob_mail_sub_form_token( 1000 ) ) ), '9.9.9.9', 1000 );
 }
-ok( 'first three attempts in an hour are allowed', array( '', '', '' ) === array_slice( $codes, 0, 3 ), implode( ',', $codes ) );
-ok( 'the fourth attempt in the same hour is rate limited', 'rate' === $codes[3], implode( ',', $codes ) );
+ok( 'validation alone never rate-limits anyone', array( '' ) === array_unique( $codes ), implode( ',', $codes ) );
+
+// Four valid sign-ups from one IP in one hour all succeed (the 2.0.3 bug locked the 4th out).
+ipob_t_reset();
+$results = array();
+for ( $i = 1; $i <= 4; $i++ ) {
+	$results[] = ipob_mail_sub_process_signup( "reader{$i}@example.com", 'no', '203.0.113.7', 'footer-form:home', 1000 );
+}
+ok( 'four valid sign-ups from one IP all succeed', ! in_array( false, array_column( $results, 'ok' ), true ), json_encode( array_column( $results, 'ok' ) ) );
+ok( 'each of the four stored a record', 4 === count( array_filter( array_column( $results, 'id' ) ) ) );
+
+// Fill the allowance to 10, then the 11th is refused and refused again without extending anything.
+ipob_t_reset();
+for ( $i = 1; $i <= 10; $i++ ) {
+	ipob_mail_sub_process_signup( "bulk{$i}@example.com", 'no', '198.51.100.9', 'footer-form:home', 2000 );
+}
+ok( 'ten sign-ups fill the hourly allowance', 10 === (int) ipob_mail_sub_rate_state( '198.51.100.9', 2000 )['n'] );
+ok( 'the allowance is closed after ten', true === ipob_mail_sub_rate_exceeded( '198.51.100.9', 2000 ) );
+$code11 = ipob_mail_sub_validate( sub_post( array( 'ipob_sub_token' => ipob_mail_sub_form_token( 2000 ), 'brief_email' => 'eleventh@example.com' ) ), '198.51.100.9', 2000 );
+ok( 'the eleventh is refused at validation', 'rate' === $code11, $code11 );
+ok( 'a refusal does not add to the counter', 10 === (int) ipob_mail_sub_rate_state( '198.51.100.9', 2000 )['n'] );
+
+// A bot that cannot mint a valid token never spends the reader's quota.
+ipob_t_reset();
+for ( $i = 0; $i < 25; $i++ ) {
+	ipob_mail_sub_validate( sub_post( array( 'ipob_sub_token' => 'bad.token' ) ), '192.0.2.44', 3000 );
+}
+ok( 'bad-token bots leave the counter at zero', 0 === (int) ipob_mail_sub_rate_state( '192.0.2.44', 3000 )['n'] );
+ok( 'a real reader behind the same IP still gets in', '' === ipob_mail_sub_validate( sub_post( array( 'ipob_sub_token' => ipob_mail_sub_form_token( 3000 ) ) ), '192.0.2.44', 3000 ) );
+
+// Honeypot hits and bad addresses are free too.
+ipob_t_reset();
+for ( $i = 0; $i < 6; $i++ ) {
+	ipob_mail_sub_validate( sub_post( array( 'ipob_sub_extra' => 'bot' ) ), '192.0.2.55', 4000 );
+	ipob_mail_sub_validate( sub_post( array( 'brief_email' => 'nope' ) ), '192.0.2.55', 4000 );
+}
+ok( 'honeypot and bad-address refusals cost nothing', 0 === (int) ipob_mail_sub_rate_state( '192.0.2.55', 4000 )['n'] );
+
+// The per-hour window resets.
+ipob_t_reset();
+for ( $i = 1; $i <= 10; $i++ ) {
+	ipob_mail_sub_process_signup( "win{$i}@example.com", 'no', '203.0.113.99', 'footer-form:home', 5000 );
+}
+ok( 'the allowance is used up inside the hour', true === ipob_mail_sub_rate_exceeded( '203.0.113.99', 5000 ) );
+ok( 'the allowance is back after an hour', false === ipob_mail_sub_rate_exceeded( '203.0.113.99', 5000 + HOUR_IN_SECONDS + 1 ) );
 
 // 2. record + consent proof -----------------------------------------------------------------------------------
 ipob_t_reset();
@@ -307,7 +351,10 @@ ok( 'count-only payload contains no addresses', false === strpos( json_encode( $
 ok( 'counts add up', 1 === $counts['confirmed'] && 1 === $counts['pending'] && 1 === $counts['unsubscribed'] && 3 === $counts['total'], json_encode( $counts ) );
 
 // 6. redirects never carry an address -------------------------------------------------------------------------
-ok( 'pending redirect is ?brief=pending only', 'https://ipobulletin.com/?brief=pending' === ipob_mail_sub_redirect_target( 'pending' ) );
+ok( 'the rate code is allowed', 'https://ipobulletin.com/?brief=rate' === ipob_mail_sub_redirect_target( 'rate' ) );
+ok( 'the email code is allowed', 'https://ipobulletin.com/?brief=email' === ipob_mail_sub_redirect_target( 'email' ) );
+ok( 'the confirmed code is allowed', 'https://ipobulletin.com/?brief=confirmed' === ipob_mail_sub_redirect_target( 'confirmed' ) );
+ok( 'the retired pending code now falls back', 'https://ipobulletin.com/?brief=error' === ipob_mail_sub_redirect_target( 'pending' ) );
 ok( 'an unknown code falls back to error', 'https://ipobulletin.com/?brief=error' === ipob_mail_sub_redirect_target( 'reader@example.com' ) );
 
 // 7. the form -------------------------------------------------------------------------------------------------
@@ -552,6 +599,44 @@ ok( 'the Data Use handler uses the helper', false !== strpos( $du_src, "ipob_mai
 ok( 'ipob_mail_page clears is_404 for its own pages', false !== strpos( $main_src, '$wp_query->is_404  = false;' ) );
 ok( 'ipob_mail_page sends Referrer-Policy: no-referrer', false !== strpos( $main_src, "Referrer-Policy: no-referrer" ) );
 ok( 'the standalone page title uses the " - " separator', false !== strpos( $main_src, "' - IPO Bulletin</title>" ) );
+
+// 16. SPECIFIC MESSAGES BY CODE (2.0.5) ---------------------------------------------------------------------
+ipob_t_reset();
+$_GET['brief'] = 'rate';
+$html = ipob_mail_sub_notice_html();
+ok( 'rate notice names the network and the wait', false !== strpos( $html, 'Too many tries from your network' ) && false !== strpos( $html, 'try again in an hour' ), $html );
+ok( 'rate notice links the contact page', false !== strpos( $html, 'https://ipobulletin.com/contact-us' ) );
+ok( 'rate notice carries no address', false === strpos( $html, '@' ) );
+ok( 'rate notice is an error style', false !== strpos( $html, 'ipob-sub-notice is-err' ) );
+
+$_GET['brief'] = 'email';
+$html = ipob_mail_sub_notice_html();
+ok( 'email notice asks for a valid address', false !== strpos( $html, 'Please enter a valid email address.' ), $html );
+ok( 'email notice does not blame the network', false === strpos( $html, 'network' ) );
+
+$_GET['brief'] = 'error';
+$html = ipob_mail_sub_notice_html();
+ok( 'error notice takes the blame', false !== strpos( $html, 'Something went wrong on our side. Please try again in a minute.' ), $html );
+ok( 'error notice does not talk about email addresses', false === strpos( $html, 'valid email' ) );
+
+$_GET['brief'] = 'confirmed';
+ok( 'confirmed notice still greets the reader', false !== strpos( ipob_mail_sub_notice_html(), 'Subscribed.' ) );
+$_GET['brief'] = 'nonsense';
+ok( 'an unknown flag shows no notice', '' === ipob_mail_sub_notice_html() );
+unset( $_GET['brief'] );
+
+// 17. THE DATA USE PAGE SENDS ITS OWN HEADERS (2.0.5) --------------------------------------------------------
+$du_src2 = file_get_contents( __DIR__ . '/../includes/data-use.php' );
+ok( 'data-use loops over the helper headers', (bool) preg_match( '/foreach \( ipob_mail_virtual_page_setup\(.*?\) as \$header_line \)/s', $du_src2, $mm ), 'no foreach' );
+ok( 'data-use sends each header line', false !== strpos( $du_src2, 'header( $header_line )' ) );
+$h_du = ipob_mail_virtual_page_headers( 'index, follow', false );
+ok( 'the index,follow line exists to send', in_array( 'X-Robots-Tag: index, follow', $h_du, true ) );
+
+// 18. THE CARD LOOK (2.0.5) ----------------------------------------------------------------------------------
+$sub_src = file_get_contents( __DIR__ . '/../includes/subscribe.php' );
+ok( 'the form card is pinned to the 2.0.2 dark navy gradient', false !== strpos( $sub_src, 'linear-gradient(135deg,#1e3a8a,#0f2042)' ), 'no gradient' );
+ok( 'the card keeps the rounded corners and padding', false !== strpos( $sub_src, 'border-radius:16px' ) && false !== strpos( $sub_src, 'padding:26px 18px' ) );
+ok( 'the card is scoped to the form wrapper only', false !== strpos( $sub_src, '.ipob-brief-wrap{background:linear-gradient' ) );
 
 echo "\n" . ( 0 === $fail ? 'ALL TESTS PASSED' : $fail . ' TEST(S) FAILED' ) . "\n";
 
