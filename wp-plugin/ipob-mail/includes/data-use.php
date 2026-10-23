@@ -101,7 +101,10 @@ add_action(
 		}
 
 		// Indexable and cacheable, but still a virtual page WordPress does not know about.
-		ipob_mail_virtual_page_setup( 'Data Use Notice - IPO Bulletin', 'index, follow', false );
+		// 2.0.5: actually send the headers the helper returns (the index,follow line was never sent).
+		foreach ( ipob_mail_virtual_page_setup( 'Data Use Notice - IPO Bulletin', 'index, follow', false ) as $header_line ) {
+			header( $header_line );
+		}
 		header( 'Cache-Control: public, max-age=300' );
 		do_action( 'litespeed_control_set_ttl', 300 );
 

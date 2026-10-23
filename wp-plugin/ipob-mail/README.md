@@ -1,4 +1,4 @@
-# IPO Bulletin Mail (`ipob-mail`) — v2.0.4
+# IPO Bulletin Mail (`ipob-mail`) — v2.0.5
 
 Small companion plugin for subscriber email sent by the publishing pipeline (`mailer/`).
 
@@ -29,7 +29,7 @@ Small companion plugin for subscriber email sent by the publishing pipeline (`ma
   whether it is autoloaded (it should not be), blocked alert count, unsubscribe count.
 * Personal pages are `no-cache`, `noindex` and excluded from LiteSpeed cache; the address is shown masked.
 
-## Newsletter sign-up (2.0.4)
+## Newsletter sign-up (2.0.5)
 
 The plugin owns sign-up end to end; the theme no longer handles the address.
 
@@ -47,7 +47,11 @@ The plugin owns sign-up end to end; the theme no longer handles the address.
   A **Stop partner sharing** link (same signed key, POST-confirmed) sits in the welcome email footer and on the
   Data Use Notice page; it sets `no` and clears the stored partner wording, leaving `_ipob_consent_partners_withdrawn_at`.
   Nothing is shared or sold unless that button was pressed.
-* **Why the safeguards stay:** honeypot + 3/hour per client IP stop scripted bulk sign-ups; the cache-safe form token
+* **Rate limit (2.0.5):** 10 **successful** sign-ups per client IP per hour. Only a sign-up that creates or updates a
+  record uses the allowance — a refusal (honeypot, bad token, bad address, or already over the limit) never counts, so a
+  bot cannot spend a reader's quota and a reader cannot lock themselves out by retrying. 2.0.3 counted every attempt and
+  capped at 3, which is why a few test submissions showed "That did not go through" to a real reader.
+* **Why the safeguards stay:** honeypot + the per-IP limit stop scripted bulk sign-ups; the cache-safe form token
   proves the POST came from a rendered form; the suppression list always wins, so an unsubscribed or bounced address is
   never re-added; the welcome carries RFC 8058 one-click unsubscribe headers; a welcome goes out at most once per
   address per 24 h, so the form cannot be used to bomb a stranger's inbox. A repeat sign-up by a confirmed address shows
@@ -62,13 +66,25 @@ The plugin owns sign-up end to end; the theme no longer handles the address.
   inbox tip, the optional partner card, the three newest posts and two quick links. `noindex`, never cached, no address,
   dark-mode safe, mobile first. Suppressed or unsubscribed addresses get a neutral page ("Thanks. If this address can
   receive our emails, you will hear from us shortly.").
+* **Messages by code (2.0.5).** `?brief=rate` -> "Too many tries from your network. Please try again in an hour, or
+  write to us on the Contact page." (Contact page linked); `?brief=email` -> "Please enter a valid email address.";
+  `?brief=error` -> "Something went wrong on our side. Please try again in a minute."; `?brief=confirmed` unchanged.
+  Every refusal also writes one line to the PHP error log, the machine code only (`ipob-mail sign-up refused: token`),
+  never an address and never a key, so the cause is visible in the WordPress debug log.
+* **The signing secret is in `includes/secret.php` (2.0.5)** and is created once, in the non-autoloaded option
+  `ipob_mail_secret`, then reused for ever: a plugin replace never regenerates it, so cached form tokens and emailed
+  unsubscribe links keep working. `tests/test-secret.php` proves it across two separate PHP processes.
 * **Virtual pages are claimed from the 404 (2.0.4).** `/email/thanks/`, `/email/data-use/` and the key pages WordPress
   does not know about used to leave `is_404 = true`, so the tab read "Page not found | IPO Bulletin" and the theme added
   404 body classes. `ipob_mail_virtual_page_setup()` now clears the 404 flags, sends `200`, and registers
   `pre_get_document_title` plus `document_title_parts` (and Yoast/Rank Math/AIOSEO title filters when those plugins are
   present) with the page's own title: "Welcome to IPO Bulletin", "Data Use Notice - IPO Bulletin",
   "Partner offers - IPO Bulletin". Pages whose URL carries the signed `k`/`t` key also send
-  `Referrer-Policy: no-referrer`, so the key never leaks in a Referer header.
+  `Referrer-Policy: no-referrer`, so the key never leaks in a Referer header. `/email/data-use/` sends the headers the
+  helper returns (2.0.5 fixed a missed loop, so its `index, follow` line is really sent).
+* **Card look (2.0.5).** The form sits on `.ipob-brief-wrap` with the 2.0.2 dark navy gradient
+  (`linear-gradient(135deg,#1e3a8a,#0f2042)`, 16 px radius) so it no longer changes colour when the theme switches to
+  its dark-mode `--brand-primary` (bright cyan).
 * **`/email/data-use/`** — Data Use Notice, version `2026-10-24c`, indexable, 300 s cache. States plainly that nothing is
   shared or sold before the opt-in click and links `Stop partner sharing`.
   **Needs legal review before the share/sale wording is relied on.**
@@ -84,8 +100,9 @@ The plugin owns sign-up end to end; the theme no longer handles the address.
   theme release. Until then the plugin rewrites that one form block in the rendered page; delete
   `ipob_mail_sub_rewrite_form()` after the theme ships it.
 
-Tests: `php wp-plugin/ipob-mail/tests/test-subscribe.php` (163 assertions) and
-`php wp-plugin/ipob-mail/tests/test-welcome.php` (23) — no WordPress, no database, no email is sent.
+Tests: `php wp-plugin/ipob-mail/tests/test-subscribe.php` (192 assertions),
+`php wp-plugin/ipob-mail/tests/test-welcome.php` (23) and `php wp-plugin/ipob-mail/tests/test-secret.php` (9) — no
+WordPress, no database, no email is sent.
 
 ## Install
 Upgrading: upload the new zip and choose "Replace current with uploaded"; settings, preferences, the unsubscribe list,
@@ -93,9 +110,9 @@ the subscriber records and their consent proofs are kept.
 
 **Upload order (WordPress):**
 
-1. `wp-plugin/dist/ipob-mail-2.0.4.zip` -> Plugins -> Add New -> Upload Plugin -> **Replace current with uploaded**.
+1. `wp-plugin/dist/ipob-mail-2.0.5.zip` -> Plugins -> Add New -> Upload Plugin -> **Replace current with uploaded**.
    That single upload is the whole change: no checkboxes, one-step subscribe, partner opt-in, the new thank-you page,
-   the Data Use Notice and the endpoint the Morning Brief reads. (2.0.0-2.0.3 are earlier builds; their zips
+   the Data Use Notice and the endpoint the Morning Brief reads. (2.0.0-2.0.4 are earlier builds; their zips
    are never overwritten.)
 2. If (and only if) the theme is being released: `wp-theme` 4.0.6 with `patch/theme-footer-4.0.6.patch` applied —
    Appearance -> Themes -> Add New -> Upload Theme -> Activate. Without it the plugin's form replacement keeps working.

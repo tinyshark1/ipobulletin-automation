@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 
 const IPOB_MAIL_SUB_TYPE          = 'ipob_subscriber';
 const IPOB_MAIL_SUB_TTL           = 259200;                 // 3 days to confirm
-const IPOB_MAIL_SUB_RATE_PER_HOUR = 3;                      // sign-up attempts per IP per hour
+const IPOB_MAIL_SUB_RATE_PER_HOUR = 10;                     // successful sign-ups per IP per hour (2.0.5)
 const IPOB_MAIL_SUB_CONSENT_VER   = '2026-10-24c';
 const IPOB_MAIL_SUB_TOKEN_DAYS    = 7;                      // render token lifetime (cache-safe, see below)
 
@@ -335,18 +335,37 @@ function ipob_mail_partners_apply( $key, $sig, $action, $now = null ) {
 	return array( 'ok' => true, 'state' => ( 'yes' === $action ) ? 'yes' : 'no', 'reason' => '' );
 }
 
-/** Per-IP attempt counter. Returns true when this request is over the limit. */
-function ipob_mail_sub_rate_hit( $ip, $now = null ) {
-	$hash = substr( hash( 'sha256', 'ipob-sub-rate:' . (string) $ip ), 0, 20 );
-	$key  = 'ipob_sub_rl_' . $hash;
-	$row  = get_transient( $key );
-	$now  = $now ?: time();
+/**
+ * Per-IP counter, 2.0.5: it counts only sign-ups that actually created or updated a record.
+ *
+ * 2.0.3 counted every attempt, including successful ones and refusals, so a handful of test
+ * submissions locked an IP for an hour and showed the generic error to a real reader.
+ */
+function ipob_mail_sub_rate_key( $ip ) {
+	return 'ipob_sub_rl_' . substr( hash( 'sha256', 'ipob-sub-rate:' . (string) $ip ), 0, 20 );
+}
+
+function ipob_mail_sub_rate_state( $ip, $now = null ) {
+	$row = get_transient( ipob_mail_sub_rate_key( $ip ) );
+	$now = $now ?: time();
 	if ( ! is_array( $row ) || empty( $row['start'] ) || ( $now - (int) $row['start'] ) > HOUR_IN_SECONDS ) {
 		$row = array( 'start' => $now, 'n' => 0 );
 	}
-	$row['n']++;
-	set_transient( $key, $row, HOUR_IN_SECONDS );
-	return $row['n'] > IPOB_MAIL_SUB_RATE_PER_HOUR;
+	return $row;
+}
+
+/** True when this IP has already used up its hourly allowance. Read-only: peeking never extends a lockout. */
+function ipob_mail_sub_rate_exceeded( $ip, $now = null ) {
+	$row = ipob_mail_sub_rate_state( $ip, $now );
+	return (int) $row['n'] >= IPOB_MAIL_SUB_RATE_PER_HOUR;
+}
+
+/** Count one successful sign-up for this IP. */
+function ipob_mail_sub_rate_note( $ip, $now = null ) {
+	$row      = ipob_mail_sub_rate_state( $ip, $now );
+	$row['n'] = (int) $row['n'] + 1;
+	set_transient( ipob_mail_sub_rate_key( $ip ), $row, HOUR_IN_SECONDS );
+	return $row['n'];
 }
 
 /**
@@ -505,7 +524,7 @@ function ipob_mail_sub_validate( $post, $ip = '', $now = null ) {
 	}
 	// No consent checkbox any more: pressing Subscribe is the affirmative action, and the sentence
 	// under the button is stored with the record as proof of what was agreed to.
-	if ( ipob_mail_sub_rate_hit( $ip, $now ) ) {
+	if ( ipob_mail_sub_rate_exceeded( $ip, $now ) ) {
 		return 'rate';
 	}
 	return '';
@@ -513,7 +532,7 @@ function ipob_mail_sub_validate( $post, $ip = '', $now = null ) {
 
 /** The status code we are allowed to put in a redirect (never the address). */
 function ipob_mail_sub_redirect_target( $code ) {
-	$allowed = array( 'pending', 'confirmed', 'error' );
+	$allowed = array( 'confirmed', 'error', 'rate', 'email' );   // 2.0.5: specific, kind messages
 	if ( ! in_array( $code, $allowed, true ) ) {
 		$code = 'error';
 	}
@@ -523,6 +542,15 @@ function ipob_mail_sub_redirect_target( $code ) {
 function ipob_mail_sub_redirect( $code ) {
 	wp_safe_redirect( ipob_mail_sub_redirect_target( $code ) );
 	exit;
+}
+
+/** Log a refusal code (no address, no key) and send the reader to the matching notice. */
+function ipob_mail_sub_refuse( $public_code, $log_code = '' ) {
+	$log_code = '' === $log_code ? $public_code : $log_code;
+	if ( function_exists( 'error_log' ) ) {
+		error_log( 'ipob-mail sign-up refused: ' . sanitize_key( $log_code ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+	}
+	ipob_mail_sub_redirect( $public_code );
 }
 
 /** Success always lands on the thank-you page; the URL carries no address. */
@@ -576,15 +604,26 @@ function ipob_mail_sub_notice_html() {
 	if ( '' === $flag ) {
 		return '';
 	}
+
+	// 2.0.5: one plain sentence per code, so a reader knows what to do next.
 	$map = array(
 		'confirmed' => array( 'is-ok', 'Subscribed. The Morning Brief arrives every morning at about 07:30 IST.' ),
-		'error'     => array( 'is-err', 'That did not go through. Please enter a valid email address and try again.' ),
+		'rate'      => array( 'is-err', 'Too many tries from your network. Please try again in an hour, or write to us on the' ),
+		'email'     => array( 'is-err', 'Please enter a valid email address.' ),
+		'error'     => array( 'is-err', 'Something went wrong on our side. Please try again in a minute.' ),
 	);
 	if ( ! isset( $map[ $flag ] ) ) {
 		return '';
 	}
-	return '<p class="ipob-sub-notice ' . esc_attr( $map[ $flag ][0] ) . '" role="status">' . esc_html( $map[ $flag ][1] ) . '</p>';
+
+	$body = esc_html( $map[ $flag ][1] );
+	if ( 'rate' === $flag ) {
+		$body .= ' <a href="' . esc_url( home_url( '/contact-us' ) ) . '">Contact page</a>.';
+	}
+
+	return '<p class="ipob-sub-notice ' . esc_attr( $map[ $flag ][0] ) . '" role="status">' . $body . '</p>';
 }
+
 
 /** Printed once per page: the theme styles .signup-form-inline as one flex row, which squashes this form. */
 function ipob_mail_sub_css() {
@@ -595,6 +634,10 @@ function ipob_mail_sub_css() {
 	$done = true;
 	return '<style id="ipob-sub-css">'
 		. '#ipob-brief{scroll-margin-top:90px}'
+		// 2.0.5: pin the card to the 2.0.2 dark navy gradient. In dark mode the theme swaps
+		// --brand-primary to a bright cyan, which is what made the 2.0.3 card look different.
+		. '.ipob-brief-wrap{background:linear-gradient(135deg,#1e3a8a,#0f2042);border-radius:16px;'
+		. 'padding:26px 18px;text-align:left}'
 		. '.ipob-sub-form{display:block!important;max-width:520px;margin:0 auto;padding:0 4px;text-align:left;'
 		. 'color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}'
 		. '.ipob-sub-form .ipob-sub-label{display:block;font-size:14px;font-weight:600;margin:0 0 6px;color:#f8fafc}'
@@ -697,7 +740,9 @@ function ipob_mail_sub_handle_signup() {
 	$code = ipob_mail_sub_validate( $_POST, $ip );
 
 	if ( '' !== $code ) {
-		ipob_mail_sub_redirect( 'error' );
+		// 2.0.5: log the machine code (never the address or the key) so Raj can see the cause.
+		$public = in_array( $code, array( 'rate', 'email' ), true ) ? $code : 'error';
+		ipob_mail_sub_refuse( $public, $code );
 	}
 
 	$email    = ipob_mail_normalise( sanitize_email( wp_unslash( (string) $_POST['brief_email'] ) ) );
@@ -705,7 +750,7 @@ function ipob_mail_sub_handle_signup() {
 
 	$result = ipob_mail_sub_process_signup( $email, $partners, $ip, ipob_mail_sub_source() );
 	if ( empty( $result['ok'] ) && 'store' === ( $result['reason'] ?? '' ) ) {
-		ipob_mail_sub_redirect( 'error' );
+		ipob_mail_sub_refuse( 'error', 'store' );
 	}
 
 	// Suppressed or unsubscribed: neutral page, so we never claim "You're in" to someone we will not mail.
@@ -754,6 +799,9 @@ function ipob_mail_sub_process_signup( $email, $partners, $ip, $source, $now = n
 	if ( ! $already ) {
 		$welcomed = ipob_mail_sub_send_welcome( $email );
 	}
+
+	// 2.0.5: only a sign-up that really stored something uses the IP's hourly allowance.
+	ipob_mail_sub_rate_note( $ip, $now );
 
 	return array( 'ok' => true, 'reason' => '', 'already' => (bool) $already, 'welcomed' => (bool) $welcomed, 'id' => (int) $id );
 }

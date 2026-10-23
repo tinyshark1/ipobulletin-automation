@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IPO Bulletin Mail
  * Description: Unsubscribe (incl. RFC 8058 one-click), email preferences (Morning Brief, IPO alerts, weekly roundup), "Follow this IPO" (double opt-in), welcome-series state and instant Day-0 welcome, signed click / open signals and win-back pause, forward-to-a-friend referral counts, weekly email metrics, bounce suppression and alert send log for IPO Bulletin subscriber emails, and a stop on the theme's per-post "[IPO Bulletin Alert]" emails.
- * Version: 2.0.4
+ * Version: 2.0.5
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IPOB_MAIL_VERSION       = '2.0.4';
+const IPOB_MAIL_VERSION       = '2.0.5';
 const IPOB_MAIL_ALERT_PREFIX  = '[IPO Bulletin Alert]';
 const IPOB_MAIL_OPT_SUPPRESS  = 'ipob_mail_suppressed';
 const IPOB_MAIL_OPT_BLOCKED   = 'ipob_mail_blocked_alerts';
@@ -44,36 +44,7 @@ function ipob_mail_kinds() {
 	);
 }
 
-const IPOB_MAIL_OPT_SECRET    = 'ipob_mail_secret';
-
-/** Link-signing secret: the IPOB_MAIL_SECRET constant if set, else the generated option (created on first use). */
-function ipob_mail_secret() {
-	if ( defined( 'IPOB_MAIL_SECRET' ) && '' !== (string) IPOB_MAIL_SECRET ) {
-		return (string) IPOB_MAIL_SECRET;
-	}
-	$secret = (string) get_option( IPOB_MAIL_OPT_SECRET, '' );
-	if ( strlen( $secret ) < 32 ) {
-		$secret = ipob_mail_generate_secret();
-	}
-	return $secret;
-}
-
-/** Creates the secret once (non-autoloaded, so it is never loaded on ordinary page views). */
-function ipob_mail_generate_secret() {
-	$secret = bin2hex( random_bytes( 32 ) );
-	if ( ! add_option( IPOB_MAIL_OPT_SECRET, $secret, '', false ) ) {     // exists (e.g. a race): keep the stored one
-		$stored = (string) get_option( IPOB_MAIL_OPT_SECRET, '' );
-		if ( strlen( $stored ) >= 32 ) {
-			return $stored;
-		}
-		update_option( IPOB_MAIL_OPT_SECRET, $secret, false );
-	}
-	return $secret;
-}
-
-function ipob_mail_secret_source() {
-	return defined( 'IPOB_MAIL_SECRET' ) && '' !== (string) IPOB_MAIL_SECRET ? 'constant' : 'option';
-}
+require_once __DIR__ . '/includes/secret.php';
 
 register_activation_hook( __FILE__, 'ipob_mail_secret' );
 
