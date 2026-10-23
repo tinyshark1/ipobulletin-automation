@@ -110,10 +110,10 @@ def validate_seo_slug(slug: str) -> Tuple[bool, List[str]]:
     return (len(issues) == 0, issues)
 
 
-def validate_title_seo(title: str) -> Tuple[bool, List[str]]:
+def validate_title_seo(title: str, site_suffix: str = " - IPO Bulletin") -> Tuple[bool, List[str]]:
     """
     Validates title length and investor readability:
-    - Display target: 50–60 characters (warn if > 70 or < 40).
+    - Target: about 60 characters including the site suffix (e.g. 55–65 total chars).
     - Checks for corporate filler / jargon phrases.
     """
     issues = []
@@ -121,11 +121,14 @@ def validate_title_seo(title: str) -> Tuple[bool, List[str]]:
     if not t:
         return False, ["empty title"]
 
-    length = len(t)
-    if length < 35:
-        issues.append(f"title too short ({length} chars; target 50–60 chars)")
-    elif length > 75:
-        issues.append(f"title too long ({length} chars; Google truncates >65-70 chars)")
+    # Calculate total length with brand suffix if not already present
+    has_suffix = t.lower().endswith(site_suffix.lower().strip())
+    total_len = len(t) if has_suffix else len(t) + len(site_suffix)
+
+    if total_len < 40:
+        issues.append(f"title too short ({total_len} chars with suffix; target ~60 chars)")
+    elif total_len > 68:
+        issues.append(f"title too long ({total_len} chars with suffix; Google SERP truncates >65-68 chars)")
 
     # Check for jargon
     t_lower = t.lower()
@@ -136,14 +139,18 @@ def validate_title_seo(title: str) -> Tuple[bool, List[str]]:
     return (len(issues) == 0, issues)
 
 
-def repair_title_seo(title: str, max_chars: int = 65) -> str:
+def repair_title_seo(title: str, max_total_chars: int = 65, site_suffix: str = " - IPO Bulletin") -> str:
     """
-    Replaces corporate jargon with plain-English phrases and trims trailing filler
-    while keeping primary entity and numbers intact.
+    Replaces corporate jargon and trims trailing filler so that title + site suffix
+    remains right around ~60 characters (strictly <= max_total_chars).
     """
     t = (title or "").strip()
     if not t:
         return t
+
+    # Strip existing suffix temporarily for clean manipulation
+    if t.lower().endswith(site_suffix.lower().strip()):
+        t = t[:-len(site_suffix.strip())].rstrip(" -–—|")
 
     # Replace jargon phrases
     for rx, replacement in CORPORATE_JARGON_REPLACEMENTS:
@@ -152,43 +159,55 @@ def repair_title_seo(title: str, max_chars: int = 65) -> str:
     # Clean up duplicate whitespace
     t = re.sub(r"\s+", " ", t).strip()
 
-    # If title is excessively long (> 75 chars), trim non-essential suffix
-    if len(t) > max_chars:
-        # Check if there is an em-dash or colon separator
+    # Available room for title text before suffix
+    max_title_len = max(30, max_total_chars - len(site_suffix))
+
+    if len(t) > max_title_len:
         parts = re.split(r"\s*(?::|—|–)\s*", t, maxsplit=1)
         if len(parts) == 2:
             entity_part, hook_part = parts[0], parts[1]
-            if len(entity_part) + len(hook_part) + 2 > max_chars:
-                # Shorten hook part at word boundary
+            if len(entity_part) + 2 < max_title_len:
                 words = hook_part.split()
                 short_hook = []
                 cur = len(entity_part) + 2
                 for w in words:
-                    if cur + len(w) + 1 <= max_chars:
+                    if cur + len(w) + 1 <= max_title_len:
                         short_hook.append(w)
                         cur += len(w) + 1
                     else:
                         break
-                if len(short_hook) >= 2:
+                if short_hook:
                     t = f"{entity_part}: {' '.join(short_hook)}"
+            else:
+                t = entity_part[:max_title_len]
+        else:
+            words = t.split()
+            short = []
+            cur = 0
+            for w in words:
+                if cur + len(w) + (1 if short else 0) <= max_title_len:
+                    short.append(w)
+                    cur += len(w) + (1 if len(short) > 1 else 0)
+                else:
+                    break
+            t = " ".join(short)
 
-    # Clean any trailing punctuation
     t = re.sub(r"[,:–—\-]\s*$", "", t).strip()
     return t
 
 
 def validate_meta_description(excerpt: str) -> Tuple[bool, List[str]]:
-    """Validates that meta description is within 130–165 characters."""
+    """Validates that meta description is within 150–160 characters per master rules."""
     issues = []
     e = (excerpt or "").strip()
     if not e:
         return False, ["empty meta description"]
 
     length = len(e)
-    if length < 110:
-        issues.append(f"meta description too short ({length} chars; target 140–160 chars)")
+    if length < 145:
+        issues.append(f"meta description too short ({length} chars; target 150–160 chars)")
     elif length > 165:
-        issues.append(f"meta description too long ({length} chars; target 140–160 chars)")
+        issues.append(f"meta description too long ({length} chars; target 150–160 chars)")
 
     return (len(issues) == 0, issues)
 
@@ -198,8 +217,8 @@ logger = logging.getLogger(__name__)
 
 def repair_meta_description(excerpt: str, title: str = "", entity: str = "") -> str:
     """
-    Ensures meta description does not exceed 160 characters by trimming long excerpts
-    at a word boundary with clean terminal punctuation.
+    Ensures meta description aligns strictly with the 150–160 character target window
+    by trimming long excerpts at word boundaries with clean terminal punctuation.
     Never pads short or empty descriptions (per editorial rule: never pad boilerplate).
     """
     e = (excerpt or "").strip()
@@ -208,11 +227,11 @@ def repair_meta_description(excerpt: str, title: str = "", entity: str = "") -> 
         return e
 
     # If short, leave as written and log warning (never pad to avoid boilerplate)
-    if len(e) < 135:
-        logger.warning("[SEO] Meta description is short (%d chars; target 140–160); leaving as written without padding.", len(e))
+    if len(e) < 145:
+        logger.warning("[SEO] Meta description is short (%d chars; target 150–160); leaving as written without padding.", len(e))
         return e
 
-    # If already in target range (135–160 chars), ensure clean terminal punctuation
+    # If already in target range (145–160 chars), ensure clean terminal punctuation
     if len(e) <= 160:
         if not e.endswith((".", "!", "?")):
             e += "."
@@ -223,8 +242,7 @@ def repair_meta_description(excerpt: str, title: str = "", entity: str = "") -> 
     truncated = []
     cur_len = 0
     for w in words:
-        # Leave room for trailing period
-        if cur_len + len(w) + (1 if truncated else 0) <= 155:
+        if cur_len + len(w) + (1 if truncated else 0) <= 158:
             truncated.append(w)
             cur_len += len(w) + (1 if len(truncated) > 1 else 0)
         else:
