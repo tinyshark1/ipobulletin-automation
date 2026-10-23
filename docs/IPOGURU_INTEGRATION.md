@@ -66,3 +66,37 @@ To maintain a 100% safety buffer and avoid ever hitting the 10 requests/day ceil
 - **Attribution Policy**:
   - The cache declares `"attribution_url": "https://www.ipoguru.in/"` and `"attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/)."`.
   - The live GMP tracker credits official exchange data and grey-market consensus dealers with clear disclaimers that GMP is unofficial.
+
+---
+
+## 5. Cache contract 2.0.0 (N8, 24 Oct 2026)
+
+**Order of calls.** The day's first sync calls `/ipos?status=open` **before** `/gmp?status=open`.
+Lot size, issue dates and issue size only exist on the calendar rows, and the calendar call is the one that
+was being skipped: the cache of 23 Oct 18:34 IST carried `calls_today: 2` with GMP only and `"ipos": []`, so
+every homepage card lost its lot size and dates while the GMP number still sat in the same file.
+
+**One calendar call a day.** `_meta.calendar_date_ist` records the day the calendar last returned rows;
+later runs the same day refresh GMP only (`_meta.calendar_updated_at` shows when the rows landed).
+
+**The 60 s guard vs one run.** `sync_ipoguru(..., wait_between_calls=True)` (the CLI default,
+`--no-wait` to disable) sleeps out the remainder of the guard instead of dropping the second call, so a single
+scheduled run can refresh the calendar and the GMP together. The library default stays `False` so tests never
+sleep.
+
+**An empty answer never wipes good data.** When `/ipos` or `/gmp` returns nothing, the previous rows are kept
+and `_meta.ipos_stale_since` / `_meta.gmp_stale_since` is stamped with the first empty answer of the run.
+`_meta.last_good_counts` keeps the size of the last good payload. `tools/sync_ipoguru.py` prints both markers
+and the names of calendar rows that carry no lot size.
+
+**Row shape (GMP table).** Each row now also carries `slug`, `price_band`, `gmp_percent`, `gmp_label`
+("Updated 23 Oct 2026, 6:00 PM IST", taken from the GMP's own `updated_at`, not the file's), `unofficial: true`,
+`lot_size`, `lot_label` ("12 Shares" or "To be announced") and `lot_source`.
+
+**Matching.** Issues are matched on the normalised company name **or** the slug, so IPO Guru's "Jio Platforms"
+and the site's "Jio Platforms Limited" resolve to the same row (`norm_name()`, `slug_key()`, `keys_for()`).
+Lot sizes are read from any of `lot_size`, `lotSize`, `lot`, `minQty`, `min_qty`, `minimum_lot`, `min_lot`,
+`board_lot`, in that order.
+
+**Lot-size fallback chain.** IPO Guru calendar row -> any other feed row for the same issue -> `To be announced`
+(never `n/a` for an open issue whose size is genuinely unpublished).

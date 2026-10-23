@@ -33,6 +33,9 @@ EXCHANGE_FEED_URL = "https://raw.githubusercontent.com/krupashree1996/ipo-exchan
 IPOFETCH_FEED_URL = "https://raw.githubusercontent.com/awesome-et/IPOFetch/main/data/ipos.json"
 
 API_SOURCE = "IPO Bulletin API"
+
+# The IPO Guru cache this module reads. Overridable so a test (or a dry run) can point elsewhere.
+IPOGURU_CACHE_PATH: Optional[Any] = None
 IPOFETCH_SOURCE = "IPOFetch grey-market aggregator"
 
 CANDIDATE_GMP_PATHS = ["/api/v1/gmp", "/api/v1/ipos/gmp", "/api/v1/gmp/latest"]
@@ -125,8 +128,67 @@ def first(d: Dict, *keys: str) -> Any:
 
 
 def norm_name(s: str) -> str:
+    """Match key: case, punctuation and 'Limited'/'Ltd'/'IPO'/'SME' removed.
+
+    'Jio Platforms Limited' and IPO Guru's 'Jio Platforms' both become 'jio platforms'.
+    """
     s = re.sub(r"\b(limited|ltd|ipo|private|pvt|the|sme)\b", " ", (s or "").lower())
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def slug_key(s: str) -> str:
+    """Match key for a slug: 'jio-platforms-ipo' -> 'jio platforms'."""
+    return norm_name((s or "").replace("-", " ").replace("_", " "))
+
+
+def keys_for(row: Dict) -> List[str]:
+    """Every key a row answers to, so a name on one feed finds a slug on another."""
+    out: List[str] = []
+    name = row.get("name") or row.get("companyName") or row.get("company_name") or row.get("ipo_name") or ""
+    for k in (norm_name(name), slug_key(row.get("slug") or "")):
+        if k and k not in out:
+            out.append(k)
+    return out
+
+
+# Field names the feeds use for the lot size, in priority order.
+LOT_FIELDS = ("lot_size", "lotSize", "lot", "minQty", "min_qty", "minimum_lot", "min_lot", "board_lot")
+
+
+def lot_size_of(row: Dict) -> Optional[int]:
+    """First usable lot size on a row as a positive int, else None."""
+    if not isinstance(row, dict):
+        return None
+    for f in LOT_FIELDS:
+        v = row.get(f)
+        if v in (None, "", "-", "\u2014"):
+            continue
+        try:
+            n = int(float(str(v).replace(",", "").strip()))
+        except (TypeError, ValueError):
+            continue
+        if n > 0:
+            return n
+    return None
+
+
+def lot_label(value: Optional[int], announce: str = "To be announced") -> Dict:
+    """{value, label, source}: the number when any feed has it, else the honest placeholder."""
+    if isinstance(value, int) and value > 0:
+        return {"value": value, "label": f"{value:,} Shares", "source": "feed"}
+    return {"value": None, "label": announce, "source": "unknown"}
+
+
+def gmp_label(as_of) -> str:
+    """'Updated 23 Oct 2026, 6:00 PM IST' (no leading zero on the hour), else ''."""
+    if not as_of:
+        return ""
+    try:
+        t = as_of if isinstance(as_of, _dt.datetime) else _dt.datetime.fromisoformat(str(as_of).replace("Z", "+00:00"))
+        stamp = t.astimezone(IST).strftime("%d %b %Y, %I:%M %p IST")
+        return "Updated " + re.sub(r", 0(\d):", r", \1:", stamp)
+    except Exception:
+        return ""
 
 
 def board_of(v: Any) -> Optional[str]:
@@ -310,13 +372,22 @@ def ipoguru_cached_gmp_rows(boards: Dict[str, str], now: _dt.datetime, cache_pat
             price_val = num(first(i, "price", "upper_price", "issue_price"))
             if price_val is None and est_listing is not None and gmp_val is not None:
                 price_val = est_listing - gmp_val
+            # GMP's own timestamp beats the cache-wide one: the quote can be older than the file.
+            stamp = parse_ts(g.get("updated_at") if isinstance(g, dict) else None) or ts
             out.append({
                 "name": name,
+                "slug": first(i, "slug", "ipo_slug"),
                 "board": board_of(first(i, "type", "board", "segment")) or boards.get(norm_name(name or "")),
                 "price": price_val,
+                "price_band": first(i, "price_band", "priceBand", "band"),
                 "gmp": gmp_val,
+                "gmp_percent": num(g.get("percentage") if isinstance(g, dict) else None),
+                "gmp_label": gmp_label(stamp),
+                "unofficial": True,
+                "lot_size": lot_size_of(i),
                 "close_date": parse_date(first(i, "close_date", "closeDate", "end_date")),
-                "as_of": ts,
+                "status": str(first(i, "status") or "").lower() or None,
+                "as_of": stamp,
                 "source": "IPO Guru",
             })
         return out
@@ -347,10 +418,14 @@ def merge(primary: List[Dict], fallback: List[Dict], fields: Iterable[str], now:
     fields = tuple(fields)
     seen, out = set(), []
     for row in list(primary) + list(fallback):
-        key = norm_name(row.get("name") or "")
-        if not key or key in seen or not complete(row, fields) or not fresh(row, now) or not keep(row):
+        keys = keys_for(row)
+        if not keys:
             continue
-        seen.add(key)
+        if any(k in seen for k in keys):          # name match OR slug match: one row per issue
+            continue
+        if not complete(row, fields) or not fresh(row, now) or not keep(row):
+            continue
+        seen.update(keys)
         out.append(row)
     return out
 
@@ -376,7 +451,7 @@ def collect(fetch: Fetcher = None, now: Optional[_dt.datetime] = None) -> Dict[s
     api_gmp = api_gmp_rows(fetch, now, paths["gmp"])
     for r in api_gmp:
         r["board"] = r["board"] or boards.get(norm_name(r["name"] or ""))
-    ipoguru_gmp = ipoguru_cached_gmp_rows(boards, now)
+    ipoguru_gmp = ipoguru_cached_gmp_rows(boards, now, IPOGURU_CACHE_PATH)
     for r in ipoguru_gmp:
         r["board"] = r["board"] or boards.get(norm_name(r["name"] or ""))
     not_past = lambda r: not r.get("close_date") or (today - r["close_date"]).days <= 3
@@ -398,6 +473,25 @@ def collect(fetch: Fetcher = None, now: Optional[_dt.datetime] = None) -> Dict[s
 
     active = merge(api_sub, ex_sub, ACTIVE_FIELDS, now, keep=is_active)
     closed = merge(api_sub, ex_sub, CLOSED_FIELDS, now, keep=is_recently_closed)
+    # Lot size: the IPO Guru / exchange rows often carry it even when the calendar feed does not.
+    lot_rows = ipos + ipoguru_cached_gmp_rows(boards, now, IPOGURU_CACHE_PATH) + ipofetch_gmp_rows(fetch, boards)
+    index = {}
+    for row in lot_rows:
+        lot = lot_size_of(row)
+        if lot:
+            for k in keys_for(row):
+                index.setdefault(k, lot)
+    for r in gmp + active + closed:
+        lot = lot_size_of(r)
+        if not lot:
+            for k in keys_for(r):
+                if k in index:
+                    lot = index[k]
+                    break
+        info = lot_label(lot)
+        r["lot_size"], r["lot_label"], r["lot_source"] = info["value"], info["label"], info["source"]
+        r.setdefault("unofficial", True)
+
     gmp.sort(key=lambda r: (r["close_date"] or _dt.date.max, r["name"]))
     active.sort(key=lambda r: (r["close_date"], r["name"]))
     closed.sort(key=lambda r: (r["close_date"], r["name"]), reverse=True)

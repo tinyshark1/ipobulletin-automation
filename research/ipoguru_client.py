@@ -49,6 +49,11 @@ def empty_cache() -> Dict[str, Any]:
             "call_date_ist": None,
             "daily_limit": DAILY_CALL_HARD_LIMIT,
             "min_gap_seconds": MIN_GAP_SECONDS,
+            "calendar_date_ist": None,        # the day /ipos?status=open last gave us real rows
+            "calendar_updated_at": None,
+            "ipos_stale_since": None,         # set when a refresh returned nothing; old rows are kept
+            "gmp_stale_since": None,
+            "last_good_counts": {"gmp": 0, "ipos": 0},
             "source": "IPO Guru Developer API (v2)",
             "attribution_url": "https://www.ipoguru.in/",
             "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/)."
@@ -141,6 +146,29 @@ def record_call(cache_data: Dict[str, Any], now_dt: Optional[_dt.datetime] = Non
     meta["updated_at"] = now.isoformat()
 
 
+def _keep_rows(cache_data: Dict[str, Any], key: str, items: List[Dict[str, Any]], now: _dt.datetime) -> bool:
+    """
+    Store freshly fetched rows, but never let an empty answer wipe good data.
+
+    Returns True when the cache changed. An empty result keeps the previous rows and stamps
+    `<key>_stale_since`, so the site can say "as of …" instead of showing n/a.
+    """
+    meta = cache_data.setdefault("_meta", {})
+    if items:
+        cache_data[key] = items
+        meta[key + "_stale_since"] = None
+        meta.setdefault("last_good_counts", {})[key] = len(items)
+        return True
+    if cache_data.get(key):
+        meta[key + "_stale_since"] = meta.get(key + "_stale_since") or now.isoformat()
+        print(f"[IPOGURU] Empty /{key} answer: keeping {len(cache_data[key])} previous rows "
+              f"(stale since {meta[key + '_stale_since']}).")
+    else:
+        meta[key + "_stale_since"] = meta.get(key + "_stale_since") or now.isoformat()
+        print(f"[IPOGURU] Empty /{key} answer and nothing cached yet.")
+    return False
+
+
 # --------------------------------------------------------------------------------------
 # HTTP Client with Secret Masking & Error Suppression
 # --------------------------------------------------------------------------------------
@@ -202,15 +230,17 @@ def sync_ipoguru(
     cache_path: Optional[Path] = None,
     detail_slugs: Optional[List[str]] = None,
     now_dt: Optional[_dt.datetime] = None,
-    opener: Optional[Any] = None
+    opener: Optional[Any] = None,
+    wait_between_calls: bool = False,
+    sleeper: Optional[Any] = None
 ) -> Dict[str, Any]:
     """
-    Executes scheduled data sync against IPO Guru v2 API within safety bounds:
-    1. Checks daily counter and rate gap.
-    2. Calls /gmp?status=open (single highest-value call for live premium).
-    3. Calls /ipos?status=open or /ipos?status=upcoming (calendar & dates).
-    4. Optionally calls up to 2-3 specific IPO slugs for subscription breakdown if budget permits.
-    5. Updates and atomically saves data/ipoguru_cache.json.
+    Sync the IPO Guru cache within the 8 calls/day and 60 s guards.
+
+    Order (2.0.0, N8): the calendar day's first call is /ipos?status=open — lot size, dates and
+    issue size only exist there — and only then /gmp?status=open. An empty answer never replaces
+    good rows; it stamps `<key>_stale_since` instead. `wait_between_calls` lets one scheduled run
+    make both calls by sleeping out the 60 s guard rather than skipping the second.
     """
     cache = load_cache(cache_path)
     key = api_key or os.getenv("IPOGURU_API_KEY", "")
@@ -219,8 +249,106 @@ def sync_ipoguru(
         print("[IPOGURU] Secret IPOGURU_API_KEY is unset. Retaining existing cache.")
         return cache
 
-    # Step 1: Sync GMP (Priority 1)
-    allowed, reason = can_call_api(cache, now_dt)
+    meta = cache.setdefault("_meta", {})
+    today = get_ist_now(now_dt).strftime("%Y-%m-%d")
+    sleeper = sleeper or time.sleep
+    clock = get_ist_now(now_dt)          # advances when we sleep, so the guard sees real time
+
+    def allowed_now() -> Tuple[bool, str]:
+        nonlocal clock
+        allowed, reason = can_call_api(cache, clock)
+        if allowed or not wait_between_calls or "wait" not in reason:
+            return allowed, reason
+        try:
+            seconds = int(re.search(r"wait (\d+)s", reason).group(1)) + 2
+        except Exception:
+            return allowed, reason
+        print(f"[IPOGURU] Waiting {seconds}s for the 60 s rate guard...")
+        sleeper(seconds)
+        clock = clock + _dt.timedelta(seconds=seconds)
+        return can_call_api(cache, clock)
+
+    # Step 1: the calendar, once per IST day, before the GMP-only refresh.
+    if meta.get("calendar_date_ist") != today:
+        allowed, reason = allowed_now()
+        if not allowed:
+            print(f"[IPOGURU] Deferred calendar fetch (first of the day): {reason}")
+        else:
+            print("[IPOGURU] Fetching open IPO listings (/ipos?status=open)...")
+            ipos_res = http_get_ipoguru("ipos?status=open", key, opener=opener)
+            if ipos_res and isinstance(ipos_res, dict):
+                record_call(cache, clock)
+                items = ipos_res.get("data") if isinstance(ipos_res.get("data"), list) else []
+                if _keep_rows(cache, "ipos", items, clock):
+                    meta["calendar_date_ist"] = today
+                    meta["calendar_updated_at"] = clock.isoformat()
+                    print(f"[IPOGURU] Successfully cached {len(items)} IPO listings.")
+                save_cache(cache, cache_path)
+    else:
+        print(f"[IPOGURU] Calendar already fetched today ({meta.get('calendar_updated_at')}).")
+
+    # Step 2: GMP, the highest-frequency number.
+    allowed, reason = allowed_now()
+    if not allowed:
+        print(f"[IPOGURU] Skip GMP sync: {reason}")
+        return cache
+
+    print("[IPOGURU] Fetching live GMP data (/gmp?status=open)...")
+    gmp_res = http_get_ipoguru("gmp?status=open", key, opener=opener)
+    if gmp_res and isinstance(gmp_res, dict):
+        record_call(cache, clock)
+        items = gmp_res.get("data") if isinstance(gmp_res.get("data"), list) else []
+        _keep_rows(cache, "gmp", items, clock)
+        if items:
+            print(f"[IPOGURU] Successfully cached {len(items)} GMP records.")
+        save_cache(cache, cache_path)
+
+    # Step 3: detail/subscription calls for specific slugs (max 3).
+    if detail_slugs:
+        subs = cache.setdefault("subscriptions", {})
+        for slug in detail_slugs[:3]:
+            allowed, reason = allowed_now()
+            if not allowed:
+                print(f"[IPOGURU] Halting detail calls for '{slug}': {reason}")
+                break
+            print(f"[IPOGURU] Fetching detail/subscription for '{slug}'...")
+            detail_res = http_get_ipoguru(f"ipos/{slug}", key, opener=opener)
+            if detail_res and isinstance(detail_res, dict):
+                record_call(cache, clock)
+                subs[slug] = detail_res.get("data", detail_res)
+                save_cache(cache, cache_path)
+
+    return cache
+
+    meta = cache.setdefault("_meta", {})
+    today = get_ist_now(now_dt).strftime("%Y-%m-%d")
+    sleeper = sleeper or time.sleep
+
+    # Step 1: the calendar FIRST, once per IST day, before the GMP-only refresh.
+    #
+    # Lot size, dates and issue size live on /ipos rows, and that call was the one being skipped
+    # (the cache showed calls_today 2 with a GMP call only), so every card lost them. One calendar
+    # call a day is enough: the rows carry the whole issue, not just today's numbers.
+    if meta.get("calendar_date_ist") != today:
+        allowed, reason = _wait_for_gap(cache, now_dt, wait_between_calls, sleeper)
+        if not allowed:
+            print(f"[IPOGURU] Deferred calendar fetch (first of the day): {reason}")
+        else:
+            print("[IPOGURU] Fetching open IPO listings (/ipos?status=open)...")
+            ipos_res = http_get_ipoguru("ipos?status=open", key, opener=opener)
+            if ipos_res and isinstance(ipos_res, dict):
+                record_call(cache, now_dt)
+                items = ipos_res.get("data") if isinstance(ipos_res.get("data"), list) else []
+                if _keep_rows(cache, "ipos", items, get_ist_now(now_dt)):
+                    meta["calendar_date_ist"] = today
+                    meta["calendar_updated_at"] = get_ist_now(now_dt).isoformat()
+                    print(f"[IPOGURU] Successfully cached {len(items)} IPO listings.")
+                save_cache(cache, cache_path)
+    else:
+        print(f"[IPOGURU] Calendar already fetched today ({meta.get('calendar_updated_at')}).")
+
+    # Step 2: GMP, the highest-frequency number.
+    allowed, reason = _wait_for_gap(cache, now_dt, wait_between_calls, sleeper)
     if not allowed:
         print(f"[IPOGURU] Skip GMP sync: {reason}")
         return cache
@@ -230,25 +358,10 @@ def sync_ipoguru(
     if gmp_res and isinstance(gmp_res, dict):
         record_call(cache, now_dt)
         items = gmp_res.get("data") if isinstance(gmp_res.get("data"), list) else []
+        _keep_rows(cache, "gmp", items, get_ist_now(now_dt))
         if items:
-            cache["gmp"] = items
             print(f"[IPOGURU] Successfully cached {len(items)} GMP records.")
         save_cache(cache, cache_path)
-
-    # Step 2: Sync IPOs (Priority 2, only if gap and daily budget allow)
-    allowed, reason = can_call_api(cache, now_dt)
-    if allowed:
-        print("[IPOGURU] Fetching upcoming & open IPO listings (/ipos?status=open)...")
-        ipos_res = http_get_ipoguru("ipos?status=open", key, opener=opener)
-        if ipos_res and isinstance(ipos_res, dict):
-            record_call(cache, now_dt)
-            ipos_items = ipos_res.get("data") if isinstance(ipos_res.get("data"), list) else []
-            if ipos_items:
-                cache["ipos"] = ipos_items
-                print(f"[IPOGURU] Successfully cached {len(ipos_items)} IPO listings.")
-            save_cache(cache, cache_path)
-    else:
-        print(f"[IPOGURU] Deferred IPO calendar fetch: {reason}")
 
     # Step 3: Detail/Subscription calls for specific slugs (up to max remaining budget)
     if detail_slugs:
