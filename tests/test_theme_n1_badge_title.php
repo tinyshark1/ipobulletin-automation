@@ -13,6 +13,10 @@ error_reporting( E_ALL );
 
 define( 'ABSPATH', __DIR__ . '/' );
 
+// Optional sub-mode (used to simulate AIOSEO present/absent, since PHP cannot
+// undefine a function inside one process).
+$ipob_test_mode = $argv[1] ?? 'main';
+
 /* ---------------------------------------------------------------------------
  * 1. Minimal WordPress stubs
  * ------------------------------------------------------------------------- */
@@ -151,6 +155,57 @@ function get_search_query( $escaped = true ) { return $GLOBALS['ipob_test']['sea
 $theme = __DIR__ . '/../wp-theme/ipobulletin-v4';
 require_once $theme . '/functions.php';
 
+/* ---------------------------------------------------------------------------
+ * 2b. AIOSEO simulation modes (each runs in its own process)
+ * ------------------------------------------------------------------------- */
+
+if ( 'main' !== $ipob_test_mode ) {
+	// Every mode starts from the same fixture: Uncategorized + IPO Guides.
+	$GLOBALS['ipob_test']['categories'] = array(
+		102 => array(
+			new WP_Term( 1, 'Uncategorized', 'uncategorized' ),
+			new WP_Term( 26, 'IPO Guides', 'ipo-guides' ),
+		),
+	);
+
+	if ( 'aioseo_missing' !== $ipob_test_mode ) {
+		// Mimics aioseo()->standalone->primaryTerm as in AIOSEO 5.0.4.
+		function aioseo() {
+			$primary = new class {
+				public function getPrimaryTerm( $post_id, $taxonomy ) {
+					if ( 'aioseo_throws' === $GLOBALS['ipob_test_mode'] ) {
+						throw new RuntimeException( 'AIOSEO exploded' );
+					}
+					if ( 'aioseo_ok' === $GLOBALS['ipob_test_mode'] ) {
+						return new WP_Term( 24, 'Expert Opinions', 'expert-opinions' );
+					}
+					return false; // Lite behaviour
+				}
+			};
+			if ( 'aioseo_no_method' === $GLOBALS['ipob_test_mode'] ) {
+				$primary = new stdClass(); // no getPrimaryTerm() at all
+			}
+			$standalone = new stdClass();
+			$standalone->primaryTerm = $primary;
+			$root = new stdClass();
+			$root->standalone = $standalone;
+			return $root;
+		}
+	}
+
+	$GLOBALS['ipob_test_mode'] = $ipob_test_mode;
+	$resolved = ipob_get_primary_category( 102 );
+	$got      = $resolved ? $resolved->name : '(null)';
+	$expect   = ( 'aioseo_ok' === $ipob_test_mode ) ? 'Expert Opinions' : 'IPO Guides';
+	$pass     = ( $got === $expect );
+
+	echo ( $pass ? 'PASS  ' : 'FAIL  ' ) . "mode {$ipob_test_mode}: primary category = {$got} (expected {$expect})\n";
+	exit( $pass ? 0 : 1 );
+}
+
+// Expose the mode to the anonymous class above.
+$GLOBALS['ipob_test_mode'] = $ipob_test_mode;
+
 /**
  * Render front-page.php and return its output.
  */
@@ -249,6 +304,20 @@ function apply_filters_test( $tag, $value ) {
 		$value = call_user_func( $cb, $value );
 	}
 	return $value;
+}
+
+/* ---------------------------------------------------------------------------
+ * 3b. AIOSEO present/absent/mis-shaped (separate processes)
+ * ------------------------------------------------------------------------- */
+
+foreach ( array( 'aioseo_missing', 'aioseo_no_method', 'aioseo_ok', 'aioseo_throws' ) as $mode ) {
+	$cmd    = escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __FILE__ ) . ' ' . escapeshellarg( $mode );
+	$output = array();
+	$code   = 0;
+	exec( $cmd . ' 2>&1', $output, $code );
+	$line = trim( implode( ' ', $output ) );
+	check( "subprocess {$mode} exits 0 and falls back safely", 0 === $code, $line );
+	echo '      ' . $line . "\n";
 }
 
 /* ------------------------------------------------------------------------- */

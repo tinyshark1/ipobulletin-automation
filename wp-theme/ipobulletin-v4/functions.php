@@ -455,21 +455,43 @@ function ipob_get_primary_category( $post_id ) {
 		return null;
 	}
 
+	// AIOSEO: primary term lives on aioseo()->standalone->primaryTerm (Pro feature;
+	// the Lite class exists but always returns false). Verified in AIOSEO 5.0.4 source:
+	// app/Common/Standalone/PrimaryTerm.php:56 and app/Common/Standalone/Standalone.php:126.
+	// Guarded three ways so a plugin change can never fatal the home page.
 	if ( function_exists( 'aioseo' ) ) {
-		$term = aioseo()->helpers->getPrimaryTerm( $post_id, 'category' );
-		if ( $term && ! is_wp_error( $term ) ) {
-			return $term;
+		try {
+			$aioseo = aioseo();
+			if (
+				$aioseo
+				&& isset( $aioseo->standalone )
+				&& isset( $aioseo->standalone->primaryTerm )
+				&& method_exists( $aioseo->standalone->primaryTerm, 'getPrimaryTerm' )
+			) {
+				$term = $aioseo->standalone->primaryTerm->getPrimaryTerm( $post_id, 'category' );
+				if ( $term && ! is_wp_error( $term ) && isset( $term->term_id ) ) {
+					return $term;
+				}
+			}
+		} catch ( \Throwable $e ) {
+			// AIOSEO unavailable or its API changed - fall through to the next source.
+			unset( $e );
 		}
 	}
 
-	if ( function_exists( 'WPSEO_Primary_Term' ) ) {
-		$primary = new WPSEO_Primary_Term( 'category', $post_id );
-		$term_id = $primary->get_primary_term();
-		if ( $term_id ) {
-			$term = get_term( $term_id, 'category' );
-			if ( $term && ! is_wp_error( $term ) ) {
-				return $term;
+	// Yoast: WPSEO_Primary_Term is a class, not a function.
+	if ( class_exists( 'WPSEO_Primary_Term' ) ) {
+		try {
+			$primary = new WPSEO_Primary_Term( 'category', $post_id );
+			$term_id = $primary->get_primary_term();
+			if ( $term_id ) {
+				$term = get_term( $term_id, 'category' );
+				if ( $term && ! is_wp_error( $term ) && isset( $term->term_id ) ) {
+					return $term;
+				}
 			}
+		} catch ( \Throwable $e ) {
+			unset( $e );
 		}
 	}
 
