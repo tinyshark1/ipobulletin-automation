@@ -15,6 +15,7 @@ SCRIPTS_INVOKED_BY_PATH = [
     "tools/audit_listed_posts.py",
     "tools/backfill_alt_text.py",
     "tools/backfill_entity_terms.py",
+    "tools/build_entity_map.py",
     "tools/clean_empty_rows.py",
     "tools/find_duplicate_posts.py",
     "tools/ipo_alerts.py",
@@ -29,14 +30,12 @@ SCRIPTS_INVOKED_BY_PATH = [
 
 
 def test_scripts_clean_subprocess_import():
-    """Run each workflow-invoked script in a clean subprocess with --help / import check."""
+    """Run each workflow-invoked script by path in a clean subprocess (python <path> --help)."""
     for rel_path in SCRIPTS_INVOKED_BY_PATH:
         script = ROOT / rel_path
         assert script.exists(), f"Target script does not exist: {rel_path}"
 
-        # Test dry import via python -c
-        mod_name = rel_path.replace("/", ".").replace(".py", "")
-        cmd = [sys.executable, "-c", f"import sys; import {mod_name}"]
+        cmd = [sys.executable, rel_path, "--help"]
         res = subprocess.run(
             cmd,
             cwd=str(ROOT),
@@ -44,8 +43,8 @@ def test_scripts_clean_subprocess_import():
             text=True,
             env={"PYTHONPATH": ""},  # Clean PYTHONPATH
         )
-        assert res.returncode == 0 or "ModuleNotFoundError" not in res.stderr, (
-            f"Script {rel_path} raised ModuleNotFoundError in clean subprocess:\n{res.stderr}"
+        assert "ModuleNotFoundError" not in res.stderr, (
+            f"Script {rel_path} raised ModuleNotFoundError when run by path:\n{res.stderr}"
         )
 
 
