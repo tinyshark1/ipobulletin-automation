@@ -385,8 +385,8 @@ This is a joint effort, not a handoff.
 
 
 ### [TASK: HERMES_STORY_PROPOSAL] — NTPC GREEN ENERGY MAINBOARD IPO
-- **Status:** PENDING
-- **Target Company / Ticker:** NTPC Green Energy
+- **Status:** EXPIRED (2026-10-23) — Stale proposal. NTPC Green Energy completed its IPO (Nov 19–22, 2024) and listed on NSE/BSE on November 27, 2024 (NSE: NTPCGREEN, BSE: 544289). It is already covered as a listed equity and was previously published on 2026-09-16 (WP ID: 495). Not eligible for upcoming IPO preview.
+- **Target Company / Ticker:** NTPC Green Energy (NSE: NTPCGREEN, BSE: 544289)
 - **Angle / Headline Idea:** "NTPC Green Energy IPO: Valuation Deep-Dive & Renewable Peer Comparison"
 - **Theme Category:** Mainboard IPO
 - **Verified Sources:** Moneycontrol, Livemint, The Hindu BusinessLine, Chittorgarh, BSE, NSE, BusinessToday
