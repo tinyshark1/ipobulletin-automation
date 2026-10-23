@@ -1,0 +1,199 @@
+{
+  "total_posts": 1343,
+  "title_stats": {
+    "avg_len": 77.28965003723007,
+    "short_count": 0,
+    "optimal_count": 8,
+    "long_count": 206,
+    "very_long_count": 1129
+  },
+  "duplicate_clusters_count": 99,
+  "category_prefixes": {
+    "ipo-guides": 20,
+    "ipo-news-analysis": 418,
+    "market-analysis": 782,
+    "expert-opinions": 23,
+    "listing-day-reviews": 49,
+    "gmp-updates": 19,
+    "financial-results": 13,
+    "gmp-update": 13,
+    "subscription-update": 3,
+    "listing-update": 3
+  },
+  "internal_links": {
+    "total": 1035,
+    "avg_per_post": 0.77066269545793,
+    "orphans": 1338,
+    "one_link": 4,
+    "two_to_five": 1,
+    "well_linked": 0,
+    "zero_links_out": 533
+  },
+  "core_pages_links": {
+    "https://ipobulletin.com/": 0,
+    "https://ipobulletin.com/upcoming-ipos/": 8,
+    "https://ipobulletin.com/open-ipos/": 23,
+    "https://ipobulletin.com/gmp-updates/": 26,
+    "https://ipobulletin.com/listed-ipos/": 44,
+    "https://ipobulletin.com/check-allotment/": 9,
+    "https://ipobulletin.com/about-us/": 811,
+    "https://ipobulletin.com/contact-us/": 0,
+    "https://ipobulletin.com/privacy-policy/": 0,
+    "https://ipobulletin.com/terms-and-conditions/": 0
+  },
+  "word_count_stats": {
+    "avg_words": 698.0551005212211,
+    "thin_under_300": 4,
+    "borderline_300_600": 436,
+    "standard_600_1000": 777,
+    "comprehensive_1000_plus": 126
+  },
+  "top_orphans": [
+    {
+      "id": 5851,
+      "title": "QIB, NII and Retail Quotas: How an IPO Is Split Between Investor Classes",
+      "link": "https://ipobulletin.com/ipo-guides/qib-nii-and-retail-quotas-how-an-ipo-is-split-between-investor-classes/",
+      "words": 1001
+    },
+    {
+      "id": 5450,
+      "title": "HD Fire Protect IPO: 15% Subscribed, 32% GMP &#038; Valuation Insights",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hd-fire-protect-ipo-15-subscribed-32-gmp-valuation-insights/",
+      "words": 3100
+    },
+    {
+      "id": 5833,
+      "title": "Anthropic IPO: Revenue Slowdown Reshapes Valuation Analysis",
+      "link": "https://ipobulletin.com/ipo-news-analysis/anthropic-ipo-revenue-slowdown-reshapes/",
+      "words": 1221
+    },
+    {
+      "id": 5826,
+      "title": "Anchor Investors in IPOs: Allocation Rules and Why They Matter",
+      "link": "https://ipobulletin.com/ipo-guides/anchor-investors-in-ipos-allocation-rules-and-why-they-matter/",
+      "words": 1017
+    },
+    {
+      "id": 5813,
+      "title": "Sathya Agencies: Karnataka Expansion Fuels IPO Ambitions &#038; Festive Sales",
+      "link": "https://ipobulletin.com/market-analysis/sathya-agencies-karnataka-expansion-fuels/",
+      "words": 1103
+    },
+    {
+      "id": 5789,
+      "title": "Nicholas Sleep&#8217;s Investment Principles: Patience, Conviction &#038; Long-Term Alpha Generation",
+      "link": "https://ipobulletin.com/expert-opinions/nicholas-sleep-s-investment-principles/",
+      "words": 1087
+    },
+    {
+      "id": 5783,
+      "title": "BSE 500 Top Gainers: 15 Stocks Rally 5 Days Straight, Sensex Up 3.11%",
+      "link": "https://ipobulletin.com/market-analysis/bse-top-gainers-stocks-rally/",
+      "words": 1116
+    },
+    {
+      "id": 5776,
+      "title": "European Equities: Strong Earnings Offset Tech Selloff, STOXX 600 Gains",
+      "link": "https://ipobulletin.com/market-analysis/european-equities-strong-earnings-offset/",
+      "words": 1003
+    },
+    {
+      "id": 5766,
+      "title": "Nifty IT: 11.7% Weekly Surge on Strong Q3 Results &#038; Rupee Strength",
+      "link": "https://ipobulletin.com/market-analysis/nifty-it-weekly-surge-strong/",
+      "words": 1115
+    },
+    {
+      "id": 5758,
+      "title": "Gold FoFs: Fresh Investment Halt Before Diwali Signals for Investors",
+      "link": "https://ipobulletin.com/market-analysis/gold-fofs-fresh-investment-halt/",
+      "words": 1102
+    },
+    {
+      "id": 5752,
+      "title": "Ujjivan SFB: \u20b9409 Cr Fundraise, Q2 Profit Jumps 200%, Valuation Impact",
+      "link": "https://ipobulletin.com/market-analysis/ujjivan-sfb-fundraise-q2-profit/",
+      "words": 1013
+    },
+    {
+      "id": 5747,
+      "title": "CoreWeave CEO&#8217;s $1B Stock Sale: Market Impact, AI Sector Doubts &#038; Valuation",
+      "link": "https://ipobulletin.com/market-analysis/coreweave-ceo-s-1b-stock/",
+      "words": 1164
+    },
+    {
+      "id": 5727,
+      "title": "Small-Cap AI Stock Surges 250% in 2026: Key Triggers &#038; Market Impact",
+      "link": "https://ipobulletin.com/market-analysis/small-cap-ai-stock-surges-key/",
+      "words": 1218
+    },
+    {
+      "id": 5720,
+      "title": "Understanding IPO Anchor Investors: Allocation, Lock-in &#038; Market Role",
+      "link": "https://ipobulletin.com/ipo-guides/understanding-ipo-anchor-investors-allocation/",
+      "words": 1373
+    },
+    {
+      "id": 5714,
+      "title": "Fixed-Price vs Book-Built IPOs: Key Differences for Investors",
+      "link": "https://ipobulletin.com/ipo-guides/fixed-price-vs-book-built-ipos-key-differences-for-investors/",
+      "words": 1036
+    },
+    {
+      "id": 5702,
+      "title": "Zetwerk IPO Subscription: 25% Booked on Day 2, \u20b9143\u2013\u20b9151 Price Band &#038; GMP",
+      "link": "https://ipobulletin.com/ipo-news-analysis/zetwerk-ipo-subscription-booked-day/",
+      "words": 1262
+    },
+    {
+      "id": 5696,
+      "title": "Rupee in Focus: RBI Intervention, Crude Oil &#038; Forex Outflows Impact",
+      "link": "https://ipobulletin.com/market-analysis/rupee-focus-rbi-intervention-crude/",
+      "words": 1227
+    },
+    {
+      "id": 5690,
+      "title": "Indonesia Stocks &#038; Rupiah: MSCI Downgrade Threat Sparks Market Volatility",
+      "link": "https://ipobulletin.com/market-analysis/indonesia-stocks-rupiah-msci-downgrade/",
+      "words": 1173
+    },
+    {
+      "id": 5684,
+      "title": "China&#8217;s Central Bank: Global Investor Access &#038; Yuan Internationalization Drive",
+      "link": "https://ipobulletin.com/market-analysis/china-s-central-bank-global/",
+      "words": 1010
+    },
+    {
+      "id": 5676,
+      "title": "Welspun Corp: 230% YTD Surge, Q2 Outlook &#038; Valuation Multiples",
+      "link": "https://ipobulletin.com/market-analysis/welspun-corp-ytd-surge-q2/",
+      "words": 1058
+    }
+  ],
+  "top_thin": [
+    {
+      "id": 3558,
+      "title": "Shapoorji Pallonji Group Financing: $125M Tap Issue &#038; \u20b93,250 Cr Rupee Bonds",
+      "link": "https://ipobulletin.com/market-analysis/shapoorji-pallonji-group-financing-125m-tap-issue-%e2%82%b93250-cr-rupee-bonds/",
+      "words": 292
+    },
+    {
+      "id": 2455,
+      "title": "Stock Alert: F&#038;O Ban Lists, Dividend Milestones &#038; Sector Triggers",
+      "link": "https://ipobulletin.com/market-analysis/stock-alert-fo-ban-lists-dividend-milestones-sector-triggers/",
+      "words": 296
+    },
+    {
+      "id": 287,
+      "title": "SS Retail IPO Opens September 16: Price Band \u20b9403\u2013\u20b9424, Lot Size &#038; Valuation Review",
+      "link": "https://ipobulletin.com/ipo-news-analysis/ss-retail-ipo-opens-september-16-price-band-%e2%82%b9403-%e2%82%b9424-lot-size-valuation-review/",
+      "words": 273
+    },
+    {
+      "id": 285,
+      "title": "Hero Motors IPO Opens September 16: Price Band Set at \u20b979\u2013\u20b984 per Share",
+      "link": "https://ipobulletin.com/ipo-news-analysis/hero-motors-ipo-opens-september-16-price-band-set-at-%e2%82%b979-%e2%82%b984-per-share/",
+      "words": 265
+    }
+  ]
+}
