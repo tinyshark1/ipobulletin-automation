@@ -41,6 +41,12 @@
   "updated": "2026-10-11",
   "what_it_does": "engineers assembling gear motors, gearboxes, and industrial drive systems on a factory floor"
  },
+ "carver roboweld": {
+  "confidence": "high",
+  "sector": "industrial_automation",
+  "updated": "2026-10-23",
+  "what_it_does": "robotic welding arms assembling heavy metal structures on an industrial factory floor"
+ },
  "cemindia projects": {
   "confidence": "medium",
   "sector": "infrastructure_construction",

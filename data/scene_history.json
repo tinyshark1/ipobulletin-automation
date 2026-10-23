@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-06T02:50:28",
-   "slug": "indian-ipos-fpis-pump-1-billion-in-september-amidst-secondary-market-exits",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9f9f96968d1e1e1f",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:neutral:5",
-   "setting": "in Ahmedabad",
-   "shot": "medium shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-06T03:51:18",
    "slug": "indian-mf-sips-84-rolling-5-yr-returns-global-context",
    "model": "gemini-3.1-flash-image",
@@ -2806,24 +2788,43 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "INFOSYS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-23T13:58:51",
+   "slug": "carver-roboweld-ipo-key-offer",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "645251110a4d190b",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:steel",
+   "setting": "in Lucknow",
+   "shot": "wide establishing shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "robotic welding arms assembling heavy metal structures on an industrial factory floor",
+   "hint_source": "profile",
+   "hint_sector": "steel",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "CARVER ROBOWELD \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.735
+  "2026-10": 12.802
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 221
+  "2026-10": 222
  },
- "provider_seq": 225,
+ "provider_seq": 226,
  "spend": {
-  "2026-10": 0.074
+  "2026-10": 0.075
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 92,
-   "profile": 62
+   "vision": 93,
+   "profile": 63
   }
  }
 }

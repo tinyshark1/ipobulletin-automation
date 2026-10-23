@@ -125,10 +125,19 @@
   "name": "Bench Mark Infotech Services Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BMISL&series=SME&type=Past"
  },
+ "blspolymers": {
+  "dates": [
+   "2026-10-27",
+   "2026-10-29"
+  ],
+  "name": "BLS Polymers Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BLSPOLY&series=EQ&type=Upcoming"
+ },
  "bonfigliolitransmissions": {
   "dates": [
    "2026-10-15",
-   "2026-10-19"
+   "2026-10-19",
+   "2026-10-23"
   ],
   "name": "Bonfiglioli Transmissions Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BONFIG&series=EQ&type=Past"
@@ -177,6 +186,14 @@
   ],
   "name": "Dhoot Transmission Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=DHOOTTRANS&series=EQ&type=Past"
+ },
+ "eaaaalternatives": {
+  "dates": [
+   "2026-10-26",
+   "2026-10-28"
+  ],
+  "name": "EAAA India Alternatives Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=EDELALTS&series=EQ&type=Upcoming"
  },
  "elevatecampuses": {
   "dates": [
@@ -447,15 +464,6 @@
   "name": "Manipal Payment and Identity Solutions Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MPIMANIPAL&series=EQ&type=Past"
  },
- "metalictechnoforge": {
-  "dates": [
-   "2026-07-21",
-   "2026-07-23",
-   "2026-07-28"
-  ],
-  "name": "Metalic Technoforge Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=METALIC&series=SME&type=Past"
- },
  "milkymistdairyfood": {
   "dates": [
    "2026-08-11",
@@ -664,10 +672,19 @@
  "sahajanandmedicaltechnologies": {
   "dates": [
    "2026-10-15",
-   "2026-10-19"
+   "2026-10-19",
+   "2026-10-23"
   ],
   "name": "Sahajanand Medical Technologies Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMT&series=EQ&type=Past"
+ },
+ "sfcenvironmentaltechnologies": {
+  "dates": [
+   "2026-10-27",
+   "2026-10-29"
+  ],
+  "name": "SFC Environmental Technologies Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFCTECH&series=EQ&type=Upcoming"
  },
  "shahinvestorshome": {
   "dates": [
@@ -833,7 +850,8 @@
  "tonboimaging": {
   "dates": [
    "2026-10-15",
-   "2026-10-19"
+   "2026-10-19",
+   "2026-10-23"
   ],
   "name": "Tonbo Imaging India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TONBO&series=EQ&type=Past"
@@ -895,7 +913,8 @@
  "zetwerkmanufacturingbusinesses": {
   "dates": [
    "2026-10-15",
-   "2026-10-19"
+   "2026-10-19",
+   "2026-10-23"
   ],
   "name": "Zetwerk Manufacturing Businesses Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ZETWERK&series=EQ&type=Past"
