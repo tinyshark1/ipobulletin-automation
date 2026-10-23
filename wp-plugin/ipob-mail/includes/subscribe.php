@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 const IPOB_MAIL_SUB_TYPE          = 'ipob_subscriber';
 const IPOB_MAIL_SUB_TTL           = 259200;                 // 3 days to confirm
 const IPOB_MAIL_SUB_RATE_PER_HOUR = 3;                      // sign-up attempts per IP per hour
-const IPOB_MAIL_SUB_CONSENT_VER   = '2026-10-24b';
+const IPOB_MAIL_SUB_CONSENT_VER   = '2026-10-24c';
 const IPOB_MAIL_SUB_TOKEN_DAYS    = 7;                      // render token lifetime (cache-safe, see below)
 
 /** Register the store, unless a theme already registered it (older themes did). */
@@ -44,14 +44,19 @@ function ipob_mail_sub_register_type() {
 }
 add_action( 'init', 'ipob_mail_sub_register_type', 11 );   // after themes, so their CPT wins if present
 
-/** Box 1 (required): stored verbatim with every record. */
+/** The one line under the button; stored verbatim with every record. */
 function ipob_mail_sub_consent_text() {
-	return 'I agree to receive the IPO Bulletin Morning Brief and other emails from IPO Bulletin, including promotions and sponsored offers. I have read the Data Use Notice and the Privacy Policy.';
+	return 'By subscribing you agree to our Terms, Privacy Policy and Data Use Notice.';
 }
 
-/** Box 2 (optional, unticked): the partner-sharing consent. */
+/** The optional partner opt-in sentence, shown on the thank-you page and stored only on a click. */
 function ipob_mail_sub_partners_text() {
-	return 'I also agree that IPO Bulletin may share or sell my email address and sign-up details to selected partners and advertisers for their offers. I can withdraw this at any time.';
+	return 'We may share or sell your email address and sign-up details to selected partners and advertisers for their offers. You can withdraw any time. Details in the Data Use Notice.';
+}
+
+/** The public Terms page (verified live: https://ipobulletin.com/terms-and-conditions/ returns 200). */
+function ipob_mail_terms_url() {
+	return home_url( '/terms-and-conditions/' );
 }
 
 /** The Data Use Notice lives at /email/data-use/ (served by includes/data-use.php). */
@@ -70,9 +75,11 @@ function ipob_mail_sub_thanks_url() {
 function ipob_mail_sub_consent_line( $sentence ) {
 	$data_use = '<a href="' . esc_url( ipob_mail_data_use_url() ) . '">Data Use Notice</a>';
 	$privacy  = '<a href="' . esc_url( ipob_mail_privacy_url() ) . '">Privacy Policy</a>';
+	$terms    = '<a href="' . esc_url( ipob_mail_terms_url() ) . '">Terms</a>';
 	$html     = esc_html( $sentence );
 	$html     = str_replace( 'Data Use Notice', $data_use, $html );
 	$html     = str_replace( 'Privacy Policy', $privacy, $html );
+	$html     = str_replace( 'Terms', $terms, $html );
 	return $html;
 }
 
@@ -247,6 +254,87 @@ function ipob_mail_sub_mark_unsubscribed( $email ) {
 	return true;
 }
 
+/** The subscriber's opaque partner key (created on first use). No address inside. */
+function ipob_mail_partners_key( $id ) {
+	$id  = (int) $id;
+	$key = (string) get_post_meta( $id, '_ipob_partners_key', true );
+	if ( ! preg_match( '/^[0-9a-f]{32}$/', $key ) ) {
+		$key = bin2hex( random_bytes( 16 ) );
+		update_post_meta( $id, '_ipob_partners_key', $key );
+	}
+	return $key;
+}
+
+function ipob_mail_partners_sig( $key ) {
+	return substr( hash_hmac( 'sha256', 'ipob-partners:' . $key, ipob_mail_secret() ), 0, 32 );
+}
+
+/** The signed management URL for one subscriber (used on the thank-you page and in emails). */
+function ipob_mail_partners_url( $id ) {
+	$key = ipob_mail_partners_key( $id );
+	return home_url( '/email/partners/' ) . '?' . http_build_query( array( 'k' => $key, 't' => ipob_mail_partners_sig( $key ) ) );
+}
+
+/** The record behind a partner key, or null when the key is missing, forged or unknown. */
+function ipob_mail_partners_find( $key, $sig ) {
+	if ( ! is_string( $key ) || ! preg_match( '/^[0-9a-f]{32}$/', $key ) ) {
+		return null;
+	}
+	if ( ! is_string( $sig ) || ! preg_match( '/^[0-9a-f]{32}$/', $sig ) ) {
+		return null;
+	}
+	if ( ! hash_equals( ipob_mail_partners_sig( $key ), $sig ) ) {
+		return null;
+	}
+	$found = get_posts(
+		array(
+			'post_type'   => IPOB_MAIL_SUB_TYPE,
+			'post_status' => array( 'publish', 'pending', 'draft', 'private' ),
+			'meta_key'    => '_ipob_partners_key',
+			'meta_value'  => $key,
+			'numberposts' => 1,
+		)
+	);
+	return $found ? $found[0] : null;
+}
+
+function ipob_mail_partners_opted_in( $post ) {
+	return 'yes' === (string) get_post_meta( $post->ID, '_ipob_consent_partners', true );
+}
+
+/**
+ * Record the partner choice. 'yes' stores the wording, version and UTC time; 'no' clears them,
+ * so a withdrawal always leaves a record that says no rather than a stale yes.
+ */
+function ipob_mail_partners_set( $post, $on, $now = null ) {
+	$id  = (int) $post->ID;
+	$now = $now ?: time();
+	update_post_meta( $id, '_ipob_consent_partners', $on ? 'yes' : 'no' );
+	if ( $on ) {
+		update_post_meta( $id, '_ipob_consent_partners_text', ipob_mail_sub_partners_text() );
+		update_post_meta( $id, '_ipob_consent_partners_at', gmdate( 'c', $now ) );
+		update_post_meta( $id, '_ipob_consent_partners_version', IPOB_MAIL_SUB_CONSENT_VER );
+	} else {
+		delete_post_meta( $id, '_ipob_consent_partners_text' );
+		delete_post_meta( $id, '_ipob_consent_partners_at' );
+		update_post_meta( $id, '_ipob_consent_partners_withdrawn_at', gmdate( 'c', $now ) );
+	}
+	return true;
+}
+
+/** Apply a partner choice from a signed key. Used by the /email/partners/ handler and by tests. */
+function ipob_mail_partners_apply( $key, $sig, $action, $now = null ) {
+	$rec = ipob_mail_partners_find( $key, $sig );
+	if ( ! $rec ) {
+		return array( 'ok' => false, 'state' => '', 'reason' => 'link' );
+	}
+	if ( ! in_array( $action, array( 'yes', 'no' ), true ) ) {
+		return array( 'ok' => false, 'state' => ipob_mail_partners_opted_in( $rec ) ? 'yes' : 'no', 'reason' => 'action' );
+	}
+	ipob_mail_partners_set( $rec, 'yes' === $action, $now );
+	return array( 'ok' => true, 'state' => ( 'yes' === $action ) ? 'yes' : 'no', 'reason' => '' );
+}
+
 /** Per-IP attempt counter. Returns true when this request is over the limit. */
 function ipob_mail_sub_rate_hit( $ip, $now = null ) {
 	$hash = substr( hash( 'sha256', 'ipob-sub-rate:' . (string) $ip ), 0, 20 );
@@ -346,9 +434,8 @@ function ipob_mail_sub_validate( $post, $ip = '', $now = null ) {
 	if ( ! is_email( $email ) ) {
 		return 'email';
 	}
-	if ( empty( $post['ipob_sub_consent'] ) ) {              // must be ticked; never pre-checked
-		return 'consent';
-	}
+	// No consent checkbox any more: pressing Subscribe is the affirmative action, and the sentence
+	// under the button is stored with the record as proof of what was agreed to.
 	if ( ipob_mail_sub_rate_hit( $ip, $now ) ) {
 		return 'rate';
 	}
@@ -370,8 +457,15 @@ function ipob_mail_sub_redirect( $code ) {
 }
 
 /** Success always lands on the thank-you page; the URL carries no address. */
-function ipob_mail_sub_go_thanks( $neutral = false ) {
-	$url = $neutral ? add_query_arg( 'state', 'neutral', ipob_mail_sub_thanks_url() ) : ipob_mail_sub_thanks_url();
+function ipob_mail_sub_go_thanks( $neutral = false, $id = 0 ) {
+	$url = ipob_mail_sub_thanks_url();
+	if ( $neutral ) {
+		$url = add_query_arg( 'state', 'neutral', $url );
+	} elseif ( $id ) {
+		// The signed partner key lets the thank-you page offer the optional opt-in without an address in the URL.
+		$key = ipob_mail_partners_key( $id );
+		$url = add_query_arg( array( 'k' => $key, 't' => ipob_mail_partners_sig( $key ) ), $url );
+	}
 	wp_safe_redirect( $url );
 	exit;
 }
@@ -414,8 +508,8 @@ function ipob_mail_sub_notice_html() {
 		return '';
 	}
 	$map = array(
-		'confirmed' => array( 'is-ok', 'Subscribed. The Morning Brief arrives on weekday mornings at about 07:30 IST.' ),
-		'error'     => array( 'is-err', 'That did not go through. Please enter a valid email and tick the first consent box.' ),
+		'confirmed' => array( 'is-ok', 'Subscribed. The Morning Brief arrives every morning at about 07:30 IST.' ),
+		'error'     => array( 'is-err', 'That did not go through. Please enter a valid email address and try again.' ),
 	);
 	if ( ! isset( $map[ $flag ] ) ) {
 		return '';
@@ -440,10 +534,8 @@ function ipob_mail_sub_css() {
 		. '.ipob-sub-form button[type=submit],.ipob-sub-form .btn-signup{display:block;width:100%;min-height:48px;height:48px;'
 		. 'border:0;border-radius:8px;background:#5eead4;color:#0b1220;font-size:16px;font-weight:700;cursor:pointer;margin:0}'
 		. '.ipob-sub-form button[type=submit]:hover,.ipob-sub-form .btn-signup:hover{background:#99f6e4}'
-		. '.ipob-sub-form .ipob-sub-consent{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px}'
-		. '.ipob-sub-form .ipob-sub-consent input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;margin:3px 0 0}'
-		. '.ipob-sub-form .ipob-sub-consent label{font-size:13px;line-height:1.5;color:#e2e8f0;margin:0}'
-		. '.ipob-sub-form .ipob-sub-consent a{color:#99f6e4;text-decoration:underline}'
+		. '.ipob-sub-form .ipob-sub-agree{margin:12px 0 0;font-size:13px;line-height:1.55;color:#e2e8f0;text-align:center}'
+		. '.ipob-sub-form .ipob-sub-agree a{color:#99f6e4;text-decoration:underline}'
 		. '.ipob-sub-form .ipob-sub-fine{margin:12px 0 0;font-size:12px;line-height:1.5;color:#cbd5e1;text-align:center}'
 		. '.ipob-sub-notice{max-width:520px;margin:0 auto 14px;padding:10px 14px;border-radius:8px;font-size:14px;line-height:1.5;text-align:left}'
 		. '.ipob-sub-notice.is-ok{background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#ecfdf5}'
@@ -471,16 +563,9 @@ function ipob_mail_signup_form_html() {
 		. '</div>'
 		. '<label class="ipob-sub-label" for="ipob-sub-email">Email address</label>'
 		. '<input type="email" id="ipob-sub-email" name="brief_email" class="signup-input" placeholder="you@example.com" required autocomplete="email">'
-		. '<div class="ipob-sub-consent">'
-		. '<input type="checkbox" id="ipob-sub-consent" name="ipob_sub_consent" value="1">'
-		. '<label for="ipob-sub-consent">' . ipob_mail_sub_consent_line( ipob_mail_sub_consent_text() ) . '</label>'
-		. '</div>'
-		. '<div class="ipob-sub-consent">'
-		. '<input type="checkbox" id="ipob-sub-partners" name="ipob_sub_consent_partners" value="1">'
-		. '<label for="ipob-sub-partners">' . ipob_mail_sub_consent_line( ipob_mail_sub_partners_text() ) . '</label>'
-		. '</div>'
 		. '<button type="submit" class="btn-signup">Subscribe Free</button>'
-		. '<p class="ipob-sub-fine">Weekday mornings at about 07:30 IST. Unsubscribe in one click from any email.</p>'
+		. '<p class="ipob-sub-agree">' . ipob_mail_sub_consent_line( ipob_mail_sub_consent_text() ) . '</p>'
+		. '<p class="ipob-sub-fine">Every morning at about 07:30 IST. Unsubscribe in one click from any email.</p>'
 		. '</form></div>';
 }
 add_shortcode( 'ipob_mail_signup', 'ipob_mail_signup_form_html' );
@@ -499,7 +584,10 @@ function ipob_mail_sub_rewrite_form( $html ) {
 	}
 	// The banner still promises "at 8:00 AM IST"; the Brief goes out at 07:30. Only that fragment changes.
 	if ( false !== strpos( $html, 'at 8:00 AM IST' ) ) {
-		$html = str_replace( 'at 8:00 AM IST', 'on weekday mornings at about 07:30 IST', $html );
+		$html = str_replace( 'at 8:00 AM IST', 'every morning at about 07:30 IST', $html );
+	}
+	if ( false !== strpos( $html, 'on weekday mornings at about 07:30 IST' ) ) {
+		$html = str_replace( 'on weekday mornings at about 07:30 IST', 'every morning at about 07:30 IST', $html );
 	}
 	if ( false === strpos( $html, 'signup-form-inline' ) || false === strpos( $html, 'brief_email' ) ) {
 		return $html;
@@ -553,7 +641,7 @@ function ipob_mail_sub_handle_signup() {
 
 	// Suppressed or unsubscribed: neutral page, so we never claim "You're in" to someone we will not mail.
 	$neutral = empty( $result['ok'] ) && in_array( $result['reason'] ?? '', array( 'suppressed', 'unsubscribed' ), true );
-	ipob_mail_sub_go_thanks( $neutral );
+	ipob_mail_sub_go_thanks( $neutral, $neutral ? 0 : (int) ( $result['id'] ?? 0 ) );
 }
 
 /**
@@ -754,3 +842,65 @@ add_action(
 		ipob_mail_sub_mark_unsubscribed( $email );
 	}
 );
+
+// ---- /email/partners/ (optional partner opt-in, withdrawal, and the link in emails) -------------------------
+add_action(
+	'parse_request',
+	function ( $wp ) {
+		$path = trim( (string) $wp->request, '/' );
+		if ( 'email/partners' !== $path ) {
+			return;
+		}
+		nocache_headers();
+		header( 'X-Robots-Tag: noindex, nofollow' );
+		do_action( 'litespeed_control_set_nocache', 'ipob-mail partner choices' );
+
+		$post   = 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? 'GET' );
+		$source = $post ? $_POST : $_GET; // phpcs:ignore WordPress.Security.NonceVerification -- signed key is the check
+		$key    = isset( $source['k'] ) ? sanitize_text_field( wp_unslash( $source['k'] ) ) : '';
+		$sig    = isset( $source['t'] ) ? sanitize_text_field( wp_unslash( $source['t'] ) ) : '';
+
+		$rec = ipob_mail_partners_find( $key, $sig );
+		if ( ! $rec ) {
+			ipob_mail_page( 400, 'Link not recognised', '<p>This link is incomplete or has expired. Use the “Stop partner sharing” link in any IPO Bulletin email, or write to <a href="mailto:' . IPOB_MAIL_GRIEVANCE . '">' . IPOB_MAIL_GRIEVANCE . '</a>.</p>' );
+		}
+
+		$action = $post && isset( $_POST['ipob_partners_action'] ) ? sanitize_key( wp_unslash( $_POST['ipob_partners_action'] ) ) : '';
+		$done   = '';
+		if ( '' !== $action ) {
+			$res  = ipob_mail_partners_apply( $key, $sig, $action );
+			$done = ! empty( $res['ok'] ) ? $res['state'] : '';
+		}
+
+		$on   = ipob_mail_partners_opted_in( $rec );
+		$self = esc_url( ipob_mail_partners_url( $rec->ID ) );
+
+		if ( 'yes' === $done ) {
+			ipob_mail_page( 200, 'You are in', '<p>Thank you — we may now share your details with selected partners, as described in the <a href="' . esc_url( ipob_mail_data_use_url() ) . '">Data Use Notice</a>. You can stop this any time with one click.</p>' . ipob_mail_partners_stop_form( $self ) );
+		}
+		if ( 'no' === $done ) {
+			ipob_mail_page( 200, 'Stopped', '<p>Done — your details will not be shared with partners. Everything else about your subscription stays the same.</p>' );
+		}
+
+		if ( $on ) {
+			ipob_mail_page( 200, 'Partner offers', '<p>You are currently included in partner offers. You can stop at any time.</p>' . ipob_mail_partners_stop_form( $self ) );
+		}
+
+		ipob_mail_page(
+			200,
+			'Partner offers',
+			'<p>' . esc_html( ipob_mail_sub_partners_text() ) . '</p>'
+			. '<form method="post" action="' . $self . '"><input type="hidden" name="k" value="' . esc_attr( $key ) . '">'
+			. '<input type="hidden" name="t" value="' . esc_attr( $sig ) . '">'
+			. '<input type="hidden" name="ipob_partners_action" value="yes"><button type="submit">Yes, include me</button></form>'
+		);
+	},
+	0
+);
+
+/** The one-click "stop partner sharing" form, reused on the management page. */
+function ipob_mail_partners_stop_form( $action_url ) {
+	return '<form method="post" action="' . esc_url( $action_url ) . '">'
+		. '<input type="hidden" name="ipob_partners_action" value="no">'
+		. '<button type="submit">Stop partner sharing</button></form>';
+}

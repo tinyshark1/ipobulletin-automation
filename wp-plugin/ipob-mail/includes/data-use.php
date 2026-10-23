@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IPOB_MAIL_DATA_USE_VERSION = '2026-10-24b';
+const IPOB_MAIL_DATA_USE_VERSION = '2026-10-24c';
 
 /** The notice body (rendered inside the theme header/footer). */
 function ipob_mail_data_use_html() {
@@ -52,13 +52,22 @@ function ipob_mail_data_use_html() {
 			'Why we use it',
 			'(1) To send you the IPO Bulletin Morning Brief and other emails you asked for. (2) To send you promotions '
 			. 'and sponsored offers from IPO Bulletin and its advertisers inside our own emails. (3) To measure and improve '
-			. 'our emails and site. (4) Only if you ticked the second box: to share or sell your email address and sign-up '
-			. 'details to selected partners and advertisers so they can contact you with their offers.'
+			. 'our emails and site. (4) Only if you clicked “Yes, include me” after subscribing: to share or sell your email '
+			. 'address and sign-up details to selected partners and advertisers so they can contact you with their offers. '
+			. 'Nothing is shared or sold before that click, and subscribing does not include you in partner offers.'
+		)
+		. $section(
+			'Partner sharing is optional, and you can stop it',
+			'Signing up does not share your details with anyone. After you subscribe we offer a separate, optional '
+			. 'opt-in (“Want offers from our partners too?”). If you never click it, nothing is shared. If you do, you can '
+			. 'stop at any time with the one-click <a href="' . esc_url( home_url( '/email/partners/' ) ) . '">Stop partner '
+			. 'sharing</a> link in any IPO Bulletin email, or by writing to the grievance address below. Our emails carry '
+			. 'that link in the footer.'
 		)
 		. $section(
 			'Who can see it',
 			'Our service providers who help us run the site and send email, under contract. Selected partners and '
-			. 'advertisers, only if you ticked the second box. Authorities, where the law requires it. We do not use your '
+			. 'advertisers, only if you clicked the partner opt-in. Authorities, where the law requires it. We do not use your '
 			. 'data for any purpose that is not listed on this page; if we add one, we will update this page, change its '
 			. 'version, and ask for your consent again where the law requires.'
 		)

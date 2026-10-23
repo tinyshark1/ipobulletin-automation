@@ -202,7 +202,7 @@ function sub_post( $over = array() ) {
 ipob_t_reset();
 ok( 'valid submission passes', '' === ipob_mail_sub_validate( sub_post(), '1.2.3.4' ) );
 ok( 'honeypot is rejected', 'honeypot' === ipob_mail_sub_validate( sub_post( array( 'ipob_sub_extra' => 'x' ) ), '1.2.3.5' ) );
-ok( 'missing consent is rejected', 'consent' === ipob_mail_sub_validate( sub_post( array( 'ipob_sub_consent' => '' ) ), '1.2.3.6' ) );
+ok( 'no consent field is needed (subscribe is the affirmative action)', '' === ipob_mail_sub_validate( sub_post(), '1.2.3.6' ) );
 ok( 'bad address is rejected', 'email' === ipob_mail_sub_validate( sub_post( array( 'brief_email' => 'not-an-address' ) ), '1.2.3.7' ) );
 ok( 'a blank token is rejected', 'token' === ipob_mail_sub_validate( sub_post( array( 'ipob_sub_token' => '' ) ), '1.2.3.8' ) );
 
@@ -245,7 +245,7 @@ ok( 'a record is created', $id > 0 );
 ok( 'the address is stored normalised', 'reader.one@example.com' === get_post_meta( $id, 'subscriber_email' ) );
 ok( 'the record starts pending', 'pending' === ipob_mail_sub_status( get_post( $id ) ) );
 ok( 'consent wording is stored verbatim', ipob_mail_sub_consent_text() === get_post_meta( $id, '_ipob_consent_text' ) );
-ok( 'consent version is stored', '2026-10-24b' === get_post_meta( $id, '_ipob_consent_version' ) );
+ok( 'consent version is stored', '2026-10-24c' === get_post_meta( $id, '_ipob_consent_version' ) );
 ok( 'consent time is stored as UTC ISO-8601', gmdate( 'c', 1790000000 ) === get_post_meta( $id, '_ipob_consent_at' ), (string) get_post_meta( $id, '_ipob_consent_at' ) );
 ok( 'consent source is stored', 'footer-form:home' === get_post_meta( $id, '_ipob_consent_source' ) );
 
@@ -307,7 +307,7 @@ ok( 'the form posts (no GET)', false !== strpos( $form, 'method="post"' ) && fal
 ok( 'the form carries a cache-safe token (no nonce)', false !== strpos( $form, 'ipob_sub_token' ) && false === strpos( $form, 'ipob_sub_nonce' ) );
 ok( 'the form carries the honeypot', false !== strpos( $form, 'ipob_sub_extra' ) );
 ok( 'the form posts to admin-post.php with the action', false !== strpos( $form, 'admin-post.php' ) && false !== strpos( $form, 'ipob_mail_subscribe' ) );
-ok( 'consent is unticked by default', false === strpos( $form, 'ipob_sub_consent" value="1" checked' ) && false !== strpos( $form, 'name="ipob_sub_consent"' ) );
+ok( 'there is no consent checkbox to pre-tick', false === strpos( $form, 'type="checkbox"' ) && false !== strpos( $form, 'By subscribing you agree to our' ) );
 ok( 'consent links to the privacy policy', false !== strpos( $form, 'privacy-policy' ) );
 ok( 'the promise matches the 07:30 IST schedule', false !== strpos( $form, '07:30 IST' ) && false === strpos( $form, '8:00 AM' ) );
 ok( 'the form carries no stored address', false === strpos( $form, 'brief_email=' ) );
@@ -383,17 +383,19 @@ $css_out = array();
 $css_rc  = 0;
 exec( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __FILE__ ) . ' css-once 2>&1', $css_out, $css_rc );
 ok( 'the form CSS is printed once per page', 0 === $css_rc && '1,0' === trim( implode( '', $css_out ) ), 'got: ' . trim( implode( '', $css_out ) ) );
-ok( 'the form has the required consent box', false !== strpos( $form1, 'name="ipob_sub_consent"' ) );
-ok( 'the form has the optional partners box', false !== strpos( $form1, 'name="ipob_sub_consent_partners"' ) );
-ok( 'both boxes are unticked', false === strpos( $form1, 'checked' ) );
+ok( 'the form has no checkboxes at all', false === strpos( $form1, 'type="checkbox"' ) && false === strpos( $form1, 'ipob_sub_consent' ) );
+ok( 'the agreement line is present once', 1 === substr_count( $form1, 'By subscribing you agree to our' ) );
+ok( 'the agreement line links Terms, Privacy Policy and Data Use Notice', false !== strpos( $form1, 'terms-and-conditions' ) && false !== strpos( $form1, 'privacy-policy' ) && false !== strpos( $form1, '/email/data-use/' ) );
 ok( 'the consent sentence links the Data Use Notice', false !== strpos( $form1, '/email/data-use/' ) );
 ok( 'the form wrapper has the ipob-brief id', false !== strpos( $form1, 'id="ipob-brief"' ) );
-ok( 'the consent version was bumped', '2026-10-24b' === IPOB_MAIL_SUB_CONSENT_VER );
+ok( 'the consent version was bumped', '2026-10-24c' === IPOB_MAIL_SUB_CONSENT_VER );
 
-$with800 = '<p>delivered straight to your inbox at 8:00 AM IST.</p>';
-$without = '<p>delivered straight to your inbox on weekday mornings at about 07:30 IST.</p>';
-ok( 'the 8:00 AM fragment is replaced when present', false !== strpos( ipob_mail_sub_rewrite_form( $with800 ), 'on weekday mornings at about 07:30 IST' ) && false === strpos( ipob_mail_sub_rewrite_form( $with800 ), 'at 8:00 AM IST' ) );
-ok( 'nothing changes when the fragment is absent', $without === ipob_mail_sub_rewrite_form( $without ) );
+$with800  = '<p>delivered straight to your inbox at 8:00 AM IST.</p>';
+$weekday  = '<p>delivered straight to your inbox on weekday mornings at about 07:30 IST.</p>';
+$without  = '<p>delivered straight to your inbox soon.</p>';
+ok( 'the 8:00 AM fragment becomes "every morning"', false !== strpos( ipob_mail_sub_rewrite_form( $with800 ), 'every morning at about 07:30 IST' ) && false === strpos( ipob_mail_sub_rewrite_form( $with800 ), '8:00 AM' ) );
+ok( 'the old "weekday mornings" wording is corrected too', false !== strpos( ipob_mail_sub_rewrite_form( $weekday ), 'every morning at about 07:30 IST' ) );
+ok( 'nothing changes when no fragment is present', $without === ipob_mail_sub_rewrite_form( $without ) );
 
 // 12. THANK-YOU PAGE ---------------------------------------------------------------------------------------
 require_once __DIR__ . '/../includes/thanks.php';
@@ -401,18 +403,20 @@ wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_
 $thanks = ipob_mail_thanks_html();
 ok( 'the thank-you page has the confirmed label', false !== strpos( $thanks, 'Subscription confirmed' ) );
 ok( 'the thank-you page has the heading', false !== strpos( $thanks, 'Welcome to IPO Bulletin' ) );
-ok( 'the thank-you page explains what arrives', false !== strpos( $thanks, 'What lands in your inbox' ) );
+ok( 'the thank-you page explains what arrives', false !== strpos( $thanks, '07:30 Brief' ) && false !== strpos( $thanks, 'Grey-market moves' ) && false !== strpos( $thanks, 'Allotment links' ) );
+ok( 'the thank-you hero is gradient and has the pulsing check', false !== strpos( $thanks, 'linear-gradient(135deg,#0f766e' ) && false !== strpos( $thanks, 'ipob-t-check' ) );
+ok( 'CSS confetti exists and respects reduced motion', false !== strpos( $thanks, 'ipob-t-confetti' ) && false !== strpos( $thanks, '@media(prefers-reduced-motion:reduce)' ) );
 ok( 'the thank-you page has the promise', false !== strpos( $thanks, 'Our promise' ) );
 ok( 'the thank-you page has the 30-second step', false !== strpos( $thanks, 'Do this now (30 seconds)' ) );
 ok( 'the thank-you page links the Contact page', false !== strpos( $thanks, '/contact-us/' ) );
-ok( 'the thank-you page shows recent posts when there are any', false !== strpos( $thanks, 'While you are here' ) );
+ok( 'the thank-you page shows recent posts when there are any', false !== strpos( $thanks, 'Fresh from the desk' ) );
 ok( 'the thank-you page has the two buttons', false !== strpos( $thanks, '/upcoming-ipos/' ) && false !== strpos( $thanks, '/ipo-calendar/' ) );
 ok( 'the thank-you page carries no address', ! preg_match( '/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i', $thanks ) );
 $thanks_src = file_get_contents( __DIR__ . '/../includes/thanks.php' );
 ok( 'the thank-you page is noindexed and not cached', false !== strpos( $thanks_src, 'X-Robots-Tag: noindex, nofollow' ) && false !== strpos( $thanks_src, 'nocache_headers()' ) );
 
 // Fix 1: the promise must not contradict the partner consent box.
-ok( 'the promise matches the consent boxes', false !== strpos( $thanks, 'only share your details with partners if you ticked the second box' ) );
+ok( 'the promise matches the opt-in model', false !== strpos( $thanks, 'only share your details with partners if you opt in' ) );
 ok( 'the old absolute promise is gone', false === strpos( $thanks, 'We use your email only to send IPO Bulletin emails' ) );
 ok( 'the promise links the Data Use Notice', false !== strpos( $thanks, '/email/data-use/' ) );
 
@@ -440,9 +444,57 @@ $du = ipob_mail_data_use_html();
 foreach ( array( 'What we collect', 'Why we use it', 'Who can see it', 'How long we keep it', 'Your choices and rights', 'Age' ) as $heading ) {
 	ok( 'the Data Use Notice has the section: ' . $heading, false !== strpos( $du, $heading ) );
 }
-ok( 'the Data Use Notice shows its version', false !== strpos( $du, '2026-10-24b' ) );
+ok( 'the Data Use Notice shows its version', false !== strpos( $du, '2026-10-24c' ) );
+ok( 'the Data Use Notice says sharing is opt-in only', false !== strpos( $du, 'Nothing is shared or sold before that click' ) );
+ok( 'the Data Use Notice links the partner management page', false !== strpos( $du, '/email/partners/' ) );
 ok( 'the Data Use Notice links the Privacy Policy', false !== strpos( $du, '/privacy-policy/' ) );
 ok( 'the Data Use Notice names the grievance address', false !== strpos( $du, 'grievance@ipobulletin.com' ) );
+
+// 14. PARTNER OPT-IN: separate, optional, signed, POST-only ------------------------------------------------
+ipob_t_reset();
+$pp = ipob_mail_sub_process_signup( 'partner2@example.com', false, '203.0.113.20', 'footer-form:home', 1790000000 );
+ok( 'signing up stores partner sharing as no', 'no' === get_post_meta( $pp['id'], '_ipob_consent_partners' ) );
+$pkey = ipob_mail_partners_key( $pp['id'] );
+$psig = ipob_mail_partners_sig( $pkey );
+$purl = ipob_mail_partners_url( $pp['id'] );
+ok( 'the partner URL carries a signed key and no address', false !== strpos( $purl, '/email/partners/' ) && false === strpos( $purl, '@' ) );
+
+$opt = ipob_mail_partners_apply( $pkey, $psig, 'yes', 1790000100 );
+ok( 'the opt-in click records yes', ! empty( $opt['ok'] ) && 'yes' === $opt['state'] );
+ok( 'the opt-in stores its proof', 'yes' === get_post_meta( $pp['id'], '_ipob_consent_partners' )
+	&& ipob_mail_sub_partners_text() === get_post_meta( $pp['id'], '_ipob_consent_partners_text' )
+	&& gmdate( 'c', 1790000100 ) === get_post_meta( $pp['id'], '_ipob_consent_partners_at' )
+	&& '2026-10-24c' === get_post_meta( $pp['id'], '_ipob_consent_partners_version' ) );
+
+$forged = ipob_mail_partners_apply( $pkey, str_repeat( 'f', 32 ), 'yes', 1790000200 );
+ok( 'a forged signature cannot opt anyone in', empty( $forged['ok'] ) && 'link' === $forged['reason'] );
+ok( 'the forged attempt changed nothing', 'yes' === get_post_meta( $pp['id'], '_ipob_consent_partners' )
+	&& gmdate( 'c', 1790000100 ) === get_post_meta( $pp['id'], '_ipob_consent_partners_at' ) );
+ok( 'an unknown key is refused', empty( ipob_mail_partners_apply( str_repeat( 'a', 32 ), ipob_mail_partners_sig( str_repeat( 'a', 32 ) ), 'yes' )['ok'] ) );
+ok( 'an invalid action is refused', empty( ipob_mail_partners_apply( $pkey, $psig, 'maybe' )['ok'] ) );
+
+$wd = ipob_mail_partners_apply( $pkey, $psig, 'no', 1790000300 );
+ok( 'the withdraw click sets no', ! empty( $wd['ok'] ) && 'no' === $wd['state'] );
+ok( 'withdrawing clears the stored partner wording', 'no' === get_post_meta( $pp['id'], '_ipob_consent_partners' )
+	&& '' === get_post_meta( $pp['id'], '_ipob_consent_partners_text' )
+	&& '' === get_post_meta( $pp['id'], '_ipob_consent_partners_at' ) );
+ok( 'withdrawing records when it happened', '' !== (string) get_post_meta( $pp['id'], '_ipob_consent_partners_withdrawn_at' ) );
+
+$counts3 = ipob_mail_subscribers_payload( true );
+ok( 'withdrawn partners are not counted as opted in', 0 === $counts3['partners_opt_in'], json_encode( $counts3 ) );
+
+// The thanks page offers the opt-in only for a verifiable record, never a checkbox.
+$rec2 = get_post( $pp['id'] );
+$thanks_on = ipob_mail_thanks_html( false, $rec2 );
+ok( 'the thanks page offers the optional opt-in card', false !== strpos( $thanks_on, 'Want offers from our partners too? (optional)' ) );
+ok( 'the opt-in card is a POST form, not a checkbox', false !== strpos( $thanks_on, 'method="post"' ) && false === strpos( $thanks_on, 'type="checkbox"' ) );
+ok( 'the opt-in card has a plain "No thanks" link', false !== strpos( $thanks_on, 'No thanks' ) );
+ok( 'the thanks page without a key shows no opt-in card', false === strpos( ipob_mail_thanks_html( false, null ), 'Want offers from our partners' ) );
+
+// Wording: every morning, never "weekday mornings".
+$plain_thanks = ipob_mail_thanks_html( false, null );
+ok( 'the thanks page says every morning', false !== strpos( $plain_thanks, 'Every morning at about 07:30 IST' ) && false === strpos( $plain_thanks, 'weekday mornings' ) );
+ok( 'the form says every morning', false !== strpos( $form1, 'Every morning at about 07:30 IST' ) && false === strpos( $form1, 'weekday mornings' ) );
 
 echo "\n" . ( 0 === $fail ? 'ALL TESTS PASSED' : $fail . ' TEST(S) FAILED' ) . "\n";
 
