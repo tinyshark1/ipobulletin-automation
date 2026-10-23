@@ -139,10 +139,40 @@ def validate_title_seo(title: str, site_suffix: str = " - IPO Bulletin") -> Tupl
     return (len(issues) == 0, issues)
 
 
+def _truncate_at_word_boundary(text: str, limit: int) -> str:
+    """
+    Trim text to at most `limit` characters without ever cutting a word in half.
+
+    Returns the longest whole-word prefix that fits. If even the first word is
+    longer than the limit, the whole word is returned (an over-long but intact
+    word is better than a truncated one; validate_title_seo will flag it).
+    """
+    text = re.sub(r"\s+", " ", (text or "").strip())
+    if len(text) <= limit:
+        return text
+
+    words = text.split(" ")
+    kept = []
+    cur = 0
+    for word in words:
+        add = len(word) + (1 if kept else 0)
+        if cur + add <= limit:
+            kept.append(word)
+            cur += add
+        else:
+            break
+
+    if not kept:
+        return words[0]
+
+    return " ".join(kept)
+
+
 def repair_title_seo(title: str, max_total_chars: int = 65, site_suffix: str = " - IPO Bulletin") -> str:
     """
     Replaces corporate jargon and trims trailing filler so that title + site suffix
     remains right around ~60 characters (strictly <= max_total_chars).
+    Every cut happens on a word boundary; no word is ever split.
     """
     t = (title or "").strip()
     if not t:
@@ -165,7 +195,7 @@ def repair_title_seo(title: str, max_total_chars: int = 65, site_suffix: str = "
     if len(t) > max_title_len:
         parts = re.split(r"\s*(?::|—|–)\s*", t, maxsplit=1)
         if len(parts) == 2:
-            entity_part, hook_part = parts[0], parts[1]
+            entity_part, hook_part = parts[0].strip(), parts[1].strip()
             if len(entity_part) + 2 < max_title_len:
                 words = hook_part.split()
                 short_hook = []
@@ -178,38 +208,45 @@ def repair_title_seo(title: str, max_total_chars: int = 65, site_suffix: str = "
                         break
                 if short_hook:
                     t = f"{entity_part}: {' '.join(short_hook)}"
-            else:
-                t = entity_part[:max_title_len]
-        else:
-            words = t.split()
-            short = []
-            cur = 0
-            for w in words:
-                if cur + len(w) + (1 if short else 0) <= max_title_len:
-                    short.append(w)
-                    cur += len(w) + (1 if len(short) > 1 else 0)
                 else:
-                    break
-            t = " ".join(short)
+                    t = entity_part
+            else:
+                # Entity alone is too long: trim it on a word boundary, never mid-word.
+                t = _truncate_at_word_boundary(entity_part, max_title_len)
+        else:
+            t = _truncate_at_word_boundary(t, max_title_len)
 
     t = re.sub(r"[,:–—\-]\s*$", "", t).strip()
+    # Drop a dangling connective left by the cut ("... Unblock &" / "... Payout and").
+    t = re.sub(r"\s+(?:&|and|or|of|for|with|the|a|an|to|in|on|at|by)\s*$", "", t, flags=re.IGNORECASE).strip()
     return t
 
 
 def validate_meta_description(excerpt: str) -> Tuple[bool, List[str]]:
-    """Validates that meta description is within 150–160 characters per master rules."""
+    """
+    Validates the meta description against the 150–160 character target.
+
+    Only an over-long description is a blocking issue (it is repairable by
+    trimming). A short description is reported as a note but NOT treated as a
+    failure: the editorial rule forbids padding it with boilerplate, so a short
+    but honest description must never stop a post from publishing.
+    """
     issues = []
     e = (excerpt or "").strip()
     if not e:
         return False, ["empty meta description"]
 
     length = len(e)
-    if length < 145:
-        issues.append(f"meta description too short ({length} chars; target 150–160 chars)")
-    elif length > 165:
+    if length > 165:
         issues.append(f"meta description too long ({length} chars; target 150–160 chars)")
+    elif length < 145:
+        # Reported for the audit, never blocking: we never pad meta text.
+        issues.append(
+            f"meta description short ({length} chars; target 150–160 chars) — accepted, never padded"
+        )
 
-    return (len(issues) == 0, issues)
+    blocking = [i for i in issues if not i.endswith("never padded")]
+    return (len(blocking) == 0, issues)
 
 
 logger = logging.getLogger(__name__)

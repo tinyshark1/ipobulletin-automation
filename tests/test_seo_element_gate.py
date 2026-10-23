@@ -88,10 +88,11 @@ def test_meta_description_repair_and_validation():
     ok, _ = validate_meta_description(repaired)
     assert ok is True
 
-    # Validation check detects short description without padding
+    # Short description: reported for the audit but NOT blocking (we never pad it,
+    # so a short honest description must not stop a post from publishing).
     ok_short, issues_short = validate_meta_description(short_desc)
-    assert ok_short is False
-    assert any("too short" in i for i in issues_short)
+    assert ok_short is True
+    assert any("short" in i and "never padded" in i for i in issues_short)
 
 
 def test_image_alt_text():

@@ -41,3 +41,33 @@ def test_meta_description_short_never_padded():
     repaired = repair_meta_description(short_meta)
     # Editorial rule: never pad boilerplate
     assert repaired == short_meta or repaired == short_meta + "."
+
+
+def _assert_no_split_words(original: str, repaired: str):
+    """Every word in the repaired title must be a complete word of the original."""
+    orig_words = set(original.replace(":", " ").replace("—", " ").replace("–", " ").split())
+    for word in repaired.replace(":", " ").replace("—", " ").replace("–", " ").split():
+        assert word in orig_words, f"word '{word}' was cut or invented (repaired: '{repaired}')"
+
+
+def test_long_entity_before_separator_is_not_cut_mid_word():
+    # 52-char entity + separator: the old code did entity_part[:max_title_len],
+    # which sliced "Financial Servi" mid-word.
+    title = "Tata Capital Financial Services NBFC Lending Arm IPO: Valuation Benchmark and Peer Comparison"
+    repaired = repair_title_seo(title, max_total_chars=65, site_suffix=" - IPO Bulletin")
+    _assert_no_split_words(title, repaired)
+    assert len(repaired) + len(" - IPO Bulletin") <= 68, repaired
+
+
+def test_long_title_without_separator_is_not_cut_mid_word():
+    title = "Explaining the complete allotment and refund timeline for retail investors applying to SME issues"
+    repaired = repair_title_seo(title, max_total_chars=65, site_suffix=" - IPO Bulletin")
+    _assert_no_split_words(title, repaired)
+    assert len(repaired) + len(" - IPO Bulletin") <= 68, repaired
+
+
+def test_repaired_title_never_ends_with_dangling_separator():
+    title = "IPO Refund Process: UPI Mandate Unblock, T+3 Timeline, Registrar Delays and What Investors Should Expect"
+    repaired = repair_title_seo(title, max_total_chars=65, site_suffix=" - IPO Bulletin")
+    assert not repaired.endswith((",", ":", "—", "–", "-")), repaired
+    _assert_no_split_words(title, repaired)
