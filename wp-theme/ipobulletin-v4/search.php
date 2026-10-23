@@ -34,10 +34,10 @@ $total_results = $has_query ? (int) $wp_query->found_posts : 0;
 			</p>
 		<?php else : ?>
 			<h1 class="hero-title" style="margin-bottom:8px;">
-				Search IPO Bulletin
+				Type a company or IPO name
 			</h1>
 			<p class="hero-sub" style="margin-bottom:16px;">
-				Type a company or IPO name
+				Search across all IPO filings, allotment updates, grey market figures, and investor guides.
 			</p>
 		<?php endif; ?>
 

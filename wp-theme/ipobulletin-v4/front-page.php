@@ -35,7 +35,11 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 			<div class="hero-card">
 				<div>
 					<div class="hero-pill-row">
-						<span class="badge-teal">⭐ Top Market Story</span>
+						<?php
+						$cats = get_the_category( $hero_post->ID );
+						$cat_name = ! empty( $cats ) ? $cats[0]->name : 'IPO Analysis';
+						?>
+						<span class="badge-teal">🏷️ <?php echo esc_html( $cat_name ); ?></span>
 						<span style="font-size:12px; color:var(--text-muted); font-weight:600;">
 							<?php echo esc_html( get_the_date( 'j M Y', $hero_post->ID ) ); ?>
 						</span>
