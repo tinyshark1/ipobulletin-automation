@@ -147,8 +147,13 @@ def test_sync_updates_cache_and_increments_counter(tmp_path):
     # Initial sync: calls GMP (gap allows both if timed or sequential mock)
     # Simulate first call at T=0
     t0 = D_TODAY
+    # 2.0.0 (N8): the day's first run fetches the calendar before the GMP. This test is about the
+    # GMP-only refresh, so mark today's calendar as already fetched.
+    seeded = IG.load_cache(cache_file)
+    seeded["_meta"]["calendar_date_ist"] = t0.strftime("%Y-%m-%d")
+    IG.save_cache(seeded, cache_file)
     res = IG.sync_ipoguru(api_key=SECRET_KEY, cache_path=cache_file, now_dt=t0, opener=mock_successful_opener)
-    # The first call (GMP) succeeds and records call
+    # The GMP call succeeds and records the call
     assert len(res["gmp"]) == 1
     assert res["gmp"][0]["slug"] == "alpha-tech"
     assert res["_meta"]["calls_today"] >= 1
