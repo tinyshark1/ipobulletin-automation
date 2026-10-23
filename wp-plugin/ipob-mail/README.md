@@ -1,4 +1,4 @@
-# IPO Bulletin Mail (`ipob-mail`) — v2.0.1
+# IPO Bulletin Mail (`ipob-mail`) — v2.0.2
 
 Small companion plugin for subscriber email sent by the publishing pipeline (`mailer/`).
 
@@ -29,7 +29,7 @@ Small companion plugin for subscriber email sent by the publishing pipeline (`ma
   whether it is autoloaded (it should not be), blocked alert count, unsubscribe count.
 * Personal pages are `no-cache`, `noindex` and excluded from LiteSpeed cache; the address is shown masked.
 
-## Newsletter sign-up (2.0.1)
+## Newsletter sign-up (2.0.2)
 
 The plugin now owns sign-up end to end; the theme no longer handles the address.
 
@@ -72,7 +72,12 @@ The plugin now owns sign-up end to end; the theme no longer handles the address.
 * **Wording** — "weekday mornings at about 07:30 IST", matching `morning-brief.yml` (`cron: 0 2 * * *` = 07:30 IST).
   The output rewrite also replaces the old banner fragment `at 8:00 AM IST` when it appears.
 * **`/email/thanks/`** — thank-you page served by the plugin inside the theme's header and footer, `noindex`,
-  never cached, no address anywhere.
+  never cached, no address anywhere. Its promise sentence matches the consent boxes ("we send you IPO Bulletin
+  emails, and only share your details with partners if you ticked the second box") and links the Data Use Notice.
+  A suppressed or unsubscribed address gets a neutral page instead ("Thanks. If this address can receive our emails,
+  you will hear from us shortly."), so the page never claims a subscription we will not honour.
+* **"While you are here"** on that page is a live `WP_Query` for the three newest published posts (title links); it
+  is not sample copy, and the section is skipped when there are no posts.
 * **`/email/data-use/`** — the Data Use Notice (version `2026-10-24b`), indexable, short cache, linked from both
   consent sentences and from the welcome email footer. **Needs legal review before the share/sale wording is relied on.**
 * **Consent records** — box 1: `_ipob_consent_text` / `_version` (`2026-10-24b`) / `_at` / `_source`. Box 2:
@@ -80,8 +85,8 @@ The plugin now owns sign-up end to end; the theme no longer handles the address.
   before 2.0.1 have no partners key, which counts as `no` — the ~4 old subscribers never agreed to partner sharing.
 * **Counts** — `?count_only=1` and `wp ipob-mail counts` include `partners_opt_in` (a number only).
 
-Tests: `php wp-plugin/ipob-mail/tests/test-subscribe.php` (110 assertions) and
-`php wp-plugin/ipob-mail/tests/test-welcome.php` (19) — no WordPress, no database, no email is sent.
+Tests: `php wp-plugin/ipob-mail/tests/test-subscribe.php` (120 assertions) and
+`php wp-plugin/ipob-mail/tests/test-welcome.php` (21) — no WordPress, no database, no email is sent.
 
 ## Install
 Upgrading: upload the new zip and choose "Replace current with uploaded"; settings, preferences, the

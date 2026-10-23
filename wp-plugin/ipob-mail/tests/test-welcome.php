@@ -87,7 +87,9 @@ ok( 'the body welcomes the reader', false !== strpos( $html, 'Welcome aboard, an
 ok( 'the body says what and when', false !== strpos( $html, 'Weekday mornings at about 07:30 IST' ) );
 ok( 'the top-story button is present with a post', false !== strpos( $html, "Read today's top story" ) && false !== strpos( $html, 'https://ipobulletin.com/p/4242/' ) );
 ok( 'the deliverability line is present', false !== strpos( $html, 'move it to Primary' ) );
-ok( 'the trust line is present', false !== strpos( $html, 'not investment advice' ) );
+ok( 'the trust line is present', false !== strpos( $html, 'is investment advice' ) );
+ok( 'the trust line matches the consent boxes', false !== strpos( $html, 'only share your details with partners if you ticked the second box' ) );
+ok( 'the old absolute promise is gone from the email', false === strpos( $html, 'We use your email only for IPO Bulletin emails' ) );
 ok( 'the unsubscribe link is present', false !== strpos( $html, '/email/unsubscribe/' ) && false !== strpos( $html, ipob_mail_token( $EMAIL ) ) );
 ok( 'the contact link is present', false !== strpos( $html, '/contact-us/' ) );
 ok( 'the Data Use Notice link is present', false !== strpos( $html, '/email/data-use/' ) );

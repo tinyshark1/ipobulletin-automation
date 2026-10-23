@@ -370,8 +370,9 @@ function ipob_mail_sub_redirect( $code ) {
 }
 
 /** Success always lands on the thank-you page; the URL carries no address. */
-function ipob_mail_sub_go_thanks() {
-	wp_safe_redirect( ipob_mail_sub_thanks_url() );
+function ipob_mail_sub_go_thanks( $neutral = false ) {
+	$url = $neutral ? add_query_arg( 'state', 'neutral', ipob_mail_sub_thanks_url() ) : ipob_mail_sub_thanks_url();
+	wp_safe_redirect( $url );
 	exit;
 }
 
@@ -549,7 +550,10 @@ function ipob_mail_sub_handle_signup() {
 	if ( empty( $result['ok'] ) && 'store' === ( $result['reason'] ?? '' ) ) {
 		ipob_mail_sub_redirect( 'error' );
 	}
-	ipob_mail_sub_go_thanks();                           // same page for new, repeat and suppressed
+
+	// Suppressed or unsubscribed: neutral page, so we never claim "You're in" to someone we will not mail.
+	$neutral = empty( $result['ok'] ) && in_array( $result['reason'] ?? '', array( 'suppressed', 'unsubscribed' ), true );
+	ipob_mail_sub_go_thanks( $neutral );
 }
 
 /**
@@ -569,6 +573,11 @@ function ipob_mail_sub_process_signup( $email, $partners, $ip, $source, $now = n
 
 	if ( ipob_mail_is_suppressed( $email ) || ipob_mail_inactive_safe( $email ) ) {
 		return array( 'ok' => false, 'reason' => 'suppressed', 'already' => (bool) $already, 'welcomed' => false, 'id' => 0 );
+	}
+
+	// A record the reader already unsubscribed is not silently re-added either.
+	if ( $existing && 'unsubscribed' === ipob_mail_sub_status( $existing ) ) {
+		return array( 'ok' => false, 'reason' => 'unsubscribed', 'already' => false, 'welcomed' => false, 'id' => (int) $existing->ID );
 	}
 
 	$id = ipob_mail_sub_upsert_pending( $email, $source );

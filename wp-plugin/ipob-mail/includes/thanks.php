@@ -23,8 +23,14 @@ function ipob_mail_thanks_recent_posts( $n = 3 ) {
 	return is_array( $posts ) ? $posts : array();
 }
 
+/** True when the visitor should get the neutral copy (suppressed or unsubscribed address). */
+function ipob_mail_thanks_is_neutral() {
+	$state = isset( $_GET['state'] ) ? sanitize_key( wp_unslash( $_GET['state'] ) ) : '';
+	return 'neutral' === $state;
+}
+
 /** The body of the page (everything between the theme header and footer). */
-function ipob_mail_thanks_html() {
+function ipob_mail_thanks_html( $neutral = false ) {
 	$recent = ipob_mail_thanks_recent_posts( 3 );
 
 	$items = '';
@@ -42,6 +48,23 @@ function ipob_mail_thanks_html() {
 			. '<a class="ipob-thanks-btn" href="' . esc_url( home_url( '/upcoming-ipos/' ) ) . '">Upcoming IPOs</a>'
 			. '<a class="ipob-thanks-btn ipob-thanks-btn-ghost" href="' . esc_url( home_url( '/ipo-calendar/' ) ) . '">IPO calendar</a>'
 			. '</p></section>';
+	}
+
+	if ( $neutral ) {
+		return '<style>'
+			. '.ipob-thanks{max-width:640px;margin:0 auto;padding:32px 16px 56px;color:var(--text-main,#0f172a);'
+			. 'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65}'
+			. '.ipob-thanks h1{font-size:clamp(24px,5vw,32px);line-height:1.2;margin:0 0 14px;font-weight:800}'
+			. '.ipob-thanks p{margin:0 0 16px;font-size:17px}'
+			. '.ipob-thanks-close{color:var(--text-muted,#475569);font-size:15px}'
+			. '.ipob-thanks a{color:var(--brand-accent,#0d9488);text-decoration:underline}'
+			. '</style>'
+			. '<main class="ipob-thanks">'
+			. '<h1>Thanks.</h1>'
+			. '<p>If this address can receive our emails, you will hear from us shortly.</p>'
+			. '<p class="ipob-thanks-close">Questions or ideas? Tell us on the <a href="'
+			. esc_url( home_url( '/contact-us/' ) ) . '">Contact page</a>.</p>'
+			. '</main>';
 	}
 
 	return '<style>'
@@ -75,8 +98,9 @@ function ipob_mail_thanks_html() {
 		. 'Plain-English explainers with no jargon and no hype. Honest numbers with their sources, and grey-market '
 		. 'data always labelled unofficial.</p></section>'
 		. '<section class="ipob-thanks-card"><h2>Our promise</h2>'
-		. '<p>We use your email only to send IPO Bulletin emails, and you can leave in one click from any message. '
-		. 'Nothing we publish is investment advice.</p></section>'
+		. '<p>We send you IPO Bulletin emails, and only share your details with partners if you ticked the second box. '
+		. 'You can leave or withdraw in one click from any email. Nothing we publish is investment advice. '
+		. 'Details in our <a href="' . esc_url( home_url( '/email/data-use/' ) ) . '">Data Use Notice</a>.</p></section>'
 		. '<section class="ipob-thanks-card"><h2>Do this now (30 seconds)</h2>'
 		. '<p>Open our welcome email (check Spam or Promotions) and move it to your Primary inbox, so tomorrow&rsquo;s '
 		. 'Brief lands where you will see it.</p></section>'
@@ -104,7 +128,7 @@ add_action(
 
 		status_header( 200 );
 		get_header();
-		echo ipob_mail_thanks_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- built with esc_* above
+		echo ipob_mail_thanks_html( ipob_mail_thanks_is_neutral() ); // phpcs:ignore WordPress.Security.EscapeOutput -- built with esc_* above
 		get_footer();
 		exit;
 	},

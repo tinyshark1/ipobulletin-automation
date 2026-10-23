@@ -397,7 +397,7 @@ ok( 'nothing changes when the fragment is absent', $without === ipob_mail_sub_re
 
 // 12. THANK-YOU PAGE ---------------------------------------------------------------------------------------
 require_once __DIR__ . '/../includes/thanks.php';
-wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Tata Capital IPO GMP today' ) );
+wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Unique Fixture Headline ABC123' ) );
 $thanks = ipob_mail_thanks_html();
 ok( 'the thank-you page has the confirmed label', false !== strpos( $thanks, 'Subscription confirmed' ) );
 ok( 'the thank-you page has the heading', false !== strpos( $thanks, 'Welcome to IPO Bulletin' ) );
@@ -410,6 +410,29 @@ ok( 'the thank-you page has the two buttons', false !== strpos( $thanks, '/upcom
 ok( 'the thank-you page carries no address', ! preg_match( '/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i', $thanks ) );
 $thanks_src = file_get_contents( __DIR__ . '/../includes/thanks.php' );
 ok( 'the thank-you page is noindexed and not cached', false !== strpos( $thanks_src, 'X-Robots-Tag: noindex, nofollow' ) && false !== strpos( $thanks_src, 'nocache_headers()' ) );
+
+// Fix 1: the promise must not contradict the partner consent box.
+ok( 'the promise matches the consent boxes', false !== strpos( $thanks, 'only share your details with partners if you ticked the second box' ) );
+ok( 'the old absolute promise is gone', false === strpos( $thanks, 'We use your email only to send IPO Bulletin emails' ) );
+ok( 'the promise links the Data Use Notice', false !== strpos( $thanks, '/email/data-use/' ) );
+
+// Fix 3: the "While you are here" links are the real latest posts, never sample text.
+ok( 'recent posts come from the query, not hardcoded copy', false !== strpos( $thanks, 'Unique Fixture Headline ABC123' ) );
+ok( 'no sample headline is baked into the page', false === strpos( $thanks, 'Tata Capital' ) );
+
+// Fix 2: suppressed or unsubscribed sign-ups get the neutral page.
+ok( 'the neutral thank-you copy exists', false !== strpos( ipob_mail_thanks_html( true ), 'If this address can receive our emails, you will hear from us shortly.' ) );
+ok( 'the neutral page never claims "You\'re in"', false === strpos( ipob_mail_thanks_html( true ), 'You' ) || false === strpos( ipob_mail_thanks_html( true ), 'in. Welcome' ) );
+ok( 'the confirmed page still says the reader is in', false !== strpos( ipob_mail_thanks_html( false ), 'Welcome to IPO Bulletin' ) );
+
+// A record the reader already unsubscribed is not silently re-added and gets no email.
+ipob_t_reset();
+$un_id = wp_insert_post( array( 'post_type' => 'ipob_subscriber', 'post_status' => 'publish', 'post_title' => 'gone.again@example.com' ) );
+update_post_meta( $un_id, '_ipob_sub_status', 'unsubscribed' );
+$un = ipob_mail_sub_process_signup( 'gone.again@example.com', false, '203.0.113.9', 'footer-form:home', 1790000000 );
+ok( 'an unsubscribed record is not re-added', empty( $un['ok'] ) && 'unsubscribed' === $un['reason'] );
+ok( 'an unsubscribed record receives no welcome email', 0 === count( $GLOBALS['ipob_t']['welcome'] ) );
+ok( 'the unsubscribed record keeps its status', 'unsubscribed' === get_post_meta( $un_id, '_ipob_sub_status' ) );
 
 // 13. DATA USE NOTICE --------------------------------------------------------------------------------------
 require_once __DIR__ . '/../includes/data-use.php';
