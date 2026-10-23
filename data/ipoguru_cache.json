@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-10-22T18:56:38.409742+05:30",
-    "last_call_timestamp": "2026-10-22T18:56:38.409742+05:30",
-    "calls_today": 2,
-    "call_date_ist": "2026-10-22",
+    "updated_at": "2026-10-23T11:31:25.861083+05:30",
+    "last_call_timestamp": "2026-10-23T11:31:25.861083+05:30",
+    "calls_today": 1,
+    "call_date_ist": "2026-10-23",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,6 +12,25 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/)."
   },
   "gmp": [
+    {
+      "slug": "core4-engineers-sme-ipo",
+      "name": "Core4 Engineers",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "88-93",
+      "issue_price": "93",
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": "0",
+        "estimated_listing_price": 93,
+        "updated_at": "2026-10-23T05:54:07.000000Z",
+        "updated_at_label": "23 Oct 2026, 11:24 AM IST"
+      }
+    },
     {
       "slug": "jio-platforms-ipo",
       "name": "Jio Platforms",
@@ -22,13 +41,13 @@
       "price_band": "1065-1119",
       "issue_price": "1119",
       "gmp": {
-        "price": "240",
-        "percentage": "21.45",
+        "price": "244",
+        "percentage": "21.81",
         "kostak": null,
-        "subject_to_sauda": "2000,4700,15500",
-        "estimated_listing_price": 1359,
-        "updated_at": "2026-10-22T13:06:07.000000Z",
-        "updated_at_label": "22 Oct 2026, 06:36 PM IST"
+        "subject_to_sauda": "2000,4000,14000",
+        "estimated_listing_price": 1363,
+        "updated_at": "2026-10-23T05:54:03.000000Z",
+        "updated_at_label": "23 Oct 2026, 11:24 AM IST"
       }
     },
     {
@@ -41,13 +60,13 @@
       "price_band": "660-693",
       "issue_price": "693",
       "gmp": {
-        "price": "10",
-        "percentage": "1.44",
+        "price": "9",
+        "percentage": "1.30",
         "kostak": null,
         "subject_to_sauda": "200,,2800",
-        "estimated_listing_price": 703,
-        "updated_at": "2026-10-22T13:06:07.000000Z",
-        "updated_at_label": "22 Oct 2026, 06:36 PM IST"
+        "estimated_listing_price": 702,
+        "updated_at": "2026-10-23T05:54:03.000000Z",
+        "updated_at_label": "23 Oct 2026, 11:24 AM IST"
       }
     }
   ],
