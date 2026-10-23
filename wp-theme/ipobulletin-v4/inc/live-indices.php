@@ -131,7 +131,7 @@ function ipob_get_ticker_indices() {
 	$out = array();
 	if ( $feed && ! empty( $feed['indices'] ) ) {
 		$raw_indices    = $feed['indices'];
-		$overall_source = ! empty( $feed['source'] ) ? $feed['source'] : 'Yahoo Finance via IPO Bulletin API';
+		$overall_source = ! empty( $feed['source'] ) ? $feed['source'] : 'IPO Bulletin';
 		$updated_at_ist = ! empty( $feed['updated_at_ist'] ) ? $feed['updated_at_ist'] : '';
 
 		foreach ( $raw_indices as $label => $data ) {
@@ -193,10 +193,10 @@ function ipob_get_ticker_indices() {
 			'change_pct' => null,
 			'time'       => null,
 			'as_of'      => $now_ist,
-			'source'     => 'Yahoo Finance via IPO Bulletin API',
+			'source'     => 'IPO Bulletin',
 		);
 	}
-	$out['_source']        = 'Yahoo Finance via IPO Bulletin API';
+	$out['_source']        = 'IPO Bulletin';
 	$out['_updated_at_ist'] = $now_ist;
 	return $out;
 }

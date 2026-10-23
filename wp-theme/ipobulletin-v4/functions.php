@@ -233,7 +233,7 @@ function ipob_get_current_ist_time() {
 function ipob_get_live_market_status() {
 	$indices = function_exists( 'ipob_get_ticker_indices' ) ? ipob_get_ticker_indices() : array();
 
-	$source = ! empty( $indices['_source'] ) ? $indices['_source'] : 'Yahoo Finance via IPO Bulletin API';
+	$source = ! empty( $indices['_source'] ) ? $indices['_source'] : 'IPO Bulletin';
 	$timestamp = ! empty( $indices['_updated_at_ist'] ) ? $indices['_updated_at_ist'] : '';
 
 	if ( empty( $timestamp ) ) {
@@ -432,6 +432,181 @@ function ipob_search_query_limit( $query ) {
 	if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
 		$query->set( 'posts_per_page', 10 );
 	}
+}
+
+/** ---------- Empty Search Title (N1-FIX) ---------- */
+// An empty search (?s=) otherwise renders an empty title part, giving " - IPO Bulletin".
+add_filter( 'document_title_parts', 'ipob_empty_search_title' );
+function ipob_empty_search_title( $parts ) {
+	if ( is_search() && ! is_admin() && '' === trim( (string) get_search_query( false ) ) ) {
+		$parts['title'] = 'Search IPO Bulletin';
+	}
+	return $parts;
+}
+
+/**
+ * Resolve a post's primary category (N1-FIX).
+ * Order: AIOSEO primary term -> Yoast primary term -> first category by name,
+ * skipping Uncategorized. Returns WP_Term or null.
+ */
+/**
+ * The one badge every template uses: the post's primary category, linked. Empty string when the post
+ * has no category, unless a fallback label is given (then an unlinked span with that label).
+ */
+function ipob_primary_category_badge( $post_id = 0, $class = 'badge-teal', $fallback = '' ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	$cat     = ipob_get_primary_category( $post_id );
+
+	if ( ! $cat || empty( $cat->term_id ) ) {
+		if ( '' === (string) $fallback ) {
+			return '';
+		}
+		return '<span class="' . esc_attr( $class ) . '">' . esc_html( $fallback ) . '</span>';
+	}
+
+	return '<a class="' . esc_attr( $class ) . '" href="' . esc_url( get_category_link( $cat->term_id ) ) . '">'
+		. esc_html( $cat->name ) . '</a>';
+}
+
+/**
+ * Card text for a lot size on an OPEN issue: "12 Shares", or "To be announced" when no feed has it.
+ * Never "n/a" - the issue is open, so the size simply is not published yet.
+ */
+function ipob_lot_text( $lot ) {
+	$v = trim( (string) $lot );
+	if ( '' === $v || '—' === $v || 'TBA' === $v || 'To be announced' === $v ) {
+		return 'To be announced';
+	}
+	return $v . ' Shares';
+}
+
+/** Card text for the grey-market premium: the number, or "To be announced" when no source has it. */
+function ipob_gmp_text( $gmp ) {
+	$v = trim( (string) $gmp );
+	$low = strtolower( $v );
+	$low = preg_replace( '/^gmp\s*/', '', $low );          // a legacy data layer sends 'GMP n/a'
+	if ( '' === $low || '—' === $low || 'n/a' === $low || 'tba' === $low ) {
+		return 'To be announced';
+	}
+	return $v;
+}
+
+/** "Updated 23 Oct 2026, 6:00 PM IST" when the feed gives a time, else an empty string. */
+function ipob_gmp_updated_label( $updated ) {
+	$v = trim( (string) $updated );
+	return '' === $v ? '' : 'Updated ' . $v;
+}
+
+/**
+ * The hero pill: "Top Market Story" unless the hero post is filed under IPO Guides, in which case the
+ * primary-category badge (linked) takes its place. One helper, so the template carries no rule.
+ */
+function ipob_hero_badge( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	$cat     = ipob_get_primary_category( $post_id );
+
+	if ( $cat && ! empty( $cat->slug ) && 'ipo-guides' === $cat->slug ) {
+		return ipob_primary_category_badge( $post_id, 'badge-teal', 'IPO Guides' );
+	}
+
+	return '<span class="badge-teal">⭐ Top Market Story</span>';
+}
+
+/** Cards reserve a thumbnail slot; images stay off until this filter returns true (N9, 4.0.6). */
+function ipob_card_images_enabled() {
+	return (bool) apply_filters( 'ipob_show_card_images', false );
+}
+
+/**
+ * The media slot at the top of a card. With images disabled it is an empty, fixed-ratio block, so the
+ * layout never jumps when they are switched on later. No inline styles: .card-media lives in style.css.
+ */
+function ipob_card_media( $post_id = 0, $size = 'medium_large' ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+
+	if ( ipob_card_images_enabled() ) {
+		$thumb = function_exists( 'ipob_get_safe_post_thumbnail_html' )
+			? ipob_get_safe_post_thumbnail_html( $post_id, $size, 'post-card-thumb' )
+			: ( has_post_thumbnail( $post_id )
+				? get_the_post_thumbnail( $post_id, $size, array(
+					'class'   => 'post-card-thumb',
+					'loading' => 'lazy',
+					'alt'     => esc_attr( get_the_title( $post_id ) ),
+				) )
+				: '' );
+
+		if ( ! empty( $thumb ) ) {
+			return '<a class="card-media" href="' . esc_url( get_permalink( $post_id ) ) . '" tabindex="-1" aria-hidden="true">'
+				. $thumb . '</a>';
+		}
+	}
+
+	return '<div class="card-media card-media-empty" aria-hidden="true"></div>';
+}
+
+function ipob_get_primary_category( $post_id ) {
+	$post_id = (int) $post_id;
+	if ( $post_id <= 0 ) {
+		return null;
+	}
+
+	// AIOSEO: primary term lives on aioseo()->standalone->primaryTerm (Pro feature;
+	// the Lite class exists but always returns false). Verified in AIOSEO 5.0.4 source:
+	// app/Common/Standalone/PrimaryTerm.php:56 and app/Common/Standalone/Standalone.php:126.
+	// Guarded three ways so a plugin change can never fatal the home page.
+	if ( function_exists( 'aioseo' ) ) {
+		try {
+			$aioseo = aioseo();
+			if (
+				$aioseo
+				&& isset( $aioseo->standalone )
+				&& isset( $aioseo->standalone->primaryTerm )
+				&& method_exists( $aioseo->standalone->primaryTerm, 'getPrimaryTerm' )
+			) {
+				$term = $aioseo->standalone->primaryTerm->getPrimaryTerm( $post_id, 'category' );
+				if ( $term && ! is_wp_error( $term ) && isset( $term->term_id ) ) {
+					return $term;
+				}
+			}
+		} catch ( \Throwable $e ) {
+			// AIOSEO unavailable or its API changed - fall through to the next source.
+			unset( $e );
+		}
+	}
+
+	// Yoast: WPSEO_Primary_Term is a class, not a function.
+	if ( class_exists( 'WPSEO_Primary_Term' ) ) {
+		try {
+			$primary = new WPSEO_Primary_Term( 'category', $post_id );
+			$term_id = $primary->get_primary_term();
+			if ( $term_id ) {
+				$term = get_term( $term_id, 'category' );
+				if ( $term && ! is_wp_error( $term ) && isset( $term->term_id ) ) {
+					return $term;
+				}
+			}
+		} catch ( \Throwable $e ) {
+			unset( $e );
+		}
+	}
+
+	$cats = get_the_category( $post_id );
+	if ( empty( $cats ) || ! is_array( $cats ) ) {
+		return null;
+	}
+
+	usort( $cats, function( $a, $b ) {
+		return strcmp( $a->name, $b->name );
+	} );
+
+	foreach ( $cats as $cat ) {
+		if ( 'uncategorized' === $cat->slug || 1 === (int) $cat->term_id ) {
+			continue;
+		}
+		return $cat;
+	}
+
+	return null;
 }
 
 /** ---------- Search Robots: Noindex, Follow on Search Pages ---------- */

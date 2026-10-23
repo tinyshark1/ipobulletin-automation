@@ -520,6 +520,11 @@ class IPOB_Data {
 		return $formatted;
 	}
 
+	/** Board label for a card: SME or Mainboard, never 'Sme'. */
+	public static function board_label( $board ) {
+		return 'sme' === strtolower( (string) $board ) ? 'SME' : 'Mainboard';
+	}
+
 	/** Helper for v4 templates: returns array of open IPOs */
 	public static function get_open_ipos() {
 		$snapshot = self::get_merged_snapshot();
@@ -529,7 +534,7 @@ class IPOB_Data {
 
 		$formatted = array();
 		foreach ( $open as $o ) {
-			$gmp_str = 'GMP n/a';
+			$gmp_str = 'To be announced';
 			if ( isset( $o['gmp'] ) && $o['gmp'] !== null && $o['gmp'] !== '' && '—' !== $o['gmp'] ) {
 				$gmp_str = '₹' . $o['gmp'];
 			}
@@ -543,7 +548,7 @@ class IPOB_Data {
 
 			$formatted[] = array(
 				'name'         => $o['name'],
-				'board'        => ucfirst( $o['board'] ?? 'mainboard' ),
+				'board'        => self::board_label( $o['board'] ?? 'mainboard' ),
 				'price_band'   => $o['price_band'] ?: '—',
 				'lot_size'     => $o['lot_size'] ?? '—',
 				'subscription' => $sub_str,

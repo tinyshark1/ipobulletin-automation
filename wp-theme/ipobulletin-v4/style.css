@@ -1789,6 +1789,10 @@ body.category-guides form.ipob-follow {
   word-break: break-all;
 }
 
-
-
-
+/* 4.0.6 - card media slot, GMP label, archive date. No fonts, no scripts, fixed ratios (no layout shift). */
+.card-media{display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;margin-bottom:12px;background:rgba(148,163,184,.12)}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media-empty{background:linear-gradient(135deg,rgba(30,58,138,.14),rgba(15,32,66,.06))}
+.gmp-label{color:var(--text-muted);font-size:12px}
+.gmp-updated{font-size:10px;font-weight:600;color:var(--text-light)}
+.post-meta-date{font-size:12px;color:var(--text-muted);margin-left:6px}

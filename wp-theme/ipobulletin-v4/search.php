@@ -76,7 +76,8 @@ $total_results = $has_query ? (int) $wp_query->found_posts : 0;
 					</a>
 				<?php endif; ?>
 				<div>
-					<span class="badge-teal" style="margin-bottom:8px;"><?php echo esc_html( get_the_date( 'j M Y' ) ); ?></span>
+					<?php echo ipob_primary_category_badge( get_the_ID(), 'badge-teal', 'IPO Analysis' ); ?>
+					<span class="post-meta-date"><?php echo esc_html( get_the_date( 'j M Y' ) ); ?></span>
 					<h3 class="ipo-name" style="font-size:16px; margin-bottom:8px;">
 						<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
 					</h3>
