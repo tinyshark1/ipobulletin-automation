@@ -428,8 +428,8 @@ $h1 = $term_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 	if ( '' !== $listing_date ) {
 		$faq[] = array( 'q' => 'When does it list?', 'a' => 'The expected listing date is ' . ipob_short_date( $listing_date ) . '.' );
 	}
-	if ( '' !== (string) $field( 'allotment_date' ) ) {
-		$faq[] = array( 'q' => 'When is allotment finalised?', 'a' => 'Allotment is expected around ' . ipob_short_date( (string) $field( 'allotment_date' ) ) . '.' );
+	if ( '' !== (string) $f( 'allotment_date' ) ) {
+		$faq[] = array( 'q' => 'When is allotment finalised?', 'a' => 'Allotment is expected around ' . ipob_short_date( (string) $f( 'allotment_date' ) ) . '.' );
 	}
 	$faq[] = array( 'q' => 'How do I apply?', 'a' => 'Apply through your broker or bank app using UPI or ASBA; the amount is blocked in your account and debited only after allotment.' );
 	$faq[] = array( 'q' => 'Is the GMP official?', 'a' => 'No. The grey-market premium is unofficial and unregulated; it is not a forecast of the listing price.' );
