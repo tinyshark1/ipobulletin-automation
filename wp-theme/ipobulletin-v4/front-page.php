@@ -239,10 +239,10 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 		</div>
 
 		<div class="ipo-card-grid">
-			<?php foreach ( $feed_posts as $post_item ) : ?>
+			<?php foreach ( $feed_posts as $feed_index => $post_item ) : ?>
 			<article class="ipo-card">
 				<?php // 4.0.6: reserved thumbnail slot (images still off), then the primary-category badge. ?>
-				<?php echo ipob_card_media( $post_item->ID ); ?>
+				<?php echo ipob_card_media( $post_item->ID, 'medium_large', 0 === $feed_index ); ?>
 				<div>
 					<?php echo ipob_primary_category_badge( $post_item->ID, 'badge-teal', 'IPO Analysis' ); ?>
 					<h3 class="ipo-name" style="margin:8px 0; font-size:16px;">

@@ -129,14 +129,15 @@ add_action( 'customize_register', function( $wp_customize ) {
         ),
     ) );
 
-    // Live Ticker Display
-    $wp_customize->add_setting( 'ipob_enable_live_ticker', array(
-        'default'           => '1',
-        'sanitize_callback' => 'sanitize_text_field',
+    // Live Ticker Display (4.0.7: a NEW key; the rc15 key ipob_enable_live_ticker is ignored on purpose)
+    $wp_customize->add_setting( 'ipob_ticker_visible', array(
+        'default'           => true,
+        'sanitize_callback' => 'wp_validate_boolean',
     ) );
-    $wp_customize->add_control( 'ipob_enable_live_ticker', array(
-        'label'    => __( 'Enable Live Market Ticker', 'ipobulletin' ),
-        'section'  => 'ipob_theme4_options',
-        'type'     => 'checkbox',
+    $wp_customize->add_control( 'ipob_ticker_visible', array(
+        'label'       => __( 'Show the live market ticker', 'ipobulletin' ),
+        'description' => __( 'On by default. The old "Enable Live Market Ticker" setting is ignored: it was stored per theme folder, which is why the strip vanished after an update.', 'ipobulletin' ),
+        'section'     => 'ipob_theme4_options',
+        'type'        => 'checkbox',
     ) );
 } );

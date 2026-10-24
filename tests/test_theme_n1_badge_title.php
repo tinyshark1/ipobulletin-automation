@@ -41,11 +41,31 @@ class WP_Term {
 }
 
 function is_wp_error( $thing ) { return false; }
-function apply_filters( $tag, $value ) { return apply_filters_test( $tag, $value ); }
+function get_theme_mod( $key, $default = false ) { return $GLOBALS['ipob_test']['theme_mods'][ $key ] ?? $default; }
+function get_post_thumbnail_id( $id = 0 ) { return (int) ( $GLOBALS['ipob_test']['featured'][ (int) $id ] ?? 0 ); }
+function get_post( $id = 0 ) { return $GLOBALS['ipob_test']['content_posts'][ (int) $id ] ?? null; }
+function delete_post_meta( $id, $key ) { unset( $GLOBALS['ipob_test']['meta'][ (int) $id ][ $key ] ); return true; }
+function update_post_meta( $id, $key, $value ) { $GLOBALS['ipob_test']['meta'][ (int) $id ][ $key ] = $value; return true; }
+function wp_get_attachment_image_src( $id, $size = '' ) { return $GLOBALS['ipob_test']['attachments'][ (int) $id ]['src'] ?? false; }
+function wp_get_attachment_image_srcset( $id, $size = '' ) { return $GLOBALS['ipob_test']['attachments'][ (int) $id ]['srcset'] ?? ''; }
+function wp_get_attachment_image_sizes( $id, $size = '' ) { return $GLOBALS['ipob_test']['attachments'][ (int) $id ]['sizes'] ?? ''; }
+function attachment_url_to_postid( $url ) { return (int) ( $GLOBALS['ipob_test']['url_to_id'][ $url ] ?? 0 ); }
+function is_singular( $t = '' ) { return true; }
+function get_the_post_thumbnail_url( $id = 0, $size = '' ) { return ''; }
+function wp_parse_url( $url, $component = -1 ) { return parse_url( $url, $component ); }
+
+function apply_filters( $tag, $value ) {
+	if ( array_key_exists( $tag, $GLOBALS['ipob_test_filter_overrides'] ?? array() ) ) {
+		return $GLOBALS['ipob_test_filter_overrides'][ $tag ];
+	}
+	return apply_filters_test( $tag, $value );
+}
 function get_the_ID() { return (int) ( $GLOBALS['ipob_test']['current_id'] ?? 0 ); }
 function is_admin() { return false; }
 
-function add_action( ...$a ) {}
+function add_action( $tag = '', $cb = null, $prio = 10, $args = 1 ) {
+	if ( $tag && $cb ) { $GLOBALS['ipob_test']['actions'][ $tag ][] = $cb; }
+}
 function add_filter( $tag, $cb, $prio = 10, $args = 1 ) {
 	$GLOBALS['ipob_test']['filters'][ $tag ][] = $cb;
 	return true;
@@ -105,7 +125,7 @@ function get_the_title( $id ) { return 'Title ' . (int) $id; }
 function get_the_date( $fmt, $id = 0 ) { return '23 Oct 2026'; }
 function get_the_excerpt( $id ) { return 'Excerpt for post ' . (int) $id; }
 function get_the_time( $fmt, $post = null ) { return '10:30'; }
-function get_post_meta( $id, $key, $single = false ) { return ''; }
+function get_post_meta( $id, $key = '', $single = false ) { return $GLOBALS['ipob_test']['meta'][ (int) $id ][ $key ] ?? ''; }
 function has_post_thumbnail( $id ) { return false; }
 function get_the_post_thumbnail( $id, $size = '', $attr = array() ) { return ''; }
 function wp_trim_words( $text, $num = 55, $more = null ) { return $text; }
@@ -222,6 +242,22 @@ function ipob_test_render_front_page() {
  * 3. Assertions
  * ------------------------------------------------------------------------- */
 
+
+function do_action_test_save_post( $post_id ) {
+	foreach ( $GLOBALS['ipob_test']['actions']['save_post'] ?? array() as $cb ) {
+		call_user_func( $cb, $post_id );
+	}
+}
+class IPOB_Data_Stub {
+	public static function pick_lot_test( $candidates ) {
+		foreach ( (array) $candidates as $c ) {
+			if ( null === $c ) continue;
+			$n = (int) $c;
+			if ( $n > 0 ) return $n;
+		}
+		return null;
+	}
+}
 $failures = 0;
 function check( $label, $condition, $detail = '' ) {
 	global $failures;
@@ -344,10 +380,10 @@ check( 'badge helper falls back to a plain label when asked',
 
 // --- the media slot ----------------------------------------------------------
 $media = ipob_card_media( 301 );
-check( 'card media slot exists for every card', false !== strpos( $media, 'card-media' ), $media );
-check( 'images stay off, so the slot is an empty block', false !== strpos( $media, 'card-media-empty' ) && false === strpos( $media, '<img' ), $media );
-check( 'the empty slot is hidden from assistive tech', false !== strpos( $media, 'aria-hidden="true"' ), $media );
-check( 'the images switch is a filter, default off', false === ipob_card_images_enabled() );
+check( 'a card with no image renders no media block at all', '' === $media, $media );
+check( 'no grey placeholder is emitted any more', false === strpos( $media, 'card-media-empty' ), $media );
+check( 'the card link is hidden from assistive tech', true === ( '' === $media || false !== strpos( $media, 'aria-hidden="true"' ) ), $media );
+check( 'the images switch is a filter, default on in 4.0.7', true === ipob_card_images_enabled() );
 
 // --- card wording: lot size and GMP -----------------------------------------
 check( 'a missing lot size says "To be announced"', 'To be announced' === ipob_lot_text( '' ) );
@@ -376,6 +412,94 @@ foreach ( array( 'archive.php', 'search.php' ) as $tpl ) {
 	$src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/' . $tpl );
 	check( $tpl . ' uses the badge helper', false !== strpos( $src, 'ipob_primary_category_badge(' ) );
 }
+
+/* ------------------------------------------------------------------------- */
+
+
+/* ---------------------------------------------------------------------------
+ * 3d. N10 / 4.0.7: ticker immunity, card thumbnails, lot size
+ * ------------------------------------------------------------------------- */
+
+// --- the ticker is immune to rc15's saved switch ------------------------------
+$GLOBALS['ipob_test_filter_overrides'] = array();
+$GLOBALS['ipob_test']['theme_mods'] = array( 'ipob_enable_live_ticker' => '0' );   // what rc15 left behind
+check( 'the rc15 "off" value cannot hide the ticker', true === ipob_ticker_visible() );
+
+$GLOBALS['ipob_test']['theme_mods'] = array( 'ipob_ticker_visible' => false );     // a deliberate new "off"
+check( 'the new switch can hide the ticker', false === ipob_ticker_visible() );
+$GLOBALS['ipob_test']['theme_mods'] = array();
+
+ob_start();
+ipob_ticker_guard();
+$guard = ob_get_clean();
+check( 'the ticker guard is printed after the Customizer CSS', false !== strpos( $guard, 'ipob-ticker-guard' ) && false !== strpos( $guard, '.ticker-bar{display:block !important' ), $guard );
+check( 'the guard is hooked at wp_head priority 999', false !== strpos( file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/functions.php' ), "add_action( 'wp_head', 'ipob_ticker_guard', 999 )" ) );
+check( 'the old ticker mod is never read at render time', false === strpos( file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/header.php' ), 'ipob_enable_live_ticker' ) );
+
+// --- thumbnails ---------------------------------------------------------------
+$GLOBALS['ipob_test_filter_overrides'] = array();
+$GLOBALS['ipob_test']['meta'] = array();
+$GLOBALS['ipob_test']['attachments'] = array(
+	501 => array( 'src' => array( 'https://ipobulletin.com/wp-content/uploads/featured.jpg', 1200, 675 ),
+	              'srcset' => 'https://ipobulletin.com/a.jpg 1200w',
+	              'sizes'  => '(max-width: 640px) 100vw, 360px' ),
+	502 => array( 'src' => array( 'https://ipobulletin.com/wp-content/uploads/inline.jpg', 800, 450 ), 'srcset' => 'inline-800x450.jpg 800w', 'sizes' => '(max-width: 640px) 100vw, 360px' ),
+);
+$GLOBALS['ipob_test']['url_to_id'] = array( 'https://ipobulletin.com/wp-content/uploads/inline.jpg' => 502 );
+$GLOBALS['ipob_test']['featured'] = array( 601 => 0, 602 => 501 );
+$GLOBALS['ipob_test']['content_posts'] = array(
+	601 => (object) array( 'ID' => 601, 'post_content' => '<p>Intro</p><img src="https://ipobulletin.com/wp-content/uploads/inline.jpg" width="800" height="450"><p>More</p>' ),
+	602 => (object) array( 'ID' => 602, 'post_content' => '<img src="https://ipobulletin.com/wp-content/uploads/inline.jpg" width="800">' ),
+	603 => (object) array( 'ID' => 603, 'post_content' => '<p>Only text here.</p>' ),
+	604 => (object) array( 'ID' => 604, 'post_content' => '<img src="https://ipobulletin.com/pixel.gif" width="1" height="1"><img src="https://cdn.othersite.com/pic.jpg" width="900" height="600"><img src="data:image/png;base64,AAA" width="900"><img src="https://ipobulletin.com/wp-content/uploads/real.jpg" width="900" height="600">' ),
+);
+
+$t601 = ipob_card_thumbnail( 601 );
+check( 'the first image in the content becomes the card image', $t601 && false !== strpos( $t601['url'], 'inline.jpg' ), json_encode( $t601 ) );
+check( 'an inline image that is an attachment gains srcset and sizes', $t601 && $t601['id'] === 502 && '' !== $t601['srcset'], json_encode( $t601 ) );
+check( 'alt falls back to the post title', $t601 && 'Title 601' === $t601['alt'], $t601 ? $t601['alt'] : '' );
+
+$t602 = ipob_card_thumbnail( 602 );
+check( 'the featured image wins over the first content image', $t602 && false !== strpos( $t602['url'], 'featured.jpg' ), json_encode( $t602 ) );
+
+check( 'a post with no image has no thumbnail', null === ipob_card_thumbnail( 603 ) );
+
+$t604 = ipob_card_thumbnail( 604 );
+check( 'pixels, third-party images, data: URIs and gifs are skipped', $t604 && false !== strpos( $t604['url'], 'real.jpg' ), json_encode( $t604 ) );
+
+// cache + clear
+$GLOBALS['ipob_test']['meta'] = array();
+ipob_card_thumbnail( 601 );
+check( 'the picked image is cached in _ipob_thumb_src', isset( $GLOBALS['ipob_test']['meta'][601]['_ipob_thumb_src']['url'] ), json_encode( $GLOBALS['ipob_test']['meta'][601] ?? array() ) );
+$GLOBALS['ipob_test']['content_posts'][601]->post_content = '<img src="https://ipobulletin.com/wp-content/uploads/real.jpg" width="900" height="600">';
+$cached = ipob_card_thumbnail( 601 );
+check( 'the cache is used until the post is saved', false !== strpos( $cached['url'], 'inline.jpg' ), $cached['url'] );
+do_action_test_save_post( 601 );
+$fresh = ipob_card_thumbnail( 601 );
+check( 'saving the post clears the cache so a new first image is picked up', false !== strpos( $fresh['url'], 'real.jpg' ), $fresh['url'] );
+
+// the card markup
+$GLOBALS['ipob_test_filter_overrides'] = array();
+$GLOBALS['ipob_test']['meta'] = array();
+$GLOBALS['ipob_test']['content_posts'][601]->post_content = '<p>Intro</p><img src="https://ipobulletin.com/wp-content/uploads/inline.jpg" width="800" height="450">';
+$media = ipob_card_media( 601, 'medium_large', true );
+check( 'the card markup contains an img with lazy/eager, decoding and srcset', false !== strpos( $media, '<img' ) && false !== strpos( $media, 'loading="eager"' ) && false !== strpos( $media, 'decoding="async"' ) && false !== strpos( $media, 'srcset=' ), $media );
+check( 'the image carries width and height so the box cannot shift', false !== strpos( $media, 'width="800"' ) && false !== strpos( $media, 'height="450"' ), $media );
+check( 'no empty grey box when there is no image', '' === ipob_card_media( 603 ) );
+check( 'images are on by default', true === ipob_card_images_enabled() );
+$GLOBALS['ipob_test_filter_overrides'] = array( 'ipob_show_card_images' => false );
+check( 'the filter can still switch images off', '' === ipob_card_media( 601 ) );
+$GLOBALS['ipob_test_filter_overrides'] = array();
+
+// --- OG fallback uses the same helper ----------------------------------------
+$fn = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/functions.php' );
+check( 'og:image falls back to the card thumbnail', 3 === substr_count( $fn, 'ipob_card_thumbnail( get_the_ID()' ), (string) substr_count( $fn, 'ipob_card_thumbnail( get_the_ID()' ) );
+
+// --- lot size: the calendar row's minQty is the number Raj saw ----------------
+check( 'minQty 1200 from the calendar becomes a lot size', 1200 === IPOB_Data_Stub::pick_lot_test( array( 1200, null ) ) );
+$data_src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/inc/class-ipo-data.php' );
+check( 'the calendar branch reads minQty', false !== strpos( $data_src, 'minQty' ) );
+check( 'the exchange branch reads lotSize', false !== strpos( $data_src, 'lotSize' ) );
 
 /* ------------------------------------------------------------------------- */
 

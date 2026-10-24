@@ -450,6 +450,31 @@ function ipob_empty_search_title( $parts ) {
  * skipping Uncategorized. Returns WP_Term or null.
  */
 /**
+ * Live ticker switch (4.0.7).
+ *
+ * The old control `ipob_enable_live_ticker` was saved per theme folder, so activating a new version in
+ * the folder `ipobulletin-v4` inherited rc15's saved value and the strip disappeared even though the
+ * code that renders it is identical. This reads a NEW key that rc15 never wrote, so no stale value can
+ * hide the ticker; a deliberate "off" in the new control still can.
+ */
+function ipob_ticker_visible() {
+	return (bool) apply_filters( 'ipob_ticker_visible', (bool) get_theme_mod( 'ipob_ticker_visible', true ) );
+}
+
+/**
+ * Guard printed AFTER the Customizer's Additional CSS (wp_head priority 101), so a leftover
+ * `.ticker-bar{display:none}` saved against this folder cannot win.
+ */
+function ipob_ticker_guard() {
+	if ( ! ipob_ticker_visible() ) {
+		return;
+	}
+	echo '<style id="ipob-ticker-guard">.ticker-bar{display:block !important;visibility:visible !important;'
+		. 'height:auto !important;overflow-x:auto !important}</style>' . "\n";
+}
+add_action( 'wp_head', 'ipob_ticker_guard', 999 );
+
+/**
  * The one badge every template uses: the post's primary category, linked. Empty string when the post
  * has no category, unless a fallback label is given (then an unlinked span with that label).
  */
@@ -514,34 +539,180 @@ function ipob_hero_badge( $post_id = 0 ) {
 
 /** Cards reserve a thumbnail slot; images stay off until this filter returns true (N9, 4.0.6). */
 function ipob_card_images_enabled() {
-	return (bool) apply_filters( 'ipob_show_card_images', false );
+	return (bool) apply_filters( 'ipob_show_card_images', true );   // 4.0.7: on by default
 }
 
 /**
- * The media slot at the top of a card. With images disabled it is an empty, fixed-ratio block, so the
- * layout never jumps when they are switched on later. No inline styles: .card-media lives in style.css.
+ * The image a card shows (4.0.7): the featured image, else the FIRST usable <img> in the post content.
+ * Cached in `_ipob_thumb_src` and cleared on save_post, so listing pages never parse content per view.
+ *
+ * Skipped: images under 100 px, `data:`/`blob:` URIs, SVG and GIF (usually emoji), and any URL on a
+ * different host - third-party images are never hotlinked.
+ *
+ * @return array{url:string,width:int,height:int,alt:string,srcset:string,sizes:string,id:int}|null
  */
-function ipob_card_media( $post_id = 0, $size = 'medium_large' ) {
-	$post_id = $post_id ? (int) $post_id : get_the_ID();
+function ipob_card_thumbnail( $post_id = 0, $size = 'medium_large' ) {
+	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+	if ( ! $post_id ) {
+		return null;
+	}
 
-	if ( ipob_card_images_enabled() ) {
-		$thumb = function_exists( 'ipob_get_safe_post_thumbnail_html' )
-			? ipob_get_safe_post_thumbnail_html( $post_id, $size, 'post-card-thumb' )
-			: ( has_post_thumbnail( $post_id )
-				? get_the_post_thumbnail( $post_id, $size, array(
-					'class'   => 'post-card-thumb',
-					'loading' => 'lazy',
-					'alt'     => esc_attr( get_the_title( $post_id ) ),
-				) )
-				: '' );
+	$cached = get_post_meta( $post_id, '_ipob_thumb_src', true );
+	if ( is_array( $cached ) && ! empty( $cached['url'] ) ) {
+		return $cached;
+	}
 
-		if ( ! empty( $thumb ) ) {
-			return '<a class="card-media" href="' . esc_url( get_permalink( $post_id ) ) . '" tabindex="-1" aria-hidden="true">'
-				. $thumb . '</a>';
+	$thumb = null;
+
+	$featured_id = (int) get_post_thumbnail_id( $post_id );
+	if ( $featured_id ) {
+		$thumb = ipob_thumb_from_attachment( $featured_id, $size, $post_id );
+	}
+
+	if ( ! $thumb ) {
+		$post = get_post( $post_id );
+		$src  = ( $post && ! empty( $post->post_content ) ) ? ipob_first_content_image( (string) $post->post_content ) : '';
+		if ( '' !== $src ) {
+			$attachment_id = (int) attachment_url_to_postid( $src );
+			$thumb         = $attachment_id
+				? ipob_thumb_from_attachment( $attachment_id, $size, $post_id )
+				: array( 'url' => $src, 'width' => 0, 'height' => 0, 'alt' => '', 'srcset' => '', 'sizes' => '', 'id' => 0 );
 		}
 	}
 
-	return '<div class="card-media card-media-empty" aria-hidden="true"></div>';
+	if ( $thumb ) {
+		update_post_meta( $post_id, '_ipob_thumb_src', $thumb );
+		return apply_filters( 'ipob_card_thumbnail', $thumb, $post_id );
+	}
+
+	return null;
+}
+
+/** Thumbnail array from an attachment, with srcset/sizes when WordPress can supply them. */
+function ipob_thumb_from_attachment( $attachment_id, $size, $post_id ) {
+	$src = wp_get_attachment_image_src( $attachment_id, $size );
+	if ( ! $src || empty( $src[0] ) ) {
+		return null;
+	}
+	$srcset = wp_get_attachment_image_srcset( $attachment_id, $size );
+	$sizes  = wp_get_attachment_image_sizes( $attachment_id, $size );
+	$alt    = (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true );
+	if ( '' === $alt ) {
+		$alt = (string) get_the_title( $post_id );
+	}
+	return array(
+		'url'    => (string) $src[0],
+		'width'  => (int) ( $src[1] ?? 0 ),
+		'height' => (int) ( $src[2] ?? 0 ),
+		'alt'    => $alt,
+		'srcset' => $srcset ? (string) $srcset : '',
+		'sizes'  => $sizes ? (string) $sizes : '',
+		'id'     => (int) $attachment_id,
+	);
+}
+
+/** The first <img src> in a post body that passes the rules; '' when there is none. */
+function ipob_first_content_image( $html ) {
+	$html = (string) $html;
+	if ( '' === trim( $html ) || false === stripos( $html, '<img' ) ) {
+		return '';
+	}
+
+	if ( class_exists( 'DOMDocument' ) ) {
+		$doc  = new DOMDocument();
+		$prev = libxml_use_internal_errors( true );
+		$doc->loadHTML( '<?xml encoding="utf-8" ?><div>' . $html . '</div>', LIBXML_NOWARNING | LIBXML_NOERROR );
+		libxml_clear_errors();
+		libxml_use_internal_errors( $prev );
+		foreach ( $doc->getElementsByTagName( 'img' ) as $img ) {
+			$candidate = ipob_usable_image_src(
+				(string) $img->getAttribute( 'src' ),
+				(string) $img->getAttribute( 'width' ),
+				(string) $img->getAttribute( 'height' )
+			);
+			if ( '' !== $candidate ) {
+				return $candidate;
+			}
+		}
+		return '';
+	}
+
+	if ( preg_match_all( '/<img\b[^>]*>/i', $html, $m ) ) {
+		foreach ( $m[0] as $tag ) {
+			preg_match( '/\bsrc\s*=\s*["\']([^"\']+)["\']/i', $tag, $sm );
+			preg_match( '/\bwidth\s*=\s*["\']?(\d+)/i', $tag, $wm );
+			$candidate = ipob_usable_image_src( $sm[1] ?? '', $wm[1] ?? '', '' );
+			if ( '' !== $candidate ) {
+				return $candidate;
+			}
+		}
+	}
+	return '';
+}
+
+/** '' unless the URL is a real same-site image that is not a tracking pixel, SVG, GIF, data: URI or emoji. */
+function ipob_usable_image_src( $src, $width = '', $height = '' ) {
+	$src = trim( (string) $src );
+	if ( '' === $src || 0 === stripos( $src, 'data:' ) || 0 === stripos( $src, 'blob:' ) ) {
+		return '';
+	}
+	if ( '' !== (string) $width && (int) $width > 0 && (int) $width < 100 ) {
+		return '';
+	}
+	if ( '' !== (string) $height && (int) $height > 0 && (int) $height < 100 ) {
+		return '';
+	}
+	$path = strtolower( (string) wp_parse_url( $src, PHP_URL_PATH ) );
+	if ( preg_match( '/\.(svg|gif)$/', $path ) ) {
+		return '';
+	}
+	if ( preg_match( '/emoji|wp-smiley/i', $src ) ) {
+		return '';
+	}
+	$host = strtolower( (string) wp_parse_url( $src, PHP_URL_HOST ) );
+	if ( '' === $host ) {
+		return $src;
+	}
+	$home = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	if ( '' !== $home && $host !== $home && 'www.' . $home !== $host && $home !== 'www.' . $host ) {
+		return '';
+	}
+	return $src;
+}
+
+/** Drop the cached thumbnail when a post changes, so a new first image is picked up. */
+add_action( 'save_post', function ( $post_id ) {
+	delete_post_meta( $post_id, '_ipob_thumb_src' );
+}, 10, 1 );
+
+/**
+ * The media block at the top of a card: the image when there is one, and NOTHING when there is not -
+ * an empty grey box is worse than no box.
+ */
+function ipob_card_media( $post_id = 0, $size = 'medium_large', $eager = false ) {
+	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+	if ( ! ipob_card_images_enabled() ) {
+		return '';
+	}
+
+	$thumb = ipob_card_thumbnail( $post_id, $size );
+	if ( ! $thumb ) {
+		return '';
+	}
+
+	$attrs = ' class="card-media-img" loading="' . ( $eager ? 'eager' : 'lazy' ) . '" decoding="async"';
+	if ( ! empty( $thumb['width'] ) && ! empty( $thumb['height'] ) ) {
+		$attrs .= ' width="' . (int) $thumb['width'] . '" height="' . (int) $thumb['height'] . '"';
+	}
+	if ( ! empty( $thumb['srcset'] ) ) {
+		$attrs .= ' srcset="' . esc_attr( $thumb['srcset'] ) . '"';
+	}
+	$attrs .= ' sizes="' . esc_attr( ! empty( $thumb['sizes'] ) ? $thumb['sizes'] : '(max-width: 640px) 100vw, 360px' ) . '"';
+	$attrs .= ' alt="' . esc_attr( $thumb['alt'] ) . '"';
+
+	return '<a class="card-media" href="' . esc_url( get_permalink( $post_id ) ) . '" tabindex="-1" aria-hidden="true">'
+		. '<img src="' . esc_url( $thumb['url'] ) . '"' . $attrs . '>'
+		. '</a>';
 }
 
 function ipob_get_primary_category( $post_id ) {
@@ -758,8 +929,10 @@ add_filter( 'aioseo_facebook_tags', function( $facebookTags ) {
 	}
 	if ( empty( $facebookTags['og:image'] ) ) {
 		$img = '';
-		if ( is_singular() && has_post_thumbnail() ) {
-			$img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+		if ( is_singular() ) {
+			// 4.0.7: featured image first, then the first image in the post - same helper as the cards.
+			$thumb = ipob_card_thumbnail( get_the_ID(), 'large' );
+			$img   = $thumb ? $thumb['url'] : '';
 		}
 		if ( empty( $img ) && is_singular() && function_exists( 'ipob_get_category_placeholder_url' ) ) {
 			$img = ipob_get_category_placeholder_url( get_the_ID() );
@@ -783,8 +956,10 @@ add_filter( 'aioseo_twitter_tags', function( $twitterTags ) {
 	}
 	if ( empty( $twitterTags['twitter:image'] ) ) {
 		$img = '';
-		if ( is_singular() && has_post_thumbnail() ) {
-			$img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+		if ( is_singular() ) {
+			// 4.0.7: featured image first, then the first image in the post - same helper as the cards.
+			$thumb = ipob_card_thumbnail( get_the_ID(), 'large' );
+			$img   = $thumb ? $thumb['url'] : '';
 		}
 		if ( empty( $img ) && is_singular() && function_exists( 'ipob_get_category_placeholder_url' ) ) {
 			$img = ipob_get_category_placeholder_url( get_the_ID() );
@@ -811,8 +986,9 @@ add_action( 'wp_head', function() {
 		return;
 	}
 	$og_img = '';
-	if ( is_singular() && has_post_thumbnail() ) {
-		$og_img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+	if ( is_singular() ) {
+		$thumb  = ipob_card_thumbnail( get_the_ID(), 'large' );
+		$og_img = $thumb ? $thumb['url'] : '';
 	}
 	if ( empty( $og_img ) && is_singular() && function_exists( 'ipob_get_category_placeholder_url' ) ) {
 		$og_img = ipob_get_category_placeholder_url( get_the_ID() );
