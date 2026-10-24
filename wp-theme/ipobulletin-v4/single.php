@@ -26,6 +26,7 @@ $comment_mode = get_theme_mod( 'ipob_comment_system', 'option_b' );
 					<span class="article-category-pill"><?php echo esc_html( $valid_cat ); ?></span>
 				<?php endif; ?>
 				<h1 class="article-title"><?php the_title(); ?></h1>
+			<?php echo ipob_hub_chip_html(); ?>
 				
 				<div class="article-byline-row">
 					<div class="author-avatar">IB</div>

@@ -111,7 +111,7 @@ foreach ( (array) $listed as $ipo ) {
 					}
 					?>
 					<tr>
-						<td><strong><?php echo esc_html( $r['name'] ?? '' ); ?></strong></td>
+						<td><strong><?php echo ipob_hub_link_html( $r['name'] ?? '', $r['slug'] ?? '' ); ?></strong></td>
 						<td><span class="badge-board"><?php echo esc_html( ucfirst( $r['board'] ?? 'Mainboard' ) ); ?></span></td>
 						<td class="tnum"><?php echo esc_html( $r['price_band'] ?: '—' ); ?></td>
 						<td class="tnum" style="color:var(--color-gain); font-weight:700;">

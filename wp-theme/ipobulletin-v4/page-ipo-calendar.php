@@ -49,7 +49,7 @@ $upcoming_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_upcoming_ipos( 100
 				<?php if ( ! empty( $upcoming_ipos ) ) : ?>
 					<?php foreach ( $upcoming_ipos as $u ) : ?>
 					<tr>
-						<td><strong><?php echo esc_html( $u['name'] ?? '' ); ?></strong></td>
+						<td><strong><?php echo ipob_hub_link_html( $u['name'] ?? '', $u['slug'] ?? '' ); ?></strong></td>
 						<td><span class="badge-board"><?php echo esc_html( $u['board'] ?? 'Mainboard' ); ?></span></td>
 						<td class="tnum"><?php echo esc_html( $u['dates'] ?? 'TBA' ); ?></td>
 						<td class="tnum"><?php echo esc_html( $u['price_band'] ?? 'TBA' ); ?></td>

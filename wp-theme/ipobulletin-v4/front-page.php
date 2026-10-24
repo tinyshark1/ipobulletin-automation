@@ -136,7 +136,7 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 			<div class="ipo-card">
 				<div>
 					<div class="ipo-card-header">
-						<h3 class="ipo-name"><a class="ipo-card-link" href="<?php echo esc_url( $ipo['hub_url'] ?? home_url( '/open-ipos/' ) ); ?>"><?php echo esc_html( $ipo['name'] ?? 'IPO Issue' ); ?></a></h3>
+						<h3 class="ipo-name"><?php echo ipob_hub_link_html( $ipo['name'] ?? '', $ipo['slug'] ?? '' ); ?></h3>
 						<span class="badge-board <?php echo esc_attr( strtolower( $ipo['board'] ?? 'mainboard' ) ); ?>">
 							<?php echo esc_html( $ipo['board'] ?? 'Mainboard' ); ?>
 						</span>

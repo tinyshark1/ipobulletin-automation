@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IPO Bulletin Data Bridge
  * Description: Receives the pipeline's IPO data (cache over REST), stores it in one non-autoloaded option, exposes a public read-only feed, and keeps one hub page per IPO up to date. No HTML is ever stored.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -16,8 +16,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/includes/hub-routes.php';
+
 const IPOB_DATA_OPTION      = 'ipob_ipo_data';          // { updated_at, gmp: [...], ipos: [...], subscriptions: {...} }
-const IPOB_DATA_VERSION     = '1.0.0';
+const IPOB_DATA_VERSION     = '1.1.0';
 const IPOB_DATA_MAX_BYTES   = 524288;                    // 512 KB is far above a full day of IPO Guru rows
 const IPOB_DATA_HUB_CPT     = 'ipob_hub';                // only used when the ipob_ipo taxonomy is absent
 const IPOB_DATA_TAXONOMY    = 'ipob_ipo';
@@ -200,6 +202,7 @@ function ipob_data_sync_hubs( $data = null ) {
 	}
 
 	$done = 0;
+	$seen = array();
 	foreach ( $by_key as $key => $row ) {
 		$slug = ipob_data_hub_slug( $row['name'] ?? '', $row['slug'] ?? '' );
 		$hub  = ipob_data_find_or_create_hub( $row['name'], $slug );
@@ -210,7 +213,14 @@ function ipob_data_sync_hubs( $data = null ) {
 			continue;                                   // Raj edited this hub: leave it alone
 		}
 		ipob_data_write_hub_fields( $hub, $row );
+		if ( 'term' === $hub['type'] ) {
+			update_term_meta( $hub['id'], '_ipob_hub_synced_at_ts', time() );
+			$seen[ (int) $hub['id'] ] = time();
+		}
 		$done++;
+	}
+	if ( $seen ) {
+		do_action( 'ipob_data_hubs_synced', $seen );
 	}
 	update_option( 'ipob_data_hubs_synced', $done, false );
 	update_option( 'ipob_data_hubs_synced_at', gmdate( 'c' ), false );
@@ -331,6 +341,18 @@ add_action( 'init', function () {
 } );
 add_action( 'ipob_data_sync_hubs', function () {
 	ipob_data_sync_hubs();
+	if ( class_exists( 'IPOB_Data' ) && method_exists( 'IPOB_Data', 'get_merged_snapshot' ) ) {
+		// Anything the cards show must have somewhere to click to (N14 part B).
+		$rows = array();
+		foreach ( (array) IPOB_Data::get_merged_snapshot() as $row ) {
+			if ( ! empty( $row['name'] ) ) {
+				$rows[] = array( 'name' => $row['name'], 'slug' => $row['slug'] ?? '' );
+			}
+		}
+		if ( $rows ) {
+			ipob_data_sync_hubs( array( 'ipos' => $rows ) );
+		}
+	}
 } );
 register_deactivation_hook( __FILE__, function () {
 	wp_clear_scheduled_hook( 'ipob_data_sync_hubs' );

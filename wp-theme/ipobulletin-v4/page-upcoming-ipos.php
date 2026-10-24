@@ -54,7 +54,7 @@ if ( 'all' !== $board ) {
 				<?php if ( ! empty( $upcoming_ipos ) ) : ?>
 					<?php foreach ( $upcoming_ipos as $u ) : ?>
 					<tr>
-						<td><strong><?php echo esc_html( $u['name'] ?? '' ); ?></strong></td>
+						<td><strong><?php echo ipob_hub_link_html( $u['name'] ?? '', $u['slug'] ?? '' ); ?></strong></td>
 						<td><span class="badge-board"><?php echo esc_html( $u['board'] ?? 'Mainboard' ); ?></span></td>
 						<td class="tnum"><?php echo esc_html( $u['dates'] ?? 'TBA' ); ?></td>
 						<td class="tnum"><?php echo esc_html( $u['price_band'] ?? 'TBA' ); ?></td>
@@ -73,8 +73,10 @@ if ( 'all' !== $board ) {
 		</table>
 	</div>
 	<?php
-	$content = get_post_field( 'post_content', get_the_ID() );
-	if ( ! empty( $content ) ) : ?>
+	// N14: the page body used to print a second, stale copy of this table from post_content.
+	// The live list is the only source of truth: the editor copy is shown only when we have no rows.
+	$content = (string) get_post_field( 'post_content', get_the_ID() );
+	if ( empty( $upcoming_ipos ) && '' !== trim( $content ) ) : ?>
 		<div class="entry-content ipob-upcoming-ipos-auto" style="margin-top:28px;">
 			<?php echo apply_filters( 'the_content', $content ); ?>
 		</div>
