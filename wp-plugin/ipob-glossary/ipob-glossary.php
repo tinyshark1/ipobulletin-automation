@@ -3,7 +3,7 @@
  * Plugin Name: IPO Bulletin Glossary
  * Description: A glossary custom post type at /glossary/, an A-Z index, and first-mention auto-linking with a
  *              hover/focus/tap card. Definitions are ours; every term carries a reviewed date.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */

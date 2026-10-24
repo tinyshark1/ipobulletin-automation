@@ -15,12 +15,12 @@ This file tracks progress through ORDER N19.
 - [x] All tests re-run: 77 PHP + 5 slugify + 8 publish_pace = 90 PASS
 
 ### Part A — URL Structure v2
-- [ ] A1 `tools/classify_posts.py`
-- [ ] A2 `n19/permalink_plan_v2.csv`
-- [ ] A3 `ipob-permalinks` v2.0.0
-- [ ] A4 Stock landing pages (`ipob_stock` taxonomy)
-- [ ] A5 Publisher URL assignment
-- [ ] A6 `n19/PERMALINK_RUNBOOK_v2.md`
+- [x] A1 `tools/classify_posts.py`
+- [x] A2 `n19/permalink_plan_v2.csv`
+- [x] A3 `ipob-permalinks` v2.0.0
+- [x] A4 Stock landing pages (`ipob_stock` taxonomy, template, `n19/data_sources.md`)
+- [x] A5 Publisher URL assignment (Python `tools/publisher_url.py` + PHP in plugin)
+- [x] A6 `n19/PERMALINK_RUNBOOK_v2.md`
 
 ### Part B — SEO Score Engine
 - [ ] B1 `tools/seo_lint.py`

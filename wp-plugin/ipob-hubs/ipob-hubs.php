@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IPOB_HUBS_VERSION', '1.3.13' );
+define( 'IPOB_HUBS_VERSION', '1.3.14' );
 define( 'IPOB_HUBS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IPOB_HUBS_URL', plugin_dir_url( __FILE__ ) );
 

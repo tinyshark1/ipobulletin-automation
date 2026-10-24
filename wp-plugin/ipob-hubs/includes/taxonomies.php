@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
 
 const IPOB_HUBS_TAXONOMIES = array(
 	'ipob_ipo'   => array( 'slug' => 'ipo', 'rest' => 'ipos', 'singular' => 'IPO', 'plural' => 'IPOs' ),
-	'ipob_stock' => array( 'slug' => 'stock', 'rest' => 'stocks', 'singular' => 'Stock', 'plural' => 'Stocks' ),
+	'ipob_stock' => array( 'slug' => 'stocks', 'rest' => 'stocks', 'singular' => 'Stock', 'plural' => 'Stocks' ),
 	'ipob_index' => array( 'slug' => 'index', 'rest' => 'indices', 'singular' => 'Index', 'plural' => 'Indices' ),
 );
 

@@ -255,3 +255,127 @@ function ipob_permalink_import( array $redirect_map, array $post_url_map = null 
 	}
 	return true;
 }
+
+/* ------------------------------------------------------------------ *
+ * 9. Publisher URL assignment (A5-PHP)
+ *    On save_post, classify the title and set the new URL.
+ * ------------------------------------------------------------------ */
+const IPOB_PUBLISH_TYPES = array(
+	'gmp', 'subscription-status', 'allotment-status', 'listing', 'review', 'guide', 'news',
+);
+
+function ipob_permalink_classify_type( string $title ): string {
+	$t = strtolower( $title );
+	$map = array(
+		'gmp'                => array( 'gmp', 'grey market premium' ),
+		'subscription-status'=> array( 'subscription', 'subscribed', 'oversubscription', 'bid' ),
+		'allotment-status'   => array( 'allotment', 'allot', 'lottery', 'basis' ),
+		'listing'            => array( 'listing', 'debut', 'listed', 'trading', 'listing day' ),
+		'review'             => array( 'review', 'analysis', 'valuation', 'results', 'profit', 'earnings', 'target price', 'peer' ),
+		'guide'              => array( 'how to', 'how-to', 'guide', 'explained', 'what is', 'beginner', '101', 'step by step', 'demystify' ),
+	);
+	foreach ( $map as $type => $kws ) {
+		foreach ( $kws as $kw ) {
+			if ( strpos( $t, $kw ) !== false ) {
+				return $type;
+			}
+		}
+	}
+	return 'news';
+}
+
+function ipob_permalink_classify_company( string $title ): ?array {
+	$aliases = get_option( 'ipob_company_aliases', array() );
+	if ( empty( $aliases ) ) {
+		return null;
+	}
+	$title_lower = strtolower( html_entity_decode( $title ) );
+	$best = null;
+	$best_len = 0;
+	foreach ( $aliases as $entry ) {
+		foreach ( $entry['aliases'] as $alias ) {
+			if ( strlen( $alias ) < 3 ) {
+				continue;
+			}
+			$pos = strpos( $title_lower, $alias );
+			if ( $pos !== false ) {
+				if ( strlen( $alias ) > $best_len ) {
+					$best = $entry;
+					$best_len = strlen( $alias );
+				}
+			}
+		}
+	}
+	if ( $best ) {
+		return $best;
+	}
+	return null;
+}
+
+function ipob_permalink_slugify( string $title ): string {
+	$t = strtolower( html_entity_decode( $title ) );
+	$t = preg_replace( '/[^\w\s-]/', ' ', $t );
+	$stop = array( 'the','a','an','and','or','of','to','in','on','for','with','at','by','from','is','are',
+		'was','were','be','been','as','it','its','this','that','these','those','your','you','we','our',
+		'ipo','sme','ltd','limited','update','news','today','latest','how','what','why','when','get',
+		'all','about','upcoming','live','check','status','review' );
+	$words = preg_split( '/[\s-]+/', $t, -1, PREG_SPLIT_NO_EMPTY );
+	$words = array_filter( $words, function( $w ) use ( $stop ) {
+		return $w !== '' && !in_array( $w, $stop ) && !( ctype_digit( $w ) && strlen( $w ) >= 4 );
+	} );
+	$words = array_slice( $words, 0, 6 );
+	$slug = preg_replace( '/-+/', '-', implode( '-', $words ) );
+	return rtrim( substr( $slug, 0, 60 ), '-' );
+}
+
+function ipob_permalink_build_url( array $company, string $title, string $ptype ): string {
+	$slug = $company['slug'];
+	$ctype = $company['ctype'];
+	$base = home_url( '/' );
+	if ( $ctype === 'ipo' ) {
+		return $base . "ipo/{$slug}/{$ptype}/";
+	} elseif ( $ctype === 'stock' || $ctype === 'listed' ) {
+		$pslug = ipob_permalink_slugify( $title );
+		return $base . "stocks/{$slug}/{$pslug}/";
+	} elseif ( $ctype === 'index' ) {
+		$pslug = ipob_permalink_slugify( $title );
+		return $base . "index/{$slug}/{$pslug}/";
+	}
+	return $base . 'news/' . ipob_permalink_slugify( $title ) . '/';
+}
+
+function ipob_permalink_assign_at_publish( int $post_id, object $post ) {
+	// Only for published posts
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) { return; }
+	if ( defined( 'DOING_AJAX' ) && DOING_AJAX ) { return; }
+	if ( wp_is_post_revision( $post_id ) ) { return; }
+	if ( $post->post_status !== 'publish' ) { return; }
+	if ( $post->post_type !== 'post' ) { return; }
+
+	// Skip if already has a URL map entry
+	$url_map = ipob_post_url_map();
+	if ( isset( $url_map[ $post_id ] ) ) { return; }
+
+	$title = $post->post_title;
+	$company = ipob_permalink_classify_company( $title );
+	if ( $company ) {
+		$ptype = ipob_permalink_classify_type( $title );
+		$new_url = ipob_permalink_build_url( $company, $title, $ptype );
+	} else {
+		$ptype = ipob_permalink_classify_type( $title );
+		$new_url = home_url( '/news/' . ipob_permalink_slugify( $title ) . '/' );
+	}
+
+	// Collision resolution
+	$existing = array_values( $url_map );
+	$suffix = 2;
+	while ( in_array( $new_url, $existing, true ) ) {
+		$path = rtrim( trim( parse_url( $new_url, PHP_URL_PATH ), '/' ), '/' );
+		$new_url = home_url( '/' . $path . "-{$suffix}/" );
+		$suffix++;
+	}
+
+	$url_map[ $post_id ] = $new_url;
+	update_option( IPOB_POST_URL_MAP, $url_map, false );
+}
+add_action( 'save_post', 'ipob_permalink_assign_at_publish', 20, 2 );
