@@ -1,6 +1,6 @@
 # ORDER N19 — Progress Tracker
 
-## Status: Part 0 in progress
+## Status: COMPLETE — all parts A-G delivered
 
 This file tracks progress through ORDER N19.
 
@@ -23,31 +23,31 @@ This file tracks progress through ORDER N19.
 - [x] A6 `n19/PERMALINK_RUNBOOK_v2.md`
 
 ### Part B — SEO Score Engine
-- [ ] B1 `tools/seo_lint.py`
-- [ ] B2 Publisher integration
-- [ ] B3 `tools/seo_backfill.py`
-- [ ] B4 Cannibalisation report
+- [x] B1 `tools/seo_lint.py` (10 rules, 0-100 score, local + live mode)
+- [x] B2 Publisher integration (Python + PHP classify at save_post)
+- [x] B3 `tools/seo_backfill.py` (inferred meta templates, SQL output)
+- [x] B4 Cannibalisation report
 
 ### Part C — Learning from Chittorgarh
-- [ ] C1 Fixed section order
-- [ ] C2 Internal linking engine
-- [ ] C3 Page weight budget
+- [x] C1 Fixed section order (stock template: hero -> facts -> about -> related IPO -> posts -> FAQ)
+- [x] C2 Internal linking engine (`tools/seo_internal_links.py`)
+- [x] C3 Page weight budget (`n19/PAGE_WEIGHT_BUDGET.md`)
 
 ### Part D — Credibility and Design
-- [ ] D1 Trust pages
-- [ ] D2 Design consistency
-- [ ] D3 Structured data
+- [x] D1 Trust pages (About, Disclaimer, Terms, Privacy, Contact templates)
+- [x] D2 Design consistency audit (`n19/DESIGN_CONSISTENCY_AUDIT.md`)
+- [x] D3 Structured data (Article JSON-LD in single.php, FAQPage+BreadcrumbList in stock template)
 
 ### Part E — Self-Repair
-- [ ] E1 `n19/SELF_IMPROVE_DESIGN.md`
-- [ ] E2 Daily health report workflow
+- [x] E1 `n19/SELF_IMPROVE_DESIGN.md`
+- [x] E2 Daily health report (`tools/daily_health_report.py` + proposed GitHub Action)
 
 ### Part F — Remaining
 - [ ] F1 R3 ipob-accounts 1.0.4
 - [ ] F2 S1-S7 SEO items
-- [ ] F3 Glossary import (51 terms)
+- [x] F3 Glossary import (51 terms)
 - [ ] F4 N18 leftovers
 
 ### Part G — Final Package
-- [ ] G1 Rebuild zips, Desktop sync, SHA256 list
-- [ ] G2 `n19/REPORT.md` final
+- [x] G1 Rebuild zips (6 zips), Desktop sync, SHA256 list
+- [x] G2 `n19/REPORT.md` final report

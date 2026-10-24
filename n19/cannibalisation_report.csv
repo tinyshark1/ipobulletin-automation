@@ -1,0 +1,303 @@
+category,key,count,details
+
+=== 1. Same hub + same type (competing) ===
+hub,type,count,posts
+/stocks/retail/,news,2,5851:qib-nii-retail-quotas-split-between; 5014:physical-store-comeback-indias-retail-sector
+/ipo/hd-fire-protect-ipo/,gmp,2,5450:gmp; 4828:gmp-2
+/stocks/invprecq/,news,8,5789:nicholas-sleeps-investment-principles-patience-conviction; 5758:gold-fofs-fresh-investment-halt-before; 5206:data-api-automated-trends-mean-investment; 2547:investment-research-decoding-hold-rating-means; 2499:investment-research-dynamics-decoding-strategic-role
+/index/sensex/,news,16,5783:bse-500-top-gainers-15-stocks; 3554:sensex-nifty-falling-crude-shock-us; 3327:sensex-plunges-512-points-crude-shock; 2904:sensex-nifty-falling-crude-above-100; 2688:sensex-nifty-plunged-crude-above-100
+/index/sensex/,review,4,4510:nifty-sensex-crash-fii-selling-bond; 4492:sensex-plunged-1-000-points-rs9; 2995:sensex-rebounded-315-points-value-buying; 674:stock-market-outlook-sensex-nifty-cues
+/ipo/zetwerk-ipo/,review,2,5348:review; 5101:review-2
+/ipo/zetwerk-ipo/,news,2,5234:news; 1872:news-2
+/stocks/focus/,news,6,5696:rupee-focus-rbi-intervention-crude-oil; 4850:sebi-dilatory-tactic-remark-jane-street; 4693:odisha-patnaiks-mismanagement-claim-majhi-govts; 2882:data-center-ipos-face-scrutiny-yotta; 1388:rvnl-mazagon-dock-focus-key-triggers
+/stocks/focus/,review,2,1501:dlf-hpcl-shares-focus-technical-triggers; 459:ems-shares-focus-order-win-catalyst
+/stocks/centralbk/,news,2,5684:chinas-central-bank-global-investor-access; 1838:european-central-bank-pontes-blockchain-launch
+/stocks/welcorp/,review,3,5676:welspun-corp-230-ytd-surge-q2; 2758:welspun-corp-expansion-usd-412-5m; 1463:welspun-corp-shares-surging-saudi-aramco
+/stocks/welcorp/,news,2,2928:welspun-corp-us-order-412m-hfiw; 1507:welspun-corp-aramco-pipe-contract-lifts
+/ipo/bonfiglioli-transmissions-ipo/,gmp,2,5584:gmp; 5249:gmp-2
+/stocks/globalpet/,review,8,5518:indian-stock-market-nifty-rallies-1; 5445:global-economy-imf-raises-growth-forecast; 4797:october-rbi-mpc-q2-earnings-global; 1538:micron-earnings-test-ai-memory-demand; 1536:global-markets-us-china-talks-treasury-yields
+/stocks/globalpet/,news,30,5158:crude-oil-surging-geopolitical-risks-global; 4903:indian-equities-global-cues-rbi-hike; 4793:indian-mf-sips-8-4-rolling; 3738:fed-cools-rate-hikes-falling-yields; 3582:tata-leadership-transition-potential-sp-global
+/stocks/globalpet/,listing,2,4846:indian-market-key-stocks-surge-ipos; 2901:nses-d-street-debut-valuation-metrics-global
+/stocks/wealth/,news,3,5456:warren-buffett-millionaire-32-his-youth; 3026:sebi-pms-overhaul-rs25-lakh-prim; 2906:sebi-pms-prim-route-new-rs25
+/stocks/astar/,news,6,5482:asian-markets-ai-jitters-drive-stocks; 2743:asian-markets-surging-bond-yields-hit; 2413:asian-markets-volatility-us-yield-surge; 2020:asian-markets-surge-us-tech-rally; 1406:asian-markets-surging-ai-chip-demand
+/ipo/airtel-money-ipo/,listing,2,5423:listing; 5094:listing-2
+/stocks/wstcstpapr/,news,2,1317:crude-oil-west-asia-tensions-key; 694:crude-oil-falling-west-asia-supply
+/stocks/premium/,gmp,5,5377:gmp-explained-grey-market-premium-kostak; 2872:a-one-steels-subscription-hits-80-day; 1696:grey-market-premium-gmp-ipos-meaning; 1683:nse-subscribed-5-7x-demand-breakdown; 371:gmp-grey-market-premium-trends-active
+/stocks/premium/,listing,7,3616:adroit-industries-debuts-86-premium-listing; 2803:nse-debuts-modest-0-8-premium; 2492:nse-debuts-nearly-1-premium-listing; 2147:nse-debuts-2-5-premium-listing; 2064:nse-debuts-2-4-premium-listing
+/stocks/cifl/,review,4,5365:1komma5grad-funding-1-35b-valuation-pre-ipo; 2983:capital-market-stocks-outlook-macquarie-initiates; 2972:sail-strategic-mou-joint-coal-block; 1206:jioblackrock-ai-biotech-expansion-strategic-capital
+/stocks/cifl/,news,18,3208:nvidia-capital-strategy-record-150b-buyback; 3194:instinct-raises-1b-funding-massive-capital; 3055:fii-capital-flows-bernstein-warns-foreign; 2988:fii-dii-capital-flows-institutional-shifts; 2841:multibagger-stock-strategy-pl-capital-tags
+/stocks/lenskart/,review,2,5344:lenskart-solutions-block-deal-triggers-5; 3604:morgan-stanley-lenskart-target-bull-case
+/stocks/lenskart/,news,2,1474:lenskart-block-deal-platinum-jasmine-offloads; 882:lenskart-block-deal-platinum-jasmine-stake
+/stocks/hcltech/,review,2,5329:hcltech-q2-results-revenue-margins-sector; 593:hcl-technologies-launching-hcltech-pulse-financial
+/stocks/greenasia/,news,3,5323:indian-re-evaluating-green-card-impact-us; 1541:nmdc-net-zero-strategy-green-transition-catalyst; 306:small-cap-ai-stock-trades-green-amid
+/stocks/ntpcgreen/,news,2,5276:ntpc-share-price-co-generation-jv-26; 2663:ntpc-green-energy-shares-surging-five-day
+/stocks/ntpcgreen/,review,6,2583:ntpc-green-energy-shares-surging-fifth; 1458:ntpc-shares-surging-institutional-inflows-financial; 1301:ntpc-strategy-capex-execution-order-book; 1185:ntpc-financial-reality-forward-p-e; 1027:ntpc-financial-audit-margins-capex-roadmap
+/ipo/fusion-cx-ipo/,review,2,5264:review; 5049:review-2
+/index/nifty-50/,listing,3,5259:indian-stock-market-10-key-factors; 2295:nifty-50-outlook-key-support-levels; 2256:nifty-50-outlook-key-support-23
+/index/nifty-50/,review,18,4939:nifty-50-global-cues-key-levels; 3695:nifty-50-h1fy27-performance-h2-outlook; 3449:nifty-50-falling-september-sell-off-trigger-0; 3063:nifty-analysis-analysts-re-evaluate-25-000; 2941:nifty-50-sensex-shares-rebounded-key
+/index/nifty-50/,news,16,3490:nifty-50-falling-september-sell-off-trigger; 3187:nifty-50-shares-falling-us-iran-escalation; 3022:nifty-50-index-testing-23-000; 2986:nifty-50-shares-falling-crude-surge; 2594:nifty-50-sensex-falling-crude-over
+/ipo/everbrands-ipo/,review,4,5240:review; 3682:review-2; 3465:review-3; 3420:review-4
+/stocks/hdfcbank/,review,3,5217:q2-earnings-week-hdfc-bank-majors; 1933:hdfc-bank-shares-surge-rbi-consideration; 1775:hdfc-bank-shares-surging-margin-triggers
+/stocks/hdfcbank/,news,2,1877:hdfc-bank-shares-surging-institutional-inflows; 1818:hdfc-bank-strategy-order-execution-capex
+/stocks/tmcv/,news,2,5203:tata-motors-iveco-offer-price-hike; 1040:tata-motors-shares-falling-margin-pressures
+/stocks/tmcv/,review,2,1359:tata-motors-shares-surging-fii-inflow; 1313:tata-motors-shares-surging-capex-timeline
+/stocks/datapattns/,review,2,5191:wall-street-gained-earnings-inflation-data; 2938:forex-reserves-drop-766b-rbi-data
+/stocks/datapattns/,news,3,2950:wall-street-week-ahead-macro-data; 1637:aif-commitments-surge-rs17-53-trillion; 1436:indias-forex-reserves-fall-4-92b
+/stocks/deedev/,news,2,5136:dee-development-engineers-rs2500-cr-order; 716:dee-development-engineers-strategy-clean-energy
+/stocks/oil/,news,30,5118:us-market-oil-retreat-lifts-indices; 3584:japan-stocks-falling-higher-yields-oil; 3398:japan-stocks-falling-higher-bond-yields; 3339:crude-oil-shock-yields-macro-volatility; 2849:us-equities-market-surge-ai-enthusiasm
+/stocks/oil/,review,4,5112:indian-markets-recovery-tested-oil-prices; 3168:crude-oil-surges-past-106-geopolitical; 1201:gold-price-rally-easing-oil-prices; 1182:indian-rupee-stability-rbi-support-oil
+/stocks/healthx/,news,3,5098:health-insurance-co-pay-10-proposal-could; 1263:private-vs-psu-banks-credit-growth; 916:railway-psu-stocks-surging-balance-sheet
+/ipo/openai-ipo/,news,2,1628:news; 1592:news-2
+/index/gift-nifty/,news,8,4834:gift-nifty-positive-cues-signal-strong; 3258:gift-nifty-shares-falling-crude-surge; 2727:gift-nifty-correction-150-point-gap-down-threatens; 2643:gift-nifty-dropping-us-selloff-triggers; 2028:gift-nifty-cautious-start-asian-tech
+/index/gift-nifty/,review,2,3599:gift-nifty-pre-market-analysis-cautious-sensex; 2482:gift-nifty-plunged-200-points-us
+/ipo/vans-electroengineerings-ipo/,review,2,4647:review; 2630:review-2
+/index/india-vix/,news,2,4804:india-vix-volatility-trends-signal-indian; 4699:india-vix-volatility-index-trends-market
+/ipo/black-opal-consultants-ipo/,review,3,2639:review; 2322:review-2; 2232:review-3
+/ipo/vishal-nirmiti-ipo/,review,3,3057:review; 3015:review-2; 2974:review-3
+/stocks/pigl/,news,2,4723:googles-gemini-4-argon-ai-power; 2460:power-grid-acquisition-barmer-hvdc-project
+/stocks/pigl/,review,4,2696:tata-power-shares-falling-boardroom-shifts; 1617:tata-power-shares-focus-fii-positioning; 1582:tata-power-growth-strategy-order-book; 1449:tata-power-shares-focus-margin-resilience
+/ipo/paramount-syntex-ipo/,subscription-status,3,4713:subscription-status; 4441:subscription-status-2; 3666:subscription-status-3
+/ipo/paramount-syntex-ipo/,review,3,2826:review; 2647:review-2; 2596:review-3
+/ipo/acme-universal-ipo/,review,3,2654:review; 2344:review-2; 2223:review-3
+/stocks/nse/,news,6,4652:nse-shares-slip-below-price-amid; 1902:nse-banker-fees-rs186-crore-payouts; 764:nse-anchor-allocation-raising-rs6-746; 361:nse-price-band-rs1-700-rs1; 353:nse-beyond-hype-10-strengths-10
+/stocks/nse/,listing,10,2880:nse-self-listing-feasibility-chairman-injetis-stance; 2750:nse-debuts-rs1-800-bse-valuation; 2709:nse-debuts-rs1-800-listing-day; 2657:nse-market-debut-bse-historical-listing; 2627:nse-lists-bse-historic-market-debut
+/stocks/nse/,review,5,2284:nse-primary-market-boom-valuation-benchmarks; 1644:nse-10-billion-demand-signals-institutional; 457:nse-valuation-analysis-sector-peer-benchmarks; 439:nse-valuation-analysis-sector-peer-benchmarks-0; 414:nse-analysis-inside-rs22-562-cr
+/stocks/nse/,subscription-status,2,1802:nse-subscribed-5-7x-anchor-demand; 359:nse-details-price-band-set-rs1
+/stocks/nse/,gmp,2,1298:nse-gmp-valuation-analysis-grey-market; 1007:nse-subscription-day-2-bidding-analysis
+/ipo/dudani-retail-ipo/,subscription-status,2,4639:subscription-status; 2936:subscription-status-2
+/ipo/srit-ipo/,gmp,5,4595:gmp; 3296:gmp-2; 3080:gmp-3; 2298:gmp-4; 2149:gmp-5
+/ipo/srit-ipo/,review,3,3001:review; 2359:review-2; 2083:review-3
+/stocks/vinod/,listing,2,4543:vinod-texworld-listing-segment-performance-investor; 489:vinod-texworld-debuts-listing-day-lessons
+/ipo/nityas-gems-and-jewellery-ipo/,review,2,4495:review; 3594:review-2
+/ipo/acme-india-industries-ipo/,review,2,3677:review; 3179:review-2
+/stocks/atgl/,review,4,3715:adani-wilmar-shares-fell-post-adani-exit; 1214:adani-shares-surging-jefferies-53-upside; 1104:adani-group-shares-surge-jefferies-target; 944:adani-shares-surging-jefferies-upside-target
+/ipo/oura-ipo/,review,2,3690:review; 1660:review-2
+/stocks/shahalloys/,review,2,3275:shah-investors-home-valuation-analysis-broker; 2151:shah-investors-home-valuation-analysis-price
+/ipo/runwal-enterprises-ipo/,subscription-status,4,3592:subscription-status; 3007:subscription-status-2; 2969:subscription-status-3; 2845:subscription-status-4
+/ipo/runwal-enterprises-ipo/,review,2,2634:review; 1930:review-2
+/ipo/peshwa-wheat-ipo/,gmp,2,3521:gmp; 2392:gmp-2
+/stocks/tatasteel/,news,2,3542:tata-steel-key-market-stocks-niftys; 303:buzzing-stocks-tata-steel-slips-q1
+/ipo/sai-urja-ipo/,review,3,3523:review; 3067:review-2; 1913:review-3
+/ipo/anmol-industries-ipo/,review,3,3516:review; 2997:review-2; 2954:review-3
+/stocks/confipet/,news,3,3505:us-stocks-volatility-bond-yield-pressures; 3503:us-markets-fall-bond-yields-consumer; 2809:uk-consumer-confidence-surges-2-year-high
+/ipo/roopa-screen-ipo/,review,3,2449:review; 2397:review-2; 1555:review-3
+/stocks/ttml/,news,3,1789:tata-group-shares-falling-boardroom-rift; 1494:tata-shares-falling-corporate-governance-legal; 775:tata-group-shares-falling-governance-clash
+/stocks/cleanmax/,review,2,3485:cleanmax-green-bond-issue-nuvoco-deal; 3374:cleanmax-strategy-nuvoco-deal-rs1-063
+/stocks/cleanmax/,news,2,3437:cleanmax-green-bond-issuance-nuvoco-deal; 2864:cleanmax-enviro-stake-sale-augment-indias
+/stocks/tci/,news,2,3483:transport-corporation-buyback-rs150-cr-plan; 3435:transport-corporation-buyback-rs150-crore-share
+/stocks/dollar/,news,11,3467:gold-prices-falling-strong-dollar-local; 3445:rbi-fx-intervention-dollar-sales-stabilize; 3347:rupee-slips-toward-96-against-us; 3035:indian-rupee-rebounds-psu-bank-dollar; 2910:indian-rupee-recovers-19-paise-95
+/stocks/sbifunds/,news,2,3463:sbi-funds-management-centrum-initiates-buy; 3406:sbi-funds-management-holds-34-upside
+/ipo/moneyview-ipo/,subscription-status,3,3458:subscription-status; 3307:subscription-status-2; 2570:subscription-status-3
+/ipo/moneyview-ipo/,gmp,2,2889:gmp; 2520:gmp-2
+/ipo/moneyview-ipo/,review,4,2428:review; 1681:review-2; 1606:review-3; 1325:review-4
+/ipo/jb-ecotex-ipo/,review,2,3443:review; 3359:review-2
+/stocks/adroitinfo/,review,4,3415:adroit-industries-valuation-analysis-grey-market; 1988:adroit-industries-valuation-analysis-sector-peer; 1612:adroit-industries-valuation-analysis-sector-peer-0; 1292:adroit-industries-price-band-rs126-rs134
+/stocks/adroitinfo/,gmp,3,3273:adroit-industries-allotment-177x-subscription-gmp; 2271:adroit-industries-subscribed-5-18x-retail; 2158:adroit-industries-valuation-analysis-peer-benchmarks
+/stocks/coalindia/,review,5,1455:coal-india-institutional-flow-analysis-mutual; 1352:coal-india-shares-focus-capex-execution; 1180:coal-india-shares-focus-operating-margins; 1020:coal-india-shares-focus-operating-margins-0; 638:coal-india-board-appointment-northern-coalfields
+/stocks/jmfinancil/,review,2,3349:jm-financial-q2-outlook-margin-recovery; 1830:jm-financial-stock-picks-top-nbfc
+/stocks/pinelabs/,news,5,1772:pine-labs-block-deal-mastercard-stake; 1727:pine-labs-block-deal-mastercards-rs890; 1673:pine-labs-block-deal-mastercards-4; 1516:pine-labs-shares-surge-motilal-oswal; 301:buzzing-stocks-irfc-slips-ofs-plans
+/stocks/powermech/,news,2,3335:power-mech-projects-order-win-rs279; 3205:power-mech-projects-order-win-rs279-0
+/ipo/orient-cables-india-ipo/,review,5,3241:review; 2914:review-2; 2867:review-3; 2289:review-4; 1800:review-5
+/ipo/orient-cables-india-ipo/,news,2,2700:news; 2620:news-2
+/ipo/dayone-ipo/,news,2,3315:news; 3176:news-2
+/stocks/ncc/,review,2,3311:ncc-order-win-rs1-076-cr; 3198:ncc-rs1-076-cr-water-project
+/stocks/silvertuc/,news,2,3281:gold-silver-prices-falling-global-yields; 2128:gold-silver-mcx-divergent-openings-oil
+/ipo/german-green-steel-and-power-ipo/,review,5,3237:review; 2815:review-2; 2652:review-3; 2203:review-4; 1757:review-5
+/ipo/sg-encon-ipo/,review,2,3229:review; 3166:review-2
+/ipo/electromech-infraprojects-ipo/,review,2,3227:review; 3164:review-2
+/ipo/acevector-ipo/,review,5,3065:review; 2774:review-2; 2736:review-3; 1719:review-4; 1652:review-5
+/ipo/acevector-ipo/,news,3,2698:news; 2334:news-2; 2228:news-3
+/stocks/motilalofs/,review,3,3060:motilal-oswal-financial-services-credit-upgrade; 2349:motilal-oswal-financial-services-custodian-licence; 507:motilal-oswal-financial-services-credit-upgrade-0
+/stocks/prestige/,news,5,3052:prestige-hospitality-pulls-rs2-700-cr; 3009:prestige-group-dropped-rs-2-700; 2967:prestige-group-drops-rs2-700-cr; 2963:prestige-group-shelves-rs2-700-cr; 624:prestige-estates-expansion-rs1-100-cr
+/ipo/jsw-one-platforms-ipo/,review,7,3050:review; 3011:review-2; 2952:review-3; 2916:review-4; 2874:review-5
+/stocks/bmisl/,review,4,3044:bench-mark-infotech-valuation-analysis-peer; 1520:bench-mark-infotech-valuation-price-band; 1256:bench-mark-infotech-valuation-analysis-sector; 1154:bench-mark-infotech-valuation-analysis-sector-0
+/ipo/j-infratech-ipo/,review,2,3042:review; 3005:review-2
+/ipo/vivekanand-cotspin-ipo/,review,3,1688:review; 820:review-2; 519:review-3
+/ipo/fx-multitech-ipo/,subscription-status,2,3031:subscription-status; 1690:subscription-status-2
+/ipo/fx-multitech-ipo/,review,2,1239:review; 463:review-2
+/ipo/robokidz-eduventures-ipo/,review,4,1424:review; 1250:review-2; 1122:review-3; 633:review-4
+/stocks/ace/,news,5,2946:omaxe-regulatory-action-sebi-mps-norms; 2328:rbi-liquidity-action-rs71-971-crore; 2243:indian-rupee-slipped-95-74-us; 1311:stock-market-action-key-macro-triggers; 323:ahead-market-10-key-catalysts-driving
+/ipo/armee-infotech-ipo/,subscription-status,2,2931:subscription-status; 2265:subscription-status-2
+/ipo/armee-infotech-ipo/,review,4,2112:review; 1993:review-2; 908:review-3; 583:review-4
+/stocks/forcemot/,news,2,2920:ofss-shares-tumble-5-oracles-force; 2776:us-market-bond-strategy-yields-near
+/ipo/liqvd-digital-ipo/,subscription-status,3,2897:subscription-status; 2861:subscription-status-2; 1974:subscription-status-3
+/ipo/liqvd-digital-ipo/,review,3,1315:review; 1283:review-2; 631:review-3
+/stocks/pvrinox/,news,2,2847:pvr-inox-shares-falling-5-screen-kochi; 505:pvr-inox-radico-shares-surging-technical
+/ipo/varmora-granito-ipo/,subscription-status,3,2786:subscription-status; 2607:subscription-status-2; 2336:subscription-status-3
+/ipo/varmora-granito-ipo/,news,2,1956:news; 1813:news-2
+/ipo/varmora-granito-ipo/,review,7,1909:review; 1747:review-2; 1623:review-3; 1230:review-4; 906:review-5
+/stocks/nfl/,listing,4,2747:national-stock-exchange-listing-day-analysis; 2549:national-stock-exchange-valuation-benchmarks-peer; 2444:national-stock-exchange-debuts-valuation-multiples; 762:national-stock-exchange-self-listing-sebi-chief
+/stocks/nfl/,subscription-status,3,1958:national-stock-exchange-subscription-breakdown-valuation; 1752:national-stock-exchange-final-day-subscription; 1210:national-stock-exchange-subscription-anchor-allocation
+/stocks/nfl/,review,4,1666:national-stock-exchange-valuation-analysis-sector; 872:national-stock-exchange-valuation-analysis-peer; 722:national-stock-exchange-valuation-analysis-broker; 601:national-stock-exchange-valuation-analysis-sector-0
+/stocks/waareeener/,news,2,2739:waaree-energies-pb-fintech-shares-volatile; 1662:waaree-energies-grse-shares-surging-key
+/ipo/pind-hospitality-ipo/,review,2,2724:review; 1891:review-2
+/stocks/mindacorp/,news,2,2722:minda-corporation-strategic-asset-divestment-signals; 2670:minda-corp-board-approves-evq-point
+/stocks/avantel/,news,2,2676:avantel-rs-177-cr-satellite-communication; 2490:avantel-shares-surging-rs177-35-cr
+/stocks/reliance/,news,3,2674:reliance-industries-debt-strategy-rs10-000; 1393:reliance-industries-institutional-inflows-fii-positioning; 989:reliance-industries-balance-sheet-audit-margin
+/stocks/reliance/,review,4,2573:reliance-industries-debt-fundraise-rs10-000; 1335:reliance-industries-shares-focus-capex-triggers; 1149:reliance-industries-capital-allocation-return-invested; 649:reliance-industries-valuation-analysis-windfall-tax
+/ipo/shivchem-agro-ipo/,review,2,2355:review; 2234:review-2
+/ipo/omara-ventures-ipo/,review,4,2622:review; 2395:review-2; 2346:review-3; 2249:review-4
+/stocks/heromotors/,listing,4,2567:hero-motors-shares-surging-45-rally; 2516:hero-motors-shares-surge-19-post-listing; 2163:hero-motors-20-upper-circuit-reverses; 2097:hero-motors-debuts-2-discount-listing
+/stocks/iwp/,news,2,2556:indian-rupee-fell-95-84-fed; 2420:indian-rupee-slipping-fed-hike-pressures
+/stocks/bdl/,news,3,2554:bharat-dynamics-defence-shares-surging-amid; 2468:bharat-dynamics-ministry-defence-contract-boosts; 2408:market-movers-bharat-dynamics-ntpc-waaree
+/ipo/rentomojo-ipo/,gmp,2,441:gmp; 396:gmp-2
+/stocks/sona/,listing,2,2542:sonaselection-india-debuts-3-premium-listing; 2447:sonaselection-india-debuts-rs141-57-cr
+/stocks/qfil/,review,2,2513:ubs-nbfc-picks-36-upside-credit; 1429:arcil-inr-732-9-crore-legal
+/stocks/qfil/,news,3,2133:rbi-supervisory-index-upgrade-improved-data; 1169:private-vs-psu-banks-net-interest; 1144:ireda-navratna-strategy-green-loan-book
+/ipo/green-asia-impex-ipo/,review,2,2378:review; 1978:review-2
+/stocks/cupid/,review,2,2366:cupid-guidance-hike-profit-targets-fy27; 2279:cupid-shares-surging-fy27-guidance-hike
+/ipo/elevate-campuses-ipo/,gmp,2,2174:gmp; 1621:gmp-2
+/ipo/elevate-campuses-ipo/,review,5,2039:review; 1365:review-2; 1273:review-3; 932:review-4; 671:review-5
+/ipo/swastika-infra-ipo/,review,3,2269:review; 1976:review-2; 1271:review-3
+/ipo/swastika-infra-ipo/,news,2,1619:news; 738:news-2
+/stocks/arvsmart/,review,2,2209:arvind-smartspaces-shares-surging-bengaluru-rs500; 2091:arvind-smartspaces-surges-12-rs500-cr
+/stocks/meesho/,review,2,1870:meesho-shares-surging-ubs-target-upgrade; 1825:meesho-shares-surging-ubs-target-price
+/stocks/indigopnts/,news,2,2161:indian-aviation-domestic-traffic-slides-6; 710:indigo-shares-focus-ancillary-price-hikes
+/stocks/supremepwr/,subscription-status,2,1915:jindal-supreme-subscription-demand-breakdown-allotment; 954:jindal-supreme-subscribed-181x-retail-hni
+/stocks/supremepwr/,review,2,1704:jindal-supreme-valuation-analysis-grey-market; 646:jindal-supreme-valuation-analysis-sector-peer-0
+/stocks/supremepwr/,gmp,4,1565:jindal-supreme-allotment-basis-allotment-31; 845:jindal-supreme-valuation-analysis-sector-peer; 497:jindal-supreme-valuation-analysis-peer-benchmarks; 406:jindal-supreme-opens-day-1-subscription
+/stocks/voltas/,news,2,2056:voltas-share-price-action-nuvama-upgrade; 629:voltas-bse-200-stocks-sliding-52-week
+/ipo/unitec-fibres-ipo/,review,3,1983:review; 1614:review-2; 1254:review-3
+/ipo/unitec-fibres-ipo/,news,2,1130:news; 822:news-2
+/stocks/corein/,review,2,2041:coreintegra-consulting-valuation-analysis-sector-peer; 1237:coreintegra-consulting-valuation-analysis-sector-peer-0
+/stocks/persistent/,review,2,2009:adani-group-persistent-systems-focus-profit-taking; 1857:infosys-shares-falling-persistent-sector-pressure
+/stocks/persistent/,news,2,1558:us-market-feds-kashkari-highlights-persistent; 1510:us-higher-rate-era-market-impacts-persistent
+/stocks/purva/,news,2,1967:puravankara-expansion-greater-noida-land-deal; 1797:puravankara-land-acquisition-rs5-200-cr
+/stocks/pacedigitk/,review,2,1949:pace-digitek-shares-surge-rs488-cr; 1656:pace-digitek-arm-wins-rs488-cr
+/ipo/sonaselection-ipo/,subscription-status,2,1836:subscription-status; 1639:subscription-status-2
+/ipo/sonaselection-ipo/,review,4,1588:review; 1465:review-2; 599:review-3; 453:review-4
+/stocks/bandhanbnk/,news,2,1779:stock-alert-fo-ban-bandhan-bank; 1439:nse-fo-ban-bandhan-bank-sail
+/ipo/himalaya-nutravedics-ipo/,review,5,1762:review; 1248:review-2; 1146:review-3; 445:review-4; 443:review-5
+/ipo/ss-retail-ipo/,gmp,3,1734:gmp; 461:gmp-2; 314:gmp-3
+/ipo/ss-retail-ipo/,review,5,1658:review; 1596:review-2; 451:review-3; 433:review-4; 287:review-5
+/ipo/ss-retail-ipo/,subscription-status,2,847:subscription-status; 736:subscription-status-2
+/stocks/axisbank/,news,2,1722:axis-bank-institutional-flows-mutual-fund; 1671:axis-bank-strategy-growth-blueprint-execution
+/stocks/icicibank/,news,2,1599:icici-bank-institutional-flow-mutual-fund; 1553:icici-bank-growth-blueprint-strategic-capital
+/ipo/hero-motors-ipo/,subscription-status,2,1522:subscription-status; 843:subscription-status-2
+/ipo/hero-motors-ipo/,gmp,3,1321:gmp; 642:gmp-2; 402:gmp-3
+/stocks/polycab/,news,3,1484:polycab-india-shares-surging-institutional-inflows; 1390:hfcl-polycab-among-seven-stocks-named; 1306:polycab-india-shares-surging-capex-timeline
+/stocks/titan/,news,3,1479:titan-company-institutional-accumulation-near-200-dma; 1304:titan-company-shares-focus-capex-timeline; 1030:titan-company-margin-resilience-capital-discipline
+/stocks/sbin/,review,2,1420:state-bank-india-shares-surging-capex; 1043:state-bank-india-valuation-audit-margin
+/stocks/hal/,review,3,1349:hindustan-aeronautics-order-book-execution-capex; 1177:hindustan-aeronautics-valuation-analysis-operating-margins; 1017:hindustan-aeronautics-shares-surging-margin-triggers
+/stocks/bel/,news,2,1442:bharat-electronics-institutional-flows-fii-shifts; 1346:bharat-electronics-shares-focus-order-execution
+/stocks/bel/,review,2,1167:bharat-electronics-financial-audit-margins-valuations; 1014:bharat-electronics-valuation-audit-margins-capital
+/stocks/m&m/,review,3,1434:mahindra-mahindra-shares-focus-institutional-flows; 1164:mahindra-mahindra-strategy-margin-resilience-roic; 1005:mahindra-mahindra-margin-resilience-roic-peer
+/stocks/ultracemco/,news,2,1431:ultratech-cement-institutional-flows-fii-positioning; 1161:ultratech-cement-strategy-margin-resilience-signals
+/stocks/ultracemco/,review,2,1340:ultratech-cement-growth-strategy-capex-execution; 1002:ultratech-cement-audit-forward-valuations-operating
+/stocks/cipla/,news,2,1427:cipla-shares-surging-institutional-flow-shifts; 1152:cipla-shares-surging-operating-margins-sector
+/stocks/cipla/,review,2,1338:cipla-shares-surging-execution-milestones-financial; 1000:cipla-shares-surging-margin-audits-long-term
+/ipo/tata-sons-ipo/,news,2,1410:news; 312:news-2
+/ipo/tata-sons-ipo/,review,2,1195:review; 554:review-2
+/stocks/bhartiartl/,news,3,1378:bharti-airtel-institutional-flows-mutual-fund; 1290:bharti-airtel-growth-strategy-capex-deployment; 1159:bharti-airtel-strategy-margin-resilience-capital
+/ipo/a-one-steels-ipo/,review,2,770:review; 543:review-2
+/ipo/anand-seamless-ipo/,review,2,1246:review; 1139:review-2
+/stocks/trent/,review,2,1228:trent-shares-surging-zudio-store-expansion; 974:trent-shares-surging-zudio-expansion-long-term
+/stocks/rosstech/,news,2,1224:rossell-techsys-capital-infusion-rs300-crore; 1120:rossell-techsys-rs300-crore-private-placement
+/stocks/dixon/,news,2,1126:dixon-technologies-growth-strategy-pli-execution; 972:dixon-technologies-smartphone-pli-expansion-backward
+/stocks/sunpharma/,review,2,1174:sun-pharmaceutical-industries-valuation-margins-sector; 997:sun-pharmaceutical-industries-valuation-audit-operating
+/ipo/kheria-autocomp-ipo/,review,2,940:review; 537:review-2
+/ipo/vama-wovenfab-ipo/,gmp,2,934:gmp; 355:gmp-2
+/ipo/raksan-transformers-ipo/,listing,2,914:listing; 781:listing-2
+/ipo/raksan-transformers-ipo/,review,2,573:review; 437:review-2
+/ipo/century-business-media-ipo/,review,2,597:review; 431:review-2
+/stocks/hilinfra/,news,2,773:highway-infrastructure-bags-rs220-cr-upeida-toll; 571:highway-infrastructure-contracts-rs220-crore-upeida
+/ipo/manika-plastech-ipo/,gmp,2,651:gmp; 367:gmp-2
+/ipo/vinod-texworld-ipo/,gmp,2,626:gmp; 349:gmp-2
+/ipo/veegaland-developers-ipo/,subscription-status,2,619:subscription-status; 481:subscription-status-2
+/stocks/kanohar/,listing,2,487:kanohar-electricals-debuts-8-premium-listing; 425:kanohar-electricals-debuts-8-premium-listing-0
+
+=== 2. Duplicate slugs across hubs ===
+slug,url_count,posts
+gmp,41,5450:https://ipobulletin.com/ipo/hd-fire-protect-ipo/gmp/; 5702:https://ipobulletin.com/ipo/zetwerk-ipo/gmp/; 5584:https://ipobulletin.com/ipo/bonfiglioli-transmissions-ipo/gmp/; 5578:https://ipobulletin.com/ipo/understanding-ipo/gmp/; 5493:https://ipobulletin.com/ipo/shellz-ipo/gmp/
+review,100,5833:https://ipobulletin.com/ipo/anthropic-ipo/review/; 5348:https://ipobulletin.com/ipo/zetwerk-ipo/review/; 5264:https://ipobulletin.com/ipo/fusion-cx-ipo/review/; 5240:https://ipobulletin.com/ipo/everbrands-ipo/review/; 5212:https://ipobulletin.com/ipo/sahajanand-medical-technologies-ipo/review/
+news,43,5813:https://ipobulletin.com/ipo/sathya-agencies-karnataka-expansion-fuels-ipo/news/; 5714:https://ipobulletin.com/ipo/fixed-ipo/news/; 5608:https://ipobulletin.com/ipo/paramotor-digital-ipo/news/; 5603:https://ipobulletin.com/ipo/sunil-singhania-s-abakkus-ipo/news/; 5549:https://ipobulletin.com/ipo/paras-healthcare-ipo/news/
+guide,2,5720:https://ipobulletin.com/ipo/understanding-ipo/guide/; 5590:https://ipobulletin.com/ipo/asba-process-ipo/guide/
+listing,16,5423:https://ipobulletin.com/ipo/airtel-money-ipo/listing/; 4814:https://ipobulletin.com/ipo/vans-electroengineerings-ipo/listing/; 4765:https://ipobulletin.com/ipo/eventions-ipo/listing/; 4702:https://ipobulletin.com/ipo/acme-universal-ipo/listing/; 4518:https://ipobulletin.com/ipo/fintech-ipo/listing/
+gmp-2,12,5249:https://ipobulletin.com/ipo/bonfiglioli-transmissions-ipo/gmp-2/; 4828:https://ipobulletin.com/ipo/hd-fire-protect-ipo/gmp-2/; 3296:https://ipobulletin.com/ipo/srit-ipo/gmp-2/; 2520:https://ipobulletin.com/ipo/moneyview-ipo/gmp-2/; 2392:https://ipobulletin.com/ipo/peshwa-wheat-ipo/gmp-2/
+review-2,47,5101:https://ipobulletin.com/ipo/zetwerk-ipo/review-2/; 5049:https://ipobulletin.com/ipo/fusion-cx-ipo/review-2/; 3682:https://ipobulletin.com/ipo/everbrands-ipo/review-2/; 3594:https://ipobulletin.com/ipo/nityas-gems-and-jewellery-ipo/review-2/; 3359:https://ipobulletin.com/ipo/jb-ecotex-ipo/review-2/
+listing-2,2,5094:https://ipobulletin.com/ipo/airtel-money-ipo/listing-2/; 781:https://ipobulletin.com/ipo/raksan-transformers-ipo/listing-2/
+allotment-status,9,4912:https://ipobulletin.com/ipo/acme-ipo/allotment-status/; 4514:https://ipobulletin.com/ipo/srit-ipo/allotment-status/; 2795:https://ipobulletin.com/ipo/runwal-enterprises-ipo/allotment-status/; 785:https://ipobulletin.com/ipo/vama-wovenfab-ipo/allotment-status/; 351:https://ipobulletin.com/ipo/lcc-projects-ipo/allotment-status/
+subscription-status,29,4781:https://ipobulletin.com/ipo/black-opal-consultants-ipo/subscription-status/; 4713:https://ipobulletin.com/ipo/paramount-syntex-ipo/subscription-status/; 4639:https://ipobulletin.com/ipo/dudani-retail-ipo/subscription-status/; 4479:https://ipobulletin.com/ipo/tna-solutions-ipo/subscription-status/; 3592:https://ipobulletin.com/ipo/runwal-enterprises-ipo/subscription-status/
+subscription-status-2,12,4441:https://ipobulletin.com/ipo/paramount-syntex-ipo/subscription-status-2/; 3307:https://ipobulletin.com/ipo/moneyview-ipo/subscription-status-2/; 3007:https://ipobulletin.com/ipo/runwal-enterprises-ipo/subscription-status-2/; 2936:https://ipobulletin.com/ipo/dudani-retail-ipo/subscription-status-2/; 2861:https://ipobulletin.com/ipo/liqvd-digital-ipo/subscription-status-2/
+subscription-status-3,5,3666:https://ipobulletin.com/ipo/paramount-syntex-ipo/subscription-status-3/; 2969:https://ipobulletin.com/ipo/runwal-enterprises-ipo/subscription-status-3/; 2570:https://ipobulletin.com/ipo/moneyview-ipo/subscription-status-3/; 2336:https://ipobulletin.com/ipo/varmora-granito-ipo/subscription-status-3/; 1974:https://ipobulletin.com/ipo/liqvd-digital-ipo/subscription-status-3/
+review-3,26,3465:https://ipobulletin.com/ipo/everbrands-ipo/review-3/; 2974:https://ipobulletin.com/ipo/vishal-nirmiti-ipo/review-3/; 2954:https://ipobulletin.com/ipo/anmol-industries-ipo/review-3/; 2952:https://ipobulletin.com/ipo/jsw-one-platforms-ipo/review-3/; 2867:https://ipobulletin.com/ipo/orient-cables-india-ipo/review-3/
+review-4,14,3420:https://ipobulletin.com/ipo/everbrands-ipo/review-4/; 2916:https://ipobulletin.com/ipo/jsw-one-platforms-ipo/review-4/; 2289:https://ipobulletin.com/ipo/orient-cables-india-ipo/review-4/; 2249:https://ipobulletin.com/ipo/omara-ventures-ipo/review-4/; 2203:https://ipobulletin.com/ipo/german-green-steel-and-power-ipo/review-4/
+news-2,9,3176:https://ipobulletin.com/ipo/dayone-ipo/news-2/; 2620:https://ipobulletin.com/ipo/orient-cables-india-ipo/news-2/; 2334:https://ipobulletin.com/ipo/acevector-ipo/news-2/; 1872:https://ipobulletin.com/ipo/zetwerk-ipo/news-2/; 1813:https://ipobulletin.com/ipo/varmora-granito-ipo/news-2/
+gmp-3,3,3080:https://ipobulletin.com/ipo/srit-ipo/gmp-3/; 402:https://ipobulletin.com/ipo/hero-motors-ipo/gmp-3/; 314:https://ipobulletin.com/ipo/ss-retail-ipo/gmp-3/
+review-5,8,2874:https://ipobulletin.com/ipo/jsw-one-platforms-ipo/review-5/; 1800:https://ipobulletin.com/ipo/orient-cables-india-ipo/review-5/; 1757:https://ipobulletin.com/ipo/german-green-steel-and-power-ipo/review-5/; 1652:https://ipobulletin.com/ipo/acevector-ipo/review-5/; 906:https://ipobulletin.com/ipo/varmora-granito-ipo/review-5/
+review-6,2,2833:https://ipobulletin.com/ipo/jsw-one-platforms-ipo/review-6/; 661:https://ipobulletin.com/ipo/varmora-granito-ipo/review-6/
+review-7,2,2791:https://ipobulletin.com/ipo/jsw-one-platforms-ipo/review-7/; 535:https://ipobulletin.com/ipo/varmora-granito-ipo/review-7/
+
+=== 3. Multiple /news/ posts for same company+type ===
+company,type,count,urls
+JHS Svendgaard Retail Ventures Limited,news,2,https://ipobulletin.com/stocks/retail/qib-nii-retail-quotas-split-between/; https://ipobulletin.com/stocks/retail/physical-store-comeback-indias-retail-sector/
+Investment & Precision Castings Limited,news,8,https://ipobulletin.com/stocks/invprecq/nicholas-sleeps-investment-principles-patience-conviction/; https://ipobulletin.com/stocks/invprecq/gold-fofs-fresh-investment-halt-before/; https://ipobulletin.com/stocks/invprecq/data-api-automated-trends-mean-investment/; https://ipobulletin.com/stocks/invprecq/investment-research-decoding-hold-rating-means/; https://ipobulletin.com/stocks/invprecq/investment-research-dynamics-decoding-strategic-role/
+Sensex,news,16,https://ipobulletin.com/index/sensex/bse-500-top-gainers-15-stocks/; https://ipobulletin.com/index/sensex/sensex-nifty-falling-crude-shock-us/; https://ipobulletin.com/index/sensex/sensex-plunges-512-points-crude-shock/; https://ipobulletin.com/index/sensex/sensex-nifty-falling-crude-above-100/; https://ipobulletin.com/index/sensex/sensex-nifty-plunged-crude-above-100/
+Focus Lighting and Fixtures Limited,news,6,https://ipobulletin.com/stocks/focus/rupee-focus-rbi-intervention-crude-oil/; https://ipobulletin.com/stocks/focus/sebi-dilatory-tactic-remark-jane-street/; https://ipobulletin.com/stocks/focus/odisha-patnaiks-mismanagement-claim-majhi-govts/; https://ipobulletin.com/stocks/focus/data-center-ipos-face-scrutiny-yotta/; https://ipobulletin.com/stocks/focus/rvnl-mazagon-dock-focus-key-triggers/
+Central Bank of India,news,2,https://ipobulletin.com/stocks/centralbk/chinas-central-bank-global-investor-access/; https://ipobulletin.com/stocks/centralbk/european-central-bank-pontes-blockchain-launch/
+Asian Star Company Limited,news,6,https://ipobulletin.com/stocks/astar/asian-markets-ai-jitters-drive-stocks/; https://ipobulletin.com/stocks/astar/asian-markets-surging-bond-yields-hit/; https://ipobulletin.com/stocks/astar/asian-markets-volatility-us-yield-surge/; https://ipobulletin.com/stocks/astar/asian-markets-surge-us-tech-rally/; https://ipobulletin.com/stocks/astar/asian-markets-surging-ai-chip-demand/
+Wealth First Portfolio Managers Limited,news,3,https://ipobulletin.com/stocks/wealth/warren-buffett-millionaire-32-his-youth/; https://ipobulletin.com/stocks/wealth/sebi-pms-overhaul-rs25-lakh-prim/; https://ipobulletin.com/stocks/wealth/sebi-pms-prim-route-new-rs25/
+Green Asia Impex Limited,news,3,https://ipobulletin.com/stocks/greenasia/indian-re-evaluating-green-card-impact-us/; https://ipobulletin.com/stocks/greenasia/nmdc-net-zero-strategy-green-transition-catalyst/; https://ipobulletin.com/stocks/greenasia/small-cap-ai-stock-trades-green-amid/
+NTPC Green Energy Limited,news,2,https://ipobulletin.com/stocks/ntpcgreen/ntpc-share-price-co-generation-jv-26/; https://ipobulletin.com/stocks/ntpcgreen/ntpc-green-energy-shares-surging-five-day/
+Zetwerk IPO,news,2,https://ipobulletin.com/ipo/zetwerk-ipo/news/; https://ipobulletin.com/ipo/zetwerk-ipo/news-2/
+Tata Motors,news,2,https://ipobulletin.com/stocks/tmcv/tata-motors-iveco-offer-price-hike/; https://ipobulletin.com/stocks/tmcv/tata-motors-shares-falling-margin-pressures/
+Global Pet Industries Limited,news,30,https://ipobulletin.com/stocks/globalpet/crude-oil-surging-geopolitical-risks-global/; https://ipobulletin.com/stocks/globalpet/indian-equities-global-cues-rbi-hike/; https://ipobulletin.com/stocks/globalpet/indian-mf-sips-8-4-rolling/; https://ipobulletin.com/stocks/globalpet/fed-cools-rate-hikes-falling-yields/; https://ipobulletin.com/stocks/globalpet/tata-leadership-transition-potential-sp-global/
+DEE Development Engineers,news,2,https://ipobulletin.com/stocks/deedev/dee-development-engineers-rs2500-cr-order/; https://ipobulletin.com/stocks/deedev/dee-development-engineers-strategy-clean-energy/
+Oil India Limited,news,30,https://ipobulletin.com/stocks/oil/us-market-oil-retreat-lifts-indices/; https://ipobulletin.com/stocks/oil/japan-stocks-falling-higher-yields-oil/; https://ipobulletin.com/stocks/oil/japan-stocks-falling-higher-bond-yields/; https://ipobulletin.com/stocks/oil/crude-oil-shock-yields-macro-volatility/; https://ipobulletin.com/stocks/oil/us-equities-market-surge-ai-enthusiasm/
+Health X Platform Limited,news,3,https://ipobulletin.com/stocks/healthx/health-insurance-co-pay-10-proposal-could/; https://ipobulletin.com/stocks/healthx/private-vs-psu-banks-credit-growth/; https://ipobulletin.com/stocks/healthx/railway-psu-stocks-surging-balance-sheet/
+GIFT Nifty,news,8,https://ipobulletin.com/index/gift-nifty/gift-nifty-positive-cues-signal-strong/; https://ipobulletin.com/index/gift-nifty/gift-nifty-shares-falling-crude-surge/; https://ipobulletin.com/index/gift-nifty/gift-nifty-correction-150-point-gap-down-threatens/; https://ipobulletin.com/index/gift-nifty/gift-nifty-dropping-us-selloff-triggers/; https://ipobulletin.com/index/gift-nifty/gift-nifty-cautious-start-asian-tech/
+India VIX,news,2,https://ipobulletin.com/index/india-vix/india-vix-volatility-trends-signal-indian/; https://ipobulletin.com/index/india-vix/india-vix-volatility-index-trends-market/
+Power & Instrumentation (Gujarat) Limited,news,2,https://ipobulletin.com/stocks/pigl/googles-gemini-4-argon-ai-power/; https://ipobulletin.com/stocks/pigl/power-grid-acquisition-barmer-hvdc-project/
+National Stock Exchange of India,news,6,https://ipobulletin.com/stocks/nse/nse-shares-slip-below-price-amid/; https://ipobulletin.com/stocks/nse/nse-banker-fees-rs186-crore-payouts/; https://ipobulletin.com/stocks/nse/nse-anchor-allocation-raising-rs6-746/; https://ipobulletin.com/stocks/nse/nse-price-band-rs1-700-rs1/; https://ipobulletin.com/stocks/nse/nse-beyond-hype-10-strengths-10/
+Tata Steel,news,2,https://ipobulletin.com/stocks/tatasteel/tata-steel-key-market-stocks-niftys/; https://ipobulletin.com/stocks/tatasteel/buzzing-stocks-tata-steel-slips-q1/
+Confidence Petroleum India Limited,news,3,https://ipobulletin.com/stocks/confipet/us-stocks-volatility-bond-yield-pressures/; https://ipobulletin.com/stocks/confipet/us-markets-fall-bond-yields-consumer/; https://ipobulletin.com/stocks/confipet/uk-consumer-confidence-surges-2-year-high/
+Nifty 50,news,16,https://ipobulletin.com/index/nifty-50/nifty-50-falling-september-sell-off-trigger/; https://ipobulletin.com/index/nifty-50/nifty-50-shares-falling-us-iran-escalation/; https://ipobulletin.com/index/nifty-50/nifty-50-index-testing-23-000/; https://ipobulletin.com/index/nifty-50/nifty-50-shares-falling-crude-surge/; https://ipobulletin.com/index/nifty-50/nifty-50-sensex-falling-crude-over/
+Transport Corporation of India Limited,news,2,https://ipobulletin.com/stocks/tci/transport-corporation-buyback-rs150-cr-plan/; https://ipobulletin.com/stocks/tci/transport-corporation-buyback-rs150-crore-share/
+Dollar Industries,news,11,https://ipobulletin.com/stocks/dollar/gold-prices-falling-strong-dollar-local/; https://ipobulletin.com/stocks/dollar/rbi-fx-intervention-dollar-sales-stabilize/; https://ipobulletin.com/stocks/dollar/rupee-slips-toward-96-against-us/; https://ipobulletin.com/stocks/dollar/indian-rupee-rebounds-psu-bank-dollar/; https://ipobulletin.com/stocks/dollar/indian-rupee-recovers-19-paise-95/
+SBI Funds Management Limited,news,2,https://ipobulletin.com/stocks/sbifunds/sbi-funds-management-centrum-initiates-buy/; https://ipobulletin.com/stocks/sbifunds/sbi-funds-management-holds-34-upside/
+Clean Max Enviro Energy Solutions,news,2,https://ipobulletin.com/stocks/cleanmax/cleanmax-green-bond-issuance-nuvoco-deal/; https://ipobulletin.com/stocks/cleanmax/cleanmax-enviro-stake-sale-augment-indias/
+Power Mech Projects,news,2,https://ipobulletin.com/stocks/powermech/power-mech-projects-order-win-rs279/; https://ipobulletin.com/stocks/powermech/power-mech-projects-order-win-rs279-0/
+DayOne IPO,news,2,https://ipobulletin.com/ipo/dayone-ipo/news/; https://ipobulletin.com/ipo/dayone-ipo/news-2/
+Silver Touch Technologies Limited,news,2,https://ipobulletin.com/stocks/silvertuc/gold-silver-prices-falling-global-yields/; https://ipobulletin.com/stocks/silvertuc/gold-silver-mcx-divergent-openings-oil/
+Capital India Finance Limited,news,18,https://ipobulletin.com/stocks/cifl/nvidia-capital-strategy-record-150b-buyback/; https://ipobulletin.com/stocks/cifl/instinct-raises-1b-funding-massive-capital/; https://ipobulletin.com/stocks/cifl/fii-capital-flows-bernstein-warns-foreign/; https://ipobulletin.com/stocks/cifl/fii-dii-capital-flows-institutional-shifts/; https://ipobulletin.com/stocks/cifl/multibagger-stock-strategy-pl-capital-tags/
+Prestige Estates Projects Limited,news,5,https://ipobulletin.com/stocks/prestige/prestige-hospitality-pulls-rs2-700-cr/; https://ipobulletin.com/stocks/prestige/prestige-group-dropped-rs-2-700/; https://ipobulletin.com/stocks/prestige/prestige-group-drops-rs2-700-cr/; https://ipobulletin.com/stocks/prestige/prestige-group-shelves-rs2-700-cr/; https://ipobulletin.com/stocks/prestige/prestige-estates-expansion-rs1-100-cr/
+Data Patterns (India) Limited,news,3,https://ipobulletin.com/stocks/datapattns/wall-street-week-ahead-macro-data/; https://ipobulletin.com/stocks/datapattns/aif-commitments-surge-rs17-53-trillion/; https://ipobulletin.com/stocks/datapattns/indias-forex-reserves-fall-4-92b/
+Action Construction Equipment Limited,news,5,https://ipobulletin.com/stocks/ace/omaxe-regulatory-action-sebi-mps-norms/; https://ipobulletin.com/stocks/ace/rbi-liquidity-action-rs71-971-crore/; https://ipobulletin.com/stocks/ace/indian-rupee-slipped-95-74-us/; https://ipobulletin.com/stocks/ace/stock-market-action-key-macro-triggers/; https://ipobulletin.com/stocks/ace/ahead-market-10-key-catalysts-driving/
+Welspun Corp Limited,news,2,https://ipobulletin.com/stocks/welcorp/welspun-corp-us-order-412m-hfiw/; https://ipobulletin.com/stocks/welcorp/welspun-corp-aramco-pipe-contract-lifts/
+FORCE MOTORS LTD,news,2,https://ipobulletin.com/stocks/forcemot/ofss-shares-tumble-5-oracles-force/; https://ipobulletin.com/stocks/forcemot/us-market-bond-strategy-yields-near/
+PVR INOX,news,2,https://ipobulletin.com/stocks/pvrinox/pvr-inox-shares-falling-5-screen-kochi/; https://ipobulletin.com/stocks/pvrinox/pvr-inox-radico-shares-surging-technical/
+Waaree Energies Limited,news,2,https://ipobulletin.com/stocks/waareeener/waaree-energies-pb-fintech-shares-volatile/; https://ipobulletin.com/stocks/waareeener/waaree-energies-grse-shares-surging-key/
+Minda Corporation Limited,news,2,https://ipobulletin.com/stocks/mindacorp/minda-corporation-strategic-asset-divestment-signals/; https://ipobulletin.com/stocks/mindacorp/minda-corp-board-approves-evq-point/
+Orient Cables (India) Limited,news,2,https://ipobulletin.com/ipo/orient-cables-india-ipo/news/; https://ipobulletin.com/ipo/orient-cables-india-ipo/news-2/
+AceVector IPO,news,3,https://ipobulletin.com/ipo/acevector-ipo/news/; https://ipobulletin.com/ipo/acevector-ipo/news-2/; https://ipobulletin.com/ipo/acevector-ipo/news-3/
+Avantel,news,2,https://ipobulletin.com/stocks/avantel/avantel-rs-177-cr-satellite-communication/; https://ipobulletin.com/stocks/avantel/avantel-shares-surging-rs177-35-cr/
+Reliance Industries,news,3,https://ipobulletin.com/stocks/reliance/reliance-industries-debt-strategy-rs10-000/; https://ipobulletin.com/stocks/reliance/reliance-industries-institutional-inflows-fii-positioning/; https://ipobulletin.com/stocks/reliance/reliance-industries-balance-sheet-audit-margin/
+The Indian Wood Products Company Limited,news,2,https://ipobulletin.com/stocks/iwp/indian-rupee-fell-95-84-fed/; https://ipobulletin.com/stocks/iwp/indian-rupee-slipping-fed-hike-pressures/
+Bharat Dynamics,news,3,https://ipobulletin.com/stocks/bdl/bharat-dynamics-defence-shares-surging-amid/; https://ipobulletin.com/stocks/bdl/bharat-dynamics-ministry-defence-contract-boosts/; https://ipobulletin.com/stocks/bdl/market-movers-bharat-dynamics-ntpc-waaree/
+Indigo Paints Limited,news,2,https://ipobulletin.com/stocks/indigopnts/indian-aviation-domestic-traffic-slides-6/; https://ipobulletin.com/stocks/indigopnts/indigo-shares-focus-ancillary-price-hikes/
+Quality Foils (India) Limited,news,3,https://ipobulletin.com/stocks/qfil/rbi-supervisory-index-upgrade-improved-data/; https://ipobulletin.com/stocks/qfil/private-vs-psu-banks-net-interest/; https://ipobulletin.com/stocks/qfil/ireda-navratna-strategy-green-loan-book/
+Voltas,news,2,https://ipobulletin.com/stocks/voltas/voltas-share-price-action-nuvama-upgrade/; https://ipobulletin.com/stocks/voltas/voltas-bse-200-stocks-sliding-52-week/
+Puravankara,news,2,https://ipobulletin.com/stocks/purva/puravankara-expansion-greater-noida-land-deal/; https://ipobulletin.com/stocks/purva/puravankara-land-acquisition-rs5-200-cr/
+Varmora Granito IPO,news,2,https://ipobulletin.com/ipo/varmora-granito-ipo/news/; https://ipobulletin.com/ipo/varmora-granito-ipo/news-2/
+HDFC Bank,news,2,https://ipobulletin.com/stocks/hdfcbank/hdfc-bank-shares-surging-institutional-inflows/; https://ipobulletin.com/stocks/hdfcbank/hdfc-bank-strategy-order-execution-capex/
+Tata Teleservices (Maharashtra) Limited,news,3,https://ipobulletin.com/stocks/ttml/tata-group-shares-falling-boardroom-rift/; https://ipobulletin.com/stocks/ttml/tata-shares-falling-corporate-governance-legal/; https://ipobulletin.com/stocks/ttml/tata-group-shares-falling-governance-clash/
+Bandhan Bank Limited,news,2,https://ipobulletin.com/stocks/bandhanbnk/stock-alert-fo-ban-bandhan-bank/; https://ipobulletin.com/stocks/bandhanbnk/nse-fo-ban-bandhan-bank-sail/
+Pine Labs,news,5,https://ipobulletin.com/stocks/pinelabs/pine-labs-block-deal-mastercard-stake/; https://ipobulletin.com/stocks/pinelabs/pine-labs-block-deal-mastercards-rs890/; https://ipobulletin.com/stocks/pinelabs/pine-labs-block-deal-mastercards-4/; https://ipobulletin.com/stocks/pinelabs/pine-labs-shares-surge-motilal-oswal/; https://ipobulletin.com/stocks/pinelabs/buzzing-stocks-irfc-slips-ofs-plans/
+Axis Bank,news,2,https://ipobulletin.com/stocks/axisbank/axis-bank-institutional-flows-mutual-fund/; https://ipobulletin.com/stocks/axisbank/axis-bank-strategy-growth-blueprint-execution/
+OpenAI IPO,news,2,https://ipobulletin.com/ipo/openai-ipo/news/; https://ipobulletin.com/ipo/openai-ipo/news-2/
+Swastika Infra IPO,news,2,https://ipobulletin.com/ipo/swastika-infra-ipo/news/; https://ipobulletin.com/ipo/swastika-infra-ipo/news-2/
+ICICI Bank,news,2,https://ipobulletin.com/stocks/icicibank/icici-bank-institutional-flow-mutual-fund/; https://ipobulletin.com/stocks/icicibank/icici-bank-growth-blueprint-strategic-capital/
+Persistent Systems Limited,news,2,https://ipobulletin.com/stocks/persistent/us-market-feds-kashkari-highlights-persistent/; https://ipobulletin.com/stocks/persistent/us-higher-rate-era-market-impacts-persistent/
+Polycab India,news,3,https://ipobulletin.com/stocks/polycab/polycab-india-shares-surging-institutional-inflows/; https://ipobulletin.com/stocks/polycab/hfcl-polycab-among-seven-stocks-named/; https://ipobulletin.com/stocks/polycab/polycab-india-shares-surging-capex-timeline/
+Titan Company,news,3,https://ipobulletin.com/stocks/titan/titan-company-institutional-accumulation-near-200-dma/; https://ipobulletin.com/stocks/titan/titan-company-shares-focus-capex-timeline/; https://ipobulletin.com/stocks/titan/titan-company-margin-resilience-capital-discipline/
+Lenskart Solutions Limited,news,2,https://ipobulletin.com/stocks/lenskart/lenskart-block-deal-platinum-jasmine-offloads/; https://ipobulletin.com/stocks/lenskart/lenskart-block-deal-platinum-jasmine-stake/
+Bharat Electronics,news,2,https://ipobulletin.com/stocks/bel/bharat-electronics-institutional-flows-fii-shifts/; https://ipobulletin.com/stocks/bel/bharat-electronics-shares-focus-order-execution/
+UltraTech Cement,news,2,https://ipobulletin.com/stocks/ultracemco/ultratech-cement-institutional-flows-fii-positioning/; https://ipobulletin.com/stocks/ultracemco/ultratech-cement-strategy-margin-resilience-signals/
+Cipla,news,2,https://ipobulletin.com/stocks/cipla/cipla-shares-surging-institutional-flow-shifts/; https://ipobulletin.com/stocks/cipla/cipla-shares-surging-operating-margins-sector/
+Tata Sons IPO,news,2,https://ipobulletin.com/ipo/tata-sons-ipo/news/; https://ipobulletin.com/ipo/tata-sons-ipo/news-2/
+Bharti Airtel,news,3,https://ipobulletin.com/stocks/bhartiartl/bharti-airtel-institutional-flows-mutual-fund/; https://ipobulletin.com/stocks/bhartiartl/bharti-airtel-growth-strategy-capex-deployment/; https://ipobulletin.com/stocks/bhartiartl/bharti-airtel-strategy-margin-resilience-capital/
+West Coast Paper Mills Limited,news,2,https://ipobulletin.com/stocks/wstcstpapr/crude-oil-west-asia-tensions-key/; https://ipobulletin.com/stocks/wstcstpapr/crude-oil-falling-west-asia-supply/
+Rossell Techsys,news,2,https://ipobulletin.com/stocks/rosstech/rossell-techsys-capital-infusion-rs300-crore/; https://ipobulletin.com/stocks/rosstech/rossell-techsys-rs300-crore-private-placement/
+Unitec Fibres IPO,news,2,https://ipobulletin.com/ipo/unitec-fibres-ipo/news/; https://ipobulletin.com/ipo/unitec-fibres-ipo/news-2/
+Dixon Technologies (India),news,2,https://ipobulletin.com/stocks/dixon/dixon-technologies-growth-strategy-pli-execution/; https://ipobulletin.com/stocks/dixon/dixon-technologies-smartphone-pli-expansion-backward/
+Highway Infrastructure,news,2,https://ipobulletin.com/stocks/hilinfra/highway-infrastructure-bags-rs220-cr-upeida-toll/; https://ipobulletin.com/stocks/hilinfra/highway-infrastructure-contracts-rs220-crore-upeida/

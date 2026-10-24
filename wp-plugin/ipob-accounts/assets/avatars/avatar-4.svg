@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Avatar: Young Trader">
+  <rect width="256" height="256" rx="128" fill="#ECFDF5"/>
+  <circle cx="128" cy="112" r="48" fill="#E2BA98"/>
+  <path d="M82 92 Q128 62 174 92 Q174 65 152 55 Q128 48 104 55 Q82 65 82 92 Z" fill="#4B5563"/>
+  <circle cx="112" cy="112" r="4" fill="#111827"/>
+  <circle cx="144" cy="112" r="4" fill="#111827"/>
+  <path d="M118 132 Q128 140 138 132" stroke="#B0825B" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M64 240 Q64 180 128 180 Q192 180 192 240 Z" fill="#0D9488"/>
+  <polygon points="128,180 120,205 136,205" fill="#CCFBF1"/>
+</svg>

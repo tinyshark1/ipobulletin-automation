@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Avatar: Senior Analyst Woman">
+  <rect width="256" height="256" rx="128" fill="#F8FAFC"/>
+  <circle cx="128" cy="114" r="48" fill="#A86A45"/>
+  <path d="M72 110 Q128 45 184 110 Q190 70 160 50 Q128 42 96 50 Q66 70 72 110 Z" fill="#94A3B8"/>
+  <circle cx="112" cy="114" r="4" fill="#1E293B"/>
+  <circle cx="144" cy="114" r="4" fill="#1E293B"/>
+  <path d="M118 134 Q128 142 138 134" stroke="#7A4B2A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M60 240 Q60 182 128 182 Q196 182 196 240 Z" fill="#0F766E"/>
+  <path d="M100 182 Q128 200 156 182" fill="#CCFBF1"/>
+</svg>

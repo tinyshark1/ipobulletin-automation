@@ -1,0 +1,43 @@
+name: Daily Health Report (N19 SEO self-improvement)
+
+# E2: Runs daily at 02:00 IST (20:30 UTC). Generates a health report that
+# identifies low-SEO-score posts, missing meta, cannibalisation, and
+# posts needing internal links. Read-only — no live site changes.
+on:
+  schedule:
+    - cron: '30 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-health-report
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate SEO scores (B1)
+        run: python tools/seo_lint.py
+      - name: Generate internal links (C2)
+        run: python tools/seo_internal_links.py
+      - name: Generate cannibalisation report (B4)
+        run: python tools/seo_cannibalisation.py
+      - name: Generate daily health report (E2)
+        run: python tools/daily_health_report.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: health-report-${{ github.run_number }}
+          path: |
+            n19/daily_health_report_*.md
+            n19/seo_scores.csv
+            n19/internal_links.json
+            n19/cannibalisation_report.csv
+          retention-days: 30
