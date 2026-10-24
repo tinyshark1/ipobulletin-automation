@@ -68,7 +68,7 @@ add_filter( 'template_include', function ( $template ) {
 		return $hub;
 	}
 	return $template;
-}, 99 );
+}, PHP_INT_MAX );   // above ipob-hubs (99) and anything else that grabs the hub
 
 // ------------------------------------------------------------------ Part A: hub content comes in here (verified)
 add_action( 'rest_api_init', function () {
@@ -266,3 +266,53 @@ add_action( 'ipob_data_hubs_synced', function ( $map ) {
 		update_option( 'ipob_data_hubs_synced_at_by_term', $map, false );
 	}
 }, 10, 1 );
+
+/**
+ * The one slug rule (MASTER Part 1): `<company>-ipo`, never `-sme`, `-mainboard`, `-nse`, `-bse`, `-ltd`,
+ * `-limited` or a trailing id. Behavioural suffixes are not part of a company's identity, and two hubs for the
+ * same company are the duplicate problem this order calls out.
+ */
+function ipob_data_normalise_ipo_slug( $slug, $name = '' ) {
+	$s = sanitize_title( (string) $slug );
+	if ( '' === $s && '' !== (string) $name ) {
+		$s = sanitize_title( (string) $name );
+	}
+	$s = preg_replace( '/-ipo$/', '', $s );                  // the suffix is added back once, at the end
+	$s = preg_replace( '/-\d{3,}$/', '', $s );              // a trailing exchange id
+	// strip behavioural suffixes in any order, then re-add exactly one -ipo
+	do {
+		$before = $s;
+		$s = preg_replace( '/-(sme|mainboard|nse|bse|ltd|limited|pvt|private|ipo)$/', '', $s );
+	} while ( $s !== $before );
+	return $s . '-ipo';
+}
+
+
+/**
+ * Resolve a hub for an issue, creating it when it does not exist (MASTER Part 0.2). Returns the term id, or 0
+ * when terms are not available at all. Never returns a list page.
+ */
+function ipob_data_ensure_hub( $name, $slug = '' ) {
+	$slug = ipob_data_normalise_ipo_slug( $slug, $name );
+	if ( taxonomy_exists( IPOB_DATA_TAXONOMY ) ) {
+		$base = preg_replace( '/-ipo$/', '', $slug );
+		foreach ( array( $slug, $base . '-sme-ipo', $base . '-mainboard-ipo', sanitize_title( (string) $name ) . '-ipo' ) as $candidate ) {
+			$term = get_term_by( 'slug', $candidate, IPOB_DATA_TAXONOMY );
+			if ( $term && ! is_wp_error( $term ) ) {
+				if ( $candidate !== $slug ) {
+					// the term was found under a legacy slug: keep it working with a 301 and move the canonical slug
+					$aliases = (array) get_option( 'ipob_hub_aliases', array() );
+					if ( ! isset( $aliases[ $candidate ] ) ) {
+						$aliases[ $candidate ] = $slug;
+						update_option( 'ipob_hub_aliases', $aliases, false );
+					}
+				}
+				return (int) $term->term_id;
+			}
+		}
+		$created = wp_insert_term( $name, IPOB_DATA_TAXONOMY, array( 'slug' => $slug ) );
+		return is_wp_error( $created ) ? 0 : (int) $created['term_id'];
+	}
+	$hub = ipob_data_find_or_create_hub( $name, $slug );
+	return $hub ? (int) $hub['id'] : 0;
+}

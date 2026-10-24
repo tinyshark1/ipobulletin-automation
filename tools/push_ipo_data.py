@@ -71,6 +71,12 @@ def build_payload(cache: dict) -> dict:
                                "subscription": _num(row.get("times_subscribed") or row.get("subscription"))}
     payload = {"gmp": gmp[:MAX_ROWS], "ipos": ipos[:MAX_ROWS], "subscriptions": subs}
     payload = {k: v for k, v in payload.items() if v}
+    # Part 0b: never send "" / 0 placeholders - they let one source mask another downstream.
+    for bucket in ("gmp", "ipos"):
+        for row in payload.get(bucket, []):
+            for key in list(row):
+                if row[key] in ("", 0, "0", None) and key != "gmp":
+                    del row[key]
     return payload
 
 

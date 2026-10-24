@@ -114,6 +114,8 @@ $h1 = $term_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		<p style="font-size:12px; color:var(--text-muted); margin:12px 0 0;">Dates, price band and lot size come from the exchange feeds. The grey-market premium is unofficial and tracked by IPO Bulletin; it is not a listing price.</p>
 	</div>
 
+	<?php if ( function_exists( 'ipob_hubs_follow_block' ) ) { echo ipob_hubs_follow_block( 'Follow ' . $term_name . ' updates' ); } ?>
+
 	<!-- FOLLOW -->
 	<div class="hero-card" style="margin-bottom:24px; border-left:4px solid var(--brand-accent);">
 		<h3 style="font-size:16px; font-weight:700; margin-bottom:6px;">Follow <?php echo esc_html( $term_name ); ?> updates</h3>

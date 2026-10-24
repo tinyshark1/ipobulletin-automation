@@ -1,0 +1,41 @@
+# PROPOSED (Part 9.1) - Claude reviews, Raj adds to .github/workflows/ himself.
+# IPO Guru every 2 hours, inside the hard guard: at most 8 calls/day, 60 s between calls.
+name: IPO Guru sync (2-hourly)
+on:
+  schedule:
+    - cron: "30 4 * * *"    # 10:00 IST
+    - cron: "30 6 * * *"    # 12:00 IST
+    - cron: "30 8 * * *"    # 14:00 IST
+    - cron: "30 10 * * *"   # 16:00 IST
+    - cron: "30 12 * * *"   # 18:00 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ipoguru-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: bot-state }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Sync calendar + GMP (status batching, <= 8 calls/day)
+        env:
+          IPO_GURU_API_KEY: ${{ secrets.IPO_GURU_API_KEY }}
+        run: python tools/sync_ipoguru.py --statuses upcoming,open,closed,listed --max-calls 8 --gap 60
+      - name: Commit the cache
+        run: |
+          git config user.name  "ipob-bot"
+          git config user.email "bot@ipobulletin.com"
+          git add data/ipoguru_cache.json && git commit -m "chore: ipoguru cache $(date -u +%FT%TZ)" || true
+          git push
+      - name: Push today's data to the site
+        continue-on-error: true
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+        run: python tools/push_ipo_data.py

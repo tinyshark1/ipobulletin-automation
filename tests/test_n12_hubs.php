@@ -91,7 +91,7 @@ if ( ! function_exists( 'number_format_i18n' ) ) { function number_format_i18n( 
 
 require_once __DIR__ . '/../wp-plugin/ipob-data/ipob-data.php';
 // theme helpers only: functions.php needs the whole theme, so pull ipob_* helpers by running it with stubs
-$theme_helpers = array( 'ipob_match_key', 'ipob_status_label', 'ipob_short_date', 'ipob_lot_text' );
+$theme_helpers = array( 'ipob_issue_status', 'ipob_match_key', 'ipob_status_label', 'ipob_short_date', 'ipob_lot_text', 'ipob_field_filled', 'ipob_merge_fields' );
 $src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/functions.php' );
 foreach ( $theme_helpers as $fn ) {
 	if ( strpos( $src, 'function ' . $fn . '(' ) === false ) continue;
@@ -152,9 +152,9 @@ ipob_data_sync_hubs( array( 'gmp' => array( array( 'name' => 'Core4 Engineers Li
 check( 'a hub marked manual is never overwritten', '21' == get_term_meta( $id, 'gmp' ) );
 
 // ---------------------------------------------------------------- 4. card rules
-check( 'an open issue inside its window reads Open', 'Open' === ipob_status_label( array( 'status' => 'open' ) ) );
+check( 'an open issue inside its window reads Open', 'Open' === ipob_status_label( array( 'status' => 'open', 'open_date' => gmdate( 'Y-m-d', time() - 86400 ), 'close_date' => gmdate( 'Y-m-d', time() + 86400 ) ) ) );
 check( 'a close date in the past reads Closed', 'Closed' === ipob_status_label( array( 'close_date' => '2020-01-01' ) ) );
-check( 'a close date passed but listing ahead reads Listing soon', 'Listing soon' === ipob_status_label( array( 'close_date' => '2020-01-01', 'listing_date' => gmdate( 'Y-m-d', time() + 86400 * 3 ) ) ) );
+check( 'a close date passed but listing ahead reads Recently closed', 'Recently closed' === ipob_status_label( array( 'close_date' => gmdate( 'Y-m-d', time() - 86400 * 3 ), 'listing_date' => gmdate( 'Y-m-d', time() + 86400 * 3 ) ) ) );
 check( 'a listed issue reads Listed', 'Listed' === ipob_status_label( array( 'status' => 'listed' ) ) );
 check( 'no dates at all reads Upcoming, never n/a', 'Upcoming' === ipob_status_label( array() ) );
 check( 'a date formats as "20 Oct 2026"', '20 Oct 2026' === ipob_short_date( '2026-10-20' ) );

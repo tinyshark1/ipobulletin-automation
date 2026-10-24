@@ -11,6 +11,11 @@ add_filter( 'template_include', function ( $template ) {
 	if ( ! $view ) {
 		return $template;
 	}
+	// MASTER Part 0: the theme owns /ipo/<slug>/ when it ships taxonomy-ipob_ipo.php. This plugin keeps its
+	// data, its blocks and its follow form, but it must not win the template race with an older layout.
+	if ( 'ipo' === $view['type'] && locate_template( 'taxonomy-ipob_ipo.php' ) ) {
+		return $template;
+	}
 	if ( 'archive' === $view['type'] ) {
 		status_header( 200 );   // the archive is not a WP query object; make sure it is never a 404
 	}
@@ -71,4 +76,29 @@ function ipob_hubs_render_posts( $posts, $heading = 'The story so far' ) {
 		);
 	}
 	echo '</ol></section>';
+}
+
+/**
+ * The follow block, for the theme's hub template (MASTER Part 0).
+ *
+ * The honeypot input has no visible label and is pushed offscreen: screen readers skip it with aria-hidden and
+ * tabindex -1, and no human ever sees the word "Leave empty" on the page.
+ */
+function ipob_hubs_follow_block( $label = '' ) {
+	$label = '' !== $label ? $label : 'Follow this IPO';
+	$action = function_exists( 'ipob_mail_signup_action' ) ? ipob_mail_signup_action() : home_url( '/#brief' );
+	ob_start();
+	?>
+	<div class="hero-card ipob-hub-follow" style="margin-bottom:24px; border-left:4px solid var(--brand-accent);">
+		<h3 style="font-size:16px; font-weight:700; margin:0 0 6px;"><?php echo esc_html( $label ); ?></h3>
+		<p style="font-size:13px; color:var(--text-muted); margin:0 0 10px;">One email when a new dated update is published for this issue.</p>
+		<form class="signup-form-inline ipob-hub-follow-form" method="post" action="<?php echo esc_url( $action ); ?>" style="display:flex; gap:8px; flex-wrap:wrap;">
+			<label class="screen-reader-text" for="ipob-follow-email" style="position:absolute; left:-9999px;">Email address</label>
+			<input id="ipob-follow-email" type="email" name="brief_email" class="signup-input" placeholder="Your email address" required style="max-width:320px;">
+			<input type="text" name="ipob_hp" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="ipob-honeypot" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;">
+			<button class="btn-signup" type="submit">Follow</button>
+		</form>
+	</div>
+	<?php
+	return (string) ob_get_clean();
 }

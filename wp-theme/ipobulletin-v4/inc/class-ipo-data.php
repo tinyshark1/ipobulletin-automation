@@ -546,6 +546,12 @@ class IPOB_Data {
 				if ( ! $push ) {
 					continue;
 				}
+				// Part 0b: field-level merge - an empty placeholder never masks a filled value, and a GMP of 0
+				// with a fresh timestamp counts as a real quote.
+				$mrow = ipob_merge_fields( $mrow, $push, array(
+					'open_date', 'close_date', 'allotment_date', 'listing_date', 'issue_size', 'price_band',
+					'lot_size', 'subscription', 'gmp', 'gmp_updated', 'board', 'status',
+				) );
 				foreach ( array( 'open_date', 'close_date', 'allotment_date', 'listing_date', 'issue_size', 'price_band' ) as $f ) {
 					if ( empty( $mrow[ $f ] ) && ! empty( $push[ $f ] ) ) {
 						$mrow[ $f ] = $push[ $f ];
