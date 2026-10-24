@@ -43,3 +43,11 @@ IF SOMETHING FAILS
 - White screen: rename the theme folder back to the previous one over FTP/SFTP, then tell Hermes.
 - Hub page still shows the old layout: step 1 probably did not replace the plugin - repeat step 1.
 - Nothing changed anywhere: the page cache is still serving - purge again and open with ?nocache=1.
+
+## Added in this remainder run
+- Part 5: sticky/zebra/fade tables + darker AA-compliant chip text (computed contrast test).
+- Part 4: "GMP (unofficial)" header, dated year column, "Closed" pill, Recently closed in the menu.
+- Part 3: strengths/risks/valuation/KPI/lead-manager/peers blocks (hidden when empty) + 6-question FAQPage from facts.
+- Part 11: "open today / closing soon" line in mailer/templates/open_line.{py,php}.
+- Part 7: tools/orphans.py.  Part 8: tools/categories_audit.py (dry-run only).
+- Still NOT built (honest): glossary 43 terms, year/board/month list pages, sub-sitemaps/social cards/WebP/preload, milestone engine, sign-in modal (ipob-accounts absent here).

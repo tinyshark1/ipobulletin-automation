@@ -371,6 +371,69 @@ $h1 = $term_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 	</section>
 	<?php endif; ?>
 
+	<?php
+	// ---------------------------------------------------------------- Part 3 extras, hidden when their data is missing
+	$strengths = $get( 'strengths' );
+	$risks     = $get( 'risks' );
+	$valuation = $get( 'valuation' );
+	$kpi       = $get( 'kpi' );
+	$lead      = (string) $meta( 'lead_manager', '' );
+	$peers     = $get( 'peers' );
+	?>
+	<?php if ( ( is_array( $strengths ) && $strengths ) || ( is_array( $risks ) && $risks ) ) : ?>
+	<section class="hero-card" style="margin-bottom:24px; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px;">
+		<?php if ( is_array( $strengths ) && $strengths ) : ?>
+		<div id="strengths"><h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">Strengths</h2>
+			<ul style="margin:0; padding-left:18px; font-size:14px; line-height:1.7;"><?php foreach ( $strengths as $v ) : ?><li><?php echo esc_html( is_array( $v ) ? ( $v['text'] ?? '' ) : $v ); ?></li><?php endforeach; ?></ul></div>
+		<?php endif; ?>
+		<?php if ( is_array( $risks ) && $risks ) : ?>
+		<div id="risks"><h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">Risks</h2>
+			<ul style="margin:0; padding-left:18px; font-size:14px; line-height:1.7;"><?php foreach ( $risks as $v ) : ?><li><?php echo esc_html( is_array( $v ) ? ( $v['text'] ?? '' ) : $v ); ?></li><?php endforeach; ?></ul></div>
+		<?php endif; ?>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( ( is_array( $valuation ) && $valuation ) || ( is_array( $kpi ) && $kpi ) ) : ?>
+	<section class="hero-card" id="valuation" style="margin-bottom:24px; overflow-x:auto;">
+		<h2 style="font-size:16px; font-weight:700; margin:0 0 10px;">Valuation and KPIs</h2>
+		<table class="ipo-table" style="width:100%; border-collapse:collapse; font-size:14px;">
+			<tbody>
+			<?php foreach ( array_merge( (array) $valuation, (array) $kpi ) as $k => $v ) : if ( is_array( $v ) ) { $v = $v['value'] ?? ''; } ?>
+				<?php if ( '' === (string) $v ) { continue; } ?>
+				<tr><td style="padding:6px 8px; border-bottom:1px solid var(--border-light);"><?php echo esc_html( $k ); ?></td><td style="padding:6px 8px; border-bottom:1px solid var(--border-light);" class="tnum"><?php echo esc_html( (string) $v ); ?></td></tr>
+			<?php endforeach; ?>
+			</tbody>
+		</table>
+		<p class="post-meta-date" style="margin:8px 0 0;">Source: RHP, when stated.</p>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $lead ) : ?><p id="lead-manager" class="post-meta-date" style="margin:0 0 14px;">Lead manager: <?php echo esc_html( $lead ); ?></p><?php endif; ?>
+
+	<?php if ( is_array( $peers ) && $peers ) : ?>
+	<section class="hero-card" id="peers" style="margin-bottom:24px;">
+		<h2 style="font-size:16px; font-weight:700; margin:0 0 10px;">Peers</h2>
+		<ul style="margin:0; padding-left:18px; line-height:1.9; font-size:14px;"><?php foreach ( $peers as $peer ) : ?><li><?php echo ipob_hub_link_html( is_array( $peer ) ? ( $peer['name'] ?? '' ) : $peer ); ?></li><?php endforeach; ?></ul>
+	</section>
+	<?php endif; ?>
+
+	<?php
+	$faq = array();
+	if ( '' !== $price_band || $lot_size > 0 ) {
+		$faq[] = array( 'q' => 'What is the price band and lot size?', 'a' => ( '' !== $price_band ? 'The price band is ' . $price_band . ' per share' : 'The price band is yet to be announced' ) . ( $lot_size > 0 ? ', and one lot is ' . number_format_i18n( $lot_size ) . ' shares.' : '.' ) );
+	}
+	if ( '' !== $open_date && '' !== $close_date ) {
+		$faq[] = array( 'q' => 'When does the issue open and close?', 'a' => 'Bidding runs ' . ipob_short_date( $open_date ) . ' to ' . ipob_short_date( $close_date ) . '.' );
+	}
+	if ( '' !== $listing_date ) {
+		$faq[] = array( 'q' => 'When does it list?', 'a' => 'The expected listing date is ' . ipob_short_date( $listing_date ) . '.' );
+	}
+	if ( '' !== (string) $field( 'allotment_date' ) ) {
+		$faq[] = array( 'q' => 'When is allotment finalised?', 'a' => 'Allotment is expected around ' . ipob_short_date( (string) $field( 'allotment_date' ) ) . '.' );
+	}
+	$faq[] = array( 'q' => 'How do I apply?', 'a' => 'Apply through your broker or bank app using UPI or ASBA; the amount is blocked in your account and debited only after allotment.' );
+	$faq[] = array( 'q' => 'Is the GMP official?', 'a' => 'No. The grey-market premium is unofficial and unregulated; it is not a forecast of the listing price.' );
+	?>
 	<!-- FAQ -->
 	<div class="hero-card" style="margin:24px 0;">
 		<h2 style="font-size:16px; font-weight:700; margin:0 0 10px;">Frequently asked questions</h2>
