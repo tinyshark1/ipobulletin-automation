@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Part 1.3: lint gate. Runs `php -l` on every .php file in the repo packages AND on every .php inside each
 zip in FINAL_UPLOAD/, so a zip with a parse error can never ship again.
 
@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PHP_DIRS = ["wp-theme", "wp-plugin", "mailer"]
-FINAL_UPLOAD = ROOT / "h-a-exchange" / "hermes-notes" / "FINAL_UPLOAD"
+FINAL_UPLOAD = ROOT / "FINAL_UPLOAD"
 
 
 def _php_lint(path: Path) -> tuple[bool, str]:
