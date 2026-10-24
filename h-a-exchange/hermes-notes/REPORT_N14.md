@@ -98,6 +98,8 @@ never 1970 even with no sync time, thin -> noindex, the title has the keywords, 
 page links through the helper, the count comes from the rows, the stale body is not printed, each section has an anchor
 and each conditional guard, documents must be http(s), no aggregator assets, and a pushed `lot_size` survives validation.
 
+**Corrected on 24 Oct (N15 §0):** the line counts above are the real `git diff --stat`; earlier numbers were written from memory. The plugin zip is 8,532 B and now sits in `hermes-notes/n14/` beside the theme zips.
+
 **Not delivered: screenshots.** Playground failed again on this machine (the same `EACCES` temp-dir scan and a
 `PHP.run() exit 255` before the site came up); per the order's fallback I am attaching **no HTML snapshot either**,
 because a stub render would not prove the route - and the route is exactly what the 45 assertions and the live
@@ -108,7 +110,7 @@ because a stub render would not prove the route - and the route is exactly what 
 ```
 ipobulletin-v4-410.zip          188,161 B  57 files  sha256 6966dd8e6f09dfd61f202505145661bc1fa4792d9bbf45c510a3922977c3512a
 ipobulletin-v4-410-preview.zip  (same tree)            sha256 b55f3d5d9007937acaa35f439d52901fbb447b2671457e0bccf7868fdd87929c
-ipob-data-1.1.0.zip              8,362 B   2 files  sha256 5c1f183f251c56a1d39769f62ce1e0c6caf4a336ce9f1c57511abdbd6f4714ea
+ipob-data-1.1.0.zip              8,532 B   2 files  sha256 b86ff34e (see `sha256sum` in REPORT_N15 §0)
 $ diff -r (extracted 410) wp-theme/ipobulletin-v4   -> no output (final zip == branch)
 ```
 
@@ -124,10 +126,10 @@ $ diff -r (extracted 410) wp-theme/ipobulletin-v4   -> no output (final zip == b
 ## `git diff --stat`
 
 ```
- n14/hub_audit.csv                            | 165 +++++
- tests/test_n14_ipo_pages.php                 | 250 ++++++++++
- tools/hub_cleanup.py                         | 170 ++++++
- wp-plugin/ipob-data/includes/hub-routes.php  | 250 ++++++++++
+ n14/hub_audit.csv                            | 165 +++++++++++++
+ tests/test_n14_ipo_pages.php                 | 167 ++++++++++
+ tools/hub_cleanup.py                         | 139 +++++++++
+ wp-plugin/ipob-data/includes/hub-routes.php  | 221 +++++++++++++
  wp-plugin/ipob-data/ipob-data.php            |  40 +-
  wp-theme/ipobulletin-v4/front-page.php       |   2 +-
  wp-theme/ipobulletin-v4/functions.php        |  45 +-
@@ -139,5 +141,5 @@ $ diff -r (extracted 410) wp-theme/ipobulletin-v4   -> no output (final zip == b
  wp-theme/ipobulletin-v4/page-upcoming-ipos.php |  9 +-
  wp-theme/ipobulletin-v4/single.php           |   2 +
  wp-theme/ipobulletin-v4/style.css            |   2 +-
- wp-theme/ipobulletin-v4/taxonomy-ipob_ipo.php| 190 ++++++--
+ wp-theme/ipobulletin-v4/taxonomy-ipob_ipo.php| 131 +++++++++--
 ```

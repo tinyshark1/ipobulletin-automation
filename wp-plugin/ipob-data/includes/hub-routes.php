@@ -70,6 +70,53 @@ add_filter( 'template_include', function ( $template ) {
 	return $template;
 }, 99 );
 
+// ------------------------------------------------------------------ Part A: hub content comes in here (verified)
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'ipob/v1', '/hub-fill', array(
+		'methods'             => 'POST',
+		'permission_callback' => function () {
+			return function_exists( 'rest_get_authenticated_app_password' )
+				&& rest_get_authenticated_app_password()
+				&& current_user_can( apply_filters( 'ipob_data_capability', 'publish_posts' ) );
+		},
+		'callback'            => function ( WP_REST_Request $request ) {
+			$plan = $request->get_json_params();
+			$slug = sanitize_title( (string) ( $plan['slug'] ?? '' ) );
+			$term = get_term_by( 'slug', $slug, 'ipob_ipo' );
+			if ( ! $term || is_wp_error( $term ) ) {
+				$term = get_term_by( 'slug', $slug . '-ipo', 'ipob_ipo' );
+			}
+			if ( ! $term || is_wp_error( $term ) ) {
+				return new WP_REST_Response( array( 'ok' => false, 'error' => 'no such hub' ), 404 );
+			}
+			if ( get_term_meta( $term->term_id, IPOB_DATA_MANUAL_META, true ) ) {
+				return new WP_REST_Response( array( 'ok' => false, 'error' => 'hub is marked manual' ), 409 );
+			}
+			$written = array();
+			foreach ( (array) ( $plan['fields'] ?? array() ) as $key => $value ) {
+				if ( ! in_array( $key, array( 'brief', 'financials', 'objects', 'reservation', 'strengths', 'risks', 'lead_manager' ), true ) ) {
+					continue;
+				}
+				$store = is_array( $value ) ? wp_json_encode( $value ) : sanitize_textarea_field( (string) $value );
+				update_term_meta( $term->term_id, $key, $store );
+				$written[] = $key;
+			}
+			foreach ( (array) ( $plan['documents'] ?? array() ) as $label => $url ) {
+				if ( preg_match( '#^https?://#i', (string) $url ) ) {
+					$docs[ sanitize_text_field( (string) $label ) ] = esc_url_raw( (string) $url );
+				}
+			}
+			if ( ! empty( $docs ) ) {
+				update_term_meta( $term->term_id, 'documents', wp_json_encode( $docs ) );
+				$written[] = 'documents';
+			}
+			update_term_meta( $term->term_id, 'brief_updated', gmdate( 'Y-m-d' ) );
+			update_term_meta( $term->term_id, '_ipob_hub_synced_at_ts', time() );
+			return new WP_REST_Response( array( 'ok' => true, 'slug' => $slug, 'written' => $written ), 200 );
+		},
+	) );
+} );
+
 // ------------------------------------------------------------------ Part D endpoint (dry-run tool posts here)
 add_action( 'rest_api_init', function () {
 	register_rest_route( 'ipob/v1', '/hub-cleanup', array(

@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "source": "SEBI ICDR regulations and NSE/BSE issue documents; definitions written by IPO Bulletin",
+  "terms": [
+    {
+      "slug": "cut-off-price",
+      "title": "Cut-off price",
+      "definition": "The cut-off price is the highest price in the band at which a retail investor may bid without naming a figure. Bidding at cut-off means you accept whatever price the company finally fixes within the band, and retail bids placed this way are treated as bids at the upper end for allotment purposes. Institutional investors cannot use it.",
+      "example": "An issue with a band of Rs 88-93 and 1,200 shares per lot costs at most Rs 1,11,600 for one retail lot at cut-off. If the company fixes Rs 90, that is what you pay and the balance is released after allotment.",
+      "faq": [
+        { "q": "Is the cut-off price the same as the upper band?", "a": "Usually yes: the cut-off is the top of the band, and it is the only price retail investors may use without choosing a figure." },
+        { "q": "Can I change my bid after using cut-off?", "a": "Yes, while bidding is open you can revise or withdraw, subject to the exchange rules for that issue." },
+        { "q": "Do I get a refund if the final price is lower?", "a": "Yes. The difference between the amount blocked and the amount due is released after allotment." }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "SEBI ICDR + exchange issue documents",
+      "related": ["price-band", "lot-size", "allotment"]
+    },
+    {
+      "slug": "lot-size",
+      "title": "Lot size",
+      "definition": "The lot size is the smallest number of shares the exchanges accept in one application for an IPO. The company, with its lead manager, sets it so that one lot is roughly Rs 10,000-15,000 for retail investors on the mainboard, and smaller on the SME platforms. Applications below one lot are rejected by the exchange system.",
+      "example": "Core4 Engineers has a lot of 1,200 shares at a band of Rs 88-93, so one lot costs Rs 1,05,600 to Rs 1,11,600; two lots means 2,400 shares and about Rs 2.1-2.2 lakh.",
+      "faq": [
+        { "q": "Can I apply for fewer shares than one lot?", "a": "No. Applications below one lot are rejected by the exchange system." },
+        { "q": "Is the lot size the same for HNI investors?", "a": "The minimum lot is the same, but the NII categories have their own minimum amounts: Rs 2 lakh for sNII and Rs 10 lakh for bNII." },
+        { "q": "Where is the lot size published?", "a": "In the RHP and the exchange notice, and on this site's page for that IPO." }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "SEBI ICDR + exchange issue documents",
+      "related": ["minimum-investment", "cut-off-price", "sme-ipo"]
+    },
+    {
+      "slug": "gmp",
+      "title": "GMP (grey market premium)",
+      "definition": "The grey market premium is the price at which an unlisted share is quoted outside the exchanges, usually expressed as the premium over the issue price. It is unofficial, unregulated and can disappear on listing day, so we label it as unofficial wherever it appears and never present it as a forecast.",
+      "example": "If an issue is priced at Rs 100 and the GMP is Rs 18, the grey market implies a listing near Rs 118, an 18% premium. Nothing obliges the market to open there, and a weak debut can wipe the premium out.",
+      "faq": [
+        { "q": "Is GMP reliable?", "a": "No. It is a dealer quote, not an exchange price, and it often moves sharply in the last two days of bidding." },
+        { "q": "Who sets the GMP?", "a": "Unregulated dealers in the grey market; there is no official source." },
+        { "q": "Does GMP affect my allotment?", "a": "No. Allotment depends only on the bids received and the basis of allotment." }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin price tracking; definition checked against exchange documents",
+      "related": ["listing-gain", "oversubscription", "listing-date"]
+    },
+    {
+      "slug": "asba",
+      "title": "ASBA",
+      "definition": "Application Supported by Blocked Amount is the system where your bank blocks the money in your account instead of debiting it when you apply for an IPO. The amount stays in your account, earns interest for you, and is debited only after allotment. It is the default for UPI and net-banking applications.",
+      "example": "You apply for one lot costing Rs 1,11,600. The bank blocks that amount so you cannot spend it, but it remains yours until the registrar confirms allotment, after which only the allotted value is debited.",
+      "faq": [
+        { "q": "Do I need to do anything for ASBA?", "a": "No. It is the default for UPI and net-banking applications; you simply approve the mandate." },
+        { "q": "When is the money debited?", "a": "After allotment, for the shares you actually receive." },
+        { "q": "What if I am not allotted?", "a": "The block is released, usually within a day of the allotment being finalised." }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "SEBI circulars on ASBA and UPI-based applications",
+      "related": ["upi-mandate", "application", "refund"]
+    },
+    {
+      "slug": "anchor-investor",
+      "title": "Anchor investor",
+      "definition": "An anchor investor is a qualified institutional buyer who is allotted shares a day before the issue opens, at the upper end of the band, and must hold them for 30 days. The anchor book shows which institutions were willing to commit before the public book opened, and it is capped at 30% of the QIB portion (60% for issues up to Rs 250 crore).",
+      "example": "A Rs 500 crore issue may reserve up to Rs 150 crore for anchor investors, who are allotted the day before bidding opens at the top of the band, with a 30-day lock-in.",
+      "faq": [
+        { "q": "Can retail investors be anchor investors?", "a": "No. Only qualified institutional buyers meeting the required minimum application size." },
+        { "q": "Why does the anchor list matter?", "a": "It shows which institutions were willing to commit before the public book opened." },
+        { "q": "Is the anchor allotment guaranteed?", "a": "No. It is a separate book, and the shares are locked in for 30 days." }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "SEBI ICDR regulations, Chapter on anchor investors",
+      "related": ["qib", "book-building", "rhp"]
+    },
+    {
+      "slug": "allotment",
+      "title": "Allotment",
+      "definition": "Allotment is the process by which the registrar decides who receives shares when an issue is oversubscribed. It is done by a lottery within each category, using the basis of allotment approved by the exchange, and the result is published on the registrar's site and the exchange allotment pages.",
+      "example": "If the retail portion is subscribed 4 times, roughly one in four retail applicants receives one lot; the rest get no shares and their blocked money is released.",
+      "faq": [
+        { "q": "How do I check my allotment?", "a": "On the registrar's site or the exchange's allotment page, using your PAN and application number." },
+        { "q": "When is allotment finalised?", "a": "Usually one working day after bidding closes." },
+        { "q": "Can I get more lots than I applied for?", "a": "No. Allotment is never more than your application, and often less." }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "SEBI ICDR regulations; registrar allotment procedures",
+      "related": ["basis-of-allotment", "credit-of-shares", "refund"]
+    },
+    {
+      "slug": "ofs",
+      "title": "Offer for sale (OFS)",
+      "definition": "In an offer for sale, existing shareholders sell part of their holding in the IPO and the company receives no money from that portion. It is shown separately from the fresh issue, which does go to the company, and the split is published in the RHP's objects of the issue and capital structure sections.",
+      "example": "A Rs 600 crore issue may be Rs 400 crore of fresh issue and Rs 200 crore of OFS. The company's bank balance rises by Rs 400 crore; the rest goes to the selling shareholders.",
+      "faq": [
+        { "q": "Does OFS money go to the company?", "a": "No. It goes to the selling shareholders." },
+        { "q": "Is OFS bad for the share price?", "a": "Not by itself; it increases the free float, which can help liquidity." },
+        { "q": "Where is the split published?", "a": "In the RHP, in the objects of the issue and the capital structure section." }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "SEBI ICDR regulations; RHP objects of the issue",
+      "related": ["fresh-issue", "rhp", "promoter-holding"]
+    },
+    {
+      "slug": "sme-ipo",
+      "title": "SME IPO",
+      "definition": "An SME IPO is a public issue by a small or medium enterprise on NSE Emerge or BSE SME. The ticket size is smaller, the disclosure is lighter than the mainboard, and the shares trade on a separate SME platform in lots rather than single shares, which usually means thinner liquidity.",
+      "example": "An SME company may raise Rs 15 crore at Rs 118 per share with a lot of 1,200 shares, listing on NSE Emerge; the minimum application is therefore about Rs 1.4 lakh.",
+      "faq": [
+        { "q": "Is an SME IPO riskier?", "a": "Generally yes: smaller companies, lighter disclosure and lower liquidity." },
+        { "q": "What is the minimum investment?", "a": "One lot, which varies by issue and is published in the RHP." },
+        { "q": "Can I sell on listing day?", "a": "Yes, subject to the platform's rules for that issue." }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "SEBI ICDR regulations; NSE Emerge and BSE SME frameworks",
+      "related": ["mainboard", "lot-size", "market-maker"]
+    }
+  ],
+  "pending": [
+    { "slug": "ipo-date", "title": "IPO date" },
+    { "slug": "price-band", "title": "Price band" },
+    { "slug": "minimum-investment", "title": "Minimum investment" },
+    { "slug": "qib", "title": "QIB" },
+    { "slug": "nii-snii-bnii", "title": "NII / sNII / bNII" },
+    { "slug": "rii-retail", "title": "RII / retail investor" },
+    { "slug": "upi-mandate", "title": "UPI mandate" },
+    { "slug": "basis-of-allotment", "title": "Basis of allotment" },
+    { "slug": "refund", "title": "Refund" },
+    { "slug": "credit-of-shares", "title": "Credit of shares" },
+    { "slug": "listing-date", "title": "Listing date" },
+    { "slug": "face-value", "title": "Face value" },
+    { "slug": "market-maker", "title": "Market maker" },
+    { "slug": "book-building", "title": "Book building" },
+    { "slug": "fixed-price-issue", "title": "Fixed price issue" },
+    { "slug": "fresh-issue", "title": "Fresh issue" },
+    { "slug": "drhp", "title": "DRHP" },
+    { "slug": "rhp", "title": "RHP" },
+    { "slug": "prospectus", "title": "Prospectus" },
+    { "slug": "mainboard", "title": "Mainboard" },
+    { "slug": "subscription-times", "title": "Subscription (times)" },
+    { "slug": "lead-manager", "title": "Lead manager" },
+    { "slug": "registrar", "title": "Registrar" },
+    { "slug": "promoter-holding", "title": "Promoter holding" },
+    { "slug": "lock-in", "title": "Lock-in" },
+    { "slug": "pre-post-issue-shareholding", "title": "Pre and post issue shareholding" },
+    { "slug": "eps", "title": "EPS" },
+    { "slug": "pe-ratio", "title": "P/E ratio" },
+    { "slug": "ronw", "title": "RoNW" },
+    { "slug": "roe", "title": "ROE" },
+    { "slug": "roce", "title": "ROCE" },
+    { "slug": "nav", "title": "NAV" },
+    { "slug": "market-cap-at-issue-price", "title": "Market cap at issue price" },
+    { "slug": "listing-gain", "title": "Listing gain" },
+    { "slug": "grey-market", "title": "Grey market" },
+    { "slug": "oversubscription", "title": "Oversubscription" },
+    { "slug": "bid", "title": "Bid" },
+    { "slug": "application", "title": "Application" },
+    { "slug": "demat", "title": "Demat account" },
+    { "slug": "pledge", "title": "Pledge" },
+    { "slug": "buyback", "title": "Buyback" },
+    { "slug": "rights-issue", "title": "Rights issue" },
+    { "slug": "ncd", "title": "NCD" }
+  ]
+}
