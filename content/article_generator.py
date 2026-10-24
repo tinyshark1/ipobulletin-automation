@@ -1,5 +1,6 @@
 """AI Article Generator with 50-Source Intelligence, SEO & GEO Optimization."""
 
+import html
 import json
 import os
 import urllib.request
@@ -364,7 +365,8 @@ def get_internal_link_candidates(entity: str = "", category: str = "", title: st
                 if not row_title or (title and row_title.strip().lower() == title.strip().lower()):
                     continue
                 cat_slug = (row_cat or "ipo-news-analysis").lower().replace(" & ", "-").replace(" ", "-")
-                slug = re.sub(r"[^\w\s-]", "", row_title.lower())
+                _clean = html.unescape(row_title).replace("'", "").replace("\u2019", "").replace("\u2018", "").replace("&", " and ")
+                slug = re.sub(r"[^\w\s-]", "", _clean.lower())
                 slug = re.sub(r"[-\s]+", "-", slug).strip("-")
                 if slug:
                     candidates.append({
@@ -1284,7 +1286,9 @@ def generate_article(topic_info: Dict[str, Any], dossier: Optional[Dict[str, Any
                 # FinancialProduct @id were all silently wrong on every single article).
                 _cat = article.get("category", "IPO News & Analysis")
                 _cat_slug = _cat.lower().replace(" & ", "-").replace(" ", "-")
-                _title_slug = re.sub(r"[^\w\s-]", "", article.get("title", "").lower())
+                _raw_title = article.get("title", "")
+                _clean = html.unescape(_raw_title).replace("'", "").replace("\u2019", "").replace("\u2018", "").replace("&", " and ")
+                _title_slug = re.sub(r"[^\w\s-]", "", _clean.lower())
                 _title_slug = re.sub(r"[-\s]+", "-", _title_slug).strip("-")
                 _article_url = f"https://ipobulletin.com/{_cat_slug}/{_title_slug}/" if _title_slug else "https://ipobulletin.com"
 

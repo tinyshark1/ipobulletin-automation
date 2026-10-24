@@ -8,6 +8,7 @@ only when meaningful, '₹' -> 'rs', no dates, no duplicates, never a media-file
 """
 from __future__ import annotations
 
+import html
 import re
 import unicodedata
 
@@ -22,8 +23,11 @@ YEAR = re.compile(r"\b(20\d{2})\b")
 def slugify(title: str, post_id: int = 0, used: set[str] | None = None) -> tuple[str, str]:
     """Return (slug, rule_applied)."""
     used = used if used is not None else set()
-    t = unicodedata.normalize("NFKD", title)
-    t = t.replace("₹", "rs").replace("&#8377;", "rs").replace("%E2%82%B9", "rs")
+    t = html.unescape(title)          # decode &#8217; &#8216; &#038; &#8377; &#39; entities
+    t = unicodedata.normalize("NFKD", t)
+    t = t.replace("₹", "rs").replace("%E2%82%B9", "rs")  # rupee sign -> rs (&#8377; now decoded above)
+    t = t.replace("'", "").replace("\u2019", "").replace("\u2018", "")  # drop apostrophes: investor's -> investors
+    t = t.replace("&", " and ")  # turn & into and (&#038;/&amp; now decoded above)
     t = t.lower()
     t = DATE.sub(" ", t)          # drop "26th oct" dates
     t = YEAR.sub(" ", t)          # drop a bare year unless it is a number worth keeping (never in a slug)

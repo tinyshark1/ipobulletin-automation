@@ -57,8 +57,12 @@ def build_clean_slug(title: str, max_words: int = 5, max_chars: int = 55) -> str
     if not title:
         return "ipo-bulletin"
 
-    # Remove currency symbols and non-alphanumeric punctuation
-    cleaned = re.sub(r"[₹$€£]", "", title)
+    # decode HTML entities first (&#8217; -> ' &#038;/&amp; -> & &#8377; -> ₹)
+    cleaned = html.unescape(title)
+    # Remove currency symbols, drop apostrophes, turn & into and
+    cleaned = re.sub(r"[₹$€£]", "", cleaned)
+    cleaned = cleaned.replace("'", "").replace("\u2019", "").replace("\u2018", "")
+    cleaned = cleaned.replace("&", " and ")
     cleaned = re.sub(r"[^\w\s-]", " ", cleaned).lower()
 
     # Split into words and remove stopwords

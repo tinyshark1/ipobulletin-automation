@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import html
 import json
 import re
 import urllib.request
@@ -38,13 +39,15 @@ def get(url: str, timeout: int = 30) -> str:
 
 def slugify(title: str, post_id: int, used: set[str]) -> tuple[str, str]:
     """Return (new_slug, rule). Rule names describe which transformation applied."""
-    t = title
+    t = html.unescape(title)          # decode &#8217; &#8216; &#038; &#8377; entities
     rule = "clean"
-    t = t.replace("₹", "rs").replace("&#8377;", "rs").replace("%E2%82%B9", "rs")
+    t = t.replace("₹", "rs").replace("%E2%82%B9", "rs")  # rupee sign -> rs (&#8377; now decoded above)
+    t = t.replace("'", "").replace("\u2019", "").replace("\u2018", "")  # drop apostrophes: investor's -> investors
+    t = t.replace("&", " and ")  # turn & into and (&#038;/&amp; now decoded above)
     t = t.lower()
     # drop non-ascii (keeps ASCII letters, digits, spaces, hyphens)
     t = re.sub(r"[^a-z0-9\s-]", " ", t)
-    words = [w for w in re.split(r"\s+", t) if w and w not in STOP]
+    words = [w for w in re.split(r"\s+", t) if w and w not in STOP and not w.isdigit()]
     if len(words) > 6:
         words = words[:6]
         rule = "trimmed-to-6"

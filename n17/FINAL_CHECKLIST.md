@@ -3,7 +3,7 @@
 Part P (permalinks + slugs)
 - [x] P1 tools/permalink_plan.py (dry-run, reads live sitemap + REST, proposes slugs, writes CSV + summary)
 - [x] P5 n17/PERMALINK_RUNBOOK.md (plain language)
-- [x] P4 tools/slugify.py + publisher slug function + unit tests (25 real titles)
+- [x] P4 tools/slugify.py + publisher slug function + unit tests (25 real titles + 5 HTML-entity titles; html.unescape + apostrophe-drop + &->and fix) — Stage 1 N18 bug fix
 - [x] P2 wp-plugin/ipob-permalinks/ plugin (301 map, attachment redirect, /news/ 404 log, no loops)
 - [x] P3 migration test (10 assertions: old forms 301 once, no loop, unknown /news/ logged, attachment->parent)
 

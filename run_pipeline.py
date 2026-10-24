@@ -3,6 +3,7 @@
 import sys
 import os
 import re
+import html
 import time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -48,7 +49,10 @@ def slugify(text: str) -> str:
         from quality.seo_element_gate import build_clean_slug
         return build_clean_slug(text)
     except Exception:
-        cleaned = re.sub(r"[^\w\s-]", "", text.lower())
+        cleaned = html.unescape(text)
+        cleaned = cleaned.replace("'", "").replace("\u2019", "").replace("\u2018", "")
+        cleaned = cleaned.replace("&", " and ")
+        cleaned = re.sub(r"[^\w\s-]", "", cleaned).lower()
         return re.sub(r"[-\s]+", "-", cleaned).strip("-")
 
 def stale_reason(item) -> str:
