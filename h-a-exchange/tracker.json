@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6321,
+      "title": "Apple iPhone Duo Display Cracks: Hardware Risks & Supply Chain Scrutiny",
+      "link": "https://ipobulletin.com/2026/10/apple-iphone-duo-display-cracks.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-24 01:58:35 AM IST"
+    },
+    {
       "id": 6295,
       "title": "Carver Roboweld IPO: Key Offer Details, Issue Size, Dates & DRHP Details",
       "link": "https://ipobulletin.com/2026/10/carver-roboweld-ipo-key-offer.html",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/metas-ai-spending-muse-assistant-adoption-in-focus-for-quarterly-results/articleshow/135068976.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-10-21 04:59:16 AM IST"
-    },
-    {
-      "id": 6167,
-      "title": "SFC Environmental IPO: Price Band ₹313–₹330, ₹667.5 Cr Issue Opens Oct 27",
-      "link": "https://ipobulletin.com/2026/10/sfc-environmental-ipo-price-band.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-21 03:59:46 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-23 01:58:56 PM IST",
+  "last_updated_at": "2026-10-24 01:58:35 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-23 01:58:56 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-24 01:58:35 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-24T07:28:35+05:30",
+      "outcome": "published",
+      "reason": "#6321",
+      "run_id": "40052046793",
+      "run_number": "1607",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 178,
+        "posts": [
+          6321
+        ]
+      }
+    },
     {
       "at": "2026-10-23T20:28:51+05:30",
       "outcome": "not_due",
@@ -989,25 +1008,6 @@
         "candidates": 170,
         "posts": [
           5584
-        ]
-      }
-    },
-    {
-      "at": "2026-10-20T09:28:53+05:30",
-      "outcome": "published",
-      "reason": "#6078",
-      "run_id": "39366925490",
-      "run_number": "1531",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170,
-        "posts": [
-          6078
         ]
       }
     }

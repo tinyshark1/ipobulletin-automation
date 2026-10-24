@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-06T03:51:18",
-   "slug": "indian-mf-sips-84-rolling-5-yr-returns-global-context",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c363695b539363e9",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:smartphone",
-   "setting": "in Ahmedabad",
-   "shot": "eye-level candid shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a hand holds a smartphone, reviewing investment charts and financial data",
-   "hint_source": "llm",
-   "hint_sector": "smartphone",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-06T06:09:17",
    "slug": "india-vix-what-volatility-trends-signal-for-indian-equity-markets",
    "model": "gemini-3.1-flash-image",
@@ -2807,23 +2789,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "CARVER ROBOWELD \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-24T01:58:30",
+   "slug": "apple-iphone-duo-display-cracks",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "8c8c3622e1a23311",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:logistics",
+   "setting": "in Surat",
+   "shot": "wide establishing shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a busy warehouse with forklifts and parcels on conveyor belts",
+   "hint_source": "keyword",
+   "hint_sector": "logistics",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "APPLE IPHONE DUO DISPLAY CRACK \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.802
+  "2026-10": 12.869
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 222
+  "2026-10": 223
  },
- "provider_seq": 226,
+ "provider_seq": 227,
  "spend": {
-  "2026-10": 0.075
+  "2026-10": 0.0754
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 93,
+   "vision": 94,
    "profile": 63
   }
  }
