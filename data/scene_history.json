@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-06T06:09:17",
-   "slug": "india-vix-what-volatility-trends-signal-for-indian-equity-markets",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1b923269870e4b1b",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:neutral:4",
-   "setting": "in Pune",
-   "shot": "wide establishing shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-06T06:57:05",
    "slug": "bajaj-housing-finance-debuts-at-114-premium-listing-day-lessons-valuation-multiple",
    "model": "gemini-3.1-flash-image",
@@ -2808,23 +2790,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "APPLE IPHONE DUO DISPLAY CRACK \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-24T03:58:52",
+   "slug": "global-tech-stocks-focus-fed",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "736f2f97323232b3",
+   "story": "results",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Lucknow",
+   "shot": "wide establishing shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "GLOBAL TECH \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 12.869
+  "2026-10": 12.936
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 223
+  "2026-10": 224
  },
- "provider_seq": 227,
+ "provider_seq": 228,
  "spend": {
-  "2026-10": 0.0754
+  "2026-10": 0.0758
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 94,
+   "vision": 95,
    "profile": 63
   }
  }
