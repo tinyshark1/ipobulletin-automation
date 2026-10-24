@@ -36,6 +36,7 @@ MODELS = {
     "editor": os.getenv("MODEL_EDITOR", "gemini-3.8-flash"),
     "fact_check": os.getenv("MODEL_FACT_CHECK", "gemini-3.5-flash-lite"),
     "classification": os.getenv("MODEL_CLASSIFICATION", "gemini-3.5-flash-lite"),
+    "classification_fallback": os.getenv("MODEL_CLASSIFICATION_FALLBACK", "claude-3-5-sonnet-20241022"),
     "image": os.getenv("MODEL_IMAGE", "gemini-2.5-flash-image"),
     "tts": os.getenv("MODEL_TTS", "en-IN-Journey-D"),
 }
