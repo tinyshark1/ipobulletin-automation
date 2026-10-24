@@ -694,7 +694,6 @@ function ipob_format_issue_size( $raw ) {
 	}
 	return '₹' . number_format_i18n( $cr, 2 ) . ' Cr';
 }
-}
 
 /**
  * Live ticker switch (4.0.7).
