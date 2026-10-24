@@ -1469,3 +1469,80 @@ function ipob_merge_fields( $base, $incoming, $fields ) {
 	return $base;
 }
 
+/** GMP history for a hub, from our own stored rows (option ipob_gmp_history). */
+function ipob_gmp_history( $slug, $limit = 30 ) {
+	$all  = (array) get_option( 'ipob_gmp_history', array() );
+	$key  = sanitize_title( preg_replace( '/-ipo$/', '', (string) $slug ) );
+	$rows = (array) ( $all[ $key ] ?? array() );
+	return array_slice( $rows, -$limit );
+}
+
+/** "What will it cost me?" - three applications from the lot size and the upper band. */
+function ipob_lot_costs( $lot, $band ) {
+	$lot = (int) $lot;
+	if ( $lot <= 0 || ! preg_match( '/(\d+(?:\.\d+)?)\s*$/', str_replace( ',', '', (string) $band ), $m ) ) {
+		return array();
+	}
+	$price = (float) $m[1];
+	$out   = array( array( 'Retail (1 lot)', 1 ) );
+	// SEBI ICDR: sNII applies above Rs 2 lakh, bNII above Rs 10 lakh - show the smallest whole number of lots
+	foreach ( array( 'S-HNI (Rs 2 lakh+)' => 200000, 'B-HNI (Rs 10 lakh+)' => 1000000 ) as $label => $floor ) {
+		$lots = (int) ceil( $floor / ( $lot * $price ) );
+		$out[] = array( $label, max( 2, $lots ) );
+	}
+	$rows = array();
+	foreach ( $out as $r ) {
+		$shares = $r[1] * $lot;
+		$rows[] = array( 'label' => $r[0], 'lots' => $r[1], 'shares' => $shares, 'amount' => $shares * $price );
+	}
+	return $rows;
+}
+
+/** Inline SVG sparkline for GMP history - no JS, no library, no third-party request. */
+function ipob_gmp_sparkline( $history, $width = 320, $height = 60 ) {
+	$values = array();
+	foreach ( $history as $row ) {
+		if ( isset( $row['gmp'] ) && '' !== (string) $row['gmp'] ) {
+			$values[] = (float) $row['gmp'];
+		}
+	}
+	if ( count( $values ) < 2 ) {
+		return '';
+	}
+	$min = min( $values );
+	$max = max( $values );
+	$span = ( $max - $min ) ?: 1;
+	$step = $width / ( count( $values ) - 1 );
+	$pts  = array();
+	foreach ( $values as $i => $v ) {
+		$pts[] = round( $i * $step, 1 ) . ',' . round( $height - ( ( $v - $min ) / $span ) * ( $height - 8 ) - 4, 1 );
+	}
+	return '<svg viewBox="0 0 ' . $width . ' ' . $height . '" width="100%" height="' . $height . '" role="img" aria-label="GMP history, ' . count( $values ) . ' days" style="max-width:100%;">'
+		. '<polyline fill="none" stroke="var(--brand-accent, #3b82f6)" stroke-width="2" points="' . esc_attr( implode( ' ', $pts ) ) . '"></polyline></svg>';
+}
+
+/**
+ * Pages the new IA needs, created once and never overwriting an existing page (Part 4).
+ */
+add_action( 'init', function () {
+	if ( get_option( 'ipob_pages_version' ) === '2026-10-24-1' ) {
+		return;
+	}
+	$pages = array(
+		'recently-closed-ipos' => array( 'Recently Closed IPOs', 'IPOs that closed in the last 30 days, with allotment and listing dates.' ),
+	);
+	foreach ( $pages as $slug => $meta ) {
+		if ( get_page_by_path( $slug ) ) {
+			continue;
+		}
+		wp_insert_post( array(
+			'post_type'   => 'page',
+			'post_status' => 'publish',
+			'post_name'   => $slug,
+			'post_title'  => $meta[0],
+			'post_excerpt'=> $meta[1],
+		) );
+	}
+	update_option( 'ipob_pages_version', '2026-10-24-1', false );
+}, 20 );
+

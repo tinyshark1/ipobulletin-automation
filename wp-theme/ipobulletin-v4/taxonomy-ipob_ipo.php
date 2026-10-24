@@ -309,6 +309,68 @@ $h1 = $term_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		<?php endif; ?>
 	</section>
 
+	<?php
+	// ---------------------------------------------------------------- cost, GMP history, related IPOs (Part 3)
+	$slug_base = preg_replace( '/-ipo$/', '', (string) $meta( 'slug', sanitize_title( $term_name ) ) );
+	$costs     = function_exists( 'ipob_lot_costs' ) ? ipob_lot_costs( $lot_size, $price_band ) : array();
+	$history   = function_exists( 'ipob_gmp_history' ) ? ipob_gmp_history( $slug_base ) : array();
+	$related   = array();
+	if ( class_exists( 'IPOB_Data' ) ) {
+		foreach ( (array) IPOB_Data::get_merged_snapshot() as $r ) {
+			if ( function_exists( 'ipob_match_key' ) && ipob_match_key( $r['name'] ?? '' ) === ipob_match_key( $term_name ) ) {
+				continue;
+			}
+			if ( strtolower( (string) ( $r['board'] ?? '' ) ) === strtolower( (string) $hub_board ) ) {
+				$related[] = $r;
+			}
+			if ( count( $related ) >= 4 ) {
+				break;
+			}
+		}
+	}
+	?>
+	<?php if ( $costs ) : ?>
+	<section class="hero-card" id="cost" style="margin-bottom:24px; overflow-x:auto;">
+		<h2 style="font-size:16px; font-weight:700; margin:0 0 10px;">What will it cost me?</h2>
+		<table class="ipo-table" style="width:100%; border-collapse:collapse; font-size:14px;">
+			<thead><tr><th style="text-align:left; padding:6px 8px;">Application</th><th style="text-align:left; padding:6px 8px;">Lots</th><th style="text-align:left; padding:6px 8px;">Shares</th><th style="text-align:left; padding:6px 8px;">Amount at upper band</th></tr></thead>
+			<tbody>
+			<?php foreach ( $costs as $c ) : ?>
+				<tr><td style="padding:6px 8px;"><?php echo esc_html( $c['label'] ); ?></td><td style="padding:6px 8px;" class="tnum"><?php echo esc_html( number_format_i18n( $c['lots'] ) ); ?></td><td style="padding:6px 8px;" class="tnum"><?php echo esc_html( number_format_i18n( $c['shares'] ) ); ?></td><td style="padding:6px 8px;" class="tnum">₹<?php echo esc_html( number_format_i18n( $c['amount'] ) ); ?></td></tr>
+			<?php endforeach; ?>
+			</tbody>
+		</table>
+		<p class="post-meta-date" style="margin:8px 0 0;">Computed from the lot size and the upper band. NII floors are the SEBI ICDR thresholds (Rs 2 lakh and Rs 10 lakh).</p>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $history ) : ?>
+	<section class="hero-card" id="gmp-history" style="margin-bottom:24px;">
+		<h2 style="font-size:16px; font-weight:700; margin:0 0 10px;">GMP history (unofficial)</h2>
+		<?php echo function_exists( 'ipob_gmp_sparkline' ) ? ipob_gmp_sparkline( $history ) : ''; ?>
+		<table class="ipo-table" style="width:100%; border-collapse:collapse; font-size:14px; margin-top:8px;">
+			<thead><tr><th style="text-align:left; padding:6px 8px;">Date</th><th style="text-align:left; padding:6px 8px;">GMP</th></tr></thead>
+			<tbody>
+			<?php foreach ( array_slice( array_reverse( $history ), 0, 10 ) as $h ) : ?>
+				<tr><td style="padding:6px 8px;"><?php echo esc_html( ipob_short_date( $h['date'] ?? '' ) ); ?></td><td style="padding:6px 8px;" class="tnum"><?php echo esc_html( '₹' . ( $h['gmp'] ?? '' ) ); ?></td></tr>
+			<?php endforeach; ?>
+			</tbody>
+		</table>
+		<p class="post-meta-date" style="margin:8px 0 0;">Our own tracked quotes. Grey-market premium is unofficial and not an exchange price.</p>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $related ) : ?>
+	<section class="hero-card" id="related" style="margin-bottom:24px;">
+		<h2 style="font-size:16px; font-weight:700; margin:0 0 10px;">Related IPOs (<?php echo esc_html( 'sme' === strtolower( $hub_board ) ? 'SME' : 'Mainboard' ); ?>)</h2>
+		<ul style="margin:0; padding-left:18px; line-height:1.9; font-size:14px;">
+			<?php foreach ( $related as $r ) : ?>
+				<li><?php echo ipob_hub_link_html( $r['name'] ?? '', $r['slug'] ?? '' ); ?> <span class="post-meta-date"><?php echo esc_html( ipob_status_label( $r ) ); ?></span></li>
+			<?php endforeach; ?>
+		</ul>
+	</section>
+	<?php endif; ?>
+
 	<!-- FAQ -->
 	<div class="hero-card" style="margin:24px 0;">
 		<h2 style="font-size:16px; font-weight:700; margin:0 0 10px;">Frequently asked questions</h2>

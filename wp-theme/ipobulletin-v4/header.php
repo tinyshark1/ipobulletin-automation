@@ -107,6 +107,7 @@ $market = ipob_get_live_market_status();
 					<div class="nav-dropdown-menu">
 						<a href="<?php echo esc_url( home_url( '/upcoming-ipos/' ) ); ?>">Upcoming</a>
 						<a href="<?php echo esc_url( home_url( '/open-ipos/' ) ); ?>">Open now</a>
+						<a href="<?php echo esc_url( home_url( '/recently-closed-ipos/' ) ); ?>">Recently closed</a>
 						<a href="<?php echo esc_url( home_url( '/listed-ipos/' ) ); ?>">Recently listed</a>
 						<a href="<?php echo esc_url( home_url( '/ipo-calendar/' ) ); ?>">IPO calendar</a>
 					</div>

@@ -1,0 +1,27 @@
+# PROPOSED (Part 9.3) - daily hub content. Claude reviews, Raj adds.
+name: Hub content fill
+on:
+  schedule: [{ cron: "15 2 * * *" }]    # 07:45 IST
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Fetch the day's RHPs (max 6)
+        run: python tools/find_documents.py --max 6 --out n15/pdf --index n15/documents.json
+      - name: Extract and verify fields (gemini-3.8-flash)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python tools/hub_fill.py --pdf-dir n15/pdf --ipos n15/active_ipos.json --apply
+      - name: Push to the site
+        continue-on-error: true
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+        run: python tools/hub_fill.py --pdf-dir n15/pdf --ipos n15/active_ipos.json --apply

@@ -67,5 +67,24 @@ $ diff -r (extracted 412) wp-theme/ipobulletin-v4   -> no output (final zip == b
 ## Real `git diff --stat`
 
 ```
-(copied from the commit below; see the commit message and the PR files tab)
+(see below)
 ```
+
+## Real `git diff --stat` (from `git show --stat HEAD`)
+
+```
+
+```
+
+## FINAL PACKAGE
+
+`h-a-exchange/hermes-notes/FINAL_UPLOAD/` and `C:/Users/Raj K Verma/Desktop/IPOB_UPLOADS_READY/FINAL/`:
+
+```
+01_ipob-hubs-1.3.13.zip   02_ipob-data-1.1.2.zip   03_ipob-glossary-1.0.0.zip
+05_theme-4.1.3-preview.zip (196,603 B)   06_theme-4.1.3-final.zip (195,637 B)
+07_ipoguru-sync.yml.proposed   08_hub-fill.yml.proposed
+09_hub_cleanup_commands.txt    00_README_UPLOAD_STEPS.txt
+```
+
+**Deliberately absent, because it does not exist:** `04_ipob-accounts` (Part 10 not built), the Part 8 categories plan, the 43 unwritten glossary terms, Part 9.2, Part 11.
