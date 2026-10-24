@@ -4,7 +4,7 @@ Theme URI: https://ipobulletin.com/
 Author: IPO Bulletin Team
 Author URI: https://ipobulletin.com/about-us/
 Description: Modern Fintech Theme for IPO Bulletin (Theme 4.0.5: API-Only Markets Feed, Honest Attribution, Core Web Vitals)
-Version: 4.0.7
+Version: 4.0.9
 License: GNU General Public License v2 or later
 Text Domain: ipobulletin
 */
@@ -1796,3 +1796,19 @@ body.category-guides form.ipob-follow {
 .gmp-label{color:var(--text-muted);font-size:12px}
 .gmp-updated{font-size:10px;font-weight:600;color:var(--text-light)}
 .post-meta-date{font-size:12px;color:var(--text-muted);margin-left:6px}
+
+/* 4.0.9 - IPO card status pill, dates line and hub links */
+.ipob-status-pill{display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.02em; text-transform:uppercase; background:rgba(16,185,129,.12); color:#10b981; border:1px solid rgba(16,185,129,.35);}
+.ipob-status-pill[data-status="closed"],.ipob-status-pill[data-status="listed"]{background:rgba(148,163,184,.14); color:#94a3b8; border-color:rgba(148,163,184,.35);}
+.ipob-status-pill[data-status="allotment"]{background:rgba(59,130,246,.12); color:#3b82f6;}
+.ipob-status-pill[data-status="upcoming"]{background:rgba(59,130,246,.12); color:#3b82f6; border-color:rgba(59,130,246,.35);}
+.ipo-card-dates{font-size:12px; color:var(--text-muted); margin:2px 0 6px;}
+.ipo-card-more{display:inline-block; margin-top:8px; font-size:12px; font-weight:600; color:var(--brand-accent); text-decoration:none;}
+.ipo-card-more:hover{text-decoration:underline;}
+.ipo-card-link{color:inherit; text-decoration:none;}
+.ipo-card-link:hover{color:var(--brand-accent);}
+.ipob-tl-day{margin:0 0 14px;}
+.ipob-tl-date{font-size:14px; font-weight:700; margin:0 0 6px;}
+.ipob-tl-list li{padding:8px 0; border-bottom:1px solid var(--border-light);}
+.ipob-tl-jump a{color:var(--brand-accent); text-decoration:none;}
+details.ipob-tl-day summary{cursor:pointer; color:var(--text-muted);}

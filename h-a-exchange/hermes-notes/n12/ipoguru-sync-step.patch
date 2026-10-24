@@ -1,0 +1,12 @@
+--- a/.github/workflows/ipoguru-sync.yml
++++ b/.github/workflows/ipoguru-sync.yml
+@@
+       - name: Sync IPO Guru (calendar + GMP)
+         run: python tools/sync_ipoguru.py
++      - name: Push today's data to the site
++        if: always()
++        env:
++          WORDPRESS_URL: ${{{{ secrets.WORDPRESS_URL }}}}
++          WORDPRESS_USERNAME: ${{{{ secrets.WORDPRESS_USERNAME }}}}
++          WORDPRESS_APP_PASSWORD: ${{{{ secrets.WORDPRESS_APP_PASSWORD }}}}
++        run: python tools/push_ipo_data.py

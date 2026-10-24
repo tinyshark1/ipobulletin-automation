@@ -136,10 +136,13 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 			<div class="ipo-card">
 				<div>
 					<div class="ipo-card-header">
-						<h3 class="ipo-name"><?php echo esc_html( $ipo['name'] ?? 'IPO Issue' ); ?></h3>
+						<h3 class="ipo-name"><a class="ipo-card-link" href="<?php echo esc_url( $ipo['hub_url'] ?? home_url( '/open-ipos/' ) ); ?>"><?php echo esc_html( $ipo['name'] ?? 'IPO Issue' ); ?></a></h3>
 						<span class="badge-board <?php echo esc_attr( strtolower( $ipo['board'] ?? 'mainboard' ) ); ?>">
 							<?php echo esc_html( $ipo['board'] ?? 'Mainboard' ); ?>
 						</span>
+						<?php if ( ! empty( $ipo['status_label'] ) ) : ?>
+							<span class="ipob-status-pill" data-status="<?php echo esc_attr( strtolower( $ipo['status_label'] ) ); ?>"><?php echo esc_html( $ipo['status_label'] ); ?></span>
+						<?php endif; ?>
 					</div>
 					<div class="ipo-card-metrics">
 						<div>
@@ -152,6 +155,20 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 								echo esc_html( ipob_lot_text( $ipo['lot_size'] ?? '' ) );
 							?></div>
 						</div>
+						<div>
+							<div class="metric-box-label">Opens</div>
+							<div class="metric-box-val tnum"><?php echo esc_html( ipob_short_date( $ipo['open_date'] ?? '' ) ?: 'To be announced' ); ?></div>
+						</div>
+						<div>
+							<div class="metric-box-label">Closes</div>
+							<div class="metric-box-val tnum"><?php echo esc_html( ipob_short_date( $ipo['close_date'] ?? '' ) ?: 'To be announced' ); ?></div>
+						</div>
+						<?php if ( ! empty( $ipo['issue_size'] ) ) : ?>
+						<div>
+							<div class="metric-box-label">Issue Size</div>
+							<div class="metric-box-val tnum"><?php echo esc_html( $ipo['issue_size'] ); ?></div>
+						</div>
+						<?php endif; ?>
 					</div>
 					<?php
 					$sub_text = ( ! empty( $ipo['subscription'] ) && '—' !== $ipo['subscription'] ) ? $ipo['subscription'] : '—';
@@ -171,10 +188,14 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 					</div>
 				</div>
 
+				<?php if ( ! empty( $ipo['listing_date'] ) ) : ?>
+				<div class="ipo-card-dates">Lists <?php echo esc_html( ipob_short_date( $ipo['listing_date'] ) ); ?></div>
+				<?php endif; ?>
 				<div class="gmp-badge-row">
 					<span class="gmp-label">Unofficial GMP<?php if ( '' !== $gmp_seen ) : ?> <span class="gmp-updated"><?php echo esc_html( $gmp_seen ); ?></span><?php endif; ?></span>
 					<span class="gmp-val-highlight tnum"><?php echo esc_html( $gmp_text ); ?></span>
 				</div>
+				<a class="ipo-card-more" href="<?php echo esc_url( $ipo['hub_url'] ?? home_url( '/open-ipos/' ) ); ?>">Dates, allotment and every update →</a>
 			</div>
 			<?php endforeach; ?>
 		</div>

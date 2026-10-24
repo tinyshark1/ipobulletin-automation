@@ -537,6 +537,36 @@ class IPOB_Data {
 			);
 		}
 
+		// 4.0.9: the pushed IPO Guru data (GMP, update time, subscription, dates, issue size).
+		// Priority: dates/price/lot from the official & exchange feeds, GMP and subscription from IPO Guru,
+		// and only when neither has a value does the card say "To be announced".
+		if ( function_exists( 'ipob_ipoguru_row' ) ) {
+			foreach ( $merged as &$mrow ) {
+				$push = ipob_ipoguru_row( $mrow['name'] ?? '' );
+				if ( ! $push ) {
+					continue;
+				}
+				foreach ( array( 'open_date', 'close_date', 'allotment_date', 'listing_date', 'issue_size', 'price_band' ) as $f ) {
+					if ( empty( $mrow[ $f ] ) && ! empty( $push[ $f ] ) ) {
+						$mrow[ $f ] = $push[ $f ];
+					}
+				}
+				if ( empty( $mrow['lot_size'] ) && ! empty( $push['lot_size'] ) ) {
+					$mrow['lot_size'] = (int) $push['lot_size'];
+				}
+				if ( ( ! isset( $mrow['gmp'] ) || null === $mrow['gmp'] || '' === $mrow['gmp'] ) && isset( $push['gmp'] ) && null !== $push['gmp'] && '' !== $push['gmp'] ) {
+					$mrow['gmp']         = $push['gmp'];
+					$mrow['gmp_source']  = 'IPO Guru';
+					$mrow['gmp_updated'] = $push['gmp_updated'] ?? '';
+					$mrow['gmp_percent'] = $push['gmp_percent'] ?? null;
+				}
+				if ( empty( $mrow['subscription'] ) && isset( $push['subscription'] ) && null !== $push['subscription'] ) {
+					$mrow['subscription'] = $push['subscription'];
+				}
+			}
+			unset( $mrow );
+		}
+
 		set_transient( 'ipob_merged_snapshot', $merged, IPOB_CACHE_TTL );
 		set_transient( 'ipob_merged_snapshot_stale', $merged, WEEK_IN_SECONDS );
 		return $merged;
@@ -588,6 +618,12 @@ class IPOB_Data {
 				'slug'        => $u['slug'] ?? sanitize_title( $u['name'] ),
 			);
 		}
+		foreach ( $formatted as &$frow ) {
+			$frow['hub_url']      = function_exists( 'ipob_hub_url' ) ? ipob_hub_url( $frow['name'] ?? '' ) : '';
+			$frow['status_label'] = function_exists( 'ipob_status_label' ) ? ipob_status_label( $frow ) : '';
+		}
+		unset( $frow );
+
 		return $formatted;
 	}
 
@@ -628,6 +664,12 @@ class IPOB_Data {
 				'slug'         => $o['slug'] ?? sanitize_title( $o['name'] ),
 			);
 		}
+		foreach ( $formatted as &$frow ) {
+			$frow['hub_url']      = function_exists( 'ipob_hub_url' ) ? ipob_hub_url( $frow['name'] ?? '' ) : '';
+			$frow['status_label'] = function_exists( 'ipob_status_label' ) ? ipob_status_label( $frow ) : '';
+		}
+		unset( $frow );
+
 		return $formatted;
 	}
 
@@ -660,6 +702,12 @@ class IPOB_Data {
 				'symbol'        => $sym,
 			);
 		}
+		foreach ( $formatted as &$frow ) {
+			$frow['hub_url']      = function_exists( 'ipob_hub_url' ) ? ipob_hub_url( $frow['name'] ?? '' ) : '';
+			$frow['status_label'] = function_exists( 'ipob_status_label' ) ? ipob_status_label( $frow ) : '';
+		}
+		unset( $frow );
+
 		return $formatted;
 	}
 

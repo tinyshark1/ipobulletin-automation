@@ -450,6 +450,112 @@ function ipob_empty_search_title( $parts ) {
  * skipping Uncategorized. Returns WP_Term or null.
  */
 /**
+ * The IPO data the pipeline pushed to the site (4.0.9), via the ipob-data plugin.
+ * Degrades to an empty set when the plugin is missing or the option is empty, so no page can break.
+ *
+ * @return array{rows: array<string,array>, updated_at: string, stale: bool, has: bool}
+ */
+function ipob_ipoguru_rows() {
+	static $cache = null;
+	if ( null !== $cache ) {
+		return $cache;
+	}
+	$cache = array( 'rows' => array(), 'updated_at' => '', 'stale' => true, 'has' => false );
+	if ( ! function_exists( 'ipob_data_get' ) ) {
+		return $cache;
+	}
+	$store = ipob_data_get();
+	$rows  = array();
+	foreach ( array( 'gmp', 'ipos' ) as $bucket ) {
+		foreach ( (array) ( $store['data'][ $bucket ] ?? array() ) as $row ) {
+			if ( ! is_array( $row ) || empty( $row['name'] ) ) {
+				continue;
+			}
+			$key = ipob_match_key( $row['name'] );
+			if ( '' === $key ) {
+				continue;
+			}
+			$rows[ $key ] = array_merge( $rows[ $key ] ?? array(), array_filter( $row, function ( $v ) {
+				return null !== $v && '' !== $v && 0 !== $v;
+			} ) );
+		}
+	}
+	$cache = array(
+		'rows'       => $rows,
+		'updated_at' => (string) ( $store['updated_at'] ?? '' ),
+		'stale'      => (bool) ( $store['stale'] ?? true ),
+		'has'        => ! empty( $rows ),
+	);
+	return $cache;
+}
+
+/** "Jio Platforms Limited" -> "jio platforms", so a name from one feed finds a row from another. */
+function ipob_match_key( $name ) {
+	$s = strtolower( (string) $name );
+	$s = preg_replace( '/\b(limited|ltd|ipo|private|pvt|the|sme)\b/', ' ', $s );
+	return trim( preg_replace( '/[^a-z0-9]+/', ' ', $s ) );
+}
+
+/** The pushed row for an issue, or array(). */
+function ipob_ipoguru_row( $name ) {
+	$key = ipob_match_key( $name );
+	$all = ipob_ipoguru_rows();
+	return '' !== $key && isset( $all['rows'][ $key ] ) ? $all['rows'][ $key ] : array();
+}
+
+/** Hub URL for an issue: the ipob_ipo term, else the ipob_hub page, else the open-IPOs list. */
+function ipob_hub_url( $name, $slug = '' ) {
+	$slug = '' !== (string) $slug ? (string) $slug : sanitize_title( (string) $name );
+	$slug = preg_replace( '/-ipo$/', '', $slug ) . '-ipo';
+
+	if ( taxonomy_exists( 'ipob_ipo' ) ) {
+		$term = get_term_by( 'slug', $slug, 'ipob_ipo' );
+		if ( $term && ! is_wp_error( $term ) ) {
+			$link = get_term_link( $term );
+			if ( ! is_wp_error( $link ) ) {
+				return $link;
+			}
+		}
+	}
+	if ( post_type_exists( 'ipob_hub' ) ) {
+		$page = get_page_by_path( $slug, OBJECT, 'ipob_hub' );
+		if ( $page ) {
+			return get_permalink( $page->ID );
+		}
+	}
+	return home_url( '/open-ipos/' );
+}
+
+/** Card pill: Upcoming, Open, Closed, Allotment, Listing soon or Listed. */
+function ipob_status_label( $row ) {
+	$status = strtolower( (string) ( $row['status'] ?? '' ) );
+	$today  = gmdate( 'Y-m-d' );
+	$close  = (string) ( $row['close_date'] ?? '' );
+	$lista  = (string) ( $row['listing_date'] ?? '' );
+
+	if ( in_array( $status, array( 'listed' ), true ) ) {
+		return 'Listed';
+	}
+	if ( in_array( $status, array( 'closed' ), true ) || ( '' !== $close && $close < $today ) ) {
+		return '' !== $lista && $lista >= $today ? 'Listing soon' : 'Closed';
+	}
+	if ( in_array( $status, array( 'open', 'bidding', 'live' ), true ) ) {
+		return 'Open';
+	}
+	return 'Upcoming';
+}
+
+/** "12 Oct 2026" from an ISO date, or '' - never "n/a". */
+function ipob_short_date( $iso ) {
+	$iso = trim( (string) $iso );
+	if ( '' === $iso ) {
+		return '';
+	}
+	$ts = strtotime( $iso );
+	return $ts ? wp_date( 'j M Y', $ts ) : $iso;
+}
+
+/**
  * Live ticker switch (4.0.7).
  *
  * The old control `ipob_enable_live_ticker` was saved per theme folder, so activating a new version in
