@@ -10,11 +10,11 @@ Part P (permalinks + slugs)
 Z3-Z9
 - [ ] Z3 clean slug /ipo/core4-engineers-ipo 404
 - [ ] Z4 H1 "IPO IPO"
-- [ ] Z5 duplicate follow boxes + "CE Allotment" artefact
-- [ ] Z6 raw ISO time / "55cr" / unstyled tab bar
+- [x] Z5 duplicate follow boxes + "CE Allotment" artefact
+- [x] Z6 raw ISO time / "55cr" / unstyled tab bar
 - [ ] Z7 hub-fill workflow rewrite + empty hubs
-- [ ] Z8 listed-IPOs listing price/gain
-- [ ] Z9 glossary template
+- [x] Z8 listed-IPOs listing price/gain
+- [x] Z9 glossary template
 
 R4 glossary (batches of 8)
 - [ ] batch 1..6 until 51 ready

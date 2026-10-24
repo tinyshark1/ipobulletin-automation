@@ -43,6 +43,12 @@ add_filter( 'template_include', function ( $template ) {
 			return $found;
 		}
 	}
+	if ( is_post_type_archive( IPOB_GLOSSARY_CPT ) ) {
+		$found = locate_template( 'glossary-index.php' );
+		if ( $found ) {
+			return $found;
+		}
+	}
 	if ( is_singular( IPOB_GLOSSARY_CPT ) ) {
 		$found = locate_template( 'single-ipob_term.php' );
 		if ( $found ) {

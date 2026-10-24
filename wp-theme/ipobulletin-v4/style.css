@@ -527,6 +527,49 @@ header.site-header {
 .metric-box-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 2px; }
 .metric-box-val { font-size: 14px; font-weight: 700; }
 
+/* ── Hub section tab bar (sticky pill + underline) ── */
+.ipob-hub-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 4px 0 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ipob-hub-tabs a {
+  display: inline-block;
+  padding: 10px 16px;
+  margin-right: 4px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: var(--radius-full, 999px);
+  border: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+.ipob-hub-tabs a:hover {
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+.ipob-hub-tabs a:focus-visible {
+  outline: 2px solid var(--accent, #3b82f6);
+  outline-offset: 2px;
+}
+.ipob-hub-tabs a.active {
+  color: var(--accent, #3b82f6);
+  border-color: var(--accent, #3b82f6);
+  background: var(--bg-page);
+}
+@media (max-width: 768px) {
+  .ipob-hub-tabs a { padding: 8px 12px; font-size: 12px; }
+}
+/* smooth scroll for tab anchors */
+html { scroll-padding-top: 80px; }
+
 .sub-progress-wrap { margin: 12px 0 16px; }
 .sub-progress-label {
   display: flex;

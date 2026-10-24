@@ -654,6 +654,48 @@ function ipob_short_date( $iso ) {
 	return $ts ? wp_date( 'j M Y', $ts ) : $iso;
 }
 
+/** Format a GMP-updated ISO timestamp as "24 Oct, 10:00 AM IST". */
+function ipob_format_gmp_time( $iso ) {
+	$iso = trim( (string) $iso );
+	if ( '' === $iso ) {
+		return '';
+	}
+	$ts = strtotime( $iso );
+	if ( ! $ts ) {
+		return $iso;
+	}
+	$tz = function_exists( 'wp_timezone' ) ? wp_timezone( 'Asia/Kolkata' ) : null;
+	if ( $tz ) {
+		return wp_date( 'j M, g:i A', $ts, $tz );
+	}
+	$dt = new DateTime( $iso, new DateTimeZone( 'UTC' ) );
+	$dt->setTimezone( new DateTimeZone( 'Asia/Kolkata' ) );
+	return $dt->format( 'j M, g:i A' ) . ' IST';
+}
+
+/** Format a raw issue-size value as "₹54.82 Cr" regardless of input shape ("55cr", "550", 5482000000). */
+function ipob_format_issue_size( $raw ) {
+	$raw  = (string) $raw;
+	if ( '' === trim( $raw ) ) {
+		return '';
+	}
+	$has_cr = stripos( $raw, 'cr' ) !== false;
+	$num    = preg_replace( '/[^0-9.]/', '', $raw );
+	if ( '' === $num ) {
+		return $raw;
+	}
+	$val = (float) $num;
+	if ( $has_cr ) {
+		$cr = $val;                  // already in crores
+	} elseif ( $val > 100000 ) {
+		$cr = $val / 10000000;       // rupees → crores (1 crore = 10 000 000)
+	} else {
+		$cr = $val;                  // assume already in crores
+	}
+	return '₹' . number_format_i18n( $cr, 2 ) . ' Cr';
+}
+}
+
 /**
  * Live ticker switch (4.0.7).
  *

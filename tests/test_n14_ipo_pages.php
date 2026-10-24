@@ -228,6 +228,43 @@ check( 'a push row with lot_size 1200 is accepted by the plugin', true === ( fun
 	return 1200 === $clean[0];
 } )() );
 
+// ------------------------------------------------------------------ G. Stage 3 – Z5, Z6, Z8, Z9
+$hub = file_get_contents( $theme . 'taxonomy-ipob_ipo.php' );
+
+// Z5 – one follow box, no duplicate "Get the briefing" button
+check( 'Z5 only one ipob_hubs_follow_block echo call', 1 === substr_count( $hub, 'echo ipob_hubs_follow_block' ) );
+check( 'Z5 the duplicate "Get the briefing" follow box is gone', false === strpos( $hub, 'Get the briefing' ) );
+check( 'Z5 no stray "CE Allotment" label', false === strpos( $hub, 'CE Allotment' ) );
+
+// Z6 – formatted values
+check( 'Z6 GMP time uses ipob_format_gmp_time', false !== strpos( $hub, 'ipob_format_gmp_time( $gmp_updated )' ) );
+check( 'Z6 issue size uses ipob_format_issue_size', false !== strpos( $hub, 'ipob_format_issue_size( $issue_size )' ) );
+check( 'Z6 subscription fallback says "Live subscription not published yet"', false !== strpos( $hub, 'Live subscription not published yet' ) );
+
+// Z6 – tab bar CSS
+$css = file_get_contents( $theme . 'style.css' );
+check( 'Z6 tab bar CSS has sticky positioning', false !== strpos( $css, '.ipob-hub-tabs' ) && false !== strpos( $css, 'position: sticky' ) );
+check( 'Z6 tab bar CSS has focus-visible', false !== strpos( $css, ':focus-visible' ) );
+check( 'Z6 tab bar CSS has horizontal scroll for mobile', false !== strpos( $css, 'overflow-x: auto' ) );
+
+// Z6 – helper functions exist
+check( 'Z6 ipob_format_gmp_time defined in functions.php', false !== strpos( $fn, 'function ipob_format_gmp_time' ) );
+check( 'Z6 ipob_format_issue_size defined in functions.php', false !== strpos( $fn, 'function ipob_format_issue_size' ) );
+
+// Z8 – listed-IPOs fallback and column
+$class = file_get_contents( $theme . 'inc/class-ipo-data.php' );
+check( 'Z8 exchange scrape feed includes listing_price field', false !== strpos( $class, "'listing_price' => isset( \$row['listingPrice']" ) );
+check( 'Z8 exchange scrape feed includes gain_pct field', false !== strpos( $class, "'gain_pct'      => isset( \$row['gainPct']" ) );
+check( 'Z8 calendar data augmentation includes listing_price', false !== strpos( $class, "'listing_price' => \$row['listing_price'] ?? null" ) );
+check( 'Z8 get_listed_ipos has exchange-feed fallback for listing_price', false !== strpos( $class, 'elseif ( ! empty( $l[\'listing_price\'] )' ) );
+check( 'Z8 listed-IPOs sorted newest-first (usort by listing_date desc)', false !== strpos( $class, 'return $db <=> $da;' ) );
+$page_listed = file_get_contents( $theme . 'page-listed-ipos.php' );
+check( 'Z8 table column header renamed to "Listing day close"', false !== strpos( $page_listed, 'Listing day close' ) );
+
+// Z9 – glossary index template wins via is_post_type_archive
+$glossary = file_get_contents( __DIR__ . '/../wp-plugin/ipob-glossary/ipob-glossary.php' );
+check( 'Z9 glossary template_include checks is_post_type_archive', false !== strpos( $glossary, 'is_post_type_archive( IPOB_GLOSSARY_CPT )' ) );
+
 echo "\n" . str_repeat( '-', 60 ) . "\n";
 echo ( $GLOBALS['t']['fail'] ? 'FAILURES: ' . $GLOBALS['t']['fail'] : 'ALL TESTS PASSED' ) . ' (' . $GLOBALS['t']['pass'] . " assertions)\n";
 exit( $GLOBALS['t']['fail'] ? 1 : 0 );

@@ -65,7 +65,7 @@ $fmt         = function ( $iso, $fallback = 'To be announced' ) {
 	if ( '' === trim( (string) $iso ) ) return $fallback;
 	return function_exists( 'ipob_short_date' ) ? ipob_short_date( $iso ) : (string) $iso;
 };
-$subscription_text = ( null !== $subscription && '' !== $subscription ) ? ipob_format_subscription( $subscription ) : 'To be announced';
+$subscription_text = ( null !== $subscription && '' !== $subscription ) ? ipob_format_subscription( $subscription ) : ( $is_open ? 'Live subscription not published yet' : 'Not yet available' );
 $gmp_text          = ( null !== $gmp && '' !== $gmp ) ? '₹' . $gmp : 'To be announced';
 $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 ?>
@@ -99,13 +99,13 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 			<div><div class="metric-box-label">Board</div><div class="metric-box-val"><?php echo ( 'sme' === strtolower( $hub_board ) ) ? 'NSE Emerge / BSE SME' : 'NSE / BSE Mainboard'; ?></div></div>
 			<div><div class="metric-box-label">Price band</div><div class="metric-box-val tnum"><?php echo esc_html( '' !== $price_band ? $price_band : 'To be announced' ); ?></div></div>
 			<div><div class="metric-box-label">Lot size</div><div class="metric-box-val tnum"><?php echo $lot_size > 0 ? esc_html( number_format_i18n( $lot_size ) . ' Shares' ) : 'To be announced'; ?></div></div>
-			<div><div class="metric-box-label">Issue size</div><div class="metric-box-val tnum"><?php echo esc_html( '' !== $issue_size ? $issue_size : 'To be announced' ); ?></div></div>
+			<div><div class="metric-box-label">Issue size</div><div class="metric-box-val tnum"><?php echo esc_html( '' !== $issue_size ? ipob_format_issue_size( $issue_size ) : 'To be announced' ); ?></div>
 			<div><div class="metric-box-label">Opens</div><div class="metric-box-val tnum"><?php echo esc_html( $fmt( $open_date ) ); ?></div></div>
 			<div><div class="metric-box-label">Closes</div><div class="metric-box-val tnum"><?php echo esc_html( $fmt( $close_date ) ); ?></div></div>
 			<div><div class="metric-box-label">Listing</div><div class="metric-box-val tnum"><?php echo esc_html( $fmt( $listing_date ) ); ?></div></div>
 			<div id="subscription"><div class="metric-box-label">Subscription</div><div class="metric-box-val tnum"><?php echo esc_html( $is_listed && '' === (string) $subscription ? 'Closed' : $subscription_text ); ?></div></div>
 			<div id="gmp"><div class="metric-box-label">Unofficial GMP</div><div class="metric-box-val tnum"><?php echo esc_html( $gmp_text ); ?></div>
-				<?php if ( $gmp_updated ) : ?><div class="gmp-updated">Updated <?php echo esc_html( $gmp_updated ); ?></div><?php endif; ?></div>
+				<?php if ( $gmp_updated ) : ?><div class="gmp-updated">Updated <?php echo esc_html( ipob_format_gmp_time( $gmp_updated ) ); ?></div><?php endif; ?></div>
 			<?php if ( $is_listed ) : ?>
 				<div><div class="metric-box-label">Issue price</div><div class="metric-box-val tnum"><?php echo '' !== $issue_price ? '₹' . esc_html( $issue_price ) : 'To be announced'; ?></div></div>
 				<div><div class="metric-box-label">Listing price</div><div class="metric-box-val tnum"><?php echo '' !== $listing_price ? '₹' . esc_html( $listing_price ) : 'To be announced'; ?></div></div>
@@ -115,13 +115,6 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 	</div>
 
 	<?php if ( function_exists( 'ipob_hubs_follow_block' ) ) { echo ipob_hubs_follow_block( 'Follow ' . $term_name . ' updates' ); } ?>
-
-	<!-- FOLLOW -->
-	<div class="hero-card" style="margin-bottom:24px; border-left:4px solid var(--brand-accent);">
-		<h3 style="font-size:16px; font-weight:700; margin-bottom:6px;">Follow <?php echo esc_html( $term_name ); ?> updates</h3>
-		<p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">One email when a new dated update is published for this issue. No account needed.</p>
-		<p><a class="btn-signup" href="<?php echo esc_url( home_url( '/#brief' ) ); ?>" style="display:inline-block; text-decoration:none;">Get the briefing</a></p>
-	</div>
 
 	<?php
 	// ---------------------------------------------------------------- brief, financials, objects, documents, milestones

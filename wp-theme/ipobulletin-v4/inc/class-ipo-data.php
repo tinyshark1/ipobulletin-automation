@@ -236,7 +236,9 @@ class IPOB_Data {
 				'issue_price'  => isset( $row['issuePrice'] ) ? $row['issuePrice'] : null,
 				'lot_size'     => isset( $row['lotSize'] ) ? $row['lotSize'] : '',
 				'issue_size'   => isset( $row['issueSize']['amount'] ) ? $row['issueSize']['amount'] : '',
-				'subscription' => isset( $sub['timesSubscribed'] ) ? $sub['timesSubscribed'] : null,
+				'subscription'  => isset( $sub['timesSubscribed'] ) ? $sub['timesSubscribed'] : null,
+				'listing_price' => isset( $row['listingPrice'] ) ? $row['listingPrice'] : ( isset( $row['closePrice'] ) ? $row['closePrice'] : null ),
+				'gain_pct'      => isset( $row['gainPct'] ) ? $row['gainPct'] : ( isset( $row['gainedPercentage'] ) ? $row['gainedPercentage'] : null ),
 			);
 		}
 
@@ -374,8 +376,10 @@ class IPOB_Data {
 					'issuePrice'  => $row['issue_price'],
 					'listingDate' => $row['listing_date'],
 					'issueSize'   => $row['issue_size'],
-					'board'       => $row['board'],
-				);
+					'board'         => $row['board'],
+					'listing_price' => $row['listing_price'] ?? null,
+					'gain_pct'      => $row['gain_pct'] ?? null,
+					);
 			}
 		}
 
@@ -682,6 +686,17 @@ class IPOB_Data {
 	/** Helper for v4 templates: returns array of recently listed IPOs */
 	public static function get_listed_ipos( $limit = 60 ) {
 		$listed = self::get_calendar_data( 'listed' );
+
+		// Sort by listing date descending (newest first).
+		usort( $listed, function ( $a, $b ) {
+			$da = strtotime( $a['listingDate'] ?? $a['listing_date'] ?? '' );
+			$db = strtotime( $b['listingDate'] ?? $b['listing_date'] ?? '' );
+			if ( ! $da && ! $db ) return 0;
+			if ( ! $da ) return 1;
+			if ( ! $db ) return -1;
+			return $db <=> $da;
+		} );
+
 		$formatted = array();
 
 		foreach ( array_slice( (array) $listed, 0, $limit ) as $l ) {
@@ -696,6 +711,16 @@ class IPOB_Data {
 			if ( $perf && $perf['listing_gain'] !== null ) {
 				$gain_str = ( $perf['listing_gain'] >= 0 ? '+' : '' ) . number_format( $perf['listing_gain'], 2 ) . '%';
 				$listing_price = $perf['ltp'] ? number_format( $perf['ltp'], 2 ) : '—';
+			} elseif ( ! empty( $l['listing_price'] ) || ! empty( $l['gain_pct'] ) ) {
+				if ( ! empty( $l['listing_price'] ) ) {
+					$listing_price = number_format( (float) $l['listing_price'], 2 );
+				}
+				if ( ! empty( $l['gain_pct'] ) ) {
+					$gain_str = ( $l['gain_pct'] >= 0 ? '+' : '' ) . number_format( (float) $l['gain_pct'], 2 ) . '%';
+				} elseif ( $issue_price && (float) $issue_price > 0 && ! empty( $l['listing_price'] ) ) {
+					$gain = ( ( (float) $l['listing_price'] - (float) $issue_price ) / (float) $issue_price ) * 100;
+					$gain_str = ( $gain >= 0 ? '+' : '' ) . number_format( $gain, 2 ) . '%';
+				}
 			}
 
 			$formatted[] = array(
