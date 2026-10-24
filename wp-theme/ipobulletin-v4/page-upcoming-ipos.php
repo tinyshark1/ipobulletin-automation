@@ -8,7 +8,8 @@ get_header();
 $current_year = gmdate( 'Y' );
 $board = isset( $_GET['board'] ) && in_array( strtolower( $_GET['board'] ), array( 'mainboard', 'sme' ), true ) ? strtolower( $_GET['board'] ) : 'all';
 
-$upcoming_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_upcoming_ipos( 100 ) : array();
+$all_issues = function_exists( 'ipob_all_issues' ) ? ipob_all_issues() : array();
+$upcoming_ipos = array_values( array_filter( $all_issues, function ( $r ) { return 'Upcoming' === ipob_issue_status( $r ); } ) );
 
 if ( 'all' !== $board ) {
 	$upcoming_ipos = array_values( array_filter( $upcoming_ipos, function( $u ) use ( $board ) {
@@ -75,7 +76,7 @@ if ( 'all' !== $board ) {
 	<?php
 	// N14: the page body used to print a second, stale copy of this table from post_content.
 	// The live list is the only source of truth: the editor copy is shown only when we have no rows.
-	$content = (string) get_post_field( 'post_content', get_the_ID() );
+	$content = function_exists( 'ipob_editor_intro' ) ? ipob_editor_intro( get_post_field( 'post_content', get_the_ID() ) ) : '';
 	if ( empty( $upcoming_ipos ) && '' !== trim( $content ) ) : ?>
 		<div class="entry-content ipob-upcoming-ipos-auto" style="margin-top:28px;">
 			<?php echo apply_filters( 'the_content', $content ); ?>

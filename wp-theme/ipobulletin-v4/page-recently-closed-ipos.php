@@ -6,7 +6,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 get_header();
 
-$rows = class_exists( 'IPOB_Data' ) ? (array) IPOB_Data::get_merged_snapshot() : array();
+$rows = function_exists( 'ipob_all_issues' ) ? ipob_all_issues() : array();
 $closed = array_values( array_filter( $rows, function ( $r ) {
 	return is_array( $r ) && function_exists( 'ipob_issue_status' ) && 'Recently closed' === ipob_issue_status( $r );
 } ) );

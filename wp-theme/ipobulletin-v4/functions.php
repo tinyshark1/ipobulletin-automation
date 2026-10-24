@@ -1546,3 +1546,51 @@ add_action( 'init', function () {
 	update_option( 'ipob_pages_version', '2026-10-24-1', false );
 }, 20 );
 
+/**
+ * ONE list for every issue page (Part R2 / Z1 / Z2). The merged snapshot plus the pushed bridge rows, deduped by
+ * normalised name, each carrying a hub URL and a status from the single status function. No page table may come
+ * from anywhere else, so the counter can never disagree with the rows.
+ */
+function ipob_all_issues() {
+	$rows = array();
+	if ( class_exists( 'IPOB_Data' ) && method_exists( 'IPOB_Data', 'get_merged_snapshot' ) ) {
+		$rows = (array) IPOB_Data::get_merged_snapshot();
+	}
+	// the bridge rows the snapshot did not carry (a source the snapshot can miss)
+	if ( function_exists( 'ipob_ipoguru_rows' ) ) {
+		$push = ipob_ipoguru_rows();
+		foreach ( (array) $push['rows'] as $row ) {
+			$rows[] = $row;
+		}
+	}
+	$by_key = array();
+	foreach ( $rows as $row ) {
+		if ( ! is_array( $row ) || empty( $row['name'] ) ) {
+			continue;
+		}
+		$key = function_exists( 'ipob_match_key' ) ? ipob_match_key( $row['name'] ) : strtolower( (string) $row['name'] );
+		$by_key[ $key ] = isset( $by_key[ $key ] )
+			? ipob_merge_fields( $by_key[ $key ], $row, array( 'open_date', 'close_date', 'allotment_date', 'listing_date', 'issue_size', 'price_band', 'lot_size', 'subscription', 'gmp', 'gmp_updated', 'board', 'status', 'slug' ) )
+			: $row;
+	}
+	$out = array();
+	foreach ( $by_key as $row ) {
+		$row['hub_url']      = function_exists( 'ipob_hub_url' ) ? ipob_hub_url( $row['name'] ?? '', $row['slug'] ?? '' ) : '';
+		$row['status_label'] = function_exists( 'ipob_status_label' ) ? ipob_status_label( $row ) : '';
+		$out[] = $row;
+	}
+	return $out;
+}
+
+/**
+ * The page templates must never echo a table from the editor: the live table is the source of truth. This returns
+ * the page's own words with any <table>, and any "Opening Soon"/"DRHP queue" placeholder block, removed.
+ */
+function ipob_editor_intro( $content ) {
+	$content = (string) $content;
+	$content = preg_replace( '#<table(?:\s[^>]*|)>.*?</table>#is', '', $content );
+	$content = preg_replace( '#<[^>]+>[^<]*(Opening Soon|Opening soon|DRHP queue|RHP TBA)[^<]*</[^>]+>#is', '', $content );
+	return trim( $content );
+}
+
+

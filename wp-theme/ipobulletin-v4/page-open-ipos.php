@@ -5,7 +5,8 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 get_header();
 
-$open_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_open_ipos() : array();
+$all_issues = function_exists( 'ipob_all_issues' ) ? ipob_all_issues() : array();
+$open_ipos = array_values( array_filter( $all_issues, function ( $r ) { return 'Open' === ipob_issue_status( $r ); } ) );
 ?>
 
 <div class="container" style="padding:24px 0;">
@@ -63,7 +64,7 @@ $open_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_open_ipos() : array();
 		</table>
 	</div>
 	<?php
-	$content = get_post_field( 'post_content', get_the_ID() );
+	$content = function_exists( 'ipob_editor_intro' ) ? ipob_editor_intro( get_post_field( 'post_content', get_the_ID() ) ) : '';
 	if ( ! empty( $content ) ) : ?>
 		<div class="entry-content ipob-open-ipos-auto" style="margin-top:28px;">
 			<?php echo apply_filters( 'the_content', $content ); ?>

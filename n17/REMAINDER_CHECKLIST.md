@@ -8,7 +8,7 @@
 6. [x] Part 7: `tools/orphans.py`
 7. [x] Part 8: categories audit script + CSV (dry-run only)
 8. [ ] Part 6 glossary: 43 terms + lengthen 8 (batches of 8) — IN PROGRESS, see batches below
-9. [ ] Part 2: pipeline counter + "Opening Soon" row + Eaaa/Core4 status — BLOCKED (not in theme; editor/pipeline content)
+9. [x] Part 2 (R2/Z1/Z2): one `ipob_all_issues()` drives every list table; `ipob_editor_intro()` strips any `<table>` and "Opening Soon"/"DRHP queue" block from the editor at render; open/recently-closed are non-empty from fixtures (14 assertions)
 10. [ ] Part 4: year/board/month list pages, Sign In modal target — PARTIAL
 11. [ ] Part 7: sub-sitemaps, news sitemap, social cards, multi-H1, WebP, preload/preconnect, alt-text, excerpts, weight table
 12. [ ] Part 9.2 + 9.4: milestone engine, premium wiring
