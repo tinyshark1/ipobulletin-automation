@@ -115,6 +115,66 @@ class IPOB_Data {
 		return $data;
 	}
 
+	/** Match key for an issue name: case, punctuation, "Limited"/"Ltd"/"IPO"/"SME" removed. */
+	public static function match_key( $name ) {
+		$s = strtolower( (string) $name );
+		$s = preg_replace( '/\b(limited|ltd|ipo|private|pvt|the|sme)\b/', ' ', $s );
+		return trim( preg_replace( '/[^a-z0-9]+/', ' ', $s ) );
+	}
+
+	/**
+	 * GMP and lot size published inside the site bundle (api.ipobulletin.com), indexed by match_key().
+	 * The bundle carries GMP for the open issues, but the snapshot only ever looked at the IPO Guru /
+	 * ipoalerts symbol maps, so an issue without a symbol showed "n/a".
+	 */
+	public static function get_bundle_index() {
+		$cached = get_transient( 'ipob_bundle_index' );
+		if ( false !== $cached && is_array( $cached ) ) return $cached;
+
+		$bundle = self::get_site_bundle();
+		$index  = array( 'gmp' => array(), 'lot' => array() );
+
+		$gmp_rows = isset( $bundle['gmp'] ) && is_array( $bundle['gmp'] ) ? $bundle['gmp'] : array();
+		foreach ( $gmp_rows as $row ) {
+			$key = self::match_key( isset( $row['ipo_name'] ) ? $row['ipo_name'] : '' );
+			if ( ! $key ) continue;
+			if ( isset( $row['gmp'] ) && null !== $row['gmp'] && '' !== $row['gmp'] ) {
+				$index['gmp'][ $key ] = array(
+					'gmp'     => $row['gmp'],
+					'percent' => isset( $row['gmp_pct'] ) ? $row['gmp_pct'] : null,
+					'updated' => isset( $row['last_updated'] ) ? $row['last_updated'] : null,
+					'source'  => 'IPO Bulletin API (unofficial grey-market consensus)',
+				);
+			}
+			if ( ! empty( $row['lot_size'] ) ) {
+				$index['lot'][ $key ] = (int) $row['lot_size'];
+			}
+		}
+
+		foreach ( array( 'upcoming', 'allotment' ) as $section ) {
+			$rows = isset( $bundle[ $section ] ) && is_array( $bundle[ $section ] ) ? $bundle[ $section ] : array();
+			foreach ( $rows as $row ) {
+				$key = self::match_key( isset( $row['ipo_name'] ) ? $row['ipo_name'] : '' );
+				if ( $key && ! empty( $row['lot_size'] ) && empty( $index['lot'][ $key ] ) ) {
+					$index['lot'][ $key ] = (int) $row['lot_size'];
+				}
+			}
+		}
+
+		set_transient( 'ipob_bundle_index', $index, IPOB_GMP_CACHE_TTL );
+		return $index;
+	}
+
+	/** First usable lot size from a list of candidates (positive int), else null. */
+	public static function pick_lot( $candidates ) {
+		foreach ( (array) $candidates as $c ) {
+			if ( null === $c || '' === $c ) continue;
+			$n = (int) $c;
+			if ( $n > 0 ) return $n;
+		}
+		return null;
+	}
+
 	/** Fetch official site-bundle from api.ipobulletin.com with robust 429 stale fallback. */
 	public static function get_site_bundle() {
 		$cached = get_transient( 'ipob_site_bundle_data' );
@@ -331,6 +391,7 @@ class IPOB_Data {
 
 		$gmp_list  = self::get_gmp_data();
 		$gmp_list2 = self::get_gmp_data_secondary();
+		$bundle    = self::get_bundle_index();
 		$open_list = self::get_calendar_data( 'open' );
 		$upcoming  = self::get_calendar_data( 'upcoming' );
 
@@ -361,6 +422,13 @@ class IPOB_Data {
 
 			$gmp    = isset( $gmp_by_symbol[ $symbol ] ) ? $gmp_by_symbol[ $symbol ] : null;
 			$gmp2   = isset( $gmp2_by_symbol[ $symbol ] ) ? $gmp2_by_symbol[ $symbol ] : null;
+			$bkey   = self::match_key( $name );
+			$bgmp   = isset( $bundle['gmp'][ $bkey ] ) ? $bundle['gmp'][ $bkey ] : null;   // name match: no symbol needed
+			$lot    = self::pick_lot( array(
+				isset( $ipo['minQty'] ) ? $ipo['minQty'] : null,          // ipoalerts sends the lot as minQty
+				isset( $ipo['lotSize'] ) ? $ipo['lotSize'] : null,
+				isset( $bundle['lot'][ $bkey ] ) ? $bundle['lot'][ $bkey ] : null,
+			) );
 			$type   = strtoupper( isset( $ipo['type'] ) ? $ipo['type'] : 'EQ' );
 			$seen_names[ self::normalize_name( $name ) ] = true;
 
@@ -375,10 +443,11 @@ class IPOB_Data {
 				'open_date'    => isset( $ipo['openDate'] ) ? $ipo['openDate'] : ( isset( $ipo['startDate'] ) ? $ipo['startDate'] : '' ),
 				'close_date'   => isset( $ipo['closeDate'] ) ? $ipo['closeDate'] : ( isset( $ipo['endDate'] ) ? $ipo['endDate'] : '' ),
 				'listing_date' => isset( $ipo['listingDate'] ) ? $ipo['listingDate'] : '',
-				'gmp'          => $gmp && isset( $gmp['gmp'] ) ? $gmp['gmp'] : null,
-				'gmp_percent'  => $gmp && isset( $gmp['gmpPercent'] ) ? $gmp['gmpPercent'] : null,
-				'gmp_source'   => $gmp ? 'IPO Guru' : null,
-				'gmp_updated'  => $gmp && isset( $gmp['gmp_updated_at'] ) ? $gmp['gmp_updated_at'] : ( $gmp && isset( $gmp['updated_at'] ) ? $gmp['updated_at'] : null ),
+				'lot_size'     => $lot,
+				'gmp'          => $gmp && isset( $gmp['gmp'] ) ? $gmp['gmp'] : ( $bgmp ? $bgmp['gmp'] : null ),
+				'gmp_percent'  => $gmp && isset( $gmp['gmpPercent'] ) ? $gmp['gmpPercent'] : ( $bgmp ? $bgmp['percent'] : null ),
+				'gmp_source'   => $gmp ? 'IPO Guru' : ( $bgmp ? $bgmp['source'] : null ),
+				'gmp_updated'  => $gmp && isset( $gmp['gmp_updated_at'] ) ? $gmp['gmp_updated_at'] : ( $gmp && isset( $gmp['updated_at'] ) ? $gmp['updated_at'] : ( $bgmp ? $bgmp['updated'] : null ) ),
 				'gmp2'         => $gmp2 && $gmp2['gmp'] !== null ? $gmp2['gmp'] : null,
 				'gmp2_percent' => $gmp2 && $gmp2['gmpPercent'] !== null ? $gmp2['gmpPercent'] : null,
 				'gmp2_source'  => ( $gmp2 && $gmp2['gmp'] !== null ) ? 'ipoalerts.in' : null,
@@ -409,6 +478,7 @@ class IPOB_Data {
 					'open_date'    => $exp['open_date'],
 					'close_date'   => $exp['close_date'],
 					'listing_date' => $exp['listing_date'],
+					'lot_size'     => self::pick_lot( array( $exp['lot_size'], isset( $bundle['lot'][ $key ] ) ? $bundle['lot'][ $key ] : null ) ),
 					'gmp'          => $exp['gmp'],
 					'gmp_percent'  => $exp['gmp_percent'],
 					'gmp_source'   => $exp['gmp'] !== null ? $exp['gmp_source'] : null,
@@ -454,16 +524,47 @@ class IPOB_Data {
 				'open_date'    => $row['open_date'],
 				'close_date'   => $row['close_date'],
 				'listing_date' => $row['listing_date'],
-				'gmp'          => null,
-				'gmp_percent'  => null,
-				'gmp_source'   => null,
-				'gmp_updated'  => null,
+				'lot_size'     => self::pick_lot( array( $row['lot_size'], isset( $bundle['lot'][ $key ] ) ? $bundle['lot'][ $key ] : null ) ),
+				'gmp'          => isset( $bundle['gmp'][ $key ] ) ? $bundle['gmp'][ $key ]['gmp'] : null,
+				'gmp_percent'  => isset( $bundle['gmp'][ $key ] ) ? $bundle['gmp'][ $key ]['percent'] : null,
+				'gmp_source'   => isset( $bundle['gmp'][ $key ] ) ? $bundle['gmp'][ $key ]['source'] : null,
+				'gmp_updated'  => isset( $bundle['gmp'][ $key ] ) ? $bundle['gmp'][ $key ]['updated'] : null,
 				'gmp2'         => null,
 				'gmp2_percent' => null,
 				'gmp2_source'  => null,
 				'gmp2_updated' => null,
 				'subscription' => $row['subscription'],
 			);
+		}
+
+		// 4.0.9: the pushed IPO Guru data (GMP, update time, subscription, dates, issue size).
+		// Priority: dates/price/lot from the official & exchange feeds, GMP and subscription from IPO Guru,
+		// and only when neither has a value does the card say "To be announced".
+		if ( function_exists( 'ipob_ipoguru_row' ) ) {
+			foreach ( $merged as &$mrow ) {
+				$push = ipob_ipoguru_row( $mrow['name'] ?? '' );
+				if ( ! $push ) {
+					continue;
+				}
+				foreach ( array( 'open_date', 'close_date', 'allotment_date', 'listing_date', 'issue_size', 'price_band' ) as $f ) {
+					if ( empty( $mrow[ $f ] ) && ! empty( $push[ $f ] ) ) {
+						$mrow[ $f ] = $push[ $f ];
+					}
+				}
+				if ( empty( $mrow['lot_size'] ) && ! empty( $push['lot_size'] ) ) {
+					$mrow['lot_size'] = (int) $push['lot_size'];
+				}
+				if ( ( ! isset( $mrow['gmp'] ) || null === $mrow['gmp'] || '' === $mrow['gmp'] ) && isset( $push['gmp'] ) && null !== $push['gmp'] && '' !== $push['gmp'] ) {
+					$mrow['gmp']         = $push['gmp'];
+					$mrow['gmp_source']  = 'IPO Guru';
+					$mrow['gmp_updated'] = $push['gmp_updated'] ?? '';
+					$mrow['gmp_percent'] = $push['gmp_percent'] ?? null;
+				}
+				if ( empty( $mrow['subscription'] ) && isset( $push['subscription'] ) && null !== $push['subscription'] ) {
+					$mrow['subscription'] = $push['subscription'];
+				}
+			}
+			unset( $mrow );
 		}
 
 		set_transient( 'ipob_merged_snapshot', $merged, IPOB_CACHE_TTL );
@@ -517,7 +618,18 @@ class IPOB_Data {
 				'slug'        => $u['slug'] ?? sanitize_title( $u['name'] ),
 			);
 		}
+		foreach ( $formatted as &$frow ) {
+			$frow['hub_url']      = function_exists( 'ipob_hub_url' ) ? ipob_hub_url( $frow['name'] ?? '' ) : '';
+			$frow['status_label'] = function_exists( 'ipob_status_label' ) ? ipob_status_label( $frow ) : '';
+		}
+		unset( $frow );
+
 		return $formatted;
+	}
+
+	/** Board label for a card: SME or Mainboard, never 'Sme'. */
+	public static function board_label( $board ) {
+		return 'sme' === strtolower( (string) $board ) ? 'SME' : 'Mainboard';
 	}
 
 	/** Helper for v4 templates: returns array of open IPOs */
@@ -529,7 +641,7 @@ class IPOB_Data {
 
 		$formatted = array();
 		foreach ( $open as $o ) {
-			$gmp_str = 'GMP n/a';
+			$gmp_str = 'To be announced';
 			if ( isset( $o['gmp'] ) && $o['gmp'] !== null && $o['gmp'] !== '' && '—' !== $o['gmp'] ) {
 				$gmp_str = '₹' . $o['gmp'];
 			}
@@ -543,7 +655,7 @@ class IPOB_Data {
 
 			$formatted[] = array(
 				'name'         => $o['name'],
-				'board'        => ucfirst( $o['board'] ?? 'mainboard' ),
+				'board'        => self::board_label( $o['board'] ?? 'mainboard' ),
 				'price_band'   => $o['price_band'] ?: '—',
 				'lot_size'     => $o['lot_size'] ?? '—',
 				'subscription' => $sub_str,
@@ -552,6 +664,12 @@ class IPOB_Data {
 				'slug'         => $o['slug'] ?? sanitize_title( $o['name'] ),
 			);
 		}
+		foreach ( $formatted as &$frow ) {
+			$frow['hub_url']      = function_exists( 'ipob_hub_url' ) ? ipob_hub_url( $frow['name'] ?? '' ) : '';
+			$frow['status_label'] = function_exists( 'ipob_status_label' ) ? ipob_status_label( $frow ) : '';
+		}
+		unset( $frow );
+
 		return $formatted;
 	}
 
@@ -584,6 +702,12 @@ class IPOB_Data {
 				'symbol'        => $sym,
 			);
 		}
+		foreach ( $formatted as &$frow ) {
+			$frow['hub_url']      = function_exists( 'ipob_hub_url' ) ? ipob_hub_url( $frow['name'] ?? '' ) : '';
+			$frow['status_label'] = function_exists( 'ipob_status_label' ) ? ipob_status_label( $frow ) : '';
+		}
+		unset( $frow );
+
 		return $formatted;
 	}
 

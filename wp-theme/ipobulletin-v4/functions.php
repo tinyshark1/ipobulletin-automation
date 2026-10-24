@@ -233,7 +233,7 @@ function ipob_get_current_ist_time() {
 function ipob_get_live_market_status() {
 	$indices = function_exists( 'ipob_get_ticker_indices' ) ? ipob_get_ticker_indices() : array();
 
-	$source = ! empty( $indices['_source'] ) ? $indices['_source'] : 'Yahoo Finance via IPO Bulletin API';
+	$source = ! empty( $indices['_source'] ) ? $indices['_source'] : 'IPO Bulletin';
 	$timestamp = ! empty( $indices['_updated_at_ist'] ) ? $indices['_updated_at_ist'] : '';
 
 	if ( empty( $timestamp ) ) {
@@ -434,6 +434,458 @@ function ipob_search_query_limit( $query ) {
 	}
 }
 
+/** ---------- Empty Search Title (N1-FIX) ---------- */
+// An empty search (?s=) otherwise renders an empty title part, giving " - IPO Bulletin".
+add_filter( 'document_title_parts', 'ipob_empty_search_title' );
+function ipob_empty_search_title( $parts ) {
+	if ( is_search() && ! is_admin() && '' === trim( (string) get_search_query( false ) ) ) {
+		$parts['title'] = 'Search IPO Bulletin';
+	}
+	return $parts;
+}
+
+/**
+ * Resolve a post's primary category (N1-FIX).
+ * Order: AIOSEO primary term -> Yoast primary term -> first category by name,
+ * skipping Uncategorized. Returns WP_Term or null.
+ */
+/**
+ * The IPO data the pipeline pushed to the site (4.0.9), via the ipob-data plugin.
+ * Degrades to an empty set when the plugin is missing or the option is empty, so no page can break.
+ *
+ * @return array{rows: array<string,array>, updated_at: string, stale: bool, has: bool}
+ */
+function ipob_ipoguru_rows() {
+	static $cache = null;
+	if ( null !== $cache ) {
+		return $cache;
+	}
+	$cache = array( 'rows' => array(), 'updated_at' => '', 'stale' => true, 'has' => false );
+	if ( ! function_exists( 'ipob_data_get' ) ) {
+		return $cache;
+	}
+	$store = ipob_data_get();
+	$rows  = array();
+	foreach ( array( 'gmp', 'ipos' ) as $bucket ) {
+		foreach ( (array) ( $store['data'][ $bucket ] ?? array() ) as $row ) {
+			if ( ! is_array( $row ) || empty( $row['name'] ) ) {
+				continue;
+			}
+			$key = ipob_match_key( $row['name'] );
+			if ( '' === $key ) {
+				continue;
+			}
+			$rows[ $key ] = array_merge( $rows[ $key ] ?? array(), array_filter( $row, function ( $v ) {
+				return null !== $v && '' !== $v && 0 !== $v;
+			} ) );
+		}
+	}
+	$cache = array(
+		'rows'       => $rows,
+		'updated_at' => (string) ( $store['updated_at'] ?? '' ),
+		'stale'      => (bool) ( $store['stale'] ?? true ),
+		'has'        => ! empty( $rows ),
+	);
+	return $cache;
+}
+
+/** "Jio Platforms Limited" -> "jio platforms", so a name from one feed finds a row from another. */
+function ipob_match_key( $name ) {
+	$s = strtolower( (string) $name );
+	$s = preg_replace( '/\b(limited|ltd|ipo|private|pvt|the|sme)\b/', ' ', $s );
+	return trim( preg_replace( '/[^a-z0-9]+/', ' ', $s ) );
+}
+
+/** The pushed row for an issue, or array(). */
+function ipob_ipoguru_row( $name ) {
+	$key = ipob_match_key( $name );
+	$all = ipob_ipoguru_rows();
+	return '' !== $key && isset( $all['rows'][ $key ] ) ? $all['rows'][ $key ] : array();
+}
+
+/** Hub URL for an issue: the ipob_ipo term, else the ipob_hub page, else the open-IPOs list. */
+function ipob_hub_url( $name, $slug = '' ) {
+	$slug = '' !== (string) $slug ? (string) $slug : sanitize_title( (string) $name );
+	$slug = preg_replace( '/-ipo$/', '', $slug ) . '-ipo';
+
+	if ( taxonomy_exists( 'ipob_ipo' ) ) {
+		$term = get_term_by( 'slug', $slug, 'ipob_ipo' );
+		if ( $term && ! is_wp_error( $term ) ) {
+			$link = get_term_link( $term );
+			if ( ! is_wp_error( $link ) ) {
+				return $link;
+			}
+		}
+	}
+	if ( post_type_exists( 'ipob_hub' ) ) {
+		$page = get_page_by_path( $slug, OBJECT, 'ipob_hub' );
+		if ( $page ) {
+			return get_permalink( $page->ID );
+		}
+	}
+	return home_url( '/open-ipos/' );
+}
+
+/** Card pill: Upcoming, Open, Closed, Allotment, Listing soon or Listed. */
+function ipob_status_label( $row ) {
+	$status = strtolower( (string) ( $row['status'] ?? '' ) );
+	$today  = gmdate( 'Y-m-d' );
+	$close  = (string) ( $row['close_date'] ?? '' );
+	$lista  = (string) ( $row['listing_date'] ?? '' );
+
+	if ( in_array( $status, array( 'listed' ), true ) ) {
+		return 'Listed';
+	}
+	if ( in_array( $status, array( 'closed' ), true ) || ( '' !== $close && $close < $today ) ) {
+		return '' !== $lista && $lista >= $today ? 'Listing soon' : 'Closed';
+	}
+	if ( in_array( $status, array( 'open', 'bidding', 'live' ), true ) ) {
+		return 'Open';
+	}
+	return 'Upcoming';
+}
+
+/** "12 Oct 2026" from an ISO date, or '' - never "n/a". */
+function ipob_short_date( $iso ) {
+	$iso = trim( (string) $iso );
+	if ( '' === $iso ) {
+		return '';
+	}
+	$ts = strtotime( $iso );
+	return $ts ? wp_date( 'j M Y', $ts ) : $iso;
+}
+
+/**
+ * Live ticker switch (4.0.7).
+ *
+ * The old control `ipob_enable_live_ticker` was saved per theme folder, so activating a new version in
+ * the folder `ipobulletin-v4` inherited rc15's saved value and the strip disappeared even though the
+ * code that renders it is identical. This reads a NEW key that rc15 never wrote, so no stale value can
+ * hide the ticker; a deliberate "off" in the new control still can.
+ */
+function ipob_ticker_visible() {
+	return (bool) apply_filters( 'ipob_ticker_visible', (bool) get_theme_mod( 'ipob_ticker_visible', true ) );
+}
+
+/**
+ * Guard printed AFTER the Customizer's Additional CSS (wp_head priority 101), so a leftover
+ * `.ticker-bar{display:none}` saved against this folder cannot win.
+ */
+function ipob_ticker_guard() {
+	if ( ! ipob_ticker_visible() ) {
+		return;
+	}
+	echo '<style id="ipob-ticker-guard">.ticker-bar{display:block !important;visibility:visible !important;'
+		. 'height:auto !important;overflow-x:auto !important}</style>' . "\n";
+}
+add_action( 'wp_head', 'ipob_ticker_guard', 999 );
+
+/**
+ * The one badge every template uses: the post's primary category, linked. Empty string when the post
+ * has no category, unless a fallback label is given (then an unlinked span with that label).
+ */
+function ipob_primary_category_badge( $post_id = 0, $class = 'badge-teal', $fallback = '' ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	$cat     = ipob_get_primary_category( $post_id );
+
+	if ( ! $cat || empty( $cat->term_id ) ) {
+		if ( '' === (string) $fallback ) {
+			return '';
+		}
+		return '<span class="' . esc_attr( $class ) . '">' . esc_html( $fallback ) . '</span>';
+	}
+
+	return '<a class="' . esc_attr( $class ) . '" href="' . esc_url( get_category_link( $cat->term_id ) ) . '">'
+		. esc_html( $cat->name ) . '</a>';
+}
+
+/**
+ * Card text for a lot size on an OPEN issue: "12 Shares", or "To be announced" when no feed has it.
+ * Never "n/a" - the issue is open, so the size simply is not published yet.
+ */
+function ipob_lot_text( $lot ) {
+	$v = trim( (string) $lot );
+	if ( '' === $v || '—' === $v || 'TBA' === $v || 'To be announced' === $v ) {
+		return 'To be announced';
+	}
+	return $v . ' Shares';
+}
+
+/** Card text for the grey-market premium: the number, or "To be announced" when no source has it. */
+function ipob_gmp_text( $gmp ) {
+	$v = trim( (string) $gmp );
+	$low = strtolower( $v );
+	$low = preg_replace( '/^gmp\s*/', '', $low );          // a legacy data layer sends 'GMP n/a'
+	if ( '' === $low || '—' === $low || 'n/a' === $low || 'tba' === $low ) {
+		return 'To be announced';
+	}
+	return $v;
+}
+
+/** "Updated 23 Oct 2026, 6:00 PM IST" when the feed gives a time, else an empty string. */
+function ipob_gmp_updated_label( $updated ) {
+	$v = trim( (string) $updated );
+	return '' === $v ? '' : 'Updated ' . $v;
+}
+
+/**
+ * The hero pill: "Top Market Story" unless the hero post is filed under IPO Guides, in which case the
+ * primary-category badge (linked) takes its place. One helper, so the template carries no rule.
+ */
+function ipob_hero_badge( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	$cat     = ipob_get_primary_category( $post_id );
+
+	if ( $cat && ! empty( $cat->slug ) && 'ipo-guides' === $cat->slug ) {
+		return ipob_primary_category_badge( $post_id, 'badge-teal', 'IPO Guides' );
+	}
+
+	return '<span class="badge-teal">⭐ Top Market Story</span>';
+}
+
+/** Cards reserve a thumbnail slot; images stay off until this filter returns true (N9, 4.0.6). */
+function ipob_card_images_enabled() {
+	return (bool) apply_filters( 'ipob_show_card_images', true );   // 4.0.7: on by default
+}
+
+/**
+ * The image a card shows (4.0.7): the featured image, else the FIRST usable <img> in the post content.
+ * Cached in `_ipob_thumb_src` and cleared on save_post, so listing pages never parse content per view.
+ *
+ * Skipped: images under 100 px, `data:`/`blob:` URIs, SVG and GIF (usually emoji), and any URL on a
+ * different host - third-party images are never hotlinked.
+ *
+ * @return array{url:string,width:int,height:int,alt:string,srcset:string,sizes:string,id:int}|null
+ */
+function ipob_card_thumbnail( $post_id = 0, $size = 'medium_large' ) {
+	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+	if ( ! $post_id ) {
+		return null;
+	}
+
+	$cached = get_post_meta( $post_id, '_ipob_thumb_src', true );
+	if ( is_array( $cached ) && ! empty( $cached['url'] ) ) {
+		return $cached;
+	}
+
+	$thumb = null;
+
+	$featured_id = (int) get_post_thumbnail_id( $post_id );
+	if ( $featured_id ) {
+		$thumb = ipob_thumb_from_attachment( $featured_id, $size, $post_id );
+	}
+
+	if ( ! $thumb ) {
+		$post = get_post( $post_id );
+		$src  = ( $post && ! empty( $post->post_content ) ) ? ipob_first_content_image( (string) $post->post_content ) : '';
+		if ( '' !== $src ) {
+			$attachment_id = (int) attachment_url_to_postid( $src );
+			$thumb         = $attachment_id
+				? ipob_thumb_from_attachment( $attachment_id, $size, $post_id )
+				: array( 'url' => $src, 'width' => 0, 'height' => 0, 'alt' => '', 'srcset' => '', 'sizes' => '', 'id' => 0 );
+		}
+	}
+
+	if ( $thumb ) {
+		update_post_meta( $post_id, '_ipob_thumb_src', $thumb );
+		return apply_filters( 'ipob_card_thumbnail', $thumb, $post_id );
+	}
+
+	return null;
+}
+
+/** Thumbnail array from an attachment, with srcset/sizes when WordPress can supply them. */
+function ipob_thumb_from_attachment( $attachment_id, $size, $post_id ) {
+	$src = wp_get_attachment_image_src( $attachment_id, $size );
+	if ( ! $src || empty( $src[0] ) ) {
+		return null;
+	}
+	$srcset = wp_get_attachment_image_srcset( $attachment_id, $size );
+	$sizes  = wp_get_attachment_image_sizes( $attachment_id, $size );
+	$alt    = (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true );
+	if ( '' === $alt ) {
+		$alt = (string) get_the_title( $post_id );
+	}
+	return array(
+		'url'    => (string) $src[0],
+		'width'  => (int) ( $src[1] ?? 0 ),
+		'height' => (int) ( $src[2] ?? 0 ),
+		'alt'    => $alt,
+		'srcset' => $srcset ? (string) $srcset : '',
+		'sizes'  => $sizes ? (string) $sizes : '',
+		'id'     => (int) $attachment_id,
+	);
+}
+
+/** The first <img src> in a post body that passes the rules; '' when there is none. */
+function ipob_first_content_image( $html ) {
+	$html = (string) $html;
+	if ( '' === trim( $html ) || false === stripos( $html, '<img' ) ) {
+		return '';
+	}
+
+	if ( class_exists( 'DOMDocument' ) ) {
+		$doc  = new DOMDocument();
+		$prev = libxml_use_internal_errors( true );
+		$doc->loadHTML( '<?xml encoding="utf-8" ?><div>' . $html . '</div>', LIBXML_NOWARNING | LIBXML_NOERROR );
+		libxml_clear_errors();
+		libxml_use_internal_errors( $prev );
+		foreach ( $doc->getElementsByTagName( 'img' ) as $img ) {
+			$candidate = ipob_usable_image_src(
+				(string) $img->getAttribute( 'src' ),
+				(string) $img->getAttribute( 'width' ),
+				(string) $img->getAttribute( 'height' )
+			);
+			if ( '' !== $candidate ) {
+				return $candidate;
+			}
+		}
+		return '';
+	}
+
+	if ( preg_match_all( '/<img\b[^>]*>/i', $html, $m ) ) {
+		foreach ( $m[0] as $tag ) {
+			preg_match( '/\bsrc\s*=\s*["\']([^"\']+)["\']/i', $tag, $sm );
+			preg_match( '/\bwidth\s*=\s*["\']?(\d+)/i', $tag, $wm );
+			$candidate = ipob_usable_image_src( $sm[1] ?? '', $wm[1] ?? '', '' );
+			if ( '' !== $candidate ) {
+				return $candidate;
+			}
+		}
+	}
+	return '';
+}
+
+/** '' unless the URL is a real same-site image that is not a tracking pixel, SVG, GIF, data: URI or emoji. */
+function ipob_usable_image_src( $src, $width = '', $height = '' ) {
+	$src = trim( (string) $src );
+	if ( '' === $src || 0 === stripos( $src, 'data:' ) || 0 === stripos( $src, 'blob:' ) ) {
+		return '';
+	}
+	if ( '' !== (string) $width && (int) $width > 0 && (int) $width < 100 ) {
+		return '';
+	}
+	if ( '' !== (string) $height && (int) $height > 0 && (int) $height < 100 ) {
+		return '';
+	}
+	$path = strtolower( (string) wp_parse_url( $src, PHP_URL_PATH ) );
+	if ( preg_match( '/\.(svg|gif)$/', $path ) ) {
+		return '';
+	}
+	if ( preg_match( '/emoji|wp-smiley/i', $src ) ) {
+		return '';
+	}
+	$host = strtolower( (string) wp_parse_url( $src, PHP_URL_HOST ) );
+	if ( '' === $host ) {
+		return $src;
+	}
+	$home = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	if ( '' !== $home && $host !== $home && 'www.' . $home !== $host && $home !== 'www.' . $host ) {
+		return '';
+	}
+	return $src;
+}
+
+/** Drop the cached thumbnail when a post changes, so a new first image is picked up. */
+add_action( 'save_post', function ( $post_id ) {
+	delete_post_meta( $post_id, '_ipob_thumb_src' );
+}, 10, 1 );
+
+/**
+ * The media block at the top of a card: the image when there is one, and NOTHING when there is not -
+ * an empty grey box is worse than no box.
+ */
+function ipob_card_media( $post_id = 0, $size = 'medium_large', $eager = false ) {
+	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+	if ( ! ipob_card_images_enabled() ) {
+		return '';
+	}
+
+	$thumb = ipob_card_thumbnail( $post_id, $size );
+	if ( ! $thumb ) {
+		return '';
+	}
+
+	$attrs = ' class="card-media-img" loading="' . ( $eager ? 'eager' : 'lazy' ) . '" decoding="async"';
+	if ( ! empty( $thumb['width'] ) && ! empty( $thumb['height'] ) ) {
+		$attrs .= ' width="' . (int) $thumb['width'] . '" height="' . (int) $thumb['height'] . '"';
+	}
+	if ( ! empty( $thumb['srcset'] ) ) {
+		$attrs .= ' srcset="' . esc_attr( $thumb['srcset'] ) . '"';
+	}
+	$attrs .= ' sizes="' . esc_attr( ! empty( $thumb['sizes'] ) ? $thumb['sizes'] : '(max-width: 640px) 100vw, 360px' ) . '"';
+	$attrs .= ' alt="' . esc_attr( $thumb['alt'] ) . '"';
+
+	return '<a class="card-media" href="' . esc_url( get_permalink( $post_id ) ) . '" tabindex="-1" aria-hidden="true">'
+		. '<img src="' . esc_url( $thumb['url'] ) . '"' . $attrs . '>'
+		. '</a>';
+}
+
+function ipob_get_primary_category( $post_id ) {
+	$post_id = (int) $post_id;
+	if ( $post_id <= 0 ) {
+		return null;
+	}
+
+	// AIOSEO: primary term lives on aioseo()->standalone->primaryTerm (Pro feature;
+	// the Lite class exists but always returns false). Verified in AIOSEO 5.0.4 source:
+	// app/Common/Standalone/PrimaryTerm.php:56 and app/Common/Standalone/Standalone.php:126.
+	// Guarded three ways so a plugin change can never fatal the home page.
+	if ( function_exists( 'aioseo' ) ) {
+		try {
+			$aioseo = aioseo();
+			if (
+				$aioseo
+				&& isset( $aioseo->standalone )
+				&& isset( $aioseo->standalone->primaryTerm )
+				&& method_exists( $aioseo->standalone->primaryTerm, 'getPrimaryTerm' )
+			) {
+				$term = $aioseo->standalone->primaryTerm->getPrimaryTerm( $post_id, 'category' );
+				if ( $term && ! is_wp_error( $term ) && isset( $term->term_id ) ) {
+					return $term;
+				}
+			}
+		} catch ( \Throwable $e ) {
+			// AIOSEO unavailable or its API changed - fall through to the next source.
+			unset( $e );
+		}
+	}
+
+	// Yoast: WPSEO_Primary_Term is a class, not a function.
+	if ( class_exists( 'WPSEO_Primary_Term' ) ) {
+		try {
+			$primary = new WPSEO_Primary_Term( 'category', $post_id );
+			$term_id = $primary->get_primary_term();
+			if ( $term_id ) {
+				$term = get_term( $term_id, 'category' );
+				if ( $term && ! is_wp_error( $term ) && isset( $term->term_id ) ) {
+					return $term;
+				}
+			}
+		} catch ( \Throwable $e ) {
+			unset( $e );
+		}
+	}
+
+	$cats = get_the_category( $post_id );
+	if ( empty( $cats ) || ! is_array( $cats ) ) {
+		return null;
+	}
+
+	usort( $cats, function( $a, $b ) {
+		return strcmp( $a->name, $b->name );
+	} );
+
+	foreach ( $cats as $cat ) {
+		if ( 'uncategorized' === $cat->slug || 1 === (int) $cat->term_id ) {
+			continue;
+		}
+		return $cat;
+	}
+
+	return null;
+}
+
 /** ---------- Search Robots: Noindex, Follow on Search Pages ---------- */
 add_filter( 'wp_robots', 'ipob_search_robots_noindex' );
 function ipob_search_robots_noindex( $robots ) {
@@ -583,8 +1035,10 @@ add_filter( 'aioseo_facebook_tags', function( $facebookTags ) {
 	}
 	if ( empty( $facebookTags['og:image'] ) ) {
 		$img = '';
-		if ( is_singular() && has_post_thumbnail() ) {
-			$img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+		if ( is_singular() ) {
+			// 4.0.7: featured image first, then the first image in the post - same helper as the cards.
+			$thumb = ipob_card_thumbnail( get_the_ID(), 'large' );
+			$img   = $thumb ? $thumb['url'] : '';
 		}
 		if ( empty( $img ) && is_singular() && function_exists( 'ipob_get_category_placeholder_url' ) ) {
 			$img = ipob_get_category_placeholder_url( get_the_ID() );
@@ -608,8 +1062,10 @@ add_filter( 'aioseo_twitter_tags', function( $twitterTags ) {
 	}
 	if ( empty( $twitterTags['twitter:image'] ) ) {
 		$img = '';
-		if ( is_singular() && has_post_thumbnail() ) {
-			$img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+		if ( is_singular() ) {
+			// 4.0.7: featured image first, then the first image in the post - same helper as the cards.
+			$thumb = ipob_card_thumbnail( get_the_ID(), 'large' );
+			$img   = $thumb ? $thumb['url'] : '';
 		}
 		if ( empty( $img ) && is_singular() && function_exists( 'ipob_get_category_placeholder_url' ) ) {
 			$img = ipob_get_category_placeholder_url( get_the_ID() );
@@ -636,8 +1092,9 @@ add_action( 'wp_head', function() {
 		return;
 	}
 	$og_img = '';
-	if ( is_singular() && has_post_thumbnail() ) {
-		$og_img = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+	if ( is_singular() ) {
+		$thumb  = ipob_card_thumbnail( get_the_ID(), 'large' );
+		$og_img = $thumb ? $thumb['url'] : '';
 	}
 	if ( empty( $og_img ) && is_singular() && function_exists( 'ipob_get_category_placeholder_url' ) ) {
 		$og_img = ipob_get_category_placeholder_url( get_the_ID() );
