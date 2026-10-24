@@ -80,6 +80,22 @@ def test_ampersand_becomes_and():
     assert "&" not in slug
     assert "amp" not in slug.split("-")
 
+
+def test_shah_investors_home_valuation():
+    """&#8217; (curly apostrophe) decoded then dropped: Shah Investor's -> shah-investors-home-valuation."""
+    raw = "Shah Investor&#8217;s Home Valuation"
+    slug, _ = slugify(raw, used=set())
+    assert "8217" not in slug
+    assert "investor" in slug
+    assert slug == "shah-investors-home-valuation", f"got {slug!r}"
+
+
+def test_sp_500_ticker():
+    """S&P (ticker ampersand) merges to SP, number 500 is kept: sp-500, not s-p."""
+    slug, _ = slugify("S&P 500", used=set())
+    assert slug == "sp-500", f"got {slug!r}"
+
+
 if __name__ == "__main__":
     checks = 0
     fails = 0

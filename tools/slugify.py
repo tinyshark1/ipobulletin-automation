@@ -27,12 +27,13 @@ def slugify(title: str, post_id: int = 0, used: set[str] | None = None) -> tuple
     t = unicodedata.normalize("NFKD", t)
     t = t.replace("₹", "rs").replace("%E2%82%B9", "rs")  # rupee sign -> rs (&#8377; now decoded above)
     t = t.replace("'", "").replace("\u2019", "").replace("\u2018", "")  # drop apostrophes: investor's -> investors
-    t = t.replace("&", " and ")  # turn & into and (&#038;/&amp; now decoded above)
+    t = re.sub(r"(?<=\w)&(?=\w)", "", t)  # merge ticker ampersands: S&P -> SP (before & -> and expansion)
+    t = t.replace("&", " and ")  # turn standalone & into and (merged tickers already handled above)
     t = t.lower()
     t = DATE.sub(" ", t)          # drop "26th oct" dates
     t = YEAR.sub(" ", t)          # drop a bare year unless it is a number worth keeping (never in a slug)
     t = re.sub(r"[^a-z0-9\s-]", " ", t)
-    words = [w for w in re.split(r"\s+", t) if w and w not in STOP and not w.isdigit()]
+    words = [w for w in re.split(r"\s+", t) if w and w not in STOP and not (w.isdigit() and len(w) >= 4)]
     rule = "clean"
     if len(words) > 6:
         words = words[:6]

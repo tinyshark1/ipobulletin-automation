@@ -1,6 +1,7 @@
 # ORDER N18 — Final Report (24 Oct 2026)
 
 Branch: `hermes/master-all`, HEAD `0a987c6`. All 5 stages committed individually.
+Part 0 close-out commit: `69cd5ba` (version bumps, zip rebuild, slugify fix, Desktop sync).
 
 ## STAGE 1 — Slug HTML-entity bug (e7ce900)
 
@@ -22,7 +23,7 @@ Branch: `hermes/master-all`, HEAD `0a987c6`. All 5 stages committed individually
 ```
 
 **Test command:** `python -m pytest tests/test_slugify.py -v`
-**Pass count:** 3/3 passed (test_html_entities_decoded, test_html_entities_dropped_apostrophe, test_ampersand_becomes_and)
+**Pass count:** 5/5 passed (test_html_entities_decoded, test_html_entities_dropped_apostrophe, test_ampersand_becomes_and, test_shah_investors_home_valuation, test_sp_500_ticker)
 
 ## STAGE 2 — Z3 clean hub slug 404 (cba976e)
 
@@ -38,7 +39,7 @@ Branch: `hermes/master-all`, HEAD `0a987c6`. All 5 stages committed individually
 **Test command:** `php tests/test_n14_ipo_pages.php`
 **Pass count:** 77/77 assertions, ALL TESTS PASSED
 
-Key changes: 404 handler normalised-name lookup via `ipob_data_normalise_ipo_slug()`, legacy SME/mainboard aliases for 301 redirects, `X-IPOB-Template` response header on hub pages. Verified in rebuilt `FINAL_UPLOAD/ipob-data-1.1.2.zip`: hub-routes.php contains both `ipob_data_normalise_ipo_slug` and `X-IPOB-Template`.
+Key changes: 404 handler normalised-name lookup via `ipob_data_normalise_ipo_slug()`, legacy SME/mainboard aliases for 301 redirects, `X-IPOB-Template` response header on hub pages. Verified in rebuilt `FINAL_UPLOAD/ipob-data-1.1.3.zip`: hub-routes.php contains both `ipob_data_normalise_ipo_slug` and `X-IPOB-Template`.
 
 ## STAGE 3 — Z5, Z6, Z8, Z9 (a3ce1ac)
 
@@ -101,15 +102,29 @@ Key changes:
 - `run_pipeline.py`: when `refresh_active_ipo_living_article()` returns `None` with `pace_mode='update'`, re-checks pace with `update_due=False` and continues to regular path instead of breaking.
 - `publisher/living_article.py`: `_living_blocked_today()` / `_log_living_blocked()` write `n18/LIVING_BLOCKED.md` (once per day, with post_id + old/new word counts). Safety guard NOT loosened (still >20% drop threshold).
 
+## PART 0 — CLOSE OUT N18 (69cd5ba)
+
+**Commit SHA:** `69cd5ba`
+
+**Version bumps:** ipob-data 1.1.2→1.1.3, ipob-glossary 1.0.0→1.0.1, theme 4.1.4→4.1.5.
+
+**Slugify fix:** merged `&` between word chars (S&P → SP) before ` and ` expansion; relaxed digit filter to keep short numbers (len < 4). Added 2 tests: `test_shah_investors_home_valuation`, `test_sp_500_ticker`. Total: 5 slugify tests (was 3).
+
+**Desktop sync:** old files in `Desktop/IPOB_UPLOADS_READY/FINAL/` moved to `_old/`; new files copied from `FINAL_UPLOAD/`. Both folders identical.
+
+**Added to FINAL_UPLOAD/:** `ipob-hubs-1.3.13.zip`, `00_README_UPLOAD_STEPS.txt`, `09_ipoguru-sync.yml.proposed`, `REPORT_MASTER.md` (pointer to `n18/REPORT.md`).
+
+**Tests:** 77 PHP + 5 slugify + 8 publish_pace = 90 total, all PASS.
+
 ## ZIP REBUILD
 
 Packages whose files changed across N18 Stages 1–5:
 
 | Package | Changed in | Version | File changed |
 |---|---|---|---|
-| ipob-data | Stage 2 | 1.1.2 | includes/hub-routes.php |
-| ipob-glossary | Stage 3 | 1.0.0 | ipob-glossary.php |
-| ipobulletin-v4 (theme) | Stages 3+4 | 4.1.4 | style.css, functions.php, inc/class-ipo-data.php, page-listed-ipos.php, taxonomy-ipob_ipo.php |
+| ipob-data | Stage 2 | 1.1.3 | includes/hub-routes.php |
+| ipob-glossary | Stage 3 | 1.0.1 | ipob-glossary.php |
+| ipobulletin-v4 (theme) | Stages 3+4 | 4.1.5 | style.css, functions.php, inc/class-ipo-data.php, page-listed-ipos.php, taxonomy-ipob_ipo.php |
 
 Packages NOT changed (no rebuild needed): ipob-hubs, ipob-mail, ipob-publisher, ipob-accounts, ipob-permalinks.
 
@@ -117,15 +132,16 @@ Rebuilt zips in `FINAL_UPLOAD/`:
 
 | File | Size | SHA256 |
 |---|---|---|
-| ipob-data-1.1.2.zip | 11,312 bytes | `de10babe9e9c737952a3970259f01681cedf29ff5770c94e63f27ce402064b50` |
-| ipob-glossary-1.0.0.zip | 3,789 bytes | `0b228a3539bf1cc6ef2a4f4eaaa00f973527116ebcfff8861bef4f1712b54bac` |
-| ipobulletin-v4.1.4.zip | 198,378 bytes | `7901ed980489ced2cd5e42d0a72c8fb4277e36d17239efc3f7855ae0fe75642f` |
+| ipob-hubs-1.3.13.zip | 57,245 bytes | `43b3769cd5fe5f6feb960bc80cba38e1c82125b945cde492918834a95e0ae171` |
+| ipob-data-1.1.3.zip | 11,314 bytes | `bf10774b01920eb0ed930e5d689ab4d8016d55b6e420a3d8e77bef001a2f4f83` |
+| ipob-glossary-1.0.1.zip | 3,789 bytes | `9c1563d11a2e46c05f61dba837971458aea4e93193fd28e4f1d3c915b752c6ed` |
+| ipobulletin-v4.1.5.zip | 198,380 bytes | `047163a2e8954918b36921a7ceac2a8be8c6a08ccb18c4dc3a28e225ea2bf315` |
 
 ## CHECKLIST STATUS
 
 `n17/FINAL_CHECKLIST.md` — all N18 items checked:
 
-- [x] P4 tools/slugify.py + unit tests — Stage 1
+- [x] P4 tools/slugify.py + unit tests (5 titles: 3 html-entity + shah-investor's + S&P)
 - [x] Z3 clean slug /ipo/core4-engineers-ipo 404 — Stage 2
 - [x] Z4 H1 "IPO IPO" — (pre-existing, ticked in Stage 5)
 - [x] Z5 duplicate follow boxes + "CE Allotment" artefact — Stage 3
@@ -133,14 +149,16 @@ Rebuilt zips in `FINAL_UPLOAD/`:
 - [x] Z7 hub-fill workflow rewrite + empty hubs — Stage 4
 - [x] Z8 listed-IPOs listing price/gain — Stage 3
 - [x] Z9 glossary template — Stage 3
-- [x] R1 real REPORT_MASTER.md + final package (rebuilt zips) — this report
+- [x] R1 real REPORT.md + final package (rebuilt zips) — this report
 
 ## ASSUMPTIONS
 
 1. LIVING_BLOCKED.md is a runtime artifact created on-demand by `publisher/living_article.py:_log_living_blocked()` when the safety guard triggers. No safety block has fired during this session (no actual pipeline run), so the file does not exist yet. The implementation is verified by static read of lines 362–435 of `publisher/living_article.py`.
 2. Theme zip built from existing `wp-theme/ipobulletin-v4/` directory (not regenerated via `build_theme_v4.py`, which would overwrite N18 Stage 3/4 changes with 4.0.0 boilerplate). The `package_theme_zip()` logic from `build_theme_v4.py` was replicated: zip root = `ipobulletin-v4/`, arcnames relative to `wp-theme/`.
-3. `n18/REPORT.md` written by Hermes (this document). A `hermes-notes/STATUS.md` entry is added per standing protocol.
+3. `ipob-hubs-1.3.13.zip` was not rebuilt (plugin source unchanged in N18 stages; already v1.3.13). Only 3 packages with changed files had version bumps and zip rebuilds.
+
+4. Per user direction: `h-a-exchange/antigravity-notes/` folder and its old zips left exactly as they are (historical).
 
 ## CONCERNS
 
-None. All 5 stages completed, all tests green, zips rebuilt with SHA256.
+None. All 5 N18 stages + Part 0 close-out completed, all tests green (77 PHP + 5 slugify + 8 publish_pace = 90 total), zips rebuilt with version bumps and SHA256.

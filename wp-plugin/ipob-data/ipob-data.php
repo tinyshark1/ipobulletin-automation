@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IPO Bulletin Data Bridge
  * Description: Receives the pipeline's IPO data (cache over REST), stores it in one non-autoloaded option, exposes a public read-only feed, and keeps one hub page per IPO up to date. No HTML is ever stored.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/includes/hub-routes.php';
 
 const IPOB_DATA_OPTION      = 'ipob_ipo_data';          // { updated_at, gmp: [...], ipos: [...], subscriptions: {...} }
-const IPOB_DATA_VERSION     = '1.1.2';
+const IPOB_DATA_VERSION     = '1.1.3';
 const IPOB_DATA_MAX_BYTES   = 524288;                    // 512 KB is far above a full day of IPO Guru rows
 const IPOB_DATA_HUB_CPT     = 'ipob_hub';                // only used when the ipob_ipo taxonomy is absent
 const IPOB_DATA_TAXONOMY    = 'ipob_ipo';
