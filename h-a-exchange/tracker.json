@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6326,
+      "title": "Dow Sinks 600 Points: Tech Valuations & Fed Policy Fears Weigh on Equities",
+      "link": "https://ipobulletin.com/2026/10/dow-sinks-points-tech-valuations.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-24 03:00:12 AM IST"
+    },
+    {
       "id": 6321,
       "title": "Apple iPhone Duo Display Cracks: Hardware Risks & Supply Chain Scrutiny",
       "link": "https://ipobulletin.com/2026/10/apple-iphone-duo-display-cracks.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/sebi-sme-ipo-reforms-easing.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-21 06:59:36 AM IST"
-    },
-    {
-      "id": 6129,
-      "title": "[LIVING UPDATE] Meta Platforms Q3 Results: AI Spending, Muse Adoption & Revenue Growth Focus",
-      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/metas-ai-spending-muse-assistant-adoption-in-focus-for-quarterly-results/articleshow/135068976.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-21 04:59:16 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-24 01:58:35 AM IST",
+  "last_updated_at": "2026-10-24 03:00:12 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-24 01:58:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-24 03:00:12 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-24T08:30:12+05:30",
+      "outcome": "published",
+      "reason": "#6326",
+      "run_id": "40056278127",
+      "run_number": "1608",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 178,
+        "posts": [
+          6326
+        ]
+      }
+    },
     {
       "at": "2026-10-24T07:28:35+05:30",
       "outcome": "published",
@@ -989,25 +1008,6 @@
         "candidates": 173,
         "posts": [
           5576
-        ]
-      }
-    },
-    {
-      "at": "2026-10-20T10:28:01+05:30",
-      "outcome": "published",
-      "reason": "#5584",
-      "run_id": "39372247601",
-      "run_number": "1532",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170,
-        "posts": [
-          5584
         ]
       }
     }
