@@ -67,6 +67,12 @@ $fmt         = function ( $iso, $fallback = 'To be announced' ) {
 };
 $subscription_text = ( null !== $subscription && '' !== $subscription ) ? ipob_format_subscription( $subscription ) : ( $is_open ? 'Live subscription not published yet' : 'Not yet available' );
 $gmp_text          = ( null !== $gmp && '' !== $gmp ) ? '₹' . $gmp : 'To be announced';
+$hub_facts_empty   = empty( $price_band ) && ! $lot_size && empty( $issue_size )
+	&& empty( $open_date ) && empty( $close_date ) && empty( $listing_date )
+	&& empty( $subscription ) && empty( $gmp );
+if ( $hub_facts_empty ) {
+	add_action( 'wp_head', function () { echo '<meta name="robots" content="noindex,follow">' . "\n"; } );
+}
 $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 ?>
 <main class="container" style="padding-top:24px; padding-bottom:24px;">
@@ -95,7 +101,10 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 	<!-- KEY FACTS -->
 	<div class="hero-card" id="facts" style="margin-bottom:24px;">
 		<h2 style="font-size:16px; font-weight:700; margin:0 0 12px;">Key facts</h2>
-		<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:16px;">
+			<?php if ( $hub_facts_empty ) : ?>
+				<p style="font-size:14px; color:var(--text-muted);">Dates and price band not announced yet; we update this page automatically.</p>
+			<?php else : ?>
+			<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:16px;">
 			<div><div class="metric-box-label">Board</div><div class="metric-box-val"><?php echo ( 'sme' === strtolower( $hub_board ) ) ? 'NSE Emerge / BSE SME' : 'NSE / BSE Mainboard'; ?></div></div>
 			<div><div class="metric-box-label">Price band</div><div class="metric-box-val tnum"><?php echo esc_html( '' !== $price_band ? $price_band : 'To be announced' ); ?></div></div>
 			<div><div class="metric-box-label">Lot size</div><div class="metric-box-val tnum"><?php echo $lot_size > 0 ? esc_html( number_format_i18n( $lot_size ) . ' Shares' ) : 'To be announced'; ?></div></div>
@@ -112,7 +121,8 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 			<?php endif; ?>
 		</div>
 		<p style="font-size:12px; color:var(--text-muted); margin:12px 0 0;">Dates, price band and lot size come from the exchange feeds. The grey-market premium is unofficial and tracked by IPO Bulletin; it is not a listing price.</p>
-	</div>
+			<?php endif; ?>
+		</div>
 
 	<?php if ( function_exists( 'ipob_hubs_follow_block' ) ) { echo ipob_hubs_follow_block( 'Follow ' . $term_name . ' updates' ); } ?>
 

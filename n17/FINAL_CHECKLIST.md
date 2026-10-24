@@ -12,7 +12,7 @@ Z3-Z9
 - [ ] Z4 H1 "IPO IPO"
 - [x] Z5 duplicate follow boxes + "CE Allotment" artefact
 - [x] Z6 raw ISO time / "55cr" / unstyled tab bar
-- [ ] Z7 hub-fill workflow rewrite + empty hubs
+- [x] Z7 hub-fill workflow rewrite + empty hubs
 - [x] Z8 listed-IPOs listing price/gain
 - [x] Z9 glossary template
 

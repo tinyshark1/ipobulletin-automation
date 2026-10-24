@@ -141,9 +141,19 @@ def apply(plan: dict, url: str, user: str, password: str) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--dry-run", action="store_true", help="Print what would be done without writing or pushing (same as omitting --apply)")
     ap.add_argument("--pdf-dir", default="n15/pdf")
     ap.add_argument("--ipos", default="n15/active_ipos.json", help="[{name, slug}] from the merged snapshot")
+    ap.add_argument("--log-file", default=None, help="Also write stdout to this file")
     args = ap.parse_args(argv)
+
+    # If --dry-run is set, treat as dry run regardless of --apply.
+    dry_run = args.dry_run or not args.apply
+
+    # If a log file is requested, tee stdout there.
+    log_fh = None
+    if args.log_file:
+        log_fh = open(args.log_file, "w", encoding="utf-8")
 
     pdf_dir = Path(args.pdf_dir)
     pdf_dir.mkdir(parents=True, exist_ok=True)
@@ -158,8 +168,10 @@ def main(argv=None) -> int:
     print(f"[FILL] {len(plans)} IPOs, {len(filled)} with at least one verified field")
     for p in filled:
         print(f"  {p['slug']}: " + ", ".join(p["fields"].keys()))
-    if not args.apply:
+    if dry_run:
         print("[FILL] dry run - nothing written")
+        if log_fh:
+            log_fh.close()
         return 0
     url, user, pw = os.getenv("WORDPRESS_URL"), os.getenv("WORDPRESS_USERNAME"), os.getenv("WORDPRESS_APP_PASSWORD")
     if not (url and user and pw):

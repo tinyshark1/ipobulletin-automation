@@ -261,6 +261,11 @@ check( 'Z8 listed-IPOs sorted newest-first (usort by listing_date desc)', false 
 $page_listed = file_get_contents( $theme . 'page-listed-ipos.php' );
 check( 'Z8 table column header renamed to "Listing day close"', false !== strpos( $page_listed, 'Listing day close' ) );
 
+check( 'Z7 hub template has empty-facts detection', false !== strpos( $hub, '$hub_facts_empty' ) );
+check( 'Z7 empty hub shows single-line fallback message', false !== strpos( $hub, 'Dates and price band not announced yet' ) );
+check( 'Z7 empty hub sets noindex,follow via wp_head', false !== strpos( $hub, "noindex,follow" ) );
+check( 'Z7 empty hub wraps facts in if/else conditional', false !== strpos( $hub, 'else : ?>' ) );
+
 // Z9 – glossary index template wins via is_post_type_archive
 $glossary = file_get_contents( __DIR__ . '/../wp-plugin/ipob-glossary/ipob-glossary.php' );
 check( 'Z9 glossary template_include checks is_post_type_archive', false !== strpos( $glossary, 'is_post_type_archive( IPOB_GLOSSARY_CPT )' ) );
