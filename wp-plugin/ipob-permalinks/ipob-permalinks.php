@@ -379,3 +379,150 @@ function ipob_permalink_assign_at_publish( int $post_id, object $post ) {
 	update_option( IPOB_POST_URL_MAP, $url_map, false );
 }
 add_action( 'save_post', 'ipob_permalink_assign_at_publish', 20, 2 );
+
+
+/* ------------------------------------------------------------------ *
+ * A. AIOSEO fallback: supply title/description when empty
+ *
+ * Verified filter names (official AIOSEO docs:
+ *   https://aioseo.com/doc-categories/filter-hooks/ ):
+ *   - aioseo_title
+ *   - aioseo_description
+ *
+ * Also confirmed by WordPress.org support thread and existing usage in
+ *   wp-plugin/ipob-hubs-1.3.11/includes/seo.php (lines 223, 226).
+ *
+ * These filters receive AIOSEO's computed value.  We only replace it
+ * when it is empty (for description) or equals the raw post title
+ * (for title — AIOSEO defaults to the post title when no custom title
+ * is set).  Human-set values are never overridden.
+ * ------------------------------------------------------------------ */
+
+function ipob_seo_company_short( $company ) {
+	$co = is_array( $company ) ? ( $company['name'] ?? '' ) : '';
+	$co = preg_replace( '/\s+(Limited|Ltd|LLP|Inc|Corp|Corporation)\.?$/i', '', $co );
+	return trim( $co );
+}
+
+/**
+ * Infer an SEO title from the post title using the same classification
+ * logic as the publisher URL (3.3): keyphrase first, < 60 chars,
+ * < 580 px (roughly 95 chars at 6 px), no site-name padding.
+ */
+function ipob_seo_infer_title( $post_id ) {
+	$post = get_post( $post_id );
+	if ( ! $post ) {
+		return '';
+	}
+	$company = ipob_permalink_classify_company( $post->post_title );
+	$ptype   = ipob_permalink_classify_type( $post->post_title );
+	$co      = '';
+	if ( $company ) {
+		$co = ipob_seo_company_short( $company );
+	}
+	$kw = $co ?: ( $ptype !== 'news' ? $ptype : 'IPO market' );
+
+	if ( $ptype === 'gmp' && $co ) {
+		$title = "$co: Grey Market Premium Today & Listing Day";
+	} elseif ( $ptype === 'subscription-status' && $co ) {
+		$title = "$co: IPO Subscription Status & Allotment";
+	} elseif ( $ptype === 'allotment-status' && $co ) {
+		$title = "$co: IPO Allotment Status & Basis";
+	} elseif ( $ptype === 'listing' && $co ) {
+		$title = "$co: IPO Listing Day Results & Debut";
+	} elseif ( $ptype === 'review' && $co ) {
+		$title = "$co: Financial Results Review";
+	} elseif ( $ptype === 'guide' && $co ) {
+		$title = "$co: Complete $kw Guide";
+	} elseif ( $co ) {
+		$title = "$co $ptype";
+	} else {
+		$title = ucfirst( $ptype ) . ' — Latest Market News | IPO Bulletin';
+	}
+	// Trim to ≤ 60 chars (≈ 580 px)
+	if ( strlen( $title ) > 60 ) {
+		$title = substr( $title, 0, 57 ) . '…';
+	}
+	return $title;
+}
+
+/**
+ * Infer a meta description: 120-155 chars, keyphrase first.
+ * Keyphrase = company name (or type if no company).
+ */
+function ipob_seo_infer_description( $post_id ) {
+	$post = get_post( $post_id );
+	if ( ! $post ) {
+		return '';
+	}
+	$company = ipob_permalink_classify_company( $post->post_title );
+	$ptype   = ipob_permalink_classify_type( $post->post_title );
+	$co      = $company ? ipob_seo_company_short( $company ) : '';
+
+	if ( $ptype === 'gmp' && $co ) {
+		$desc = "$co Grey Market Premium (GMP) today before listing. Check subscription, allotment chances, and expected listing gains on IPO Bulletin.";
+	} elseif ( $ptype === 'subscription-status' && $co ) {
+		$desc = "Check $co IPO subscription status, retail/QIB/NII shares, and allotment chances. Live updates on $co subscription numbers.";
+	} elseif ( $ptype === 'allotment-status' && $co ) {
+		$desc = "$co IPO allotment status released. Check your application via demat account, PAN, and lot allocation. Basis of allotment details.";
+	} elseif ( $ptype === 'listing' && $co ) {
+		$desc = "$co IPO listing on NSE. Check opening price, listing gains, and trading debut performance. Listing day results.";
+	} elseif ( $ptype === 'review' && $co ) {
+		$desc = "$co financial results review. Detailed analysis of revenue, profit, margin, and outlook.";
+	} elseif ( $ptype === 'guide' && $co ) {
+		$desc = "Complete guide to $co. Step-by-step explanation of the process, how it works, and key things to know for investors.";
+	} elseif ( $co ) {
+		$desc = "Latest $co news, analysis, and updates from IPO Bulletin. Breaking news, GMP, and market insights.";
+	} else {
+		$desc = "Latest $ptype news and market updates from IPO Bulletin. Breaking news, analysis, and insights.";
+	}
+	if ( strlen( $desc ) > 155 ) {
+		$desc = substr( $desc, 0, 152 ) . '…';
+	}
+	return $desc;
+}
+
+/**
+ * Filter: only supply our title when AIOSEO's title is empty or is
+ * just the raw post title (meaning the human never set a custom title).
+ */
+function ipob_seo_aioseo_title_fallback( $title ) {
+	if ( ! is_singular() ) {
+		return $title;
+	}
+	$post_id = get_the_ID();
+	if ( ! $post_id ) {
+		return $title;
+	}
+	$post = get_post( $post_id );
+	if ( ! $post ) {
+		return $title;
+	}
+	// Empty or equals raw post title — human hasn't customized it
+	if ( empty( $title ) || trim( $title ) === trim( $post->post_title ) ) {
+		$inferred = ipob_seo_infer_title( $post_id );
+		if ( $inferred ) {
+			return $inferred;
+		}
+	}
+	return $title;
+}
+add_filter( 'aioseo_title', 'ipob_seo_aioseo_title_fallback' );
+
+/**
+ * Filter: only supply our description when AIOSEO's description is empty.
+ */
+function ipob_seo_aioseo_description_fallback( $description ) {
+	if ( ! is_singular() ) {
+		return $description;
+	}
+	if ( ! empty( $description ) ) {
+		return $description;
+	}
+	$post_id = get_the_ID();
+	if ( ! $post_id ) {
+		return $description;
+	}
+	return ipob_seo_infer_description( $post_id );
+}
+add_filter( 'aioseo_description', 'ipob_seo_aioseo_description_fallback' );

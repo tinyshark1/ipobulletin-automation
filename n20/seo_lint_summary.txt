@@ -1,0 +1,11 @@
+B1 SEO Lint Summary (TruSEO lookalike)
+Mode: LOCAL (csv-only)
+Posts: 1343
+Average: 87.6/100
+80+: 1343  50-79: 0  below 50: 0
+Top 5 failing checks:
+  kw_slug: 1280
+  meta_length: 1093
+
+NOTE: Local mode only checks structural rules (title width, meta length, keyphrase in title/slug/description, URL depth).
+      Content-level checks (H1, images, readability) require --live mode.
