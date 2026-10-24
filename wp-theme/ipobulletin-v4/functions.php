@@ -503,38 +503,87 @@ function ipob_ipoguru_row( $name ) {
 	return '' !== $key && isset( $all['rows'][ $key ] ) ? $all['rows'][ $key ] : array();
 }
 
-/** Hub URL for an issue: the ipob_ipo term, else the ipob_hub page, else the open-IPOs list. */
+/**
+ * The one link function (MASTER Part 0.2 / Part 2).
+ *
+ * Resolution order: exact term slug, normalised slug, alias option, name match - and if nothing exists, the hub
+ * is CREATED on the spot. An IPO on this site always has somewhere to go; the list page is only the fallback for
+ * a site where the taxonomy and the hub post type are both missing.
+ */
 function ipob_hub_url( $name, $slug = '' ) {
-	$slug = '' !== (string) $slug ? (string) $slug : sanitize_title( (string) $name );
-	$slug = preg_replace( '/-ipo$/', '', $slug ) . '-ipo';
+	static $memo = array();
+	$name = (string) $name;
+	$key  = ipob_match_key( $name ) . '|' . $slug;
+	if ( isset( $memo[ $key ] ) ) {
+		return $memo[ $key ];
+	}
 
-	if ( taxonomy_exists( 'ipob_ipo' ) ) {
-		$term = get_term_by( 'slug', $slug, 'ipob_ipo' );
-		if ( $term && ! is_wp_error( $term ) ) {
-			$link = get_term_link( $term );
-			if ( ! is_wp_error( $link ) ) {
-				return $link;
+	if ( function_exists( 'ipob_data_ensure_hub' ) ) {
+		$term_id = (int) ipob_data_ensure_hub( $name, $slug );
+		if ( $term_id > 0 ) {
+			$term = get_term( $term_id, function_exists( 'ipob_data_taxonomy' ) ? ipob_data_taxonomy() : 'ipob_ipo' );
+			if ( $term && ! is_wp_error( $term ) ) {
+				$link = get_term_link( $term );
+				if ( ! is_wp_error( $link ) ) {
+					return $memo[ $key ] = $link;
+				}
 			}
 		}
 	}
+
+	// no plugin: the hub post type, if the theme is used without it
 	if ( post_type_exists( 'ipob_hub' ) ) {
-		$page = get_page_by_path( $slug, OBJECT, 'ipob_hub' );
+		$page = get_page_by_path( preg_replace( '/-ipo$/', '', sanitize_title( $name ) ) . '-ipo', OBJECT, 'ipob_hub' );
 		if ( $page ) {
-			return get_permalink( $page->ID );
+			return $memo[ $key ] = get_permalink( $page->ID );
 		}
 	}
-	return home_url( '/open-ipos/' );
+	return $memo[ $key ] = home_url( '/open-ipos/' );
 }
 
 /**
- * The one way a company name becomes a link (N14).
+ * ONE status truth (MASTER Part 2): Upcoming, Open, Recently closed, Allotment out, Listed / Recently listed.
+ * Counters, rows, cards, menus and hubs all call this, so they cannot disagree.
+ */
+function ipob_issue_status( $row ) {
+	$today   = gmdate( 'Y-m-d' );
+	$open    = substr( (string) ( $row['open_date'] ?? '' ), 0, 10 );
+	$close   = substr( (string) ( $row['close_date'] ?? '' ), 0, 10 );
+	$allot   = substr( (string) ( $row['allotment_date'] ?? '' ), 0, 10 );
+	$listing = substr( (string) ( $row['listing_date'] ?? '' ), 0, 10 );
+	$raw     = strtolower( (string) ( $row['status'] ?? '' ) );
+
+	if ( 'listed' === $raw || ( '' !== $listing && $listing <= $today ) ) {
+		if ( '' !== $listing && strtotime( $today ) - strtotime( $listing ) <= 30 * 86400 ) {
+			return 'Recently listed';
+		}
+		return 'Listed';
+	}
+	if ( '' !== $allot && $allot <= $today ) {
+		return 'Allotment out';
+	}
+	if ( '' !== $open && '' !== $close && $open <= $today && $today <= $close ) {
+		return 'Open';
+	}
+	if ( '' !== $close && $close < $today ) {
+		return strtotime( $today ) - strtotime( $close ) <= 30 * 86400 ? 'Recently closed' : 'Closed';
+	}
+	if ( '' !== $open && $open > $today ) {
+		return 'Upcoming';
+	}
+	return 'Upcoming';
+}
+
+/** Is this issue in the "open now" bucket, by the one status function? */
+function ipob_is_open_now( $row ) {
+	return 'Open' === ipob_issue_status( $row );
+}
+
+/**
+ * The one way a company name becomes a link (N14/MASTER Part 2).
  *
- * Every list - home cards, /open-ipos/, /upcoming-ipos/, /listed-ipos/, /ipo-calendar/, /gmp-updates/ -
- * goes through here, so an IPO is never plain text and never points at a generic page.
- *
- * @param string      $name Company/issue name.
- * @param string      $slug Optional IPO Guru slug.
- * @param string|null $text Visible label, defaults to the name.
+ * Every list - home cards, /open-ipos/, /upcoming-ipos/, /recently-closed-ipos/, /listed-ipos/, /ipo-calendar/,
+ * /gmp-updates/ - goes through here, so an IPO is never plain text and never points at a generic page.
  */
 function ipob_hub_link_html( $name, $slug = '', $text = null ) {
 	$name = (string) $name;
@@ -573,23 +622,26 @@ function ipob_count( $rows ) {
 	} ) ) : 0;
 }
 
-/** Card pill: Upcoming, Open, Closed, Allotment, Listing soon or Listed. */
-function ipob_status_label( $row ) {
-	$status = strtolower( (string) ( $row['status'] ?? '' ) );
-	$today  = gmdate( 'Y-m-d' );
-	$close  = (string) ( $row['close_date'] ?? '' );
-	$lista  = (string) ( $row['listing_date'] ?? '' );
+/** Open-now rows, filtered by the one status function, so a counter can never contradict a row. */
+function ipob_filter_open( $rows ) {
+	return array_values( array_filter( (array) $rows, function ( $r ) {
+		return is_array( $r ) && function_exists( 'ipob_is_open_now' ) ? ipob_is_open_now( $r ) : false;
+	} ) );
+}
 
-	if ( in_array( $status, array( 'listed' ), true ) ) {
-		return 'Listed';
-	}
-	if ( in_array( $status, array( 'closed' ), true ) || ( '' !== $close && $close < $today ) ) {
-		return '' !== $lista && $lista >= $today ? 'Listing soon' : 'Closed';
-	}
-	if ( in_array( $status, array( 'open', 'bidding', 'live' ), true ) ) {
-		return 'Open';
-	}
-	return 'Upcoming';
+/** Card pill: thin wrapper so every template shows the same words. */
+function ipob_status_label( $row ) {
+	$status = ipob_issue_status( $row );
+	$map    = array(
+		'Open'            => 'Open',
+		'Upcoming'        => 'Upcoming',
+		'Recently closed' => 'Recently closed',
+		'Closed'          => 'Closed',
+		'Allotment out'   => 'Allotment out',
+		'Listed'          => 'Listed',
+		'Recently listed' => 'Recently listed',
+	);
+	return $map[ $status ] ?? 'Upcoming';
 }
 
 /** "12 Oct 2026" from an ISO date, or '' - never "n/a". */
@@ -600,6 +652,47 @@ function ipob_short_date( $iso ) {
 	}
 	$ts = strtotime( $iso );
 	return $ts ? wp_date( 'j M Y', $ts ) : $iso;
+}
+
+/** Format a GMP-updated ISO timestamp as "24 Oct, 10:00 AM IST". */
+function ipob_format_gmp_time( $iso ) {
+	$iso = trim( (string) $iso );
+	if ( '' === $iso ) {
+		return '';
+	}
+	$ts = strtotime( $iso );
+	if ( ! $ts ) {
+		return $iso;
+	}
+	$tz = function_exists( 'wp_timezone' ) ? wp_timezone( 'Asia/Kolkata' ) : null;
+	if ( $tz ) {
+		return wp_date( 'j M, g:i A', $ts, $tz );
+	}
+	$dt = new DateTime( $iso, new DateTimeZone( 'UTC' ) );
+	$dt->setTimezone( new DateTimeZone( 'Asia/Kolkata' ) );
+	return $dt->format( 'j M, g:i A' ) . ' IST';
+}
+
+/** Format a raw issue-size value as "₹54.82 Cr" regardless of input shape ("55cr", "550", 5482000000). */
+function ipob_format_issue_size( $raw ) {
+	$raw  = (string) $raw;
+	if ( '' === trim( $raw ) ) {
+		return '';
+	}
+	$has_cr = stripos( $raw, 'cr' ) !== false;
+	$num    = preg_replace( '/[^0-9.]/', '', $raw );
+	if ( '' === $num ) {
+		return $raw;
+	}
+	$val = (float) $num;
+	if ( $has_cr ) {
+		$cr = $val;                  // already in crores
+	} elseif ( $val > 100000 ) {
+		$cr = $val / 10000000;       // rupees → crores (1 crore = 10 000 000)
+	} else {
+		$cr = $val;                  // assume already in crores
+	}
+	return '₹' . number_format_i18n( $cr, 2 ) . ' Cr';
 }
 
 /**
@@ -1373,3 +1466,172 @@ function ipob_handle_contact_submit() {
 }
 add_action( 'admin_post_ipob_contact_submit', 'ipob_handle_contact_submit' );
 add_action( 'admin_post_nopriv_ipob_contact_submit', 'ipob_handle_contact_submit' );
+
+/**
+ * A field is "filled" only when it carries real information: "", null, 0 and "0" are not filled (MASTER Part 0b).
+ * A zero GMP with a fresh timestamp is still a real quote, which is why gmp_updated is checked separately.
+ */
+function ipob_field_filled( $value ) {
+	if ( null === $value ) {
+		return false;
+	}
+	if ( is_string( $value ) ) {
+		$value = trim( $value );
+		return '' !== $value && '0' !== $value;
+	}
+	return 0.0 !== (float) $value;
+}
+
+/**
+ * Field-level merge (MASTER Part 0b): an empty value NEVER replaces a filled one, and the caller's order is the
+ * per-field priority. Used by the snapshot, so cards, hubs, lists and emails all read the same winner.
+ */
+function ipob_merge_fields( $base, $incoming, $fields ) {
+	foreach ( $fields as $field ) {
+		$current = $base[ $field ] ?? null;
+		$next    = $incoming[ $field ] ?? null;
+		if ( 'gmp' === $field ) {
+			// GMP is the one field where 0 is information: a zero quote with a timestamp means the premium is
+			// gone, which is different from "no quote seen yet".
+			$has_quote = array_key_exists( 'gmp', $incoming ) && null !== $next && '' !== $next
+				&& ( 0.0 !== (float) $next || ! empty( $incoming['gmp_updated'] ) );
+			if ( $has_quote && ! ipob_field_filled( $current ) ) {
+				$base['gmp'] = $next;
+			}
+			continue;
+		}
+		if ( ! ipob_field_filled( $current ) && ipob_field_filled( $next ) ) {
+			$base[ $field ] = $next;
+		}
+	}
+	if ( isset( $incoming['gmp_updated'] ) && ipob_field_filled( $incoming['gmp_updated'] ) && empty( $base['gmp_updated'] ) ) {
+		$base['gmp_updated'] = $incoming['gmp_updated'];
+	}
+	return $base;
+}
+
+/** GMP history for a hub, from our own stored rows (option ipob_gmp_history). */
+function ipob_gmp_history( $slug, $limit = 30 ) {
+	$all  = (array) get_option( 'ipob_gmp_history', array() );
+	$key  = sanitize_title( preg_replace( '/-ipo$/', '', (string) $slug ) );
+	$rows = (array) ( $all[ $key ] ?? array() );
+	return array_slice( $rows, -$limit );
+}
+
+/** "What will it cost me?" - three applications from the lot size and the upper band. */
+function ipob_lot_costs( $lot, $band ) {
+	$lot = (int) $lot;
+	if ( $lot <= 0 || ! preg_match( '/(\d+(?:\.\d+)?)\s*$/', str_replace( ',', '', (string) $band ), $m ) ) {
+		return array();
+	}
+	$price = (float) $m[1];
+	$out   = array( array( 'Retail (1 lot)', 1 ) );
+	// SEBI ICDR: sNII applies above Rs 2 lakh, bNII above Rs 10 lakh - show the smallest whole number of lots
+	foreach ( array( 'S-HNI (Rs 2 lakh+)' => 200000, 'B-HNI (Rs 10 lakh+)' => 1000000 ) as $label => $floor ) {
+		$lots = (int) ceil( $floor / ( $lot * $price ) );
+		$out[] = array( $label, max( 2, $lots ) );
+	}
+	$rows = array();
+	foreach ( $out as $r ) {
+		$shares = $r[1] * $lot;
+		$rows[] = array( 'label' => $r[0], 'lots' => $r[1], 'shares' => $shares, 'amount' => $shares * $price );
+	}
+	return $rows;
+}
+
+/** Inline SVG sparkline for GMP history - no JS, no library, no third-party request. */
+function ipob_gmp_sparkline( $history, $width = 320, $height = 60 ) {
+	$values = array();
+	foreach ( $history as $row ) {
+		if ( isset( $row['gmp'] ) && '' !== (string) $row['gmp'] ) {
+			$values[] = (float) $row['gmp'];
+		}
+	}
+	if ( count( $values ) < 2 ) {
+		return '';
+	}
+	$min = min( $values );
+	$max = max( $values );
+	$span = ( $max - $min ) ?: 1;
+	$step = $width / ( count( $values ) - 1 );
+	$pts  = array();
+	foreach ( $values as $i => $v ) {
+		$pts[] = round( $i * $step, 1 ) . ',' . round( $height - ( ( $v - $min ) / $span ) * ( $height - 8 ) - 4, 1 );
+	}
+	return '<svg viewBox="0 0 ' . $width . ' ' . $height . '" width="100%" height="' . $height . '" role="img" aria-label="GMP history, ' . count( $values ) . ' days" style="max-width:100%;">'
+		. '<polyline fill="none" stroke="var(--brand-accent, #3b82f6)" stroke-width="2" points="' . esc_attr( implode( ' ', $pts ) ) . '"></polyline></svg>';
+}
+
+/**
+ * Pages the new IA needs, created once and never overwriting an existing page (Part 4).
+ */
+add_action( 'init', function () {
+	if ( get_option( 'ipob_pages_version' ) === '2026-10-24-1' ) {
+		return;
+	}
+	$pages = array(
+		'recently-closed-ipos' => array( 'Recently Closed IPOs', 'IPOs that closed in the last 30 days, with allotment and listing dates.' ),
+	);
+	foreach ( $pages as $slug => $meta ) {
+		if ( get_page_by_path( $slug ) ) {
+			continue;
+		}
+		wp_insert_post( array(
+			'post_type'   => 'page',
+			'post_status' => 'publish',
+			'post_name'   => $slug,
+			'post_title'  => $meta[0],
+			'post_excerpt'=> $meta[1],
+		) );
+	}
+	update_option( 'ipob_pages_version', '2026-10-24-1', false );
+}, 20 );
+
+/**
+ * ONE list for every issue page (Part R2 / Z1 / Z2). The merged snapshot plus the pushed bridge rows, deduped by
+ * normalised name, each carrying a hub URL and a status from the single status function. No page table may come
+ * from anywhere else, so the counter can never disagree with the rows.
+ */
+function ipob_all_issues() {
+	$rows = array();
+	if ( class_exists( 'IPOB_Data' ) && method_exists( 'IPOB_Data', 'get_merged_snapshot' ) ) {
+		$rows = (array) IPOB_Data::get_merged_snapshot();
+	}
+	// the bridge rows the snapshot did not carry (a source the snapshot can miss)
+	if ( function_exists( 'ipob_ipoguru_rows' ) ) {
+		$push = ipob_ipoguru_rows();
+		foreach ( (array) $push['rows'] as $row ) {
+			$rows[] = $row;
+		}
+	}
+	$by_key = array();
+	foreach ( $rows as $row ) {
+		if ( ! is_array( $row ) || empty( $row['name'] ) ) {
+			continue;
+		}
+		$key = function_exists( 'ipob_match_key' ) ? ipob_match_key( $row['name'] ) : strtolower( (string) $row['name'] );
+		$by_key[ $key ] = isset( $by_key[ $key ] )
+			? ipob_merge_fields( $by_key[ $key ], $row, array( 'open_date', 'close_date', 'allotment_date', 'listing_date', 'issue_size', 'price_band', 'lot_size', 'subscription', 'gmp', 'gmp_updated', 'board', 'status', 'slug' ) )
+			: $row;
+	}
+	$out = array();
+	foreach ( $by_key as $row ) {
+		$row['hub_url']      = function_exists( 'ipob_hub_url' ) ? ipob_hub_url( $row['name'] ?? '', $row['slug'] ?? '' ) : '';
+		$row['status_label'] = function_exists( 'ipob_status_label' ) ? ipob_status_label( $row ) : '';
+		$out[] = $row;
+	}
+	return $out;
+}
+
+/**
+ * The page templates must never echo a table from the editor: the live table is the source of truth. This returns
+ * the page's own words with any <table>, and any "Opening Soon"/"DRHP queue" placeholder block, removed.
+ */
+function ipob_editor_intro( $content ) {
+	$content = (string) $content;
+	$content = preg_replace( '#<table(?:\s[^>]*|)>.*?</table>#is', '', $content );
+	$content = preg_replace( '#<[^>]+>[^<]*(Opening Soon|Opening soon|DRHP queue|RHP TBA)[^<]*</[^>]+>#is', '', $content );
+	return trim( $content );
+}
+
+

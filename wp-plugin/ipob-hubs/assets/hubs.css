@@ -68,3 +68,4 @@
 .ipob-muted { opacity: .45; }
 .ipob-empty-state { opacity: .75; font-style: italic; padding: 16px 0; }
 
+.ipob-honeypot{position:absolute !important; left:-9999px !important; width:1px; height:1px; opacity:0;}

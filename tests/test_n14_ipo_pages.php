@@ -7,7 +7,8 @@
  */
 error_reporting( E_ALL );
 $GLOBALS['t'] = array( 'pass' => 0, 'fail' => 0, 'options' => array(), 'term_meta' => array(), 'post_meta' => array(),
-	'actions' => array(), 'filters' => array(), 'rules' => array(), 'flushed' => 0, 'redirect' => null );
+	'actions' => array(), 'filters' => array(), 'rules' => array(), 'flushed' => 0, 'redirect' => null,
+	'terms' => array(), 'terms_by_slug' => array(), 'updated_terms' => array(), 'headers' => array() );
 
 function check( $label, $cond, $detail = '' ) {
 	if ( $cond ) { $GLOBALS['t']['pass']++; echo "PASS $label\n"; }
@@ -17,6 +18,7 @@ function check( $label, $cond, $detail = '' ) {
 define( 'ABSPATH', __DIR__ );
 define( 'IPOB_TESTING', true );
 const IPOB_DATA_VERSION = '1.1.0';
+const IPOB_DATA_TAXONOMY = 'ipob_ipo';
 function add_action( $hook, $cb, $prio = 10, $args = 1 ) { $GLOBALS['t']['actions'][ $hook ][] = $cb; }
 function add_filter( $hook, $cb, $prio = 10, $args = 1 ) { $GLOBALS['t']['filters'][ $hook ][] = $cb; }
 function do_action( $hook ) { foreach ( ( $GLOBALS['t']['actions'][ $hook ] ?? array() ) as $cb ) { $cb(); } }
@@ -52,7 +54,22 @@ function wpautop( $s ) { return '<p>' . $s . '</p>'; }
 function get_the_terms() { return array(); }
 function get_the_ID() { return 0; }
 function __( $s ) { return $s; }
-function defined_ok() {}
+function defined_ok() {};
+
+// ------------------------------------------------------------------ Z3 mock helpers
+function taxonomy_exists( $t ) { return $t === 'ipob_ipo'; }
+function get_term_by( $field, $value, $tax ) {
+	return $field === 'slug' ? ( $GLOBALS['t']['terms_by_slug'][ $value ] ?? false ) : false;
+}
+function get_terms( $args ) {
+	$tax = is_array( $args ) ? ( $args['taxonomy'] ?? '' ) : $args;
+	return $tax === 'ipob_ipo' ? ( $GLOBALS['t']['terms'] ?? array() ) : array();
+}
+function wp_update_term( $id, $tax, $args = array() ) {
+	$GLOBALS['t']['updated_terms'][] = array( 'term_id' => $id, 'taxonomy' => $tax, 'args' => $args );
+	return array( 'term_id' => $id, 'name' => '', 'slug' => $args['slug'] ?? '', 'term_group' => '' );
+}
+function ipob_data_send_hub_header() { $GLOBALS['t']['headers'][] = 'X-IPOB-Template: hub-ipo'; }
 
 require_once __DIR__ . '/../wp-plugin/ipob-data/includes/hub-routes.php';
 
@@ -91,6 +108,55 @@ $tpl = $template = apply_filters( 'template_include', '/some/other.php' );
 check( 'a hub term renders the hub template', false !== strpos( (string) $tpl, 'taxonomy-ipob_ipo.php' ), (string) $tpl );
 $GLOBALS['t']['is_tax'] = false;
 check( 'other pages keep their template', '/some/other.php' === apply_filters( 'template_include', '/some/other.php' ) );
+
+// ------------------------------------------------------------------ A. Z3 X-IPOB-Template header
+check( 'the X-IPOB-Template header is set on hub pages', in_array( 'X-IPOB-Template: hub-ipo', $GLOBALS['t']['headers'], true ) );
+$GLOBALS['t']['headers'] = array();
+
+// ------------------------------------------------------------------ A. Z3 normalised slug lookup at 404
+// Post-migration: term at canonical, visiting legacy slug 301s to canonical
+$GLOBALS['t']['redirect'] = null;
+$GLOBALS['t']['is_404'] = true;
+$GLOBALS['t']['options']['ipob_hub_aliases'] = array();
+$GLOBALS['t']['terms_by_slug'] = array(
+	'core4-engineers-ipo' => (object) array( 'term_id' => 77, 'name' => 'Core4 Engineers', 'slug' => 'core4-engineers-ipo' ),
+);
+$_SERVER['REQUEST_URI'] = '/ipo/core4-engineers-sme-ipo/';
+foreach ( (array) ( $GLOBALS['t']['actions']['template_redirect'] ?? array() ) as $cb ) { $cb(); }
+check( 'a legacy SME slug 301s to the canonical clean slug', array( 'https://ipobulletin.com/ipo/core4-engineers-ipo/', 301 ) === $GLOBALS['t']['redirect'] );
+check( 'the alias is recorded for the legacy slug', isset( $GLOBALS['t']['options']['ipob_hub_aliases']['core4-engineers-sme-ipo'] ) );
+
+// Pre-migration: term still at legacy slug, canonical slug 404s but resolves via lookup
+$GLOBALS['t']['redirect'] = null;
+$GLOBALS['t']['options']['ipob_hub_aliases'] = array();
+$GLOBALS['t']['terms_by_slug'] = array(
+	'core4-engineers-sme-ipo' => (object) array( 'term_id' => 77, 'name' => 'Core4 Engineers', 'slug' => 'core4-engineers-sme-ipo' ),
+);
+$_SERVER['REQUEST_URI'] = '/ipo/core4-engineers-ipo/';
+foreach ( (array) ( $GLOBALS['t']['actions']['template_redirect'] ?? array() ) as $cb ) { $cb(); }
+check( 'pre-migration the clean slug resolves to the surviving legacy term', array( 'https://ipobulletin.com/ipo/core4-engineers-sme-ipo/', 301 ) === $GLOBALS['t']['redirect'] );
+check( 'the variant→canonical alias is recorded for the migration', isset( $GLOBALS['t']['options']['ipob_hub_aliases']['core4-engineers-sme-ipo'] ) );
+
+$GLOBALS['t']['is_404'] = false;
+$GLOBALS['t']['terms_by_slug'] = array();
+
+// ------------------------------------------------------------------ A. Z3 one-time migration
+// Terms with non-canonical slugs are renamed; 301 alias kept from the old slug.
+$GLOBALS['t']['terms'] = array(
+	(object) array( 'term_id' => 77, 'name' => 'Core4 Engineers', 'slug' => 'core4-engineers-sme-ipo' ),
+	(object) array( 'term_id' => 88, 'name' => 'Ravita Engineering', 'slug' => 'ravita-engg-nse-sme-ipo' ),
+);
+$GLOBALS['t']['updated_terms'] = array();
+unset( $GLOBALS['t']['options']['ipob_data_hub_slug_migration_' . IPOB_DATA_VERSION] );
+ipob_data_migrate_hub_slugs();
+$updated = $GLOBALS['t']['updated_terms'];
+check( 'the migration renames core4 to canonical slug', isset( $updated[0] ) && 'core4-engineers-ipo' === $updated[0]['args']['slug'] );
+check( 'the migration renames ravita to canonical slug', isset( $updated[1] ) && 'ravita-engg-ipo' === $updated[1]['args']['slug'] );
+check( 'the migration creates a 301 alias from core4 old slug', 'core4-engineers-ipo' === ( $GLOBALS['t']['options']['ipob_hub_aliases']['core4-engineers-sme-ipo'] ?? '' ) );
+check( 'the migration creates a 301 alias from ravita old slug', 'ravita-engg-ipo' === ( $GLOBALS['t']['options']['ipob_hub_aliases']['ravita-engg-nse-sme-ipo'] ?? '' ) );
+check( 'the migration is guarded by an option after running', 1 === ( $GLOBALS['t']['options']['ipob_data_hub_slug_migration_' . IPOB_DATA_VERSION] ?? 0 ) );
+$GLOBALS['t']['terms'] = array();
+$GLOBALS['t']['updated_terms'] = array();
 
 // ------------------------------------------------------------------ E. lastmod, noindex, title
 update_term_meta( 77, '_ipob_hub_synced_at_ts', strtotime( '2026-10-24 09:00:00' ) );
@@ -161,6 +227,48 @@ check( 'a push row with lot_size 1200 is accepted by the plugin', true === ( fun
 	}
 	return 1200 === $clean[0];
 } )() );
+
+// ------------------------------------------------------------------ G. Stage 3 – Z5, Z6, Z8, Z9
+$hub = file_get_contents( $theme . 'taxonomy-ipob_ipo.php' );
+
+// Z5 – one follow box, no duplicate "Get the briefing" button
+check( 'Z5 only one ipob_hubs_follow_block echo call', 1 === substr_count( $hub, 'echo ipob_hubs_follow_block' ) );
+check( 'Z5 the duplicate "Get the briefing" follow box is gone', false === strpos( $hub, 'Get the briefing' ) );
+check( 'Z5 no stray "CE Allotment" label', false === strpos( $hub, 'CE Allotment' ) );
+
+// Z6 – formatted values
+check( 'Z6 GMP time uses ipob_format_gmp_time', false !== strpos( $hub, 'ipob_format_gmp_time( $gmp_updated )' ) );
+check( 'Z6 issue size uses ipob_format_issue_size', false !== strpos( $hub, 'ipob_format_issue_size( $issue_size )' ) );
+check( 'Z6 subscription fallback says "Live subscription not published yet"', false !== strpos( $hub, 'Live subscription not published yet' ) );
+
+// Z6 – tab bar CSS
+$css = file_get_contents( $theme . 'style.css' );
+check( 'Z6 tab bar CSS has sticky positioning', false !== strpos( $css, '.ipob-hub-tabs' ) && false !== strpos( $css, 'position: sticky' ) );
+check( 'Z6 tab bar CSS has focus-visible', false !== strpos( $css, ':focus-visible' ) );
+check( 'Z6 tab bar CSS has horizontal scroll for mobile', false !== strpos( $css, 'overflow-x: auto' ) );
+
+// Z6 – helper functions exist
+check( 'Z6 ipob_format_gmp_time defined in functions.php', false !== strpos( $fn, 'function ipob_format_gmp_time' ) );
+check( 'Z6 ipob_format_issue_size defined in functions.php', false !== strpos( $fn, 'function ipob_format_issue_size' ) );
+
+// Z8 – listed-IPOs fallback and column
+$class = file_get_contents( $theme . 'inc/class-ipo-data.php' );
+check( 'Z8 exchange scrape feed includes listing_price field', false !== strpos( $class, "'listing_price' => isset( \$row['listingPrice']" ) );
+check( 'Z8 exchange scrape feed includes gain_pct field', false !== strpos( $class, "'gain_pct'      => isset( \$row['gainPct']" ) );
+check( 'Z8 calendar data augmentation includes listing_price', false !== strpos( $class, "'listing_price' => \$row['listing_price'] ?? null" ) );
+check( 'Z8 get_listed_ipos has exchange-feed fallback for listing_price', false !== strpos( $class, 'elseif ( ! empty( $l[\'listing_price\'] )' ) );
+check( 'Z8 listed-IPOs sorted newest-first (usort by listing_date desc)', false !== strpos( $class, 'return $db <=> $da;' ) );
+$page_listed = file_get_contents( $theme . 'page-listed-ipos.php' );
+check( 'Z8 table column header renamed to "Listing day close"', false !== strpos( $page_listed, 'Listing day close' ) );
+
+check( 'Z7 hub template has empty-facts detection', false !== strpos( $hub, '$hub_facts_empty' ) );
+check( 'Z7 empty hub shows single-line fallback message', false !== strpos( $hub, 'Dates and price band not announced yet' ) );
+check( 'Z7 empty hub sets noindex,follow via wp_head', false !== strpos( $hub, "noindex,follow" ) );
+check( 'Z7 empty hub wraps facts in if/else conditional', false !== strpos( $hub, 'else : ?>' ) );
+
+// Z9 – glossary index template wins via is_post_type_archive
+$glossary = file_get_contents( __DIR__ . '/../wp-plugin/ipob-glossary/ipob-glossary.php' );
+check( 'Z9 glossary template_include checks is_post_type_archive', false !== strpos( $glossary, 'is_post_type_archive( IPOB_GLOSSARY_CPT )' ) );
 
 echo "\n" . str_repeat( '-', 60 ) . "\n";
 echo ( $GLOBALS['t']['fail'] ? 'FAILURES: ' . $GLOBALS['t']['fail'] : 'ALL TESTS PASSED' ) . ' (' . $GLOBALS['t']['pass'] . " assertions)\n";

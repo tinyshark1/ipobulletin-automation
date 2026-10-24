@@ -28,7 +28,7 @@ $listed_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_listed_ipos( 100 ) :
 					<th>Company Name</th>
 					<th>Listing Date</th>
 					<th>Issue Price</th>
-					<th>Listing Price</th>
+					<th>Listing day close</th>
 					<th>Debut Gain %</th>
 				</tr>
 			</thead>

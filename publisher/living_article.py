@@ -359,6 +359,38 @@ def log_living_article_update(
         print(f"[LIVING-ARTICLE] Could not append to DAILY: {e}")
 
 
+_BLOCKED_LOG = ROOT / "n18" / "LIVING_BLOCKED.md"
+
+
+def _living_blocked_today(post_id: int) -> bool:
+    """True if this post was blocked by the safety guard earlier today (IST)."""
+    if not _BLOCKED_LOG.exists():
+        return False
+    today = _dt.datetime.now(IST).strftime("%Y-%m-%d")
+    try:
+        for line in _BLOCKED_LOG.read_text(encoding="utf-8").splitlines():
+            if f"post_id={post_id}" in line and f"date={today}" in line:
+                return True
+    except OSError:
+        pass
+    return False
+
+
+def _log_living_blocked(post_id: int, old_words: int, new_words: int, reason: str) -> None:
+    """Append a once-per-day safety-block entry to n18/LIVING_BLOCKED.md."""
+    try:
+        _BLOCKED_LOG.parent.mkdir(parents=True, exist_ok=True)
+        now = _dt.datetime.now(IST)
+        header = "# Living Article Safety Blocks (N18 Stage 5)\n\n"
+        mode = "a" if _BLOCKED_LOG.exists() else "w"
+        with _BLOCKED_LOG.open(mode, encoding="utf-8") as f:
+            if mode == "w":
+                f.write(header)
+            f.write(f"- date={now.strftime('%Y-%m-%d')} time={now.strftime('%H:%M')} "
+                    f"post_id={post_id} old_words={old_words} new_words={new_words} reason={reason}\n")
+    except Exception as e:
+        print(f"[LIVING-ARTICLE] Could not write LIVING_BLOCKED.md: {e}")
+
 
 def update_living_post(
     post_id: int,
@@ -384,9 +416,14 @@ def update_living_post(
         old_words = substantive_word_count(existing_content)
         new_words = substantive_word_count(updated_content)
         if old_words > 0 and new_words < old_words * 0.8:
+            # N18 Stage 5: log once per day, stop retrying until the draft changes
+            if _living_blocked_today(post_id):
+                print(f"[LIVING-ARTICLE] Post #{post_id} already blocked today ({old_words} -> {new_words} words); not retrying until draft changes.")
+                return False
             drop_pct = round((old_words - new_words) / old_words * 100, 1)
             reason = f"Safety block: text dropped {drop_pct}% (>20%) from {old_words} to {new_words} words"
             print(f"[LIVING-ARTICLE] {reason} for post #{post_id}. Skipping update.")
+            _log_living_blocked(post_id, old_words, new_words, reason)
             log_living_article_update(
                 post_id=post_id,
                 what_changed=what_changed,

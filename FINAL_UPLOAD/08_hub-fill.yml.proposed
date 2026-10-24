@@ -1,0 +1,144 @@
+# PROPOSED (Part 9.3 / N18 Stage 4 - Z7b) - daily hub content fill.
+#
+# Secrets this workflow needs (names only):
+#   GEMINI_API_KEY         – used by tools/hub_fill.py for content extraction
+#   WORDPRESS_URL          – live bridge API base URL (https://ipobulletin.com)
+#   WORDPRESS_USERNAME     – application-username for /wp-json/ipob/v1/hub-fill
+#   WORDPRESS_APP_PASSWORD – application-password for the same endpoint
+#
+# How active_ipos.json is built:
+#   1. If WORDPRESS_URL is set, GET /wp-json/ipob/v1/ipo-data (the live bridge).
+#   2. Otherwise fall back to the bot-state cache on the `bot-state` branch
+#      (tools/state/active_ipos.json in the repo).
+#
+# Batch processing: each run takes the next 10 unprocessed hubs (tracked in
+# n15/hub_fill_progress.json).  Documents are capped at 6 PDFs/day.
+name: Hub content fill
+
+on:
+  schedule:
+    - cron: "15 2 * * *"   # 07:45 IST
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Push results to WordPress (default on schedule: true)"
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: hub-fill
+  # On re-dispatch, cancel the in-progress run so we never double-apply.
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # to commit the progress file back
+  pull-requests: read
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Fetch the bot-state branch for the cache fallback.
+          fetch-depth: 0
+          ref: main
+
+      - name: Fetch bot-state branch
+        run: git fetch origin bot-state:bot-state || git fetch origin refs/heads/bot-state:bot-state || true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system + Python dependencies
+        run: |
+          sudo apt-get update
+          # poppler-utils provides pdftotext (primary PDF extractor)
+          sudo apt-get install -y poppler-utils
+          # PyMuPDF fallback (if requirements.txt exists)
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Build active_ipos.json (live bridge or bot-state cache)
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+        run: |
+          mkdir -p n15
+          if [ -n "$WORDPRESS_URL" ]; then
+            echo "[FILL] fetching active IPOs from $WORDPRESS_URL/wp-json/ipob/v1/ipo-data"
+            curl -sf "$WORDPRESS_URL/wp-json/ipob/v1/ipo-data" \
+              | jq '[.ipos[]? | {name, slug}]' > n15/active_ipos.json
+          elif git rev-parse --verify bot-state --quiet 2>/dev/null; then
+            echo "[FILL] falling back to bot-state cache"
+            git show bot-state:tools/state/active_ipos.json > n15/active_ipos.json
+          else
+            echo "[FILL] no source available; writing empty list"
+            echo '[]' > n15/active_ipos.json
+          fi
+          echo "[FILL] $(jq 'length' n15/active_ipos.json) active IPOs found"
+
+      - name: Select next batch (10 hubs, skip already-processed)
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          progress_path = pathlib.Path("n15/hub_fill_progress.json")
+          done = json.loads(progress_path.read_text(encoding="utf-8")) if progress_path.exists() else []
+          done_slugs = {str(x).lower() for x in done}
+          all_ipos = json.loads(pathlib.Path("n15/active_ipos.json").read_text(encoding="utf-8"))
+          pending = [i for i in all_ipos if str(i.get("slug", "")).lower() not in done_slugs]
+          batch = pending[:10]
+          pathlib.Path("n15/batch_ipos.json").write_text(json.dumps(batch, indent=2), encoding="utf-8")
+          skipped = len(all_ipos) - len(pending)
+          print(f"[FILL] {len(all_ipos)} total, {skipped} already-processed, {len(pending)} pending, {len(batch)} in this batch")
+          PY
+
+      - name: Find official documents (max 6 PDFs)
+        run: python tools/find_documents.py --max 6 --out n15/pdf --index n15/documents.json --download || true
+
+      - name: Extract and verify fields (gemini-3.8-flash)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          # Dry run first – always, even when apply=true; output saved as artifact.
+          python tools/hub_fill.py --pdf-dir n15/pdf --ipos n15/batch_ipos.json --dry-run --log-file n15/hub_fill_dryrun.txt
+          cat n15/hub_fill_dryrun.txt
+
+      - name: Upload dry-run output
+        uses: actions/upload-artifact@v4
+        with:
+          name: hub-fill-dryrun
+          path: n15/hub_fill_dryrun.txt
+
+      - name: Push to the site
+        if: ${{ inputs.apply }}
+        continue-on-error: true
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python tools/hub_fill.py --pdf-dir n15/pdf --ipos n15/batch_ipos.json --apply
+          echo "[FILL] push step completed"
+
+      - name: Commit progress file
+        if: always()
+        run: |
+          git config user.name "hub-fill-bot"
+          git config user.email "noreply@ipobulletin.com"
+          # Append processed slugs to the progress file.
+          python - <<'PY'
+          import json, pathlib, datetime
+          prog_path = pathlib.Path("n15/hub_fill_progress.json")
+          done = json.loads(prog_path.read_text(encoding="utf-8")) if prog_path.exists() else []
+          batch = json.loads(pathlib.Path("n15/batch_ipos.json").read_text(encoding="utf-8"))
+          for i in batch:
+              slug = str(i.get("slug", "")).lower()
+              if slug and slug not in {str(x).lower() for x in done}:
+                  done.append({"slug": i.get("slug", ""), "ts": datetime.datetime.utcnow().isoformat() + "Z"})
+          prog_path.write_text(json.dumps(done, indent=2), encoding="utf-8")
+          PY
+          git add -A n15/hub_fill_progress.json || true
+          git commit -m "hub-fill: progress checkpoint (auto)" || true
+          git push || true

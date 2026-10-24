@@ -107,6 +107,7 @@ $market = ipob_get_live_market_status();
 					<div class="nav-dropdown-menu">
 						<a href="<?php echo esc_url( home_url( '/upcoming-ipos/' ) ); ?>">Upcoming</a>
 						<a href="<?php echo esc_url( home_url( '/open-ipos/' ) ); ?>">Open now</a>
+						<a href="<?php echo esc_url( home_url( '/recently-closed-ipos/' ) ); ?>">Recently closed</a>
 						<a href="<?php echo esc_url( home_url( '/listed-ipos/' ) ); ?>">Recently listed</a>
 						<a href="<?php echo esc_url( home_url( '/ipo-calendar/' ) ); ?>">IPO calendar</a>
 					</div>
@@ -161,6 +162,7 @@ $market = ipob_get_live_market_status();
 		?>
 		<div class="sub-nav-bar">
 			<a href="<?php echo esc_url( home_url( '/upcoming-ipos/' ) ); ?>" class="sub-nav-chip<?php echo $chip_upcoming ? ' active' : ''; ?>">Upcoming</a>
+			<a href="<?php echo esc_url( home_url( '/recently-closed-ipos/' ) ); ?>" class="sub-nav-chip">Closed</a>
 			<a href="<?php echo esc_url( home_url( '/open-ipos/' ) ); ?>" class="sub-nav-chip<?php echo $chip_open ? ' active' : ''; ?>">Open</a>
 			<a href="<?php echo esc_url( home_url( '/gmp-updates/' ) ); ?>" class="sub-nav-chip<?php echo $chip_gmp ? ' active' : ''; ?>">GMP</a>
 			<a href="<?php echo esc_url( home_url( '/check-allotment/' ) ); ?>" class="sub-nav-chip<?php echo $chip_allotment ? ' active' : ''; ?>">Allotment</a>

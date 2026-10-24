@@ -8,6 +8,7 @@ Usage in PowerShell:
 """
 
 import sys
+import html
 import re
 import os
 from pathlib import Path
@@ -34,7 +35,10 @@ from content.hermes_connector import fetch_hermes_pending_directives, mark_herme
 from content.cloud_local_sync import update_handoff_state, git_commit_and_push
 
 def slugify(text: str) -> str:
-    cleaned = re.sub(r"[^\w\s-]", "", text.lower())
+    cleaned = html.unescape(text)  # decode &#8217; &#038; &#8377; etc.
+    cleaned = cleaned.replace("'", "").replace("\u2019", "").replace("\u2018", "")  # drop apostrophes
+    cleaned = cleaned.replace("&", " and ")  # turn & into and
+    cleaned = re.sub(r"[^\w\s-]", "", cleaned).lower()
     return re.sub(r"[-\s]+", "-", cleaned).strip("-")
 
 def publish_single(target_topic: str = None):

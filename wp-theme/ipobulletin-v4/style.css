@@ -4,7 +4,7 @@ Theme URI: https://ipobulletin.com/
 Author: IPO Bulletin Team
 Author URI: https://ipobulletin.com/about-us/
 Description: Modern Fintech Theme for IPO Bulletin (Theme 4.0.5: API-Only Markets Feed, Honest Attribution, Core Web Vitals)
-Version: 4.1.1
+Version: 4.1.7
 License: GNU General Public License v2 or later
 Text Domain: ipobulletin
 */
@@ -526,6 +526,49 @@ header.site-header {
 }
 .metric-box-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 2px; }
 .metric-box-val { font-size: 14px; font-weight: 700; }
+
+/* ── Hub section tab bar (sticky pill + underline) ── */
+.ipob-hub-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 4px 0 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ipob-hub-tabs a {
+  display: inline-block;
+  padding: 10px 16px;
+  margin-right: 4px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: var(--radius-full, 999px);
+  border: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+.ipob-hub-tabs a:hover {
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+.ipob-hub-tabs a:focus-visible {
+  outline: 2px solid var(--accent, #3b82f6);
+  outline-offset: 2px;
+}
+.ipob-hub-tabs a.active {
+  color: var(--accent, #3b82f6);
+  border-color: var(--accent, #3b82f6);
+  background: var(--bg-page);
+}
+@media (max-width: 768px) {
+  .ipob-hub-tabs a { padding: 8px 12px; font-size: 12px; }
+}
+/* smooth scroll for tab anchors */
+html { scroll-padding-top: 80px; }
 
 .sub-progress-wrap { margin: 12px 0 16px; }
 .sub-progress-label {
@@ -1798,8 +1841,8 @@ body.category-guides form.ipob-follow {
 .post-meta-date{font-size:12px;color:var(--text-muted);margin-left:6px}
 
 /* 4.0.9 - IPO card status pill, dates line and hub links */
-.ipob-status-pill{display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.02em; text-transform:uppercase; background:rgba(16,185,129,.12); color:#10b981; border:1px solid rgba(16,185,129,.35);}
-.ipob-status-pill[data-status="closed"],.ipob-status-pill[data-status="listed"]{background:rgba(148,163,184,.14); color:#94a3b8; border-color:rgba(148,163,184,.35);}
+.ipob-status-pill{display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.02em; text-transform:uppercase; background:rgba(16,185,129,.12); color:#047857; border:1px solid rgba(16,185,129,.35);}
+.ipob-status-pill[data-status="closed"],.ipob-status-pill[data-status="listed"]{background:rgba(148,163,184,.14); color:#475569; border-color:rgba(148,163,184,.35);}
 .ipob-status-pill[data-status="allotment"]{background:rgba(59,130,246,.12); color:#3b82f6;}
 .ipob-status-pill[data-status="upcoming"]{background:rgba(59,130,246,.12); color:#3b82f6; border-color:rgba(59,130,246,.35);}
 .ipo-card-dates{font-size:12px; color:var(--text-muted); margin:2px 0 6px;}
@@ -1812,3 +1855,16 @@ body.category-guides form.ipob-follow {
 .ipob-tl-list li{padding:8px 0; border-bottom:1px solid var(--border-light);}
 .ipob-tl-jump a{color:var(--brand-accent); text-decoration:none;}
 details.ipob-tl-day summary{cursor:pointer; color:var(--text-muted);}
+
+/* Part 5: readable tables and a clean card grid (AA contrast by computed values, tested) */
+.ipo-table thead th{position:sticky; top:0; z-index:2; background:var(--card, #fff); box-shadow:0 1px 0 var(--border, rgba(0,0,0,.12));}
+.ipo-table tbody tr:nth-child(even){background:rgba(148,163,184,.06);}
+.ipo-table-scroll{position:relative; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin;}
+.ipo-table-scroll::after{content:""; position:sticky; right:0; display:block; width:24px; height:100%; background:linear-gradient(90deg, transparent, rgba(0,0,0,.06)); pointer-events:none;}
+.ipo-card-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px;}
+.ipo-card{border:1px solid var(--border, rgba(0,0,0,.12)); border-radius:12px; overflow:hidden;}
+.ipo-hub-link, .ipo-card-link, .ipo-hub-chip{text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px; text-decoration-color:rgba(59,130,246,.55);}
+.ipo-hub-link:focus-visible, .ipo-card-link:focus-visible{outline:2px solid #3b82f6; outline-offset:2px; border-radius:3px;}
+.badge-board.sme{background:rgba(245,158,11,.14); color:#b45309;}
+.ipob-status-pill[data-status="recently closed"],.ipob-status-pill[data-status="closed"]{background:rgba(245,158,11,.14); color:#b45309; border-color:rgba(245,158,11,.35);}
+.ipob-status-pill[data-status="allotment out"]{background:rgba(139,92,246,.14); color:#7c3aed; border-color:rgba(139,92,246,.35);}

@@ -3,6 +3,7 @@
 import sys
 import os
 import re
+import html
 import time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -48,7 +49,10 @@ def slugify(text: str) -> str:
         from quality.seo_element_gate import build_clean_slug
         return build_clean_slug(text)
     except Exception:
-        cleaned = re.sub(r"[^\w\s-]", "", text.lower())
+        cleaned = html.unescape(text)
+        cleaned = cleaned.replace("'", "").replace("\u2019", "").replace("\u2018", "")
+        cleaned = cleaned.replace("&", " and ")
+        cleaned = re.sub(r"[^\w\s-]", "", cleaned).lower()
         return re.sub(r"[-\s]+", "-", cleaned).strip("-")
 
 def stale_reason(item) -> str:
@@ -456,13 +460,25 @@ def _run():
                     newly_published.append({"id": wp_id, "title": f"[LIVING UPDATE] {title}", "link": updated_info.get("url", "")})
                     published_count += 1
                     print(f"[OK] Completed living update for post #{wp_id} ('{title}')")
+                    break
                 else:
-                    print("[PACE] No active IPO update due this hour. Skipping publication.")
-                    run_outcome.note("pace", "no update due")
+                    # N18 Stage 5: no update due -> fall back to a NEW-article slot if under caps
+                    print("[PACE] No active IPO update due this hour. Falling back to new-article slot (N18 Stage 5).")
+                    run_outcome.note("pace", "no update due; falling back to new-article slot")
+                    fallback_mode, fallback_why = pace.slot(current_batch_count=published_count, update_due=False)
+                    if fallback_mode:
+                        pace_mode = fallback_mode
+                        pace_why = fallback_why
+                        print(f"[PACE] Fallback mode: {pace_mode} ({pace_why})")
+                        # Continue to the regular article path below (no break)
+                    else:
+                        print(f"[PACE] {fallback_why}. Stopping.")
+                        run_outcome.note("pace", fallback_why)
+                        break
             except Exception as e_up:
                 print(f"[WARN] Error executing update slot: {e_up}")
                 run_outcome.note("pace", f"update slot error: {e_up}")
-            break
+                break
 
         if not candidate_queue:
             shortfall = MAX_POSTS_PER_RUN - published_count

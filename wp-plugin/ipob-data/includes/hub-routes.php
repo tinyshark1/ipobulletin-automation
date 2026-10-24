@@ -35,7 +35,13 @@ add_action( 'init', function () {
  * Old or wrong slugs 301 to the surviving hub.
  *
  * Aliases live in the option `ipob_hub_aliases` as [ old-slug => canonical-slug ]. They are written by
- * tools/hub_cleanup.py --apply, and this resolver makes every one of them permanent.
+ * tools/hub_cleanup.py --apply, by ipob_data_ensure_hub(), and now also on the fly by the
+ * normalised-name lookup below when a clean slug has no term yet.
+ *
+ * Normalised-name lookup (Z3): when the requested slug is neither a real term nor an
+ * existing alias, we try the canonical form produced by ipob_data_normalise_ipo_slug()
+ * and its legacy variants (-sme-ipo, -mainboard-ipo).  This resolves the clean slug
+ * even before the one-time migration has renamed the term.
  */
 add_action( 'template_redirect', function () {
 	if ( ! is_404() ) {
@@ -47,13 +53,71 @@ add_action( 'template_redirect', function () {
 	}
 	$aliases = get_option( 'ipob_hub_aliases', array() );
 	$old     = sanitize_title( $m[1] );
+	// 1. Explicit alias map: legacy slug -> canonical slug.
 	if ( is_array( $aliases ) && isset( $aliases[ $old ] ) ) {
 		wp_safe_redirect( home_url( '/ipo/' . sanitize_title( $aliases[ $old ] ) . '/' ), 301 );
 		if ( ! defined( 'IPOB_TESTING' ) ) {
-			exit;                                   // the test harness asserts the redirect without dying
+			exit;                              // the test harness asserts the redirect without dying
+		}
+		return;                                // alias matched — done
+	}
+	// 2. Normalised-name lookup: find the term by canonical slug or legacy variants.
+	if ( taxonomy_exists( IPOB_DATA_TAXONOMY ) ) {
+		$canonical   = ipob_data_normalise_ipo_slug( $old, '' );
+		$base        = preg_replace( '/-ipo$/', '', $canonical );
+		$candidates  = array( $canonical );
+		if ( $canonical !== $old ) {
+			$candidates[] = $old;
+		}
+		$candidates[] = $base . '-sme-ipo';
+		$candidates[] = $base . '-mainboard-ipo';
+		foreach ( $candidates as $candidate ) {
+			if ( $candidate === $old ) {
+				continue;  // never redirect to the slug that was requested
+			}
+			$term = get_term_by( 'slug', $candidate, IPOB_DATA_TAXONOMY );
+			if ( $term && ! is_wp_error( $term ) ) {
+				// Found the term — record aliases so future requests skip the lookup,
+				// then 301 to the canonical slug (which the migration will have renamed
+				// the term to, or which resolves directly if it already exists).
+				$aliases = (array) get_option( 'ipob_hub_aliases', array() );
+				$changed = false;
+				if ( $old !== $canonical && ! isset( $aliases[ $old ] ) ) {
+					$aliases[ $old ] = $canonical;
+					$changed = true;
+				}
+				if ( $candidate !== $canonical && ! isset( $aliases[ $candidate ] ) ) {
+					$aliases[ $candidate ] = $canonical;
+					$changed = true;
+				}
+				if ( $changed ) {
+					update_option( 'ipob_hub_aliases', $aliases, false );
+				}
+				// If the canonical slug IS the requested slug (pre-migration), redirect to
+				// the variant where the term actually lives; otherwise redirect to canonical.
+				$target = ( $canonical !== $old ) ? $canonical : $candidate;
+				wp_safe_redirect( home_url( '/ipo/' . sanitize_title( $target ) . '/' ), 301 );
+				if ( ! defined( 'IPOB_TESTING' ) ) {
+					exit;
+				}
+				break;
+			}
 		}
 	}
 }, 1 );
+
+/**
+ * Z3: emits the X-IPOB-Template response header on hub pages so monitoring
+ * can tell which template rendered a /ipo/ response. Wrapped in function_exists
+ * so tests can stub it without overriding the built-in header().
+ */
+if ( ! function_exists( 'ipob_data_send_hub_header' ) ) {
+	function ipob_data_send_hub_header() {
+		if ( ! headers_sent() ) {
+			header( 'X-IPOB-Template: hub-ipo' );
+		}
+	}
+}
 
 /**
  * The template: a term of ipob_ipo renders the hub even when another plugin owns the taxonomy and its
@@ -65,10 +129,12 @@ add_filter( 'template_include', function ( $template ) {
 		return $template;
 	}
 	if ( is_tax( 'ipob_ipo' ) || is_singular( 'ipob_hub' ) ) {
+		// Z3: response header so the live response identifies which template rendered a hub
+		ipob_data_send_hub_header();
 		return $hub;
 	}
 	return $template;
-}, 99 );
+}, PHP_INT_MAX );   // above ipob-hubs (99) and anything else that grabs the hub
 
 // ------------------------------------------------------------------ Part A: hub content comes in here (verified)
 add_action( 'rest_api_init', function () {
@@ -266,3 +332,97 @@ add_action( 'ipob_data_hubs_synced', function ( $map ) {
 		update_option( 'ipob_data_hubs_synced_at_by_term', $map, false );
 	}
 }, 10, 1 );
+
+/**
+ * The one slug rule (MASTER Part 1): `<company>-ipo`, never `-sme`, `-mainboard`, `-nse`, `-bse`, `-ltd`,
+ * `-limited` or a trailing id. Behavioural suffixes are not part of a company's identity, and two hubs for the
+ * same company are the duplicate problem this order calls out.
+ */
+function ipob_data_normalise_ipo_slug( $slug, $name = '' ) {
+	$s = sanitize_title( (string) $slug );
+	if ( '' === $s && '' !== (string) $name ) {
+		$s = sanitize_title( (string) $name );
+	}
+	$s = preg_replace( '/-ipo$/', '', $s );                  // the suffix is added back once, at the end
+	$s = preg_replace( '/-\d{3,}$/', '', $s );              // a trailing exchange id
+	// strip behavioural suffixes in any order, then re-add exactly one -ipo
+	do {
+		$before = $s;
+		$s = preg_replace( '/-(sme|mainboard|nse|bse|ltd|limited|pvt|private|ipo)$/', '', $s );
+	} while ( $s !== $before );
+	return $s . '-ipo';
+}
+
+
+/**
+ * Resolve a hub for an issue, creating it when it does not exist (MASTER Part 0.2). Returns the term id, or 0
+ * when terms are not available at all. Never returns a list page.
+ */
+function ipob_data_ensure_hub( $name, $slug = '' ) {
+	$slug = ipob_data_normalise_ipo_slug( $slug, $name );
+	if ( taxonomy_exists( IPOB_DATA_TAXONOMY ) ) {
+		$base = preg_replace( '/-ipo$/', '', $slug );
+		foreach ( array( $slug, $base . '-sme-ipo', $base . '-mainboard-ipo', sanitize_title( (string) $name ) . '-ipo' ) as $candidate ) {
+			$term = get_term_by( 'slug', $candidate, IPOB_DATA_TAXONOMY );
+			if ( $term && ! is_wp_error( $term ) ) {
+				if ( $candidate !== $slug ) {
+					// the term was found under a legacy slug: keep it working with a 301 and move the canonical slug
+					$aliases = (array) get_option( 'ipob_hub_aliases', array() );
+					if ( ! isset( $aliases[ $candidate ] ) ) {
+						$aliases[ $candidate ] = $slug;
+						update_option( 'ipob_hub_aliases', $aliases, false );
+					}
+				}
+				return (int) $term->term_id;
+			}
+		}
+		$created = wp_insert_term( $name, IPOB_DATA_TAXONOMY, array( 'slug' => $slug ) );
+		return is_wp_error( $created ) ? 0 : (int) $created['term_id'];
+	}
+	$hub = ipob_data_find_or_create_hub( $name, $slug );
+	return $hub ? (int) $hub['id'] : 0;
+}
+
+/**
+ * Z3 one-time migration: rename any ipob_ipo term whose slug is not canonical
+ * (e.g. core4-engineers-sme-ipo -> core4-engineers-ipo) and keep a 301 alias
+ * from the old slug so legacy URLs keep working. Guarded by an option so it
+ * runs at most once per plugin version. The 404-time normalised lookup above
+ * makes the clean slug resolve even before this migration runs on the live site.
+ */
+function ipob_data_migrate_hub_slugs() {
+	$option = 'ipob_data_hub_slug_migration_' . IPOB_DATA_VERSION;
+	if ( get_option( $option ) ) {
+		return;
+	}
+	if ( ! taxonomy_exists( IPOB_DATA_TAXONOMY ) ) {
+		return;
+	}
+	$terms = get_terms( array( 'taxonomy' => IPOB_DATA_TAXONOMY, 'hide_empty' => false, 'number' => 0 ) );
+	if ( is_wp_error( $terms ) || ! $terms ) {
+		return;
+	}
+	$aliases = (array) get_option( 'ipob_hub_aliases', array() );
+	foreach ( $terms as $term ) {
+		$canonical = ipob_data_normalise_ipo_slug( $term->slug, $term->name );
+		if ( $canonical === $term->slug ) {
+			continue;
+		}
+		// If another term already owns the canonical slug, just alias this one forward.
+		$existing = get_term_by( 'slug', $canonical, IPOB_DATA_TAXONOMY );
+		if ( $existing && ! is_wp_error( $existing ) && (int) $existing->term_id !== (int) $term->term_id ) {
+			if ( ! isset( $aliases[ $term->slug ] ) ) {
+				$aliases[ $term->slug ] = $existing->slug;
+			}
+			continue;
+		}
+		// Rename the term to its canonical slug and alias the old one.
+		wp_update_term( $term->term_id, IPOB_DATA_TAXONOMY, array( 'slug' => $canonical ) );
+		if ( ! isset( $aliases[ $term->slug ] ) ) {
+			$aliases[ $term->slug ] = $canonical;
+		}
+	}
+	update_option( 'ipob_hub_aliases', $aliases, false );
+	update_option( $option, 1, false );
+}
+add_action( 'init', 'ipob_data_migrate_hub_slugs', 5 );

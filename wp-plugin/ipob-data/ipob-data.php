@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IPO Bulletin Data Bridge
  * Description: Receives the pipeline's IPO data (cache over REST), stores it in one non-autoloaded option, exposes a public read-only feed, and keeps one hub page per IPO up to date. No HTML is ever stored.
- * Version: 1.1.0
+ * Version: 1.1.3
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/includes/hub-routes.php';
 
 const IPOB_DATA_OPTION      = 'ipob_ipo_data';          // { updated_at, gmp: [...], ipos: [...], subscriptions: {...} }
-const IPOB_DATA_VERSION     = '1.1.0';
+const IPOB_DATA_VERSION     = '1.1.3';
 const IPOB_DATA_MAX_BYTES   = 524288;                    // 512 KB is far above a full day of IPO Guru rows
 const IPOB_DATA_HUB_CPT     = 'ipob_hub';                // only used when the ipob_ipo taxonomy is absent
 const IPOB_DATA_TAXONOMY    = 'ipob_ipo';
@@ -148,7 +148,8 @@ add_action( 'rest_api_init', function () {
 				}
 				$clean['updated_at'] = gmdate( 'c' );
 				update_option( IPOB_DATA_OPTION, $clean, false );   // non-autoloaded
-				ipob_data_sync_hubs( $clean );                       // hubs refresh with the data
+				ipob_data_append_gmp_history( $clean );                // day-wise GMP history for the hub charts
+			ipob_data_sync_hubs( $clean );                       // hubs refresh with the data
 				return new WP_REST_Response( array(
 					'ok'     => true,
 					'gmp'    => count( $clean['gmp'] ),
@@ -159,6 +160,31 @@ add_action( 'rest_api_init', function () {
 		),
 	) );
 } );
+
+
+/**
+ * Part 3: keep a day-wise GMP history per hub, from our own rows only, capped at 120 days.
+ * One entry per calendar day per company; a later push on the same day replaces that day's value.
+ */
+function ipob_data_append_gmp_history( $data ) {
+	$history = (array) get_option( 'ipob_gmp_history', array() );
+	$today   = gmdate( 'Y-m-d' );
+	foreach ( (array) ( $data['gmp'] ?? array() ) as $row ) {
+		if ( ! is_array( $row ) || empty( $row['name'] ) ) {
+			continue;
+		}
+		if ( ! isset( $row['gmp'] ) || null === $row['gmp'] || '' === $row['gmp'] ) {
+			continue;                                  // no quote seen: nothing to record
+		}
+		$key = sanitize_title( preg_replace( '/-ipo$/', '', (string) ( $row['slug'] ?? $row['name'] ) ) );
+		$history[ $key ] = array_values( array_filter( (array) ( $history[ $key ] ?? array() ), function ( $e ) use ( $today ) {
+			return ( $e['date'] ?? '' ) !== $today;
+		} ) );
+		$history[ $key ][] = array( 'date' => $today, 'gmp' => (string) $row['gmp'] );
+		$history[ $key ]   = array_slice( $history[ $key ], -120 );
+	}
+	update_option( 'ipob_gmp_history', $history, false );
+}
 
 // --------------------------------------------------------------------------------- hubs
 /** Match key shared with the pipeline: case, punctuation, Limited/Ltd/IPO/SME removed. */
