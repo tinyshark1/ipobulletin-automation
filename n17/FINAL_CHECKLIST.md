@@ -8,8 +8,8 @@ Part P (permalinks + slugs)
 - [x] P3 migration test (10 assertions: old forms 301 once, no loop, unknown /news/ logged, attachment->parent)
 
 Z3-Z9
-- [ ] Z3 clean slug /ipo/core4-engineers-ipo 404
-- [ ] Z4 H1 "IPO IPO"
+|- [x] Z3 clean slug /ipo/core4-engineers-ipo 404
+|- [x] Z4 H1 "IPO IPO"
 - [x] Z5 duplicate follow boxes + "CE Allotment" artefact
 - [x] Z6 raw ISO time / "55cr" / unstyled tab bar
 - [x] Z7 hub-fill workflow rewrite + empty hubs

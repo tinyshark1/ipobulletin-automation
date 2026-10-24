@@ -204,8 +204,14 @@ def catchup_enabled() -> bool:
     return os.getenv("CATCHUP_POSTS", "off").lower() in ("1", "on", "true", "yes")
 
 
-def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_batch_count: int = 0) -> tuple:
-    """(mode, explanation): mode is "regular", "update", "cap-exempt" (breaking news only) or "" (nothing this run)."""
+def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_batch_count: int = 0, update_due: bool = True) -> tuple:
+    """(mode, explanation): mode is "regular", "update", "cap-exempt" (breaking news only) or "" (nothing this run).
+
+    update_due=False makes an "update" slot fall back to a NEW-article slot: when no
+    living-article update is actually due, the slot behaves like a "new" slot and
+    honours the MAX_NEW_POSTS / DAILY_POST_CAP / MIN_GAP ceiling instead of forcing
+    a no-op update.
+    """
     now_ist = (now or _dt.datetime.now(IST)).astimezone(IST)
     db = db or DB
     log = log or PUBLISH_LOG
@@ -230,7 +236,13 @@ def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_ba
     counts = count_logged_today(now_ist, log)
     db_done = posts_today(now_ist, db)
     if db_done < 0 and counts["total"] == 0:
-        return ("update" if slot_type == "update" else "regular"), f"IST {now_ist:%H:%M}: post count unavailable -> 1"
+        # When the post count is unknown but the slot is "update" and no update is
+        # actually due, fall back to a new article instead of forcing an update.
+        if slot_type == "update" and not update_due:
+            mode = "regular"
+        else:
+            mode = "update" if slot_type == "update" else "regular"
+        return mode, f"IST {now_ist:%H:%M}: post count unavailable -> 1"
 
     total_today = max(counts["total"], db_done) if db_done >= 0 else counts["total"]
     exempt = counts["cap-exempt"] if counts["total"] > 0 else exempt_today(now_ist, log)
@@ -249,9 +261,11 @@ def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_ba
             if total_today >= max_allowed_by_hour:
                 return "", f"IST {now_ist:%H:%M}: on pace for hour {now_ist.hour:02d} ({total_today}/{max_allowed_by_hour} allowed by this hour)"
 
-        # Slot type: "update" slot -> living article update only
-        if slot_type == "update":
+        # Slot type: "update" slot -> living article update only (when one is due)
+        if slot_type == "update" and update_due:
             return "update", f"IST {now_ist:%H:%M}: update slot ({slot_desc}) -> 1"
+        # When update_due=False the update slot falls through to the NEW-article
+        # cap checks below: fall back to a new article if under MAX_NEW_POSTS.
 
         # Slot type: "new" slot -> allowed only if under max_new_posts cap (default 8)
         new_cap = max_new_posts()
@@ -271,10 +285,13 @@ def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_ba
 
 
 
-def posts_for_run(now: _dt.datetime = None, db: Path = None, log: Path = None) -> tuple:
-    """(posts allowed this run: 0, 1, or 2, explanation)."""
+def posts_for_run(now: _dt.datetime = None, db: Path = None, log: Path = None, update_due: bool = True) -> tuple:
+    """(posts allowed this run: 0, 1, or 2, explanation).
+
+    update_due=False makes update slots fall back to new-article mode (see slot()).
+    """
     now_ist = (now or _dt.datetime.now(IST)).astimezone(IST)
-    mode, why = slot(now_ist, db, log)
+    mode, why = slot(now_ist, db, log, update_due=update_due)
     if not mode:
         return 0, why + (f" [{mode}]" if mode else "")
     if mode == "update":
