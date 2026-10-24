@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-06T09:51:28",
-   "slug": "srit-india-debuts-strong-at-14-premium-hits-upper-circuit",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3131231919999949",
-   "story": "listing_day",
-   "sector": null,
-   "scene_id": "product:data_centre",
-   "setting": "in Pune",
-   "shot": "medium shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "server racks humming in a data center, glowing lights on network equipment",
-   "hint_source": "llm",
-   "hint_sector": "data_centre",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-06T11:49:57",
    "slug": "gift-nifty-positive-cues-signal-strong-start-for-indian-markets",
    "model": "gemini-3.1-flash-image",
@@ -2811,24 +2793,43 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 IPO SUBSCRIPTION"
+  },
+  {
+   "date": "2026-10-24T12:59:47",
+   "slug": "antala-industries-ipo-issue-size",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "60169d1165654dc9",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:packaging",
+   "setting": "in Kolkata",
+   "shot": "over-the-shoulder shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "factory workers operating heavy industrial packaging machinery and sealing corrugated cardboard boxes",
+   "hint_source": "profile",
+   "hint_sector": "packaging",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ANTALA INDUSTRIES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 13.042
+  "2026-10": 13.109
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 226
+  "2026-10": 227
  },
- "provider_seq": 230,
+ "provider_seq": 231,
  "spend": {
-  "2026-10": 0.0768
+  "2026-10": 0.0778
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 96,
-   "profile": 64
+   "vision": 97,
+   "profile": 65
   }
  }
 }
