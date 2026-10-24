@@ -41,6 +41,12 @@
   "updated": "2026-10-11",
   "what_it_does": "engineers assembling gear motors, gearboxes, and industrial drive systems on a factory floor"
  },
+ "bse 500 market sell off 13 equities": {
+  "confidence": "medium",
+  "sector": "financial_services",
+  "updated": "2026-10-24",
+  "what_it_does": "stockbrokers and traders analyzing red charts on multi screen desktop terminals"
+ },
  "carver roboweld": {
   "confidence": "high",
   "sector": "industrial_automation",

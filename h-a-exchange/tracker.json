@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6363,
+      "title": "BSE 500 Market Sell-Off: 13 Equities Slump 15% to 25% Over 5 Sessions",
+      "link": "https://ipobulletin.com/2026/10/bse-market-sell-off-equities-slump.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-24 06:58:45 AM IST"
+    },
+    {
       "id": 6129,
       "title": "[LIVING UPDATE] Meta Platforms Q3 Results: AI Spending, Muse Adoption & Revenue Growth Focus",
       "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/metas-ai-spending-muse-assistant-adoption-in-focus-for-quarterly-results/articleshow/135068976.cms",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/aye-finance-q2-profit-soared.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-21 12:58:37 PM IST"
-    },
-    {
-      "id": 6210,
-      "title": "EAAA India Alternatives IPO: Price Band ₹1,585–₹1,665, Dates, GMP",
-      "link": "https://ipobulletin.com/2026/10/eaaa-india-alternatives-ipo-price.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-21 11:58:26 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-24 04:59:20 AM IST",
+  "last_updated_at": "2026-10-24 06:58:45 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-24 04:59:20 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-24 06:58:45 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-24T12:28:45+05:30",
+      "outcome": "published",
+      "reason": "#6363",
+      "run_id": "40072189946",
+      "run_number": "1613",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 174,
+        "posts": [
+          6363
+        ]
+      }
+    },
     {
       "at": "2026-10-24T11:55:24+05:30",
       "outcome": "not_due",
@@ -985,22 +1004,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 173
-      }
-    },
-    {
-      "at": "2026-10-20T15:29:42+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "39404588599",
-      "run_number": "1538",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 171
       }
     }
   ]
