@@ -67,7 +67,7 @@ $fmt         = function ( $iso, $fallback = 'To be announced' ) {
 };
 $subscription_text = ( null !== $subscription && '' !== $subscription ) ? ipob_format_subscription( $subscription ) : 'To be announced';
 $gmp_text          = ( null !== $gmp && '' !== $gmp ) ? '₹' . $gmp : 'To be announced';
-$h1 = $term_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
+$h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 ?>
 <main class="container" style="padding-top:24px; padding-bottom:24px;">
 	<div style="padding-bottom:16px;">
