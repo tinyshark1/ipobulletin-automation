@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6402,
+      "title": "IPO Subscription Reading: How QIB, NII & Retail Demand Works",
+      "link": "https://ipobulletin.com/2026/10/ipo-subscription-reading-qib-nii.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-24 12:02:50 PM IST"
+    },
+    {
       "id": 6376,
       "title": "NSE Network Security Review: Brokers Urged to Form AI Threat Task Force",
       "link": "https://ipobulletin.com/2026/10/nse-network-security-review-brokers.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/market-mechanism-special-pre-open-session.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-22 02:02:29 AM IST"
-    },
-    {
-      "id": 6223,
-      "title": "IGI Q2 Results: PAT Jumps 43% to ₹185 Cr, Revenue Up 31%",
-      "link": "https://ipobulletin.com/2026/10/igi-q2-results-pat-jumps.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-21 01:59:03 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-24 07:58:49 AM IST",
+  "last_updated_at": "2026-10-24 12:02:50 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-24 07:58:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-24 12:02:50 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-24T17:32:50+05:30",
+      "outcome": "published",
+      "reason": "#6402",
+      "run_id": "40091893593",
+      "run_number": "1619",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 172,
+        "posts": [
+          6402
+        ]
+      }
+    },
     {
       "at": "2026-10-24T17:03:38+05:30",
       "outcome": "no_candidate",
@@ -979,22 +998,6 @@
         "posts": [
           6156
         ]
-      }
-    },
-    {
-      "at": "2026-10-20T20:28:04+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "39443878436",
-      "run_number": "1545",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175
       }
     }
   ]

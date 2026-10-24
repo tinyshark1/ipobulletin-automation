@@ -160,15 +160,6 @@
   "name": "Credent Connect N Care Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CREDENT&series=SME&type=Past"
  },
- "cubehighwaystrust": {
-  "dates": [
-   "2026-07-22",
-   "2026-07-24",
-   "2026-07-31"
-  ],
-  "name": "Cube Highways Trust",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CUBEINVIT&series=IV&type=Past"
- },
  "deepajewellers": {
   "dates": [
    "2026-09-01",
@@ -472,6 +463,14 @@
   ],
   "name": "Milky Mist Dairy Food Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MILKYMIST&series=EQ&type=Past"
+ },
+ "mksonsfinejewels": {
+  "dates": [
+   "2026-10-28",
+   "2026-10-30"
+  ],
+  "name": "M. K. Sons Fine Jewels Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MKSONS&series=EQ&type=Upcoming"
  },
  "molbiodiagnostics": {
   "dates": [
