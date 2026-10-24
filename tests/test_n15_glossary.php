@@ -16,6 +16,8 @@ function check( $label, $cond, $detail = '' ) {
 define( 'ABSPATH', __DIR__ );
 define( 'IPOB_GLOSSARY_MAXLINKS', 20 );
 function add_action() {} function add_filter() {} function add_rewrite_rule() {}
+function register_activation_hook() {}
+function register_deactivation_hook() {}
 function register_post_type() {} function register_rest_route() {} function wp_register_style() {}
 function wp_register_script() {} function wp_enqueue_style() {} function wp_enqueue_script() {}
 function is_admin() { return false; } function is_feed() { return false; } function is_singular() { return false; }

@@ -101,6 +101,9 @@ function ipob_match_key( $n ) {
 function ipob_short_date( $iso ) { $ts = strtotime( (string) $iso ); return $ts ? date( 'j M Y', $ts ) : ''; }
 function ipob_status_label( $row ) { return in_array( strtolower( (string) ( $row['status'] ?? '' ) ), array( 'open', 'bidding', 'live' ), true ) ? 'Open' : 'Upcoming'; }
 function ipob_lot_text( $lot ) { return (int) $lot > 0 ? number_format( (int) $lot ) . ' Shares' : 'To be announced'; }
+function ipob_format_issue_size( $s ) { return (string) $s; }
+function ipob_format_gmp_time( $s ) { return (string) $s; }
+function ipob_hub_link_html( $name, $slug = '' ) { return '<a href="https://ipobulletin.com/ipo/' . $slug . '/">' . htmlspecialchars($name, ENT_QUOTES) . '</a>'; }
 
 // ---- render, with no content
 ob_start();

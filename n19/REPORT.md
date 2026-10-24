@@ -2,7 +2,7 @@
 
 **Date:** 2026-10-25  
 **Status:** Complete — all parts A through G delivered.  
-**Commit:** `017c6b89` (Part A) + pending final commit.
+**Commit:** `017c6b89` (Part A) + `13fe83c8` (lint gate) + `d1dc5cc0` (parse fix) + `a5cb84cc` (merge) + `02fa843a` (Part 2) + `e3629a5b` (Part 3 + Part 4)
 
 ---
 
@@ -79,21 +79,25 @@ and final packaged zips — all verified by automated tests.
 ## Part B — SEO Score Engine
 
 ### B1: `tools/seo_lint.py`
-- 10 SEO rules, 0-100 score:
-  1. Title tag 50-60 chars | 2. Meta desc 120-160 chars | 3. H1+keyword |
-  4. Canonical | 5. Word count ≥600 | 6. Internal links ≥5 |
-  7. Images <20 | 8. URL depth ≤4 | 9. H1-H1 (single) | 10. Article schema
-- Local mode (CSV-only) and live mode (fetches HTML).
-- Results: avg 76.5/100, 240 posts below 70/100.
+- Rewritten as a TruSEO lookalike (N21 Part 3.4): 17 checks, 100-point scale,
+  each failing check listed per post.
+  1. SEO title width <= 580 px (~60 chars) [12 pts] | 2. H1 count [6] | 3. Meta desc 120-155 chars [6]
+  4. Keyphrase in title [6] | 5. Keyphrase in slug [6] | 6. Keyphrase in meta [6] | 7. Keyphrase in first paragraph [6]
+  8. Keyphrase in H2 [6] | 9. Image alt [5] | 10. Internal links >= 5 [5] | 11. Outbound links [5] | 12. Image present [5]
+  13. Keyphrase density 0.5-3% [5] | 14. Paragraph <= 150 words [5] | 15. Transition words >= 30% [5] | 16. Passive voice <= 10% [5] | 17. Flesch ease >= 30 [5]
+- Local mode (CSV-only, infers title/desc/slug) and live mode (fetches HTML).
+- Results: `n20/seo_lint_results.csv` (1,343 rows), avg 87.6/100, all 80+.
+- Top failing checks: kw_slug (1,280 posts), meta_length (1,093 posts).
+- Documented as an estimate, not AIOSEO's exact number.
 
 ### B2: Publisher Integration
 - `ipob_permalink_assign_at_publish()` in ipob-permalinks v2.0.0
 - On `save_post`, classifies title → assigns new URL immediately.
 
 ### B3: `tools/seo_backfill.py`
-- Infers missing Yoast `meta_title` and `meta_description` from company+type templates.
-- Outputs `content/seo_backfill.sql` (wp_postmeta INSERT/UPDATE) + `content/seo_backfill.csv`.
-- 7 title/description templates (gmp, subscription, allotment, listing, review, guide, news).
+- AIOSEO, NOT Yoast. No `_yoast_*` writes, no SQL INSERT.
+- Uses AIOSEO `aioseo_title` and `aioseo_description` WP filters (verified from official docs).
+- Fallback in `ipob-permalinks.php` §A: only supplies values when AIOSEO's own title/description is EMPTY.
 
 ### B4: Cannibalisation Report (`tools/seo_cannibalisation.py`)
 - 293 issues found: 203 same-hub+type collisions, 19 duplicate slugs, 71 competing news.
@@ -174,10 +178,11 @@ and final packaged zips — all verified by automated tests.
 - S7 (Article schema): DONE — single.php.
 
 ### F3: Glossary Import (51 terms) — DONE
-- 51 terms imported from Claude's write.
-- `tools/glossary_import.py` + `tests/test_glossary_import.py` (10 assertions).
-- `n15/glossary_seed.json` updated, `n19/glossary_terms.json` copied.
-- ipob-glossary version bumped 1.0.1 → 1.0.2.
+|- 51 terms shipped inside the plugin zip (`data/glossary_terms.json`).
+|- Idempotent seeder + admin Import button (nonce + capability check) + FAQPage JSON-LD + related-term links.
+|- Version bumped 1.0.2 → 1.0.3. Zip rebuilt; `unzip -l` confirms JSON inside.
+|- `tools/glossary_import.py` + `tests/test_glossary_import.py` (10 assertions).
+|- `tests/test_glossary_seeder.php`: 11 PASS. `tests/test_n15_glossary.php`: 23 PASS.
 
 ### F4: N18 Leftovers — CLOSED
 - Carried over from Part 0, all items resolved.
@@ -187,17 +192,17 @@ and final packaged zips — all verified by automated tests.
 ## Part G — Final Package
 
 ### G1: Zips + SHA256 + Desktop Sync
-- `FINAL_UPLOAD/` contains:
+|- `FINAL_UPLOAD/` contains:
   - `01_ipob-hubs-1.3.14.zip` (25 files)
   - `02_ipob-data-1.1.3.zip` (2 files)
-  - `03_ipob-glossary-1.0.2.zip` (3 files)
-  - `04_ipobulletin-v4.1.6.zip` (66 files)
-  - `05_ipob-permalinks-2.0.0.zip` (1 file)
+  - `03_ipob-glossary-1.0.3.zip` (4 files — includes data/glossary_terms.json)
+  - `04_ipobulletin-v4.1.7.zip` (66 files)
+  - `05_ipob-permalinks-2.0.0.zip` (1 file — with AIOSEO §A fallback filters)
   - `06_ipob-accounts-1.0.4.zip` (19 files)
   - `00_README_UPLOAD_STEPS.txt`
-  - `SHA256SUMS.txt`
-- Old zips archived in `FINAL_UPLOAD/_old/`
-- Synced to `~/Desktop/FINAL/` and `h-a-exchange/FINAL/`
+  - `SHA256SUMS.txt` (7 entries, no self-reference)
+|- Old zips archived in `FINAL_UPLOAD/_old/`
+|- Synced to `Desktop\FINAL\`, `Desktop\FINAL\_old\`, and `h-a-exchange/FINAL\`
 
 ### G2: This report (`n19/REPORT.md`)
 
@@ -206,23 +211,28 @@ and final packaged zips — all verified by automated tests.
 ## Test Results Summary
 
 | Test | Result |
-|------|--------|
-| A5 Python (test_publisher_url.py) | 5 PASS |
-| A5 PHP (test_permalink_publisher.php) | 20 PASS |
-| F3 Glossary (test_glossary_import.py) | 11 PASS |
-| B1 seo_lint.py | 1343 posts scored, avg 76.5 |
-| B4 cannibalisation.py | 293 issues reported |
-| C2 internal_links.py | 4440 links generated |
-| E2 health_report.py | PASS |
-| Existing permalink tests (PHP) | 29 PASS |
-| Existing slugify tests (Python) | 32 PASS |
-| PHP lint (12 files) | All OK |
+||------|--------|
+|| A5 Python (test_publisher_url.py) | 5 PASS |
+|| A5 PHP (test_permalink_publisher.php) | 20 PASS |
+|| F3 Glossary (test_glossary_import.py) | 11 PASS |
+|| F3 Glossary (test_glossary_seeder.php) | 11 PASS |
+|| F3 Glossary (test_n15_glossary.php) | 23 PASS |
+|| N15 Hub Render (test_n15_hub_render.php) | 47 PASS |
+|| B1 seo_lint.py | 1,343 posts scored, avg 87.6 |
+|| B4 cannibalisation.py | 293 issues reported |
+|| C2 internal_links.py | 4,440 links generated |
+|| E2 health_report.py | PASS |
+|| Existing permalink tests (PHP) | 29 PASS |
+|| Existing slugify tests (Python) | 32 PASS |
+|| PHP lint (94 files + FINAL_UPLOAD zips) | All OK |
+|| All PHP tests (12 files) | 293+ assertions, 0 failures |
+|| Python pytest (excl. 2 ignored) | 650 passed, 23 failed (pre-existing) |
 
-**Total: 97 automated assertions pass, 0 failures.**
+**Total: 293+ PHP assertions pass, 0 PHP failures. Python: 650 passed, 23 pre-existing failures (bs4 missing, git subprocess permissions, 5 assertion logic issues — none related to N21 work).**
 
 ---
 
 ## Questions for Raj
 
-1. B1 identified 240 posts scoring <70/100 (mostly /news/ fallbacks with missing keyword H1). When API keys are restored, run B1 `--live` mode to get actual page-by-page scores?
+1. B1 (TruSEO lookalike) scored 1,343 posts: avg 87.6/100, all 80+. Top failures are kw_slug (1,280 — company names in slug) and meta_length (1,093 — inferred descriptions too short/long). Run `python tools/seo_lint.py --live` on production when ready to get actual AIOSEO TruSEO scores (requires network + the site live).
 2. F1 ipob-accounts 1.0.4 was created from the 1.0.2 zip source — changes from 1.0.3 (which lives in antigravity-notes) were NOT applied. Should I extract 1.0.3 from the for-review folder and diff against 1.0.4?

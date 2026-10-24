@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 const IPOB_GLOSSARY_CPT      = 'ipob_term';
-const IPOB_GLOSSARY_MAXLINKS = 20;
+defined( 'IPOB_GLOSSARY_MAXLINKS' ) || define( 'IPOB_GLOSSARY_MAXLINKS', 20 );
 const IPOB_GLOSSARY_DATA     = __DIR__ . '/data/glossary_terms.json';
 const IPOB_GLOSSARY_MIN_WORDS = 150;  // threshold: update existing if definition < this many words
 
