@@ -93,7 +93,7 @@ $h1 = $term_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 	</nav>
 
 	<!-- KEY FACTS -->
-	<div class="hero-card" style="margin-bottom:24px;">
+	<div class="hero-card" id="facts" style="margin-bottom:24px;">
 		<h2 style="font-size:16px; font-weight:700; margin:0 0 12px;">Key facts</h2>
 		<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:16px;">
 			<div><div class="metric-box-label">Board</div><div class="metric-box-val"><?php echo ( 'sme' === strtolower( $hub_board ) ) ? 'NSE Emerge / BSE SME' : 'NSE / BSE Mainboard'; ?></div></div>
@@ -120,6 +120,29 @@ $h1 = $term_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		<p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">One email when a new dated update is published for this issue. No account needed.</p>
 		<p><a class="btn-signup" href="<?php echo esc_url( home_url( '/#brief' ) ); ?>" style="display:inline-block; text-decoration:none;">Get the briefing</a></p>
 	</div>
+
+	<?php
+	// ---------------------------------------------------------------- brief, financials, objects, documents, milestones
+	// Each block reads term/post meta written by the pipeline; a missing block is not rendered at all.
+	$get = function ( $key ) use ( $meta ) {
+		$v = $meta( $key, '' );
+		if ( '' === $v ) {
+			return null;
+		}
+		$decoded = json_decode( (string) $v, true );
+		return ( JSON_ERROR_NONE === json_last_error() ) ? $decoded : $v;
+	};
+	$brief      = $get( 'brief' );
+	$brief_date = (string) $meta( 'brief_updated', '' );
+	$financials = $get( 'financials' );
+	$objects    = $get( 'objects' );
+	$reservation= $get( 'reservation' );
+	$documents  = $get( 'documents' );
+	$milestones = $get( 'milestones' );
+	$logo_url   = (string) $meta( 'logo_url', '' );
+	$logo_source= (string) $meta( 'logo_source', '' );
+	$initials   = strtoupper( mb_substr( preg_replace( '/[^A-Za-z ]/', '', $term_name ), 0, 1 ) . mb_substr( strrchr( trim( $term_name ), ' ' ) ?: '', 1, 1 ) );
+	?>
 
 	<?php
 	// ------------------------------------------------------------ timeline
@@ -211,28 +234,6 @@ $h1 = $term_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		<?php endif; ?>
 	<?php endif; wp_reset_postdata(); ?>
 
-	<?php
-	// ---------------------------------------------------------------- brief, financials, objects, documents, milestones
-	// Each block reads term/post meta written by the pipeline; a missing block is not rendered at all.
-	$get = function ( $key ) use ( $meta ) {
-		$v = $meta( $key, '' );
-		if ( '' === $v ) {
-			return null;
-		}
-		$decoded = json_decode( (string) $v, true );
-		return ( JSON_ERROR_NONE === json_last_error() ) ? $decoded : $v;
-	};
-	$brief      = $get( 'brief' );
-	$brief_date = (string) $meta( 'brief_updated', '' );
-	$financials = $get( 'financials' );
-	$objects    = $get( 'objects' );
-	$reservation= $get( 'reservation' );
-	$documents  = $get( 'documents' );
-	$milestones = $get( 'milestones' );
-	$logo_url   = (string) $meta( 'logo_url', '' );
-	$logo_source= (string) $meta( 'logo_source', '' );
-	$initials   = strtoupper( mb_substr( preg_replace( '/[^A-Za-z ]/', '', $term_name ), 0, 1 ) . mb_substr( strrchr( trim( $term_name ), ' ' ) ?: '', 1, 1 ) );
-	?>
 
 	<?php if ( $logo_url || $initials ) : ?>
 		<div class="ipob-hub-logo" style="display:flex; align-items:center; gap:10px; margin:0 0 14px;">
