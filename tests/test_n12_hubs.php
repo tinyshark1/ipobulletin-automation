@@ -73,6 +73,22 @@ function esc_html( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES ); }
 function esc_attr( $s ) { return esc_html( $s ); }
 function esc_url( $s ) { return $s; }
 
+// N14 moved the routes into a separate file; give it the few WP functions it touches.
+define( 'IPOB_TESTING', true );
+if ( ! function_exists( 'add_rewrite_rule' ) ) { function add_rewrite_rule() {} }
+if ( ! function_exists( 'flush_rewrite_rules' ) ) { function flush_rewrite_rules() {} }
+if ( ! function_exists( 'is_tax' ) ) { function is_tax() { return false; } }
+if ( ! function_exists( 'is_404' ) ) { function is_404() { return false; } }
+if ( ! function_exists( 'is_singular' ) ) { function is_singular() { return false; } }
+if ( ! function_exists( 'locate_template' ) ) { function locate_template() { return ''; } }
+if ( ! function_exists( 'wp_safe_redirect' ) ) { function wp_safe_redirect() {} }
+if ( ! function_exists( 'do_action' ) ) { function do_action() {} }
+if ( ! function_exists( 'get_queried_object' ) ) { function get_queried_object() { return null; } }
+if ( ! function_exists( 'get_term' ) ) { function get_term() { return null; } }
+if ( ! function_exists( 'get_the_terms' ) ) { function get_the_terms() { return array(); } }
+if ( ! function_exists( 'wp_date' ) ) { function wp_date( $f, $t = null ) { return date( $f, $t ?? time() ); } }
+if ( ! function_exists( 'number_format_i18n' ) ) { function number_format_i18n( $n ) { return number_format( (float) $n ); } }
+
 require_once __DIR__ . '/../wp-plugin/ipob-data/ipob-data.php';
 // theme helpers only: functions.php needs the whole theme, so pull ipob_* helpers by running it with stubs
 $theme_helpers = array( 'ipob_match_key', 'ipob_status_label', 'ipob_short_date', 'ipob_lot_text' );

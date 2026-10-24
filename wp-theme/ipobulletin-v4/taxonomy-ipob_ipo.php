@@ -80,6 +80,18 @@ $h1 = $term_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		<?php if ( $term_desc ) : ?><p class="hero-sub"><?php echo esc_html( $term_desc ); ?></p><?php endif; ?>
 	</div>
 
+	<!-- SECTION NAV (N14): plain anchors, so it works with JS off and a no-JS sticky bar -->
+	<nav class="ipob-hub-tabs" aria-label="Sections of this IPO page">
+		<a href="#facts">Details</a>
+		<a href="#timeline">Timeline</a>
+		<a href="#gmp">GMP</a>
+		<a href="#subscription">Subscription</a>
+		<a href="#documents">Documents</a>
+		<a href="#allotment">Allotment</a>
+		<a href="#news">News</a>
+		<a href="#calculator">Calculator</a>
+	</nav>
+
 	<!-- KEY FACTS -->
 	<div class="hero-card" style="margin-bottom:24px;">
 		<h2 style="font-size:16px; font-weight:700; margin:0 0 12px;">Key facts</h2>
@@ -91,8 +103,8 @@ $h1 = $term_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 			<div><div class="metric-box-label">Opens</div><div class="metric-box-val tnum"><?php echo esc_html( $fmt( $open_date ) ); ?></div></div>
 			<div><div class="metric-box-label">Closes</div><div class="metric-box-val tnum"><?php echo esc_html( $fmt( $close_date ) ); ?></div></div>
 			<div><div class="metric-box-label">Listing</div><div class="metric-box-val tnum"><?php echo esc_html( $fmt( $listing_date ) ); ?></div></div>
-			<div><div class="metric-box-label">Subscription</div><div class="metric-box-val tnum"><?php echo esc_html( $is_listed && '' === (string) $subscription ? 'Closed' : $subscription_text ); ?></div></div>
-			<div><div class="metric-box-label">Unofficial GMP</div><div class="metric-box-val tnum"><?php echo esc_html( $gmp_text ); ?></div>
+			<div id="subscription"><div class="metric-box-label">Subscription</div><div class="metric-box-val tnum"><?php echo esc_html( $is_listed && '' === (string) $subscription ? 'Closed' : $subscription_text ); ?></div></div>
+			<div id="gmp"><div class="metric-box-label">Unofficial GMP</div><div class="metric-box-val tnum"><?php echo esc_html( $gmp_text ); ?></div>
 				<?php if ( $gmp_updated ) : ?><div class="gmp-updated">Updated <?php echo esc_html( $gmp_updated ); ?></div><?php endif; ?></div>
 			<?php if ( $is_listed ) : ?>
 				<div><div class="metric-box-label">Issue price</div><div class="metric-box-val tnum"><?php echo '' !== $issue_price ? '₹' . esc_html( $issue_price ) : 'To be announced'; ?></div></div>
@@ -130,6 +142,8 @@ $h1 = $term_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 	$q     = new WP_Query( $args );
 	$total = (int) $q->found_posts;
 	?>
+	<div id="timeline"></div>
+	<div id="news"></div>
 	<div class="section-title-row"><h2 class="section-title">Latest updates</h2><span class="post-meta-date"><?php echo (int) $total; ?> update<?php echo 1 === $total ? '' : 's'; ?></span></div>
 
 	<?php if ( ! $q->have_posts() ) : ?>
@@ -168,6 +182,24 @@ $h1 = $term_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 			$n++;
 		}
 		?>
+		<?php if ( is_array( $milestones ) && $milestones ) : ?>
+			<section class="ipob-tl-milestones" id="timeline-milestones" style="margin:0 0 16px;">
+				<h3 class="ipob-tl-date">Milestones</h3>
+				<ul style="list-style:none; padding:0; margin:0; font-size:14px;">
+					<?php foreach ( $milestones as $ms ) :
+						$d = is_array( $ms ) ? ( $ms['date'] ?? '' ) : '';
+						$l = is_array( $ms ) ? ( $ms['label'] ?? '' ) : '';
+						$u = is_array( $ms ) ? ( $ms['url'] ?? '' ) : '';
+						if ( '' === $l ) { continue; } ?>
+						<li style="padding:6px 0; border-bottom:1px solid var(--border-light);">
+							<time class="post-meta-date" datetime="<?php echo esc_attr( $d ); ?>"><?php echo esc_html( ipob_short_date( $d ) ); ?></time> &middot;
+							<?php if ( $u ) : ?><a href="<?php echo esc_url( $u ); ?>"><?php echo esc_html( $l ); ?></a><?php else : ?><strong><?php echo esc_html( $l ); ?></strong><?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</section>
+		<?php endif; ?>
+
 		<nav class="ipob-tl-jump" aria-label="Jump to a date" style="margin-bottom:14px;">
 			<strong style="font-size:13px;">Jump to date:</strong>
 			<ul style="display:flex; flex-wrap:wrap; gap:10px; list-style:none; margin:6px 0 0; padding:0; font-size:13px;"><?php echo wp_kses_post( $jump ); ?></ul>
@@ -178,6 +210,101 @@ $h1 = $term_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 			<nav class="pagination-wrapper" style="margin-top:18px;"><?php echo wp_kses_post( paginate_links( array( 'total' => (int) ceil( $total / $per_page ), 'current' => $paged, 'prev_text' => '← Older', 'next_text' => 'Newer →' ) ) ); ?></nav>
 		<?php endif; ?>
 	<?php endif; wp_reset_postdata(); ?>
+
+	<?php
+	// ---------------------------------------------------------------- brief, financials, objects, documents, milestones
+	// Each block reads term/post meta written by the pipeline; a missing block is not rendered at all.
+	$get = function ( $key ) use ( $meta ) {
+		$v = $meta( $key, '' );
+		if ( '' === $v ) {
+			return null;
+		}
+		$decoded = json_decode( (string) $v, true );
+		return ( JSON_ERROR_NONE === json_last_error() ) ? $decoded : $v;
+	};
+	$brief      = $get( 'brief' );
+	$brief_date = (string) $meta( 'brief_updated', '' );
+	$financials = $get( 'financials' );
+	$objects    = $get( 'objects' );
+	$reservation= $get( 'reservation' );
+	$documents  = $get( 'documents' );
+	$milestones = $get( 'milestones' );
+	$logo_url   = (string) $meta( 'logo_url', '' );
+	$logo_source= (string) $meta( 'logo_source', '' );
+	$initials   = strtoupper( mb_substr( preg_replace( '/[^A-Za-z ]/', '', $term_name ), 0, 1 ) . mb_substr( strrchr( trim( $term_name ), ' ' ) ?: '', 1, 1 ) );
+	?>
+
+	<?php if ( $logo_url || $initials ) : ?>
+		<div class="ipob-hub-logo" style="display:flex; align-items:center; gap:10px; margin:0 0 14px;">
+			<?php if ( $logo_url ) : ?>
+				<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( $term_name . ' logo' ); ?>" width="48" height="48" loading="lazy" style="border-radius:8px; object-fit:contain; background:#fff;">
+			<?php else : ?>
+				<span class="ipob-initials" aria-hidden="true" style="width:48px; height:48px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; background:rgba(59,130,246,.15); color:#3b82f6;"><?php echo esc_html( $initials ); ?></span>
+			<?php endif; ?>
+			<?php if ( $logo_source ) : ?><span class="post-meta-date">Logo: company source</span><?php endif; ?>
+		</div>
+	<?php endif; ?>
+
+	<?php if ( is_string( $brief ) && '' !== $brief ) : ?>
+		<section class="hero-card" id="brief" style="margin-bottom:24px;">
+			<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">About <?php echo esc_html( $term_name ); ?></h2>
+			<div style="font-size:15px; line-height:1.65;"><?php echo wp_kses_post( wpautop( $brief ) ); ?></div>
+			<?php if ( $brief_date ) : ?><p class="post-meta-date" style="margin:8px 0 0;">Updated on <?php echo esc_html( ipob_short_date( $brief_date ) ); ?></p><?php endif; ?>
+		</section>
+	<?php endif; ?>
+
+	<?php if ( is_array( $financials ) && ! empty( $financials['rows'] ) ) : ?>
+		<section class="hero-card" id="financials" style="margin-bottom:24px; overflow-x:auto;">
+			<h2 style="font-size:16px; font-weight:700; margin:0 0 10px;">Financials (restated)</h2>
+			<table class="ipo-table" style="width:100%; border-collapse:collapse; font-size:14px;">
+				<thead><tr><?php foreach ( (array) $financials['columns'] as $c ) : ?><th style="text-align:left; padding:6px 8px; border-bottom:1px solid var(--border-light);"><?php echo esc_html( $c ); ?></th><?php endforeach; ?></tr></thead>
+				<tbody>
+				<?php foreach ( (array) $financials['rows'] as $row ) : ?>
+					<tr><?php foreach ( (array) $row as $i => $cell ) : ?><td style="padding:6px 8px; border-bottom:1px solid var(--border-light);" class="<?php echo 0 === $i ? '' : 'tnum'; ?>"><?php echo esc_html( $cell ); ?></td><?php endforeach; ?></tr>
+				<?php endforeach; ?>
+				</tbody>
+			</table>
+			<p class="post-meta-date" style="margin:8px 0 0;">Source: RHP.</p>
+		</section>
+	<?php endif; ?>
+
+	<?php if ( is_array( $objects ) && $objects ) : ?>
+		<section class="hero-card" id="objects" style="margin-bottom:24px;">
+			<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">Objects of the issue</h2>
+			<ul style="margin:0; padding-left:20px; font-size:15px; line-height:1.6;"><?php foreach ( (array) $objects as $o ) : ?><li><?php echo esc_html( is_array( $o ) ? ( $o['text'] ?? '' ) : $o ); ?></li><?php endforeach; ?></ul>
+			<?php if ( is_array( $reservation ) && $reservation ) : ?>
+				<h3 style="font-size:14px; font-weight:700; margin:14px 0 6px;">Reservation</h3>
+				<ul style="margin:0; padding-left:20px; font-size:14px;"><?php foreach ( $reservation as $k => $v ) : ?><li><?php echo esc_html( $k . ': ' . $v ); ?></li><?php endforeach; ?></ul>
+			<?php endif; ?>
+		</section>
+	<?php endif; ?>
+
+	<?php if ( is_array( $documents ) && $documents ) : ?>
+		<section class="hero-card" id="documents" style="margin-bottom:24px;">
+			<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">Documents</h2>
+			<ul style="margin:0; padding-left:20px; font-size:14px; line-height:1.8;">
+				<?php foreach ( $documents as $label => $url ) : ?>
+					<?php if ( ! is_string( $url ) || ! preg_match( '#^https?://#i', $url ) ) { continue; } ?>
+					<li><a href="<?php echo esc_url( $url ); ?>" rel="nofollow noopener" target="_blank"><?php echo esc_html( is_string( $label ) ? $label : 'Official document' ); ?></a> <span class="post-meta-date">(official source)</span></li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="post-meta-date" style="margin:8px 0 0;">Official documents are linked at their source, never copied.</p>
+		</section>
+	<?php endif; ?>
+
+	<section class="hero-card" id="allotment" style="margin-bottom:24px;">
+		<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">Allotment</h2>
+		<p style="font-size:14px;">Allotment basis is announced by the registrar after bidding closes<?php echo $close_date ? ' (' . esc_html( ipob_short_date( $close_date ) ) . ')' : ''; ?>. Check your status on the <a href="<?php echo esc_url( home_url( '/check-allotment/' ) ); ?>">allotment page</a>.</p>
+	</section>
+	<section class="hero-card" id="calculator" style="margin-bottom:24px;">
+		<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">Lot calculator</h2>
+		<?php $upper = 0; if ( preg_match( '/(\d+(?:\.\d+)?)\s*$/', str_replace( ',', '', $price_band ), $m ) ) { $upper = (float) $m[1]; } ?>
+		<?php if ( $lot_size > 0 && $upper > 0 ) : ?>
+			<p style="font-size:14px;">One lot = <strong><?php echo esc_html( number_format_i18n( $lot_size ) ); ?> shares</strong> × ₹<?php echo esc_html( $upper ); ?> = <strong>₹<?php echo esc_html( number_format_i18n( $lot_size * $upper ) ); ?></strong> at the upper band.</p>
+		<?php else : ?>
+			<p style="font-size:14px;">The lot calculator appears once the lot size and price band are published.</p>
+		<?php endif; ?>
+	</section>
 
 	<!-- FAQ -->
 	<div class="hero-card" style="margin:24px 0;">

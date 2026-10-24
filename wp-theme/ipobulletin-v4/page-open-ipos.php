@@ -13,6 +13,7 @@ $open_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_open_ipos() : array();
 	<header style="margin-bottom:24px;">
 		<span class="badge-teal" style="margin-bottom:8px;">Live Bidding Tracker</span>
 		<h1 class="hero-title">Open IPOs Today: Live Bidding &amp; Subscription</h1>
+		<p class="post-meta-date"><?php echo (int) ipob_count( $open_ipos ); ?> issue<?php echo 1 === ipob_count( $open_ipos ) ? '' : 's'; ?> open for bidding today.</p>
 		<p class="hero-sub">Track active bidding status across retail, NII, and QIB categories for all open issues.</p>
 	</header>
 
@@ -42,7 +43,7 @@ $open_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_open_ipos() : array();
 						$gmp_text = ( ! empty( $ipo['gmp'] ) && '—' !== $ipo['gmp'] ) ? $ipo['gmp'] : '—';
 						?>
 						<tr>
-							<td><strong><?php echo esc_html( $ipo['name'] ?? 'Public Issue' ); ?></strong></td>
+							<td><strong><?php echo ipob_hub_link_html( $ipo['name'] ?? '', $ipo['slug'] ?? '' ); ?></strong></td>
 							<td><span class="badge-board"><?php echo esc_html( $ipo['board'] ?? 'Mainboard' ); ?></span></td>
 							<td class="tnum"><?php echo esc_html( $ipo['price_band'] ?? 'TBA' ); ?></td>
 							<td class="tnum"><?php echo esc_html( $ipo['lot_size'] ?? '—' ); ?></td>

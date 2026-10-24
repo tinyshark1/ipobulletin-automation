@@ -526,6 +526,53 @@ function ipob_hub_url( $name, $slug = '' ) {
 	return home_url( '/open-ipos/' );
 }
 
+/**
+ * The one way a company name becomes a link (N14).
+ *
+ * Every list - home cards, /open-ipos/, /upcoming-ipos/, /listed-ipos/, /ipo-calendar/, /gmp-updates/ -
+ * goes through here, so an IPO is never plain text and never points at a generic page.
+ *
+ * @param string      $name Company/issue name.
+ * @param string      $slug Optional IPO Guru slug.
+ * @param string|null $text Visible label, defaults to the name.
+ */
+function ipob_hub_link_html( $name, $slug = '', $text = null ) {
+	$name = (string) $name;
+	if ( '' === trim( $name ) ) {
+		return '';
+	}
+	$url  = ipob_hub_url( $name, $slug );
+	$text = null === $text ? $name : (string) $text;
+	return '<a class="ipo-hub-link" href="' . esc_url( $url ) . '">' . esc_html( $text ) . '</a>';
+}
+
+/** "Part of: <Company> IPO" chip for a single post, when the post is attached to an IPO. */
+function ipob_hub_chip_html( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+	$name    = (string) get_post_meta( $post_id, '_ipob_ipo_name', true );
+	$slug    = (string) get_post_meta( $post_id, '_ipob_ipo_slug', true );
+	if ( '' === $name && '' === $slug ) {
+		$terms = get_the_terms( $post_id, 'ipob_ipo' );
+		if ( $terms && ! is_wp_error( $terms ) ) {
+			$name = $terms[0]->name;
+			$slug = $terms[0]->slug;
+		}
+	}
+	if ( '' === $name && '' === $slug ) {
+		return '';
+	}
+	$label = $name ? $name . ' IPO' : 'this IPO';
+	return '<p class="ipo-hub-chip-wrap"><span class="badge-teal">Part of:</span> '
+		. '<a class="ipo-hub-chip" href="' . esc_url( ipob_hub_url( $name, $slug ) ) . '">' . esc_html( $label ) . '</a></p>';
+}
+
+/** One source of truth for counts: the list that is printed is the list that is counted. */
+function ipob_count( $rows ) {
+	return is_array( $rows ) ? count( array_filter( $rows, function ( $r ) {
+		return is_array( $r ) && ! empty( $r['name'] );
+	} ) ) : 0;
+}
+
 /** Card pill: Upcoming, Open, Closed, Allotment, Listing soon or Listed. */
 function ipob_status_label( $row ) {
 	$status = strtolower( (string) ( $row['status'] ?? '' ) );

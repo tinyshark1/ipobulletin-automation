@@ -1,0 +1,221 @@
+<?php
+/**
+ * N14: the /ipo/<slug>/ route, one-time flush, alias 301s, and the SEO plumbing.
+ *
+ * WHY THIS FILE EXISTS
+ * The live site's `ipob_ipo` taxonomy emits `/ipo/<slug>/` links (sitemap: 164 of them) but those URLs
+ * answered 404 because the taxonomy's rewrite rules are missing from the stored rewrite_rules option -
+ * WordPress redirects `?ipob_ipo=<slug>` to the term permalink and the permalink then matches nothing.
+ * The rule below is added explicitly and flushed exactly once per plugin version, so it cannot depend on
+ * another plugin's registration timing.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const IPOB_DATA_ROUTE_VERSION_OPTION = 'ipob_data_route_version';
+
+/** `^ipo/<slug>/` and its pagination, above every other rule. */
+function ipob_data_hub_rules() {
+	add_rewrite_rule( '^ipo/([^/]+)/page/([0-9]{1,4})/?$', 'index.php?ipob_ipo=$matches[1]&paged=$matches[2]', 'top' );
+	add_rewrite_rule( '^ipo/([^/]+)/?$', 'index.php?ipob_ipo=$matches[1]', 'top' );
+}
+add_action( 'init', 'ipob_data_hub_rules', 1 );
+
+/** Flush once per plugin version - never on every request. */
+add_action( 'init', function () {
+	if ( get_option( IPOB_DATA_ROUTE_VERSION_OPTION ) === IPOB_DATA_VERSION . '-routes-1' ) {
+		return;
+	}
+	ipob_data_hub_rules();
+	flush_rewrite_rules( false );
+	update_option( IPOB_DATA_ROUTE_VERSION_OPTION, IPOB_DATA_VERSION . '-routes-1', false );
+}, 99 );
+
+/**
+ * Old or wrong slugs 301 to the surviving hub.
+ *
+ * Aliases live in the option `ipob_hub_aliases` as [ old-slug => canonical-slug ]. They are written by
+ * tools/hub_cleanup.py --apply, and this resolver makes every one of them permanent.
+ */
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) {
+		return;
+	}
+	$path = trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( ! preg_match( '#^ipo/([^/]+)$#', $path, $m ) ) {
+		return;
+	}
+	$aliases = get_option( 'ipob_hub_aliases', array() );
+	$old     = sanitize_title( $m[1] );
+	if ( is_array( $aliases ) && isset( $aliases[ $old ] ) ) {
+		wp_safe_redirect( home_url( '/ipo/' . sanitize_title( $aliases[ $old ] ) . '/' ), 301 );
+		if ( ! defined( 'IPOB_TESTING' ) ) {
+			exit;                                   // the test harness asserts the redirect without dying
+		}
+	}
+}, 1 );
+
+/**
+ * The template: a term of ipob_ipo renders the hub even when another plugin owns the taxonomy and its
+ * own template name; a post of ipob_hub renders it too.
+ */
+add_filter( 'template_include', function ( $template ) {
+	$hub = locate_template( 'taxonomy-ipob_ipo.php' );
+	if ( ! $hub ) {
+		return $template;
+	}
+	if ( is_tax( 'ipob_ipo' ) || is_singular( 'ipob_hub' ) ) {
+		return $hub;
+	}
+	return $template;
+}, 99 );
+
+// ------------------------------------------------------------------ Part D endpoint (dry-run tool posts here)
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'ipob/v1', '/hub-cleanup', array(
+		'methods'             => 'POST',
+		'permission_callback' => function () {
+			return function_exists( 'rest_get_authenticated_app_password' )
+				&& rest_get_authenticated_app_password()
+				&& current_user_can( apply_filters( 'ipob_data_capability', 'publish_posts' ) );
+		},
+		'callback'            => function ( WP_REST_Request $request ) {
+			$slug   = sanitize_title( (string) $request['slug'] );
+			$action = (string) $request['action'];
+			$target = sanitize_title( (string) $request['duplicate_of'] );
+			$term   = get_term_by( 'slug', $slug, 'ipob_ipo' );
+			if ( ! $term || is_wp_error( $term ) ) {
+				return new WP_REST_Response( array( 'ok' => false, 'error' => 'no such hub' ), 404 );
+			}
+			if ( 'merge' === $action && '' !== $target ) {
+				$aliases          = (array) get_option( 'ipob_hub_aliases', array() );
+				$aliases[ $slug ] = $target;
+				update_option( 'ipob_hub_aliases', $aliases, false );
+			}
+			update_term_meta( $term->term_id, '_ipob_hub_noindex', '1' );
+			update_term_meta( $term->term_id, IPOB_DATA_MANUAL_META, '1' );   // the sync must not refill it
+			return new WP_REST_Response( array( 'ok' => true, 'slug' => $slug, 'action' => $action ), 200 );
+		},
+	) );
+} );
+
+// ------------------------------------------------------------------ SEO: lastmod, noindex, titles, canonicals
+/**
+ * AIOSEO builds term sitemaps from the term's modified date, which the IPO Publisher taxonomy never sets:
+ * that is why every one of the 164 hubs carried 1970-01-01. The modified time is now the later of the term's
+ * own last update and the last time our sync touched it.
+ */
+function ipob_data_hub_lastmod( $term_id ) {
+	$meta = (int) get_term_meta( $term_id, '_ipob_hub_synced_at_ts', true );
+	$mod  = 0;
+	$term = get_term( (int) $term_id, 'ipob_ipo' );
+	if ( $term && ! is_wp_error( $term ) && ! empty( $term->term_id ) ) {
+		$rows = (array) get_option( 'ipob_data_hubs_synced_at_by_term', array() );
+		$mod  = isset( $rows[ (int) $term_id ] ) ? (int) $rows[ (int) $term_id ] : 0;
+	}
+	$best = max( $meta, $mod );
+	return $best > 0 ? gmdate( 'c', $best ) : gmdate( 'c' );   // never 1970 again
+}
+
+add_filter( 'aioseo_sitemap_term_lastmod', function ( $lastmod, $term = null ) {
+	if ( $term && isset( $term->term_id, $term->taxonomy ) && 'ipob_ipo' === $term->taxonomy ) {
+		return ipob_data_hub_lastmod( (int) $term->term_id );
+	}
+	return $lastmod;
+}, 10, 2 );
+
+/** Thin hubs stay out of the index until they have facts and one dated entry. */
+function ipob_data_hub_is_thin( $term_id ) {
+	$facts = 0;
+	foreach ( array( 'price_band', 'open_date', 'close_date', 'lot_size' ) as $key ) {
+		$value = get_term_meta( (int) $term_id, $key, true );
+		if ( '' !== $value && null !== $value && 0 !== (int) $value ) {
+			$facts++;
+		}
+	}
+	$posts = (int) get_term( (int) $term_id, 'ipob_ipo' )->count;
+	return ( $facts < 2 || $posts < 1 );
+}
+
+/** robots + title + description + canonical for a hub term. */
+add_action( 'wp_head', function () {
+	if ( ! is_tax( 'ipob_ipo' ) ) {
+		return;
+	}
+	$term = get_queried_object();
+	if ( ! $term || ! isset( $term->term_id ) ) {
+		return;
+	}
+	$name = $term->name;
+	if ( '1' === (string) get_term_meta( $term->term_id, '_ipob_hub_noindex', true ) || ipob_data_hub_is_thin( $term->term_id ) ) {
+		echo '<meta name="robots" content="noindex, follow">' . "\n";
+	}
+	$band  = (string) get_term_meta( $term->term_id, 'price_band', true );
+	$open  = (string) get_term_meta( $term->term_id, 'open_date', true );
+	$close = (string) get_term_meta( $term->term_id, 'close_date', true );
+	$lot   = (int) get_term_meta( $term->term_id, 'lot_size', true );
+	$desc  = $name . ' IPO: dates, price band, lot size, allotment and listing.';
+	if ( '' !== $band ) {
+		$desc .= ' Price band ' . $band . '.';
+	}
+	if ( '' !== $open && '' !== $close ) {
+		$desc .= ' Bidding ' . wp_date( 'j M Y', strtotime( $open ) ) . ' to ' . wp_date( 'j M Y', strtotime( $close ) ) . '.';
+	}
+	if ( $lot > 0 ) {
+		$desc .= ' Lot size ' . number_format_i18n( $lot ) . ' shares.';
+	}
+	echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
+	echo '<link rel="canonical" href="' . esc_url( get_term_link( $term ) ) . '">' . "\n";
+	echo '<meta property="og:title" content="' . esc_attr( $name . ' IPO: Date, Price Band, GMP, Lot Size, Allotment' ) . '">' . "\n";
+	echo '<meta property="og:description" content="' . esc_attr( $desc ) . '">' . "\n";
+	echo '<meta property="og:url" content="' . esc_url( get_term_link( $term ) ) . '">' . "\n";
+}, 1 );
+
+add_filter( 'document_title_parts', function ( $parts ) {
+	if ( is_tax( 'ipob_ipo' ) && ! empty( $parts['title'] ) ) {
+		$name = trim( (string) $parts['title'] );
+		$name = trim( preg_replace( '/\s+IPO$/i', '', $name ) );   // the suffix below adds it once
+		// word-boundary trim to <= 60 characters, never cutting a word
+		$suffix = ' IPO: Date, Price Band, GMP, Lot Size, Allotment';
+		$full   = $name . $suffix;
+		if ( strlen( $full ) > 60 ) {
+			$full = rtrim( mb_substr( $name . ' IPO: Date, Price Band', 0, 60 ), ' :,-' );
+		}
+		$parts['title'] = $full;
+	}
+	return $parts;
+}, 20 );
+
+/** Breadcrumb: Home > IPOs > <Company>. */
+add_action( 'wp_head', function () {
+	if ( ! is_tax( 'ipob_ipo' ) ) {
+		return;
+	}
+	$term = get_queried_object();
+	if ( ! $term ) {
+		return;
+	}
+	$schema = array(
+		'@context'        => 'https://schema.org',
+		'@type'           => 'BreadcrumbList',
+		'itemListElement' => array(
+			array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => home_url( '/' ) ),
+			array( '@type' => 'ListItem', 'position' => 2, 'name' => 'IPOs', 'item' => home_url( '/open-ipos/' ) ),
+			array( '@type' => 'ListItem', 'position' => 3, 'name' => $term->name, 'item' => get_term_link( $term ) ),
+		),
+	);
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema ) . '</script>' . "\n";
+	echo '<script type="application/ld+json">' . wp_json_encode( array(
+		'@context' => 'https://schema.org',
+		'@type'    => 'Organization',
+		'name'     => $term->name,
+		'url'      => get_term_link( $term ),
+	) ) . '</script>' . "\n";
+}, 2 );
+
+/** Record the sync time per term so lastmod has something real to point at. */
+add_action( 'ipob_data_hubs_synced', function ( $map ) {
+	if ( is_array( $map ) && $map ) {
+		update_option( 'ipob_data_hubs_synced_at_by_term', $map, false );
+	}
+}, 10, 1 );

@@ -36,7 +36,7 @@ $listed_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_listed_ipos( 100 ) :
 				<?php if ( ! empty( $listed_ipos ) ) : ?>
 					<?php foreach ( $listed_ipos as $l ) : ?>
 					<tr>
-						<td><strong><?php echo esc_html( $l['name'] ?? '' ); ?></strong></td>
+						<td><strong><?php echo ipob_hub_link_html( $l['name'] ?? '', $l['slug'] ?? '' ); ?></strong></td>
 						<td class="tnum"><?php echo esc_html( ! empty( $l['listing_date'] ) ? date( 'j M Y', strtotime( $l['listing_date'] ) ) : '—' ); ?></td>
 						<td class="tnum"><?php echo ! empty( $l['issue_price'] ) ? ( '₹' . esc_html( $l['issue_price'] ) ) : '—'; ?></td>
 						<td class="tnum"><?php echo ! empty( $l['listing_price'] ) ? ( '₹' . esc_html( $l['listing_price'] ) ) : '—'; ?></td>

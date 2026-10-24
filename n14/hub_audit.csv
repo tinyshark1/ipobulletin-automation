@@ -1,0 +1,165 @@
+slug,title,has_real_ipo_match,duplicate_of,action,reason
+a-one-steels-ipo,A One Steels Ipo,yes,,keep,reads as a company name
+abakkus-asset-manager-ipo,Abakkus Asset Manager Ipo,yes,,keep,reads as a company name
+accelevation-ipo,Accelevation Ipo,yes,,keep,reads as a company name
+acevector-ipo,Acevector Ipo,yes,,keep,reads as a company name
+acme-india-industries-ipo,Acme India Industries Ipo,no,acme-universal-ipo,merge,another hub exists for the same company; old slug keeps a 301
+acme-ipo,Acme Ipo,no,acme-universal-ipo,merge,another hub exists for the same company; old slug keeps a 301
+acme-universal-ipo,Acme Universal Ipo,yes,,keep,reads as a company name
+adroit-industries-ipo,Adroit Industries Ipo,yes,,keep,reads as a company name
+africa-s-largest-ipo,Africa S Largest Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+ai-ipo,Ai Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+amtech-esters-ipo,Amtech Esters Ipo,yes,,keep,reads as a company name
+anand-seamless-ipo,Anand Seamless Ipo,yes,,keep,reads as a company name
+anarock-ipo,Anarock Ipo,yes,,keep,reads as a company name
+anchor-investor-portion-ipo,Anchor Investor Portion Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+anchor-offshore-ipo,Anchor Offshore Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+anjali-labtech-ipo,Anjali Labtech Ipo,yes,,keep,reads as a company name
+anmol-industries-ipo,Anmol Industries Ipo,yes,,keep,reads as a company name
+anthropic-ipo,Anthropic Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+armee-infotech-ipo,Armee Infotech Ipo,yes,,keep,reads as a company name
+asba-process-ipo,Asba Process Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+ashish-kacholia-ipo,Ashish Kacholia Ipo,yes,,keep,reads as a company name
+asirvad-microfinance-ipo,Asirvad Microfinance Ipo,yes,,keep,reads as a company name
+asset-reconstruction-company-ipo,Asset Reconstruction Company Ipo,yes,,keep,reads as a company name
+assetgro-fintech-ipo,Assetgro Fintech Ipo,yes,,keep,reads as a company name
+avanse-financial-services-ipo,Avanse Financial Services Ipo,yes,,keep,reads as a company name
+axiom-gas-engineering-ipo,Axiom Gas Engineering Ipo,yes,,keep,reads as a company name
+bank-of-baroda-ipo,Bank Of Baroda Ipo,yes,,keep,reads as a company name
+bench-mark-infotech-services-ipo,Bench Mark Infotech Services Ipo,yes,,keep,reads as a company name
+bezos-ipo,Bezos Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+black-opal-consultants-ipo,Black Opal Consultants Ipo,yes,,keep,reads as a company name
+blue-origin-ipo,Blue Origin Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+bonfiglioli-transmissions-ipo,Bonfiglioli Transmissions Ipo,yes,,keep,reads as a company name
+carver-roboweld-ipo,Carver Roboweld Ipo,yes,,keep,reads as a company name
+century-business-media-ipo,Century Business Media Ipo,yes,,keep,reads as a company name
+claroid-pharmaceuticals-ipo,Claroid Pharmaceuticals Ipo,yes,,keep,reads as a company name
+coreintegra-consulting-services-ipo,Coreintegra Consulting Services Ipo,yes,,keep,reads as a company name
+cremica-ipo,Cremica Ipo,yes,,keep,reads as a company name
+curefoods-ipo,Curefoods Ipo,yes,,keep,reads as a company name
+dayone-ipo,Dayone Ipo,yes,,keep,reads as a company name
+deon-energy-ipo,Deon Energy Ipo,yes,,keep,reads as a company name
+dove-soft-ipo,Dove Soft Ipo,yes,,keep,reads as a company name
+dudani-retail-ipo,Dudani Retail Ipo,yes,,keep,reads as a company name
+eaaa-india-alternatives-ipo,Eaaa India Alternatives Ipo,yes,,keep,reads as a company name
+electromech-infraprojects-ipo,Electromech Infraprojects Ipo,yes,,keep,reads as a company name
+elevate-campuses-ipo,Elevate Campuses Ipo,yes,,keep,reads as a company name
+esds-software-solution-ipo,Esds Software Solution Ipo,yes,,keep,reads as a company name
+eventions-ipo,Eventions Ipo,yes,,keep,reads as a company name
+everbrands-ipo,Everbrands Ipo,yes,,keep,reads as a company name
+everestims-technologies-ipo,Everestims Technologies Ipo,yes,,keep,reads as a company name
+exclusive-ipo,Exclusive Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+fibe-ipo,Fibe Ipo,yes,,keep,reads as a company name
+fintech-ipo,Fintech Ipo,yes,,keep,reads as a company name
+firmus-b-ipo,Firmus B Ipo,yes,,keep,reads as a company name
+fixed-ipo,Fixed Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+fusion-cx-ipo,Fusion Cx Ipo,yes,,keep,reads as a company name
+fx-multitech-ipo,Fx Multitech Ipo,yes,,keep,reads as a company name
+german-green-steel-power-ipo,German Green Steel Power Ipo,yes,,keep,reads as a company name
+green-asia-impex-ipo,Green Asia Impex Ipo,yes,,keep,reads as a company name
+hd-fire-protect-ipo,Hd Fire Protect Ipo,yes,,keep,reads as a company name
+hero-fincorp-ipo,Hero Fincorp Ipo,yes,,keep,reads as a company name
+hero-motors-ipo,Hero Motors Ipo,yes,,keep,reads as a company name
+hi-tech-flow-solutions-ipo,Hi Tech Flow Solutions Ipo,yes,,keep,reads as a company name
+himalaya-nutravedics-ipo,Himalaya Nutravedics Ipo,yes,,keep,reads as a company name
+himalayan-solar-ipo,Himalayan Solar Ipo,yes,,keep,reads as a company name
+indian-ipo,Indian Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+infrax-renewable-ipo,Infrax Renewable Ipo,yes,,keep,reads as a company name
+injecto-polymers-ipo,Injecto Polymers Ipo,yes,,keep,reads as a company name
+inox-air-products-ipo,Inox Air Products Ipo,yes,,keep,reads as a company name
+inox-clean-energy-ipo,Inox Clean Energy Ipo,yes,,keep,reads as a company name
+iris-global-services-ipo,Iris Global Services Ipo,yes,,keep,reads as a company name
+isspl-ipo,Isspl Ipo,yes,,keep,reads as a company name
+itwings-infosystem-ipo,Itwings Infosystem Ipo,yes,,keep,reads as a company name
+j-infratech-ipo,J Infratech Ipo,yes,,keep,reads as a company name
+jagatjit-agri-engineering-ipo,Jagatjit Agri Engineering Ipo,yes,,keep,reads as a company name
+jb-ecotex-ipo,Jb Ecotex Ipo,yes,,keep,reads as a company name
+jindal-supreme-ipo,Jindal Supreme Ipo,yes,,keep,reads as a company name
+jio-platforms-ipo,Jio Platforms Ipo,no,reliance-jio-platforms-ipo,merge,another hub exists for the same company; old slug keeps a 301
+jsw-one-platforms-ipo,Jsw One Platforms Ipo,yes,,keep,reads as a company name
+kanohar-electricals-ipo,Kanohar Electricals Ipo,yes,,keep,reads as a company name
+karamtara-engineering-ipo,Karamtara Engineering Ipo,yes,,keep,reads as a company name
+kheria-autocomp-ipo,Kheria Autocomp Ipo,yes,,keep,reads as a company name
+kian-m-export-ipo,Kian M Export Ipo,yes,,keep,reads as a company name
+lcc-projects-ipo,Lcc Projects Ipo,yes,,keep,reads as a company name
+liqvd-digital-ipo,Liqvd Digital Ipo,yes,,keep,reads as a company name
+madhavaa-crafts-ipo,Madhavaa Crafts Ipo,yes,,keep,reads as a company name
+manika-plastech-ipo,Manika Plastech Ipo,yes,,keep,reads as a company name
+manipal-payment-identity-solutions-ipo,Manipal Payment Identity Solutions Ipo,yes,,keep,reads as a company name
+moneyview-ipo,Moneyview Ipo,yes,,keep,reads as a company name
+mount-everest-breweries-ipo,Mount Everest Breweries Ipo,yes,,keep,reads as a company name
+mv-electrosystems-ipo,Mv Electrosystems Ipo,yes,,keep,reads as a company name
+national-stock-exchange-of-india-ipo,National Stock Exchange Of India Ipo,yes,,keep,reads as a company name
+nityas-gems-jewellery-ipo,Nityas Gems Jewellery Ipo,yes,,keep,reads as a company name
+om-galaxy-ipo,Om Galaxy Ipo,yes,,keep,reads as a company name
+omara-ventures-ipo,Omara Ventures Ipo,yes,,keep,reads as a company name
+openai-ipo,Openai Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+orient-cables-ipo,Orient Cables Ipo,yes,,keep,reads as a company name
+oura-ipo,Oura Ipo,yes,,keep,reads as a company name
+panchatv-bharat-ipo,Panchatv Bharat Ipo,yes,,keep,reads as a company name
+papadmalji-agro-foods-ipo,Papadmalji Agro Foods Ipo,yes,,keep,reads as a company name
+paramotor-digital-ipo,Paramotor Digital Ipo,yes,,keep,reads as a company name
+paramount-syntex-ipo,Paramount Syntex Ipo,yes,,keep,reads as a company name
+paras-healthcare-ipo,Paras Healthcare Ipo,yes,,keep,reads as a company name
+pci-infraprojects-ipo,Pci Infraprojects Ipo,yes,,keep,reads as a company name
+peak-xv-ipo,Peak Xv Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+peshwa-wheat-ipo,Peshwa Wheat Ipo,yes,,keep,reads as a company name
+pind-hospitality-ipo,Pind Hospitality Ipo,yes,,keep,reads as a company name
+pm-cona-industries-ipo,Pm Cona Industries Ipo,yes,,keep,reads as a company name
+pooja-logistics-ipo,Pooja Logistics Ipo,yes,,keep,reads as a company name
+pranav-constructions-ipo,Pranav Constructions Ipo,yes,,keep,reads as a company name
+prasol-chemicals-ipo,Prasol Chemicals Ipo,yes,,keep,reads as a company name
+prestige-group-drops-hospitality-ipo,Prestige Group Drops Hospitality Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+quanto-agroworld-ipo,Quanto Agroworld Ipo,yes,,keep,reads as a company name
+raksan-transformers-ipo,Raksan Transformers Ipo,yes,,keep,reads as a company name
+ravita-engg-nse-sme-ipo,Ravita Engg Nse Sme Ipo,no,ravita-engineering-sme-ipo,merge,another hub exists for the same company; old slug keeps a 301
+ravita-engineering-sme-ipo,Ravita Engineering Sme Ipo,yes,,keep,reads as a company name
+reliance-jio-platforms-ipo,Reliance Jio Platforms Ipo,yes,,keep,reads as a company name
+rentomojo-ipo,Rentomojo Ipo,yes,,keep,reads as a company name
+rk-fashion-ipo,Rk Fashion Ipo,yes,,keep,reads as a company name
+robokidz-eduventures-ipo,Robokidz Eduventures Ipo,yes,,keep,reads as a company name
+roongta-entertainment-ipo,Roongta Entertainment Ipo,yes,,keep,reads as a company name
+roopa-screen-ipo,Roopa Screen Ipo,yes,,keep,reads as a company name
+royal-chain-ipo,Royal Chain Ipo,yes,,keep,reads as a company name
+runwal-enterprises-ipo,Runwal Enterprises Ipo,yes,,keep,reads as a company name
+sahajanand-medical-technologies-ipo,Sahajanand Medical Technologies Ipo,yes,,keep,reads as a company name
+sai-urja-indo-ventures-ipo,Sai Urja Indo Ventures Ipo,yes,,keep,reads as a company name
+sai-urja-ipo,Sai Urja Ipo,no,sai-urja-indo-ventures-ipo,merge,another hub exists for the same company; old slug keeps a 301
+sarva-foam-industries-ipo,Sarva Foam Industries Ipo,yes,,keep,reads as a company name
+sathya-agencies-karnataka-expansion-fuels-ipo,Sathya Agencies Karnataka Expansion Fuels Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+sd-international-ipo,Sd International Ipo,yes,,keep,reads as a company name
+sfc-environmental-technologies-ipo,Sfc Environmental Technologies Ipo,yes,,keep,reads as a company name
+sg-encon-ipo,Sg Encon Ipo,yes,,keep,reads as a company name
+shah-investor-s-home-ipo,Shah Investor S Home Ipo,yes,,keep,reads as a company name
+shakti-polytarp-ipo,Shakti Polytarp Ipo,yes,,keep,reads as a company name
+shellz-ipo,Shellz Ipo,yes,,keep,reads as a company name
+shivchem-agro-ipo,Shivchem Agro Ipo,yes,,keep,reads as a company name
+shree-tnb-polymers-ipo,Shree Tnb Polymers Ipo,yes,,keep,reads as a company name
+sk-offset-ipo,Sk Offset Ipo,yes,,keep,reads as a company name
+sollfege-smart-electronics-ipo,Sollfege Smart Electronics Ipo,yes,,keep,reads as a company name
+sonaselection-ipo,Sonaselection Ipo,yes,,keep,reads as a company name
+spectraa-technology-solutions-ipo,Spectraa Technology Solutions Ipo,yes,,keep,reads as a company name
+spinny-ipo,Spinny Ipo,yes,,keep,reads as a company name
+srit-ipo,Srit Ipo,yes,,keep,reads as a company name
+ss-retail-ipo,Ss Retail Ipo,yes,,keep,reads as a company name
+steamhouse-ipo,Steamhouse Ipo,yes,,keep,reads as a company name
+sunil-singhania-s-abakkus-ipo,Sunil Singhania S Abakkus Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+swastika-infra-ipo,Swastika Infra Ipo,yes,,keep,reads as a company name
+tata-leadership-transition-potential-ipo,Tata Leadership Transition Potential Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+tata-sons-ipo,Tata Sons Ipo,yes,,keep,reads as a company name
+tna-solutions-ipo,Tna Solutions Ipo,yes,,keep,reads as a company name
+tonbo-imaging-ipo,Tonbo Imaging Ipo,yes,,keep,reads as a company name
+understanding-ipo,Understanding Ipo,no,,draft+noindex,"slug is an article topic, not a company"
+unitec-fibres-ipo,Unitec Fibres Ipo,yes,,keep,reads as a company name
+vaibhav-vyapaar-ipo,Vaibhav Vyapaar Ipo,yes,,keep,reads as a company name
+vama-wovenfab-ipo,Vama Wovenfab Ipo,yes,,keep,reads as a company name
+vans-electroengineerings-ipo,Vans Electroengineerings Ipo,yes,,keep,reads as a company name
+varmora-granito-ipo,Varmora Granito Ipo,yes,,keep,reads as a company name
+veegaland-developers-ipo,Veegaland Developers Ipo,yes,,keep,reads as a company name
+vinod-texworld-ipo,Vinod Texworld Ipo,yes,,keep,reads as a company name
+vishal-nirmiti-ipo,Vishal Nirmiti Ipo,yes,,keep,reads as a company name
+vivekanand-cotspin-ipo,Vivekanand Cotspin Ipo,yes,,keep,reads as a company name
+wadhwa-group-holdings-ipo,Wadhwa Group Holdings Ipo,yes,,keep,reads as a company name
+whiteoak-capital-ipo,Whiteoak Capital Ipo,yes,,keep,reads as a company name
+zetwerk-ipo,Zetwerk Ipo,yes,,keep,reads as a company name
+zetwerk-manufacturing-ipo,Zetwerk Manufacturing Ipo,yes,,keep,reads as a company name

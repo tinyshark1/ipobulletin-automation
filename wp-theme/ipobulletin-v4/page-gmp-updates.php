@@ -133,7 +133,7 @@ usort( $rows, function( $a, $b ) use ( $status_order ) {
 						}
 						?>
 						<tr>
-							<td><strong><?php echo esc_html( $r['name'] ); ?></strong></td>
+							<td><strong><?php echo ipob_hub_link_html( $r['name'] ?? '', $r['slug'] ?? '' ); ?></strong></td>
 							<td><span class="badge-board"><?php echo esc_html( ucfirst( $r['board'] ?? 'mainboard' ) ); ?></span></td>
 							<td><span class="<?php echo esc_attr( $st_badge ); ?>"><?php echo esc_html( $st_label ); ?></span></td>
 							<td class="tnum"><?php echo esc_html( $r['price_band'] ?: '—' ); ?></td>
