@@ -1,8 +1,7 @@
-# SHA256 checksums - ORDER N20/N21 final package
-# Generated: 2026-10-24 22:06:42 UTC
+﻿# SHA256 checksums - N21 final package (verified by Claude 25 Oct 2026)
 
-f5306cfb1515e7aba4c2f7cc6a5130e365c30033bc4945f192ee3dccff49c3fe  00_README_UPLOAD_STEPS.txt
-9cd9f8e6a6a63dec9fea1604b564dff350156ca05ead479a793f0baae45f7587  01_ipob-hubs-1.3.14.zip
+51006bd31a3f35ef4cd9b277860189ea9e11b37804e5ce983ffd3c896e87978e  00_README_UPLOAD_STEPS.txt
+6eee78c3d27e72fdf250bb2c2e27fcf734953c127da8ea1af6a3a157dc1497d8  01_ipob-hubs-1.3.14.zip
 eb30979afadd79ee39649fe3ff455389e35aa68a6e0a5949846456a4757ee37c  02_ipob-data-1.1.3.zip
 c884c6b54ff16ff811202a99b2197050428587cf1371f4287f6df98dd1d17eff  03_ipob-glossary-1.0.3.zip
 9984e9c41b7fd08b9667b5ecffa2022bddaad379c6b528819461112fe23d19ec  04_ipobulletin-v4.1.7.zip

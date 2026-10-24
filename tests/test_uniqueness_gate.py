@@ -62,12 +62,12 @@ def test_build_living_article_update():
 
     # 2. Key Facts placement: update timeline must be placed BELOW Key Facts box
     html_with_key_facts = (
-        '<div class="ipob-key-facts"><p>Price Band: ₹200-210</p></div>\n'
+        '<div class="ipob-key-facts"><p>Price Band: â‚¹200-210</p></div>\n'
         '<p>Overview and details of the offering.</p>'
     )
     updated_kf = LA.build_living_article_update(
         html_with_key_facts,
-        "Anchor book raised ₹300 crore.",
+        "Anchor book raised â‚¹300 crore.",
         update_time=now
     )
     kf_pos = updated_kf.find('<div class="ipob-key-facts">')
@@ -82,7 +82,7 @@ def test_build_living_article_update():
         update_time=now + _dt.timedelta(hours=2)
     )
     first_u_pos = second_update.find("Day 1 bidding closed at 2.5x.")
-    prev_u_pos = second_update.find("Anchor book raised ₹300 crore.")
+    prev_u_pos = second_update.find("Anchor book raised â‚¹300 crore.")
     assert first_u_pos < prev_u_pos
 
 
@@ -148,7 +148,7 @@ def test_check_same_entity_similarity_90d(tmp_path, monkeypatch):
 
     # Distinct story on same entity has lower similarity (< 0.65)
     distinct = QG.check_same_entity_similarity_90d(
-        "Tata Capital Reports ₹1,200 Cr Annual Profit Ahead of Listing",
+        "Tata Capital Reports â‚¹1,200 Cr Annual Profit Ahead of Listing",
         entity="Tata Capital"
     )
     assert distinct is None
@@ -179,13 +179,14 @@ def test_get_post_content(monkeypatch):
 
 
 def test_substantive_word_count():
-    html_sample = "<p>Hexaware Technologies filed its updated DRHP with SEBI for a ₹9,950 crore issue.</p>"
+    html_sample = "<p>Hexaware Technologies filed its updated DRHP with SEBI for a â‚¹9,950 crore issue.</p>"
     count = LA.substantive_word_count(html_sample)
     assert count >= 10
 
 
 def test_living_article_safety_guard_blocks_excessive_text_reduction(tmp_path, monkeypatch):
     monkeypatch.setattr(LA, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(LA, "_BLOCKED_LOG", tmp_path / "LIVING_BLOCKED.md")  # never write test entries into the real n18 log
     
     # 1. Existing post with 100 substantive words
     existing_text = "<p>" + " ".join([f"word{i}" for i in range(100)]) + "</p>"
