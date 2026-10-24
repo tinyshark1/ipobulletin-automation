@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-24 07:58:49 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-24T17:03:38+05:30",
+      "outcome": "no_candidate",
+      "reason": "fact validation failed: Article content appears truncated mid-sentence (ends with ':')",
+      "run_id": "40090269611",
+      "run_number": "1618",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 107
+      }
+    },
+    {
       "at": "2026-10-24T16:27:40+05:30",
       "outcome": "not_due",
       "reason": "no update due",
@@ -979,25 +995,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 175
-      }
-    },
-    {
-      "at": "2026-10-20T19:29:19+05:30",
-      "outcome": "published",
-      "reason": "#6142",
-      "run_id": "39434873098",
-      "run_number": "1544",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          6142
-        ]
       }
     }
   ]
