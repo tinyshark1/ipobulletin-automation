@@ -17,8 +17,9 @@ import csv
 import json
 import re
 import urllib.request
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote
 
 BASE = "https://ipobulletin.com"
 UA = {"User-Agent": "IPO-Bulletin-Permalink/1.0"}
@@ -67,32 +68,43 @@ def main(argv=None) -> int:
     ap.add_argument("--summary", default="n17/permalink_summary.md")
     args = ap.parse_args(argv)
 
-    # posts from the sitemap (has the real slugs)
-    xml = get(f"{BASE}/post-sitemap.xml")
-    urls = re.findall(r"<loc><!\[CDATA\[([^\]]+)\]\]></loc>", xml) or re.findall(r"<loc>([^<]+)</loc>", xml)
-    if not urls:
-        print("[PLAN] could not read post-sitemap.xml (empty or CDATA-free); trying wp/v2/posts")
-        posts = []
-        page = 1
-        while page <= 15:
-            try:
-                data = json.loads(get(f"{BASE}/wp-json/wp/v2/posts?per_page=100&page={page}&_fields=id,link,title"))
-            except Exception as e:
-                print(f"[PLAN] REST page {page}: {type(e).__name__} - stopping")
-                break
-            if not data:
-                break
-            posts += data
-            page += 1
-        rows = []
-        for p in posts:
-            rows.append({"id": p["id"], "url": p["link"], "title": p["title"]["rendered"]})
-    else:
-        rows = []
-        for u in urls:
-            # title is unknown from the sitemap; use the slug's last segment as a best-effort title
-            seg = u.rstrip("/").split("/")[-1].removesuffix(".html")
-            rows.append({"id": None, "url": u, "title": seg.replace("-", " ")})
+    # posts from the REST API first (authoritative id + link + title), paged until empty
+    posts = []
+    page = 1
+    while page <= 30:
+        try:
+            data = json.loads(get(f"{BASE}/wp-json/wp/v2/posts?per_page=100&page={page}&_fields=id,link,title,slug"))
+        except Exception as e:
+            print(f"[PLAN] REST page {page}: {type(e).__name__} - stopping")
+            break
+        if not data:
+            break
+        posts += data
+        page += 1
+    print(f"[PLAN] {len(posts)} posts from REST")
+
+    # cross-check the sitemap for any post the REST paging missed
+    sitemap_urls = []
+    for sm in ("post-sitemap.xml", "post-sitemap1.xml", "post-sitemap2.xml"):
+        try:
+            sml = get(f"{BASE}/{sm}")
+        except Exception:
+            continue
+        sitemap_urls += re.findall(r"<loc><!\[CDATA\[([^\]]+)\]\]></loc>", sml) or re.findall(r"<loc>([^<]+)</loc>", sml)
+    known_urls = {unquote(p["link"].rstrip("/").removesuffix(".html")) for p in posts}
+    # match by normalised, URL-decoded slug, so a raw ₹ in the sitemap matches the REST %E2%82%B9 form
+    for u in sitemap_urls:
+        key = unquote(u.rstrip("/").removesuffix(".html"))
+        if "/20" in u and u.endswith(".html") and key not in known_urls:
+            seg = unquote(u.rstrip("/").split("/")[-1].removesuffix(".html"))
+            posts.append({"id": None, "link": u, "title": seg.replace("-", " ")})
+
+    rows = []
+    for p in posts:
+        title = p.get("title", "")
+        if isinstance(title, dict):
+            title = title.get("rendered", "")
+        rows.append({"id": p.get("id") or "", "url": p["link"], "title": title})
 
     used: set[str] = set()
     by_rule: Counter = Counter()
@@ -117,16 +129,18 @@ def main(argv=None) -> int:
         w.writerows(out_rows)
 
     collisions = [s for s, n in Counter(x["new_url"] for x in out_rows).items() if n > 1]
+    empty_ids = sum(1 for x in out_rows if x["id"] == "")
     summary = Path(args.summary)
     summary.parent.mkdir(parents=True, exist_ok=True)
     summary.write_text(
         f"# Permalink plan summary\n\n- posts: {len(out_rows)}\n"
+        f"- with a real id: {len(out_rows) - empty_ids} / {len(out_rows)} (empty: {empty_ids})\n"
         f"- by rule: {dict(by_rule)}\n"
         f"- new_url collisions: {len(collisions)}\n"
         f"- posts whose old URL contains an encoded rupee sign: {sum(1 for x in out_rows if x['risk'])}\n",
         encoding="utf-8",
     )
-    print(f"[PLAN] {len(out_rows)} posts -> {args.out} | rules: {dict(by_rule)} | collisions: {len(collisions)}")
+    print(f"[PLAN] {len(out_rows)} posts -> {args.out} | empty ids: {empty_ids} | collisions: {len(collisions)} | rules: {dict(by_rule)}")
     print(f"[PLAN] summary -> {args.summary}")
     return 0
 
