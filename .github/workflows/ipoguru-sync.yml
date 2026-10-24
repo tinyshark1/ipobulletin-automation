@@ -54,6 +54,15 @@ jobs:
           fi
           python3 tools/sync_ipoguru.py $SLUG_ARGS
 
+      - name: Push today's data to the site
+        if: always()
+        continue-on-error: true
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+        run: python3 tools/push_ipo_data.py
+
       - name: Commit and Push Bot State
         if: success()
         continue-on-error: true
