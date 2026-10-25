@@ -1,0 +1,56 @@
+{
+    "timestamp": "2026-10-22T10:17:20+00:00",
+    "all_passed": true,
+    "summary_table": [
+        {
+            "page": "Home Page (front-page.php)",
+            "html_bytes": 52790,
+            "total_calls": 2,
+            "unique_hosts": "api.ipobulletin.com",
+            "yahoo_calls": 0,
+            "only_ipob_api": "YES",
+            "verdict": "PASS"
+        },
+        {
+            "page": "Article Page (single.php)",
+            "html_bytes": 13664,
+            "total_calls": 0,
+            "unique_hosts": "None",
+            "yahoo_calls": 0,
+            "only_ipob_api": "YES",
+            "verdict": "PASS"
+        },
+        {
+            "page": "Category Page (archive.php)",
+            "html_bytes": 13085,
+            "total_calls": 0,
+            "unique_hosts": "None",
+            "yahoo_calls": 0,
+            "only_ipob_api": "YES",
+            "verdict": "PASS"
+        },
+        {
+            "page": "Hub Page (taxonomy-ipob_ipo.php)",
+            "html_bytes": 3542,
+            "total_calls": 0,
+            "unique_hosts": "None",
+            "yahoo_calls": 0,
+            "only_ipob_api": "YES",
+            "verdict": "PASS"
+        }
+    ],
+    "raw_requests": [
+        {
+            "page": "Home Page (front-page.php)",
+            "url": "https:\/\/api.ipobulletin.com\/markets",
+            "host": "api.ipobulletin.com",
+            "method": "GET"
+        },
+        {
+            "page": "Home Page (front-page.php)",
+            "url": "https:\/\/api.ipobulletin.com\/api\/v1\/site-bundle",
+            "host": "api.ipobulletin.com",
+            "method": "GET"
+        }
+    ]
+}

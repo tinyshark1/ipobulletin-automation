@@ -1,0 +1,178 @@
+{
+  "dup_results": [
+    {
+      "post_id": 2232,
+      "master_id": 2322,
+      "old_url": "https://ipobulletin.com/ipo-news-analysis/black-opal-consultants-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "code": 301,
+      "location": "https://ipobulletin.com/ipo-news-analysis/black-opal-consultants-ipo-valuation-analysis-sector-peer-benchmarks/",
+      "target_status": 200,
+      "passed": true
+    },
+    {
+      "post_id": 3057,
+      "master_id": 2974,
+      "old_url": "https://ipobulletin.com/ipo-news-analysis/vishal-nirmiti-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "code": 301,
+      "location": "https://ipobulletin.com/ipo-news-analysis/vishal-nirmiti-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "target_status": 200,
+      "passed": true
+    },
+    {
+      "post_id": 2540,
+      "master_id": 2596,
+      "old_url": "https://ipobulletin.com/gmp-updates/paramount-syntex-ipo-valuation-analysis-peer-benchmarks-gmp-trends/",
+      "code": 301,
+      "location": "https://ipobulletin.com/gmp-updates/paramount-syntex-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "target_status": 200,
+      "passed": true
+    },
+    {
+      "post_id": 2226,
+      "master_id": 3529,
+      "old_url": "https://ipobulletin.com/ipo-news-analysis/dudani-retail-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "code": 301,
+      "location": "https://ipobulletin.com/gmp-updates/dudani-retail-ipo-valuation-analysis-sector-peer-benchmarks-gmp/",
+      "target_status": 200,
+      "passed": true
+    },
+    {
+      "post_id": 3296,
+      "master_id": 2083,
+      "old_url": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-peer-benchmarks-day-2-gmp-trends/",
+      "code": 301,
+      "location": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "target_status": 200,
+      "passed": true
+    },
+    {
+      "post_id": 3080,
+      "master_id": 2083,
+      "old_url": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-gmp-signals/",
+      "code": 301,
+      "location": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "target_status": 200,
+      "passed": true
+    },
+    {
+      "post_id": 2298,
+      "master_id": 2083,
+      "old_url": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-gmp-outlook/",
+      "code": 301,
+      "location": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "target_status": 200,
+      "passed": true
+    },
+    {
+      "post_id": 2149,
+      "master_id": 2083,
+      "old_url": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-gmp-trends/",
+      "code": 301,
+      "location": "https://ipobulletin.com/ipo-news-analysis/srit-india-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "target_status": 200,
+      "passed": true
+    },
+    {
+      "post_id": 3521,
+      "master_id": 2392,
+      "old_url": "https://ipobulletin.com/ipo-news-analysis/peshwa-wheat-ipo-valuation-analysis-sector-peer-benchmarks-what-gmp-signals/",
+      "code": 301,
+      "location": "https://ipobulletin.com/ipo-news-analysis/peshwa-wheat-ipo-valuation-analysis-peer-benchmarks-what-gmp-signals/",
+      "target_status": 200,
+      "passed": true
+    },
+    {
+      "post_id": 1396,
+      "master_id": 2392,
+      "old_url": "https://ipobulletin.com/ipo-news-analysis/peshwa-wheat-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "code": 301,
+      "location": "https://ipobulletin.com/ipo-news-analysis/peshwa-wheat-ipo-valuation-analysis-peer-benchmarks-what-gmp-signals/",
+      "target_status": 200,
+      "passed": true
+    }
+  ],
+  "core_results": [
+    {
+      "url": "https://ipobulletin.com/",
+      "status": 200,
+      "has_noindex": false,
+      "meta": [
+        "<meta name=\"robots\" content=\"max-image-preview:large\" />"
+      ],
+      "x_robots": "",
+      "passed": true
+    },
+    {
+      "url": "https://ipobulletin.com/ipo/",
+      "status": 200,
+      "has_noindex": false,
+      "meta": [
+        "<meta name=\"robots\" content=\"max-image-preview:large\" />"
+      ],
+      "x_robots": "",
+      "passed": true
+    },
+    {
+      "url": "https://ipobulletin.com/listed-ipos/",
+      "status": 200,
+      "has_noindex": false,
+      "meta": [
+        "<meta name=\"robots\" content=\"max-image-preview:large\" />"
+      ],
+      "x_robots": "",
+      "passed": true
+    },
+    {
+      "url": "https://ipobulletin.com/gmp-updates/s-k-offset-ipo-valuation-analysis-sector-peer-benchmarks-gmp-tracking/",
+      "status": 200,
+      "has_noindex": false,
+      "meta": [
+        "<meta name=\"robots\" content=\"max-image-preview:large\" />"
+      ],
+      "x_robots": "",
+      "passed": true
+    },
+    {
+      "url": "https://ipobulletin.com/gmp-updates/sai-urja-ipo-valuation-analysis-peer-benchmarks-grey-market-signals/",
+      "status": 200,
+      "has_noindex": false,
+      "meta": [
+        "<meta name=\"robots\" content=\"max-image-preview:large\" />"
+      ],
+      "x_robots": "",
+      "passed": true
+    },
+    {
+      "url": "https://ipobulletin.com/ipo-news-analysis/anmol-industries-ipo-valuation-analysis-sector-peer-benchmarks-what-investors-must-watch/",
+      "status": 200,
+      "has_noindex": false,
+      "meta": [
+        "<meta name=\"robots\" content=\"max-image-preview:large\" />"
+      ],
+      "x_robots": "",
+      "passed": true
+    },
+    {
+      "url": "https://ipobulletin.com/ipo-news-analysis/roopa-screen-ipo-valuation-analysis-sector-peer-benchmarks-what-grey-market-signals/",
+      "status": 200,
+      "has_noindex": false,
+      "meta": [
+        "<meta name=\"robots\" content=\"max-image-preview:large\" />"
+      ],
+      "x_robots": "",
+      "passed": true
+    },
+    {
+      "url": "https://ipobulletin.com/ipo-news-analysis/moneyview-ipo-valuation-analysis-sector-peer-benchmarks-p-e-comparison/",
+      "status": 200,
+      "has_noindex": false,
+      "meta": [
+        "<meta name=\"robots\" content=\"max-image-preview:large\" />"
+      ],
+      "x_robots": "",
+      "passed": true
+    }
+  ],
+  "all_dups_passed": true,
+  "all_core_passed": true
+}

@@ -1,0 +1,78 @@
+{
+  "status": "approved",
+  "description": "12 duplicate post pairs from ROADMAP Phase 3 Item 12. Awaiting Raj reply 'approve duplicates' before execution.",
+  "groups": [
+    {
+      "keep": 3080,
+      "from": [
+        3225
+      ]
+    },
+    {
+      "keep": 2668,
+      "from": [
+        2782
+      ]
+    },
+    {
+      "keep": 1258,
+      "from": [
+        1986
+      ]
+    },
+    {
+      "keep": 1266,
+      "from": [
+        1269
+      ]
+    },
+    {
+      "keep": 1032,
+      "from": [
+        1197
+      ]
+    },
+    {
+      "keep": 1043,
+      "from": [
+        1193
+      ]
+    },
+    {
+      "keep": 974,
+      "from": [
+        1128
+      ]
+    },
+    {
+      "keep": 439,
+      "from": [
+        870
+      ]
+    },
+    {
+      "keep": 435,
+      "from": [
+        732
+      ]
+    },
+    {
+      "keep": 451,
+      "from": [
+        617
+      ]
+    },
+    {
+      "keep": 418,
+      "from": [
+        595
+      ]
+    },
+    {
+      "keep": 3494,
+      "from": [
+        3440
+      ]
+    }
+  ]
+}

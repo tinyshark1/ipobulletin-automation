@@ -312,15 +312,6 @@
   "name": "Hy-Tech Engineers Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HTEL&series=EQ&type=Past"
  },
- "indomim": {
-  "dates": [
-   "2026-07-23",
-   "2026-07-27",
-   "2026-07-30"
-  ],
-  "name": "INDO-MIM Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INDOMIM&series=EQ&type=Past"
- },
  "jindalsupreme": {
   "dates": [
    "2026-09-16",
@@ -329,14 +320,6 @@
   ],
   "name": "Jindal Supreme (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JSIPL&series=EQ&type=Past"
- },
- "jioplatforms": {
-  "dates": [
-   "2026-10-21",
-   "2026-10-23"
-  ],
-  "name": "Jio Platforms Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JPL&series=EQ&type=Active"
  },
  "junipergreenenergy": {
   "dates": [
@@ -400,15 +383,6 @@
   ],
   "name": "Leap India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LEAP&series=EQ&type=Past"
- },
- "lohiacorp": {
-  "dates": [
-   "2026-07-23",
-   "2026-07-27",
-   "2026-07-30"
-  ],
-  "name": "Lohia Corp Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LCL&series=EQ&type=Past"
  },
  "lumino": {
   "dates": [
@@ -542,14 +516,6 @@
   ],
   "name": "Papadmalji Agro Foods Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PAPADMALJI&series=SME&type=Past"
- },
- "parashealthcare": {
-  "dates": [
-   "2026-10-21",
-   "2026-10-23"
-  ],
-  "name": "Paras Healthcare Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PARASHLTH&series=EQ&type=Active"
  },
  "poojalogistics": {
   "dates": [
@@ -899,15 +865,6 @@
   ],
   "name": "Vishal Nirmiti Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VNL&series=EQ&type=Past"
- },
- "xtranettechnologies": {
-  "dates": [
-   "2026-07-23",
-   "2026-07-27",
-   "2026-07-30"
-  ],
-  "name": "Xtranet Technologies Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=XTRANET&series=EQ&type=Past"
  },
  "zetwerkmanufacturingbusinesses": {
   "dates": [
