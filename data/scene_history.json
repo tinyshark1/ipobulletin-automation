@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-06T11:49:57",
-   "slug": "gift-nifty-positive-cues-signal-strong-start-for-indian-markets",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8cf37e6eb9e18924",
-   "story": "market_wrap",
-   "sector": null,
-   "scene_id": "story:market_wrap:0",
-   "setting": "in Pune",
-   "shot": "eye-level candid shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-06T13:13:19",
    "slug": "afcons-infrastructure-ipo-fair-value-peer-benchmarks-grey-market-signals",
    "model": "gemini-2.5-flash-image",
@@ -2812,23 +2794,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ANTALA INDUSTRIES \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-25T01:59:57",
+   "slug": "bls-polymers-ipo-issue-issue",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1f18717637765263",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:plastics_pipes",
+   "setting": "in Pune",
+   "shot": "close-up detail shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "stacks of new plastic pipes in a factory yard",
+   "hint_source": "keyword",
+   "hint_sector": "plastics_pipes",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BLS POLYMERS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 13.109
+  "2026-10": 13.176
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 227
+  "2026-10": 228
  },
- "provider_seq": 231,
+ "provider_seq": 232,
  "spend": {
-  "2026-10": 0.0778
+  "2026-10": 0.0782
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 97,
+   "vision": 98,
    "profile": 65
   }
  }
