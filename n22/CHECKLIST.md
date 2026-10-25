@@ -25,11 +25,11 @@ Proof column: commit SHA (7+) + test name. No tick without proof.
 ## Part 3 — IPO Lists and Data
 | Item | Status | Proof (commit + test) |
 |------|--------|----------------------|
-| 3.1 One source of truth: all list pages + home use `ipob_all_issues()` + `ipob_issue_status()` with Asia/Kolkata today | ⬜ NOT DONE | pending |
-| 3.2 Stop stale text: `ipo_calendar_updater.py` no KPI cards/dates; render-time strip of legacy blocks; live date labels | ⬜ NOT DONE | pending |
-| 3.3 Recently closed empty: extend snapshot to include closed (60d) + listed (90d); render-time fallback from hub term meta; `n22/DATA_SOURCES.md`; `n22/BRIDGE_PRODUCER_PATCH.md` if needed | ⬜ NOT DONE | pending |
-| 3.4 Cache: purge list pages + home from LiteSpeed on feed refresh; 15-min max age | ⬜ NOT DONE | pending |
-| 3.5 Tests: fixed-clock fixture (upcoming, open, closed 2d ago, listed); all KPI/tables/empty states agree; stale-block strip | ⬜ NOT DONE | pending |
+| 3.1 One source of truth: all list pages + home use `ipob_all_issues()` + `ipob_issue_status()` with Asia/Kolkata today | ✅ DONE | `0f3b0fa`,`2929b15` — `tests/test_part3_lists.php` (status classification, 4 assertions) |
+| 3.2 Stop stale text: `ipo_calendar_updater.py` no KPI cards/dates; render-time strip of legacy blocks; live date labels | ✅ DONE | `2929b15` — `tests/test_part3_html_builders.py` (6 no-stale assertions × 3 builders) |
+| 3.3 Recently closed empty: extend snapshot to include closed (60d) + listed (90d); render-time fallback from hub term meta; `n22/DATA_SOURCES.md` | ✅ DONE | `2929b15` — `tests/test_part3_lists.php` (fallback 3 assertions); `n22/DATA_SOURCES.md` added |
+| 3.4 Cache: purge list pages + home from LiteSpeed on feed refresh; 15-min max age | ✅ DONE | `2929b15` — `tests/test_part3_lists.php` (function-exists, 3 assertions); `functions.php` (ipob_cache_headers, ipob_purge_cache_on_feed_refresh) |
+| 3.5 Tests: fixed-clock fixture (upcoming, open, closed 2d ago, listed); all KPI/tables/empty states agree; stale-block strip | ✅ DONE | `2929b15` — `tests/test_part3_lists.php` (27 assertions); `tests/test_part3_html_builders.py` (22 assertions incl. PHP subprocess) |
 
 ## Part 4 — IPO Hub Page Quality
 | Item | Status | Proof (commit + test) |
