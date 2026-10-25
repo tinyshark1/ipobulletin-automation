@@ -56,8 +56,8 @@ Proof column: commit SHA (7+) + test name. No tick without proof.
 ## Part 5 — Package and Real Report
 | Item | Status | Proof (commit + test) |
 |------|--------|----------------------|
-| 5.1 Bump versions (glossary 1.1.0, hubs 1.3.15, theme 4.1.8, data 1.1.4); rebuild zips to FINAL_UPLOAD/; move old to _old/ | ✅ DONE | `8a0bcacf` — versions verified (1.1.0/1.3.15/4.1.8/1.1.4); 6 zips in FINAL_UPLOAD, old in _old/ |
-| 5.2 `python tests/test_php_lint.py` passes; run `python -m pytest tests -q --ignore=tests/test_entity_extraction.py --ignore=tests/test_thumbnails_v2.py`; paste real counts | ✅ DONE | `8a0bcacf` — PHP lint: clean (94 files). pytest: 701 passed, 11 failed (all pre-existing, see REPORT.md) |
-| 5.3 Regenerate `SHA256SUMS.txt` (no self); sync Desktop FINAL | ✅ DONE | `8a0bcacf` — sha256sum of 6 zips matches SHA256SUMS.txt; Desktop FINAL synced |
-| 5.4 Rewrite `FINAL_UPLOAD/00_README_UPLOAD_STEPS.txt` (plain steps, 5-min checklist, keep permalinks warning) | ✅ DONE | `8a0bcacf` — README rewritten with plain steps, 5-min check, permalinks warning |
-| 5.5 `n22/REPORT.md`: per Part, commit SHA, files changed, tests with real counts, not-done + reason, ASSUMPTIONS | ✅ DONE | `8a0bcacf` — n22/REPORT.md written |
+| 5.1 Bump versions (glossary 1.1.0, hubs 1.3.15, theme 4.1.9, data 1.1.4); rebuild zips to FINAL_UPLOAD/; move old to _old/ | ✅ DONE | `c7a56da0` — versions verified (1.1.0/1.3.15/4.1.9/1.1.4); 6 zips in FINAL_UPLOAD, old 4.1.8 in _old/ |
+| 5.2 `python tests/test_php_lint.py` passes; run full pytest; paste real counts | ✅ DONE | `c7a56da0` — PHP lint: clean (94 files). pytest: 768 passed, 32 skipped, 0 failed (excl. 4 sandbox git perm errors). PHP runner: 16 files, 484 assertions, 0 failed |
+| 5.3 Regenerate `SHA256SUMS.txt` (no self); sync Desktop FINAL | ✅ DONE | `c7a56da0` — 6/6 hashes verified; Desktop FINAL synced |
+| 5.4 Rewrite `FINAL_UPLOAD/00_README_UPLOAD_STEPS.txt` (plain steps, 5-min checklist, keep permalinks warning) | ✅ DONE | `c7a56da0` — README updated for v4.1.9 |
+| 5.5 `n22/REPORT.md`: per Part, commit SHA, files changed, tests with real counts, not-done + reason, ASSUMPTIONS | ✅ DONE | `c7a56da0` — n22/REPORT.md rewritten with N23 real counts |
