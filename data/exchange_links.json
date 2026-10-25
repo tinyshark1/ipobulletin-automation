@@ -26,15 +26,6 @@
   "name": "Adroit Industries (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ADROITIND&series=EQ&type=Past"
  },
- "alpinetexworld": {
-  "dates": [
-   "2026-07-14",
-   "2026-07-16",
-   "2026-07-21"
-  ],
-  "name": "Alpine Texworld Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ALPINETEX&series=EQ&type=Past"
- },
  "anawilwireandengineering": {
   "dates": [
    "2026-08-03",
@@ -134,22 +125,22 @@
   "name": "Bench Mark Infotech Services Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BMISL&series=SME&type=Past"
  },
+ "blspolymers": {
+  "dates": [
+   "2026-10-27",
+   "2026-10-29"
+  ],
+  "name": "BLS Polymers Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BLSPOLY&series=EQ&type=Upcoming"
+ },
  "bonfigliolitransmissions": {
   "dates": [
    "2026-10-15",
-   "2026-10-19"
+   "2026-10-19",
+   "2026-10-23"
   ],
   "name": "Bonfiglioli Transmissions Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BONFIG&series=EQ&type=Active"
- },
- "caliberminingandlogistics": {
-  "dates": [
-   "2026-07-17",
-   "2026-07-21",
-   "2026-07-24"
-  ],
-  "name": "Caliber Mining and Logistics Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CMLL&series=EQ&type=Past"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BONFIG&series=EQ&type=Past"
  },
  "coreintegraconsultingservices": {
   "dates": [
@@ -169,15 +160,6 @@
   "name": "Credent Connect N Care Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CREDENT&series=SME&type=Past"
  },
- "cubehighwaystrust": {
-  "dates": [
-   "2026-07-22",
-   "2026-07-24",
-   "2026-07-31"
-  ],
-  "name": "Cube Highways Trust",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CUBEINVIT&series=IV&type=Past"
- },
  "deepajewellers": {
   "dates": [
    "2026-09-01",
@@ -195,6 +177,14 @@
   ],
   "name": "Dhoot Transmission Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=DHOOTTRANS&series=EQ&type=Past"
+ },
+ "eaaaalternatives": {
+  "dates": [
+   "2026-10-26",
+   "2026-10-28"
+  ],
+  "name": "EAAA India Alternatives Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=EDELALTS&series=EQ&type=Upcoming"
  },
  "elevatecampuses": {
   "dates": [
@@ -235,10 +225,11 @@
  "fusioncx": {
   "dates": [
    "2026-10-14",
-   "2026-10-16"
+   "2026-10-16",
+   "2026-10-22"
   ],
   "name": "Fusion CX Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FUSIONCX&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FUSIONCX&series=EQ&type=Past"
  },
  "gajaalternativeassetmanagement": {
   "dates": [
@@ -279,10 +270,11 @@
  "hdfireprotect": {
   "dates": [
    "2026-10-13",
-   "2026-10-15"
+   "2026-10-15",
+   "2026-10-21"
   ],
   "name": "HD Fire Protect Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HDFIRE&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HDFIRE&series=EQ&type=Past"
  },
  "heromotors": {
   "dates": [
@@ -337,6 +329,14 @@
   ],
   "name": "Jindal Supreme (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JSIPL&series=EQ&type=Past"
+ },
+ "jioplatforms": {
+  "dates": [
+   "2026-10-21",
+   "2026-10-23"
+  ],
+  "name": "Jio Platforms Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JPL&series=EQ&type=Active"
  },
  "junipergreenenergy": {
   "dates": [
@@ -455,15 +455,6 @@
   "name": "Manipal Payment and Identity Solutions Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MPIMANIPAL&series=EQ&type=Past"
  },
- "metalictechnoforge": {
-  "dates": [
-   "2026-07-21",
-   "2026-07-23",
-   "2026-07-28"
-  ],
-  "name": "Metalic Technoforge Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=METALIC&series=SME&type=Past"
- },
  "milkymistdairyfood": {
   "dates": [
    "2026-08-11",
@@ -472,6 +463,14 @@
   ],
   "name": "Milky Mist Dairy Food Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MILKYMIST&series=EQ&type=Past"
+ },
+ "mksonsfinejewels": {
+  "dates": [
+   "2026-10-28",
+   "2026-10-30"
+  ],
+  "name": "M. K. Sons Fine Jewels Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MKSONS&series=EQ&type=Upcoming"
  },
  "molbiodiagnostics": {
   "dates": [
@@ -543,6 +542,14 @@
   ],
   "name": "Papadmalji Agro Foods Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PAPADMALJI&series=SME&type=Past"
+ },
+ "parashealthcare": {
+  "dates": [
+   "2026-10-21",
+   "2026-10-23"
+  ],
+  "name": "Paras Healthcare Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PARASHLTH&series=EQ&type=Active"
  },
  "poojalogistics": {
   "dates": [
@@ -619,10 +626,11 @@
  "ravitaengineeringservices": {
   "dates": [
    "2026-10-14",
-   "2026-10-16"
+   "2026-10-16",
+   "2026-10-22"
   ],
   "name": "Ravita Engineering Services Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RAVITA&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RAVITA&series=SME&type=Past"
  },
  "raysofbeliefforprofitsocialenterprisefpse": {
   "dates": [
@@ -663,19 +671,19 @@
  "sahajanandmedicaltechnologies": {
   "dates": [
    "2026-10-15",
-   "2026-10-19"
+   "2026-10-19",
+   "2026-10-23"
   ],
   "name": "Sahajanand Medical Technologies Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMT&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMT&series=EQ&type=Past"
  },
- "sbifundsmanagement": {
+ "sfcenvironmentaltechnologies": {
   "dates": [
-   "2026-07-14",
-   "2026-07-16",
-   "2026-07-21"
+   "2026-10-27",
+   "2026-10-29"
   ],
-  "name": "SBI Funds Management Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SBIFUNDS&series=EQ&type=Past"
+  "name": "SFC Environmental Technologies Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFCTECH&series=EQ&type=Upcoming"
  },
  "shahinvestorshome": {
   "dates": [
@@ -841,18 +849,20 @@
  "tonboimaging": {
   "dates": [
    "2026-10-15",
-   "2026-10-19"
+   "2026-10-19",
+   "2026-10-23"
   ],
   "name": "Tonbo Imaging India Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TONBO&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TONBO&series=EQ&type=Past"
  },
  "vaibhavvyapaar": {
   "dates": [
    "2026-10-13",
-   "2026-10-15"
+   "2026-10-15",
+   "2026-10-21"
   ],
   "name": "Vaibhav Vyapaar Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LOANFRONT&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LOANFRONT&series=SME&type=Past"
  },
  "varmoragranito": {
   "dates": [
@@ -902,9 +912,10 @@
  "zetwerkmanufacturingbusinesses": {
   "dates": [
    "2026-10-15",
-   "2026-10-19"
+   "2026-10-19",
+   "2026-10-23"
   ],
   "name": "Zetwerk Manufacturing Businesses Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ZETWERK&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ZETWERK&series=EQ&type=Past"
  }
 }

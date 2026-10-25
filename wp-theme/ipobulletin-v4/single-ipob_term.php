@@ -22,10 +22,26 @@ while ( have_posts() ) :
 
 	<article class="entry-content" style="font-size:16px; line-height:1.7;"><?php the_content(); ?></article>
 
+	<?php
+	$term_id  = get_the_ID();
+	$kind         = get_post_meta( $term_id, '_ipob_kind', true );
+	$official_url = get_post_meta( $term_id, '_ipob_official_url', true );
+	?>
+
 	<?php if ( $example ) : ?>
 		<section class="hero-card" style="margin:18px 0;">
 			<h2 style="font-size:16px; margin:0 0 8px;">Worked example</h2>
 			<p style="margin:0;"><?php echo esc_html( $example ); ?></p>
+		</section>
+	<?php endif; ?>
+
+	<?php if ( 'entity' === $kind && $official_url ) : ?>
+		<section class="hero-card" style="margin:18px 0;">
+			<a href="<?php echo esc_url( $official_url ); ?>"
+			   class="button button-primary"
+			   target="_blank" rel="noopener noreferrer">
+				Official website &rarr;
+			</a>
 		</section>
 	<?php endif; ?>
 
