@@ -120,5 +120,21 @@
       "reason": "Issue closed, awaiting allotment and listing"
     },
     "updated_at": "2026-10-25T10:27:48.121149+05:30"
+  },
+  "2747": {
+    "hash": "599506ca3e17f46000322aec49dad16b3376571bc9a1d18e8081e850c5531f9e",
+    "facts": {
+      "milestone": "awaiting-listing",
+      "total_sub": "5.71x",
+      "qib_sub": "12.68x",
+      "nii_sub": "6.55x",
+      "retail_sub": "1.39x",
+      "employee_sub": "2.40x",
+      "registrar": "MUFG Intime India Private Limited (formerly Link Intime India Private Limited)",
+      "price_band": "{'min': 1700.0, 'max': 1785.0, 'currency': 'INR'}",
+      "issue_size": "{'shares': None, 'amount': None} Cr",
+      "reason": "Issue closed, awaiting allotment and listing"
+    },
+    "updated_at": "2026-10-25T11:28:09.495355+05:30"
   }
 }
