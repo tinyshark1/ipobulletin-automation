@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6572,
+      "title": "FPIs Offload ₹48,056 Cr in Equities: Crude Surge Past $100 Hits Market Liquidity",
+      "link": "https://ipobulletin.com/2026/10/fpis-offload-equities-crude-surge.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-25 07:58:54 AM IST"
+    },
+    {
       "id": 6567,
       "title": "Primary Market Liquidity: 5 Offerings Seek ₹2,581 Cr as Mega Debut Looms",
       "link": "https://ipobulletin.com/2026/10/primary-market-liquidity-offerings-seek.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/dow-sinks-points-tech-valuations.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-24 03:00:12 AM IST"
-    },
-    {
-      "id": 6321,
-      "title": "Apple iPhone Duo Display Cracks: Hardware Risks & Supply Chain Scrutiny",
-      "link": "https://ipobulletin.com/2026/10/apple-iphone-duo-display-cracks.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-24 01:58:35 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-25 07:01:17 AM IST",
+  "last_updated_at": "2026-10-25 07:58:54 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-25 07:01:17 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-25 07:58:54 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-25T13:28:54+05:30",
+      "outcome": "published",
+      "reason": "#6572",
+      "run_id": "40174686173",
+      "run_number": "1634",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 151,
+        "posts": [
+          6572
+        ]
+      }
+    },
     {
       "at": "2026-10-25T12:31:17+05:30",
       "outcome": "published",
@@ -984,25 +1003,6 @@
         "candidates": 171,
         "posts": [
           6217
-        ]
-      }
-    },
-    {
-      "at": "2026-10-21T17:28:26+05:30",
-      "outcome": "published",
-      "reason": "#6210",
-      "run_id": "39595717838",
-      "run_number": "1560",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 167,
-        "posts": [
-          6210
         ]
       }
     }
