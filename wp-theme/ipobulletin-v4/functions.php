@@ -546,7 +546,7 @@ function ipob_hub_url( $name, $slug = '' ) {
  * Counters, rows, cards, menus and hubs all call this, so they cannot disagree.
  */
 function ipob_issue_status( $row ) {
-	$today   = gmdate( 'Y-m-d' );
+	$today   = current_time( 'Y-m-d' );  // site timezone (Asia/Kolkata), not UTC
 	$open    = substr( (string) ( $row['open_date'] ?? '' ), 0, 10 );
 	$close   = substr( (string) ( $row['close_date'] ?? '' ), 0, 10 );
 	$allot   = substr( (string) ( $row['allotment_date'] ?? '' ), 0, 10 );
