@@ -1,4 +1,5 @@
-/* IPO Bulletin Glossary — hover/focus/tap card (v1.1.0) */
+.ipob-term{text-decoration:underline;}
+/* IPO Bulletin Glossary — hover/focus/tap card (v1.1.1) */
 
 .ipob-glossary-card {
 	position: fixed;
@@ -17,6 +18,7 @@
 .ipob-glossary-card[aria-hidden="false"] {
 	visibility: visible;
 	opacity: 1;
+	pointer-events: auto;
 }
 
 .ipob-card-inner {
@@ -79,7 +81,7 @@
 }
 
 .ipob-card-readmore:hover {
-	text-decoration:underline;
+	text-decoration: underline;
 }
 
 /* Compact on very small screens. */

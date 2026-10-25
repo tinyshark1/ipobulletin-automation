@@ -159,7 +159,8 @@ function ipob_hubs_ipo_view( $term ) {
 		'posts'           => $posts,
 		'latest'          => array_slice( array_reverse( $posts ), 0, 5 ),
 		'stock_term'      => $stock_term,
-		'indexable'       => count( $posts ) >= 2 && ( $confirmed_dates || ! empty( $blocks['gmp'] ) || ! empty( $blocks['subscription'] ) || ! empty( $blocks['overview'] ) ),
+		// N27 §3: Hub is indexable if it has name, status from dates, price band or dates, or About block; noindex only when both dates and price band are missing
+		'indexable'       => ! empty( $term->name ) && ( $confirmed_dates || ! empty( $blocks['price']['price_high'] ) || ! empty( $meta['price_band'] ) || ! empty( $meta['company_profile'] ) || ! empty( $meta['about'] ) || ! empty( $blocks['overview'] ) ),
 	);
 }
 

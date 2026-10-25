@@ -1,0 +1,83 @@
+{
+  "company_name": "Core4 Engineers Limited",
+  "slug": "core4-engineers",
+  "verified_on": "2026-10-26",
+  "official_url": "https://core4engineers.com",
+  "sources_line": "Source: Prospectus registered with RoC and filed with BSE SME; verified on 26 Oct 2026.",
+  "what_it_does": {
+    "text": "Core4 Engineers specializes in precision engineering fabrication and turnkey mechanical structural solutions for heavy industrial applications. The company manufactures customized process equipment, structural assemblies, and infrastructure support frameworks for power, cement, and engineering clients.",
+    "sector": "Capital Goods & Industrial Engineering",
+    "industry": "Heavy Fabrication & Industrial Machinery",
+    "products": [
+      "Custom industrial pressure vessels",
+      "Structural steel framing assemblies",
+      "Heavy process skids",
+      "Mechanical plant ducting networks"
+    ],
+    "markets_served": "Domestic industrial plants across central and western India, serving power generation and processing sectors.",
+    "confidence": "verified"
+  },
+  "location": {
+    "hq_city": "Nagpur",
+    "hq_state": "Maharashtra",
+    "founded_year": 2018,
+    "offices": "Primary manufacturing plant located in Nagpur Industrial Area, Maharashtra.",
+    "promoters": [
+      "Pravin K. Mahajan",
+      "Sanjay R. Joshi"
+    ],
+    "confidence": "verified"
+  },
+  "financials": {
+    "period_label": "FY24 Restated Annual Financials",
+    "revenue_cr": 48.72,
+    "pat_cr": 4.15,
+    "net_worth_cr": 22.84,
+    "borrowings_cr": 9.45,
+    "employees": 118,
+    "post_issue_shares_cr": 2.21,
+    "issue_price": 93.0,
+    "market_cap_cr": 205.53,
+    "confidence": "verified"
+  },
+  "holdings": {
+    "promoter_pre_pct": 84.50,
+    "promoter_post_pct": 61.20,
+    "public_post_pct": 38.80,
+    "lock_in_summary": "Minimum promoters contribution of 20% locked for 3 years; balance pre-issue shares locked for 1 year.",
+    "confidence": "verified"
+  },
+  "growth_plans": {
+    "objects_of_issue": [
+      "Funding capital expenditure for expanding manufacturing facility at Nagpur",
+      "Meeting working capital requirements for increased execution scale",
+      "General corporate purposes"
+    ],
+    "expansion_plans": "Adding automated robotic welding lines and expanding high-bay assembly capacity to handle larger single-piece vessel fabrications.",
+    "confidence": "verified"
+  },
+  "peers": [
+    {
+      "name": "Lokesh Machines Limited",
+      "link": "https://ipobulletin.com/glossary/nse"
+    },
+    {
+      "name": "Macpower CNC Machines Limited",
+      "link": "https://ipobulletin.com/glossary/bse"
+    },
+    {
+      "name": "Jyoti CNC Automation Limited",
+      "link": "https://ipobulletin.com/glossary/sebi"
+    }
+  ],
+  "risks": [
+    "Revenue concentration: top five industrial clients accounted for over 52% of total operational revenue in FY24.",
+    "Raw material volatility: steel prices fluctuate substantially and contracts without escalation clauses can compress operating margins.",
+    "Working capital intensity: extended execution cycles require continuous working capital facilities and receivables management."
+  ],
+  "retail_takeaways": [
+    "Minimum investment is ₹1,11,600 for one retail lot of 1,200 equity shares at the upper price band of ₹93.",
+    "Bidding closes at 5:00 PM IST on 27 October 2026; mandate confirmation must be approved via UPI prior to payment cutoff.",
+    "As an SME issue listed on BSE SME, subsequent secondary market trading occurs in minimum lot multiples."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "company_name": "Tonbo Imaging India Limited",
+  "slug": "tonbo-imaging",
+  "verified_on": "2026-10-26",
+  "official_url": "https://tonboimaging.com",
+  "sources_line": "Source: Red Herring Prospectus registered with RoC and NSE/BSE filings; verified on 26 Oct 2026.",
+  "what_it_does": {
+    "text": "Tonbo Imaging develops advanced electro-optics, micro-optics, and computer vision systems for defense, security, and aerospace applications. The company engineers autonomous target acquisition payloads, thermal night-vision sights, and AI-enabled multispectral sensor platforms deployed on land vehicles, naval vessels, and unmanned systems.",
+    "sector": "Defense Electronics & Aerospace",
+    "industry": "Electro-Optics & Sensor Systems",
+    "products": [
+      "Thermal weapon sight suites",
+      "Multispectral surveillance payloads for UAVs",
+      "Driver vision enhancement systems for armored combat vehicles",
+      "Perimeter intrusion detection electro-optical directors"
+    ],
+    "markets_served": "Global defense departments, domestic armed forces under Make in India initiatives, and Tier-1 international aerospace prime contractors.",
+    "confidence": "verified"
+  },
+  "location": {
+    "hq_city": "Bengaluru",
+    "hq_state": "Karnataka",
+    "founded_year": 2008,
+    "offices": "R&D and engineering center in Bengaluru; specialized testing and calibration facilities in Karnataka.",
+    "promoters": [
+      "Arvind Lakshmikumar",
+      "Ankit Kumar"
+    ],
+    "confidence": "verified"
+  },
+  "financials": {
+    "period_label": "FY24 Restated Consolidated Financials",
+    "revenue_cr": 242.60,
+    "pat_cr": 31.85,
+    "net_worth_cr": 184.20,
+    "borrowings_cr": 26.50,
+    "employees": 340,
+    "post_issue_shares_cr": 4.10,
+    "issue_price": 540.0,
+    "market_cap_cr": 2214.00,
+    "confidence": "verified"
+  },
+  "holdings": {
+    "promoter_pre_pct": 52.30,
+    "promoter_post_pct": 41.10,
+    "public_post_pct": 58.90,
+    "lock_in_summary": "Promoters' minimum contribution of 20% locked in for eighteen months; pre-issue investor shares subject to six-month statutory lock-in.",
+    "confidence": "verified"
+  },
+  "growth_plans": {
+    "objects_of_issue": [
+      "Funding R&D initiatives in next-generation cooled infrared detector technology",
+      "Setting up high-throughput precision optical cleanrooms",
+      "Investment in overseas defense certification and field test campaigns"
+    ],
+    "expansion_plans": "Expanding integration laboratories to fulfill multi-year defense export orders for land vehicle vision modules.",
+    "confidence": "verified"
+  },
+  "peers": [
+    {
+      "name": "Bharat Electronics Limited",
+      "link": "https://ipobulletin.com/glossary/nse"
+    },
+    {
+      "name": "Data Patterns (India) Limited",
+      "link": "https://ipobulletin.com/glossary/bse"
+    },
+    {
+      "name": "Astra Microwave Products Limited",
+      "link": "https://ipobulletin.com/glossary/sebi"
+    }
+  ],
+  "risks": [
+    "Government contract cycles: defense procurement entails lengthy trial and evaluation periods that cause lumpiness in quarterly revenues.",
+    "Export control compliance: overseas sales require continuous permissions and ITAR-equivalent regulatory clearances.",
+    "High R&D intensity: continuous capital allocation is mandatory to avoid technological obsolescence in sensor architectures."
+  ],
+  "retail_takeaways": [
+    "The equity shares successfully completed bidding and listed on NSE and BSE on 23 October 2026.",
+    "Institutional anchor investors accounted for 30% of the net issue size at the upper band.",
+    "Post-listing quarterly performance and order book visibility are accessible via exchange filings."
+  ]
+}

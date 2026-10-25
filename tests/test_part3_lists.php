@@ -32,7 +32,7 @@ function add_filter() {}
 function do_action() {}
 function remove_action() {}
 function remove_filter() {}
-function get_option( $k, $d = false ) { return $d; }
+function get_option( $k, $d = false ) { return $GLOBALS['WP_OPTIONS'][ $k ] ?? $d; }
 function update_option() { return true; }
 function _x() {} function __() {} function _e() {} function _n() {}
 function is_wp_error() { return false; }
@@ -273,6 +273,7 @@ foreach ( array(
 	'ipob_purge_cache_on_feed_refresh',
 	'ipob_field_filled',
 	'ipob_merge_fields',
+	'ipob_gmp_history',
 ) as $fn ) {
 	$code = extract_fn( $src, $fn );
 	if ( $code !== '' && ! function_exists( $fn ) ) {
@@ -287,7 +288,7 @@ function check( $label, $cond, $detail = '' ) {
 	else { $GLOBALS['r']['fail']++; echo "FAIL $label" . ( '' !== $detail ? " [$detail]" : '' ) . "\n"; }
 }
 
-check( 'extracted all 9 target functions', $extracted === 9, "got $extracted" );
+check( 'extracted all 10 target functions', $extracted === 10, "got $extracted" );
 
 // ---- fixture data: today = 2026-10-24 ----
 $open = array( 'name' => 'OpenCo', 'symbol' => 'OPEN', 'status' => 'open',
@@ -409,6 +410,44 @@ $with_both = array(
 );
 $unchanged = ipob_fallback_closed_listed( $with_both );
 check( 'fallback returns original when both present', count( $unchanged ) === 2 );
+
+// ---- 3.8: N26 Stale closed rows (>10 days without listing date is Closed) ----
+$stale_row = array(
+	'name' => 'StaleCo',
+	'open_date' => '2026-10-01',
+	'close_date' => '2026-10-09',
+	'listing_date' => '',
+	'status' => 'closed',
+);
+check( 'closed >10 days with no listing date is Closed', 'Closed' === ipob_issue_status( $stale_row ) );
+
+$recent_closed_row = array(
+	'name' => 'RecentCo',
+	'open_date' => '2026-10-15',
+	'close_date' => date( 'Y-m-d', strtotime( '-5 days' ) ),
+	'listing_date' => '',
+	'status' => 'closed',
+);
+check( 'closed <=10 days with no listing date is Recently closed', 'Recently closed' === ipob_issue_status( $recent_closed_row ) );
+
+// ---- 3.9: N26 GMP history zero quote filtering ----
+$GLOBALS['WP_OPTIONS']['ipob_gmp_history'] = array(
+	'core4-engineers' => array(
+		array( 'date' => '2026-10-24', 'gmp' => 0 ),
+		array( 'date' => '2026-10-25', 'gmp' => '0.0' ),
+		array( 'date' => '2026-10-26', 'gmp' => '₹0' ),
+		array( 'date' => '2026-10-27', 'gmp' => 15 ),
+	)
+);
+$hist = ipob_gmp_history( 'core4-engineers' );
+check( 'gmp history filters out 0 quotes', count( $hist ) === 1 );
+check( 'gmp history keeps positive quote', isset( $hist[0]['gmp'] ) && 15 == $hist[0]['gmp'] );
+
+// ---- 3.10: N26 Open IPOs dangling comma rewrite ----
+$raw_intro = 'Live tracker for <strong>Currently Open Indian IPOs</strong> (October 2026), confirmed issues <strong>opening next</strong>, and the <strong>upcoming IPO pipeline for October — December 2026</strong> across NSE and BSE (Mainboard &amp; SME). Automatically updated as bidding windows open and close.';
+$cleaned_intro = ipob_editor_intro( $raw_intro );
+check( 'open ipos dangling comma sentence rewritten', false === strpos( $cleaned_intro, 'confirmed issues <strong>opening next</strong>,' ) );
+check( 'open ipos clean intro contains main sentence', false !== strpos( $cleaned_intro, 'Live tracker for <strong>Currently Open Indian IPOs</strong> across NSE and BSE' ) );
 
 echo "\n" . str_repeat( '-', 60 ) . "\n";
 echo $r['fail'] ? 'FAILURES: ' . $r['fail'] . ' / ' . ($r['pass'] + $r['fail']) . "\n" : 'ALL TESTS PASSED (' . $r['pass'] . " assertions)\n";

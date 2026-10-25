@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IPO Bulletin Data Bridge
  * Description: Receives the pipeline's IPO data (cache over REST), stores it in one non-autoloaded option, exposes a public read-only feed, and keeps one hub page per IPO up to date. No HTML is ever stored.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin

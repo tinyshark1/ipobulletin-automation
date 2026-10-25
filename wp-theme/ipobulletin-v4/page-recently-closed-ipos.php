@@ -8,9 +8,19 @@ get_header();
 
 $rows = function_exists( 'ipob_all_issues' ) ? ipob_all_issues() : array();
 $rows = function_exists( 'ipob_fallback_closed_listed' ) ? ipob_fallback_closed_listed( $rows ) : $rows;
-$closed = array_values( array_filter( $rows, function ( $r ) {
-	return is_array( $r ) && function_exists( 'ipob_issue_status' ) && 'Recently closed' === ipob_issue_status( $r );
-} ) );
+$closed = array();
+$seen_closed = array();
+foreach ( $rows as $r ) {
+	if ( ! is_array( $r ) || empty( $r['name'] ) ) continue;
+	if ( function_exists( 'ipob_is_excluded' ) && ipob_is_excluded( $r['name'] ) ) continue;
+	if ( 'Recently closed' === ipob_issue_status( $r ) || 'Closed' === ipob_issue_status( $r ) ) {
+		$key = strtolower( trim( $r['slug'] ?? $r['name'] ) );
+		if ( ! isset( $seen_closed[ $key ] ) ) {
+			$seen_closed[ $key ] = true;
+			$closed[] = $r;
+		}
+	}
+}
 usort( $closed, function ( $a, $b ) { return strcmp( (string) ( $b['close_date'] ?? '' ), (string) ( $a['close_date'] ?? '' ) ); } );
 $store = function_exists( 'ipob_data_get' ) ? ipob_data_get() : array( 'updated_at' => '', 'age' => null );
 $as_of     = '';

@@ -51,11 +51,65 @@ logger = logging.getLogger("push_ipo_data")
 
 CACHE = Path(__file__).resolve().parent.parent / "data" / "ipoguru_cache.json"
 EXCLUSIONS_FILE = Path(__file__).resolve().parent.parent / "n25" / "exclusions.json"
+REJECTED_ROWS_FILE = Path(__file__).resolve().parent.parent / "n26" / "REJECTED_ROWS.md"
 ENDPOINT = "/wp-json/ipob/v1/ipo-data"
 MAX_ROWS = 400
 
 STATUS_SUFFIX_RE = re.compile(r"\s+(?:Closed|Open|Upcoming)$", re.IGNORECASE)
 STOPWORDS_RE = re.compile(r"\b(?:limited|ltd|ipo|private|pvt|india|sme|the)\b", re.IGNORECASE)
+CURRENCY_SYMBOLS = set("₹$€£¥\u20b9\u0024\u20ac\u00a3\u00a5")
+TEST_NAME_PATTERNS = re.compile(r"\b(?:safezone|dummy|test\s*company)\b", re.IGNORECASE)
+
+
+def is_valid_company_name(name: str) -> Tuple[bool, str]:
+    """Validate company name against junk rules.
+    
+    Rules:
+      - must contain at least 3 letters
+      - must not start with a currency symbol or digit-only
+      - must not be a synthetic test fixture name (e.g. Safezone)
+    """
+    if not name or not name.strip():
+        return False, "empty name"
+    s = name.strip()
+    if s[0] in CURRENCY_SYMBOLS:
+        return False, "starts with currency symbol"
+    letters = re.findall(r"[A-Za-z]", s)
+    if len(letters) < 3:
+        return False, f"fewer than 3 letters ({len(letters)} found)"
+    # Pure numbers and punctuation
+    if not re.search(r"[A-Za-z]", s):
+        return False, "no letters in name"
+    if TEST_NAME_PATTERNS.search(s):
+        return False, "synthetic test name pattern"
+    return True, ""
+
+
+def write_rejected_rows_log(rejects: List[dict], path: Optional[Path] = None) -> None:
+    """Record rejected rows into Markdown table with source id."""
+    p = path or REJECTED_ROWS_FILE
+    p.parent.mkdir(parents=True, exist_ok=True)
+    lines = [
+        "# N26 Rejected Rows Log",
+        "",
+        f"Generated: {datetime.now(timezone.utc).isoformat()}",
+        "",
+        "| Source ID | Bucket | Raw Name | Reason |",
+        "| :--- | :--- | :--- | :--- |",
+    ]
+    seen = set()
+    for r in rejects:
+        sig = (r.get("id"), r.get("name"), r.get("reason"))
+        if sig in seen:
+            continue
+        seen.add(sig)
+        row_id = str(r.get("id") if r.get("id") is not None else "-")
+        raw_name = str(r.get("name", "")).replace("|", "\\|")
+        reason = str(r.get("reason", ""))
+        bucket = str(r.get("bucket", ""))
+        lines.append(f"| {row_id} | {bucket} | `{raw_name}` | {reason} |")
+    lines.append("")
+    p.write_text("\n".join(lines), encoding="utf-8")
 
 
 def _num(value: Any) -> Optional[float]:
@@ -285,15 +339,32 @@ def clean_and_dedup_api_rows(
     is_gmp_bucket: bool,
     exclusions: List[str],
     today_ist: Optional[str] = None,
+    rejects: Optional[List[dict]] = None,
 ) -> List[dict]:
-    """Clean API rows, filter exclusions, and deduplicate by match key."""
+    """Clean API rows, filter exclusions, validate names, and deduplicate by match key."""
     grouped: Dict[str, dict] = {}
+    bucket_label = "gmp" if is_gmp_bucket else "upcoming"
 
     for raw in raw_list:
         if not isinstance(raw, dict):
             continue
         raw_name = raw.get("ipo_name") or raw.get("name") or ""
-        if not raw_name or is_excluded(raw_name, exclusions):
+        row_id = raw.get("id")
+
+        if not raw_name:
+            if rejects is not None:
+                rejects.append({"id": row_id, "name": "", "reason": "empty name", "bucket": bucket_label})
+            continue
+
+        valid, reason = is_valid_company_name(raw_name)
+        if not valid:
+            if rejects is not None:
+                rejects.append({"id": row_id, "name": raw_name, "reason": reason, "bucket": bucket_label})
+            continue
+
+        if is_excluded(raw_name, exclusions):
+            if rejects is not None:
+                rejects.append({"id": row_id, "name": raw_name, "reason": "excluded non-IPO entity", "bucket": bucket_label})
             continue
 
         std_row = _api_row_to_standard(raw, is_gmp_bucket=is_gmp_bucket, today_ist=today_ist)
@@ -384,8 +455,25 @@ def _prune_payload(payload: dict) -> None:
     for bucket in ("gmp", "ipos"):
         for row in payload.get(bucket, []):
             for key in list(row):
-                if row[key] in ("", 0, "0", None) and key not in ("gmp", "sources_n"):
+                if row[key] in ("", 0, "0", None) and key not in ("gmp", "sources_n", "pipeline"):
                     del row[key]
+
+
+def fetch_current_bridge(url: Optional[str] = None, timeout: int = 10) -> Optional[dict]:
+    """Read the current public bridge payload from /wp-json/ipob/v1/ipo-data for last known good values."""
+    if not url:
+        url = os.getenv("WORDPRESS_URL") or "https://ipobulletin.com"
+    endpoint_url = url.rstrip("/") + ENDPOINT
+    try:
+        req = urllib.request.Request(endpoint_url, headers={"User-Agent": "IPO-Bulletin-Data/1.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if resp.status == 200:
+                data = json.loads(resp.read().decode("utf-8"))
+                if isinstance(data, dict):
+                    return data
+    except Exception as e:
+        logger.info("Could not fetch current bridge from %s: %s", endpoint_url, e)
+    return None
 
 
 def merge_api_and_cache(
@@ -394,21 +482,62 @@ def merge_api_and_cache(
     exclusions: Optional[List[str]] = None,
     accuracy: Optional[dict] = None,
     today_ist: Optional[str] = None,
+    bridge_data: Optional[dict] = None,
+    record_rejects: bool = True,
 ) -> dict:
-    """Build unified payload with API as primary source and IPOGuru as fallback/gap-filler."""
+    """Build unified payload with API as primary source, keeping last known good from bridge and IPOGuru cache."""
     if exclusions is None:
         exclusions = load_exclusions()
 
     raw_gmp = api_bundle.get("gmp") or []
     raw_upcoming = api_bundle.get("upcoming") or []
 
+    rejects_log: List[dict] = []
+
     # 1. Clean and deduplicate API rows
-    api_gmp_rows = clean_and_dedup_api_rows(raw_gmp, is_gmp_bucket=True, exclusions=exclusions, today_ist=today_ist)
-    api_ipo_rows = clean_and_dedup_api_rows(raw_upcoming, is_gmp_bucket=False, exclusions=exclusions, today_ist=today_ist)
+    api_gmp_rows = clean_and_dedup_api_rows(raw_gmp, is_gmp_bucket=True, exclusions=exclusions, today_ist=today_ist, rejects=rejects_log)
+    api_ipo_rows = clean_and_dedup_api_rows(raw_upcoming, is_gmp_bucket=False, exclusions=exclusions, today_ist=today_ist, rejects=rejects_log)
+
+    if record_rejects and rejects_log:
+        write_rejected_rows_log(rejects_log)
 
     # Index API rows by match key
     gmp_by_key = {company_match_key(r["name"]): r for r in api_gmp_rows}
     ipo_by_key = {company_match_key(r["name"]): r for r in api_ipo_rows}
+
+    # Cross-populate: ensure any company with a GMP row is also present in IPOs bucket (e.g. Core4 Engineers)
+    for key, g_row in gmp_by_key.items():
+        if key not in ipo_by_key:
+            ipo_copy = dict(g_row)
+            ipo_copy["gmp"] = None
+            ipo_copy["gmp_percent"] = None
+            ipo_copy["gmp_updated"] = ""
+            ipo_copy["sources_n"] = 0
+            ipo_by_key[key] = ipo_copy
+
+    # 2. Keep last known good: fill empty fields from current bridge data
+    if bridge_data and isinstance(bridge_data, dict):
+        for b_row in bridge_data.get("ipos", []):
+            if not isinstance(b_row, dict) or not b_row.get("name"):
+                continue
+            b_key = company_match_key(b_row["name"])
+            if b_key in ipo_by_key:
+                merged, _ = _merge_two_rows(ipo_by_key[b_key], b_row)
+                ipo_by_key[b_key] = merged
+            if b_key in gmp_by_key:
+                merged, _ = _merge_two_rows(gmp_by_key[b_key], b_row)
+                gmp_by_key[b_key] = merged
+
+        for b_row in bridge_data.get("gmp", []):
+            if not isinstance(b_row, dict) or not b_row.get("name"):
+                continue
+            b_key = company_match_key(b_row["name"])
+            if b_key in gmp_by_key:
+                merged, _ = _merge_two_rows(gmp_by_key[b_key], b_row)
+                gmp_by_key[b_key] = merged
+            if b_key in ipo_by_key:
+                merged, _ = _merge_two_rows(ipo_by_key[b_key], b_row)
+                ipo_by_key[b_key] = merged
 
     any_cache_merged = False
 
@@ -475,6 +604,15 @@ def merge_api_and_cache(
         elif accuracy.get("ipos_measured") and accuracy.get("within_10_pct"):
             track_record["within_10_count"] = int(round(accuracy["ipos_measured"] * accuracy["within_10_pct"] / 100))
 
+    # Re-derive status and tag dateless upcoming issues as pipeline
+    for key, r in ipo_by_key.items():
+        r["status"] = derive_status(r.get("open_date"), r.get("close_date"), r.get("listing_date"), today_ist=today_ist)
+        if r["status"] == "upcoming" and not r.get("open_date"):
+            r["pipeline"] = True
+
+    for key, r in gmp_by_key.items():
+        r["status"] = derive_status(r.get("open_date"), r.get("close_date"), r.get("listing_date"), today_ist=today_ist)
+
     final_gmp = list(gmp_by_key.values())[:MAX_ROWS]
     final_ipos = list(ipo_by_key.values())[:MAX_ROWS]
 
@@ -530,9 +668,12 @@ def main(argv=None) -> int:
     api_bundle = ipob_api_client.fetch_site_bundle()
     accuracy = ipob_api_client.fetch_accuracy()
 
+    # Fetch current bridge payload for 'keep last known good' and shrink guard
+    current_bridge = fetch_current_bridge()
+
     if api_bundle is not None:
         print("[IPO DATA] API online: building payload from API with cache fallback")
-        payload = merge_api_and_cache(api_bundle, cache, accuracy=accuracy)
+        payload = merge_api_and_cache(api_bundle, cache, accuracy=accuracy, bridge_data=current_bridge)
     else:
         print("[IPO DATA] API unavailable: falling back to IPOGuru cache")
         payload = build_payload_from_cache_only(cache)
@@ -543,6 +684,14 @@ def main(argv=None) -> int:
     if not gmp_rows and not ipo_rows:
         print("[IPO DATA] Both API and cache have no gmp or ipos rows; nothing sent")
         return 0
+
+    # Scheduler safety: shrink guard (<50% of current bridge rows)
+    if current_bridge:
+        curr_total = len(current_bridge.get("ipos", [])) + len(current_bridge.get("gmp", []))
+        new_total = len(ipo_rows) + len(gmp_rows)
+        if curr_total > 0 and new_total < 0.5 * curr_total:
+            print(f"[IPO DATA] refusing shrink: new rows {new_total} < 50% of current {curr_total}")
+            return 0
 
     print(
         f"[IPO DATA] payload: {len(gmp_rows)} gmp rows, {len(ipo_rows)} ipo rows, "

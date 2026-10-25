@@ -80,7 +80,7 @@ def gemini_extract(text: str, name: str) -> dict:
             "(2) financials: last 3 years and latest quarter, revenue and PAT, as table rows; "
             "(3) objects: list of objects of the issue; (4) reservation: QIB/NII/Retail percentages; "
             "(5) strengths and (6) risks: 3-5 short points each, drawn from the risk factors; "
-            "(7) lead_manager. Use ONLY facts in the text. Return strict JSON with those keys. "
+            "(7) lead_manager; (8) company_profile adhering to N27 schema with per-field confidence. Use ONLY facts in the text. Return strict JSON with those keys. "
             "Never copy sentences from the document.\n\n" + text[:120000])}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
     }
@@ -110,7 +110,7 @@ def plan_for(ipo: dict, cache_dir: Path) -> dict:
         return out
     src_numbers = numbers_in(text)
     generated = gemini_extract(text, name)
-    for key in ("brief", "financials", "objects", "reservation", "strengths", "risks", "lead_manager"):
+    for key in ("brief", "financials", "objects", "reservation", "strengths", "risks", "lead_manager", "company_profile"):
         if key not in generated:
             continue
         values = generated[key] if isinstance(generated[key], list) else [generated[key]]

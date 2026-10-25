@@ -4,7 +4,7 @@ Theme URI: https://ipobulletin.com/
 Author: IPO Bulletin Team
 Author URI: https://ipobulletin.com/about-us/
 Description: Modern Fintech Theme for IPO Bulletin (Theme 4.0.5: API-Only Markets Feed, Honest Attribution, Core Web Vitals)
-Version: 4.1.13
+Version: 4.1.14
 License: GNU General Public License v2 or later
 Text Domain: ipobulletin
 */
@@ -13,6 +13,7 @@ Text Domain: ipobulletin
   --bg-page: #F8FAFC;
   --bg-surface: #FFFFFF;
   --bg-card: #FFFFFF;
+  --card: #FFFFFF;
   --bg-card-hover: #F1F5F9;
   --text-main: #0F172A;
   --text-muted: #64748B;
@@ -39,6 +40,7 @@ Text Domain: ipobulletin
   --bg-page: #0B0F19;
   --bg-surface: #111827;
   --bg-card: #1E293B;
+  --card: #1E293B;
   --bg-card-hover: #283548;
   --text-main: #F8FAFC;
   --text-muted: #94A3B8;
@@ -618,10 +620,10 @@ table.ipob-table {
   text-align: left;
 }
 table.ipob-table th {
-  background: var(--bg-page);
+  background: var(--bg-surface);
   padding: 12px 16px;
-  font-weight: 600;
-  color: var(--text-muted);
+  font-weight: 700;
+  color: var(--text-main);
   font-size: 12px;
   text-transform: uppercase;
   border-bottom: 1px solid var(--border-color);
@@ -1857,7 +1859,7 @@ body.category-guides form.ipob-follow {
 details.ipob-tl-day summary{cursor:pointer; color:var(--text-muted);}
 
 /* Part 5: readable tables and a clean card grid (AA contrast by computed values, tested) */
-.ipo-table thead th{position:sticky; top:0; z-index:2; background:var(--card, #fff); box-shadow:0 1px 0 var(--border, rgba(0,0,0,.12));}
+.ipo-table thead th{position:sticky; top:0; z-index:2; background:var(--card, #ffffff); color:var(--text-main); box-shadow:0 1px 0 var(--border-color, rgba(0,0,0,.12));}
 .ipo-table tbody tr:nth-child(even){background:rgba(148,163,184,.06);}
 .ipo-table-scroll{position:relative; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin;}
 .ipo-table-scroll::after{content:""; position:sticky; right:0; display:block; width:24px; height:100%; background:linear-gradient(90deg, transparent, rgba(0,0,0,.06)); pointer-events:none;}
@@ -1868,3 +1870,187 @@ details.ipob-tl-day summary{cursor:pointer; color:var(--text-muted);}
 .badge-board.sme{background:rgba(245,158,11,.14); color:#b45309;}
 .ipob-status-pill[data-status="recently closed"],.ipob-status-pill[data-status="closed"]{background:rgba(245,158,11,.14); color:#b45309; border-color:rgba(245,158,11,.35);}
 .ipob-status-pill[data-status="allotment out"]{background:rgba(139,92,246,.14); color:#7c3aed; border-color:rgba(139,92,246,.35);}
+
+
+/* N27 §1: Compact balanced research grid (8 small cards: 4x2 desktop, 2 cols tablet, 1 col phone) */
+.research-card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.research-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm, 8px);
+  background: var(--bg-card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.research-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.research-card-media {
+  display: block;
+  width: 84px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.research-card-media img,
+.research-card-media .card-category-tile {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.research-card-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-grow: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.research-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.research-cat-chip {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.research-card-date {
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.research-card-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.research-card-title a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.research-card-title a:hover {
+  color: var(--brand-accent);
+}
+
+@media (min-width: 600px) {
+  .research-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .research-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    max-height: 270px;
+    height: 100%;
+  }
+  .research-card-media {
+    width: 100%;
+    height: 120px;
+    border-radius: 0;
+  }
+  .research-card-body {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .research-card-title {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .research-card-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .research-card {
+    max-height: 260px;
+    height: 100%;
+  }
+  .research-card-media {
+    height: 110px;
+  }
+  .research-card-body {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+}
+
+
+/* N27 §6: High-contrast table headers & scoped override for legacy inline styles (>= 4.5:1 AA) */
+.ipo-table th,
+.ipob-table th,
+.entry-content table th,
+.article-body table th,
+.table-responsive-wrapper table th {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .ipo-table thead th,
+[data-theme="dark"] .ipo-table th,
+[data-theme="dark"] .ipob-table th,
+[data-theme="dark"] .entry-content table th,
+[data-theme="dark"] .article-body table th,
+[data-theme="dark"] .table-responsive-wrapper table th {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+/* Scoped override: defeat legacy inline styles (style="background:#fff; color:#fff" etc.) without global !important sprawl */
+.entry-content table th[style],
+.article-body table th[style],
+.table-responsive-wrapper table th[style],
+.entry-content table tr[style] th,
+.article-body table tr[style] th,
+.table-responsive-wrapper table tr[style] th {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+}
+
+[data-theme="dark"] .entry-content table th[style],
+[data-theme="dark"] .article-body table th[style],
+[data-theme="dark"] .table-responsive-wrapper table th[style],
+[data-theme="dark"] .entry-content table tr[style] th,
+[data-theme="dark"] .article-body table tr[style] th,
+[data-theme="dark"] .table-responsive-wrapper table tr[style] th {
+  background-color: var(--bg-card) !important;
+  color: var(--text-main) !important;
+}

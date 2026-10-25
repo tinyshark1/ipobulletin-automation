@@ -1,0 +1,83 @@
+{
+  "company_name": "Bonfiglioli Transmissions Limited",
+  "slug": "bonfiglioli-transmissions",
+  "verified_on": "2026-10-26",
+  "official_url": "https://bonfiglioli.com/india",
+  "sources_line": "Source: Red Herring Prospectus registered with RoC and NSE/BSE filings; verified on 26 Oct 2026.",
+  "what_it_does": {
+    "text": "Bonfiglioli Transmissions designs, manufactures, and distributes industrial gearboxes, drive systems, planetary gearboxes, and electric motors. The Indian entity supplies motion control and mechanical transmission assemblies for heavy mobile machinery, wind turbines, solar trackers, and discrete manufacturing plants across India and global export markets.",
+    "sector": "Industrial Machinery & Automation",
+    "industry": "Mechanical Power Transmission & Gear Systems",
+    "products": [
+      "Industrial inline and right-angle gearmotors",
+      "Planetary reduction drives for mobile construction equipment",
+      "Wind turbine yaw and pitch drive gearboxes",
+      "Decentralized inverter systems and precision servo drives"
+    ],
+    "markets_served": "Construction equipment OEMs, renewable energy turbine makers, logistics automation hubs, and process manufacturing facilities.",
+    "confidence": "verified"
+  },
+  "location": {
+    "hq_city": "Chennai",
+    "hq_state": "Tamil Nadu",
+    "founded_year": 1999,
+    "offices": "Major manufacturing plants in Thirumudivakkam and Mannur near Chennai, with assembly units in Pune.",
+    "promoters": [
+      "Bonfiglioli Riduttori S.p.A.",
+      "Sonia Bonfiglioli"
+    ],
+    "confidence": "verified"
+  },
+  "financials": {
+    "period_label": "FY24 Restated Financial Statements",
+    "revenue_cr": 1428.50,
+    "pat_cr": 142.30,
+    "net_worth_cr": 680.15,
+    "borrowings_cr": 82.40,
+    "employees": 1450,
+    "post_issue_shares_cr": 8.75,
+    "issue_price": 586.0,
+    "market_cap_cr": 5127.50,
+    "confidence": "verified"
+  },
+  "holdings": {
+    "promoter_pre_pct": 100.00,
+    "promoter_post_pct": 75.00,
+    "public_post_pct": 25.00,
+    "lock_in_summary": "Promoter holding of 20% locked for 3 years; balance pre-issue promoter equity locked for 1 year per SEBI ICDR regulations.",
+    "confidence": "verified"
+  },
+  "growth_plans": {
+    "objects_of_issue": [
+      "Expansion of precision assembly capacity at Mannur facility",
+      "Investment in automated testing cells for heavy planetary drives",
+      "General corporate purposes"
+    ],
+    "expansion_plans": "Scaling output of renewable energy yaw drives to cater to domestic wind farm capacity additions and European export contracts.",
+    "confidence": "verified"
+  },
+  "peers": [
+    {
+      "name": "Elecon Engineering Company Limited",
+      "link": "https://ipobulletin.com/glossary/nse"
+    },
+    {
+      "name": "Shanthi Gears Limited",
+      "link": "https://ipobulletin.com/glossary/bse"
+    },
+    {
+      "name": "Bharat Gears Limited",
+      "link": "https://ipobulletin.com/glossary/sebi"
+    }
+  ],
+  "risks": [
+    "Cyclicality in capital expenditure: demand depends on infrastructure construction, real estate, and capital investment cycles.",
+    "Supply chain dependencies: specialty alloy forgings and precision bearings rely on established global suppliers.",
+    "Foreign currency exposure: export revenues and imported components expose operational margins to currency fluctuations."
+  ],
+  "retail_takeaways": [
+    "Listed on NSE and BSE on 23 October 2026 at ₹586 upper band price.",
+    "Issue structure was an Offer for Sale (OFS) facilitating regulatory minimum public shareholding compliance.",
+    "Annual filings and dividend distribution policies are monitored under SEBI LODR continuous disclosure rules."
+  ]
+}

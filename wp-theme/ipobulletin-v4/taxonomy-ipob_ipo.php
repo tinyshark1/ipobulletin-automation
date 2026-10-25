@@ -93,10 +93,13 @@ $subscription_text = ( null !== $subscription && '' !== $subscription )
 	? ( function_exists( 'ipob_format_subscription' ) ? ipob_format_subscription( $subscription ) : ( $subscription . 'x' ) )
 	: 'Bidding data appears after day 1';
 
-$hub_facts_empty = empty( $price_band ) && ! $lot_size && empty( $issue_size )
-	&& empty( $open_date ) && empty( $close_date ) && empty( $listing_date )
-	&& empty( $subscription ) && empty( $gmp );
-if ( $hub_facts_empty ) {
+// N27 §3: Hub is indexable when it has a name, status from dates, price band or dates, or About block.
+// noindex ONLY for hubs with no dates and no price band.
+$has_dates = ( ! empty( $open_date ) || ! empty( $close_date ) || ! empty( $listing_date ) );
+$has_price = ( ! empty( $price_band ) );
+$has_about = ( ! empty( $meta( 'company_profile', '' ) ) || ! empty( $meta( 'about', '' ) ) );
+
+if ( ! $has_dates && ! $has_price && ! $has_about ) {
 	add_action( 'wp_head', function () { echo '<meta name="robots" content="noindex,follow">' . "\n"; } );
 }
 
@@ -269,6 +272,213 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 	</div>
 	<?php endif; ?>
 
+	<!-- 3b. COMPANY PROFILE ("ABOUT") BLOCK (N27 §4) -->
+	<?php
+	$company_profile = $meta( 'company_profile', null );
+	if ( is_string( $company_profile ) ) {
+		$company_profile = json_decode( $company_profile, true );
+	}
+	$about_rendered = false;
+	$is_verified = function( $section ) {
+		return is_array( $section ) && in_array( $section['confidence'] ?? '', array( 'verified', 'document' ), true );
+	};
+	?>
+	<?php if ( is_array( $company_profile ) && ! empty( $company_profile ) ) : ?>
+		<?php $about_rendered = true; ?>
+		<section class="hero-card" id="about" style="margin-bottom:24px; padding:20px;">
+			<h2 style="font-size:18px; font-weight:700; margin:0 0 14px;">About <?php echo esc_html( $company_profile['company_name'] ?? $term_name ); ?></h2>
+
+			<?php
+			// 1. What it does
+			$wid = $company_profile['what_it_does'] ?? null;
+			if ( $is_verified( $wid ) && ! empty( $wid['text'] ) ) : ?>
+				<div class="ipob-profile-what" style="margin-bottom:16px;">
+					<p style="font-size:15px; line-height:1.65; margin:0 0 10px;"><?php echo esc_html( $wid['text'] ); ?></p>
+					<?php if ( ! empty( $wid['sector'] ) || ! empty( $wid['industry'] ) ) : ?>
+						<p style="font-size:13px; color:var(--text-muted); margin:0 0 8px;">
+							<?php if ( ! empty( $wid['sector'] ) ) : ?><strong>Sector:</strong> <?php echo esc_html( $wid['sector'] ); ?><?php endif; ?>
+							<?php if ( ! empty( $wid['sector'] ) && ! empty( $wid['industry'] ) ) : ?> &bull; <?php endif; ?>
+							<?php if ( ! empty( $wid['industry'] ) ) : ?><strong>Industry:</strong> <?php echo esc_html( $wid['industry'] ); ?><?php endif; ?>
+						</p>
+					<?php endif; ?>
+					<?php if ( ! empty( $wid['products'] ) && is_array( $wid['products'] ) ) : ?>
+						<div style="font-size:13px; margin:6px 0 8px;">
+							<span style="font-weight:600;">Core products &amp; services:</span>
+							<ul style="margin:4px 0 0 20px; padding:0; line-height:1.5;">
+								<?php foreach ( $wid['products'] as $p ) : ?>
+									<li><?php echo esc_html( $p ); ?></li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+					<?php endif; ?>
+					<?php if ( ! empty( $wid['markets_served'] ) ) : ?>
+						<p style="font-size:13px; margin:6px 0 0;"><strong style="font-weight:600;">Markets &amp; clients served:</strong> <?php echo esc_html( $wid['markets_served'] ); ?></p>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
+
+			<?php
+			// 2. Where / Location
+			$loc = $company_profile['location'] ?? null;
+			if ( $is_verified( $loc ) && ( ! empty( $loc['hq_city'] ) || ! empty( $loc['founded_year'] ) || ! empty( $loc['offices'] ) || ! empty( $loc['promoters'] ) ) ) : ?>
+				<div class="ipob-profile-location" style="margin-bottom:16px; padding-top:12px; border-top:1px solid var(--border-light);">
+					<h3 style="font-size:15px; font-weight:700; margin:0 0 8px;">Corporate location &amp; leadership</h3>
+					<ul style="list-style:none; padding:0; margin:0; font-size:13.5px; line-height:1.6;">
+						<?php if ( ! empty( $loc['hq_city'] ) || ! empty( $loc['hq_state'] ) ) : ?>
+							<li><strong>Headquarters:</strong> <?php echo esc_html( trim( ( $loc['hq_city'] ?? '' ) . ( ! empty( $loc['hq_state'] ) ? ( ', ' . $loc['hq_state'] ) : '' ), ', ' ) ); ?></li>
+						<?php endif; ?>
+						<?php if ( ! empty( $loc['founded_year'] ) ) : ?>
+							<li><strong>Founded:</strong> <?php echo esc_html( $loc['founded_year'] ); ?></li>
+						<?php endif; ?>
+						<?php if ( ! empty( $loc['offices'] ) ) : ?>
+							<li><strong>Facilities &amp; offices:</strong> <?php echo esc_html( $loc['offices'] ); ?></li>
+						<?php endif; ?>
+						<?php if ( ! empty( $loc['promoters'] ) && is_array( $loc['promoters'] ) ) : ?>
+							<li><strong>Promoters / key leadership:</strong> <?php echo esc_html( implode( ', ', $loc['promoters'] ) ); ?></li>
+						<?php endif; ?>
+					</ul>
+				</div>
+			<?php endif; ?>
+
+			<?php
+			// 3. Size / Financials
+			$fin = $company_profile['financials'] ?? null;
+			if ( $is_verified( $fin ) && ( ! empty( $fin['revenue_cr'] ) || ( isset( $fin['pat_cr'] ) && '' !== (string) $fin['pat_cr'] ) || ! empty( $fin['net_worth_cr'] ) || ! empty( $fin['market_cap_cr'] ) ) ) : ?>
+				<div class="ipob-profile-financials" style="margin-bottom:16px; padding-top:12px; border-top:1px solid var(--border-light); overflow-x:auto;">
+					<h3 style="font-size:15px; font-weight:700; margin:0 0 8px;">Financial scale &amp; valuation</h3>
+					<?php if ( ! empty( $fin['period_label'] ) ) : ?>
+						<p style="font-size:12px; color:var(--text-muted); margin:0 0 8px;"><?php echo esc_html( $fin['period_label'] ); ?></p>
+					<?php endif; ?>
+					<table class="ipo-table" style="width:100%; border-collapse:collapse; font-size:13.5px; margin-bottom:8px;">
+						<thead>
+							<tr>
+								<?php if ( ! empty( $fin['revenue_cr'] ) ) : ?><th style="text-align:right; padding:6px 8px;">Revenue</th><?php endif; ?>
+								<?php if ( isset( $fin['pat_cr'] ) && '' !== (string) $fin['pat_cr'] ) : ?><th style="text-align:right; padding:6px 8px;">PAT (Profit)</th><?php endif; ?>
+								<?php if ( ! empty( $fin['net_worth_cr'] ) ) : ?><th style="text-align:right; padding:6px 8px;">Net Worth</th><?php endif; ?>
+								<?php if ( isset( $fin['borrowings_cr'] ) && '' !== (string) $fin['borrowings_cr'] ) : ?><th style="text-align:right; padding:6px 8px;">Borrowings</th><?php endif; ?>
+								<?php if ( ! empty( $fin['employees'] ) ) : ?><th style="text-align:right; padding:6px 8px;">Employees</th><?php endif; ?>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<?php if ( ! empty( $fin['revenue_cr'] ) ) : ?><td style="text-align:right; padding:6px 8px;" class="tnum">₹<?php echo esc_html( number_format_i18n( (float) $fin['revenue_cr'], 2 ) ); ?> Cr</td><?php endif; ?>
+								<?php if ( isset( $fin['pat_cr'] ) && '' !== (string) $fin['pat_cr'] ) : ?><td style="text-align:right; padding:6px 8px;" class="tnum">₹<?php echo esc_html( number_format_i18n( (float) $fin['pat_cr'], 2 ) ); ?> Cr</td><?php endif; ?>
+								<?php if ( ! empty( $fin['net_worth_cr'] ) ) : ?><td style="text-align:right; padding:6px 8px;" class="tnum">₹<?php echo esc_html( number_format_i18n( (float) $fin['net_worth_cr'], 2 ) ); ?> Cr</td><?php endif; ?>
+								<?php if ( isset( $fin['borrowings_cr'] ) && '' !== (string) $fin['borrowings_cr'] ) : ?><td style="text-align:right; padding:6px 8px;" class="tnum">₹<?php echo esc_html( number_format_i18n( (float) $fin['borrowings_cr'], 2 ) ); ?> Cr</td><?php endif; ?>
+								<?php if ( ! empty( $fin['employees'] ) ) : ?><td style="text-align:right; padding:6px 8px;" class="tnum"><?php echo esc_html( number_format_i18n( (int) $fin['employees'] ) ); ?></td><?php endif; ?>
+							</tr>
+						</tbody>
+					</table>
+					<?php if ( ! empty( $fin['market_cap_cr'] ) && (float) $fin['market_cap_cr'] > 0 ) : ?>
+						<p style="font-size:13px; margin:4px 0 0;">
+							<strong>Market cap at issue price:</strong> ₹<?php echo esc_html( number_format_i18n( (float) $fin['market_cap_cr'], 2 ) ); ?> Cr
+							<span style="font-size:12px; color:var(--text-muted);">(computed: post-issue shares &times; upper band issue price)</span>
+						</p>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
+
+			<?php
+			// 4. Holdings
+			$hld = $company_profile['holdings'] ?? null;
+			if ( $is_verified( $hld ) && ( ! empty( $hld['promoter_pre_pct'] ) || ! empty( $hld['promoter_post_pct'] ) || ! empty( $hld['lock_in_summary'] ) ) ) : ?>
+				<div class="ipob-profile-holdings" style="margin-bottom:16px; padding-top:12px; border-top:1px solid var(--border-light);">
+					<h3 style="font-size:15px; font-weight:700; margin:0 0 8px;">Shareholding pattern &amp; lock-in</h3>
+					<ul style="list-style:none; padding:0; margin:0; font-size:13.5px; line-height:1.6;">
+						<?php if ( ! empty( $hld['promoter_pre_pct'] ) ) : ?>
+							<li><strong>Promoter holding pre-issue:</strong> <?php echo esc_html( $hld['promoter_pre_pct'] ); ?>%</li>
+						<?php endif; ?>
+						<?php if ( ! empty( $hld['promoter_post_pct'] ) ) : ?>
+							<li><strong>Promoter holding post-issue:</strong> <?php echo esc_html( $hld['promoter_post_pct'] ); ?>%</li>
+						<?php endif; ?>
+						<?php if ( ! empty( $hld['public_post_pct'] ) ) : ?>
+							<li><strong>Public holding post-issue:</strong> <?php echo esc_html( $hld['public_post_pct'] ); ?>%</li>
+						<?php endif; ?>
+						<?php if ( ! empty( $hld['lock_in_summary'] ) ) : ?>
+							<li><strong>Lock-in summary:</strong> <?php echo esc_html( $hld['lock_in_summary'] ); ?></li>
+						<?php endif; ?>
+					</ul>
+				</div>
+			<?php endif; ?>
+
+			<?php
+			// 5. Growth plans
+			$gp = $company_profile['growth_plans'] ?? null;
+			if ( $is_verified( $gp ) && ( ! empty( $gp['objects_of_issue'] ) || ! empty( $gp['expansion_plans'] ) ) ) : ?>
+				<div class="ipob-profile-growth" style="margin-bottom:16px; padding-top:12px; border-top:1px solid var(--border-light);">
+					<h3 style="font-size:15px; font-weight:700; margin:0 0 8px;">Objects of the issue &amp; expansion plans</h3>
+					<?php if ( ! empty( $gp['objects_of_issue'] ) && is_array( $gp['objects_of_issue'] ) ) : ?>
+						<p style="font-size:13.5px; font-weight:600; margin:0 0 4px;">Use of proceeds:</p>
+						<ul style="margin:0 0 8px 20px; padding:0; font-size:13.5px; line-height:1.5;">
+							<?php foreach ( $gp['objects_of_issue'] as $obj ) : ?>
+								<li><?php echo esc_html( $obj ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+					<?php if ( ! empty( $gp['expansion_plans'] ) ) : ?>
+						<p style="font-size:13.5px; line-height:1.5; margin:0;"><strong>Business expansion:</strong> <?php echo esc_html( $gp['expansion_plans'] ); ?></p>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
+
+			<?php
+			// 6. Peers
+			$peers = $company_profile['peers'] ?? null;
+			if ( ! empty( $peers ) && is_array( $peers ) ) : ?>
+				<div class="ipob-profile-peers" style="margin-bottom:16px; padding-top:12px; border-top:1px solid var(--border-light);">
+					<h3 style="font-size:15px; font-weight:700; margin:0 0 8px;">Listed industry peers</h3>
+					<ul style="list-style:none; padding:0; margin:0; font-size:13.5px; line-height:1.6;">
+						<?php foreach ( $peers as $peer ) : ?>
+							<?php
+							$p_name = is_array( $peer ) ? ( $peer['name'] ?? '' ) : (string) $peer;
+							$p_link = is_array( $peer ) ? ( $peer['link'] ?? '' ) : '';
+							if ( '' === $p_name ) continue;
+							?>
+							<li>
+								&bull; <?php if ( ! empty( $p_link ) ) : ?><a href="<?php echo esc_url( $p_link ); ?>" class="ipo-hub-link"><?php echo esc_html( $p_name ); ?></a><?php else : echo esc_html( $p_name ); endif; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endif; ?>
+
+			<?php
+			// 7. Risks
+			$risks = $company_profile['risks'] ?? null;
+			if ( ! empty( $risks ) && is_array( $risks ) ) : ?>
+				<div class="ipob-profile-risks" style="margin-bottom:16px; padding-top:12px; border-top:1px solid var(--border-light);">
+					<h3 style="font-size:15px; font-weight:700; margin:0 0 8px;">Key risk factors (from offer document)</h3>
+					<ul style="margin:0 0 8px 20px; padding:0; font-size:13.5px; line-height:1.5;">
+						<?php foreach ( $risks as $risk ) : ?>
+							<li><?php echo esc_html( $risk ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endif; ?>
+
+			<?php
+			// 8. What this means for you
+			$takeaways = $company_profile['retail_takeaways'] ?? null;
+			if ( ! empty( $takeaways ) && is_array( $takeaways ) ) : ?>
+				<div class="ipob-profile-takeaways" style="margin-bottom:16px; padding:12px; background:var(--bg-page); border-radius:8px;">
+					<h3 style="font-size:14px; font-weight:700; margin:0 0 6px;">What this means for retail applicants</h3>
+					<ul style="margin:0 0 0 18px; padding:0; font-size:13px; line-height:1.5;">
+						<?php foreach ( $takeaways as $item ) : ?>
+							<li><?php echo esc_html( $item ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+					<p style="font-size:11px; color:var(--text-muted); margin:6px 0 0;">Factual checklist points for applicant information; does not constitute investment advice.</p>
+				</div>
+			<?php endif; ?>
+
+			<?php if ( ! empty( $company_profile['sources_line'] ) ) : ?>
+				<p class="post-meta-date" style="margin:12px 0 0;"><?php echo esc_html( $company_profile['sources_line'] ); ?></p>
+			<?php elseif ( ! empty( $company_profile['verified_on'] ) ) : ?>
+				<p class="post-meta-date" style="margin:12px 0 0;">Source: offer document (RHP/DRHP) filed with SEBI/exchange; facts checked <?php echo esc_html( ipob_short_date( $company_profile['verified_on'] ) ); ?>.</p>
+			<?php endif; ?>
+		</section>
+	<?php endif; ?>
+
 	<!-- 4. SUBSCRIBE-TO-UPDATES (after dates strip + key facts, NOT before) -->
 	<?php if ( function_exists( 'ipob_hubs_follow_block' ) ) { echo ipob_hubs_follow_block( 'Follow ' . $term_name . ' updates' ); } ?>
 
@@ -351,18 +561,18 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 		}
 	}
 	?>
-	<?php if ( is_string( $brief ) && '' !== $brief ) : ?>
+	<?php if ( ! $about_rendered && is_string( $brief ) && '' !== $brief ) : ?>
 	<section class="hero-card" id="about" style="margin-bottom:24px; padding:16px;">
 		<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">About <?php echo esc_html( $term_name ); ?></h2>
 		<div style="font-size:15px; line-height:1.65;"><?php echo wp_kses_post( wpautop( $brief ) ); ?></div>
 		<?php if ( $brief_date ) : ?><p class="post-meta-date" style="margin:8px 0 0;">Updated on <?php echo esc_html( ipob_short_date( $brief_date ) ); ?></p><?php endif; ?>
 	</section>
-	<?php elseif ( $rhp_url ) : ?>
+	<?php elseif ( ! $about_rendered && $rhp_url ) : ?>
 	<section class="hero-card" id="about" style="margin-bottom:24px; padding:16px;">
 		<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">About <?php echo esc_html( $term_name ); ?></h2>
 		<p style="font-size:15px; line-height:1.65;">Offer document summary is being prepared. <a href="<?php echo esc_url( $rhp_url ); ?>" rel="nofollow noopener" target="_blank">Read the RHP/DRHP</a>.</p>
 	</section>
-	<?php else : ?>
+	<?php elseif ( ! $about_rendered ) : ?>
 	<section class="hero-card" id="about" style="margin-bottom:24px; padding:16px;">
 		<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">About <?php echo esc_html( $term_name ); ?></h2>
 		<p class="post-meta-date">Offer document summary is being prepared.</p>
@@ -526,7 +736,20 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 	</section>
 	<?php endif; ?>
 
-	<?php if ( $history ) : ?>
+	<?php
+	$has_real_quote = false;
+	if ( ! empty( $history ) ) {
+		foreach ( $history as $h ) {
+			$val = is_array( $h ) ? ( $h['gmp'] ?? $h['price'] ?? null ) : $h;
+			$clean = str_replace( array( '₹', ',', ' ' ), '', (string) $val );
+			if ( (float) $clean > 0 ) {
+				$has_real_quote = true;
+				break;
+			}
+		}
+	}
+	?>
+	<?php if ( $history && $has_real_quote ) : ?>
 	<section class="hero-card" id="gmp-history" style="margin-bottom:24px;">
 		<h2 style="font-size:16px; font-weight:700; margin:0 0 10px; padding:0 16px;">GMP history (unofficial)</h2>
 		<?php echo function_exists( 'ipob_gmp_sparkline' ) ? ipob_gmp_sparkline( $history ) : ''; ?>
@@ -722,5 +945,22 @@ $schema = array_filter( array(
 	'endDate'     => $close_date ?: null,
 	'eventStatus' => 'https://schema.org/EventScheduled',
 ) );
+
+// N27 §4: Organization linked to Event
+if ( ! empty( $company_profile ) && is_array( $company_profile ) ) {
+	$loc = $company_profile['location'] ?? array();
+	$schema['organizer'] = array_filter( array(
+		'@type'        => 'Organization',
+		'name'         => $company_profile['company_name'] ?? $term_name,
+		'url'          => ! empty( $company_profile['official_url'] ) ? $company_profile['official_url'] : null,
+		'address'      => ( ! empty( $loc['hq_city'] ) || ! empty( $loc['hq_state'] ) ) ? array_filter( array(
+			'@type'           => 'PostalAddress',
+			'addressLocality' => $loc['hq_city'] ?? null,
+			'addressRegion'   => $loc['hq_state'] ?? null,
+			'addressCountry'  => 'IN',
+		) ) : null,
+		'foundingDate' => ! empty( $loc['founded_year'] ) ? (string) $loc['founded_year'] : null,
+	) );
+}
 echo '<script type="application/ld+json">' . wp_json_encode( $schema ) . '</script>';
 get_footer();

@@ -7,9 +7,23 @@ get_header();
 
 $rows = function_exists( 'ipob_all_issues' ) ? ipob_all_issues() : array();
 $rows = function_exists( 'ipob_fallback_closed_listed' ) ? ipob_fallback_closed_listed( $rows ) : $rows;
-$listed_ipos = array_values( array_filter( $rows, function ( $r ) {
-	return is_array( $r ) && function_exists( 'ipob_issue_status' ) && in_array( ipob_issue_status( $r ), array( 'Listed', 'Recently listed' ), true );
-} ) );
+$listed_ipos = array();
+$seen_listed = array();
+foreach ( $rows as $r ) {
+	if ( ! is_array( $r ) || empty( $r['name'] ) ) continue;
+	if ( function_exists( 'ipob_is_excluded' ) && ipob_is_excluded( $r['name'] ) ) continue;
+	$st = function_exists( 'ipob_issue_status' ) ? ipob_issue_status( $r ) : '';
+	if ( in_array( $st, array( 'Listed', 'Recently listed' ), true ) ) {
+		$key = strtolower( trim( $r['slug'] ?? $r['name'] ) );
+		if ( ! isset( $seen_listed[ $key ] ) ) {
+			$seen_listed[ $key ] = true;
+			$listed_ipos[] = $r;
+		}
+	}
+}
+usort( $listed_ipos, function ( $a, $b ) {
+	return strcmp( (string) ( $b['listing_date'] ?? '' ), (string) ( $a['listing_date'] ?? '' ) );
+} );
 ?>
 
 <div class="container" style="padding:24px 0;">

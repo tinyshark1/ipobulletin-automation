@@ -4,6 +4,8 @@
  *
  * Four count tiles + four tables from ONE list (ipob_all_issues()), bucketed by
  * ipob_issue_status(). Includes SME issues. Tile numbers always equal table rows.
+ * N27: Strict bucketing (Listed, Closed, Open, Upcoming), drop dateless from tables,
+ * render-time exclusions, cell fallback to "To be announced", and collapsed pipeline block.
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 get_header();
@@ -14,11 +16,26 @@ $all = function_exists( 'ipob_all_issues' ) ? ipob_all_issues() : array();
 $buckets = array(
 	'open'        => array(),  // Currently open: open_date <= today <= close_date
 	'awaiting'    => array(),  // Awaiting listing: closed but not yet listed
-	'listed'      => array(),  // Recently listed: listing_date <= today, within 30 days
-	'upcoming'    => array(),  // Upcoming: opens in the future
+	'listed'      => array(),  // Listed: listing_date <= today
+	'upcoming'    => array(),  // Upcoming: opens strictly in the future (IST)
 );
+$pipeline_rows = array();
+
 foreach ( $all as $r ) {
 	if ( ! is_array( $r ) || empty( $r['name'] ) ) continue;
+
+	// N27: Apply exclusion list at render time
+	if ( function_exists( 'ipob_is_excluded' ) && ipob_is_excluded( $r['name'] ) ) {
+		continue;
+	}
+
+	// N27: Drop rows without any date from all four tables into collapsed pipeline block
+	$has_any_date = ( ! empty( $r['open_date'] ) || ! empty( $r['close_date'] ) || ! empty( $r['listing_date'] ) );
+	if ( ! $has_any_date || ! empty( $r['pipeline'] ) ) {
+		$pipeline_rows[] = $r;
+		continue;
+	}
+
 	$status = function_exists( 'ipob_issue_status' ) ? ipob_issue_status( $r ) : 'Upcoming';
 	switch ( $status ) {
 		case 'Open':
@@ -30,10 +47,17 @@ foreach ( $all as $r ) {
 			$buckets['awaiting'][] = $r;
 			break;
 		case 'Recently listed':
+		case 'Listed':
 			$buckets['listed'][] = $r;
 			break;
+		case 'Upcoming':
 		default:
-			$buckets['upcoming'][] = $r;
+			// Strictly future open date required for Upcoming table
+			if ( ! empty( $r['open_date'] ) ) {
+				$buckets['upcoming'][] = $r;
+			} else {
+				$pipeline_rows[] = $r;
+			}
 			break;
 	}
 }
@@ -45,10 +69,10 @@ usort( $buckets['listed'],    function ( $a, $b ) { return strcmp( (string) ( $b
 usort( $buckets['upcoming'],  function ( $a, $b ) { return strcmp( (string) ( $a['open_date'] ?? '' ), (string) ( $b['open_date'] ?? '' ) ); } );
 
 $tiles = array(
-	'open'     => array( 'label' => 'Currently open',        'subtitle' => 'Active bidding window today', 'tile_class' => 'badge-board open' ),
-	'awaiting' => array( 'label' => 'Awaiting listing',      'subtitle' => 'Closed, not yet listed',      'tile_class' => 'badge-board awaiting' ),
-	'listed'   => array( 'label' => 'Recent listings',       'subtitle' => 'Listed in the last 30 days',   'tile_class' => 'badge-board listed' ),
-	'upcoming' => array( 'label' => 'Upcoming',              'subtitle' => 'Opens in the future',          'tile_class' => 'badge-board upcoming' ),
+	'open'     => array( 'label' => 'Currently open',   'subtitle' => 'Active bidding window today', 'tile_class' => 'badge-board open' ),
+	'awaiting' => array( 'label' => 'Awaiting listing', 'subtitle' => 'Closed, not yet listed',      'tile_class' => 'badge-board awaiting' ),
+	'listed'   => array( 'label' => 'Recent listings',  'subtitle' => 'Listed issues',               'tile_class' => 'badge-board listed' ),
+	'upcoming' => array( 'label' => 'Upcoming',         'subtitle' => 'Opens in the future',          'tile_class' => 'badge-board upcoming' ),
 );
 ?>
 <main class="container" style="padding:24px 0;">
@@ -82,17 +106,21 @@ $tiles = array(
 		}
 		echo '</tr></thead><tbody>';
 		foreach ( $rows as $r ) {
+			$price_band_text = ! empty( $r['price_band'] ) ? $r['price_band'] : 'To be announced';
+			$issue_size_text = ( ! empty( $r['issue_size'] ) && '—' !== $r['issue_size'] ) ? ( function_exists( 'ipob_format_issue_size' ) ? ipob_format_issue_size( $r['issue_size'] ) : $r['issue_size'] ) : 'To be announced';
+			$close_text      = function_exists( 'ipob_short_date' ) ? ( ipob_short_date( $r['close_date'] ?? '' ) ?: 'To be announced' ) : ( ! empty( $r['close_date'] ) ? $r['close_date'] : 'To be announced' );
+
 			echo '<tr style="border-top:1px solid var(--border-light);">';
 			echo '<td style="padding:10px 12px;"><strong>' . ( function_exists( 'ipob_hub_link_html' ) ? ipob_hub_link_html( $r['name'] ?? '', $r['slug'] ?? '' ) : esc_html( $r['name'] ?? '' ) ) . '</strong></td>';
 			echo '<td style="padding:10px 12px;"><span class="badge-board ' . esc_attr( strtolower( $r['board'] ?? 'mainboard' ) ) . '">' . esc_html( 'sme' === strtolower( (string) ( $r['board'] ?? '' ) ) ? 'SME' : 'Mainboard' ) . '</span></td>';
-			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( $r['price_band'] ?? 'To be announced' ) . '</td>';
-			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( '' !== ( $r['issue_size'] ?? '' ) ? ( function_exists( 'ipob_format_issue_size' ) ? ipob_format_issue_size( $r['issue_size'] ) : $r['issue_size'] ) : 'To be announced' ) . '</td>';
-			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_short_date' ) ? ipob_short_date( $r['close_date'] ?? '' ) : ( $r['close_date'] ?? '' ) ) . '</td>';
+			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( $price_band_text ) . '</td>';
+			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( $issue_size_text ) . '</td>';
+			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( $close_text ) . '</td>';
 			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_format_subscription' ) ? ipob_format_subscription( $r['subscription'] ?? null ) : '—' ) . '</td>';
 			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_gmp_display' ) ? ipob_gmp_display( $r['gmp'] ?? null ) : 'No quote yet' ) . '</td>';
 			if ( $show_listing ) {
-				echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_short_date' ) ? ( ipob_short_date( $r['allotment_date'] ?? '' ) ?: 'To be announced' ) : ( $r['allotment_date'] ?? 'To be announced' ) ) . '</td>';
-				echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_short_date' ) ? ( ipob_short_date( $r['listing_date'] ?? '' ) ?: 'To be announced' ) : ( $r['listing_date'] ?? 'To be announced' ) ) . '</td>';
+				echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_short_date' ) ? ( ipob_short_date( $r['allotment_date'] ?? '' ) ?: 'To be announced' ) : ( ! empty( $r['allotment_date'] ) ? $r['allotment_date'] : 'To be announced' ) ) . '</td>';
+				echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_short_date' ) ? ( ipob_short_date( $r['listing_date'] ?? '' ) ?: 'To be announced' ) : ( ! empty( $r['listing_date'] ) ? $r['listing_date'] : 'To be announced' ) ) . '</td>';
 			}
 			echo '</tr>';
 		}
@@ -114,5 +142,21 @@ $tiles = array(
 		</div>
 	<?php endforeach; ?>
 
+	<?php if ( ! empty( $pipeline_rows ) ) : ?>
+	<div class="ipob-calendar-section" style="margin-bottom:32px;">
+		<details style="border:1px solid var(--border-light); border-radius:8px; padding:12px 16px; background:var(--bg-surface, #fff);">
+			<summary style="cursor:pointer; font-weight:600; font-size:14px; color:var(--text-main);">
+				Pipeline (dates not announced) (<?php echo (int) min( 15, count( $pipeline_rows ) ); ?>)
+			</summary>
+			<p class="post-meta-date" style="margin:8px 0 12px;">Draft prospectuses filed with SEBI/exchanges. Dates and price bands will be announced once registered.</p>
+			<ul style="margin:0; padding-left:20px; font-size:13px; line-height:1.8; color:var(--text-muted);">
+				<?php foreach ( array_slice( $pipeline_rows, 0, 15 ) as $p ) : ?>
+					<li><strong><?php echo ipob_hub_link_html( $p['name'] ?? '', $p['slug'] ?? '' ); ?></strong> (<?php echo esc_html( $p['board'] ?? 'Mainboard' ); ?>) — Price band: <?php echo esc_html( $p['price_band'] ?? 'To be announced' ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+		</details>
+	</div>
+	<?php endif; ?>
+
 </main>
-<?php get_footer(); 
+<?php get_footer(); ?>

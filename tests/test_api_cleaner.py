@@ -285,3 +285,144 @@ def test_real_fixture_processing():
 
     # Stray suffixes must be stripped
     assert not any(n.endswith(" Closed") or n.endswith(" Open") for n in names)
+
+
+# ---------------------------------------------------------------------------
+# N26 Tests: Junk rows, Core4 preservation, Pipeline flagging, Shrink guard
+# ---------------------------------------------------------------------------
+
+def test_junk_row_rejection():
+    """Verify junk names (₹0, ₹1, Safezone, digit-only) are rejected."""
+    # Invalid names
+    bad_names = ["₹0", "₹1", "\u20b90", "\u20b91", "Acme Universal Safezone 9", "12345", "A", "AB", ""]
+    for name in bad_names:
+        valid, reason = pid.is_valid_company_name(name)
+        assert not valid, f"Expected {name!r} to be rejected, but got valid=True"
+        assert reason, f"Expected rejection reason for {name!r}"
+
+    # Valid names
+    good_names = ["Core4 Engineers", "Tonbo Imaging", "Bonfiglioli Transmissions", "Zetwerk", "SMC Global Securities"]
+    for name in good_names:
+        valid, reason = pid.is_valid_company_name(name)
+        assert valid, f"Expected {name!r} to be valid, but got rejected with {reason}"
+
+
+def test_core4_bridge_keep_last_known_good():
+    """Verify Core4 survives even if API has no dates, keeping last known good dates from bridge."""
+    api_bundle = {
+        "generated_at": "2026-10-26T00:00:00Z",
+        "upcoming": [],  # Core4 completely missing from upcoming API bucket
+        "gmp": [
+            {
+                "id": 152,
+                "ipo_name": "Core4 Engineers",
+                "slug": "core4-engineers",
+                "issue_type": "sme",
+                "price_band_high": 93.0,
+                "open_date": None,
+                "close_date": None,
+                "gmp": 0.0,
+            }
+        ],
+    }
+
+    # Bridge already holds known good dates
+    bridge_data = {
+        "ipos": [
+            {
+                "name": "Core4 Engineers",
+                "slug": "core4-engineers-sme-ipo",
+                "board": "SME",
+                "status": "Open",
+                "price_band": "88-93",
+                "issue_size": "54.82",
+                "lot_size": 1200,
+                "open_date": "2026-10-23",
+                "close_date": "2026-10-27",
+                "allotment_date": "2026-10-28",
+                "listing_date": "2026-10-30",
+            }
+        ],
+        "gmp": [],
+    }
+
+    payload = pid.merge_api_and_cache(
+        api_bundle=api_bundle,
+        cache={},
+        today_ist="2026-10-25",
+        bridge_data=bridge_data,
+        record_rejects=False,
+    )
+
+    # Core4 must be in ipos
+    c4_ipo = next((r for r in payload["ipos"] if "Core4" in r["name"]), None)
+    assert c4_ipo is not None, "Core4 must be present in ipos"
+    # Known good dates and sizes must survive
+    assert c4_ipo["open_date"] == "2026-10-23"
+    assert c4_ipo["close_date"] == "2026-10-27"
+    assert c4_ipo["lot_size"] == 1200
+    assert c4_ipo["issue_size"] == "54.82"
+    assert c4_ipo["status"] == "open"
+
+    # Core4 must also be in gmp
+    c4_gmp = next((r for r in payload["gmp"] if "Core4" in r["name"]), None)
+    assert c4_gmp is not None, "Core4 must be present in gmp"
+    assert c4_gmp["open_date"] == "2026-10-23"
+    assert c4_gmp["status"] == "open"
+
+
+def test_pipeline_flag_dateless_upcoming():
+    """Verify upcoming rows without dates are marked pipeline: True."""
+    api_bundle = {
+        "generated_at": "2026-10-26T00:00:00Z",
+        "upcoming": [
+            {
+                "id": 76,
+                "ipo_name": "TNA Solutions",
+                "open_date": None,
+                "close_date": None,
+            },
+            {
+                "id": 77,
+                "ipo_name": "Scheduled Firm",
+                "open_date": "2026-11-05",
+                "close_date": "2026-11-08",
+            },
+        ],
+        "gmp": [],
+    }
+    payload = pid.merge_api_and_cache(
+        api_bundle=api_bundle,
+        cache={},
+        today_ist="2026-10-26",
+        record_rejects=False,
+    )
+    tna = next(r for r in payload["ipos"] if "TNA" in r["name"])
+    assert tna.get("pipeline") is True, "Dateless upcoming row must have pipeline: True"
+
+    sched = next(r for r in payload["ipos"] if "Scheduled" in r["name"])
+    assert sched.get("pipeline") is not True, "Dated upcoming row must not have pipeline: True"
+
+
+def test_shrink_guard_in_main(capsys):
+    """Verify push_ipo_data refuses shrink when new payload is <50% of bridge payload."""
+    with patch("tools.push_ipo_data.fetch_current_bridge") as mock_bridge, \
+         patch("tools.ipob_api_client.fetch_site_bundle") as mock_bundle, \
+         patch("tools.ipob_api_client.fetch_accuracy") as mock_acc:
+
+        # Bridge has 100 rows
+        mock_bridge.return_value = {
+            "ipos": [{"name": f"Company {i}"} for i in range(50)],
+            "gmp": [{"name": f"Company {i}"} for i in range(50)],
+        }
+        # Incoming API bundle only has 10 rows (<50% of 100)
+        mock_bundle.return_value = {
+            "upcoming": [{"id": i, "ipo_name": f"Company {i}"} for i in range(10)],
+            "gmp": [],
+        }
+        mock_acc.return_value = {}
+
+        exit_code = pid.main(["--dry-run"])
+        captured = capsys.readouterr().out
+        assert exit_code == 0
+        assert "refusing shrink" in captured

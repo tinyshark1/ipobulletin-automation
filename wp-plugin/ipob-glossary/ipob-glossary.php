@@ -3,7 +3,7 @@
  * Plugin Name: IPO Bulletin Glossary
  * Description: A glossary custom post type at /glossary/, an A-Z index, and first-mention auto-linking with a
  *              hover/focus/tap card. Definitions are ours; every term carries a reviewed date.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -323,14 +323,27 @@ function ipob_glossary_link_policy( $html ) {
 }
 add_filter( 'the_content', 'ipob_glossary_link_policy', 25 );
 
-/** Assets: under 2 KB of JS, no library. */
+/** Assets: under 3 KB of JS, no library. */
 add_action( 'wp_enqueue_scripts', function () {
 	if ( is_admin() ) {
 		return;
 	}
-	wp_register_style( 'ipob-glossary', plugins_url( 'assets/glossary.css', __FILE__ ), array(), '1.1.0' );
+	wp_register_style( 'ipob-glossary', plugins_url( 'assets/glossary.css', __FILE__ ), array(), '1.1.1' );
 	wp_enqueue_style( 'ipob-glossary' );
-	wp_register_script( 'ipob-glossary', plugins_url( 'assets/glossary.js', __FILE__ ), array(), '1.1.0', true );
+	wp_register_script( 'ipob-glossary', plugins_url( 'assets/glossary.js', __FILE__ ), array(), '1.1.1', true );
+
+	// Hydrate dictionary for hover/focus/tap previews everywhere
+	$terms = ipob_glossary_terms();
+	$dict  = array();
+	foreach ( (array) $terms as $slug => $t ) {
+		$dict[ $slug ] = array(
+			'title' => $t['title'] ?? $slug,
+			'short' => $t['short'] ?? '',
+			'kind'  => $t['kind'] ?? 'term',
+			'url'   => $t['url'] ?? ( function_exists( 'home_url' ) ? home_url( '/glossary/' . $slug . '/' ) : '' ),
+		);
+	}
+	wp_add_inline_script( 'ipob-glossary', 'window.IPOB_GLOSSARY_TERMS = ' . wp_json_encode( $dict ) . ';', 'before' );
 	wp_enqueue_script( 'ipob-glossary' );
 } );
 

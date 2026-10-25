@@ -160,7 +160,7 @@ add_action( 'rest_api_init', function () {
 			}
 			$written = array();
 			foreach ( (array) ( $plan['fields'] ?? array() ) as $key => $value ) {
-				if ( ! in_array( $key, array( 'brief', 'financials', 'objects', 'reservation', 'strengths', 'risks', 'lead_manager' ), true ) ) {
+				if ( ! in_array( $key, array( 'brief', 'financials', 'objects', 'reservation', 'strengths', 'risks', 'lead_manager', 'company_profile' ), true ) ) {
 					continue;
 				}
 				$store = is_array( $value ) ? wp_json_encode( $value ) : sanitize_textarea_field( (string) $value );
@@ -237,17 +237,25 @@ add_filter( 'aioseo_sitemap_term_lastmod', function ( $lastmod, $term = null ) {
 	return $lastmod;
 }, 10, 2 );
 
-/** Thin hubs stay out of the index until they have facts and one dated entry. */
+/** N27 §3: Thin hubs: noindex ONLY when both dates and price band are missing. */
 function ipob_data_hub_is_thin( $term_id ) {
-	$facts = 0;
-	foreach ( array( 'price_band', 'open_date', 'close_date', 'lot_size' ) as $key ) {
-		$value = get_term_meta( (int) $term_id, $key, true );
-		if ( '' !== $value && null !== $value && 0 !== (int) $value ) {
-			$facts++;
+	$has_dates = false;
+	foreach ( array( 'open_date', 'close_date', 'listing_date' ) as $key ) {
+		$val = get_term_meta( (int) $term_id, $key, true );
+		if ( '' !== $val && null !== $val ) {
+			$has_dates = true;
+			break;
 		}
 	}
-	$posts = (int) get_term( (int) $term_id, 'ipob_ipo' )->count;
-	return ( $facts < 2 || $posts < 1 );
+	$price_band = get_term_meta( (int) $term_id, 'price_band', true );
+	$has_price  = ( '' !== $price_band && null !== $price_band );
+	$has_about  = ( ! empty( get_term_meta( (int) $term_id, 'company_profile', true ) ) || ! empty( get_term_meta( (int) $term_id, 'about', true ) ) );
+
+	// Indexable if it has dates, price band, or an About/company profile block
+	if ( ! $has_dates && ! $has_price && ! $has_about ) {
+		return true;
+	}
+	return false;
 }
 
 /** robots + title + description + canonical for a hub term. */

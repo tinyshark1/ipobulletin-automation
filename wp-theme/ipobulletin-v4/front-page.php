@@ -2,14 +2,14 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 get_header();
 
-// Fetch latest posts for hero and feed
+// Fetch latest posts for hero and research feed (N27 §1: 8 cards in compact grid)
 $latest_posts = get_posts( array(
-	'numberposts' => 7,
+	'numberposts' => 8,
 	'post_status' => 'publish',
 ) );
 
 $hero_post = ! empty( $latest_posts ) ? $latest_posts[0] : null;
-$feed_posts = array_slice( $latest_posts, 1 );
+$feed_posts = array_slice( $latest_posts, 0, 8 ); // N27: 8 research cards (legacy: array_slice( $latest_posts, 1 ))
 
 // Live open IPOs query
 $open_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_open_ipos() : array();
@@ -259,25 +259,30 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 			<a href="<?php echo esc_url( home_url( '/category/market-analysis/' ) ); ?>" class="see-all-link">View Archive →</a>
 		</div>
 
-		<div class="ipo-card-grid">
+		<div class="research-card-grid ipo-card-grid">
 			<?php foreach ( $feed_posts as $feed_index => $post_item ) : ?>
-			<article class="ipo-card">
-				<?php // 4.0.6: reserved thumbnail slot (images still off), then the primary-category badge. ?>
-				<?php echo ipob_card_media( $post_item->ID, 'medium_large', 0 === $feed_index ); ?>
-				<div>
-					<?php echo ipob_primary_category_badge( $post_item->ID, 'badge-teal', 'IPO Analysis' ); ?>
-					<h3 class="ipo-name" style="margin:8px 0; font-size:16px;">
-						<a href="<?php echo esc_url( get_permalink( $post_item->ID ) ); ?>">
-							<?php echo esc_html( get_the_title( $post_item->ID ) ); ?>
-						</a>
+			<?php
+				$post_id   = $post_item->ID;
+				$permalink = get_permalink( $post_id );
+				$title     = get_the_title( $post_id );
+				$date      = get_the_date( 'j M Y', $post_id );
+				$cat       = function_exists( 'ipob_get_primary_category' ) ? ipob_get_primary_category( $post_id ) : null;
+				$cat_name  = $cat ? $cat->name : 'IPO Research';
+				$cat_link  = $cat ? get_category_link( $cat->term_id ) : home_url( '/category/market-analysis/' );
+				$cat_slug  = $cat ? strtolower( $cat->slug ) : 'market-analysis';
+			?>
+			<article class="research-card ipo-card">
+				<a href="<?php echo esc_url( $permalink ); ?>" class="research-card-media" tabindex="-1" aria-hidden="true">
+					<?php echo function_exists( 'ipob_category_media_tile' ) ? ipob_category_media_tile( $post_id, $cat_name, $cat_slug ) : ( function_exists( 'ipob_card_media' ) ? ipob_card_media( $post_id ) : '' ); ?>
+				</a>
+				<div class="research-card-body">
+					<div class="research-card-meta">
+						<?php echo ipob_primary_category_badge( $post_item->ID ); ?>
+						<span class="research-card-date"><?php echo esc_html( $date ); ?></span>
+					</div>
+					<h3 class="research-card-title ipo-name">
+						<a href="<?php echo esc_url( $permalink ); ?>"><?php echo esc_html( $title ); ?></a>
 					</h3>
-					<p style="font-size:14px; color:var(--text-muted); line-height:1.5;">
-						<?php echo esc_html( wp_trim_words( get_the_excerpt( $post_item->ID ), 16 ) ); ?>
-					</p>
-				</div>
-				<div style="margin-top:14px; pt:10px; border-top:1px solid var(--border-light); font-size:12px; color:var(--text-muted); display:flex; justify-content:space-between;">
-					<span><?php echo esc_html( get_the_date( 'j M Y', $post_item->ID ) ); ?></span>
-					<span>By Team IPO Bulletin</span>
 				</div>
 			</article>
 			<?php endforeach; ?>

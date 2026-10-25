@@ -9,13 +9,35 @@ $current_year = gmdate( 'Y' );
 $board = isset( $_GET['board'] ) && in_array( strtolower( $_GET['board'] ), array( 'mainboard', 'sme' ), true ) ? strtolower( $_GET['board'] ) : 'all';
 
 $all_issues = function_exists( 'ipob_all_issues' ) ? ipob_all_issues() : array();
-$upcoming_ipos = array_values( array_filter( $all_issues, function ( $r ) { return 'Upcoming' === ipob_issue_status( $r ); } ) );
+
+// N26 §3: Separate scheduled upcoming IPOs (with open date) from unannounced pipeline
+$scheduled_upcoming = array();
+$pipeline_upcoming  = array();
+foreach ( $all_issues as $r ) {
+	if ( ! is_array( $r ) || empty( $r['name'] ) ) continue;
+	if ( function_exists( 'ipob_is_excluded' ) && ipob_is_excluded( $r['name'] ) ) continue;
+	$st = function_exists( 'ipob_issue_status' ) ? ipob_issue_status( $r ) : 'Upcoming';
+	if ( 'Upcoming' !== $st ) {
+		continue;
+	}
+	// Pipeline issues: dateless or explicitly flagged
+	if ( ! empty( $r['pipeline'] ) || empty( $r['open_date'] ) ) {
+		$pipeline_upcoming[] = $r;
+	} else {
+		$scheduled_upcoming[] = $r;
+	}
+}
 
 if ( 'all' !== $board ) {
-	$upcoming_ipos = array_values( array_filter( $upcoming_ipos, function( $u ) use ( $board ) {
+	$scheduled_upcoming = array_values( array_filter( $scheduled_upcoming, function( $u ) use ( $board ) {
+		return strtolower( $u['board'] ?? '' ) === $board;
+	} ) );
+	$pipeline_upcoming = array_values( array_filter( $pipeline_upcoming, function( $u ) use ( $board ) {
 		return strtolower( $u['board'] ?? '' ) === $board;
 	} ) );
 }
+
+$upcoming_ipos = $scheduled_upcoming;
 ?>
 
 <div class="container" style="padding:24px 0;">
@@ -57,9 +79,9 @@ if ( 'all' !== $board ) {
 					<tr>
 						<td><strong><?php echo ipob_hub_link_html( $u['name'] ?? '', $u['slug'] ?? '' ); ?></strong></td>
 						<td><span class="badge-board"><?php echo esc_html( $u['board'] ?? 'Mainboard' ); ?></span></td>
-						<td class="tnum"><?php echo esc_html( $u['dates'] ?? 'TBA' ); ?></td>
-						<td class="tnum"><?php echo esc_html( $u['price_band'] ?? 'TBA' ); ?></td>
-						<td class="tnum"><?php echo esc_html( $u['size'] ?? 'TBA' ); ?></td>
+						<td class="tnum"><?php echo esc_html( function_exists( 'ipob_short_date' ) ? ( ipob_short_date( $u['open_date'] ?? '' ) ?: ( $u['dates'] ?? 'To be announced' ) ) : ( $u['dates'] ?? 'To be announced' ) ); ?></td>
+						<td class="tnum"><?php echo esc_html( $u['price_band'] ?? 'To be announced' ); ?></td>
+						<td class="tnum"><?php echo esc_html( '' !== ( $u['size'] ?? '' ) ? ( function_exists( 'ipob_format_crore' ) ? ipob_format_crore( $u['size'] ) : $u['size'] ) : 'To be announced' ); ?></td>
 						<td class="tnum" style="color:var(--color-gain); font-weight:700;"><?php echo esc_html( function_exists( 'ipob_gmp_display' ) ? ipob_gmp_display( $u['gmp'] ?? null ) : ( ( ! empty( $u['gmp'] ) && 'Estimating' !== $u['gmp'] && '0' !== (string) $u['gmp'] ) ? $u['gmp'] : 'No quote yet' ) ); ?></td>
 					</tr>
 					<?php endforeach; ?>
@@ -73,6 +95,21 @@ if ( 'all' !== $board ) {
 			</tbody>
 		</table>
 	</div>
+
+	<?php if ( ! empty( $pipeline_upcoming ) ) : ?>
+	<details style="margin-top:24px; border:1px solid var(--border-light); border-radius:8px; padding:12px 16px; background:var(--bg-surface, #fff);">
+		<summary style="cursor:pointer; font-weight:600; font-size:14px; color:var(--text-main);">
+			Pipeline (dates not announced) (<?php echo (int) min( 15, count( $pipeline_upcoming ) ); ?>)
+		</summary>
+		<p class="post-meta-date" style="margin:8px 0 12px;">Draft prospectuses filed with SEBI/exchanges. Confirmed dates appear once the Red Herring Prospectus (RHP) is registered.</p>
+		<ul style="margin:0; padding-left:20px; font-size:13px; line-height:1.8; color:var(--text-muted);">
+			<?php foreach ( array_slice( $pipeline_upcoming, 0, 15 ) as $p ) : ?>
+				<li><strong><?php echo ipob_hub_link_html( $p['name'] ?? '', $p['slug'] ?? '' ); ?></strong> (<?php echo esc_html( $p['board'] ?? 'Mainboard' ); ?>) — Price band: <?php echo esc_html( $p['price_band'] ?? 'To be announced' ); ?></li>
+			<?php endforeach; ?>
+		</ul>
+	</details>
+	<?php endif; ?>
+
 	<?php
 	// N14: the page body used to print a second, stale copy of this table from post_content.
 	// The live list is the only source of truth: the editor copy is shown only when we have no rows.

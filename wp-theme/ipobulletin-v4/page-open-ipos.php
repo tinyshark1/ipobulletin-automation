@@ -6,7 +6,20 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 get_header();
 
 $all_issues = function_exists( 'ipob_all_issues' ) ? ipob_all_issues() : array();
-$open_ipos = array_values( array_filter( $all_issues, function ( $r ) { return 'Open' === ipob_issue_status( $r ); } ) );
+$open_ipos = array();
+$seen_open = array();
+foreach ( $all_issues as $r ) {
+	if ( ! is_array( $r ) || empty( $r['name'] ) ) continue;
+	if ( function_exists( 'ipob_is_excluded' ) && ipob_is_excluded( $r['name'] ) ) continue;
+	$st = function_exists( 'ipob_issue_status' ) ? ipob_issue_status( $r ) : '';
+	if ( 'Open' === $st ) {
+		$key = strtolower( trim( $r['slug'] ?? $r['name'] ) );
+		if ( ! isset( $seen_open[ $key ] ) ) {
+			$seen_open[ $key ] = true;
+			$open_ipos[] = $r;
+		}
+	}
+}
 ?>
 
 <div class="container" style="padding:24px 0;">

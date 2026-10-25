@@ -566,7 +566,12 @@ function ipob_issue_status( $row ) {
 		return 'Open';
 	}
 	if ( '' !== $close && $close < $today ) {
-		return strtotime( $today ) - strtotime( $close ) <= 30 * 86400 ? 'Recently closed' : 'Closed';
+		$days_closed = ( strtotime( $today ) - strtotime( $close ) ) / 86400;
+		// N26: A closed issue with no listing date and close_date older than 10 days is Closed (excluded from Recently closed)
+		if ( '' === $listing && $days_closed > 10 ) {
+			return 'Closed';
+		}
+		return $days_closed <= 30 ? 'Recently closed' : 'Closed';
 	}
 	if ( '' !== $open && $open > $today ) {
 		return 'Upcoming';
@@ -1828,7 +1833,16 @@ function ipob_gmp_history( $slug, $limit = 30 ) {
 	$all  = (array) get_option( 'ipob_gmp_history', array() );
 	$key  = sanitize_title( preg_replace( '/-ipo$/', '', (string) $slug ) );
 	$rows = (array) ( $all[ $key ] ?? array() );
-	return array_slice( $rows, -$limit );
+	// N26: A zero with no real quote must not be a history row; hide zero/empty quotes
+	$filtered = array_values( array_filter( $rows, function( $r ) {
+		$val = is_array( $r ) ? ( $r['gmp'] ?? $r['price'] ?? null ) : $r;
+		if ( null === $val || '' === $val ) {
+			return false;
+		}
+		$clean = str_replace( array( '₹', ',', ' ' ), '', (string) $val );
+		return (float) $clean > 0;
+	} ) );
+	return array_slice( $filtered, -$limit );
 }
 
 /** "What will it cost me?" - three applications from the lot size and the upper band. */
@@ -1984,6 +1998,17 @@ function ipob_editor_intro( $content ) {
 	);
 	$content = preg_replace( $bare_phrases, '', $content );
 
+	// N26: Rewrite dangling sentence on /open-ipos/ so it reads correctly with no list after it
+	$content = preg_replace(
+		'#Live tracker for\s*(?:<strong>)?\s*Currently Open Indian IPOs\s*(?:<\/strong>)?(?:[^.]*?across NSE and BSE\s*(?:\([^\)]*\))?)\.\s*Automatically updated as bidding windows open and close\.#is',
+		'Live tracker for <strong>Currently Open Indian IPOs</strong> across NSE and BSE (Mainboard &amp; SME). Automatically updated as bidding windows open and close.',
+		$content
+	);
+	$content = preg_replace( '#,\s*and the\s*(?:<strong>)?\s*upcoming IPO pipeline[^.]*?\.\s*#is', '. ', $content );
+	$content = preg_replace( '#,\s*confirmed issues\s*(?:<strong>)?\s*opening next\s*(?:<\/strong>)?\s*,?#is', '', $content );
+	$content = preg_replace( '#,\s*\.#', '.', $content );
+	$content = preg_replace( '#,\s*,#', ',', $content );
+
 	// 8. Clean up empty wrapper tags and extra whitespace left behind.
 	$content = preg_replace( '#<(?:p|div|section|span)[^>]*>\s*<\/(?:p|div|section|span)>#is', '', $content );
 	$content = preg_replace( '#[ 	]*\n[ 	]*\n+#', "\n\n", $content );
@@ -2102,3 +2127,66 @@ function ipob_cache_headers() {
 add_action( 'send_headers', 'ipob_cache_headers' );
 
 
+
+
+/**
+ * N27 §1: Coloured category tile fallback for cards with no thumbnail.
+ * Never displays an empty grey box.
+ */
+function ipob_category_media_tile( $post_id, $cat_name = 'IPO Research', $cat_slug = 'market-analysis' ) {
+	$media = function_exists( 'ipob_card_media' ) ? ipob_card_media( $post_id, 'medium' ) : '';
+	if ( '' !== $media ) {
+		return $media;
+	}
+	$gradients = array(
+		'market-analysis' => 'linear-gradient(135deg, #1E3A8A, #0D9488)',
+		'ipo-analysis'    => 'linear-gradient(135deg, #1E3A8A, #2563EB)',
+		'ipo-news'        => 'linear-gradient(135deg, #0F766E, #059669)',
+		'ipo-guides'      => 'linear-gradient(135deg, #4338CA, #7C3AED)',
+		'gmp'             => 'linear-gradient(135deg, #B45309, #D97706)',
+		'gmp-updates'     => 'linear-gradient(135deg, #B45309, #D97706)',
+	);
+	$bg = $gradients[ strtolower( (string) $cat_slug ) ] ?? 'linear-gradient(135deg, #1E293B, #334155)';
+	return '<div class="card-category-tile" style="background:' . esc_attr( $bg ) . '; width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#ffffff; font-weight:700; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; padding:6px; text-align:center;"><span>' . esc_html( $cat_name ) . '</span></div>';
+}
+
+
+/**
+ * N27 §2: Render-time exclusion list loader and matcher.
+ */
+function ipob_get_exclusions() {
+	static $exclusions = null;
+	if ( null !== $exclusions ) {
+		return $exclusions;
+	}
+	$exclusions = array(
+		'National Stock Exchange of India Limited',
+		'Rays of Belief Limited- For Profit Social Enterprise (FPSE)',
+		'Acme Universal Safezone 9',
+	);
+	$file = dirname( dirname( __DIR__ ) ) . '/n25/exclusions.json';
+	if ( file_exists( $file ) ) {
+		$raw = json_decode( file_get_contents( $file ), true );
+		if ( is_array( $raw ) ) {
+			$exclusions = array_unique( array_merge( $exclusions, array_filter( array_map( 'trim', $raw ) ) ) );
+		}
+	}
+	return $exclusions;
+}
+
+function ipob_is_excluded( $name ) {
+	$name = trim( (string) $name );
+	if ( '' === $name ) {
+		return true;
+	}
+	$name_lower = strtolower( $name );
+	$key = function_exists( 'ipob_match_key' ) ? ipob_match_key( $name ) : $name_lower;
+	foreach ( ipob_get_exclusions() as $ex ) {
+		$ex_lower = strtolower( trim( $ex ) );
+		$ex_key   = function_exists( 'ipob_match_key' ) ? ipob_match_key( $ex ) : $ex_lower;
+		if ( $key === $ex_key || false !== strpos( $name_lower, $ex_lower ) ) {
+			return true;
+		}
+	}
+	return false;
+}
