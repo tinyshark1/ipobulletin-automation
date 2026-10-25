@@ -20,11 +20,11 @@ FUNCTIONS_PHP = Path(__file__).resolve().parents[1] / "wp-theme/ipobulletin-v4/f
 
 
 def read_css():
-    return THEME_CSS.read_text()
+    return THEME_CSS.read_text(encoding="utf-8")
 
 
 def read_front_page():
-    return FRONT_PAGE.read_text()
+    return FRONT_PAGE.read_text(encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------
@@ -113,7 +113,7 @@ class TestContainerAndSpacing:
 
     def test_no_empty_grey_box_when_no_image(self):
         """ipob_card_media must return empty string when no image (no placeholder box)."""
-        src = FUNCTIONS_PHP.read_text()
+        src = FUNCTIONS_PHP.read_text(encoding="utf-8")
         # The function should return '' when no thumb — verify the pattern
         assert "if ( ! $thumb ) {\n\t\treturn '';" in src, \
             "ipob_card_media should return '' when no thumbnail (no empty box)"
@@ -168,7 +168,7 @@ class TestPlaceholderChartDetection:
 
     def test_usable_image_filter_rejects_small_and_external(self):
         """ipob_usable_image_src should filter placeholders."""
-        src = FUNCTIONS_PHP.read_text()
+        src = FUNCTIONS_PHP.read_text(encoding="utf-8")
         # Check the function exists and has the filtering logic
         assert 'function ipob_usable_image_src' in src
         assert 'svg' in src  # should filter SVG

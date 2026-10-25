@@ -40,7 +40,7 @@ def emap(tmp_path):
 
 # ------------------------------------------------------------------ entity map
 def test_map_keyed_by_isin_and_merged(tmp_path, emap):
-    data = json.loads((tmp_path / "entity_map.json").read_text())
+    data = json.loads((tmp_path / "entity_map.json").read_text(encoding="utf-8"))
     lt = data["stocks"]["INE018A01030"]
     assert lt["nse_symbol"] == "LT" and lt["bse_code"] == "500510" and lt["board"] == "mainboard"
     assert data["stocks"]["INE0ABC01015"]["board"] == "sme"                      # SM series
@@ -53,7 +53,7 @@ def test_map_cli_keeps_existing_map_when_nothing_loads(tmp_path):
     out = tmp_path / "m.json"
     out.write_text("{}")
     assert BM.main(["--ipo-feed", str(tmp_path / "missing.json"), "--out", str(out)]) == 1
-    assert out.read_text() == "{}"
+    assert out.read_text(encoding="utf-8") == "{}"
 
 
 # ------------------------------------------------------------------ resolver
@@ -180,7 +180,7 @@ def test_plugin_missing_is_skipped_quietly(emap):
 
 def test_review_log(tmp_path):
     HT.log_review(9, "Acme wins order", "company 'Acme' not in entity map", path=tmp_path / "r.jsonl")
-    e = json.loads((tmp_path / "r.jsonl").read_text())
+    e = json.loads((tmp_path / "r.jsonl").read_text(encoding="utf-8"))
     assert e["post_id"] == 9 and "not in entity map" in e["reason"]
 
 

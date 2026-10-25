@@ -122,7 +122,7 @@ def test_refresh_parses_sources_and_keeps_last_good_copy(tmp_path):
     reg2 = L.refresh(path, fake_get(fail=("nsearchives",)), _dt.date(2026, 10, 11))
     assert not reg2["sources"]["nse_main"]["ok"] and L.lookup("Ather Energy", reg2)       # kept
     assert L.stale_days(reg2, _dt.date(2026, 10, 11)) == 4                                # alert after 3 days
-    assert json.loads(path.read_text())["companies"]                                      # valid JSON on disk
+    assert json.loads(path.read_text(encoding="utf-8"))["companies"]                                      # valid JSON on disk
 
 
 def test_new_bse_scrip_gets_first_seen_as_listing_date(tmp_path):
@@ -194,7 +194,7 @@ def test_audit_run_moves_to_draft_and_logs(tmp_path, monkeypatch):
     retire = lambda items: [i["id"] for i in items if drafted.append(i["id"]) is None]   # noqa: E731
     assert A.main(["--skip-refresh", "--max-age-days", "100000"], get=get, draft=retire) == 0
     assert drafted == [1]
-    row = json.loads((tmp_path / "audit.jsonl").read_text().splitlines()[0])
+    row = json.loads((tmp_path / "audit.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert row["drafted"] == [1] and not row["dry_run"]
     drafted.clear()
     A.main(["--skip-refresh", "--dry-run"], get=get, draft=retire)
@@ -263,7 +263,7 @@ def test_retire_tool_dry_run_lists_targets_and_execute_sends_symbols(tmp_path, m
         raise AssertionError(path)
     assert RP.main(["--ids", "892, 750", "--report", str(tmp_path / "r.md")], wp=wp) == 0
     assert calls[0] == {"items": [{"id": 892, "symbol": "HDBFS"}, {"id": 750, "symbol": ""}], "dry_run": True}
-    rep = (tmp_path / "r.md").read_text()
+    rep = (tmp_path / "r.md").read_text(encoding="utf-8")
     assert "flags it" in rep and "/stock/hdbfs/" in rep and "/ipo/" in rep
     RP.main(["--ids", "892", "--execute"], wp=wp)
     assert calls[-1]["dry_run"] is False

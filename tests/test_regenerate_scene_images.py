@@ -83,9 +83,9 @@ def test_dry_run_logs_and_reports_without_writing(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "regenerate", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no writes in a dry run")))
     out = tmp_path / "report.md"
     assert R.main(["--report", str(out)]) == 0
-    text = out.read_text()
+    text = out.read_text(encoding="utf-8")
     assert "dry run" in text and "| 4574 |" in text and "new cars rolling off" in text and "UPI payment" in text
-    log = [json.loads(line) for line in (tmp_path / "log.jsonl").read_text().splitlines()]
+    log = [json.loads(line) for line in (tmp_path / "log.jsonl").read_text(encoding="utf-8").splitlines()]
     assert log[0]["mode"] == "dry-run" and log[0]["post_id"] == 4574
 
 
@@ -97,7 +97,7 @@ R._plan_orig = R.plan
 
 
 def test_workflow_is_manual_dry_run_by_default_and_gemini_only():
-    wf = (R.ROOT / ".github" / "workflows" / "image-regen.yml").read_text()
+    wf = (R.ROOT / ".github" / "workflows" / "image-regen.yml").read_text(encoding="utf-8")
     assert "workflow_dispatch" in wf and "schedule" not in wf and "default: dry-run" in wf
     assert "ubuntu-24.04" in wf and "group: publish" in wf and "POLLINATIONS" not in wf
 
@@ -144,5 +144,5 @@ def test_generic_scene_backfill_lists_company_stories_only():
     rows = R.plan(336, [], get, BASE, hist, generic=True)
     assert [r["post_id"] for r in rows] == [4991]                       # not the Nifty wrap, not product scenes
     assert rows[0]["old_scene"] == "story:neutral:5" and rows[0]["reason"] == "generic scene for a company story"
-    wf = (R.ROOT / ".github" / "workflows" / "image-regen.yml").read_text()
+    wf = (R.ROOT / ".github" / "workflows" / "image-regen.yml").read_text(encoding="utf-8")
     assert "generic-scenes" in wf and "--generic-scenes" in wf

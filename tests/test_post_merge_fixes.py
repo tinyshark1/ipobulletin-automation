@@ -53,7 +53,7 @@ def test_shiva_cement_merger_prompt_shows_cement_not_names(tmp_path):
     assert "main subject" in prompt
     assert r["combo"]["story"] == "merger"
     assert "Secondary context only: a folder of signed agreement papers" in prompt   # event is secondary
-    item = json.loads(S.HISTORY_FILE.read_text())["items"][-1]
+    item = json.loads(S.HISTORY_FILE.read_text(encoding="utf-8"))["items"][-1]
     assert item["hint_source"] == "keyword" and item["hint_sector"] == "cement" and "cement" in item["product_hint"]
 
 
@@ -187,7 +187,7 @@ def test_backfill_dry_run_writes_nothing_and_logs(tmp_path, monkeypatch):
     items = [{"post_id": 1, "media_id": 9, "title": "t", "alt": "AI-generated illustration: x"}]
     out = BF.run(execute=False, items=items, update=lambda *a, **k: pytest.fail("dry run must not write"))
     assert out[0]["mode"] == "dry_run" and out[0]["ok"] is None
-    assert json.loads((tmp_path / "log.jsonl").read_text().splitlines()[0])["media_id"] == 9
+    assert json.loads((tmp_path / "log.jsonl").read_text(encoding="utf-8").splitlines()[0])["media_id"] == 9
 
 
 def test_backfill_execute_updates_alt_only_with_throttle(tmp_path, monkeypatch):
@@ -199,7 +199,7 @@ def test_backfill_execute_updates_alt_only_with_throttle(tmp_path, monkeypatch):
                  sleep=sleeps.append)
     assert calls == [(100, {"alt_text": "alt 0"}), (101, {"alt_text": "alt 1"}), (102, {"alt_text": "alt 2"})]
     assert sleeps == [1.0, 1.0] and all(e["ok"] for e in out)
-    assert len((tmp_path / "log.jsonl").read_text().splitlines()) == 3
+    assert len((tmp_path / "log.jsonl").read_text(encoding="utf-8").splitlines()) == 3
 
 
 def test_backfill_cli_is_dry_run_by_default(monkeypatch):
@@ -216,10 +216,10 @@ def test_backfill_report_and_error_exit(tmp_path, monkeypatch):
     monkeypatch.setattr(BF, "run", lambda execute, days: results)
     rep = tmp_path / "r.md"
     assert BF.main(["--report", str(rep)]) == 0
-    text = rep.read_text()
+    text = rep.read_text(encoding="utf-8")
     assert "DRY RUN" in text and "**1**" in text and "| 3726 | 901 |" in text and "would update" in text
     monkeypatch.setattr(BF, "run", lambda execute, days: (_ for _ in ()).throw(OSError("unreachable")))
-    assert BF.main(["--report", str(rep)]) == 1 and "Failed: OSError" in rep.read_text()
+    assert BF.main(["--report", str(rep)]) == 1 and "Failed: OSError" in rep.read_text(encoding="utf-8")
 
 
 def test_exchanges_is_not_named_as_a_sector():

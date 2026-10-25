@@ -16,7 +16,7 @@ G = (PLUGIN / "includes" / "guarantee.php").read_text(encoding="utf-8")
 
 def test_bank_json_matches_the_python_bank():
     from tools.export_evergreen_bank import bank_json
-    assert (PLUGIN / "data" / "evergreen-bank.json").read_text() == bank_json(), \
+    assert (PLUGIN / "data" / "evergreen-bank.json").read_text(encoding="utf-8") == bank_json(), \
         "run: python tools/export_evergreen_bank.py"
 
 
@@ -67,7 +67,7 @@ def test_dispatch_inputs_and_never_force():
     assert "$force = false;" in PHP
     assert "array( 'recovery', 'model', 'source' )" in PHP and "sanitize_key( $extra_inputs[ $k ] )" in PHP
     assert "422 === (int) wp_remote_retrieve_response_code( $response )" in PHP
-    pub = (ROOT / ".github" / "workflows" / "publish.yml").read_text()
+    pub = (ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8")
     for name in ("recovery:", "model:", "source:"):
         assert name in pub
 

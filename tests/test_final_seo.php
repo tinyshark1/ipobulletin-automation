@@ -23,6 +23,7 @@ function add_action() {} function add_filter() {} function apply_filters( $t, $v
 function is_wp_error() { return false; } function get_term_link( $t ) { return 'https://ipobulletin.com/ipo/x/'; }
 function post_type_exists() { return false; } function taxonomy_exists( $t ) { return 'ipob_ipo' === $t; }
 function get_page_by_path() { return null; }
+if ( ! function_exists( 'current_time' ) ) { function current_time( $t, $gmt = 0 ) { return $t === 'Y-m-d' ? date( 'Y-m-d' ) : ( $t === 'timestamp' ? time() : date( 'Y-m-d H:i:s' ) ); } }
 function get_post_field() { return ''; } function get_the_ID() { return 0; } function get_post_meta() { return ''; }
 function get_the_terms() { return array(); }
 function wp_date( $f, $t = null ) { return date( $f, $t ?? time() ); }

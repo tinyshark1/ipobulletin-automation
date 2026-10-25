@@ -131,7 +131,7 @@ def test_llm_used_once_when_no_keyword_and_spend_recorded():
     assert len(calls) == 1 and "Cremica IPO" in calls[0]
     assert h == {"phrase": "biscuits and snacks moving along a food packaging line", "source": "llm",
                  "sector": "packaged_food", "confidence": "medium"}
-    spend = json.loads(TG.TEXT_SPEND_FILE.read_text())
+    spend = json.loads(TG.TEXT_SPEND_FILE.read_text(encoding="utf-8"))
     assert sum(spend["calls"].values()) == 1
 
 
@@ -180,7 +180,7 @@ def test_scene_prompt_features_product_and_history_logs_hint(tmp_path):
     p = prompts[-1]
     assert "smart ring" in p and "main subject" in p and "oura" not in p.lower()
     assert "no words" in p and "logos" in p                        # guardrails kept
-    item = json.loads(S.HISTORY_FILE.read_text())["items"][-1]
+    item = json.loads(S.HISTORY_FILE.read_text(encoding="utf-8"))["items"][-1]
     assert item["product_hint"] == r["product_hint"]["phrase"] and item["hint_source"] == "keyword"
     assert item["dhash"] and item["scene_id"].startswith("product:")
     jpeg = Path(r["path"]).read_bytes()

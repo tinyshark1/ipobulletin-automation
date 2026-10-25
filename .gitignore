@@ -40,6 +40,12 @@ tests/wp/composer.lock
 data/entity_review.jsonl
 data/entity_backfill_log.jsonl
 
+# Stray / ephemeral files
+=
+.chrome_clip_profile/
+.chrome_test_profile/
+.github/workflows/build-android.yml
+
 # Subscriber addresses must never be committed (publish.yml commits data/)
 data/subscribers.json
 data/living_update_log.jsonl

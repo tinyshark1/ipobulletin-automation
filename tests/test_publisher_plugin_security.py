@@ -33,12 +33,12 @@ def test_status_and_watchdog_need_admin():
 
 def test_dispatch_never_forces():
     assert "$force = false;" in PHP
-    pub = (ROOT / ".github" / "workflows" / "publish.yml").read_text()
+    pub = (ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8")
     m = re.search(r"force:\s*\n(?:\s+\w+:.*\n)*?\s+default: '(\w+)'", pub)
     assert m and m.group(1) == "false"
 
 
 def test_token_documented():
-    doc = (ROOT / "wp-plugin" / "ipob-publisher" / "README.md").read_text()
+    doc = (ROOT / "wp-plugin" / "ipob-publisher" / "README.md").read_text(encoding="utf-8")
     for s in ("Fine-grained", "Only select repositories", "Actions: Read and write", "90 days or less"):
         assert s in doc

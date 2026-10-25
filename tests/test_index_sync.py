@@ -81,12 +81,12 @@ def test_dry_run_by_default_and_execute_applies(tmp_path, monkeypatch):
     wp = FakeWP()
     rep = tmp_path / "r.json"
     assert sync.main(["--csv", str(src), "--report", str(rep)], http=wp) == 0
-    data = json.loads(rep.read_text())
+    data = json.loads(rep.read_text(encoding="utf-8"))
     assert data["mode"] == "dry-run" and not any(m == "POST" for m, _, _ in wp.calls)
     monkeypatch.setattr(sync.time, "sleep", lambda s: None)
     wp2 = FakeWP()
     assert sync.main(["--csv", str(src), "--report", str(rep), "--execute"], http=wp2) == 0
-    data = json.loads(rep.read_text())
+    data = json.loads(rep.read_text(encoding="utf-8"))
     posts = [(u, b) for m, u, b in wp2.calls if m == "POST"]
     assert data["mode"] == "execute" and data["applied"] == 51 and len(posts) == 51
     assert any(u.endswith("/wp-json/wp/v2/stocks/7") and b == {"meta": {"sector": "Consumer Durables"}} for u, b in posts)

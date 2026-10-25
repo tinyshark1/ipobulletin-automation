@@ -28,6 +28,7 @@ function get_the_terms() { return array(); } function is_wp_error() { return fal
 function wp_date( $f, $t = null ) { return date( $f, $t ?? time() ); }
 function get_term_link( $t ) { return 'https://ipobulletin.com/ipo/x/'; }
 function post_type_exists() { return false; } function taxonomy_exists( $t ) { return 'ipob_ipo' === $t; }
+if ( ! function_exists( 'current_time' ) ) { function current_time( $t, $gmt = 0 ) { return $t === 'Y-m-d' ? date( 'Y-m-d' ) : ( $t === 'timestamp' ? time() : date( 'Y-m-d H:i:s' ) ); } }
 
 $src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/functions.php' );
 foreach ( array( 'ipob_field_filled', 'ipob_merge_fields', 'ipob_issue_status', 'ipob_status_label', 'ipob_lot_costs', 'ipob_gmp_history', 'ipob_gmp_sparkline', 'ipob_count', 'ipob_filter_open', 'ipob_is_open_now' ) as $fn ) {

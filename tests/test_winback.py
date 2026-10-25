@@ -91,7 +91,7 @@ def env(monkeypatch, tmp_path):
 
 
 def summary(out):
-    return json.loads((out / "summary.json").read_text())
+    return json.loads((out / "summary.json").read_text(encoding="utf-8"))
 
 
 def test_preview_mode_only_counts(env):

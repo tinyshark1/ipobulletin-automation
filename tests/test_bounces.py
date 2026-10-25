@@ -250,7 +250,7 @@ def test_unreachable_mailboxes_fail_the_run_without_leaking(monkeypatch, capsys)
 
 
 def test_workflow_is_daily_pinned_and_dry_run_by_default_on_manual_runs():
-    wf = (pb.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "bounces.yml").read_text()
+    wf = (pb.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "bounces.yml").read_text(encoding="utf-8")
     assert "ubuntu-24.04" in wf and "cron:" in wf and "timeout-minutes:" in wf
     assert "default: true" in wf and "--dry-run" in wf
     assert "run: pip" not in wf and "setup-python" not in wf     # stdlib only: keeps Actions minutes low

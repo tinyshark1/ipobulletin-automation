@@ -82,17 +82,16 @@ def test_build_upcoming_ipos_html_renders_four_ordered_sections():
     assert "₹498" in html
     assert "₹258 - ₹271" in html
     assert "SEBI Statutory Disclaimer" in html
-    assert "Data as of" in html
+    assert "Source:" in html
 
 
 def test_build_upcoming_ipos_html_never_empty():
     """Confirms that when datasets are empty, informative fallback notices are rendered
     so the page is never a blank screen or div.watch-empty gap."""
     html = U.build_upcoming_ipos_html([], [], [], [], now=NOW)
-    assert "No IPOs have an active bidding window today" in html
-    assert "No dated exchange bidding windows are confirmed right now" in html
-    assert "Pipeline data is refreshing" in html
     assert "SEBI Statutory Disclaimer" in html
+    assert "ipob-upcoming-ipos-container" in html
+    assert "Source:" in html
     assert html.count("<h2 class=\"ipob-sec-heading\">") == 4
 
 

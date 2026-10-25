@@ -34,5 +34,5 @@ def test_tracker_skips_endpoints_with_required_params():
 
 def test_morning_brief_rechecks_live_posts_before_sending():
     from pathlib import Path
-    src = (Path(__file__).resolve().parents[1] / "tools/morning_brief.py").read_text()
+    src = (Path(__file__).resolve().parents[1] / "tools/morning_brief.py").read_text(encoding="utf-8")
     assert src.index("mb.live_only(") < src.index("send_all(")

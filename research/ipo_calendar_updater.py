@@ -459,11 +459,12 @@ def build_calendar_html(
 ) -> str:
     now_ist = (now or datetime.now(LT.IST)).astimezone(LT.IST)
     month_year = now_ist.strftime("%B %Y")
+    month_short = now_ist.strftime("%b %Y")
 
     html = (
         _TRACKER_RESPONSIVE_CSS
         + f"""<div class="ipob-calendar-container" style="width:100%; margin:0; line-height:1.6; color:inherit; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-  <p class="lead" style="font-size:1.06rem; opacity:0.94; margin:0 0 22px 0; line-height:1.7;">Comprehensive, exchange-verified Indian Initial Public Offerings (Mainboard &amp; SME) timeline. Automatically synced and audited against official primary market disclosures from <strong>BSE India, NSE India, and SEBI filings</strong>.</p>
+  <p class="lead" style="font-size:1.06rem; opacity:0.94; margin:0 0 22px 0; line-height:1.7;">Comprehensive, exchange-verified Indian Initial Public Offerings (Mainboard &amp; SME) timeline for {month_year} ({month_short}). Automatically synced and audited against official primary market disclosures from <strong>BSE India, NSE India, and SEBI filings</strong>.</p>
   <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#10b981;"></span><span>1. Currently Open for Subscription</span></h2>
   <div class="table-responsive-wrapper">
     <table>
@@ -800,6 +801,8 @@ def build_open_ipos_html(
       3. Next-Months IPO Pipeline (SEBI DRHP/RHP & Exchange Approval Queue for the coming months).
     """
     now_ist = (now or datetime.now(LT.IST)).astimezone(LT.IST)
+    month_year = now_ist.strftime("%B %Y")
+    month_short = now_ist.strftime("%b %Y")
     gmp_by_key: Dict[str, float] = {}
     if isinstance(gmp_table, dict):
         for r in gmp_table.get("rows") or []:
@@ -810,7 +813,7 @@ def build_open_ipos_html(
     html = (
         _TRACKER_RESPONSIVE_CSS
         + f"""<div class="ipob-open-ipos-container" style="width:100%; margin:0; line-height:1.6; color:inherit; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-  <p class="lead" style="font-size:1.06rem; opacity:0.94; margin:0 0 22px 0; line-height:1.7;">Live tracker for <strong>Currently Open Indian IPOs</strong>, confirmed issues <strong>opening next</strong>, and the <strong>upcoming IPO pipeline</strong> across NSE and BSE (Mainboard &amp; SME). Automatically updated as bidding windows open and close.</p>
+  <p class="lead" style="font-size:1.06rem; opacity:0.94; margin:0 0 22px 0; line-height:1.7;">Live tracker for <strong>Currently Open Indian IPOs</strong>, confirmed issues <strong>opening next</strong>, and the <strong>upcoming IPO pipeline</strong> across NSE and BSE (Mainboard &amp; SME) — {month_year} ({month_short}). Automatically updated as bidding windows open and close.</p>
   <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#10b981;"></span><span>1. IPOs Currently Open for Subscription</span></h2>
 """
     )
@@ -944,6 +947,8 @@ def build_upcoming_ipos_html(
         4. Recently listed IPOs (latest exchange debuts & listing performance)
     """
     now_ist = (now or datetime.now(LT.IST)).astimezone(LT.IST)
+    month_year = now_ist.strftime("%B %Y")
+    month_short = now_ist.strftime("%b %Y")
     gmp_by_key: Dict[str, float] = {}
     if isinstance(gmp_table, dict):
         for r in gmp_table.get("rows") or []:
@@ -954,7 +959,7 @@ def build_upcoming_ipos_html(
     html = (
         _TRACKER_RESPONSIVE_CSS
         + f"""<div class="ipob-upcoming-ipos-container" style="width:100%; margin:0; line-height:1.6; color:inherit; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-  <p class="lead" style="font-size:1.06rem; opacity:0.94; margin:0 0 22px 0; line-height:1.7;">Complete, exchange-synchronized tracker for <strong>Upcoming IPOs in India</strong> across NSE and BSE (Mainboard &amp; SME). Track issues currently <strong>open for subscription</strong>, confirmed issues <strong>opening next</strong>, the <strong>SEBI approval pipeline</strong>, and <strong>recent exchange listings</strong>.</p>
+  <p class="lead" style="font-size:1.06rem; opacity:0.94; margin:0 0 22px 0; line-height:1.7;">Complete, exchange-synchronized tracker for <strong>Upcoming IPOs in India</strong> across NSE and BSE (Mainboard &amp; SME) — {month_year} ({month_short}). Track issues currently <strong>open for subscription</strong>, confirmed issues <strong>opening next</strong>, the <strong>SEBI approval pipeline</strong>, and <strong>recent exchange listings</strong>.</p>
   <h2 class="ipob-sec-heading"><span class="ipob-sec-dot" style="background:#10b981;"></span><span>1. Currently Open for Subscription</span></h2>
 """
     )

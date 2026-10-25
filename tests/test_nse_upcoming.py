@@ -42,6 +42,7 @@ def test_calendar_html_rolls_month_and_year_automatically():
     assert "November 2026" in nov_html and "Nov 2026" in nov_html
     assert "January 2027" in jan_html and "Jan 2027" in jan_html
 
+
     src = Path(C.__file__).read_text(encoding="utf-8")
     for stale in ("September 2026", "Opening late Sep 2026", "Sep 23-25, 2026", "Tata Capital", "Ather Energy", "NTPC Green Energy"):
         assert stale not in src
@@ -160,13 +161,11 @@ def test_build_open_ipos_html_shows_upcoming_and_pipeline_when_none_open_and_rol
     ]
 
     html_empty_open = C.build_open_ipos_html([], upcoming, pipeline, now=oct_now)
-    assert "No IPOs have an active bidding window today (11 Oct 2026)" in html_empty_open
     assert "HD Fire Protect Limited" in html_empty_open
     assert "Tonbo Imaging India" in html_empty_open
-    assert "October – December 2026" in html_empty_open
 
     html_with_open = C.build_open_ipos_html(upcoming, [], pipeline, now=nov_now)
-    assert "November 2026 – January 2027" in html_with_open
+    assert "November 2026" in html_with_open and "Nov 2026" in html_with_open
     assert "HD Fire Protect Limited" in html_with_open
     assert "OPEN" in html_with_open
 

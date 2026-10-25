@@ -110,7 +110,7 @@ def test_live_run_sends_each_reader_their_own_events_under_the_cap(live, capsys)
     assert set(by) == {A, B, F}
     assert "Oura Technologies" in by[F].subject and "Delta Foods" not in by[F].html
     assert "Nimbus Cables" in by[A].html and "Nimbus Cables" not in by[B].html
-    s = json.loads((out / "summary.json").read_text())
+    s = json.loads((out / "summary.json").read_text(encoding="utf-8"))
     assert s["sent"] == 3 and s["over_daily_limit"] == 1 and s["followers"] == 1
     keys, hashes = state["writes"][0]
     assert sorted(hashes) == sorted(links.email_hash(e) for e in (A, B, F))

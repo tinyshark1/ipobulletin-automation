@@ -123,7 +123,7 @@ def test_failed_vision_check_regenerates_then_uses_the_curated_sector_scene(tmp_
     r, gen = run("Blue Origin IPO: Launch Business Valuation and Key Dates", "Blue Origin", tmp_path, vision=always_bad)
     assert len(gen.prompts) == 1 + S.MAX_VISION_REGENS + 1                               # 2 regens, then curated
     assert any(sc in gen.prompts[-1] for sc in S.SECTOR_SCENES["space_aerospace"])
-    h = json.loads(S.HISTORY_FILE.read_text())
+    h = json.loads(S.HISTORY_FILE.read_text(encoding="utf-8"))
     assert h["extra_calls"][S._month_key()]["vision"] >= 4                               # vision calls logged
     assert S.month_spend(h) > 0
 

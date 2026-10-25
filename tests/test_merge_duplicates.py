@@ -40,7 +40,7 @@ def test_default_is_a_dry_run_and_is_logged(tmp_log, capsys):
     assert sent[0]["dry_run"] is True and len(sent) == 1
     out = capsys.readouterr().out
     assert "dry run, nothing changed" in out and "43 post(s) would be merged" in out
-    row = json.loads((tmp_log / "log.jsonl").read_text().splitlines()[0])
+    row = json.loads((tmp_log / "log.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert row["mode"] == "dry-run"
 
 
@@ -66,7 +66,7 @@ def test_october_proposal_is_valid_and_keeps_older_posts():
     import pathlib
     from tools import merge_duplicates as md
     path = pathlib.Path(__file__).resolve().parents[1] / "data" / "duplicate_merges_proposed_2026-10-08.json"
-    assert _json.loads(path.read_text())["status"] == "proposed"
+    assert _json.loads(path.read_text(encoding="utf-8"))["status"] == "proposed"
     groups = md.load_plan(path)
     assert len(groups) == 12 and all(g["keep"] < g["from"][0] for g in groups)
     assert {"keep": 3440, "from": [3494]} in groups          # Tata Group near-duplicate pair (Cowork, 9 Oct)

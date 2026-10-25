@@ -59,7 +59,7 @@ def test_primary_source_kept_added_or_missing():
 
 def test_skip_log_has_reason(tmp_path):
     R.log_skip("Acme IPO opens", "no primary-source link", "Acme", {"earlier_posts": [1]}, "https://x/y")
-    row = json.loads((tmp_path / "skipped_posts.jsonl").read_text().splitlines()[0])
+    row = json.loads((tmp_path / "skipped_posts.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert row["reason"] == "no primary-source link" and row["entity"] == "Acme" and row["details"] == {"earlier_posts": [1]}
 
 

@@ -43,7 +43,7 @@ def test_outcomes_are_classified_and_recorded_newest_first(tmp_path, monkeypatch
     O._reset()
     O.note_published(5044, "Anthropic ...")
     assert O.finish(path=t, now=at(11, 17))["outcome"] == "published"
-    data = json.loads(t.read_text())
+    data = json.loads(t.read_text(encoding="utf-8"))
     assert [r["outcome"] for r in data["run_outcomes"]] == ["published", "held", "no_candidate"]
     assert data["recent_publishes"] == [{"id": 1}]                     # other tracker keys untouched
 
@@ -92,7 +92,7 @@ def test_two_empty_runs_in_the_window_trigger_recovery(tmp_path, monkeypatch):
 
 def test_pipeline_recovery_widens_search_and_keeps_every_gate():
     import pathlib
-    src = (pathlib.Path(__file__).resolve().parents[1] / "run_pipeline.py").read_text()
+    src = (pathlib.Path(__file__).resolve().parents[1] / "run_pipeline.py").read_text(encoding="utf-8")
     assert "run_outcome.recovery_due(" in src and "nse_upcoming_items()" in src and "_fresh_evergreen(" in src
     assert "verify_target = max(3, MAX_POSTS_PER_RUN) if recovery" in src
     loop = src[src.index("for item in all_items:"):src.index('print(f"[VERIFIED]')]
@@ -125,7 +125,7 @@ def test_bank_skips_topics_used_in_14_days_or_covered_by_a_recent_title():
 def test_bank_usage_is_saved(tmp_path):
     f = tmp_path / "used.json"
     E.mark_used("ASBA Process", _dt.date(2026, 10, 9), path=f)
-    assert json.loads(f.read_text()) == {"asba-process": "2026-10-09"}
+    assert json.loads(f.read_text(encoding="utf-8")) == {"asba-process": "2026-10-09"}
 
 
 def test_evergreen_explainers_skip_single_issue_lot_checks():

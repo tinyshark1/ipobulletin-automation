@@ -73,7 +73,7 @@ def test_monthly_budget_cap():
             data, _ = fake(p)
             return data, "gemini-2.5-flash-image"
         assert S.generate_scene_image("Alpha IPO opens", slug="b1", out_dir=TMP, generator=cheap)
-        spent = json.loads(S.HISTORY_FILE.read_text())["spend_usd"]
+        spent = json.loads(S.HISTORY_FILE.read_text(encoding="utf-8"))["spend_usd"]
         assert abs(sum(spent.values()) - 0.039) < 1e-6
         assert S.generate_scene_image("Beta IPO GMP", slug="b2", out_dir=TMP, generator=cheap) is None
         assert len(calls) == 1                        # the second call never reached the paid API
@@ -97,7 +97,7 @@ def test_gemini_sole_provider_generates_and_tracks_spend():
             r = S.generate_scene_image(t, slug=f"gemini{i}", out_dir=TMP)
             assert r
         assert used == ["gemini", "gemini"]
-        spend = json.loads(S.HISTORY_FILE.read_text())["spend_usd"]
+        spend = json.loads(S.HISTORY_FILE.read_text(encoding="utf-8"))["spend_usd"]
         assert abs(sum(spend.values()) - 2 * 0.039) < 1e-6
     finally:
         S.HISTORY_FILE, S._gemini_generate = old

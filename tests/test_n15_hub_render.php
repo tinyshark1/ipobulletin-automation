@@ -28,6 +28,7 @@ function home_url( $p = '' ) { return 'https://ipobulletin.com' . $p; }
 function get_term_link( $t, $tax = '' ) { return 'https://ipobulletin.com/ipo/core4-engineers-ipo/'; }
 function wp_date( $f, $ts = null ) { return date( $f, $ts ?? time() ); }
 function get_option( $k, $d = false ) { return $d; }
+if ( ! function_exists( 'current_time' ) ) { function current_time( $t, $gmt = 0 ) { return $t === 'Y-m-d' ? date( 'Y-m-d' ) : ( $t === 'timestamp' ? time() : date( 'Y-m-d H:i:s' ) ); } }
 function update_option() { return true; }
 function add_action() {} function add_filter() {} function do_action() {} function apply_filters( $t, $v ) { return $v; }
 function register_rest_route() {} function register_post_type() {} function taxonomy_exists( $t ) { return 'ipob_ipo' === $t; }

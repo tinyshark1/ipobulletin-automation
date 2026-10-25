@@ -72,6 +72,7 @@ function get_page_by_path() { return null; }
 function esc_html( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES ); }
 function esc_attr( $s ) { return esc_html( $s ); }
 function esc_url( $s ) { return $s; }
+if ( ! function_exists( 'current_time' ) ) { function current_time( $t, $gmt = 0 ) { return $t === 'Y-m-d' ? date( 'Y-m-d' ) : ( $t === 'timestamp' ? time() : date( 'Y-m-d H:i:s' ) ); } }
 
 // N14 moved the routes into a separate file; give it the few WP functions it touches.
 define( 'IPOB_TESTING', true );

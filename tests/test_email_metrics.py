@@ -38,9 +38,9 @@ def test_appends_once_and_writes_summary(tmp_path):
     get = lambda path: stats_payload() if path.endswith("mail-stats") else {"counts": {}}   # noqa: E731
     assert em.main(["--out-md", str(out), "--summary", str(summ)], get=get, today=TODAY) == 0
     em.main(["--out-md", str(out)], get=get, today=TODAY)
-    text = out.read_text()
+    text = out.read_text(encoding="utf-8")
     assert text.startswith("# Email metrics") and text.count("## Week 2026-10-05") == 1
-    assert "## Week 2026-10-05" in summ.read_text()
+    assert "## Week 2026-10-05" in summ.read_text(encoding="utf-8")
 
 
 def test_missing_plugin_writes_nothing(tmp_path):
@@ -70,5 +70,5 @@ def test_live_sends_are_recorded_by_kind(monkeypatch, tmp_path):
 
 
 def test_workflow():
-    wf = (em.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "email-metrics.yml").read_text()
+    wf = (em.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "email-metrics.yml").read_text(encoding="utf-8")
     assert "ubuntu-24.04" in wf and "'47 3 * * 1'" in wf and "GITHUB_STEP_SUMMARY" in wf and "pip install" not in wf

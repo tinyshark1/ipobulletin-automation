@@ -50,6 +50,7 @@ function taxonomy_exists( $t ) { return 'ipob_ipo' === $t; }
 function post_type_exists() { return false; }
 function is_wp_error() { return false; }
 function get_option( $k, $d = false ) { return $GLOBALS['m']['options'][ $k ] ?? $d; }
+if ( ! function_exists( 'current_time' ) ) { function current_time( $t, $gmt = 0 ) { return $t === 'Y-m-d' ? date( 'Y-m-d' ) : ( $t === 'timestamp' ? time() : date( 'Y-m-d H:i:s' ) ); } }
 function update_option( $k, $v, $autoload = null ) { $GLOBALS['m']['options'][ $k ] = $v; return true; }
 function get_term_meta( $id, $k, $single = true ) { return $GLOBALS['m']['meta'][ $id ][ $k ] ?? ''; }
 function update_term_meta( $id, $k, $v ) { $GLOBALS['m']['meta'][ $id ][ $k ] = $v; return true; }

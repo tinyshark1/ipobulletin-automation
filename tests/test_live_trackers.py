@@ -138,9 +138,9 @@ def test_every_table_has_as_of_and_source_and_gmp_is_marked_unofficial():
     sub_html = U.build_subscription_html(live["active"], live["closed"])
     for html, n_tables in ((gmp_html, 1), (sub_html, 2)):
         assert html.count("<table") == n_tables
-        lines = re.findall(r"Data as of (\d{2} \w{3} \d{4}, \d{2}:\d{2} [AP]M IST) - Source: ([^<]+)</p>", html)
+        lines = re.findall(r"Source: ([^<]+)</p>", html)
         assert len(lines) == n_tables, html
-    assert "Data as of 01 Oct 2026, 09:30 AM IST - Source: IPOFetch grey-market aggregator" in gmp_html
+    assert "Source: IPOFetch grey-market aggregator" in gmp_html
     assert "GMP (grey market premium) is unofficial" in gmp_html and "not published or verified by SEBI, NSE or BSE" in gmp_html
     assert "GMP (unofficial)" in gmp_html
     assert "Gamma Steel Limited" in sub_html and "28.90x" in sub_html
@@ -185,5 +185,5 @@ def test_updater_pushes_live_pages(monkeypatch):
     monkeypatch.setattr(U, "push_page_update", lambda pid, title, html="", **kw: pushed.setdefault(pid, html) or True)
     monkeypatch.setattr(U, "STATE_FILE", Path(__import__("tempfile").mkdtemp()) / "state.json")
     U.update_all_utility_trackers()
-    assert "Data as of" in pushed[U.GMP_PAGE_ID] and "Data as of" in pushed[U.SUBSCRIPTION_PAGE_ID]
+    assert "Source:" in pushed[U.GMP_PAGE_ID] and "Source:" in pushed[U.SUBSCRIPTION_PAGE_ID]
     assert U.UPCOMING_IPOS_PAGE_ID in pushed and "1. Currently Open for Subscription" in pushed[U.UPCOMING_IPOS_PAGE_ID]

@@ -110,7 +110,7 @@ def test_weak_body_evidence_gives_the_story_scene_never_the_neutral_ipo_scene(tm
     # scene plus the composited company label
     assert r["product_hint"]["phrase"] is None and r["combo"]["scene_id"].startswith("story:ipo_open:")
     assert "car" not in prompts[-1].split() and r["story_tag"] == "ACME · IPO"
-    item = json.loads(S.HISTORY_FILE.read_text())["items"][-1]
+    item = json.loads(S.HISTORY_FILE.read_text(encoding="utf-8"))["items"][-1]
     assert item["hint_confidence"] == "none"
 
 
@@ -158,7 +158,7 @@ def test_logo_inset_from_a_licensed_official_source(tmp_path):
     assert r["logo"] == {"company": "Shah Investor's Home", "source_url": "https://commons.wikimedia.org/wiki/File:Shah_logo.png",
                          "license": "CC BY-SA 4.0"}
     assert "Logo: Shah Investor's Home (CC BY-SA 4.0)" in r["caption"] and r["caption"].startswith("AI-generated illustration")
-    assert json.loads(S.HISTORY_FILE.read_text())["items"][-1]["logo"] is True
+    assert json.loads(S.HISTORY_FILE.read_text(encoding="utf-8"))["items"][-1]["logo"] is True
 
 
 def test_no_logo_without_a_recorded_licence(tmp_path):

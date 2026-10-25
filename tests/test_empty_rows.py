@@ -51,6 +51,6 @@ def test_tool_dry_run_writes_nothing(tmp_path, monkeypatch):
     get = lambda u: {"id": 4667, "title": {"raw": "Vedanta"}, "content": {"raw": body}, "link": "l"}
     posts = []
     cer.main(["--post-ids", "4667"], get=get, post=lambda u, b: posts.append((u, b)))
-    assert posts == [] and '"action": "planned"' in (tmp_path / "log.jsonl").read_text()
+    assert posts == [] and '"action": "planned"' in (tmp_path / "log.jsonl").read_text(encoding="utf-8")
     cer.main(["--post-ids", "4667", "--execute"], get=get, post=lambda u, b: posts.append((u, b)))
     assert len(posts) == 1 and posts[0][0].endswith("/posts/4667") and "N/A" not in posts[0][1]["content"]

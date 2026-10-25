@@ -80,7 +80,7 @@ def test_instant_sends_only_to_opted_in_readers_and_logs_counts(monkeypatch, cap
     assert box.sent[0].headers["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
     out = capsys.readouterr().out
     assert "@example.com" not in out and "sent 2, failed 0" in out
-    assert "@" not in (tmp_path / "alert_sends.json").read_text()                  # hashes only
+    assert "@" not in (tmp_path / "alert_sends.json").read_text(encoding="utf-8")                  # hashes only
 
 
 def test_instant_alerts_capped_at_3_per_reader_per_day(monkeypatch, tmp_path):

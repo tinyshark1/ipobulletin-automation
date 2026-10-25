@@ -129,12 +129,12 @@ def test_vertex_service_account_mode_needs_no_api_key(monkeypatch):
 
 
 def test_container_and_build_workflow():
-    df = (ROOT / "cloud" / "Dockerfile").read_text()
+    df = (ROOT / "cloud" / "Dockerfile").read_text(encoding="utf-8")
     assert "FROM python:3.12-slim" in df and "requirements.txt" in df and 'CMD ["python", "-m", "cloud.run_job"]' in df
     assert "USER ipob" in df
-    wf = (ROOT / ".github" / "workflows" / "cloud-image.yml").read_text()
+    wf = (ROOT / ".github" / "workflows" / "cloud-image.yml").read_text(encoding="utf-8")
     assert "id-token: write" in wf and "google-github-actions/auth@v2" in wf and "workload_identity_provider" in wf
     assert "credentials_json" not in wf and "vars.GCP_PROJECT_ID != ''" in wf and "ubuntu-24.04" in wf
     assert "pull_request:" in wf and "--check-only" in wf              # PRs build the image without pushing
-    src = (ROOT / "run_pipeline.py").read_text()
+    src = (ROOT / "run_pipeline.py").read_text(encoding="utf-8")
     assert src.count('os.getenv("SKIP_GIT_SYNC") != "1"') == 2

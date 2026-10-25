@@ -487,6 +487,7 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 		<a href="<?php echo esc_url( home_url( '/gmp-updates/' ) ); ?>">GMP updates</a> and
 		<a href="<?php echo esc_url( home_url( '/listed-ipos/' ) ); ?>">listed IPOs</a>.</p>
 	<p style="font-size:12px; color:var(--text-muted);">Updates to this page are written and published automatically by IPO Bulletin.</p>
+	<p style="font-size:12px; color:var(--text-muted);">Information, not investment advice. IPO Bulletin is not registered with SEBI as an Investment Adviser or Research Analyst. The GMP is unofficial; it is not a forecast of the listing price.</p>
 
 	<?php if ( 'term' === $hub_type ) { comments_template(); } ?>
 </main>

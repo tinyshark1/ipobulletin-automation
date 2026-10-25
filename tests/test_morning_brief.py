@@ -89,7 +89,7 @@ def env(monkeypatch, tmp_path):
 
 
 def summary(out):
-    return json.loads((out / "summary.json").read_text())
+    return json.loads((out / "summary.json").read_text(encoding="utf-8"))
 
 
 def test_preview_unset_sends_nothing_but_writes_html(env, capsys):
@@ -130,7 +130,7 @@ def test_live_brief_links_are_tracked_once_the_plugin_supports_it(env, monkeypat
     assert runner.main(["--out", str(out), "--send"]) == 0
     html = box.sent[1].html
     assert "/email/c/?" in html and "/email/o/?" in html and "/email/unsubscribe/?" in html
-    assert "/email/c/?" not in box.sent[1].text and "/email/c/?" not in (out / "morning-brief.html").read_text()
+    assert "/email/c/?" not in box.sent[1].text and "/email/c/?" not in (out / "morning-brief.html").read_text(encoding="utf-8")
 
 
 def test_live_aborts_when_list_unavailable(env, monkeypatch):
