@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 4762,
+      "title": "[LIVING UPDATE] SMC Global Securities NCD: 10.00% Yield & Fixed-Income Performance Analysis",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQMk0yWWZQRmFBU21MMTVfOGFPb1NTRV95VXFCQk5ZRGtkYnFmcjRDNVNHTlBPUk1vUklQejN5aVd0RDNhcmxYNmxaU09aTGNRQU9veFFYRVowLTJMN0o5bmlQbGRQV0NXeXB6RGxMb1JuSWgzYm1YMGlweEFiSUxfREFn?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-25 04:57:51 AM IST"
+    },
+    {
       "id": 6548,
       "title": "MK Sons Fine Jewels IPO: Price Band ₹153–₹162, ₹275 Cr Size & Dates",
       "link": "https://ipobulletin.com/2026/10/mk-sons-fine-jewels-ipo.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/nifty-drops-breakdown-sensex-4-day.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-23 12:58:41 PM IST"
-    },
-    {
-      "id": 6281,
-      "title": "Infosys Declares ₹26 Dividend: Record Date, Payout & Shareholder Yield",
-      "link": "https://ipobulletin.com/2026/10/infosys-declares-dividend-record-date.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-23 12:00:45 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-25 04:00:11 AM IST",
+  "last_updated_at": "2026-10-25 04:57:51 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-25 04:00:11 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-25 04:57:51 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-25T10:27:51+05:30",
+      "outcome": "published",
+      "reason": "#4762",
+      "run_id": "40163716292",
+      "run_number": "1630",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 163,
+        "posts": [
+          4762
+        ]
+      }
+    },
     {
       "at": "2026-10-25T09:30:11+05:30",
       "outcome": "published",
@@ -979,25 +998,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 168
-      }
-    },
-    {
-      "at": "2026-10-21T13:28:52+05:30",
-      "outcome": "published",
-      "reason": "#6193",
-      "run_id": "39565575667",
-      "run_number": "1556",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 169,
-        "posts": [
-          6193
-        ]
       }
     }
   ]
