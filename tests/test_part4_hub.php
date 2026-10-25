@@ -138,7 +138,7 @@ function is_main_query() { return true; }
 function wp_date( $f, $ts = null, $tz = null ) {
 	if ( null === $ts ) { $ts = time(); }
 	$dt = new DateTime( '@' . $ts );
-	if ( $tz ) { $dt->setTimezone( $tz ); }
+	$dt->setTimezone( $tz ?: new DateTimeZone( date_default_timezone_get() ) );
 	return $dt->format( $f );
 }
 function wp_timezone() { return null; }
@@ -266,6 +266,7 @@ $target_fns = array(
 	'ipob_match_key',
 	'ipob_gmp_hub_text',
 	'ipob_estimate_dates',
+	'ipob_dates_valid',
 	'ipob_hub_faq_json_ld',
 	'ipob_hub_glossary_chips',
 	'ipob_milestone_timeline',
@@ -288,7 +289,7 @@ function check( $label, $cond, $detail = '' ) {
 	else { $GLOBALS['r']['fail']++; echo "FAIL $label" . ( '' !== $detail ? " [$detail]" : '' ) . "\n"; }
 }
 
-check( 'extracted all 10 Part 4 target functions', $extracted === 10, "got $extracted" );
+check( 'extracted all 11 Part 4 target functions', $extracted === 11, "got $extracted" );
 
 // ---- 4.5: GMP hub text — null → "Not available", value → "₹{val}" ----
 check( 'gmp_hub_text null → Not available', 'Not available' === ipob_gmp_hub_text( null ) );
@@ -297,19 +298,19 @@ check( 'gmp_hub_text "n/a" → Not available', 'Not available' === ipob_gmp_hub_
 check( 'gmp_hub_text "250" → ₹250', '₹250' === ipob_gmp_hub_text( '250' ) );
 check( 'gmp_hub_text "GMP n/a" → Not available', 'Not available' === ipob_gmp_hub_text( 'GMP n/a' ) );
 
-// ---- 4.3: T+3 date estimation ----
-// Close on 22 Oct 2026 (Thu). T+3 business days = 27 Oct (Mon, Tue, Wed = 3).
+// ---- 4.3: T+1/T+2/T+3 date estimation ----
+// Close on 22 Oct 2026 (Thu). T+1 allotment (23 Oct), T+2 refund/credit (26 Oct), T+3 listing (27 Oct).
 $est = ipob_estimate_dates( array(
 	'close_date' => '2026-10-22',
 	// allotment_date, refund_date, credit_date, listing_date all missing
 ) );
-check( 'T+3: allotment estimated', isset( $est['allotment_date'] ) && '' !== $est['allotment_date'] );
-check( 'T+3: refund estimated', isset( $est['refund_date'] ) && '' !== $est['refund_date'] );
-check( 'T+3: credit estimated', isset( $est['credit_date'] ) && '' !== $est['credit_date'] );
+check( 'T+1: allotment estimated', isset( $est['allotment_date'] ) && '' !== $est['allotment_date'] );
+check( 'T+2: refund estimated', isset( $est['refund_date'] ) && '' !== $est['refund_date'] );
+check( 'T+2: credit estimated', isset( $est['credit_date'] ) && '' !== $est['credit_date'] );
 check( 'T+3: listing estimated', isset( $est['listing_date'] ) && '' !== $est['listing_date'] );
-// Close 22 Oct (Thu) → T+3 = 27 Oct (Mon+Tue+Wed = Fri, Mon, Tue → 27 Oct)
-check( 'T+3: allotment is 3 business days after close (2026-10-27)', '2026-10-27' === $est['allotment_date'], "got {$est['allotment_date']}" );
-check( 'T+3: credit is T+4 (2026-10-28)', '2026-10-28' === $est['credit_date'], "got {$est['credit_date']}" );
+// Close 22 Oct (Thu) → T+1 allotment = 23 Oct (Fri), T+2 credit = 26 Oct (Mon), T+3 listing = 27 Oct (Tue)
+check( 'T+1: allotment is 1 business day after close (2026-10-23)', '2026-10-23' === $est['allotment_date'], "got {$est['allotment_date']}" );
+check( 'T+2: credit is 2 business days after close (2026-10-26)', '2026-10-26' === $est['credit_date'], "got {$est['credit_date']}" );
 // Existing dates are preserved
 $est_preserve = ipob_estimate_dates( array(
 	'close_date'     => '2026-10-22',
@@ -366,7 +367,7 @@ check( 'milestone_timeline has Allotment step', false !== strpos( $tl, 'Allotmen
 check( 'milestone_timeline has Refund step', false !== strpos( $tl, 'Refund' ) );
 check( 'milestone_timeline has Credit step', false !== strpos( $tl, 'Credit to demat' ) );
 check( 'milestone_timeline has Listing step', false !== strpos( $tl, 'Listing' ) );
-check( 'milestone_timeline has estimated allotment date', false !== strpos( $tl, '2026-10-27' ) || false !== strpos( $tl, '27 Oct 2026' ) );
+check( 'milestone_timeline has estimated allotment date', false !== strpos( $tl, '2026-10-23' ) || false !== strpos( $tl, '23 Oct 2026' ) );
 check( 'milestone_timeline empty row shows placeholder', false !== strpos( ipob_milestone_timeline( array() ), 'Dates will appear' ) );
 
 // ---- 4.5: GMP null never shows "To be announced" on hub ----
