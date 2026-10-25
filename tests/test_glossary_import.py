@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""F3: tests for the glossary import (51 terms).
+"""F3: tests for the glossary import (68 terms).
 
     python -m pytest tests/test_glossary_import.py -q
     python tests/test_glossary_import.py
@@ -11,25 +11,25 @@ BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE / "tools"))
 from glossary_import import ready  # noqa: E402
 
-SRC  = BASE / "n19" / "glossary_terms.json"
-SEED = BASE / "n15" / "glossary_seed.json"
+SRC  = BASE / "h-a-exchange" / "claude-notes" / "glossary_terms_v3.json"
+SEED = BASE / "wp-plugin" / "ipob-glossary" / "data" / "glossary_terms.json"
 
 
-def test_source_file_has_51_terms():
+def test_source_file_has_68_terms():
     data = json.loads(SRC.read_text(encoding="utf-8"))
-    assert len(data["terms"]) == 51, f"expected 51 terms, got {len(data['terms'])}"
+    assert len(data["terms"]) == 68, f"expected 68 terms, got {len(data['terms'])}"
 
 
-def test_source_file_has_51_unique_slugs():
+def test_source_file_has_68_unique_slugs():
     data = json.loads(SRC.read_text(encoding="utf-8"))
     slugs = [t["slug"] for t in data["terms"]]
-    assert len(set(slugs)) == 51, "duplicate slugs found"
+    assert len(set(slugs)) == 68, "duplicate slugs found"
 
 
-def test_seed_file_written_and_has_51_terms():
+def test_seed_file_written_and_has_68_terms():
     seed = json.loads(SEED.read_text(encoding="utf-8"))
-    assert len(seed["terms"]) == 51
-    assert seed["pending"] == [], "pending should be empty after import"
+    assert len(seed["terms"]) == 68, "seed file should have 68 terms"
+    assert seed.get("pending", []) == [], "pending should be empty after import"
 
 
 def test_all_terms_pass_ready():
@@ -82,9 +82,9 @@ def test_term_render_at_glossary_url():
 
 if __name__ == "__main__":
     mods = [
-        test_source_file_has_51_terms,
-        test_source_file_has_51_unique_slugs,
-        test_seed_file_written_and_has_51_terms,
+        test_source_file_has_68_terms,
+        test_source_file_has_68_unique_slugs,
+        test_seed_file_written_and_has_68_terms,
         test_all_terms_pass_ready,
         test_all_definitions_150_plus_words,
         test_all_terms_have_example,
