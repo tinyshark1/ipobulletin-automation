@@ -38,6 +38,10 @@ if ( class_exists( 'IPOB_Data' ) ) {
 		if ( $rk === $key ) { $live = $row; break; }
 	}
 }
+// T+3 rule: fill missing milestone dates from close_date (Part 4.3)
+if ( function_exists( 'ipob_estimate_dates' ) && is_array( $live ) ) {
+	$live = ipob_estimate_dates( $live );
+}
 $f = function ( $name, $default = '' ) use ( $live, $meta ) {
 	if ( isset( $live[ $name ] ) && '' !== $live[ $name ] && null !== $live[ $name ] ) return $live[ $name ];
 	return $meta( $name, $default );
@@ -66,7 +70,7 @@ $fmt         = function ( $iso, $fallback = 'To be announced' ) {
 	return function_exists( 'ipob_short_date' ) ? ipob_short_date( $iso ) : (string) $iso;
 };
 $subscription_text = ( null !== $subscription && '' !== $subscription ) ? ipob_format_subscription( $subscription ) : ( $is_open ? 'Live subscription not published yet' : 'Not yet available' );
-$gmp_text          = ( null !== $gmp && '' !== $gmp ) ? '₹' . $gmp : 'To be announced';
+$gmp_text          = function_exists( 'ipob_gmp_hub_text' ) ? ipob_gmp_hub_text( $gmp ) : ( ( null !== $gmp && '' !== $gmp ) ? '₹' . $gmp : 'Not available' );
 $hub_facts_empty   = empty( $price_band ) && ! $lot_size && empty( $issue_size )
 	&& empty( $open_date ) && empty( $close_date ) && empty( $listing_date )
 	&& empty( $subscription ) && empty( $gmp );
@@ -125,6 +129,13 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 		</div>
 
 	<?php if ( function_exists( 'ipob_hubs_follow_block' ) ) { echo ipob_hubs_follow_block( 'Follow ' . $term_name . ' updates' ); } ?>
+
+	<?php
+	// Milestone timeline: 6 steps with real dates, T+3 estimation for missing (Part 4.3)
+	if ( function_exists( 'ipob_milestone_timeline' ) && ! empty( $open_date ) ) :
+		echo ipob_milestone_timeline( $live );
+	endif;
+	?>
 
 	<?php
 	// ---------------------------------------------------------------- brief, financials, objects, documents, milestones
@@ -434,19 +445,44 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 	if ( '' !== (string) $f( 'allotment_date' ) ) {
 		$faq[] = array( 'q' => 'When is allotment finalised?', 'a' => 'Allotment is expected around ' . ipob_short_date( (string) $f( 'allotment_date' ) ) . '.' );
 	}
-	$faq[] = array( 'q' => 'How do I apply?', 'a' => 'Apply through your broker or bank app using UPI or ASBA; the amount is blocked in your account and debited only after allotment.' );
-	$faq[] = array( 'q' => 'Is the GMP official?', 'a' => 'No. The grey-market premium is unofficial and unregulated; it is not a forecast of the listing price.' );
+	$faq[] = array( 'q' => 'How do I apply?', 'a' => 'Apply through your UPI-enabled bank app or ASBA with your broker; the application money is blocked in your account and debited only after allotment is finalised.' );
+	$faq[] = array( 'q' => 'Is the GMP official?', 'a' => 'No. The grey-market premium is quoted outside the exchanges and is not regulated; it is not a forecast of the listing price.' );
+	$faq[] = array( 'q' => 'What is the minimum application?', 'a' => ( $lot_size > 0 ? 'One lot of ' . number_format_i18n( $lot_size ) . ' shares is the smallest application the exchanges accept.' : 'The minimum application size is not published yet.' ) );
+	$lead_val = (string) $f( 'registrar', $f( 'lead_manager', '' ) );
+	$faq[] = array( 'q' => 'Who is the lead manager and registrar?', 'a' => '' !== $lead_val ? ( 'The lead manager is ' . $lead_val . ', and the registrar will handle the allotment and refunds.' ) : 'The lead manager and registrar details are published in the RHP.' );
+	$faq[] = array( 'q' => 'How do I check allotment status?', 'a' => 'After allotment is finalised, check your status on the <a href="' . esc_url( home_url( '/check-allotment/' ) ) . '">allotment status page</a> on IPO Bulletin.' );
+	$faq[] = array( 'q' => 'SME vs Mainboard — what is the difference?', 'a' => 'SME IPOs list on the NSE Emerge or BSE SME platform with lower compliance costs; Mainboard IPOs list on the main NSE or BSE exchange. Both are real shares with the same allotment process.' );
+	$faq[] = array( 'q' => 'How is this page kept current?', 'a' => 'Exchange data and the grey-market snapshot refresh automatically through the day, and every dated update is listed above, newest first.' );
 	?>
 	<!-- FAQ -->
 	<div class="hero-card" style="margin:24px 0;">
 		<h2 style="font-size:16px; font-weight:700; margin:0 0 10px;">Frequently asked questions</h2>
-		<details><summary><strong>When does the <?php echo esc_html( $term_name ); ?> IPO open and close?</strong></summary><p>Bidding runs <?php echo esc_html( $fmt( $open_date ) ); ?> to <?php echo esc_html( $fmt( $close_date ) ); ?> at a price band of <?php echo esc_html( '' !== $price_band ? $price_band : 'To be announced' ); ?> per share.</p></details>
-		<details><summary><strong>What is the lot size and minimum investment?</strong></summary><p><?php echo $lot_size > 0 ? esc_html( number_format_i18n( $lot_size ) . ' shares per lot — the smallest application the exchanges accept.' ) : 'The lot size is not published yet; this page updates automatically when it is.'; ?></p></details>
-		<details><summary><strong>Is the GMP official?</strong></summary><p>No. The grey-market premium is quoted outside the exchanges and is not regulated; it is not a forecast of the listing price.</p></details>
-		<details><summary><strong>How is this page kept current?</strong></summary><p>Exchange data and the grey-market snapshot refresh automatically through the day, and every dated update is listed above, newest first.</p></details>
+		<?php foreach ( $faq as $q ) : ?>
+		<details><summary><strong><?php echo esc_html( $q['q'] ); ?></strong></summary><p><?php echo wp_kses_post( $q['a'] ); ?></p></details>
+		<?php endforeach; ?>
 	</div>
 
-	<p style="font-size:12px; color:var(--text-muted);">Information, not investment advice. Read the RHP before applying. See also
+	<?php if ( function_exists( 'ipob_hub_faq_json_ld' ) ) : ?>
+	<?php echo ipob_hub_faq_json_ld( $faq ); ?>
+	<?php endif; ?>
+
+	<?php
+	// Glossary chips (Part 4.10): link any glossary term found in the term name or brief
+	if ( function_exists( 'ipob_hub_glossary_chips' ) && ! empty( $brief ) ) {
+		echo ipob_hub_glossary_chips( $term_name . ' ' . $brief, array(
+			'GMP' => 'Grey Market Premium',
+			'ASBA' => 'Application Supported by Blocked Amount',
+			'UPI' => 'Unified Payments Interface',
+			'RHP' => 'Red Herring Prospectus',
+			'DRHP' => 'Draft Red Herring Prospectus',
+			'face value' => 'Face Value of a Share',
+			'allotment' => 'IPO Allotment Process',
+			'bidding' => 'IPO Bidding Process',
+			'lot size' => 'Lot Size in IPOs',
+			'issue size' => 'Issue Size of an IPO',
+		) );
+	}
+	?>
 		<a href="<?php echo esc_url( home_url( '/check-allotment/' ) ); ?>">allotment status</a>,
 		<a href="<?php echo esc_url( home_url( '/gmp-updates/' ) ); ?>">GMP updates</a> and
 		<a href="<?php echo esc_url( home_url( '/listed-ipos/' ) ); ?>">listed IPOs</a>.</p>

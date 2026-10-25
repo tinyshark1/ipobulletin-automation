@@ -769,6 +769,169 @@ function ipob_gmp_updated_label( $updated ) {
 }
 
 /**
+ * Hub page GMP display: "₹250" when a value exists, "Not available" when null or empty.
+ * Differs from ipob_gmp_text() (list/page cards) which says "To be announced".
+ */
+function ipob_gmp_hub_text( $gmp ) {
+	$v = trim( (string) $gmp );
+	$low = preg_replace( '/^gmp\\s*/i', '', strtolower( $v ) );
+	if ( '' === $low || '—' === $low || 'n/a' === $low || 'tba' === $low ) {
+		return 'Not available';
+	}
+	return '₹' . $v;
+}
+
+/**
+ * T+3 business-day estimation for missing SEBI milestone dates (Part 4.3).
+ * Given close_date, fills in: allotment_date, refund_date, credit_date, listing_date.
+ * Business days skip Saturday and Sunday.
+ */
+function ipob_estimate_dates( $row ) {
+	$close = substr( (string) ( $row['close_date'] ?? '' ), 0, 10 );
+	if ( '' === $close || ! strtotime( $close ) ) {
+		return $row;
+	}
+	$dt = DateTime::createFromFormat( 'Y-m-d', $close );
+	if ( ! $dt ) {
+		return $row;
+	}
+	$add_business_days = function ( $start, $days ) use ( $dt ) {
+		$clone = clone $start;
+		$added = 0;
+		while ( $added < $days ) {
+			$clone->modify( '+1 day' );
+			if ( (int) $clone->format( 'N' ) >= 6 ) {
+				continue; // skip Sat (6), Sun (7)
+			}
+			$added++;
+		}
+		return $clone;
+	};
+	// T+3: allotment, refund, listing (credit is T+4 = allotment + 1)
+	$t3 = $add_business_days( $dt, 3 );
+	$t4 = $add_business_days( $dt, 4 );
+	$est = array(
+		'allotment_date'  => $row['allotment_date'] ?? null,
+		'refund_date'     => $row['refund_date'] ?? null,
+		'credit_date'     => $row['credit_date'] ?? null,
+		'listing_date'    => $row['listing_date'] ?? null,
+	);
+	$est['allotment_date']  = $est['allotment_date']  ?: $t3->format( 'Y-m-d' );
+	$est['refund_date']     = $est['refund_date']     ?: $t3->format( 'Y-m-d' );
+	$est['credit_date']     = $est['credit_date']     ?: $t4->format( 'Y-m-d' );
+	$est['listing_date']    = $est['listing_date']    ?: $t3->format( 'Y-m-d' );
+	foreach ( $est as $k => $v ) {
+		$row[ $k ] = $v;
+	}
+	return $row;
+}
+
+/**
+ * Build FAQPage JSON-LD from an array of {q, a} pairs (Part 4.9).
+ * @param array $faqs Each item: ['q' => string, 'a' => string]
+ * @return string Valid application/ld+json script block, or empty string if no FAQs.
+ */
+function ipob_hub_faq_json_ld( $faqs ) {
+	$faqs = array_values( array_filter( (array) $faqs, function ( $f ) {
+		return is_array( $f ) && ! empty( $f['q'] ) && ! empty( $f['a'] );
+	} ) );
+	if ( empty( $faqs ) ) {
+		return '';
+	}
+	$items = array();
+	foreach ( $faqs as $f ) {
+		$items[] = array(
+			'@type'       => 'Question',
+			'name'        => (string) $f['q'],
+			'acceptedAnswer' => array(
+				'@type' => 'Answer',
+				'text'  => (string) $f['a'],
+			),
+		);
+	}
+	$schema = array(
+		'@context' => 'https://schema.org',
+		'@type'    => 'FAQPage',
+		'mainEntity' => $items,
+	);
+	return '<script type="application/ld+json">' . ( function_exists( 'wp_json_encode' ) ? wp_json_encode( $schema ) : json_encode( $schema ) ) . '</script>';
+}
+
+/**
+ * Generate hub page glossary chips: for each keyword found in the company name or
+ * brief, emit a linked chip to the glossary term. Returns HTML string.
+ * @param string $text The text to scan for glossary terms
+ * @param array  $terms Glossary terms: ['term' => 'Definition', ...]
+ * @return string HTML of linked chips
+ */
+function ipob_hub_glossary_chips( $text, $terms ) {
+	$text = (string) $text;
+	if ( '' === trim( $text ) || empty( $terms ) ) {
+		return '';
+	}
+	$found = array();
+	foreach ( $terms as $term => $def ) {
+		if ( strlen( $term ) < 3 ) {
+			continue; // skip short terms like "CE" to avoid false matches
+		}
+		if ( false !== stripos( $text, $term ) ) {
+			$found[] = $term;
+		}
+	}
+	$found = array_slice( $found, 0, 5 );
+	if ( empty( $found ) ) {
+		return '';
+	}
+	$out = '<div class="ipob-hub-glossary-chips" style="margin:12px 0;">';
+	$out .= '<span class="badge-teal" style="font-size:12px;">Glossary:</span> ';
+	foreach ( $found as $term ) {
+		$slug = sanitize_title( $term );
+		$out .= '<a class="ipob-glossary-chip" href="/glossary/' . esc_attr( $slug ) . '/" style="display:inline-block; margin:4px 6px 4px 0; padding:3px 10px; background:rgba(59,130,246,.1); border-radius:12px; font-size:12px;">'
+			. esc_html( $term ) . '</a>';
+	}
+	$out .= '</div>';
+	return $out;
+}
+
+/**
+ * Build a 6-step milestone timeline for the hub page (Part 4.3).
+ * Steps: Bidding Opens → Bidding Closes → Allotment → Refund → Credit → Listing.
+ * Uses T+3 business-day estimation when real dates are missing (via ipob_estimate_dates).
+ * @param array $row The issue row (should already have been passed through ipob_estimate_dates)
+ * @return string HTML timeline
+ */
+function ipob_milestone_timeline( $row ) {
+	$row = is_array( $row ) ? $row : array();
+	$steps = array(
+		array( 'label' => 'Bidding opens', 'key' => 'open_date',    'fmt' => 'D d M' ),
+		array( 'label' => 'Bidding closes', 'key' => 'close_date',  'fmt' => 'D d M' ),
+		array( 'label' => 'Allotment',     'key' => 'allotment_date', 'fmt' => 'D d M' ),
+		array( 'label' => 'Refund',        'key' => 'refund_date',   'fmt' => 'D d M' ),
+		array( 'label' => 'Credit to demat', 'key' => 'credit_date', 'fmt' => 'D d M' ),
+		array( 'label' => 'Listing',       'key' => 'listing_date',  'fmt' => 'D d M' ),
+	);
+	$out = '<div class="ipob-milestone-timeline" style="margin:24px 0;"><ol style="display:flex; flex-wrap:wrap; gap:12px; list-style:none; margin:0; padding:0;">';
+	$has_any = false;
+	foreach ( $steps as $s ) {
+		$val = substr( (string) ( $row[ $s['key'] ] ?? '' ), 0, 10 );
+		$ts  = $val ? strtotime( $val ) : false;
+		if ( ! $ts ) continue;
+		$has_any = true;
+		$label = function_exists( 'ipob_short_date' ) ? ipob_short_date( $val ) : date( 'j M Y', $ts );
+		$out .= '<li style="flex:1 1 140px; min-width:140px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center;">
+			<div style="font-size:11px; font-weight:700; color:var(--muted-foreground); text-transform:uppercase;">' . esc_html( $s['label'] ) . '</div>
+			<div style="font-size:14px; font-weight:600; margin-top:4px;">' . esc_html( $label ) . '</div>
+		</li>';
+	}
+	if ( ! $has_any ) {
+		$out .= '<li style="font-size:14px; color:var(--muted-foreground);">Dates will appear here once the company announces them.</li>';
+	}
+	$out .= '</ol></div>';
+	return $out;
+}
+
+
+/**
  * The hero pill: "Top Market Story" unless the hero post is filed under IPO Guides, in which case the
  * primary-category badge (linked) takes its place. One helper, so the template carries no rule.
  */
