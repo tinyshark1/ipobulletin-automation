@@ -1,0 +1,63 @@
+# N22 CHECKLIST — IPO Lists & Data, Hub Page Quality, Home Balance, Package
+
+Source: `h-a-exchange/claude-notes/ORDERS_HERMES_N22_2026-10-25.md`
+Branch: `hermes/n22`
+Started: 2026-10-25
+
+Legend: ✅ DONE · ⬜ NOT DONE
+Proof column: commit SHA (7+) + test name. No tick without proof.
+
+## Part 1 — Glossary Bugs (DONE)
+| Item | Status | Proof (commit + test) |
+|------|--------|----------------------|
+| 1.1 Broken markup in auto-linker — rewrite with DOMDocument, TEXT NODES only | ✅ DONE | `8a18e5a` — `tests/test_n15_glossary.php` (markup regression) |
+| 1.2 Short hover cards + compact mobile design | ✅ DONE | `be0b72c` — glossary card word-count assertion |
+| 1.3 Importer duplicates — `get_page_by_path` 3rd-arg fix + dedupe + 301s | ✅ DONE | `8a18e5a` — `tests/test_glossary_seeder.php` |
+
+## Part 2 — New Terms, Entity Pages, Link Policy (DONE)
+| Item | Status | Proof (commit + test) |
+|------|--------|----------------------|
+| 2.1 Import `glossary_terms_v3.json` (68 terms), update importer + tests, bump 1.1.0 | ✅ DONE | `8a18e5a` — `tests/test_glossary_import.py` (68 terms pass) |
+| 2.2 Entity pages: kind=entity, Official website button, Organization JSON-LD, DefinedTermSet | ✅ DONE | `be0b72c` — glossary JSON-LD test |
+| 2.3 Link policy: auto-link org names to glossary, rewrite root/homedomain links at render | ✅ DONE | `8a18e5a` — `tests/test_glossary_links.php` |
+| 2.4 Tests: nseindia.com root → /glossary/nse/; deep-link PDF unchanged; entity has one outward | ✅ DONE | `8a18e5a` — `tests/test_glossary_links.php` (3 assertions) |
+
+## Part 3 — IPO Lists and Data
+| Item | Status | Proof (commit + test) |
+|------|--------|----------------------|
+| 3.1 One source of truth: all list pages + home use `ipob_all_issues()` + `ipob_issue_status()` with Asia/Kolkata today | ⬜ NOT DONE | pending |
+| 3.2 Stop stale text: `ipo_calendar_updater.py` no KPI cards/dates; render-time strip of legacy blocks; live date labels | ⬜ NOT DONE | pending |
+| 3.3 Recently closed empty: extend snapshot to include closed (60d) + listed (90d); render-time fallback from hub term meta; `n22/DATA_SOURCES.md`; `n22/BRIDGE_PRODUCER_PATCH.md` if needed | ⬜ NOT DONE | pending |
+| 3.4 Cache: purge list pages + home from LiteSpeed on feed refresh; 15-min max age | ⬜ NOT DONE | pending |
+| 3.5 Tests: fixed-clock fixture (upcoming, open, closed 2d ago, listed); all KPI/tables/empty states agree; stale-block strip | ⬜ NOT DONE | pending |
+
+## Part 4 — IPO Hub Page Quality
+| Item | Status | Proof (commit + test) |
+|------|--------|----------------------|
+| 4.1 Header: name, board badge, status badge, dates strip | ⬜ NOT DONE | pending |
+| 4.2 Key facts: 2-col grid (board/exchange, type/fresh/OFS, issue size exact, price band, lot, min investment, face value, opens, closes, allotment, refund, credit, listing, registrar, lead manager, market maker, promoter holding) | ⬜ NOT DONE | pending |
+| 4.3 Timeline: 6 steps with real dates, T+3 rule for missing | ⬜ NOT DONE | pending |
+| 4.4 Subscription: category table (QIB, sNII, bNII, RII) with quota/shares/bids/times; "bids not published yet" before live | ⬜ NOT DONE | pending |
+| 4.5 GMP: latest + history; null → "Not available"; "unofficial" label | ⬜ NOT DONE | pending |
+| 4.6 About: 80-150 words, objects (3-5 bullets), 3-yr revenue/profit from hub meta; omit if no data | ⬜ NOT DONE | pending |
+| 4.7 Documents: RHP/DRHP, exchange page, registrar link (external tab) | ⬜ NOT DONE | pending |
+| 4.8 How to apply + cost table: fix header contrast WCAG AA both themes | ⬜ NOT DONE | pending |
+| 4.9 FAQs: 8+ generated; FAQPage JSON-LD | ⬜ NOT DONE | pending |
+| 4.10 Related glossary chips + related IPOs; remove stray "CE" badge | ⬜ NOT DONE | pending |
+
+## Part 6 — Home Page Balance
+| Item | Status | Proof (commit + test) |
+|------|--------|----------------------|
+| 6.1 Home card grid: 4 cols ≥1100px, 2 cols 600-1099px, 1 col <600px; 8 cards desktop; no orphan | ⬜ NOT DONE | pending |
+| 6.2 Same check on all home sections: consistent spacing, equal card heights, no empty boxes, 1120px width | ⬜ NOT DONE | pending |
+| 6.3 List which of latest 12 posts use generic placeholder chart image (id, title) | ⬜ NOT DONE | pending |
+| 6.4 Tests: card count is whole rows at each breakpoint; Playwright screenshots if available | ⬜ NOT DONE | pending |
+
+## Part 5 — Package and Real Report
+| Item | Status | Proof (commit + test) |
+|------|--------|----------------------|
+| 5.1 Bump versions (glossary 1.1.0, hubs 1.3.15, theme 4.1.8, data 1.1.4 if changed); rebuild zips to FINAL_UPLOAD/; move old to _old/ | ⬜ NOT DONE | pending |
+| 5.2 `python tests/test_php_lint.py` passes; run `python -m pytest tests -q --ignore=tests/test_entity_extraction.py --ignore=tests/test_thumbnails_v2.py`; paste real counts | ⬜ NOT DONE | pending |
+| 5.3 Regenerate `SHA256SUMS.txt` (no self); sync Desktop FINAL\\ | ⬜ NOT DONE | pending |
+| 5.4 Rewrite `FINAL_UPLOAD/00_README_UPLOAD_STEPS.txt` (plain steps, 5-min checklist, keep permalinks warning) | ⬜ NOT DONE | pending |
+| 5.5 `n22/REPORT.md`: per Part, commit SHA, files changed, tests with real counts, not-done + reason, ASSUMPTIONS | ⬜ NOT DONE | pending |
