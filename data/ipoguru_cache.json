@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-10-24T17:56:41.480162+05:30",
-    "last_call_timestamp": "2026-10-24T17:56:41.480162+05:30",
-    "calls_today": 5,
-    "call_date_ist": "2026-10-24",
+    "updated_at": "2026-10-25T11:34:06.293366+05:30",
+    "last_call_timestamp": "2026-10-25T11:34:06.293366+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-10-25",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -15,8 +15,8 @@
       "ipos": 1,
       "gmp": 1
     },
-    "calendar_date_ist": "2026-10-24",
-    "calendar_updated_at": "2026-10-24T00:53:34.885488+05:30",
+    "calendar_date_ist": "2026-10-25",
+    "calendar_updated_at": "2026-10-25T11:33:04.293366+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
@@ -35,8 +35,8 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 93,
-        "updated_at": "2026-10-24T11:54:03.000000Z",
-        "updated_at_label": "24 Oct 2026, 05:24 PM IST"
+        "updated_at": "2026-10-25T05:54:04.000000Z",
+        "updated_at_label": "25 Oct 2026, 11:24 AM IST"
       }
     }
   ],
@@ -69,8 +69,8 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 93,
-        "updated_at": "2026-10-23T19:06:07.000000Z",
-        "updated_at_label": "24 Oct 2026, 12:36 AM IST"
+        "updated_at": "2026-10-25T05:54:04.000000Z",
+        "updated_at_label": "25 Oct 2026, 11:24 AM IST"
       },
       "subscription_total": "0.07",
       "listing_price": null,
