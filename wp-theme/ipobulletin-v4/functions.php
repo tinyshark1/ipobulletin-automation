@@ -1937,29 +1937,55 @@ function ipob_all_issues() {
 }
 
 /**
- * The page templates must never echo a table from the editor: the live table is the source of truth. This returns
- * the page's own words with any <table>, and any "Opening Soon"/"DRHP queue" placeholder block, removed.
+ * The page templates must never echo a table or stale automation from the editor: the live table is the source of truth.
+ * This returns the page's own words with any <table>, builder containers, placeholder blocks,
+ * and stale static counts/dates ("Active bidding today", "Confirmed ... schedule", "opening next") removed at render time.
  */
 function ipob_editor_intro( $content ) {
 	$content = (string) $content;
-	$content = preg_replace( '#<table(?:\\s[^>]*|)>.*?</table>#is', '', $content );
-	$content = preg_replace( '#<[^>]+>[^<]*(Opening Soon|Opening soon|DRHP queue|RHP TBA)[^<]*</[^>]+>#is', '', $content );
-	// Strip legacy KPI cards first (self-contained), then the grid wrapper.
+	if ( '' === trim( $content ) ) {
+		return '';
+	}
+
+	// 1. Strip full table elements.
+	$content = preg_replace( '#<table(?:\s[^>]*|)>.*?</table>#is', '', $content );
+
+	// 2. Strip placeholder tags ("Opening Soon", "DRHP queue", "RHP TBA").
+	$content = preg_replace( '#<[^>]+>[^<]*(?:Opening Soon|Opening soon|DRHP queue|RHP TBA)[^<]*</[^>]+>#is', '', $content );
+
+	// 3. Strip legacy KPI cards first (self-contained), then the grid wrapper.
 	$content = preg_replace( '#<div[^>]*class="ipob-kpi-card[^"]*"[^>]*>.*?</div>#is', '', $content );
 	$content = preg_replace( '#<div[^>]*class="ipob-kpi-grid[^"]*"[^>]*>.*?</div>#is', '', $content );
 	$content = preg_replace( '#<p[^>]*class="ipob-data-asof"[^>]*>.*?</p>#is', '', $content );
-	// Strip any paragraph that embeds a static issue count or a rendered date —
-	// these become stale between pushes. Matches patterns like
-	// "4 Issues", "1 issue", "25 Oct 2026", "24 Oct 2026 - Source: ...".
-	$content = preg_replace(
-		array(
-			'#<p[^>]*>[^<]*\b\d+\s+(?:Issues?|issues?)\b[^<]*</p>#is',
-			'#<p[^>]*>[^<]*\b\d{1,2}\s+[A-Z][a-z]{2}\s+\d{4}\b[^<]*</p>#is',
-		),
-		array( '', '' ),
-		$content
+
+	// 4. Strip old automated builder containers if present.
+	$content = preg_replace( '#<div[^>]*class="ipob-(?:open|upcoming)-ipos-container"[^>]*>.*?</div>#is', '', $content );
+	$content = preg_replace( '#<div[^>]*class="table-responsive-wrapper"[^>]*>.*?</div>#is', '', $content );
+
+	// 5. Strip automated builder section headers (e.g. "1. IPOs Currently Open...", "2. Opening Next — Confirmed Upcoming...").
+	$content = preg_replace( '#<h[1-6][^>]*>(?:(?!<\/h[1-6]>).)*(?:Currently Open|Opening Next|Opening Soon|Confirmed Upcoming|SEBI DRHP|Subscription So Far|Final Subscription).*?<\/h[1-6]>#is', '', $content );
+
+	// 6. Strip paragraphs, divs, sections, or list items that embed static issue counts, rendered dates, or stale tracker leads.
+	// Matches patterns even when inner HTML tags (e.g. <strong>4 Issues</strong>) exist.
+	$patterns = array(
+		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*Active bidding today.*?</(?:p|div|section|li)>#is',
+		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*(?:confirmed issues opening next|opening next\s*[,—]|Confirmed Upcoming).*?</(?:p|div|section|li)>#is',
+		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*\b\d+\s+(?:Issues?|issues?)\b.*?</(?:p|div|section|li)>#is',
+		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*\b\d{1,2}\s+[A-Z][a-z]{2}\s+\d{4}\b.*?</(?:p|div|section|li)>#is',
+		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*Confirmed\s+[A-Za-z]+\s+\d{4}\s+schedule.*?</(?:p|div|section|li)>#is',
 	);
-	// Remove stray empty lines left behind.
+	$content = preg_replace( $patterns, '', $content );
+
+	// 7. Strip any remaining bare occurrences of stale phrases if not enclosed in block elements.
+	$bare_phrases = array(
+		'#Active bidding today(?:\s*\([^)]*\))?(?:\s*\d+\s+Issues?)?(?:\s*Confirmed\s+[A-Za-z]+\s+\d{4}\s+schedule)?#is',
+		'#confirmed issues\s*(?:<strong>)?\s*opening next\s*(?:<\/strong>)?\s*[,.]?#is',
+		'#\b\d+\s+(?:Issues?|issues?)\s+Confirmed\b#is',
+	);
+	$content = preg_replace( $bare_phrases, '', $content );
+
+	// 8. Clean up empty wrapper tags and extra whitespace left behind.
+	$content = preg_replace( '#<(?:p|div|section|span)[^>]*>\s*<\/(?:p|div|section|span)>#is', '', $content );
 	$content = preg_replace( '#[ 	]*\n[ 	]*\n+#', "\n\n", $content );
 	return trim( $content );
 }

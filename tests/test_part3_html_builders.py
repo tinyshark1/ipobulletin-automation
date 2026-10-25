@@ -146,6 +146,14 @@ class TestNoStaleContent:
         html = request.getfixturevalue(builder)
         assert "exchange" in html.lower() or "tracker" in html.lower(), f"{builder} lost explanatory prose"
 
+    @pytest.mark.parametrize("builder", ["cal_html", "open_html", "upcoming_html"])
+    def test_no_stale_active_bidding_or_confirmed_schedule(self, builder, request):
+        html = request.getfixturevalue(builder)
+        low = html.lower()
+        assert "active bidding today" not in low, f"{builder} contains 'Active bidding today'"
+        assert not re.search(r'\b\d+\s+issues\s+confirmed\b', low), f"{builder} contains 'N Issues Confirmed'"
+        assert not re.search(r'confirmed\s+[a-z]+\s+\d{4}\s+schedule', low), f"{builder} contains 'Confirmed Month Year schedule'"
+
 
 class TestPhpListBuilders:
     """§3.5: delegate to the PHP test that validates ipob_issue_status etc."""

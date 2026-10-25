@@ -330,6 +330,30 @@ check( 'static count removed from stripped', false === strpos( $stripped_static,
 check( 'static date sentence stripped', false === strpos( $stripped_static, 'Confirmed Oct 2026' ) );
 check( 'real intro text kept after static strip', false !== strpos( $stripped_static, 'Correct intro text stays' ) );
 
+// N25 Part 0a: complex HTML with inner tags, opening next, section headers, builder containers
+$complex_stale_html = '<div class="ipob-open-ipos-container">'
+	. '<p class="lead">Active bidding today (25 Oct 2026) <strong>4 Issues</strong> Confirmed Oct 2026 schedule</p>'
+	. '<h2 class="ipob-sec-heading">2. Opening Next — Confirmed Upcoming IPOs</h2>'
+	. '<p>Exchange-announced IPOs with confirmed bidding dates. Also confirmed issues <strong>opening next</strong> , for bidding.</p>'
+	. '<div class="table-responsive-wrapper"><table><tr><td>old row</td></tr></table></div>'
+	. '</div>'
+	. '<p>Clean editorial commentary that must remain visible to investors.</p>';
+$complex_stripped = ipob_editor_intro( $complex_stale_html );
+check( 'complex active bidding with strong tag stripped', false === strpos( $complex_stripped, 'Active bidding today' ) );
+check( 'complex 4 issues inside strong stripped', false === strpos( $complex_stripped, '4 Issues' ) );
+check( 'confirmed Oct 2026 schedule stripped', false === strpos( $complex_stripped, 'Confirmed Oct 2026 schedule' ) );
+check( 'opening next header stripped', false === strpos( $complex_stripped, 'Opening Next' ) );
+check( 'opening next sentence stripped', false === strpos( $complex_stripped, 'opening next' ) );
+check( 'builder container stripped', false === strpos( $complex_stripped, 'ipob-open-ipos-container' ) );
+check( 'clean editorial prose preserved in complex input', false !== strpos( $complex_stripped, 'Clean editorial commentary that must remain visible' ) );
+
+// Bare string strip check (when not wrapped in standard p tag)
+$bare_stale = '<div>Active bidding today (25 Oct 2026) 4 Issues Confirmed Oct 2026 schedule</div><span>confirmed issues opening next ,</span><p>Valid text</p>';
+$bare_stripped = ipob_editor_intro( $bare_stale );
+check( 'bare active bidding stripped', false === strpos( $bare_stripped, 'Active bidding today' ) );
+check( 'bare confirmed issues opening next stripped', false === strpos( $bare_stripped, 'confirmed issues opening next' ) );
+check( 'valid text preserved in bare check', false !== strpos( $bare_stripped, 'Valid text' ) );
+
 // ---- 3.3: closed/listed appear in filtered results ----
 $snapshot = array( $open, $upcoming, $closed, $listed );
 $closed_rows = array_values( array_filter( $snapshot, function( $r ) {
