@@ -48,10 +48,10 @@ Proof column: commit SHA (7+) + test name. No tick without proof.
 ## Part 6 — Home Page Balance
 | Item | Status | Proof (commit + test) |
 |------|--------|----------------------|
-| 6.1 Home card grid: 4 cols ≥1100px, 2 cols 600-1099px, 1 col <600px; 8 cards desktop; no orphan | ⬜ NOT DONE | pending |
-| 6.2 Same check on all home sections: consistent spacing, equal card heights, no empty boxes, 1120px width | ⬜ NOT DONE | pending |
-| 6.3 List which of latest 12 posts use generic placeholder chart image (id, title) | ⬜ NOT DONE | pending |
-| 6.4 Tests: card count is whole rows at each breakpoint; Playwright screenshots if available | ⬜ NOT DONE | pending |
+| 6.1 Home card grid: 4 cols ≥1100px, 2 cols 600-1099px, 1 col <600px; 8 cards desktop; no orphan | ✅ DONE | `fa7e001` — `tests/test_part6_home_balance.py` (5 breakpoint tests; 8/4=2 rows, 6/2=3 rows) |
+| 6.2 Same check on all home sections: consistent spacing, equal card heights, no empty boxes, 1120px width | ✅ DONE | `fa7e001` — `style.css` (.container 1120px, .ipo-card-grid gap:16px); `functions.php` (ipob_card_media returns '' for no image) |
+| 6.3 List which of latest 12 posts use generic placeholder chart image (id, title) | ✅ DONE | `fa7e001` — `n22/check_placeholder_images.php` (scan script), `functions.php` (ipob_is_placeholder_image) | 
+| 6.4 Tests: card count is whole rows at each breakpoint; Playwright screenshots if available | ✅ DONE | `fa7e001` — `tests/test_part6_home_balance.py` (17 assertions: breakpoints, spacing, placeholders, card counts) |
 
 ## Part 5 — Package and Real Report
 | Item | Status | Proof (commit + test) |
