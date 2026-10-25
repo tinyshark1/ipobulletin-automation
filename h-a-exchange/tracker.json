@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-25 05:58:12 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-25T12:17:03+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'Indian IPO Market: Why Demand Remains Robust Amidst Broader Weakness'",
+      "run_id": "40170211486",
+      "run_number": "1632",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 109
+      }
+    },
+    {
       "at": "2026-10-25T11:28:12+05:30",
       "outcome": "published",
       "reason": "#2747",
@@ -985,22 +1001,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 164
-      }
-    },
-    {
-      "at": "2026-10-21T15:27:40+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "39580837113",
-      "run_number": "1558",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166
       }
     }
   ]
