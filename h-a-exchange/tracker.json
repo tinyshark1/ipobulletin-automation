@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6671,
+      "title": "Indian IPO Pipeline in Focus: Valuation Scrutiny Rises Across New Issues",
+      "link": "https://ipobulletin.com/2026/10/indian-ipo-pipeline-focus-valuation.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-25 12:46:09 PM IST"
+    },
+    {
       "id": 6665,
       "title": "Peter Lynch Stock Strategy: Core Rules for Evaluating Business Fundamentals",
       "link": "https://ipobulletin.com/2026/10/peter-lynch-stock-strategy-core.html",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/metas-ai-spending-muse-assistant-adoption-in-focus-for-quarterly-results/articleshow/135068976.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-10-24 04:59:20 AM IST"
-    },
-    {
-      "id": 6333,
-      "title": "Global Tech Stocks in Focus: Fed Rate Path, Megacap Earnings & AI Valuations",
-      "link": "https://ipobulletin.com/2026/10/global-tech-stocks-focus-fed.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-24 03:58:57 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-25 11:59:27 AM IST",
+  "last_updated_at": "2026-10-25 12:46:09 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-25 11:59:27 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-25 12:46:09 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-25T18:16:09+05:30",
+      "outcome": "published",
+      "reason": "#6671",
+      "run_id": "40194418027",
+      "run_number": "1639",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 99,
+        "posts": [
+          6671
+        ]
+      }
+    },
     {
       "at": "2026-10-25T17:29:27+05:30",
       "outcome": "published",
@@ -986,15 +1005,6 @@
       "reason": "run ended (failure) without recording an outcome; see the run log",
       "run_id": "39719624768",
       "run_number": "1570",
-      "event": "workflow_dispatch",
-      "source": "wp-observer"
-    },
-    {
-      "at": "2026-10-22T08:27:54+05:30",
-      "outcome": "failed",
-      "reason": "run ended (failure) without recording an outcome; see the run log",
-      "run_id": "39714166417",
-      "run_number": "1569",
       "event": "workflow_dispatch",
       "source": "wp-observer"
     }
