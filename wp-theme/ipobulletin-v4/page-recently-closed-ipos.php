@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 get_header();
 
 $rows = function_exists( 'ipob_all_issues' ) ? ipob_all_issues() : array();
+$rows = function_exists( 'ipob_fallback_closed_listed' ) ? ipob_fallback_closed_listed( $rows ) : $rows;
 $closed = array_values( array_filter( $rows, function ( $r ) {
 	return is_array( $r ) && function_exists( 'ipob_issue_status' ) && 'Recently closed' === ipob_issue_status( $r );
 } ) );

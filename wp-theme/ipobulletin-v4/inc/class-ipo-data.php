@@ -398,6 +398,8 @@ class IPOB_Data {
 		$bundle    = self::get_bundle_index();
 		$open_list = self::get_calendar_data( 'open' );
 		$upcoming  = self::get_calendar_data( 'upcoming' );
+		$closed_list = self::get_calendar_data( 'closed' );
+		$listed      = self::get_calendar_data( 'listed' );
 
 		$gmp_by_symbol = array();
 		foreach ( (array) $gmp_list as $item ) {
@@ -415,13 +417,28 @@ class IPOB_Data {
 		$merged = array();
 		$seen_names = array();
 
-		foreach ( array_merge( (array) $open_list, (array) $upcoming ) as $ipo ) {
+		foreach ( array_merge( (array) $open_list, (array) $upcoming, (array) $closed_list, (array) $listed ) as $ipo ) {
 			$symbol = strtoupper( isset( $ipo['symbol'] ) ? $ipo['symbol'] : '' );
 			$name   = isset( $ipo['companyName'] ) ? $ipo['companyName'] : ( isset( $ipo['name'] ) ? $ipo['name'] : 'Unnamed IPO' );
 
-			// STRICT HARD FILTER: Exclude already-listed companies from upcoming and open
-			if ( self::is_already_listed( $name, $symbol ) ) {
+			$st = strtolower( isset( $ipo['status'] ) ? $ipo['status'] : '' );
+
+			// STRICT HARD FILTER: Exclude already-listed companies from upcoming and open only.
+			// (closed/listed issues are already known-listed; do not filter them out.)
+			if ( in_array( $st, array( 'open', 'upcoming' ), true ) && self::is_already_listed( $name, $symbol ) ) {
 				continue;
+			}
+
+			// Cut-off: closed issues within 60 days, listed issues within 90 days.
+			if ( 'closed' === $st ) {
+				$close_raw = isset( $ipo['closeDate'] ) ? $ipo['closeDate'] : ( isset( $ipo['endDate'] ) ? $ipo['endDate'] : '' );
+				$close_ts  = strtotime( (string) $close_raw );
+				if ( ! $close_ts || $close_ts < strtotime( '-60 days' ) ) continue;
+			}
+			if ( 'listed' === $st ) {
+				$listing_raw = isset( $ipo['listingDate'] ) ? $ipo['listingDate'] : '';
+				$listing_ts  = strtotime( (string) $listing_raw );
+				if ( ! $listing_ts || $listing_ts < strtotime( '-90 days' ) ) continue;
 			}
 
 			$gmp    = isset( $gmp_by_symbol[ $symbol ] ) ? $gmp_by_symbol[ $symbol ] : null;
@@ -464,7 +481,16 @@ class IPOB_Data {
 		$settings = self::settings();
 		if ( ! empty( $settings['enable_community_gmp_feed'] ) ) {
 			foreach ( (array) self::get_investorgain_gmp_feed() as $exp ) {
-				if ( ! in_array( strtolower( $exp['status'] ), array( 'open', 'upcoming' ), true ) ) continue;
+				$ig_st = strtolower( $exp['status'] );
+				if ( 'closed' === $ig_st ) {
+					$ig_close_ts = strtotime( $exp['close_date'] ?? '' );
+					if ( ! $ig_close_ts || $ig_close_ts < strtotime( '-60 days' ) ) continue;
+				}
+				if ( 'listed' === $ig_st ) {
+					$ig_list_ts = strtotime( $exp['listing_date'] ?? '' );
+					if ( ! $ig_list_ts || $ig_list_ts < strtotime( '-90 days' ) ) continue;
+				}
+				if ( ! in_array( $ig_st, array( 'open', 'upcoming', 'closed', 'listed' ), true ) ) continue;
 				$key = self::normalize_name( $exp['name'] );
 				if ( isset( $seen_names[ $key ] ) ) continue;
 
@@ -513,8 +539,17 @@ class IPOB_Data {
 				}
 				continue;
 			}
-			if ( ! in_array( strtolower( $row['status'] ), array( 'open', 'upcoming' ), true ) ) continue;
-			if ( self::is_already_listed( $row['name'], $row['symbol'] ) ) continue;
+			$st = strtolower( $row['status'] );
+			if ( 'closed' === $st ) {
+				$close_ts = strtotime( $row['close_date'] ?? '' );
+				if ( ! $close_ts || $close_ts < strtotime( '-60 days' ) ) continue;
+			}
+			if ( 'listed' === $st ) {
+				$listing_ts = strtotime( $row['listing_date'] ?? '' );
+				if ( ! $listing_ts || $listing_ts < strtotime( '-90 days' ) ) continue;
+			}
+			if ( ! in_array( $st, array( 'open', 'upcoming', 'closed', 'listed' ), true ) ) continue;
+			if ( in_array( $st, array( 'open', 'upcoming' ), true ) && self::is_already_listed( $row['name'], $row['symbol'] ) ) continue;
 
 			$seen_names[ $key ] = true;
 			$merged[] = array(
@@ -529,6 +564,9 @@ class IPOB_Data {
 				'close_date'   => $row['close_date'],
 				'listing_date' => $row['listing_date'],
 				'lot_size'     => self::pick_lot( array( $row['lot_size'], isset( $bundle['lot'][ $key ] ) ? $bundle['lot'][ $key ] : null ) ),
+				'issue_price'  => isset( $row['issue_price'] ) ? $row['issue_price'] : null,
+				'listing_price'=> isset( $row['listing_price'] ) ? $row['listing_price'] : null,
+				'gain_pct'     => isset( $row['gain_pct'] ) ? $row['gain_pct'] : null,
 				'gmp'          => isset( $bundle['gmp'][ $key ] ) ? $bundle['gmp'][ $key ]['gmp'] : null,
 				'gmp_percent'  => isset( $bundle['gmp'][ $key ] ) ? $bundle['gmp'][ $key ]['percent'] : null,
 				'gmp_source'   => isset( $bundle['gmp'][ $key ] ) ? $bundle['gmp'][ $key ]['source'] : null,

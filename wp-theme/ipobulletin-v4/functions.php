@@ -1629,9 +1629,126 @@ function ipob_all_issues() {
  */
 function ipob_editor_intro( $content ) {
 	$content = (string) $content;
-	$content = preg_replace( '#<table(?:\s[^>]*|)>.*?</table>#is', '', $content );
+	$content = preg_replace( '#<table(?:\\s[^>]*|)>.*?</table>#is', '', $content );
 	$content = preg_replace( '#<[^>]+>[^<]*(Opening Soon|Opening soon|DRHP queue|RHP TBA)[^<]*</[^>]+>#is', '', $content );
+	// Strip legacy KPI cards first (self-contained), then the grid wrapper.
+	$content = preg_replace( '#<div[^>]*class="ipob-kpi-card[^"]*"[^>]*>.*?</div>#is', '', $content );
+	$content = preg_replace( '#<div[^>]*class="ipob-kpi-grid[^"]*"[^>]*>.*?</div>#is', '', $content );
+	$content = preg_replace( '#<p[^>]*class="ipob-data-asof"[^>]*>.*?</p>#is', '', $content );
+	// Remove stray empty lines left behind.
+	$content = preg_replace( '#[ 	]*\n[ 	]*\n+#', "\n\n", $content );
 	return trim( $content );
 }
+
+/**
+ * Render-time fallback: when the merged snapshot has no closed or listed rows,
+ * build them from the ipob_ipo hub term meta (dates, price band, lot size).
+ * Ensures Recently Closed and Listed pages are never empty. (Part 3.3)
+ */
+function ipob_fallback_closed_listed( $issues ) {
+	$issues = is_array( $issues ) ? $issues : array();
+
+	// Only act if we have no closed/listed rows at all.
+	$has_closed = false;
+	$has_listed = false;
+	foreach ( $issues as $row ) {
+		$lbl = strtolower( isset( $row['status_label'] ) ? $row['status_label'] : '' );
+		if ( 'recently closed' === $lbl ) $has_closed = true;
+		if ( 'listed' === $lbl ) $has_listed = true;
+	}
+	if ( $has_closed && $has_listed ) return $issues;
+
+	$today = current_time( 'Y-m-d' );
+	$terms = get_terms( array(
+		'taxonomy'   => 'ipob_ipo',
+		'hide_empty' => false,
+		'number'     => 50,
+	) );
+	if ( ! $terms || is_wp_error( $terms ) ) return $issues;
+
+	foreach ( $terms as $term ) {
+		$meta = (array) get_term_meta( $term->term_id );
+		$close_date   = $meta['close_date'][0] ?? '';
+		$listing_date = $meta['listing_date'][0] ?? '';
+		$price_band   = $meta['price_band'][0] ?? '';
+		$lot_size     = $meta['lot_size'][0] ?? '';
+		$name         = $term->name;
+
+		$close_ts    = $close_date ? strtotime( $close_date ) : false;
+		$listing_ts  = $listing_date ? strtotime( $listing_date ) : false;
+		$closed_30   = $close_ts && $close_ts >= strtotime( '-30 days', strtotime( $today ) ) && $close_ts <= strtotime( $today );
+		$listed_90   = $listing_ts && $listing_ts >= strtotime( '-90 days', strtotime( $today ) ) && $listing_ts <= strtotime( $today );
+
+		if ( $closed_30 && ! $has_closed ) {
+			$issues[] = array(
+				'name'         => $name,
+				'symbol'       => $meta['symbol'][0] ?? '',
+				'slug'         => $term->slug,
+				'board'        => $meta['board'][0] ?? 'mainboard',
+				'status'       => 'closed',
+				'price_band'   => $price_band,
+				'issue_size'   => $meta['issue_size'][0] ?? '',
+				'close_date'   => $close_date,
+				'listing_date' => $listing_date,
+				'lot_size'     => $lot_size ? (int) $lot_size : 0,
+				'gmp'          => $meta['gmp'][0] ?? null,
+				'subscription' => $meta['subscription'][0] ?? null,
+				'hub_url'      => function_exists( 'ipob_hub_url' ) ? ipob_hub_url( $name ) : '',
+				'status_label' => 'Recently closed',
+			);
+		}
+		if ( $listed_90 && ! $has_listed ) {
+			$issues[] = array(
+				'name'         => $name,
+				'symbol'       => $meta['symbol'][0] ?? '',
+				'slug'         => $term->slug,
+				'board'        => $meta['board'][0] ?? 'mainboard',
+				'status'       => 'listed',
+				'price_band'   => $price_band,
+				'issue_size'   => $meta['issue_size'][0] ?? '',
+				'close_date'   => $close_date,
+				'listing_date' => $listing_date,
+				'lot_size'     => $lot_size ? (int) $lot_size : 0,
+				'gmp'          => $meta['gmp'][0] ?? null,
+				'subscription' => $meta['subscription'][0] ?? null,
+				'hub_url'      => function_exists( 'ipob_hub_url' ) ? ipob_hub_url( $name ) : '',
+				'status_label' => 'Listed',
+			);
+		}
+	}
+
+	return $issues;
+}
+
+/**
+ * Purge LiteSpeed cache for list pages + home when the feed refreshes. (Part 3.4)
+ */
+function ipob_purge_cache_on_feed_refresh() {
+	if ( function_exists( 'do_action' ) ) {
+		do_action( 'litespeed_purge_post', 0 );
+	}
+	// Hard-coded page IDs: 11 (about), 14 (upcoming), 15 (open), 1693 (calendar), 1694 (gmp), 1695 (subscription), 17 (listed), plus the recently-closed page.
+	foreach ( array( 0, 11, 14, 15, 1693, 1694, 1695, 17 ) as $pid ) {
+		if ( function_exists( 'do_action' ) ) {
+			do_action( 'litespeed_purge_post', $pid );
+		}
+	}
+	if ( function_exists( 'do_action' ) ) {
+		do_action( 'litespeed_purge_all' );
+	}
+}
+add_action( 'ipob_feed_refreshed', 'ipob_purge_cache_on_feed_refresh' );
+
+/**
+ * 15-minute max cache age for list pages and home feed pages. (Part 3.4)
+ */
+function ipob_cache_headers() {
+	if ( is_page( array( 'open-ipos', 'upcoming-ipos', 'listed-ipos', 'recently-closed-ipos', 'ipo-calendar', 'gmp-tracker', 'subscription-tracker' ) ) || is_home() || is_front_page() ) {
+		if ( ! headers_sent() ) {
+			header( 'Cache-Control: public, max-age=900, stale-while-revalidate=60' );
+		}
+	}
+}
+add_action( 'send_headers', 'ipob_cache_headers' );
 
 

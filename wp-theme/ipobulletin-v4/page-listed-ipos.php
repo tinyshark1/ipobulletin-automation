@@ -5,7 +5,11 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 get_header();
 
-$listed_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_listed_ipos( 100 ) : array();
+$rows = function_exists( 'ipob_all_issues' ) ? ipob_all_issues() : array();
+$rows = function_exists( 'ipob_fallback_closed_listed' ) ? ipob_fallback_closed_listed( $rows ) : $rows;
+$listed_ipos = array_values( array_filter( $rows, function ( $r ) {
+	return is_array( $r ) && function_exists( 'ipob_issue_status' ) && in_array( ipob_issue_status( $r ), array( 'Listed', 'Recently listed' ), true );
+} ) );
 ?>
 
 <div class="container" style="padding:24px 0;">
