@@ -10,30 +10,47 @@ $board = isset( $_GET['board'] ) && in_array( strtolower( $_GET['board'] ), arra
 
 $all_issues = function_exists( 'ipob_all_issues' ) ? ipob_all_issues() : array();
 
-// N26 §3: Separate scheduled upcoming IPOs (with open date) from unannounced pipeline
+// N28 §10: Unified list, strictly future open date, recomputed counters, listed never upcoming
+$today = function_exists( 'current_time' ) ? current_time( 'Y-m-d' ) : gmdate( 'Y-m-d' );
 $scheduled_upcoming = array();
 $pipeline_upcoming  = array();
+
 foreach ( $all_issues as $r ) {
 	if ( ! is_array( $r ) || empty( $r['name'] ) ) continue;
 	if ( function_exists( 'ipob_is_excluded' ) && ipob_is_excluded( $r['name'] ) ) continue;
-	$st = function_exists( 'ipob_issue_status' ) ? ipob_issue_status( $r ) : 'Upcoming';
-	if ( 'Upcoming' !== $st ) {
+	if ( function_exists( 'ipob_is_known_listed' ) && ipob_is_known_listed( $r['name'] ) ) continue;
+
+	$st = function_exists( 'ipob_issue_status' ) ? ipob_issue_status( $r ) : '';
+	if ( 'Listed' === $st || 'Recently listed' === $st || 'Open' === $st || 'Closed' === $st || 'Recently closed' === $st || 'Allotment out' === $st ) {
 		continue;
 	}
-	// Pipeline issues: dateless or explicitly flagged
-	if ( ! empty( $r['pipeline'] ) || empty( $r['open_date'] ) ) {
-		$pipeline_upcoming[] = $r;
-	} else {
+
+	$open = substr( (string) ( $r['open_date'] ?? '' ), 0, 10 );
+	// Strictly future open date required for scheduled Upcoming table
+	if ( ! empty( $open ) && $open > $today && empty( $r['pipeline'] ) ) {
 		$scheduled_upcoming[] = $r;
+	} else {
+		$pipeline_upcoming[] = $r;
 	}
 }
 
+// Recompute counters for board segments
+$count_all = count( $scheduled_upcoming );
+$count_mainboard = count( array_filter( $scheduled_upcoming, function( $u ) {
+	return 'mainboard' === strtolower( $u['board'] ?? 'mainboard' );
+} ) );
+$count_sme = count( array_filter( $scheduled_upcoming, function( $u ) {
+	return 'sme' === strtolower( $u['board'] ?? '' );
+} ) );
+
 if ( 'all' !== $board ) {
 	$scheduled_upcoming = array_values( array_filter( $scheduled_upcoming, function( $u ) use ( $board ) {
-		return strtolower( $u['board'] ?? '' ) === $board;
+		$b = strtolower( $u['board'] ?? 'mainboard' );
+		return $b === $board;
 	} ) );
 	$pipeline_upcoming = array_values( array_filter( $pipeline_upcoming, function( $u ) use ( $board ) {
-		return strtolower( $u['board'] ?? '' ) === $board;
+		$b = strtolower( $u['board'] ?? 'mainboard' );
+		return $b === $board;
 	} ) );
 }
 
@@ -52,9 +69,9 @@ $upcoming_ipos = $scheduled_upcoming;
 
 	<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
 		<nav class="sub-nav-bar" style="margin:0; padding:0; background:transparent;" aria-label="Filter by segment">
-			<a href="<?php echo esc_url( home_url( '/upcoming-ipos/' ) ); ?>" class="sub-nav-chip <?php echo 'all' === $board ? 'active' : ''; ?>">All Segments</a>
-			<a href="<?php echo esc_url( home_url( '/upcoming-ipos/?board=mainboard' ) ); ?>" class="sub-nav-chip <?php echo 'mainboard' === $board ? 'active' : ''; ?>">Mainboard</a>
-			<a href="<?php echo esc_url( home_url( '/upcoming-ipos/?board=sme' ) ); ?>" class="sub-nav-chip <?php echo 'sme' === $board ? 'active' : ''; ?>">SME Segment</a>
+			<a href="<?php echo esc_url( home_url( '/upcoming-ipos/' ) ); ?>" class="sub-nav-chip <?php echo 'all' === $board ? 'active' : ''; ?>">All Segments (<?php echo (int) $count_all; ?>)</a>
+			<a href="<?php echo esc_url( home_url( '/upcoming-ipos/?board=mainboard' ) ); ?>" class="sub-nav-chip <?php echo 'mainboard' === $board ? 'active' : ''; ?>">Mainboard (<?php echo (int) $count_mainboard; ?>)</a>
+			<a href="<?php echo esc_url( home_url( '/upcoming-ipos/?board=sme' ) ); ?>" class="sub-nav-chip <?php echo 'sme' === $board ? 'active' : ''; ?>">SME Segment (<?php echo (int) $count_sme; ?>)</a>
 		</nav>
 
 		<input type="search" id="ipob-table-search" placeholder="Search upcoming companies…" class="ipob-search-input" style="padding:8px 14px; border:1px solid var(--border-color); border-radius:8px; width:100%; max-width:280px; font-size:13px;">
@@ -88,7 +105,7 @@ $upcoming_ipos = $scheduled_upcoming;
 				<?php else : ?>
 					<tr>
 						<td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">
-							Official primary issue calendar currently updating. Check back shortly.
+							No upcoming public issues are currently scheduled for bidding in this segment.
 						</td>
 					</tr>
 				<?php endif; ?>

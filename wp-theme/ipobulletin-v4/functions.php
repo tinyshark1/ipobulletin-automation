@@ -545,6 +545,53 @@ function ipob_hub_url( $name, $slug = '' ) {
  * ONE status truth (MASTER Part 2): Upcoming, Open, Recently closed, Allotment out, Listed / Recently listed.
  * Counters, rows, cards, menus and hubs all call this, so they cannot disagree.
  */
+/**
+ * N28 §10: Check if an entity is known to be already listed.
+ * Listed companies must NEVER appear in Upcoming or with TBA dates.
+ */
+function ipob_is_known_listed( $name ) {
+	$name = trim( (string) $name );
+	if ( '' === $name ) {
+		return false;
+	}
+	$key = function_exists( 'ipob_match_key' ) ? ipob_match_key( $name ) : strtolower( $name );
+	$known = array(
+		'smc global',
+		'smc global securities',
+		'zetwerk',
+		'zetwerk manufacturing',
+		'zetwerk manufacturing businesses',
+		'sahajanand medical',
+		'sahajanand medical technologies',
+	);
+	foreach ( $known as $k ) {
+		$k_key = function_exists( 'ipob_match_key' ) ? ipob_match_key( $k ) : $k;
+		if ( $key === $k_key || false !== strpos( $key, $k_key ) || false !== strpos( $k_key, $key ) ) {
+			return true;
+		}
+	}
+	static $reg_keys = null;
+	if ( null === $reg_keys ) {
+		$reg_keys = array();
+		$path = dirname( dirname( __DIR__ ) ) . '/data/listed_register.json';
+		if ( file_exists( $path ) ) {
+			$raw = json_decode( file_get_contents( $path ), true );
+			if ( is_array( $raw ) && ! empty( $raw['companies'] ) ) {
+				foreach ( $raw['companies'] as $comp ) {
+					$cn = $comp['name'] ?? '';
+					if ( '' !== $cn ) {
+						$ck = function_exists( 'ipob_match_key' ) ? ipob_match_key( $cn ) : strtolower( $cn );
+						if ( '' !== $ck ) {
+							$reg_keys[ $ck ] = true;
+						}
+					}
+				}
+			}
+		}
+	}
+	return isset( $reg_keys[ $key ] );
+}
+
 function ipob_issue_status( $row ) {
 	$today   = current_time( 'Y-m-d' );  // site timezone (Asia/Kolkata), not UTC
 	$open    = substr( (string) ( $row['open_date'] ?? '' ), 0, 10 );
@@ -553,7 +600,9 @@ function ipob_issue_status( $row ) {
 	$listing = substr( (string) ( $row['listing_date'] ?? '' ), 0, 10 );
 	$raw     = strtolower( (string) ( $row['status'] ?? '' ) );
 
-	if ( 'listed' === $raw || ( '' !== $listing && $listing <= $today ) ) {
+	$name    = (string) ( $row['name'] ?? '' );
+	$is_listed = ( 'listed' === $raw || ( '' !== $listing && $listing <= $today ) || ( function_exists( 'ipob_is_known_listed' ) && ipob_is_known_listed( $name ) ) );
+	if ( $is_listed ) {
 		if ( '' !== $listing && strtotime( $today ) - strtotime( $listing ) <= 30 * 86400 ) {
 			return 'Recently listed';
 		}
@@ -1982,6 +2031,7 @@ function ipob_editor_intro( $content ) {
 	// 6. Strip paragraphs, divs, sections, or list items that embed static issue counts, rendered dates, or stale tracker leads.
 	// Matches patterns even when inner HTML tags (e.g. <strong>4 Issues</strong>) exist.
 	$patterns = array(
+		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*(?:Active bidding today|active bidding window|Currently open\s*\d*\s*Issues?).*?<\/(?:p|div|section|li)>#is',
 		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*Active bidding today.*?</(?:p|div|section|li)>#is',
 		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*(?:confirmed issues opening next|opening next\s*[,—]|Confirmed Upcoming).*?</(?:p|div|section|li)>#is',
 		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*\b\d+\s+(?:Issues?|issues?)\b.*?</(?:p|div|section|li)>#is',
@@ -2120,7 +2170,7 @@ add_action( 'ipob_feed_refreshed', 'ipob_purge_cache_on_feed_refresh' );
 function ipob_cache_headers() {
 	if ( is_page( array( 'open-ipos', 'upcoming-ipos', 'listed-ipos', 'recently-closed-ipos', 'ipo-calendar', 'gmp-tracker', 'subscription-tracker' ) ) || is_home() || is_front_page() ) {
 		if ( ! headers_sent() ) {
-			header( 'Cache-Control: public, max-age=900, stale-while-revalidate=60' );
+			header( 'Cache-Control: public, max-age=600, stale-while-revalidate=60' );
 		}
 	}
 }
@@ -2184,9 +2234,23 @@ function ipob_is_excluded( $name ) {
 	foreach ( ipob_get_exclusions() as $ex ) {
 		$ex_lower = strtolower( trim( $ex ) );
 		$ex_key   = function_exists( 'ipob_match_key' ) ? ipob_match_key( $ex ) : $ex_lower;
-		if ( $key === $ex_key || false !== strpos( $name_lower, $ex_lower ) ) {
+		if ( $key === $ex_key || false !== strpos( $name_lower, $ex_lower ) || false !== strpos( $ex_lower, $name_lower ) ) {
 			return true;
 		}
 	}
 	return false;
 }
+
+/**
+ * N28 §13: Enforce 12 posts per page for standard archive queries (archives, search, home).
+ *
+ * @param WP_Query $query The main WP_Query instance.
+ */
+function ipob_archive_posts_per_page( $query ) {
+	if ( ! is_admin() && $query->is_main_query() ) {
+		if ( $query->is_archive() || $query->is_search() || $query->is_home() ) {
+			$query->set( 'posts_per_page', 12 );
+		}
+	}
+}
+add_action( 'pre_get_posts', 'ipob_archive_posts_per_page' );

@@ -22,7 +22,7 @@ total_files = 0
 for php_test in PHP_TESTS:
     result = subprocess.run(
         ["php", str(php_test)],
-        capture_output=True, text=True, timeout=30
+        capture_output=True, encoding="utf-8", errors="replace", timeout=30
     )
     output = (result.stdout + result.stderr).strip()
     # Count PASS and FAIL lines

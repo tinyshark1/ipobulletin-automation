@@ -69,7 +69,7 @@ foreach ( $all_issues as $r ) {
 				<?php else : ?>
 					<tr>
 						<td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted);">
-							No public issues are actively open for bidding today.
+							No IPOs have an active bidding window today (<?php echo esc_html( function_exists( 'date_i18n' ) ? date_i18n( 'j M Y' ) : gmdate( 'j M Y' ) ); ?>).
 						</td>
 					</tr>
 				<?php endif; ?>

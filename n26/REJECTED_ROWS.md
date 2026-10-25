@@ -1,6 +1,6 @@
 # N26 Rejected Rows Log
 
-Generated: 2026-10-25T19:54:04.267324+00:00
+Generated: 2026-10-25T20:35:55.773089+00:00
 
 | Source ID | Bucket | Raw Name | Reason |
 | :--- | :--- | :--- | :--- |

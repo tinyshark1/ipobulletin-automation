@@ -87,7 +87,12 @@ $tiles = array(
 	<?php
 	$render_table = function ( $rows, $show_listing = true ) {
 		if ( empty( $rows ) ) {
-			echo '<p class="post-meta-date">No issues in this category right now.</p>';
+			$ist_date = function_exists( 'date_i18n' ) ? date_i18n( 'j M Y' ) : gmdate( 'j M Y' );
+			if ( isset( $GLOBALS['current_calendar_key'] ) && 'open' === $GLOBALS['current_calendar_key'] ) {
+				echo '<p class="post-meta-date" style="padding:12px 14px; background:var(--bg-surface); border:1px solid var(--border-light); border-radius:8px;">No IPOs have an active bidding window today (' . esc_html( $ist_date ) . ').</p>';
+			} else {
+				echo '<p class="post-meta-date">No issues in this category right now.</p>';
+			}
 			return;
 		}
 		echo '<div style="overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--border-light); border-radius:12px;">';
@@ -130,6 +135,7 @@ $tiles = array(
 	?>
 
 	<?php foreach ( array( 'open', 'awaiting', 'listed', 'upcoming' ) as $key ) : ?>
+		<?php $GLOBALS['current_calendar_key'] = $key; ?>
 		<?php $rows = $buckets[ $key ]; ?>
 		<?php $tile = $tiles[ $key ]; ?>
 		<div class="ipob-calendar-section" style="margin-bottom:32px;">

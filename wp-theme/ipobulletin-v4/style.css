@@ -4,7 +4,7 @@ Theme URI: https://ipobulletin.com/
 Author: IPO Bulletin Team
 Author URI: https://ipobulletin.com/about-us/
 Description: Modern Fintech Theme for IPO Bulletin (Theme 4.0.5: API-Only Markets Feed, Honest Attribution, Core Web Vitals)
-Version: 4.1.14
+Version: 4.1.15
 License: GNU General Public License v2 or later
 Text Domain: ipobulletin
 */
@@ -2053,4 +2053,289 @@ details.ipob-tl-day summary{cursor:pointer; color:var(--text-muted);}
 [data-theme="dark"] .table-responsive-wrapper table tr[style] th {
   background-color: var(--bg-card) !important;
   color: var(--text-main) !important;
+}
+
+/* N28 §9: Home page compact Open Public Issues cards (4-col desktop, 2-col tablet, 1-col phone) */
+.home-open-card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 600px) {
+  .home-open-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .home-open-card-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.home-open-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm, 8px);
+  padding: 14px;
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.home-open-card:hover {
+  border-color: var(--brand-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.home-open-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.home-open-card-name {
+  font-family: var(--font-headline);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+}
+.home-open-card-name a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+.home-open-card-name a:hover {
+  color: var(--brand-accent);
+}
+.home-open-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.home-open-card-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  background: var(--bg-page);
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.home-open-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.home-open-metric .metric-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.home-open-metric .metric-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.home-open-metric .gmp-val-text {
+  color: var(--color-gain, #047857);
+}
+.home-open-card-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brand-accent);
+  text-decoration: none;
+  margin-top: auto;
+}
+.home-open-card-link:hover {
+  text-decoration: underline;
+}
+
+.ipob-status-pill[data-status="opening soon"],
+.ipob-status-pill.ipob-status-opening-soon {
+  background: rgba(59, 130, 246, 0.12);
+  color: #1d4ed8;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+/* ==========================================================================
+   N28 §13: Standard Archive Layout (12 cards/page: 4x3 desktop, 3 large tablet, 2 tablet, 1 phone)
+   ========================================================================== */
+
+.archive-card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.archive-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm, 8px);
+  background: var(--bg-card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.archive-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.archive-card-media {
+  display: block;
+  width: 96px;
+  height: 54px; /* 16:9 aspect ratio */
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.archive-card-media img,
+.archive-card-media .card-category-tile {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.archive-card-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-grow: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.archive-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.archive-card-date {
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.archive-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.archive-card-title a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.archive-card-title a:hover {
+  color: var(--brand-accent);
+}
+
+/* Tablet (2 columns): cards stack thumbnail on top */
+@media (min-width: 600px) {
+  .archive-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .archive-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    height: 100%;
+  }
+  .archive-card-media {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+  }
+  .archive-card-body {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+}
+
+/* Large Tablet (3 columns) */
+@media (min-width: 768px) {
+  .archive-card-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Desktop (4 columns: 4 x 3 = 12 cards) */
+@media (min-width: 1024px) {
+  .archive-card-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Pagination Styling */
+.archive-pagination-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.archive-pagination-wrap ul.page-numbers {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.archive-pagination-wrap .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.archive-pagination-wrap .page-numbers.current {
+  background: var(--brand-accent);
+  color: #ffffff;
+  border-color: var(--brand-accent);
+  font-weight: 700;
+}
+
+.archive-pagination-wrap .page-numbers:hover:not(.current) {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.04));
+  border-color: var(--text-muted);
 }

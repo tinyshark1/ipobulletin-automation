@@ -3,7 +3,7 @@
  * Plugin Name: IPOB Reader Accounts & Moderated Discussions
  * Plugin URI: https://ipobulletin.com/
  * Description: Passwordless email OTP authentication, DPDP-compliant reader accounts, and scam-free moderated comments for IPO Bulletin.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Author: Raj Verma & IPO Bulletin Engineering
  * License: GPL-2.0+
  * Text Domain: ipob-accounts
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IPOB_ACCOUNTS_VERSION', '1.0.4' );
+define( 'IPOB_ACCOUNTS_VERSION', '1.0.5' );
 define( 'IPOB_ACCOUNTS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'IPOB_ACCOUNTS_URL', plugin_dir_url( __FILE__ ) );
 
@@ -92,6 +92,29 @@ function ipob_accounts_activate() {
 }
 
 /**
+ * Resolve the IPO Bulletin logo URL for reader accounts UI.
+ * Tries custom_logo theme mod, header image, then theme asset fallback.
+ *
+ * @return string Logo image URL.
+ */
+function ipob_accounts_get_logo_url() {
+	$custom_logo_id = function_exists( 'get_theme_mod' ) ? get_theme_mod( 'custom_logo' ) : 0;
+	if ( $custom_logo_id && function_exists( 'wp_get_attachment_image_src' ) ) {
+		$image = wp_get_attachment_image_src( $custom_logo_id, 'full' );
+		if ( ! empty( $image[0] ) ) {
+			return $image[0];
+		}
+	}
+	if ( function_exists( 'get_header_image' ) && get_header_image() ) {
+		return get_header_image();
+	}
+	if ( function_exists( 'get_template_directory_uri' ) ) {
+		return get_template_directory_uri() . '/assets/logo-icon.webp';
+	}
+	return function_exists( 'home_url' ) ? home_url( '/wp-content/themes/ipobulletin-v4/assets/logo-icon.webp' ) : '/wp-content/themes/ipobulletin-v4/assets/logo-icon.webp';
+}
+
+/**
  * Enqueue scripts and styles.
  */
 add_action( 'wp_enqueue_scripts', 'ipob_accounts_enqueue_assets' );
@@ -115,13 +138,14 @@ function ipob_accounts_enqueue_assets() {
 	$options  = get_option( 'ipob_accounts_settings', array() );
 	$site_key = trim( $options['turnstile_site_key'] ?? '' );
 
-	// Localize AJAX and security nonces
+	// Localize AJAX, security nonces, and branding logo (N28 §12)
 	wp_localize_script( 'ipob-accounts-js', 'ipobAccountsSettings', array(
 		'ajaxUrl'        => admin_url( 'admin-ajax.php' ),
 		'restConfigUrl'  => rest_url( 'ipob-accounts/v1/config' ),
 		'nonce'          => wp_create_nonce( 'ipob_accounts_nonce' ),
 		'isLoggedIn'     => is_user_logged_in(),
 		'turnstileKey'   => $site_key,
+		'logoUrl'        => ipob_accounts_get_logo_url(),
 	) );
 }
 
@@ -142,7 +166,8 @@ function ipob_accounts_render_auth_modal() {
 			<!-- STEP 1: REQUEST OTP (EMAIL & CONSENT) -->
 			<div id="ipob-auth-step-1">
 				<div class="ipob-modal-header">
-					<div style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:8px; background:var(--ipob-acc-teal); color:#FFF; font-weight:800; font-size:15px; margin-bottom:8px;">IB</div>
+					<?php $logo_url = ipob_accounts_get_logo_url(); ?>
+					<img src="<?php echo esc_url( $logo_url ); ?>" alt="IPO Bulletin" class="ipob-auth-logo" width="44" height="44" loading="eager">
 					<h3 id="ipob-modal-title" class="ipob-modal-title">Reader Sign In / Sign Up</h3>
 					<p class="ipob-modal-subtitle">Passwordless email login. Enter your email to receive a secure 6-digit login code.</p>
 				</div>

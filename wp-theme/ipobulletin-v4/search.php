@@ -63,37 +63,44 @@ $total_results = $has_query ? (int) $wp_query->found_posts : 0;
 		</div>
 
 	<?php elseif ( have_posts() ) : ?>
-		<div class="ipo-card-grid">
+		<div class="archive-card-grid ipo-card-grid">
 			<?php while ( have_posts() ) : the_post(); ?>
-			<article class="ipo-card">
-				<?php // 4.0.7: one media helper (featured image, else the first image in the post). ?>
-				<?php echo ipob_card_media( get_the_ID(), 'medium_large', 0 === (int) $GLOBALS['wp_query']->current_post ); ?>
-				<div>
-					<?php echo ipob_primary_category_badge( get_the_ID(), 'badge-teal', 'IPO Analysis' ); ?>
-					<span class="post-meta-date"><?php echo esc_html( get_the_date( 'j M Y' ) ); ?></span>
-					<h3 class="ipo-name" style="font-size:16px; margin-bottom:8px;">
-						<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+			<?php
+			$post_id   = get_the_ID();
+			$permalink = get_permalink( $post_id );
+			$title     = get_the_title( $post_id );
+			$date      = get_the_date( 'j M Y', $post_id );
+			$cat       = function_exists( 'ipob_get_primary_category' ) ? ipob_get_primary_category( $post_id ) : null;
+			$cat_name  = $cat ? $cat->name : 'IPO Analysis';
+			$cat_slug  = $cat ? strtolower( $cat->slug ) : 'market-analysis';
+			?>
+			<article class="archive-card ipo-card research-card" data-post-id="<?php echo esc_attr( $post_id ); ?>">
+				<a href="<?php echo esc_url( $permalink ); ?>" class="archive-card-media research-card-media" tabindex="-1" aria-hidden="true">
+					<?php echo function_exists( 'ipob_category_media_tile' ) ? ipob_category_media_tile( $post_id, $cat_name, $cat_slug ) : ( function_exists( 'ipob_card_media' ) ? ipob_card_media( $post_id ) : '' ); ?>
+				</a>
+				<div class="archive-card-body research-card-body">
+					<div class="archive-card-meta research-card-meta">
+						<?php echo ipob_primary_category_badge( $post_id, 'badge-teal', $cat_name ); ?>
+						<span class="archive-card-date research-card-date"><?php echo esc_html( $date ); ?></span>
+					</div>
+					<h3 class="archive-card-title research-card-title ipo-name">
+						<a href="<?php echo esc_url( $permalink ); ?>"><?php echo esc_html( $title ); ?></a>
 					</h3>
-					<p style="font-size:14px; color:var(--text-muted); line-height:1.5;">
-						<?php echo esc_html( wp_trim_words( get_the_excerpt(), 25 ) ); ?>
-					</p>
-				</div>
-				<div style="margin-top:14px; font-size:13px; color:var(--brand-accent); font-weight:600;">
-					<a href="<?php the_permalink(); ?>" style="color:inherit; text-decoration:none;">Read Article →</a>
 				</div>
 			</article>
 			<?php endwhile; ?>
 		</div>
 
-		<div class="pagination-wrapper" style="margin-top:32px;">
+		<nav class="archive-pagination-wrap" aria-label="<?php esc_attr_e( 'Search results pagination', 'ipobulletin' ); ?>" style="margin-top:36px;">
 			<?php
-			the_posts_pagination( array(
-				'mid_size'  => 2,
+			echo paginate_links( array(
 				'prev_text' => __( '← Previous', 'ipobulletin' ),
 				'next_text' => __( 'Next →', 'ipobulletin' ),
+				'type'      => 'list',
+				'mid_size'  => 2,
 			) );
 			?>
-		</div>
+		</nav>
 
 	<?php else : ?>
 		<!-- No matching results state -->

@@ -603,18 +603,85 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 	</section>
 	<?php endif; ?>
 
-	<!-- 9. DOCUMENTS -->
+	<!-- 9. DOCUMENTS (N28 §11) -->
+	<?php
+	if ( is_string( $documents ) && '' !== trim( $documents ) ) {
+		$dec = json_decode( $documents, true );
+		if ( is_array( $dec ) ) {
+			$documents = $dec;
+		}
+	}
+	?>
 	<?php if ( is_array( $documents ) && $documents ) : ?>
-	<section class="hero-card" id="documents" style="margin-bottom:24px; padding:16px;">
-		<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">Documents</h2>
-		<ul style="margin:0; padding-left:18px; font-size:14px; line-height:1.8;">
-			<?php foreach ( $documents as $label => $url ) : ?>
-				<?php if ( ! is_string( $url ) || ! preg_match( '#^https?://#i', $url ) ) { continue; } ?>
-				<li><a href="<?php echo esc_url( $url ); ?>" rel="nofollow noopener" target="_blank"><?php echo esc_html( is_string( $label ) ? $label : 'Official document' ); ?></a> <span class="post-meta-date">(official source)</span></li>
-			<?php endforeach; ?>
-		</ul>
-		<p class="post-meta-date" style="margin:8px 0 0;">Official documents are linked at their source, never copied.</p>
+	<?php
+	$valid_docs = array();
+	foreach ( $documents as $k => $item ) {
+		if ( is_array( $item ) ) {
+			$u = $item['url'] ?? '';
+			if ( is_string( $u ) && preg_match( '#^https?://#i', $u ) ) {
+				$valid_docs[] = $item;
+			}
+		} elseif ( is_string( $item ) && preg_match( '#^https?://#i', $item ) ) {
+			$valid_docs[] = array(
+				'name'      => is_string( $k ) ? $k : 'Official Document',
+				'url'       => $item,
+				'source'    => 'SEBI',
+				'file_type' => 'PDF',
+			);
+		}
+	}
+	?>
+	<?php if ( ! empty( $valid_docs ) ) : ?>
+	<section class="hero-card" id="documents" style="margin-bottom:24px; padding:20px;">
+		<div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+			<h2 style="font-size:17px; font-weight:700; margin:0;">📄 Official Filings &amp; Regulatory Documents</h2>
+			<span class="post-meta-date" style="font-size:12px;">Direct links to regulatory repositories (SEBI, NSE, BSE, Registrars)</span>
+		</div>
+		<div class="ipob-table-wrapper" style="overflow-x:auto;">
+			<table class="ipob-table" style="width:100%; border-collapse:collapse; font-size:14px;">
+				<thead>
+					<tr style="text-align:left; border-bottom:1px solid var(--border-color);">
+						<th style="padding:10px 12px;">Document Name</th>
+						<th style="padding:10px 12px;">Filed Date</th>
+						<th style="padding:10px 12px;">Type &amp; Size</th>
+						<th style="padding:10px 12px;">Source</th>
+						<th style="padding:10px 12px; text-align:right;">Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $valid_docs as $doc ) : ?>
+					<?php
+					$d_name   = $doc['name'] ?? 'Offer Document';
+					$d_url    = $doc['url'] ?? '';
+					$d_date   = ! empty( $doc['filed_date'] ) ? $doc['filed_date'] : '—';
+					$d_type   = $doc['file_type'] ?? 'PDF';
+					$d_size   = ! empty( $doc['file_size'] ) ? ( ' • ' . $doc['file_size'] ) : '';
+					$d_type_size = $d_type . $d_size;
+					$d_source = ! empty( $doc['source'] ) ? $doc['source'] : 'SEBI';
+					$source_cls = strtolower( preg_replace( '/[^a-z0-9]+/', '-', $d_source ) );
+					?>
+					<tr style="border-top:1px solid var(--border-light);">
+						<td style="padding:12px;"><strong><?php echo esc_html( $d_name ); ?></strong></td>
+						<td style="padding:12px;" class="tnum"><?php echo esc_html( $d_date ); ?></td>
+						<td style="padding:12px;" class="tnum"><?php echo esc_html( $d_type_size ); ?></td>
+						<td style="padding:12px;">
+							<span class="badge-board <?php echo esc_attr( $source_cls ); ?>"><?php echo esc_html( $d_source ); ?></span>
+						</td>
+						<td style="padding:12px; text-align:right;">
+							<a href="<?php echo esc_url( $d_url ); ?>" class="btn-auth-header" target="_blank" rel="nofollow noopener" style="display:inline-block; padding:6px 14px; font-size:13px; text-decoration:none; background:var(--brand-accent); color:#ffffff; border-radius:6px; font-weight:600;">
+								Download PDF ↗
+							</a>
+						</td>
+					</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		</div>
+		<p class="post-meta-date" style="margin:12px 0 0; font-size:12px; line-height:1.4;">
+			Links point directly to the original regulatory repository. Official documents are never hosted or modified on our servers.
+		</p>
 	</section>
+	<?php endif; ?>
 	<?php endif; ?>
 
 	<!-- 10. FAQ + TERMS USED ON THIS PAGE -->
@@ -961,6 +1028,18 @@ if ( ! empty( $company_profile ) && is_array( $company_profile ) ) {
 		) ) : null,
 		'foundingDate' => ! empty( $loc['founded_year'] ) ? (string) $loc['founded_year'] : null,
 	) );
+}
+// N28 §11: DigitalDocument subjectOf links in JSON-LD
+if ( ! empty( $valid_docs ) && is_array( $valid_docs ) ) {
+	$schema['subjectOf'] = array();
+	foreach ( $valid_docs as $vd ) {
+		$schema['subjectOf'][] = array_filter( array(
+			'@type'      => 'DigitalDocument',
+			'name'       => $vd['name'] ?? 'Official Offer Document',
+			'url'        => $vd['url'] ?? '',
+			'fileFormat' => 'application/pdf',
+		) );
+	}
 }
 echo '<script type="application/ld+json">' . wp_json_encode( $schema ) . '</script>';
 get_footer();

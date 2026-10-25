@@ -559,3 +559,13 @@ input:checked + .slider:before {
     font-size: 18px;
   }
 }
+
+/* N28 §12: Modal Brand Logo */
+.ipob-auth-logo {
+	display: inline-block;
+	width: 44px;
+	height: 44px;
+	border-radius: 8px;
+	object-fit: contain;
+	margin-bottom: 8px;
+}

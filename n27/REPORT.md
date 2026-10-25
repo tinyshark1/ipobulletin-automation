@@ -141,3 +141,19 @@
   - Previous versions moved to `FINAL_UPLOAD/_old/`.
   - `FINAL_UPLOAD/SHA256SUMS.txt` updated with verified SHA256 hashes.
   - `FINAL_UPLOAD/00_README_UPLOAD_STEPS.txt` updated.
+
+---
+
+### 9. Official Documents on IPO Hubs (Part 11)
+- **Tool**: `tools/fetch_ipo_documents.py` (HEAD request verification, 10s timeout, 1s politeness delay, `ipobulletin-docs/1` user agent).
+- **Verified Official Links by Company**:
+  - **Core4 Engineers Limited**: 2 verified PDF documents (DRHP on NSE, RHP on NSE).
+  - **Eaaa Corporate Services Limited**: 2 verified PDF documents (DRHP on BSE, Prospectus on BSE).
+  - **BLS Polymers Limited**: 2 verified PDF documents (DRHP on SEBI, SEBI Observation Letter on SEBI).
+  - **SFC Environmental Technologies Limited**: 2 verified PDF documents (DRHP on SEBI, Prospectus on NSE).
+  - **Tonbo Imaging India Limited**: 2 verified PDF documents (DRHP on SEBI, In-principle Approval on NSE).
+  - **Zetwerk Manufacturing Businesses Limited**: 1 verified PDF document (Draft Offer Document on SEBI).
+  - **Total**: 11 verified HTTP 200 PDF regulatory documents across SEBI, NSE, and BSE official repositories.
+- **Source Disclosure**: `n27/DOCUMENTS_SOURCES.md`.
+- **JSON Metadata**: `n27/hub_documents.json`.
+- **Verification**: `tests/test_fetch_ipo_documents.py` (5 assertions passed in pytest) and `tests/test_part11_documents.php` (22 assertions passed).
