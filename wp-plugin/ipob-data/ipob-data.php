@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IPO Bulletin Data Bridge
  * Description: Receives the pipeline's IPO data (cache over REST), stores it in one non-autoloaded option, exposes a public read-only feed, and keeps one hub page per IPO up to date. No HTML is ever stored.
- * Version: 1.1.4
+ * Version: 1.1.5
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/includes/hub-routes.php';
 
 const IPOB_DATA_OPTION      = 'ipob_ipo_data';          // { updated_at, gmp: [...], ipos: [...], subscriptions: {...} }
-const IPOB_DATA_VERSION     = '1.1.4';
+const IPOB_DATA_VERSION     = '1.1.5';
 const IPOB_DATA_MAX_BYTES   = 524288;                    // 512 KB is far above a full day of IPO Guru rows
 const IPOB_DATA_HUB_CPT     = 'ipob_hub';                // only used when the ipob_ipo taxonomy is absent
 const IPOB_DATA_TAXONOMY    = 'ipob_ipo';
@@ -120,16 +120,30 @@ add_action( 'rest_api_init', function () {
 			'methods'             => 'GET',
 			'permission_callback' => '__return_true',      // public read: nothing here is private
 			'callback'            => function () {
-				$store = ipob_data_get();
-				$out   = array( 'updated_at' => $store['updated_at'], 'stale' => $store['stale'], 'gmp' => array(), 'ipos' => array() );
-				foreach ( (array) ( $store['data']['gmp'] ?? array() ) as $row ) {
-					$out['gmp'][] = ipob_data_public_row( $row );
-				}
-				foreach ( (array) ( $store['data']['ipos'] ?? array() ) as $row ) {
-					$out['ipos'][] = ipob_data_public_row( $row );
-				}
-				return new WP_REST_Response( $out, 200 );
-			},
+					$store = ipob_data_get();
+					$out   = array( 'updated_at' => $store['updated_at'], 'stale' => $store['stale'], 'gmp' => array(), 'ipos' => array(), 'rows' => array() );
+					$by_key = array();
+					foreach ( array( 'gmp', 'ipos' ) as $bucket ) {
+						foreach ( (array) ( $store['data'][ $bucket ] ?? array() ) as $row ) {
+							$public = ipob_data_public_row( $row );
+							$out[ $bucket ][] = $public;
+							$key = ipob_data_match_key( $public['name'] );
+							if ( '' === $key ) {
+								continue;
+							}
+							// Merge gmp-row and ipos-row per company: prefer non-empty values,
+							// so a GMP-only row with empty dates gets dates from the ipos row.
+							$by_key[ $key ] = array_merge(
+								$by_key[ $key ] ?? array(),
+								array_filter( $public, function ( $v ) {
+									return null !== $v && '' !== $v && 0 !== $v;
+								} )
+							);
+						}
+					}
+					$out['rows'] = array_values( $by_key );
+					return new WP_REST_Response( $out, 200 );
+				},
 		),
 		array(
 			'methods'             => 'POST',

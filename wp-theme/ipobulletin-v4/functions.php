@@ -786,6 +786,26 @@ function ipob_gmp_hub_text( $gmp ) {
  * Given close_date, fills in: allotment_date, refund_date, credit_date, listing_date.
  * Business days skip Saturday and Sunday.
  */
+/**
+ * NSE / BSE equity holiday list for 2026 — shared by date estimation and market-status.
+ * Source: Zerodha holiday calendar. Weekends handled separately by add_business_days.
+ */
+if ( ! function_exists( 'ipob_nse_bse_holidays_2026' ) ) {
+	function ipob_nse_bse_holidays_2026() {
+		return array(
+			'2026-01-15', '2026-01-26', '2026-03-03', '2026-03-26', '2026-03-31',
+			'2026-04-03', '2026-04-14', '2026-05-01', '2026-05-28', '2026-06-26',
+			'2026-09-14', '2026-10-02', '2026-10-20', '2026-11-10', '2026-11-24', '2026-12-25',
+		);
+	}
+}
+
+/**
+ * Fill missing milestone dates from the close date using the T+1/T+2/T+2/T+3 rule
+ * (allotment T+1, refund T+2, credit T+2, listing T+3 — business days only).
+ * NSE/BSE holidays are skipped. A credit date is never set later than the listing date.
+ * Existing real values are never overwritten.
+ */
 function ipob_estimate_dates( $row ) {
 	$close = substr( (string) ( $row['close_date'] ?? '' ), 0, 10 );
 	if ( '' === $close || ! strtotime( $close ) ) {
@@ -795,7 +815,9 @@ function ipob_estimate_dates( $row ) {
 	if ( ! $dt ) {
 		return $row;
 	}
-	$add_business_days = function ( $start, $days ) use ( $dt ) {
+	$holidays = function_exists( 'ipob_nse_bse_holidays_2026' )
+		? array_flip( ipob_nse_bse_holidays_2026() ) : array();
+	$add_business_days = function ( $start, $days ) use ( $holidays ) {
 		$clone = clone $start;
 		$added = 0;
 		while ( $added < $days ) {
@@ -803,27 +825,67 @@ function ipob_estimate_dates( $row ) {
 			if ( (int) $clone->format( 'N' ) >= 6 ) {
 				continue; // skip Sat (6), Sun (7)
 			}
+			if ( isset( $holidays[ $clone->format( 'Y-m-d' ) ] ) ) {
+				continue; // skip NSE/BSE holiday
+			}
 			$added++;
 		}
 		return $clone;
 	};
-	// T+3: allotment, refund, listing (credit is T+4 = allotment + 1)
+	// T+1: allotment; T+2: refund + credit; T+3: listing.
+	$t1 = $add_business_days( $dt, 1 );
+	$t2 = $add_business_days( $dt, 2 );
 	$t3 = $add_business_days( $dt, 3 );
-	$t4 = $add_business_days( $dt, 4 );
 	$est = array(
-		'allotment_date'  => $row['allotment_date'] ?? null,
-		'refund_date'     => $row['refund_date'] ?? null,
-		'credit_date'     => $row['credit_date'] ?? null,
-		'listing_date'    => $row['listing_date'] ?? null,
+		'allotment_date' => $row['allotment_date'] ?? null,
+		'refund_date'    => $row['refund_date'] ?? null,
+		'credit_date'    => $row['credit_date'] ?? null,
+		'listing_date'   => $row['listing_date'] ?? null,
 	);
-	$est['allotment_date']  = $est['allotment_date']  ?: $t3->format( 'Y-m-d' );
-	$est['refund_date']     = $est['refund_date']     ?: $t3->format( 'Y-m-d' );
-	$est['credit_date']     = $est['credit_date']     ?: $t4->format( 'Y-m-d' );
-	$est['listing_date']    = $est['listing_date']    ?: $t3->format( 'Y-m-d' );
+	$est['allotment_date'] = $est['allotment_date'] ?: $t1->format( 'Y-m-d' );
+	$est['refund_date']    = $est['refund_date']    ?: $t2->format( 'Y-m-d' );
+	$est['credit_date']    = $est['credit_date']    ?: $t2->format( 'Y-m-d' );
+	$est['listing_date']   = $est['listing_date']   ?: $t3->format( 'Y-m-d' );
+	// Credit can never post-date listing.
+	if ( '' !== (string) $est['listing_date'] && ( null === $est['credit_date'] || $est['credit_date'] > $est['listing_date'] ) ) {
+		$est['credit_date'] = $est['listing_date'];
+	}
 	foreach ( $est as $k => $v ) {
 		$row[ $k ] = $v;
 	}
 	return $row;
+}
+
+/**
+ * Verify the milestone date ordering: open <= close < allotment <= refund <= credit <= listing.
+ * Any field that is empty or out of order fails the check. Returns true when the chain holds.
+ */
+function ipob_dates_valid( $row ) {
+	$open    = substr( (string) ( $row['open_date'] ?? '' ), 0, 10 );
+	$close   = substr( (string) ( $row['close_date'] ?? '' ), 0, 10 );
+	$allot   = substr( (string) ( $row['allotment_date'] ?? '' ), 0, 10 );
+	$refund  = substr( (string) ( $row['refund_date'] ?? '' ), 0, 10 );
+	$credit  = substr( (string) ( $row['credit_date'] ?? '' ), 0, 10 );
+	$listing = substr( (string) ( $row['listing_date'] ?? '' ), 0, 10 );
+	if ( '' === $close || ! strtotime( $close ) ) {
+		return true; // no close date — nothing to validate
+	}
+	if ( '' !== $open && '' !== $close && strtotime( $open ) > strtotime( $close ) ) {
+		return false;
+	}
+	if ( '' !== $close && '' !== $allot && strtotime( $close ) > strtotime( $allot ) ) {
+		return false;
+	}
+	if ( '' !== $allot && '' !== $refund && strtotime( $allot ) > strtotime( $refund ) ) {
+		return false;
+	}
+	if ( '' !== $refund && '' !== $credit && strtotime( $refund ) > strtotime( $credit ) ) {
+		return false;
+	}
+	if ( '' !== $credit && '' !== $listing && strtotime( $credit ) > strtotime( $listing ) ) {
+		return false;
+	}
+	return true;
 }
 
 /**
@@ -896,29 +958,55 @@ function ipob_hub_glossary_chips( $text, $terms ) {
 /**
  * Build a 6-step milestone timeline for the hub page (Part 4.3).
  * Steps: Bidding Opens → Bidding Closes → Allotment → Refund → Credit → Listing.
- * Uses T+3 business-day estimation when real dates are missing (via ipob_estimate_dates).
+ * Uses T+1/T+2/T+2/T+3 business-day estimation when real dates are missing (via ipob_estimate_dates).
+ * Steps whose date would violate the ordering chain (open <= close < allotment <= refund <= credit <= listing)
+ * are omitted so the timeline never shows an impossible date.
  * @param array $row The issue row (should already have been passed through ipob_estimate_dates)
  * @return string HTML timeline
  */
 function ipob_milestone_timeline( $row ) {
-	$row = is_array( $row ) ? $row : array();
-	$steps = array(
-		array( 'label' => 'Bidding opens', 'key' => 'open_date',    'fmt' => 'D d M' ),
-		array( 'label' => 'Bidding closes', 'key' => 'close_date',  'fmt' => 'D d M' ),
-		array( 'label' => 'Allotment',     'key' => 'allotment_date', 'fmt' => 'D d M' ),
-		array( 'label' => 'Refund',        'key' => 'refund_date',   'fmt' => 'D d M' ),
-		array( 'label' => 'Credit to demat', 'key' => 'credit_date', 'fmt' => 'D d M' ),
-		array( 'label' => 'Listing',       'key' => 'listing_date',  'fmt' => 'D d M' ),
+	$row      = is_array( $row ) ? $row : array();
+	$keys     = array( 'open_date', 'close_date', 'allotment_date', 'refund_date', 'credit_date', 'listing_date' );
+	$steps    = array(
+		array( 'label' => 'Bidding opens',     'key' => 'open_date' ),
+		array( 'label' => 'Bidding closes',   'key' => 'close_date' ),
+		array( 'label' => 'Allotment',        'key' => 'allotment_date' ),
+		array( 'label' => 'Refund',           'key' => 'refund_date' ),
+		array( 'label' => 'Credit to demat',  'key' => 'credit_date' ),
+		array( 'label' => 'Listing',          'key' => 'listing_date' ),
 	);
-	$out = '<div class="ipob-milestone-timeline" style="margin:24px 0;"><ol style="display:flex; flex-wrap:wrap; gap:12px; list-style:none; margin:0; padding:0;">';
+	// Pre-compute ISO strings and timestamps.
+	$resolved = array();
+	foreach ( $keys as $k ) {
+		$val              = substr( (string) ( $row[ $k ] ?? '' ), 0, 10 );
+		$resolved[ $k ]    = $val ? strtotime( $val ) : false;
+	}
+	// If the chain is invalid (e.g. credit > listing), walk the steps in reverse
+	// order and hide any step whose date is later than a step that comes after it.
+	if ( ! ipob_dates_valid( $row ) ) {
+		$prev_ts = PHP_INT_MAX;
+		foreach ( array_reverse( $steps ) as $s ) {
+			$ts = $resolved[ $s['key'] ];
+			if ( $ts ) {
+				if ( $ts > $prev_ts ) {
+					$resolved[ $s['key'] ] = false; // out of order — hide step
+				} else {
+					$prev_ts = $ts;
+				}
+			}
+		}
+	}
+	$out     = '<div class="ipob-milestone-timeline" style="margin:24px 0;"><ol style="display:flex; flex-wrap:wrap; gap:12px; list-style:none; margin:0; padding:0;">';
 	$has_any = false;
 	foreach ( $steps as $s ) {
-		$val = substr( (string) ( $row[ $s['key'] ] ?? '' ), 0, 10 );
-		$ts  = $val ? strtotime( $val ) : false;
-		if ( ! $ts ) continue;
+		$ts = $resolved[ $s['key'] ];
+		if ( ! $ts ) {
+			continue;
+		}
 		$has_any = true;
-		$label = function_exists( 'ipob_short_date' ) ? ipob_short_date( $val ) : date( 'j M Y', $ts );
-		$out .= '<li style="flex:1 1 140px; min-width:140px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center;">
+		$val     = date( 'Y-m-d', $ts );
+		$label   = function_exists( 'ipob_short_date' ) ? ipob_short_date( $val ) : date( 'j M Y', $ts );
+		$out    .= '<li style="flex:1 1 140px; min-width:140px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center;">
 			<div style="font-size:11px; font-weight:700; color:var(--muted-foreground); text-transform:uppercase;">' . esc_html( $s['label'] ) . '</div>
 			<div style="font-size:14px; font-weight:600; margin-top:4px;">' . esc_html( $label ) . '</div>
 		</li>';
@@ -1288,6 +1376,10 @@ function ipob_v4_template_include( $template ) {
 		$tpl = locate_template( array( 'page-listed-ipos.php' ) );
 		if ( ! empty( $tpl ) ) return $tpl;
 	}
+	if ( is_page( 'recently-closed-ipos' ) ) {
+		$tpl = locate_template( array( 'page-recently-closed-ipos.php' ) );
+		if ( ! empty( $tpl ) ) return $tpl;
+	}
 	if ( is_page( 'gmp-updates' ) ) {
 		$tpl = locate_template( array( 'page-gmp-updates.php' ) );
 		if ( ! empty( $tpl ) ) return $tpl;
@@ -1332,6 +1424,7 @@ function ipob_create_ipo_detail_pages() {
 		'open-ipos'           => 'Open IPOs',
 		'gmp-updates'         => 'IPO GMP Updates',
 		'listed-ipos'         => 'Recently Listed IPOs',
+		'recently-closed-ipos' => 'Recently Closed IPOs',
 		'listing-performance' => 'IPO Listing Performance & Post-Listing Returns',
 		'global-indices'      => 'Global Indices',
 		'cryptocurrencies'    => 'Cryptocurrencies',
@@ -1825,6 +1918,17 @@ function ipob_editor_intro( $content ) {
 	$content = preg_replace( '#<div[^>]*class="ipob-kpi-card[^"]*"[^>]*>.*?</div>#is', '', $content );
 	$content = preg_replace( '#<div[^>]*class="ipob-kpi-grid[^"]*"[^>]*>.*?</div>#is', '', $content );
 	$content = preg_replace( '#<p[^>]*class="ipob-data-asof"[^>]*>.*?</p>#is', '', $content );
+	// Strip any paragraph that embeds a static issue count or a rendered date —
+	// these become stale between pushes. Matches patterns like
+	// "4 Issues", "1 issue", "25 Oct 2026", "24 Oct 2026 - Source: ...".
+	$content = preg_replace(
+		array(
+			'#<p[^>]*>[^<]*\b\d+\s+(?:Issues?|issues?)\b[^<]*</p>#is',
+			'#<p[^>]*>[^<]*\b\d{1,2}\s+[A-Z][a-z]{2}\s+\d{4}\b[^<]*</p>#is',
+		),
+		array( '', '' ),
+		$content
+	);
 	// Remove stray empty lines left behind.
 	$content = preg_replace( '#[ 	]*\n[ 	]*\n+#', "\n\n", $content );
 	return trim( $content );

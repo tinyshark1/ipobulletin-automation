@@ -50,7 +50,7 @@ $listed_ipos = array_values( array_filter( $rows, function ( $r ) {
 				<?php else : ?>
 					<tr>
 						<td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">
-							Listing performance records updating from exchange database.
+							No recently listed IPOs right now.
 						</td>
 					</tr>
 				<?php endif; ?>

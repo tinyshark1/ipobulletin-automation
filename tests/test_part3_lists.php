@@ -322,6 +322,14 @@ check( 'stale as-of removed', false === strpos( $stripped, 'Data as of' ) );
 check( 'stale table removed', false === strpos( $stripped, '<table>' ) );
 check( 'intro prose kept', false !== strpos( $stripped, 'Some intro text' ) );
 
+// N24: static count/date paragraphs are stripped too
+$static_html = '<p>Active bidding today (25 Oct 2026) 4 Issues Confirmed Oct 2026 schedule</p><p>Correct intro text stays.</p>';
+$stripped_static = ipob_editor_intro( $static_html );
+check( 'static count+date paragraph stripped', false === strpos( $stripped_static, 'Active bidding today' ) );
+check( 'static count removed from stripped', false === strpos( $stripped_static, '4 Issues' ) );
+check( 'static date sentence stripped', false === strpos( $stripped_static, 'Confirmed Oct 2026' ) );
+check( 'real intro text kept after static strip', false !== strpos( $stripped_static, 'Correct intro text stays' ) );
+
 // ---- 3.3: closed/listed appear in filtered results ----
 $snapshot = array( $open, $upcoming, $closed, $listed );
 $closed_rows = array_values( array_filter( $snapshot, function( $r ) {

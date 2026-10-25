@@ -23,7 +23,7 @@ $as_of = $store['updated_at'] ? wp_date( 'j M Y, g:i a', strtotime( $store['upda
 	<p class="hero-sub" style="max-width:760px;">Issues that closed in the last 30 days and have not listed yet. Allotment and listing dates update automatically.</p>
 
 	<?php if ( empty( $closed ) ) : ?>
-		<div class="empty-state-box"><p>No IPO has closed in the last 30 days. <a href="<?php echo esc_url( home_url( '/open-ipos/' ) ); ?>">See what is open now →</a></p></div>
+		<div class="empty-state-box"><p>No recently closed IPOs right now. <a href="<?php echo esc_url( home_url( '/open-ipos/' ) ); ?>">See what is open now →</a></p></div>
 	<?php else : ?>
 	<div style="overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--border-light); border-radius:12px;">
 		<table class="ipo-table" style="width:100%; border-collapse:collapse; font-size:14px;">

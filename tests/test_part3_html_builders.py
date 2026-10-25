@@ -128,6 +128,20 @@ class TestNoStaleContent:
         assert "24 Oct 2026" not in html, f"{builder} has today's date baked in"
 
     @pytest.mark.parametrize("builder", ["cal_html", "open_html", "upcoming_html"])
+    def test_no_count_exceeds_row_count(self, builder, request):
+        """N24 §1: a count in prose must match the number of <tr> rows in its section."""
+        from research.ipo_calendar_updater import _esc
+        html = _strip_css(request.getfixturevalue(builder))
+        # Find any "N Issues" pattern and verify N equals the table row count.
+        count_matches = re.findall(r'\b(\d+)\s+(?:Open\s+|Upcoming\s+|Closed\s+|Recently\s+)?Issues?\b', html)
+        if count_matches:
+            row_count = html.count('<tr>')
+            for n in count_matches:
+                assert int(n) == row_count, (
+                    f"{builder}: prose says {n} Issues but table has {row_count} rows"
+                )
+
+    @pytest.mark.parametrize("builder", ["cal_html", "open_html", "upcoming_html"])
     def test_keeps_explanatory_prose(self, builder, request):
         html = request.getfixturevalue(builder)
         assert "exchange" in html.lower() or "tracker" in html.lower(), f"{builder} lost explanatory prose"
