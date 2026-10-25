@@ -102,7 +102,12 @@ function ipob_format_subscription( $v ) {
 	return number_format( (float) $v, 2 ) . 'x';
 }
 function ipob_gmp_hub_text( $gmp ) {
-	return ( null !== $gmp && '' !== $gmp ) ? '₹' . $gmp : 'Not available';
+	$v = trim( (string) $gmp );
+	$low = preg_replace( '/^gmp\s*/i', '', strtolower( $v ) );
+	if ( '' === $low || '0' === $low || '—' === $low || 'n/a' === $low || 'tba' === $low ) {
+		return 'No quote yet';
+	}
+	return '₹' . $v;
 }
 
 // Extract remaining theme functions that are NOT stubbed above

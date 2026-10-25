@@ -291,12 +291,12 @@ function check( $label, $cond, $detail = '' ) {
 
 check( 'extracted all 11 Part 4 target functions', $extracted === 11, "got $extracted" );
 
-// ---- 4.5: GMP hub text — null → "Not available", value → "₹{val}" ----
-check( 'gmp_hub_text null → Not available', 'Not available' === ipob_gmp_hub_text( null ) );
-check( 'gmp_hub_text empty string → Not available', 'Not available' === ipob_gmp_hub_text( '' ) );
-check( 'gmp_hub_text "n/a" → Not available', 'Not available' === ipob_gmp_hub_text( 'n/a' ) );
+// ---- 4.5: GMP hub text — null → "No quote yet", value → "₹{val}" ----
+check( 'gmp_hub_text null → No quote yet', 'No quote yet' === ipob_gmp_hub_text( null ) );
+check( 'gmp_hub_text empty string → No quote yet', 'No quote yet' === ipob_gmp_hub_text( '' ) );
+check( 'gmp_hub_text "n/a" → No quote yet', 'No quote yet' === ipob_gmp_hub_text( 'n/a' ) );
 check( 'gmp_hub_text "250" → ₹250', '₹250' === ipob_gmp_hub_text( '250' ) );
-check( 'gmp_hub_text "GMP n/a" → Not available', 'Not available' === ipob_gmp_hub_text( 'GMP n/a' ) );
+check( 'gmp_hub_text "GMP n/a" → No quote yet', 'No quote yet' === ipob_gmp_hub_text( 'GMP n/a' ) );
 
 // ---- 4.3: T+1/T+2/T+3 date estimation ----
 // Close on 22 Oct 2026 (Thu). T+1 allotment (23 Oct), T+2 refund/credit (26 Oct), T+3 listing (27 Oct).
@@ -373,7 +373,7 @@ check( 'milestone_timeline empty row shows placeholder', false !== strpos( ipob_
 // ---- 4.5: GMP null never shows "To be announced" on hub ----
 $hub_gmp = ipob_gmp_hub_text( null );
 check( 'hub GMP does not say "To be announced"', 'To be announced' !== $hub_gmp );
-check( 'hub GMP says "Not available"', 'Not available' === $hub_gmp );
+check( 'hub GMP says "No quote yet"', 'No quote yet' === $hub_gmp );
 
 // ---- 4.10: No stray "CE" badge in glossary chips output ----
 $ce_text = 'Company with CE and GMP';

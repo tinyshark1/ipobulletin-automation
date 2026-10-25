@@ -774,9 +774,9 @@ function ipob_gmp_updated_label( $updated ) {
  */
 function ipob_gmp_hub_text( $gmp ) {
 	$v = trim( (string) $gmp );
-	$low = preg_replace( '/^gmp\\s*/i', '', strtolower( $v ) );
-	if ( '' === $low || '—' === $low || 'n/a' === $low || 'tba' === $low ) {
-		return 'Not available';
+	$low = preg_replace( '/^gmp\s*/i', '', strtolower( $v ) );
+	if ( '' === $low || '0' === $low || '—' === $low || 'n/a' === $low || 'tba' === $low ) {
+		return 'No quote yet';
 	}
 	return '₹' . $v;
 }

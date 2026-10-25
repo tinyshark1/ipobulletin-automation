@@ -12,13 +12,25 @@ $closed = array_values( array_filter( $rows, function ( $r ) {
 	return is_array( $r ) && function_exists( 'ipob_issue_status' ) && 'Recently closed' === ipob_issue_status( $r );
 } ) );
 usort( $closed, function ( $a, $b ) { return strcmp( (string) ( $b['close_date'] ?? '' ), (string) ( $a['close_date'] ?? '' ) ); } );
-$store = function_exists( 'ipob_data_get' ) ? ipob_data_get() : array( 'updated_at' => '' );
-$as_of = $store['updated_at'] ? wp_date( 'j M Y, g:i a', strtotime( $store['updated_at'] ) ) : '';
+$store = function_exists( 'ipob_data_get' ) ? ipob_data_get() : array( 'updated_at' => '', 'age' => null );
+$as_of     = '';
+$is_stale  = false;
+if ( ! empty( $store['updated_at'] ) ) {
+	$as_of    = wp_date( 'j M Y, g:i a', strtotime( $store['updated_at'] ) );
+	$age     = isset( $store['age'] ) ? $store['age'] : ( time() - (int) strtotime( $store['updated_at'] ) );
+	$is_stale = $age > 24 * HOUR_IN_SECONDS;
+}
 ?>
 <main class="container" style="padding-top:24px; padding-bottom:32px;">
 	<div class="section-title-row" style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;">
 		<h1 class="hero-title" style="margin:0;">Recently closed IPOs</h1>
-		<span class="post-meta-date"><?php echo (int) count( $closed ); ?> issue<?php echo 1 === count( $closed ) ? '' : 's'; ?><?php echo $as_of ? ' · data as of ' . esc_html( $as_of ) : ''; ?></span>
+		<span class="post-meta-date">
+			<?php echo (int) count( $closed ); ?> issue<?php echo 1 === count( $closed ) ? '' : 's'; ?>
+			<?php if ( $as_of ) : ?>
+				· data as of <?php echo esc_html( $as_of ); ?>
+				<?php if ( $is_stale ) : ?><strong style="color:var(--foreground);"> — stale (data older than 24 hours)</strong><?php endif; ?>
+			<?php endif; ?>
+		</span>
 	</div>
 	<p class="hero-sub" style="max-width:760px;">Issues that closed in the last 30 days and have not listed yet. Allotment and listing dates update automatically.</p>
 
@@ -46,9 +58,9 @@ $as_of = $store['updated_at'] ? wp_date( 'j M Y, g:i a', strtotime( $store['upda
 					<td style="padding:10px 12px;"><strong><?php echo ipob_hub_link_html( $ipo['name'] ?? '', $ipo['slug'] ?? '' ); ?></strong></td>
 					<td style="padding:10px 12px;"><span class="badge-board <?php echo esc_attr( strtolower( $ipo['board'] ?? 'mainboard' ) ); ?>"><?php echo esc_html( 'sme' === strtolower( (string) ( $ipo['board'] ?? '' ) ) ? 'SME' : 'Mainboard' ); ?></span></td>
 					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( $ipo['price_band'] ?? 'To be announced' ); ?></td>
-					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( $ipo['issue_size'] ?? 'To be announced' ); ?></td>
+					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( '' !== ( $ipo['issue_size'] ?? '' ) ? ( function_exists( 'ipob_format_issue_size' ) ? ipob_format_issue_size( $ipo['issue_size'] ) : $ipo['issue_size'] ) : 'To be announced' ); ?></td>
 					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( ipob_short_date( $ipo['close_date'] ?? '' ) ?: 'To be announced' ); ?></td>
-					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( isset( $ipo['subscription'] ) && '' !== (string) $ipo['subscription'] ? number_format_i18n( (float) $ipo['subscription'], 2 ) . 'x' : 'To be announced' ); ?></td>
+					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( function_exists( 'ipob_format_subscription' ) ? ipob_format_subscription( $ipo['subscription'] ?? null ) : ( isset( $ipo['subscription'] ) ? $ipo['subscription'] . 'x' : '—' ) ); ?></td>
 					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( isset( $ipo['gmp'] ) && '' !== (string) $ipo['gmp'] ? '₹' . $ipo['gmp'] : 'GMP not available yet' ); ?></td>
 					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( ipob_short_date( $ipo['allotment_date'] ?? '' ) ?: 'To be announced' ); ?></td>
 					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( ipob_short_date( $ipo['listing_date'] ?? '' ) ?: 'To be announced' ); ?></td>
@@ -57,7 +69,7 @@ $as_of = $store['updated_at'] ? wp_date( 'j M Y, g:i a', strtotime( $store['upda
 			</tbody>
 		</table>
 	</div>
-	<p class="post-meta-date" style="margin-top:10px;">Tap a company name for its dates, allotment, GMP history and every update.</p>
+	<p style="margin-top:10px;" class="post-meta-date">Tap a company name for its dates, allotment, GMP history and every update.</p>
 	<?php endif; ?>
 </main>
 <?php get_footer();

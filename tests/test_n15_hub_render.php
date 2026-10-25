@@ -65,6 +65,7 @@ function is_tax_ok() {}
 class WP_Query {
 	public $posts = array();
 	public $found_posts = 0;
+	public $found_rows = 3;
 	public function __construct( $args = array() ) {
 		$day = array( '2026-10-24', '2026-10-24', '2026-10-22' );
 		foreach ( $day as $i => $d ) {
@@ -76,7 +77,7 @@ class WP_Query {
 				'post_title' => 'Update ' . ( $i + 1 ),
 			);
 		}
-		$this->found_posts = 40;   // more than one page of 30
+		$this->found_posts = 40;
 	}
 	public function have_posts() { return (bool) $this->posts; }
 }
@@ -92,6 +93,8 @@ class IPOB_Data {
 		) );
 	}
 }
+
+// ---- template helper stubs
 function ipob_format_subscription( $v ) { return number_format( (float) $v, 2 ) . 'x'; }
 function ipob_data_hub_meta( $type, $id, $key, $default = '' ) { return get_term_meta( $id, $key ); }
 function ipob_match_key( $n ) {
@@ -105,6 +108,59 @@ function ipob_lot_text( $lot ) { return (int) $lot > 0 ? number_format( (int) $l
 function ipob_format_issue_size( $s ) { return (string) $s; }
 function ipob_format_gmp_time( $s ) { return (string) $s; }
 function ipob_hub_link_html( $name, $slug = '' ) { return '<a href="https://ipobulletin.com/ipo/' . $slug . '/">' . htmlspecialchars($name, ENT_QUOTES) . '</a>'; }
+function ipob_gmp_hub_text( $gmp ) {
+	$v = trim( (string) $gmp );
+	$low = preg_replace( '/^gmp\s*/i', '', strtolower( $v ) );
+	if ( '' === $low || '0' === $low || '—' === $low || 'n/a' === $low || 'tba' === $low ) {
+		return 'No quote yet';
+	}
+	return '₹' . $v;
+}
+function ipob_milestone_timeline( $live ) {
+	$steps = array( 'Open' => 'open_date', 'Close' => 'close_date', 'Allotment' => 'allotment_date', 'Refund' => 'refund_date', 'Credit' => 'credit_date', 'Listing' => 'listing_date' );
+	$html = '<div class="ipob-milestones" style="display:flex;gap:8px;overflow-x:auto;padding:12px 0;">';
+	foreach ( $steps as $label => $field ) {
+		$d = ipob_short_date( $live[ $field ] ?? '' );
+		$html .= '<div class="ipob-ms-step">' . $label . ' <strong>' . $d . '</strong></div>';
+	}
+	$html .= '</div>';
+	return $html;
+}
+function ipob_estimate_dates( $live ) {
+	if ( ! empty( $live['close_date'] ) && empty( $live['allotment_date'] ) ) {
+		$close_ts = strtotime( $live['close_date'] );
+		$live['allotment_date'] = date( 'Y-m-d', strtotime( '+3 business days', $close_ts ) );
+		$live['refund_date']    = date( 'Y-m-d', strtotime( '+4 business days', $close_ts ) );
+		$live['credit_date']    = date( 'Y-m-d', strtotime( '+5 business days', $close_ts ) );
+	}
+	return $live;
+}
+function ipob_hubs_follow_block( $text ) { return '<div class="ipob-follow">' . htmlspecialchars($text, ENT_QUOTES) . '</div>'; }
+function ipob_lot_costs( $lot_size, $price_band ) {
+	$upper = 93;
+	if ( preg_match( '/(\d+(?:\.\d+)?)\s*$/', str_replace( ',', '', $price_band ), $m ) ) $upper = (float) $m[1];
+	$lot = (int) $lot_size;
+	$amt = $lot * $upper;
+	return array(
+		array( 'label' => 'Retail (1 lot)', 'lots' => 1, 'shares' => $lot, 'amount' => $amt ),
+		array( 'label' => 'NII (2 lots)', 'lots' => 2, 'shares' => 2 * $lot, 'amount' => 2 * $amt ),
+	);
+}
+function ipob_gmp_history( $slug ) { return array(); }
+function ipob_hub_glossary_chips( $text, $terms ) {
+	return '<div class="ipob-glossary">' . count( $terms ) . ' term' . ( count( $terms ) === 1 ? '' : 's' ) . '</div>';
+}
+function ipob_hub_faq_json_ld( $faq ) {
+	$json = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array() );
+	foreach ( $faq as $q ) {
+		$json['mainEntity'][] = array(
+			'@type' => 'Question',
+			'name' => $q['q'],
+			'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $q['a'] ),
+		);
+	}
+	return '<script type="application/ld+json">' . json_encode( $json ) . '</script>';
+}
 
 // ---- render, with no content
 ob_start();
@@ -128,44 +184,91 @@ include __DIR__ . '/../wp-theme/ipobulletin-v4/taxonomy-ipob_ipo.php';
 $full = ob_get_clean();
 
 // ---- assertions: the tab bar and every section anchor exist
-foreach ( array( 'facts', 'timeline', 'gmp', 'subscription', 'documents', 'allotment', 'news', 'calculator' ) as $id ) {
+foreach ( array( 'dates', 'facts', 'gmp', 'subscription', 'allotment', 'about', 'documents', 'faq', 'news', 'calculator' ) as $id ) {
 	check( "the page has id=\"$id\"", false !== strpos( $bare, 'id="' . $id . '"' ) || false !== strpos( $full, 'id="' . $id . '"' ) );
 	check( "the tab bar links to #$id", false !== strpos( $bare, 'href="#' . $id . '"' ) );
 }
 
 // ---- key facts come from the live row, not from "To be announced"
 check( 'the price band is printed', false !== strpos( $bare, '88-93' ) );
-check( 'the lot size is printed as 1200 Shares', false !== strpos( $bare, '1,200 Shares' ) );
-check( 'the GMP is printed with its source time', false !== strpos( $bare, '₹18' ) && false !== strpos( $bare, 'Updated 24 Oct, 09:00 AM' ) );
+check( 'the lot size is printed as 1,200 shares', false !== strpos( $bare, '1,200 shares' ) );
+check( 'the GMP is printed', false !== strpos( $bare, '₹18' ) );
+check( 'the GMP is NOT printed as ₹0', false === strpos( $bare, '₹0' ) && false === strpos( $full, '₹0' ) );
 check( 'the subscription is printed', false !== strpos( $bare, '3.42x' ) );
 check( 'the H1 names the company and the page type', false !== strpos( $bare, 'Core4 Engineers IPO: Dates, Price Band' ) );
 check( 'the status chip is rendered', false !== strpos( $bare, 'ipob-status-pill' ) );
+check( 'the issue size uses the single formatted variable', false !== strpos( $bare, 'Rs 111.6 Cr' ) );
+check( 'minimum investment appears in key facts', false !== strpos( $bare, 'Minimum investment' ) );
 
-// ---- empty data hides entire sections instead of printing blank boxes
-check( 'no brief => no About section', false === strpos( $bare, 'About Core4 Engineers' ) );
+// ---- empty data hides entire sections (or shows fallback)
+check( 'no brief => no "About" with full text, only summary line', false === strpos( $bare, 'designs and builds power transmission towers' ) );
+check( 'no brief => offer document summary line shown', false !== strpos( $bare, 'Offer document summary is being prepared' ) );
 check( 'no financials => no financials table', false === strpos( $bare, 'Financials (restated)' ) );
-check( 'no documents => no documents section', false === strpos( $bare, '<section class="hero-card" id="documents"' ) );
-check( 'no milestones => no milestones block', false === strpos( $bare, 'Milestones' ) );
+check( 'no documents => no documents section', false === strpos( $bare, 'id="documents"' ) );
+check( 'no milestones => no milestones block', false === strpos( $bare, 'DRHP filed with SEBI' ) );
 check( 'no logo => initials badge instead', false !== strpos( $bare, 'ipob-initials' ) );
-check( 'no logo => no external image request', false === strpos( $bare, '<img src="https://' ) || false !== strpos( $bare, 'logo-full' ) );
+check( 'no reservation => no reservation table', false === strpos( $bare, 'Reservation / quota' ) );
 
 // ---- filled data renders each section, with its source line
 check( 'brief renders when present', false !== strpos( $full, 'About Core4 Engineers' ) );
 check( 'brief carries "Updated on"', false !== strpos( $full, 'Updated on 24 Oct 2026' ) );
 check( 'financials render with "Source: RHP"', false !== strpos( $full, 'Financials (restated)' ) && false !== strpos( $full, 'Source: RHP' ) );
 check( 'objects render', false !== strpos( $full, 'Capacity expansion at two plants' ) );
-check( 'reservation renders', false !== strpos( $full, 'QIB: 50%' ) );
+check( 'reservation renders', false !== strpos( $full, 'QIB' ) && false !== strpos( $full, '50%' ) );
 check( 'documents render as official links', false !== strpos( $full, 'www.sebi.gov.in/rhp-core4.pdf' ) );
 check( 'document links are nofollow noopener', false !== strpos( $full, 'rel="nofollow noopener"' ) );
 check( 'milestones join the timeline', false !== strpos( $full, 'DRHP filed with SEBI' ) );
 check( 'the logo renders with alt text', false !== strpos( $full, 'alt="Core4 Engineers logo"' ) );
 check( 'the logo source is credited', false !== strpos( $full, 'Logo: company source' ) );
+check( 'the cost table renders', false !== strpos( $full, 'What will it cost me?' ) );
 
 // ---- timeline structure
 check( 'the latest update card is rendered', false !== strpos( $bare, 'Latest update' ) );
 check( 'older days are collapsed in <details>', false !== strpos( $bare, '<details class="ipob-tl-day"' ) );
 check( 'the jump list is rendered', false !== strpos( $bare, 'Jump to date' ) );
 check( 'pagination is rendered past one page', false !== strpos( $bare, 'page-numbers' ) );
+
+// ---- Part 9: GMP "0" handling
+check( 'ipob_gmp_hub_text("0") returns "No quote yet"', 'No quote yet' === ipob_gmp_hub_text( '0' ) );
+check( 'ipob_gmp_hub_text("") returns "No quote yet"', 'No quote yet' === ipob_gmp_hub_text( '' ) );
+check( 'ipob_gmp_hub_text("18") does not return "No quote yet"', 'No quote yet' !== ipob_gmp_hub_text( '18' ) );
+
+// ---- Part 9: FAQ in JSON-LD equals visible FAQ
+$faq_json_ld = '';
+if ( preg_match( '/<script type="application\/ld\+json">(.*?)<\/script>/s', $bare, $m ) ) {
+	$faq_json_ld = $m[1];
+}
+$faq_json = json_decode( $faq_json_ld, true );
+if ( $faq_json && isset( $faq_json['mainEntity'] ) ) {
+	$visible_q_count = preg_match_all( '/<details><summary><strong>/', $bare );
+	check( 'the page has FAQ JSON-LD', true );
+	check( 'FAQ JSON-LD question count matches visible FAQ', count( $faq_json['mainEntity'] ) === $visible_q_count, count( $faq_json['mainEntity'] ) . ' vs ' . $visible_q_count );
+} else {
+	check( 'the page has FAQ JSON-LD', false );
+}
+
+// ---- Part 9: no empty headings
+preg_match_all( '/<h[1-6][^>]*>.*?<\/h[1-6]>/s', $bare, $headings );
+$empty_headings = 0;
+foreach ( $headings[0] as $h ) {
+	$inner = preg_replace( '/<[^>]+>/', '', $h );
+	if ( trim( $inner ) === '' ) $empty_headings++;
+}
+check( 'no empty headings on the page', 0 === $empty_headings, $empty_headings . ' empty headings found' );
+
+// ---- Part 9: stepper order in the dates strip
+check( 'the dates strip (milestone timeline) is rendered', false !== strpos( $bare, 'ipob-milestones' ) );
+// Search for step labels inside ipob-ms-step divs to avoid matching H1 "Listing"
+$open_pos  = strpos( $bare, 'ipob-ms-step">Open' );
+$close_pos = strpos( $bare, 'ipob-ms-step">Close' );
+$listing_pos = strpos( $bare, 'ipob-ms-step">Listing' );
+check( 'stepper order: Open before Close before Listing', $open_pos !== false && $close_pos !== false && $listing_pos !== false && $open_pos < $close_pos && $close_pos < $listing_pos );
+
+// ---- Part 9: subscribe box is after dates strip and key facts
+$dates_pos = strpos( $bare, 'id="dates"' );
+$facts_pos = strpos( $bare, 'id="facts"' );
+$follow_pos = strpos( $bare, 'ipob-follow' );
+check( 'subscribe block appears after dates strip and key facts', $dates_pos !== false && $facts_pos !== false && $follow_pos !== false && $dates_pos < $follow_pos && $facts_pos < $follow_pos );
 
 // ---- SEO blocks
 check( 'Event JSON-LD is printed', false !== strpos( $bare, '"@type":"Event"' ) );

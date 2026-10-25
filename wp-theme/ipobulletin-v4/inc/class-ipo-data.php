@@ -346,25 +346,27 @@ class IPOB_Data {
 			}
 		}
 
-		/**
-		 * Fold in the official exchange scrape feed for listed and closed issues.
-		 * Applies 60-day filter to prevent ancient 2024 issues.
+		/** Fold in the official exchange scrape feed for listed and closed issues.
+		 * Listed: recent listings (listing_date < 90 days), requires issue price + symbol.
+		 * Closed: recently closed issues (close_date < 60 days), needs close_date + symbol.
 		 */
-		if ( 'listed' === $status ) {
+		if ( in_array( $status, array( 'listed', 'closed' ), true ) ) {
 			$seen = array();
 			foreach ( $data as $ipo ) {
 				$n = isset( $ipo['companyName'] ) ? $ipo['companyName'] : ( isset( $ipo['name'] ) ? $ipo['name'] : '' );
 				if ( $n ) $seen[ self::normalize_name( $n ) ] = true;
 			}
-			$cutoff_60d = strtotime( '-90 days' );
-			$now = time();
+			$cutoff     = 'closed' === $status ? strtotime( '-60 days' ) : strtotime( '-90 days' );
+			$date_field = 'closed' === $status ? 'close_date'   : 'listing_date';
+			$now        = time();
 
 			foreach ( (array) self::get_exchange_scrape_feed() as $row ) {
-				if ( 'closed' !== strtolower( $row['status'] ) ) continue;
-				if ( ! $row['listing_date'] || $row['issue_price'] === null || ! $row['symbol'] ) continue;
+				if ( $status !== strtolower( isset( $row['status'] ) ? $row['status'] : '' ) ) continue;
+				if ( ! $row[ $date_field ] || ! $row['symbol'] ) continue;
+				if ( 'listed' === $status && null === $row['issue_price'] ) continue;
 
-				$ts = strtotime( $row['listing_date'] );
-				if ( ! $ts || $ts < $cutoff_60d || $ts > $now ) continue;
+				$ts = strtotime( $row[ $date_field ] );
+				if ( ! $ts || $ts < $cutoff || $ts > $now ) continue;
 
 				$key = self::normalize_name( $row['name'] );
 				if ( isset( $seen[ $key ] ) ) continue;
@@ -379,7 +381,7 @@ class IPOB_Data {
 					'board'         => $row['board'],
 					'listing_price' => $row['listing_price'] ?? null,
 					'gain_pct'      => $row['gain_pct'] ?? null,
-					);
+				);
 			}
 		}
 

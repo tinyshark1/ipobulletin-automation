@@ -239,7 +239,7 @@ check( 'Z5 no stray "CE Allotment" label', false === strpos( $hub, 'CE Allotment
 // Z6 – formatted values
 check( 'Z6 GMP time uses ipob_format_gmp_time', false !== strpos( $hub, 'ipob_format_gmp_time( $gmp_updated )' ) );
 check( 'Z6 issue size uses ipob_format_issue_size', false !== strpos( $hub, 'ipob_format_issue_size( $issue_size )' ) );
-check( 'Z6 subscription fallback says "Live subscription not published yet"', false !== strpos( $hub, 'Live subscription not published yet' ) );
+check( 'Z6 subscription fallback says "Bidding data appears after day 1"', false !== strpos( $hub, 'Bidding data appears after day 1' ) );
 
 // Z6 – tab bar CSS
 $css = file_get_contents( $theme . 'style.css' );
@@ -262,7 +262,7 @@ $page_listed = file_get_contents( $theme . 'page-listed-ipos.php' );
 check( 'Z8 table column header renamed to "Listing day close"', false !== strpos( $page_listed, 'Listing day close' ) );
 
 check( 'Z7 hub template has empty-facts detection', false !== strpos( $hub, '$hub_facts_empty' ) );
-check( 'Z7 empty hub shows single-line fallback message', false !== strpos( $hub, 'Dates and price band not announced yet' ) );
+check( 'Z7 empty hub hides key facts (no stale fallback text)', false === strpos( $hub, 'Dates and price band not announced yet' ) );
 check( 'Z7 empty hub sets noindex,follow via wp_head', false !== strpos( $hub, "noindex,follow" ) );
 check( 'Z7 empty hub wraps facts in if/else conditional', false !== strpos( $hub, 'else : ?>' ) );
 
