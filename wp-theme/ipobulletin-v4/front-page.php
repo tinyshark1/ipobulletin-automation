@@ -310,9 +310,9 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 				$cat_slug  = $cat ? strtolower( $cat->slug ) : 'market-analysis';
 			?>
 			<article class="research-card ipo-card">
-				<a href="<?php echo esc_url( $permalink ); ?>" class="research-card-media" tabindex="-1" aria-hidden="true">
+				<div class="research-card-media">
 					<?php echo function_exists( 'ipob_category_media_tile' ) ? ipob_category_media_tile( $post_id, $cat_name, $cat_slug ) : ( function_exists( 'ipob_card_media' ) ? ipob_card_media( $post_id ) : '' ); ?>
-				</a>
+				</div>
 				<div class="research-card-body">
 					<div class="research-card-meta">
 						<?php echo ipob_primary_category_badge( $post_item->ID ); ?>

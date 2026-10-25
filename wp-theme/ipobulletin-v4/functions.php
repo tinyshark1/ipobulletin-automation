@@ -2010,37 +2010,77 @@ function ipob_editor_intro( $content ) {
 		return '';
 	}
 
-	// 1. Strip full table elements.
+	// 1. Strip <style> tags and all their contents.
+	$content = preg_replace( '#<style(?:\s[^>]*|)>.*?</style>#is', '', $content );
+
+	// 2. Strip full table elements.
 	$content = preg_replace( '#<table(?:\s[^>]*|)>.*?</table>#is', '', $content );
 
-	// 2. Strip placeholder tags ("Opening Soon", "DRHP queue", "RHP TBA").
+	// 3. Strip placeholder tags ("Opening Soon", "DRHP queue", "RHP TBA").
 	$content = preg_replace( '#<[^>]+>[^<]*(?:Opening Soon|Opening soon|DRHP queue|RHP TBA)[^<]*</[^>]+>#is', '', $content );
 
-	// 3. Strip legacy KPI cards first (self-contained), then the grid wrapper.
-	$content = preg_replace( '#<div[^>]*class="ipob-kpi-card[^"]*"[^>]*>.*?</div>#is', '', $content );
-	$content = preg_replace( '#<div[^>]*class="ipob-kpi-grid[^"]*"[^>]*>.*?</div>#is', '', $content );
-	$content = preg_replace( '#<p[^>]*class="ipob-data-asof"[^>]*>.*?</p>#is', '', $content );
+	// 4. Strip DOM elements with known automation classes (handles deeply nested divs).
+	if ( class_exists( 'DOMDocument' ) ) {
+		$dom = new DOMDocument();
+		$prev = libxml_use_internal_errors( true );
+		$loaded = $dom->loadHTML( '<?xml encoding="utf-8" ?><root>' . $content . '</root>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+		libxml_clear_errors();
+		libxml_use_internal_errors( $prev );
+		if ( $loaded ) {
+			$xpath = new DOMXPath( $dom );
+			$classes = array(
+				'ipob-kpi-grid',
+				'ipob-kpi-card',
+				'table-responsive-wrapper',
+				'ipob-upcoming-ipos-container',
+				'ipob-open-ipos-container',
+				'ipob-data-asof',
+			);
+			$query_parts = array();
+			foreach ( $classes as $c ) {
+				$query_parts[] = "contains(@class, '$c')";
+			}
+			$nodes = $xpath->query( "//*[" . implode( ' or ', $query_parts ) . "]" );
+			$to_remove = array();
+			foreach ( $nodes as $node ) {
+				$to_remove[] = $node;
+			}
+			foreach ( $to_remove as $node ) {
+				if ( $node->parentNode ) {
+					$node->parentNode->removeChild( $node );
+				}
+			}
+			$root = $dom->getElementsByTagName( 'root' )->item( 0 );
+			if ( $root ) {
+				$content = '';
+				foreach ( $root->childNodes as $child ) {
+					$content .= $dom->saveHTML( $child );
+				}
+			}
+		}
+	}
 
-	// 4. Strip old automated builder containers if present.
-	$content = preg_replace( '#<div[^>]*class="ipob-(?:open|upcoming)-ipos-container"[^>]*>.*?</div>#is', '', $content );
-	$content = preg_replace( '#<div[^>]*class="table-responsive-wrapper"[^>]*>.*?</div>#is', '', $content );
+	// 5. Fallback regex in case DOMDocument is not loaded or for remaining wrappers.
+	for ( $i = 0; $i < 4; $i++ ) {
+		$content = preg_replace( '#<div[^>]*class="[^"]*(?:ipob-kpi-grid|ipob-kpi-card|table-responsive-wrapper|ipob-(?:open|upcoming)-ipos-container|ipob-data-asof)[^"]*"[^>]*>.*?</div>#is', '', $content );
+	}
 
-	// 5. Strip automated builder section headers (e.g. "1. IPOs Currently Open...", "2. Opening Next — Confirmed Upcoming...").
-	$content = preg_replace( '#<h[1-6][^>]*>(?:(?!<\/h[1-6]>).)*(?:Currently Open|Opening Next|Opening Soon|Confirmed Upcoming|SEBI DRHP|Subscription So Far|Final Subscription).*?<\/h[1-6]>#is', '', $content );
+	// 6. Strip automated builder section headers (e.g. "1. Currently Open...", "2. Opening Next...", etc.).
+	$content = preg_replace( '#<h[1-6][^>]*>(?:(?!<\/h[1-6]>).)*(?:Currently Open|Opening Next|Opening Soon|Confirmed Upcoming|SEBI DRHP|Subscription So Far|Final Subscription|Recent Listings|Pipeline).*?<\/h[1-6]>#is', '', $content );
 
-	// 6. Strip paragraphs, divs, sections, or list items that embed static issue counts, rendered dates, or stale tracker leads.
-	// Matches patterns even when inner HTML tags (e.g. <strong>4 Issues</strong>) exist.
+	// 7. Strip paragraphs, divs, sections, list items, or spans that embed static issue counts, rendered dates, or stale tracker leads.
 	$patterns = array(
-		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*(?:Active bidding today|active bidding window|Currently open\s*\d*\s*Issues?).*?<\/(?:p|div|section|li)>#is',
-		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*Active bidding today.*?</(?:p|div|section|li)>#is',
-		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*(?:confirmed issues opening next|opening next\s*[,—]|Confirmed Upcoming).*?</(?:p|div|section|li)>#is',
-		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*\b\d+\s+(?:Issues?|issues?)\b.*?</(?:p|div|section|li)>#is',
-		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*\b\d{1,2}\s+[A-Z][a-z]{2}\s+\d{4}\b.*?</(?:p|div|section|li)>#is',
-		'#<(?:p|div|section|li)[^>]*>(?:(?!<\/(?:p|div|section|li)>).)*Confirmed\s+[A-Za-z]+\s+\d{4}\s+schedule.*?</(?:p|div|section|li)>#is',
+		'#<(?:p|div|section|li|span)[^>]*>(?:(?!<\/(?:p|div|section|li|span)>).)*(?:Active bidding today|active\s*(?:<[^>]+>)*\s*bidding window|bidding window\s*(?:<[^>]+>)*\s*today|Currently open\s*\d*\s*Issues?|No IPOs have an active).*?<\/(?:p|div|section|li|span)>#is',
+		'#<(?:p|div|section|li|span)[^>]*>(?:(?!<\/(?:p|div|section|li|span)>).)*(?:confirmed issues opening next|opening next\s*[,—]|Confirmed Upcoming).*?<\/(?:p|div|section|li|span)>#is',
+		'#<(?:p|div|section|li|span)[^>]*>(?:(?!<\/(?:p|div|section|li|span)>).)*\b\d+\s+(?:Issues?|issues?)\b.*?</(?:p|div|section|li|span)>#is',
+		'#<(?:p|div|section|li|span)[^>]*>(?:(?!<\/(?:p|div|section|li|span)>).)*Confirmed\s+[A-Za-z]+\s+\d{4}\s+schedule.*?</(?:p|div|section|li|span)>#is',
 	);
 	$content = preg_replace( $patterns, '', $content );
 
-	// 7. Strip any remaining bare occurrences of stale phrases if not enclosed in block elements.
+	// 8. Strip callout box for bidding window info (border-left: 4px solid #38bdf8).
+	$content = preg_replace( '~<div[^>]*style="[^"]*border-left:\s*4px solid #38bdf8[^"]*"[^>]*>.*?</div>~is', '', $content );
+
+	// 9. Strip any remaining bare occurrences of stale phrases if not enclosed in block elements.
 	$bare_phrases = array(
 		'#Active bidding today(?:\s*\([^)]*\))?(?:\s*\d+\s+Issues?)?(?:\s*Confirmed\s+[A-Za-z]+\s+\d{4}\s+schedule)?#is',
 		'#confirmed issues\s*(?:<strong>)?\s*opening next\s*(?:<\/strong>)?\s*[,.]?#is',
@@ -2048,7 +2088,17 @@ function ipob_editor_intro( $content ) {
 	);
 	$content = preg_replace( $bare_phrases, '', $content );
 
-	// N26: Rewrite dangling sentence on /open-ipos/ so it reads correctly with no list after it
+	// 10. Remove every hard-coded date string from the stored body.
+	// Full date: 25 Oct 2026, 25 October 2026
+	$content = preg_replace( '#\b\d{1,2}\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4}\b#i', '', $content );
+	// Month ranges: October – December 2026
+	$content = preg_replace( '#\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s*[-–—]\s*(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4}\b#i', '', $content );
+	// Standalone Month and Year: October 2026
+	$content = preg_replace( '#\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4}\b#i', '', $content );
+	// Clean up empty parentheses left behind: "()", "( )"
+	$content = preg_replace( '#\(\s*\)#', '', $content );
+
+	// 11. N26 sentence rewrites on /open-ipos/ so it reads smoothly
 	$content = preg_replace(
 		'#Live tracker for\s*(?:<strong>)?\s*Currently Open Indian IPOs\s*(?:<\/strong>)?(?:[^.]*?across NSE and BSE\s*(?:\([^\)]*\))?)\.\s*Automatically updated as bidding windows open and close\.#is',
 		'Live tracker for <strong>Currently Open Indian IPOs</strong> across NSE and BSE (Mainboard &amp; SME). Automatically updated as bidding windows open and close.',
@@ -2059,9 +2109,9 @@ function ipob_editor_intro( $content ) {
 	$content = preg_replace( '#,\s*\.#', '.', $content );
 	$content = preg_replace( '#,\s*,#', ',', $content );
 
-	// 8. Clean up empty wrapper tags and extra whitespace left behind.
+	// 12. Clean up empty wrapper tags and extra whitespace left behind.
 	$content = preg_replace( '#<(?:p|div|section|span)[^>]*>\s*<\/(?:p|div|section|span)>#is', '', $content );
-	$content = preg_replace( '#[ 	]*\n[ 	]*\n+#', "\n\n", $content );
+	$content = preg_replace( '#[ \t]*\n[ \t]*\n+#', "\n\n", $content );
 	return trim( $content );
 }
 
@@ -2197,7 +2247,10 @@ function ipob_category_media_tile( $post_id, $cat_name = 'IPO Research', $cat_sl
 		'gmp-updates'     => 'linear-gradient(135deg, #B45309, #D97706)',
 	);
 	$bg = $gradients[ strtolower( (string) $cat_slug ) ] ?? 'linear-gradient(135deg, #1E293B, #334155)';
-	return '<div class="card-category-tile" style="background:' . esc_attr( $bg ) . '; width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#ffffff; font-weight:700; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; padding:6px; text-align:center;"><span>' . esc_html( $cat_name ) . '</span></div>';
+	$permalink = function_exists( 'get_permalink' ) ? get_permalink( $post_id ) : '#';
+	return '<a class="card-media card-media-tile" href="' . esc_url( $permalink ) . '" tabindex="-1" aria-hidden="true">'
+		. '<div class="card-category-tile" style="background:' . esc_attr( $bg ) . '; width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#ffffff; font-weight:700; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; padding:6px; text-align:center;"><span>' . esc_html( $cat_name ) . '</span></div>'
+		. '</a>';
 }
 
 

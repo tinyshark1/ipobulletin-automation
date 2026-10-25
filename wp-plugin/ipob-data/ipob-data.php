@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IPO Bulletin Data Bridge
  * Description: Receives the pipeline's IPO data (cache over REST), stores it in one non-autoloaded option, exposes a public read-only feed, and keeps one hub page per IPO up to date. No HTML is ever stored.
- * Version: 1.2.2
+ * Version: 1.2.3
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/includes/hub-routes.php';
 
 const IPOB_DATA_OPTION      = 'ipob_ipo_data';          // { updated_at, gmp: [...], ipos: [...], subscriptions: {...} }
-const IPOB_DATA_VERSION     = '1.2.2';
+const IPOB_DATA_VERSION     = '1.2.3';
 const IPOB_DATA_MAX_BYTES   = 524288;                    // 512 KB is far above a full day of IPO Guru rows
 const IPOB_DATA_HUB_CPT     = 'ipob_hub';                // only used when the ipob_ipo taxonomy is absent
 const IPOB_DATA_TAXONOMY    = 'ipob_ipo';
@@ -87,7 +87,7 @@ function ipob_data_validate( $payload ) {
 	}
 	$raw = wp_json_encode( $payload );
 	if ( strlen( (string) $raw ) > IPOB_DATA_MAX_BYTES ) {
-		return array( false, 'payload larger than ' . IPOB_DATA_MAX_BYTES . ' bytes', array() );
+		return array( false, 'payload larger than ' . IPOB_DATA_MAX_BYTES . ' bytes (received ' . strlen( (string) $raw ) . ')', array() );
 	}
 	foreach ( array( 'gmp', 'ipos' ) as $key ) {
 		if ( isset( $payload[ $key ] ) && ! is_array( $payload[ $key ] ) ) {
@@ -120,26 +120,26 @@ function ipob_data_validate( $payload ) {
 			'within_10_count' => isset( $tr['within_10_count'] ) && is_numeric( $tr['within_10_count'] ) ? (int) $tr['within_10_count'] : null,
 		);
 	}
-	foreach ( (array) ( $payload['gmp'] ?? array() ) as $row ) {
+	foreach ( (array) ( $payload['gmp'] ?? array() ) as $i => $row ) {
 		if ( ! is_array( $row ) ) {
-			continue;
+			return array( false, 'gmp row at index ' . $i . ' must be an object', array() );
 		}
 		$public = ipob_data_public_row( $row );
 		if ( '' === $public['name'] ) {
-			continue;
+			return array( false, 'gmp row at index ' . $i . ' has empty name', array() );
 		}
 		if ( empty( $public['slug'] ) ) {
 			$public['slug'] = sanitize_title( $public['name'] );
 		}
 		$clean['gmp'][] = $public;
 	}
-	foreach ( (array) ( $payload['ipos'] ?? array() ) as $row ) {
+	foreach ( (array) ( $payload['ipos'] ?? array() ) as $i => $row ) {
 		if ( ! is_array( $row ) ) {
-			continue;
+			return array( false, 'ipos row at index ' . $i . ' must be an object', array() );
 		}
 		$public = ipob_data_public_row( $row );
 		if ( '' === $public['name'] ) {
-			continue;
+			return array( false, 'ipos row at index ' . $i . ' has empty name', array() );
 		}
 		if ( empty( $public['slug'] ) ) {
 			$public['slug'] = sanitize_title( $public['name'] );
@@ -148,9 +148,10 @@ function ipob_data_validate( $payload ) {
 	}
 	if ( isset( $payload['subscriptions'] ) && is_array( $payload['subscriptions'] ) ) {
 		foreach ( $payload['subscriptions'] as $slug => $row ) {
-			if ( is_array( $row ) ) {
-				$clean['subscriptions'][ sanitize_title( (string) $slug ) ] = ipob_data_public_row( $row );
+			if ( ! is_array( $row ) ) {
+				return array( false, 'subscription row ' . $slug . ' must be an object', array() );
 			}
+			$clean['subscriptions'][ sanitize_title( (string) $slug ) ] = ipob_data_public_row( $row );
 		}
 	}
 	return array( true, '', $clean );
@@ -214,6 +215,15 @@ add_action( 'rest_api_init', function () {
 				}
 				$clean['updated_at'] = gmdate( 'c' );
 				update_option( IPOB_DATA_OPTION, $clean, false );   // non-autoloaded
+				$stored = get_option( IPOB_DATA_OPTION, array() );
+				$stored_ipos = isset( $stored['ipos'] ) && is_array( $stored['ipos'] ) ? count( $stored['ipos'] ) : 0;
+				$stored_gmp  = isset( $stored['gmp'] ) && is_array( $stored['gmp'] ) ? count( $stored['gmp'] ) : 0;
+				if ( $stored_ipos !== count( $clean['ipos'] ) || $stored_gmp !== count( $clean['gmp'] ) ) {
+					return new WP_REST_Response( array(
+						'ok'    => false,
+						'error' => 'Storage verification failed: stored ' . $stored_ipos . ' ipos, ' . $stored_gmp . ' gmp (expected ' . count( $clean['ipos'] ) . ', ' . count( $clean['gmp'] ) . ')',
+					), 500 );
+				}
 				ipob_data_append_gmp_history( $clean );                // day-wise GMP history for the hub charts
 				ipob_data_sync_hubs( $clean );                       // hubs refresh with the data
 
@@ -228,10 +238,12 @@ add_action( 'rest_api_init', function () {
 					}
 				}
 				return new WP_REST_Response( array(
-					'ok'     => true,
-					'gmp'    => count( $clean['gmp'] ),
-					'ipos'   => count( $clean['ipos'] ),
-					'hubs'   => (int) get_option( 'ipob_data_hubs_synced', 0 ),
+					'ok'          => true,
+					'gmp'         => count( $clean['gmp'] ),
+					'ipos'        => count( $clean['ipos'] ),
+					'stored_gmp'  => $stored_gmp,
+					'stored_ipos' => $stored_ipos,
+					'hubs'        => (int) get_option( 'ipob_data_hubs_synced', 0 ),
 				), 200 );
 			},
 		),

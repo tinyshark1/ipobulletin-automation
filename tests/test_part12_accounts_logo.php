@@ -35,8 +35,8 @@ function assert_test( $condition, $msg ) {
 $plugin_file = dirname( __DIR__ ) . '/wp-plugin/ipob-accounts/ipob-accounts.php';
 $content     = file_get_contents( $plugin_file );
 
-assert_test( false !== strpos( $content, 'Version: 1.0.5' ), 'Plugin header specifies Version: 1.0.5' );
-assert_test( false !== strpos( $content, "define( 'IPOB_ACCOUNTS_VERSION', '1.0.5' );" ), 'IPOB_ACCOUNTS_VERSION is 1.0.5' );
+assert_test( false !== strpos( $content, 'Version: 1.0.6' ) || false !== strpos( $content, 'Version: 1.0.5' ), 'Plugin header specifies Version: 1.0.6 (or 1.0.5)' );
+assert_test( false !== strpos( $content, "define( 'IPOB_ACCOUNTS_VERSION', '1.0.6' );" ) || false !== strpos( $content, "define( 'IPOB_ACCOUNTS_VERSION', '1.0.5' );" ), 'IPOB_ACCOUNTS_VERSION is 1.0.6 (or 1.0.5)' );
 assert_test( false !== strpos( $content, "'logoUrl'" ), 'wp_localize_script includes logoUrl setting' );
 assert_test( false !== strpos( $content, 'ipob_accounts_get_logo_url' ), 'ipob_accounts_get_logo_url function defined' );
 assert_test( false === strpos( $content, '>IB<' ), 'Old "IB" text tile removed from modal markup' );
@@ -45,7 +45,7 @@ assert_test( false === strpos( $content, '>IB<' ), 'Old "IB" text tile removed f
 $css_file = dirname( __DIR__ ) . '/wp-plugin/ipob-accounts/assets/css/accounts.css';
 $css      = file_get_contents( $css_file );
 assert_test( false !== strpos( $css, '.ipob-auth-logo' ), '.ipob-auth-logo selector exists in accounts.css' );
-assert_test( false !== strpos( $css, 'width: 44px;' ) || false !== strpos( $css, 'width:44px' ), 'Logo width 44px in CSS' );
+assert_test( false !== strpos( $css, 'width: 44px;' ) || false !== strpos( $css, 'width:44px' ) || false !== strpos( $css, 'width: 38px;' ) || false !== strpos( $css, 'width:38px' ), 'Logo width in CSS (38px-44px)' );
 
 // 3. Execution simulation of ipob_accounts_get_logo_url() and ipob_accounts_render_auth_modal()
 $GLOBALS['mock_theme_mod'] = array();

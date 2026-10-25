@@ -713,7 +713,18 @@ def main(argv=None) -> int:
 
     status, body = post_payload(payload, url, user, password)
     if status == 200:
-        print(f"[IPO DATA] accepted: {body[:200]}")
+        stored_ipos = len(ipo_rows)
+        stored_gmp = len(gmp_rows)
+        try:
+            res_data = json.loads(body)
+            stored_ipos = res_data.get("stored_ipos", res_data.get("ipos", stored_ipos))
+            stored_gmp = res_data.get("stored_gmp", res_data.get("gmp", stored_gmp))
+        except Exception:
+            pass
+        print(
+            f"[IPO DATA] accepted: sent {len(ipo_rows)} ipos, {len(gmp_rows)} gmp | "
+            f"bridge stored: {stored_ipos} ipos, {stored_gmp} gmp"
+        )
         return 0
     print(f"[IPO DATA] rejected with HTTP {status}: {body[:200]}")
     return 1

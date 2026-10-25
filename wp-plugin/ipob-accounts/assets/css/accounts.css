@@ -560,12 +560,46 @@ input:checked + .slider:before {
   }
 }
 
-/* N28 §12: Modal Brand Logo */
+/* N28 §12 & N29 §5: Modal Brand Lockup */
+.ipob-modal-brand-lockup {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
 .ipob-auth-logo {
 	display: inline-block;
-	width: 44px;
-	height: 44px;
+	width: 38px;
+	height: 38px;
 	border-radius: 8px;
 	object-fit: contain;
-	margin-bottom: 8px;
+	flex-shrink: 0;
+}
+
+.ipob-auth-wordmark {
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	font-size: 22px;
+	font-weight: 800;
+	letter-spacing: -0.5px;
+	line-height: 1;
+	display: inline-flex;
+	align-items: center;
+}
+
+.ipob-wordmark-ipo {
+	color: var(--ipob-acc-text, #0F172A);
+}
+
+.ipob-wordmark-bulletin {
+	color: var(--ipob-acc-teal, #0D9488);
+}
+
+[data-theme="dark"] .ipob-wordmark-ipo {
+	color: #F8FAFC;
+}
+
+[data-theme="dark"] .ipob-wordmark-bulletin {
+	color: #2DD4BF;
 }

@@ -3,7 +3,7 @@
  * Plugin Name: IPOB Reader Accounts & Moderated Discussions
  * Plugin URI: https://ipobulletin.com/
  * Description: Passwordless email OTP authentication, DPDP-compliant reader accounts, and scam-free moderated comments for IPO Bulletin.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: Raj Verma & IPO Bulletin Engineering
  * License: GPL-2.0+
  * Text Domain: ipob-accounts
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IPOB_ACCOUNTS_VERSION', '1.0.5' );
+define( 'IPOB_ACCOUNTS_VERSION', '1.0.6' );
 define( 'IPOB_ACCOUNTS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'IPOB_ACCOUNTS_URL', plugin_dir_url( __FILE__ ) );
 
@@ -166,8 +166,11 @@ function ipob_accounts_render_auth_modal() {
 			<!-- STEP 1: REQUEST OTP (EMAIL & CONSENT) -->
 			<div id="ipob-auth-step-1">
 				<div class="ipob-modal-header">
-					<?php $logo_url = ipob_accounts_get_logo_url(); ?>
-					<img src="<?php echo esc_url( $logo_url ); ?>" alt="IPO Bulletin" class="ipob-auth-logo" width="44" height="44" loading="eager">
+					<div class="ipob-modal-brand-lockup">
+						<?php $logo_url = ipob_accounts_get_logo_url(); ?>
+						<img src="<?php echo esc_url( $logo_url ); ?>" alt="IPO Bulletin" class="ipob-auth-logo" width="38" height="38" loading="eager">
+						<span class="ipob-auth-wordmark"><span class="ipob-wordmark-ipo">IPO</span><span class="ipob-wordmark-bulletin">Bulletin</span></span>
+					</div>
 					<h3 id="ipob-modal-title" class="ipob-modal-title">Reader Sign In / Sign Up</h3>
 					<p class="ipob-modal-subtitle">Passwordless email login. Enter your email to receive a secure 6-digit login code.</p>
 				</div>

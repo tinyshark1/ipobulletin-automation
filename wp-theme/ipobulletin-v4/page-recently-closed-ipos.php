@@ -22,12 +22,16 @@ foreach ( $rows as $r ) {
 	}
 }
 usort( $closed, function ( $a, $b ) { return strcmp( (string) ( $b['close_date'] ?? '' ), (string) ( $a['close_date'] ?? '' ) ); } );
-$store = function_exists( 'ipob_data_get' ) ? ipob_data_get() : array( 'updated_at' => '', 'age' => null );
+$store = function_exists( 'ipob_data_get' ) ? ipob_data_get() : array( 'updated_at' => '', 'generated_at' => '', 'age' => null );
 $as_of     = '';
 $is_stale  = false;
-if ( ! empty( $store['updated_at'] ) ) {
-	$as_of    = wp_date( 'j M Y, g:i a', strtotime( $store['updated_at'] ) );
-	$age     = isset( $store['age'] ) ? $store['age'] : ( time() - (int) strtotime( $store['updated_at'] ) );
+$feed_time = ! empty( $store['generated_at'] ) ? $store['generated_at'] : ( $store['updated_at'] ?? '' );
+if ( ! empty( $feed_time ) ) {
+	$tz_ist = new DateTimeZone( 'Asia/Kolkata' );
+	$dt = new DateTime( $feed_time );
+	$dt->setTimezone( $tz_ist );
+	$as_of = $dt->format( 'j M Y, g:i a' ) . ' IST';
+	$age = time() - $dt->getTimestamp();
 	$is_stale = $age > 24 * HOUR_IN_SECONDS;
 }
 ?>
@@ -38,7 +42,7 @@ if ( ! empty( $store['updated_at'] ) ) {
 			<?php echo (int) count( $closed ); ?> issue<?php echo 1 === count( $closed ) ? '' : 's'; ?>
 			<?php if ( $as_of ) : ?>
 				· data as of <?php echo esc_html( $as_of ); ?>
-				<?php if ( $is_stale ) : ?><strong style="color:var(--foreground);"> — stale (data older than 24 hours)</strong><?php endif; ?>
+				<?php if ( $is_stale ) : ?><strong style="color:var(--color-loss, #ef4444);"> — stale (data older than 24 hours)</strong><?php endif; ?>
 			<?php endif; ?>
 		</span>
 	</div>

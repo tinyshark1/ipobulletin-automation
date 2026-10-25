@@ -55,6 +55,19 @@ if ( 'all' !== $board ) {
 }
 
 $upcoming_ipos = $scheduled_upcoming;
+
+// N29 §2: Live open bidding status line
+$open_issues = array_filter( $all_issues, function( $r ) {
+	if ( ! is_array( $r ) || empty( $r['name'] ) ) return false;
+	if ( function_exists( 'ipob_is_excluded' ) && ipob_is_excluded( $r['name'] ) ) return false;
+	if ( function_exists( 'ipob_is_known_listed' ) && ipob_is_known_listed( $r['name'] ) ) return false;
+	$st = function_exists( 'ipob_issue_status' ) ? ipob_issue_status( $r ) : '';
+	return 'Open' === $st;
+} );
+$open_count = count( $open_issues );
+$tz_ist = new DateTimeZone( 'Asia/Kolkata' );
+$today_dt = new DateTime( 'now', $tz_ist );
+$today_display = $today_dt->format( 'd M Y' );
 ?>
 
 <div class="container" style="padding:24px 0;">
@@ -66,6 +79,20 @@ $upcoming_ipos = $scheduled_upcoming;
 			Comprehensive calendar of upcoming Mainboard and SME IPOs in India. Dates, price bands, and issue sizes update as prospectuses are filed.
 		</p>
 	</header>
+
+	<div class="ipob-live-open-banner" style="margin-bottom:20px; padding:12px 16px; background:var(--bg-surface, #fff); border:1px solid var(--border-light, #e2e8f0); border-radius:8px;">
+		<?php if ( $open_count > 0 ) : ?>
+			<span style="font-weight:600; font-size:14px; color:var(--text-main);">
+				<a href="<?php echo esc_url( home_url( '/open-ipos/' ) ); ?>" style="color:var(--brand-teal, #0d9488); text-decoration:none;">
+					<?php echo esc_html( sprintf( '%d issue%s open for bidding today (%s, IST)', $open_count, 1 === $open_count ? '' : 's', $today_display ) ); ?> &rarr;
+				</a>
+			</span>
+		<?php else : ?>
+			<span style="font-size:14px; color:var(--text-muted);">
+				<?php echo esc_html( sprintf( 'No IPOs have an active bidding window today (%s, IST).', $today_display ) ); ?>
+			</span>
+		<?php endif; ?>
+	</div>
 
 	<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
 		<nav class="sub-nav-bar" style="margin:0; padding:0; background:transparent;" aria-label="Filter by segment">
@@ -130,9 +157,11 @@ $upcoming_ipos = $scheduled_upcoming;
 	<?php
 	// N14: the page body used to print a second, stale copy of this table from post_content.
 	// The live list is the only source of truth: the editor copy is shown only when we have no rows.
-	$content = function_exists( 'ipob_editor_intro' ) ? ipob_editor_intro( get_post_field( 'post_content', get_the_ID() ) ) : '';
+	// N29: Tables, KPI cards, and stale date strings are stripped at render time by ipob_editor_intro().
+	$raw_content = get_post_field( 'post_content', get_the_ID() );
+	$content = function_exists( 'ipob_editor_intro' ) ? ipob_editor_intro( $raw_content ) : '';
 	if ( empty( $upcoming_ipos ) && '' !== trim( $content ) ) : ?>
-		<div class="entry-content ipob-upcoming-ipos-auto" style="margin-top:28px;">
+		<div class="entry-content ipob-upcoming-ipos-editorial" style="margin-top:28px;">
 			<?php echo apply_filters( 'the_content', $content ); ?>
 		</div>
 	<?php endif; ?>
