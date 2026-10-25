@@ -95,6 +95,18 @@ usort( $rows, function( $a, $b ) use ( $status_order ) {
 		<p class="hero-sub">Daily updated GMP figures, estimated listing prices, and investor demand for all active and upcoming issues.</p>
 	</header>
 
+	<?php
+	$tr = function_exists( 'ipob_data_get' ) ? ( ipob_data_get()['data']['track_record'] ?? array() ) : array();
+	$tr_measured = isset( $tr['ipos_measured'] ) ? (int) $tr['ipos_measured'] : 0;
+	$tr_within10 = isset( $tr['within_10_count'] ) ? (int) $tr['within_10_count'] : ( ( $tr_measured > 0 && isset( $tr['within_10_pct'] ) ) ? (int) round( $tr_measured * floatval( $tr['within_10_pct'] ) / 100 ) : 0 );
+	if ( $tr_measured > 0 && $tr_within10 > 0 ) :
+	?>
+		<div class="gmp-track-record-banner" style="display:inline-flex; align-items:center; gap:8px; margin-bottom:16px; padding:8px 14px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25); border-radius:6px; font-size:13px; color:var(--text-dark, #0f172a); font-weight:500;">
+			<span>🎯</span>
+			<span>Our GMP was within 10% of listing price for <strong><?php echo esc_html( $tr_within10 ); ?></strong> of <strong><?php echo esc_html( $tr_measured ); ?></strong> IPOs</span>
+		</div>
+	<?php endif; ?>
+
 	<div class="table-controls" style="margin-bottom:14px;">
 		<input type="search" id="ipob-table-search" placeholder="Search by company name…" class="ipob-search-input" style="padding:10px 14px; border:1px solid var(--border-color); border-radius:8px; width:100%; max-width:360px; font-size:14px;">
 	</div>
@@ -137,8 +149,8 @@ usort( $rows, function( $a, $b ) use ( $status_order ) {
 							<td><span class="badge-board"><?php echo esc_html( ucfirst( $r['board'] ?? 'mainboard' ) ); ?></span></td>
 							<td><span class="<?php echo esc_attr( $st_badge ); ?>"><?php echo esc_html( $st_label ); ?></span></td>
 							<td class="tnum"><?php echo esc_html( $r['price_band'] ?: '—' ); ?></td>
-							<td class="tnum" style="<?php echo $gmp_val !== null ? 'color:var(--color-gain); font-weight:700;' : ''; ?>">
-								<?php echo $gmp_val !== null ? ( '₹' . esc_html( $gmp_val ) ) : '—'; ?>
+							<td class="tnum" style="<?php echo ( $gmp_val !== null && 0.0 !== (float) $gmp_val ) ? 'color:var(--color-gain); font-weight:700;' : ''; ?>">
+								<?php echo esc_html( function_exists( 'ipob_gmp_display' ) ? ipob_gmp_display( $gmp_val ) : ( $gmp_val !== null ? '₹' . $gmp_val : 'No quote yet' ) ); ?>
 							</td>
 							<td class="tnum"><?php echo esc_html( $est_price ); ?></td>
 							<td class="tnum" style="<?php echo ( $gmp_pct !== null && $gmp_pct >= 0 ) ? 'color:var(--color-gain); font-weight:700;' : ( $gmp_pct !== null ? 'color:var(--color-loss); font-weight:700;' : '' ); ?>">

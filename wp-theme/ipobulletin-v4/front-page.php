@@ -192,8 +192,8 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 				<div class="ipo-card-dates">Lists <?php echo esc_html( ipob_short_date( $ipo['listing_date'] ) ); ?></div>
 				<?php endif; ?>
 				<div class="gmp-badge-row">
-					<span class="gmp-label">Unofficial GMP<?php if ( '' !== $gmp_seen ) : ?> <span class="gmp-updated"><?php echo esc_html( $gmp_seen ); ?></span><?php endif; ?></span>
-					<span class="gmp-val-highlight tnum"><?php echo esc_html( $gmp_text ); ?></span>
+					<span class="gmp-label"><?php echo esc_html( function_exists( 'ipob_gmp_provenance_label' ) ? ipob_gmp_provenance_label( $ipo['sources_n'] ?? 0, $ipo['gmp_updated'] ?? '' ) : 'Unofficial GMP' ); ?></span>
+					<span class="gmp-val-highlight tnum"><?php echo esc_html( function_exists( 'ipob_gmp_display' ) ? ipob_gmp_display( $ipo['gmp'] ?? null ) : $gmp_text ); ?></span>
 				</div>
 				<a class="ipo-card-more" href="<?php echo esc_url( $ipo['hub_url'] ?? home_url( '/open-ipos/' ) ); ?>">Dates, allotment and every update →</a>
 			</div>

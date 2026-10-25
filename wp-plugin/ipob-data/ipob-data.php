@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IPO Bulletin Data Bridge
  * Description: Receives the pipeline's IPO data (cache over REST), stores it in one non-autoloaded option, exposes a public read-only feed, and keeps one hub page per IPO up to date. No HTML is ever stored.
- * Version: 1.1.5
+ * Version: 1.2.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/includes/hub-routes.php';
 
 const IPOB_DATA_OPTION      = 'ipob_ipo_data';          // { updated_at, gmp: [...], ipos: [...], subscriptions: {...} }
-const IPOB_DATA_VERSION     = '1.1.5';
+const IPOB_DATA_VERSION     = '1.2.0';
 const IPOB_DATA_MAX_BYTES   = 524288;                    // 512 KB is far above a full day of IPO Guru rows
 const IPOB_DATA_HUB_CPT     = 'ipob_hub';                // only used when the ipob_ipo taxonomy is absent
 const IPOB_DATA_TAXONOMY    = 'ipob_ipo';
@@ -29,16 +29,29 @@ const IPOB_DATA_MANUAL_META = '_ipob_hub_manual';        // set on a hub a human
 function ipob_data_get() {
 	$data = get_option( IPOB_DATA_OPTION, array() );
 	if ( ! is_array( $data ) ) {
-		return array( 'data' => array(), 'updated_at' => '', 'age' => null, 'stale' => true );
+		return array(
+			'data'         => array(),
+			'updated_at'   => '',
+			'generated_at' => '',
+			'age'          => null,
+			'stale'        => true,
+			'source_note'  => '',
+			'track_record' => array(),
+		);
 	}
-	$updated = isset( $data['updated_at'] ) ? (string) $data['updated_at'] : '';
-	$age     = '' !== $updated ? max( 0, time() - (int) strtotime( $updated ) ) : null;
+	$updated   = isset( $data['updated_at'] ) ? (string) $data['updated_at'] : '';
+	$generated = isset( $data['generated_at'] ) ? (string) $data['generated_at'] : '';
+	$ref_time  = '' !== $generated ? $generated : $updated;
+	$age       = '' !== $ref_time ? max( 0, time() - (int) strtotime( $ref_time ) ) : null;
 	return array(
-		'data'       => $data,
-		'updated_at' => $updated,
-		'age'        => $age,
+		'data'         => $data,
+		'updated_at'   => $updated,
+		'generated_at' => $generated,
+		'age'          => $age,
 		// The GMP feed refreshes every 2 hours; after 6 h we call it stale and say so on the page.
-		'stale'      => ( null === $age ) || ( $age > 6 * HOUR_IN_SECONDS ),
+		'stale'        => ( null === $age ) || ( $age > 6 * HOUR_IN_SECONDS ),
+		'source_note'  => isset( $data['source_note'] ) ? (string) $data['source_note'] : '',
+		'track_record' => isset( $data['track_record'] ) && is_array( $data['track_record'] ) ? $data['track_record'] : array(),
 	);
 }
 
@@ -46,22 +59,24 @@ function ipob_data_get() {
 function ipob_data_public_row( $ipo ) {
 	$ipo = is_array( $ipo ) ? $ipo : array();
 	return array(
-		'name'         => sanitize_text_field( (string) ( $ipo['name'] ?? '' ) ),
-		'slug'         => sanitize_title( (string) ( $ipo['slug'] ?? '' ) ),
-		'board'        => sanitize_text_field( (string) ( $ipo['board'] ?? $ipo['type'] ?? '' ) ),
-		'status'       => sanitize_text_field( (string) ( $ipo['status'] ?? '' ) ),
-		'price_band'   => sanitize_text_field( (string) ( $ipo['price_band'] ?? '' ) ),
-		'issue_size'   => sanitize_text_field( (string) ( $ipo['issue_size'] ?? '' ) ),
-		'lot_size'     => (int) ( $ipo['lot_size'] ?? 0 ),
-		'open_date'    => sanitize_text_field( (string) ( $ipo['open_date'] ?? '' ) ),
-		'close_date'   => sanitize_text_field( (string) ( $ipo['close_date'] ?? '' ) ),
+		'name'           => sanitize_text_field( (string) ( $ipo['name'] ?? '' ) ),
+		'slug'           => sanitize_title( (string) ( $ipo['slug'] ?? '' ) ),
+		'board'          => sanitize_text_field( (string) ( $ipo['board'] ?? $ipo['type'] ?? '' ) ),
+		'status'         => sanitize_text_field( (string) ( $ipo['status'] ?? '' ) ),
+		'price_band'     => sanitize_text_field( (string) ( $ipo['price_band'] ?? '' ) ),
+		'issue_size'     => sanitize_text_field( (string) ( $ipo['issue_size'] ?? '' ) ),
+		'lot_size'       => (int) ( $ipo['lot_size'] ?? 0 ),
+		'open_date'      => sanitize_text_field( (string) ( $ipo['open_date'] ?? '' ) ),
+		'close_date'     => sanitize_text_field( (string) ( $ipo['close_date'] ?? '' ) ),
 		'allotment_date' => sanitize_text_field( (string) ( $ipo['allotment_date'] ?? '' ) ),
-		'listing_date' => sanitize_text_field( (string) ( $ipo['listing_date'] ?? '' ) ),
-		'gmp'          => null === ( $ipo['gmp'] ?? null ) ? null : (float) $ipo['gmp'],
-		'gmp_percent'  => null === ( $ipo['gmp_percent'] ?? null ) ? null : (float) $ipo['gmp_percent'],
-		'gmp_updated'  => sanitize_text_field( (string) ( $ipo['gmp_updated'] ?? $ipo['gmp_label'] ?? '' ) ),
-		'subscription' => null === ( $ipo['subscription'] ?? null ) ? null : (float) $ipo['subscription'],
-		'unofficial'   => true,
+		'listing_date'   => sanitize_text_field( (string) ( $ipo['listing_date'] ?? '' ) ),
+		'gmp'            => null === ( $ipo['gmp'] ?? null ) ? null : (float) $ipo['gmp'],
+		'gmp_percent'    => null === ( $ipo['gmp_percent'] ?? null ) ? null : (float) $ipo['gmp_percent'],
+		'gmp_updated'    => sanitize_text_field( (string) ( $ipo['gmp_updated'] ?? $ipo['gmp_label'] ?? '' ) ),
+		'sources_n'      => (int) ( $ipo['sources_n'] ?? 0 ),
+		'source'         => sanitize_text_field( (string) ( $ipo['source'] ?? '' ) ),
+		'subscription'   => null === ( $ipo['subscription'] ?? null ) ? null : (float) $ipo['subscription'],
+		'unofficial'     => true,
 	);
 }
 
@@ -82,8 +97,33 @@ function ipob_data_validate( $payload ) {
 	if ( empty( $payload['gmp'] ) && empty( $payload['ipos'] ) ) {
 		return array( false, 'both gmp and ipos are empty - refusing to replace good data', array() );
 	}
-	$clean = array( 'gmp' => array(), 'ipos' => array(), 'subscriptions' => array() );
+	$clean = array(
+		'gmp'           => array(),
+		'ipos'          => array(),
+		'subscriptions' => array(),
+		'track_record'  => array(),
+		'source_note'   => '',
+		'generated_at'  => '',
+	);
+	if ( isset( $payload['source_note'] ) && is_scalar( $payload['source_note'] ) ) {
+		$clean['source_note'] = sanitize_text_field( (string) $payload['source_note'] );
+	}
+	if ( isset( $payload['generated_at'] ) && is_scalar( $payload['generated_at'] ) ) {
+		$clean['generated_at'] = sanitize_text_field( (string) $payload['generated_at'] );
+	}
+	if ( isset( $payload['track_record'] ) && is_array( $payload['track_record'] ) ) {
+		$tr = $payload['track_record'];
+		$clean['track_record'] = array(
+			'ipos_measured'   => isset( $tr['ipos_measured'] ) && is_numeric( $tr['ipos_measured'] ) ? (int) $tr['ipos_measured'] : null,
+			'within_5_pct'    => isset( $tr['within_5_pct'] ) && is_numeric( $tr['within_5_pct'] ) ? (float) $tr['within_5_pct'] : null,
+			'within_10_pct'   => isset( $tr['within_10_pct'] ) && is_numeric( $tr['within_10_pct'] ) ? (float) $tr['within_10_pct'] : null,
+			'within_10_count' => isset( $tr['within_10_count'] ) && is_numeric( $tr['within_10_count'] ) ? (int) $tr['within_10_count'] : null,
+		);
+	}
 	foreach ( (array) ( $payload['gmp'] ?? array() ) as $row ) {
+		if ( ! is_array( $row ) ) {
+			continue;
+		}
 		$public = ipob_data_public_row( $row );
 		if ( '' === $public['name'] ) {
 			continue;
@@ -94,6 +134,9 @@ function ipob_data_validate( $payload ) {
 		$clean['gmp'][] = $public;
 	}
 	foreach ( (array) ( $payload['ipos'] ?? array() ) as $row ) {
+		if ( ! is_array( $row ) ) {
+			continue;
+		}
 		$public = ipob_data_public_row( $row );
 		if ( '' === $public['name'] ) {
 			continue;
@@ -121,7 +164,16 @@ add_action( 'rest_api_init', function () {
 			'permission_callback' => '__return_true',      // public read: nothing here is private
 			'callback'            => function () {
 					$store = ipob_data_get();
-					$out   = array( 'updated_at' => $store['updated_at'], 'stale' => $store['stale'], 'gmp' => array(), 'ipos' => array(), 'rows' => array() );
+					$out   = array(
+						'updated_at'   => $store['updated_at'],
+						'generated_at' => $store['generated_at'],
+						'stale'        => $store['stale'],
+						'source_note'  => $store['source_note'],
+						'track_record' => $store['track_record'],
+						'gmp'          => array(),
+						'ipos'         => array(),
+						'rows'         => array(),
+					);
 					$by_key = array();
 					foreach ( array( 'gmp', 'ipos' ) as $bucket ) {
 						foreach ( (array) ( $store['data'][ $bucket ] ?? array() ) as $row ) {
@@ -340,6 +392,8 @@ function ipob_data_write_hub_fields( $hub, $row ) {
 		'listing_date' => sanitize_text_field( (string) ( $row['listing_date'] ?? '' ) ),
 		'gmp'          => null === ( $row['gmp'] ?? null ) ? '' : (float) $row['gmp'],
 		'gmp_updated'  => sanitize_text_field( (string) ( $row['gmp_updated'] ?? '' ) ),
+		'sources_n'    => (int) ( $row['sources_n'] ?? 0 ),
+		'source'       => sanitize_text_field( (string) ( $row['source'] ?? '' ) ),
 		'subscription' => null === ( $row['subscription'] ?? null ) ? '' : (float) $row['subscription'],
 		'slug'         => sanitize_title( (string) ( $row['slug'] ?? '' ) ),
 	);

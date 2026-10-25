@@ -61,7 +61,7 @@ if ( ! empty( $store['updated_at'] ) ) {
 					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( '' !== ( $ipo['issue_size'] ?? '' ) ? ( function_exists( 'ipob_format_issue_size' ) ? ipob_format_issue_size( $ipo['issue_size'] ) : $ipo['issue_size'] ) : 'To be announced' ); ?></td>
 					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( ipob_short_date( $ipo['close_date'] ?? '' ) ?: 'To be announced' ); ?></td>
 					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( function_exists( 'ipob_format_subscription' ) ? ipob_format_subscription( $ipo['subscription'] ?? null ) : ( isset( $ipo['subscription'] ) ? $ipo['subscription'] . 'x' : '—' ) ); ?></td>
-					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( isset( $ipo['gmp'] ) && '' !== (string) $ipo['gmp'] ? '₹' . $ipo['gmp'] : 'GMP not available yet' ); ?></td>
+					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( function_exists( 'ipob_gmp_display' ) ? ipob_gmp_display( $ipo['gmp'] ?? null ) : 'No quote yet' ); ?></td>
 					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( ipob_short_date( $ipo['allotment_date'] ?? '' ) ?: 'To be announced' ); ?></td>
 					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( ipob_short_date( $ipo['listing_date'] ?? '' ) ?: 'To be announced' ); ?></td>
 				</tr>

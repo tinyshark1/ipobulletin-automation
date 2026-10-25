@@ -1,4 +1,4 @@
-UPLOAD STEPS - checked by Hermes on 26 Oct 2026 (N24: theme 4.1.11, ipob-data 1.1.5)
+UPLOAD STEPS - checked by Hermes on 26 Oct 2026 (N25: theme 4.1.12, ipob-data 1.2.0)
 =================================================================
 
 BEFORE YOU START
@@ -7,11 +7,11 @@ BEFORE YOU START
 
 UPLOAD ORDER (WP admin > Plugins > Add New > Upload Plugin. If asked, choose "Replace current with uploaded".)
 1. 06_ipob-accounts-1.0.4.zip
-2. 02_ipob-data-1.1.5.zip
+2. 02_ipob-data-1.2.0.zip
 3. 03_ipob-glossary-1.1.0.zip   (contains the 68 glossary terms)
 4. 01_ipob-hubs-1.3.15.zip
 Then the theme: Appearance > Themes > Add New > Upload Theme:
-5. 04_ipobulletin-v4.1.11.zip    (choose "Replace current with uploaded")
+5. 04_ipobulletin-v4.1.12.zip    (choose "Replace current with uploaded")
 
 DO NOT UPLOAD OR ACTIVATE YET
 - 05_ipob-permalinks-2.0.0.zip  changes every post URL. It is the LAST step and waits until Claude says so.

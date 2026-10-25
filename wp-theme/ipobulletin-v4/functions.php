@@ -769,6 +769,36 @@ function ipob_gmp_updated_label( $updated ) {
 }
 
 /**
+ * Full provenance label for GMP boxes, list pages, and the Core4 hub:
+ * "Unofficial GMP, N sources, updated <IST time>"
+ */
+function ipob_gmp_provenance_label( $sources_n = 0, $updated = '' ) {
+	$parts = array( 'Unofficial GMP' );
+	$n = (int) $sources_n;
+	if ( $n > 0 ) {
+		$parts[] = $n . ( 1 === $n ? ' source' : ' sources' );
+	}
+	$time_str = function_exists( 'ipob_format_gmp_time' ) ? ipob_format_gmp_time( $updated ) : trim( (string) $updated );
+	if ( '' !== $time_str ) {
+		$parts[] = 'updated ' . $time_str;
+	}
+	return implode( ', ', $parts );
+}
+
+/** Formatted GMP value: "₹250", or "No quote yet" when zero/empty/missing (never ₹0). */
+function ipob_gmp_display( $gmp ) {
+	if ( null === $gmp ) {
+		return 'No quote yet';
+	}
+	$s = trim( (string) $gmp );
+	$cleaned = preg_replace( '/[^\d.]/', '', $s );
+	if ( '' === $s || '—' === $s || '0' === $s || '' === $cleaned || 0.0 === (float) $cleaned ) {
+		return 'No quote yet';
+	}
+	return ( is_numeric( $s ) && strpos( $s, '₹' ) === false ) ? '₹' . $s : $s;
+}
+
+/**
  * Hub page GMP display: "₹250" when a value exists, "Not available" when null or empty.
  * Differs from ipob_gmp_text() (list/page cards) which says "To be announced".
  */
@@ -1894,7 +1924,7 @@ function ipob_all_issues() {
 		}
 		$key = function_exists( 'ipob_match_key' ) ? ipob_match_key( $row['name'] ) : strtolower( (string) $row['name'] );
 		$by_key[ $key ] = isset( $by_key[ $key ] )
-			? ipob_merge_fields( $by_key[ $key ], $row, array( 'open_date', 'close_date', 'allotment_date', 'listing_date', 'issue_size', 'price_band', 'lot_size', 'subscription', 'gmp', 'gmp_updated', 'board', 'status', 'slug' ) )
+			? ipob_merge_fields( $by_key[ $key ], $row, array( 'open_date', 'close_date', 'allotment_date', 'listing_date', 'issue_size', 'price_band', 'lot_size', 'subscription', 'gmp', 'gmp_updated', 'board', 'status', 'slug', 'source', 'sources_n' ) )
 			: $row;
 	}
 	$out = array();

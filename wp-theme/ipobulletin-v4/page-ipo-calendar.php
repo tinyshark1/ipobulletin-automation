@@ -89,7 +89,7 @@ $tiles = array(
 			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( '' !== ( $r['issue_size'] ?? '' ) ? ( function_exists( 'ipob_format_issue_size' ) ? ipob_format_issue_size( $r['issue_size'] ) : $r['issue_size'] ) : 'To be announced' ) . '</td>';
 			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_short_date' ) ? ipob_short_date( $r['close_date'] ?? '' ) : ( $r['close_date'] ?? '' ) ) . '</td>';
 			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_format_subscription' ) ? ipob_format_subscription( $r['subscription'] ?? null ) : '—' ) . '</td>';
-			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( isset( $r['gmp'] ) && '' !== (string) $r['gmp'] ? '₹' . $r['gmp'] : 'GMP not available yet' ) . '</td>';
+			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_gmp_display' ) ? ipob_gmp_display( $r['gmp'] ?? null ) : 'No quote yet' ) . '</td>';
 			if ( $show_listing ) {
 				echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_short_date' ) ? ( ipob_short_date( $r['allotment_date'] ?? '' ) ?: 'To be announced' ) : ( $r['allotment_date'] ?? 'To be announced' ) ) . '</td>';
 				echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_short_date' ) ? ( ipob_short_date( $r['listing_date'] ?? '' ) ?: 'To be announced' ) : ( $r['listing_date'] ?? 'To be announced' ) ) . '</td>';

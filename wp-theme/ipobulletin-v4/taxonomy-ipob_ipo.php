@@ -65,6 +65,7 @@ $listing_price= (string) $f( 'listing_price' );
 $subscription = $f( 'subscription' );
 $gmp          = $f( 'gmp' );
 $gmp_updated  = (string) $f( 'gmp_updated' );
+$sources_n    = (int) $f( 'sources_n' );
 $lot_size     = (int) $f( 'lot_size' );
 $issue_size   = (string) $f( 'issue_size' );
 
@@ -298,7 +299,7 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 	<!-- 6. GMP BOX + SUBSCRIPTION BOX -->
 	<div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; margin-bottom:24px;">
 		<div class="hero-card" id="gmp" style="padding:16px;">
-			<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">Unofficial GMP</h2>
+			<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;"><?php echo esc_html( function_exists( 'ipob_gmp_provenance_label' ) ? ipob_gmp_provenance_label( $sources_n, $gmp_updated ) : 'Unofficial GMP' ); ?></h2>
 			<div style="font-size:22px; font-weight:700; color:var(--color-gain);"><?php echo esc_html( $gmp_text ); ?></div>
 			<?php if ( $gmp_updated ) : ?>
 				<div class="post-meta-date" style="margin-top:6px;">Updated <?php echo esc_html( function_exists( 'ipob_format_gmp_time' ) ? ipob_format_gmp_time( $gmp_updated ) : $gmp_updated ); ?></div>

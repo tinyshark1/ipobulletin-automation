@@ -41,7 +41,7 @@ $open_ipos = array_values( array_filter( $all_issues, function ( $r ) { return '
 					<?php foreach ( $open_ipos as $ipo ) : ?>
 						<?php
 						$sub_text = ( ! empty( $ipo['subscription'] ) && '—' !== $ipo['subscription'] ) ? $ipo['subscription'] : '—';
-						$gmp_text = ( ! empty( $ipo['gmp'] ) && '—' !== $ipo['gmp'] ) ? $ipo['gmp'] : '—';
+						$gmp_text = function_exists( 'ipob_gmp_display' ) ? ipob_gmp_display( $ipo['gmp'] ?? null ) : ( ( ! empty( $ipo['gmp'] ) && '—' !== $ipo['gmp'] ) ? $ipo['gmp'] : 'No quote yet' );
 						?>
 						<tr>
 							<td><strong><?php echo ipob_hub_link_html( $ipo['name'] ?? '', $ipo['slug'] ?? '' ); ?></strong></td>

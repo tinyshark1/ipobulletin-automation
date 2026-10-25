@@ -60,7 +60,7 @@ if ( 'all' !== $board ) {
 						<td class="tnum"><?php echo esc_html( $u['dates'] ?? 'TBA' ); ?></td>
 						<td class="tnum"><?php echo esc_html( $u['price_band'] ?? 'TBA' ); ?></td>
 						<td class="tnum"><?php echo esc_html( $u['size'] ?? 'TBA' ); ?></td>
-						<td class="tnum" style="color:var(--color-gain); font-weight:700;"><?php echo esc_html( ( ! empty( $u['gmp'] ) && 'Estimating' !== $u['gmp'] ) ? $u['gmp'] : '—' ); ?></td>
+						<td class="tnum" style="color:var(--color-gain); font-weight:700;"><?php echo esc_html( function_exists( 'ipob_gmp_display' ) ? ipob_gmp_display( $u['gmp'] ?? null ) : ( ( ! empty( $u['gmp'] ) && 'Estimating' !== $u['gmp'] && '0' !== (string) $u['gmp'] ) ? $u['gmp'] : 'No quote yet' ) ); ?></td>
 					</tr>
 					<?php endforeach; ?>
 				<?php else : ?>
