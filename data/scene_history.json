@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-07T01:39:40",
-   "slug": "ntpc-green-energy-ipo-what-12-gw-means-for-fair-value-gmp",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7bbb6b9c3c69098d",
-   "story": "gmp",
-   "sector": "renewable",
-   "scene_id": "product:solar",
-   "setting": "in Bengaluru",
-   "shot": "close-up detail shot",
-   "light": "window light with gentle shadows",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "solar panels glinting under a vast, clear sky, generating clean power",
-   "hint_source": "llm",
-   "hint_sector": "solar",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-07T02:52:04",
    "slug": "ather-energy-ipo-decoding-valuation-peer-landscape-grey-market-pulse",
    "model": "gemini-3.1-flash-image",
@@ -2816,17 +2798,36 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INDIAN \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-25T13:59:32",
+   "slug": "sensex-plunges-points-top-stocks",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "4f4d164eb64b6da5",
+   "story": "market_wrap",
+   "sector": "exchanges",
+   "scene_id": "story:market_wrap:3",
+   "setting": "in Kolkata",
+   "shot": "wide establishing shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 13.321
+  "2026-10": 13.36
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 231
+  "2026-10": 232
  },
- "provider_seq": 236,
+ "provider_seq": 237,
  "spend": {
   "2026-10": 0.0792
  },
