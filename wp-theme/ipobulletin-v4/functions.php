@@ -930,7 +930,6 @@ function ipob_milestone_timeline( $row ) {
 	return $out;
 }
 
-
 /**
  * The hero pill: "Top Market Story" unless the hero post is filed under IPO Guides, in which case the
  * primary-category badge (linked) takes its place. One helper, so the template carries no rule.
@@ -1087,6 +1086,34 @@ function ipob_usable_image_src( $src, $width = '', $height = '' ) {
 		return '';
 	}
 	return $src;
+}
+
+/**
+ * Detect a generic/placeholder chart image (Part 6.3).
+ * Returns true if the src or alt matches a known placeholder pattern.
+ */
+function ipob_is_placeholder_image( $src, $alt = '' ) {
+	$src = (string) $src;
+	$alt = (string) $alt;
+	$text = strtolower( $src . ' ' . $alt );
+	$patterns = array(
+		'placeholder',
+		'default-chart',
+		'generic-chart',
+		'chart-placeholder',
+		'no-image',
+		'stock-chart-default',
+		'blank-chart',
+		'dummy-chart',
+		'default-image',
+		'noimage',
+	);
+	foreach ( $patterns as $p ) {
+		if ( false !== strpos( $text, $p ) ) {
+			return true;
+		}
+	}
+	return false;
 }
 
 /** Drop the cached thumbnail when a post changes, so a new first image is picked up. */
