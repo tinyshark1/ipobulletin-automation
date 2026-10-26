@@ -54,18 +54,65 @@ def fit(brief: dict, secret: str) -> tuple:
         brief["stories"] = brief["stories"][:-1]
 
 
+
+def check_window(now_ist: _dt.datetime, weekly: bool = False, force: bool = False) -> tuple:
+    """Morning Brief window: 07:25 to 08:30 IST; Sunday Roundup: 08:55 to 10:00 IST."""
+    if force:
+        return True, "forced"
+    t = (now_ist.hour, now_ist.minute)
+    if weekly:
+        in_win = (8, 55) <= t <= (10, 0)
+        win_str = "08:55-10:00 IST"
+    else:
+        in_win = (7, 25) <= t <= (8, 30)
+        win_str = "07:25-08:30 IST"
+    if not in_win:
+        return False, f"outside window ({now_ist.strftime('%H:%M')} IST, need {win_str})"
+    return True, "in_window"
+
+
+def get_sent_log(path: Path) -> dict:
+    if path.exists():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+def is_already_sent(kind: str, ist_date: str, sent_file: Path, force: bool = False) -> bool:
+    if force:
+        return False
+    data = get_sent_log(sent_file)
+    return ist_date in data.get(kind, [])
+
+
+def record_sent(kind: str, ist_date: str, sent_file: Path):
+    data = get_sent_log(sent_file)
+    data.setdefault(kind, [])
+    if ist_date not in data[kind]:
+        data[kind].append(ist_date)
+    sent_file.parent.mkdir(parents=True, exist_ok=True)
+    sent_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", default="out/morning-brief")
     ap.add_argument("--send", action="store_true", help="send per DIGEST_LIVE / DIGEST_PREVIEW_TO")
     ap.add_argument("--now", help="ISO time (IST if naive), for tests and back-dated previews")
     ap.add_argument("--weekly", action="store_true", help="Sunday Roundup instead of the Morning Brief")
+    ap.add_argument("--force", action="store_true", help="bypass send window and idempotency checks")
     args = ap.parse_args(argv)
 
     now = None
     if args.now:
         now = _dt.datetime.fromisoformat(args.now)
-        now = now if now.tzinfo else now.replace(tzinfo=mb.IST)
+    elif os.getenv('MORNING_BRIEF_NOW'):
+        now = _dt.datetime.fromisoformat(os.environ['MORNING_BRIEF_NOW'])
+    else:
+        now = _dt.datetime.now(mb.IST)
+    now = now if now.tzinfo else now.replace(tzinfo=mb.IST)
+    now = now.astimezone(mb.IST)
     brief = mb.collect(now, weekly=args.weekly)
     kind = "weekly" if args.weekly else "brief"
     out = Path(args.out)
@@ -80,6 +127,16 @@ def main(argv=None) -> int:
         (out / "summary.json").write_text(json.dumps(summary, indent=2))
         print(f"[BRIEF] {status} | " + ", ".join(f"{k}={v}" for k, v in summary.items() if k != "status"))
         return code
+
+    sent_file = Path(os.getenv("BRIEF_SENT_LOG") or (out / ".sent_dates.json"))
+    ist_date = now.date().isoformat()
+
+    if args.send:
+        ok_win, win_msg = check_window(now, weekly=args.weekly, force=args.force)
+        if not ok_win:
+            return finish(f"skipped: {win_msg}")
+        if is_already_sent(kind, ist_date, sent_file, force=args.force):
+            return finish(f"skipped: already sent for {ist_date} IST")
 
     if len(brief["stories"]) < mb.MIN_STORIES:
         return finish(f"skipped: only {len(brief['stories'])} new stories in 24 h (need {mb.MIN_STORIES})")
@@ -125,9 +182,11 @@ def main(argv=None) -> int:
         h = track.apply(h, email, campaign, secret) if tracked else h
         messages.append(Message(email, s, h, t, links.list_unsubscribe_headers(email, secret)))
     counts = send_all(messages, sender, label=f"{kind} " + ("live" if live else "preview"))
+    if counts["sent"] > 0:
+        record_sent(kind, ist_date, sent_file)
     if live:
         from mailer import stats
-        stats.record_sends(kind, counts)
+        stats.record_sends(kind, counts, date=ist_date)
     summary.update(sent=counts["sent"], failed=counts["failed"], audience="live" if live else "preview")
     return finish("sent" if counts["sent"] else "send failed", 0 if counts["sent"] or not messages else 1)
 

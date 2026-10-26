@@ -5,9 +5,11 @@ import urllib.request
 from mailer import settings
 
 
-def record_sends(kind: str, counts: dict) -> bool:
+def record_sends(kind: str, counts: dict, date: str = None) -> bool:
     """kind: brief | weekly | ipo-alert | welcome | winback. Best effort: a failure never stops sending."""
     body = {"kind": kind, "sent": int(counts.get("sent", 0)), "failed": int(counts.get("failed", 0))}
+    if date:
+        body["date"] = date
     if not (body["sent"] or body["failed"]):
         return True
     try:
