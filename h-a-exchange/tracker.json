@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6738,
+      "title": "FII Equity Inflows: Institutional Accumulation Fuels Up to 135% Rallies",
+      "link": "https://ipobulletin.com/2026/10/fii-equity-inflows-institutional-accumulation.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-26 07:58:35 AM IST"
+    },
+    {
       "id": 6733,
       "title": "EV to EBITDA in IPOs: How to Value Capital-Heavy Issues Plainly",
       "link": "https://ipobulletin.com/2026/10/ev-ebitda-ipos-value-capital-heavy.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/mk-sons-fine-jewels-ipo.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-25 04:00:11 AM IST"
-    },
-    {
-      "id": 6542,
-      "title": "IPO Valuation Guide: How to Benchmark P/E Multiples Against Listed Peers",
-      "link": "https://ipobulletin.com/2026/10/ipo-valuation-guide-benchmark-p.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-25 03:03:53 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-26 07:03:39 AM IST",
+  "last_updated_at": "2026-10-26 07:58:35 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-26 07:03:39 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-26 07:58:35 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-26T13:28:35+05:30",
+      "outcome": "published",
+      "reason": "#6738",
+      "run_id": "40288901064",
+      "run_number": "1652",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 150,
+        "posts": [
+          6738
+        ]
+      }
+    },
     {
       "at": "2026-10-26T12:33:39+05:30",
       "outcome": "published",
@@ -1082,15 +1101,6 @@
       "run_number": "1580",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-22T17:27:23+05:30",
-      "outcome": "failed",
-      "reason": "run ended (failure) without recording an outcome; see the run log",
-      "run_id": "39774393963",
-      "run_number": "1579",
-      "event": "workflow_dispatch",
-      "source": "wp-observer"
     }
   ]
 }

@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-07T05:51:47",
-   "slug": "premier-energies-120-listing-gain-2-gw-expansion-margin-durability",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4d2d4dcf5fcfcfc4",
-   "story": "listing_day",
-   "sector": "renewable",
-   "scene_id": "product:solar",
-   "setting": "in Bengaluru",
-   "shot": "over-the-shoulder shot",
-   "light": "bright midday light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "solar panels on a rooftop under bright sun",
-   "hint_source": "keyword",
-   "hint_sector": "solar",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-07T07:55:41",
    "slug": "western-carriers-post-listing-audit-reveals-robust-multi-modal-margins",
    "model": "gemini-2.5-flash-image",
@@ -2819,17 +2801,36 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INDUSIND BANK Q2 RESULTS \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-26T07:58:30",
+   "slug": "fii-equity-inflows-institutional-accumulation",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4dcc2c16242131c6",
+   "story": "stock_move",
+   "sector": "exchanges",
+   "scene_id": "story:stock_move:0",
+   "setting": "in Mumbai",
+   "shot": "low-angle shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 13.466
+  "2026-10": 13.533
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 234
+  "2026-10": 235
  },
- "provider_seq": 239,
+ "provider_seq": 240,
  "spend": {
   "2026-10": 0.0796
  },
