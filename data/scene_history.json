@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-07T04:53:43",
-   "slug": "hdb-financial-services-ipo-valuation-peers-grey-market-signals-for-12500-cr",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "56454c6c7c6c6c24",
-   "story": "gmp",
-   "sector": "banking",
-   "scene_id": "product:nbfc",
-   "setting": "in Bengaluru",
-   "shot": "over-the-shoulder shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a person discussing a loan with a financial advisor",
-   "hint_source": "llm",
-   "hint_sector": "nbfc",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-07T05:51:47",
    "slug": "premier-energies-120-listing-gain-2-gw-expansion-margin-durability",
    "model": "gemini-3.1-flash-image",
@@ -2818,23 +2800,42 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "GOLD \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-26T03:59:24",
+   "slug": "indusind-bank-q2-results-net",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "93838733bbaf8787",
+   "story": "results",
+   "sector": "banking",
+   "scene_id": "product:bank",
+   "setting": "in Coimbatore",
+   "shot": "eye-level candid shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a modern bank branch interior with counters",
+   "hint_source": "keyword",
+   "hint_sector": "bank",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INDUSIND BANK Q2 RESULTS \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 13.427
+  "2026-10": 13.466
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 233
+  "2026-10": 234
  },
- "provider_seq": 238,
+ "provider_seq": 239,
  "spend": {
-  "2026-10": 0.0792
+  "2026-10": 0.0796
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 99,
+   "vision": 100,
    "profile": 66
   }
  }
