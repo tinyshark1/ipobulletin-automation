@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6707,
+      "title": "Paytm & Tata Consumer in Focus: Q2 Earnings, Senco Gold & Market Catalysts",
+      "link": "https://ipobulletin.com/2026/10/paytm-tata-consumer-focus-q2.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-26 02:58:41 AM IST"
+    },
+    {
       "id": 6701,
       "title": "India 10-Year G-Sec Yield Hits 3-Year Peak: Why Rates Could Touch 7.75%",
       "link": "https://ipobulletin.com/2026/10/india-10-year-g-sec-yield-hits.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/ipo-subscription-reading-qib-nii.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-24 12:02:50 PM IST"
-    },
-    {
-      "id": 6376,
-      "title": "NSE Network Security Review: Brokers Urged to Form AI Threat Task Force",
-      "link": "https://ipobulletin.com/2026/10/nse-network-security-review-brokers.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-24 07:58:49 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-26 01:59:04 AM IST",
+  "last_updated_at": "2026-10-26 02:58:41 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-26 01:59:04 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-26 02:58:41 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-26T08:28:41+05:30",
+      "outcome": "published",
+      "reason": "#6707",
+      "run_id": "40261579108",
+      "run_number": "1646",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 143,
+        "posts": [
+          6707
+        ]
+      }
+    },
     {
       "at": "2026-10-26T07:29:04+05:30",
       "outcome": "published",
@@ -1025,15 +1044,6 @@
       "run_number": "1574",
       "event": "workflow_dispatch",
       "source": "wp-observer"
-    },
-    {
-      "at": "2026-10-22T12:03:31+05:30",
-      "outcome": "failed",
-      "reason": "run ended (failure) without recording an outcome; see the run log",
-      "run_id": "39734583278",
-      "run_number": "1573",
-      "event": "schedule",
-      "source": "schedule"
     }
   ]
 }
