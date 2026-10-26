@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6031,
+      "title": "[LIVING UPDATE] Core4 Engineers IPO: Price Band ₹88–₹93, ₹54.82 Cr Size & Dates",
+      "link": "https://ipocentral.in/core4-engineers-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-26 01:59:51 PM IST"
+    },
+    {
       "id": 6758,
       "title": "Meta Equity Raise: What $95B AI Plan & Stock Dilution Mean for Investors",
       "link": "https://ipobulletin.com/2026/10/meta-equity-raise-what-95b.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/primary-market-liquidity-offerings-seek.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-25 07:01:17 AM IST"
-    },
-    {
-      "id": 2747,
-      "title": "[LIVING UPDATE] National Stock Exchange: Listing Day Analysis & Post-Debut Valuation Outlook",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNeGpuanUyeVNsSERVUDVsRVR5OHFSZS15NThCTUFIRnM0czFRRXZNOEExcjh1dE91TUtJdWtTNUtiUHRsRkJObnpHRmtmZm9wazFqbGxESEdmQzhWWFJCVmlhTkxQOVNLYmFLb2ZTRW83UGdnQURlYlVIZFdodTR3aWNoMF9HZ1lycTJVOHEwallxdmhHY25xSzBaRmFEV1VLNWltREdKSlpVNHhUNjRkekFOMERaaXk4ZzBUR0ZsQ2JUSUU0NDg4NDdLRmNVUTVSeVVPSNIB2gFBVV95cUxNdEd6Rm5GTkJzT3RQMnVOQXRLU0FjU0lCeFlQOW8yeWQ0eDFXRkJzbHZfU3BJNEdSeFd6NUYzNTkxZUU3MFJFd0FLOGlkX0NpVVFQZ1pfS1hWZlhZYVo3bmhyZHlQLXhOUEJMWVFKUGgxblBiMmhVazRIVGp3REhRMGZ4Tzc5al9LLUZVZGZMMS1FUEJqVlNfYThsdU96WFpldFVuXzVpMFFfNHVyczU5REVXdGJMS0NTYzMyT2hvSHZTeWZLU0NaRlhTb3lnWm41WUZwamtXUGFmdw?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-25 05:58:12 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-26 12:59:04 PM IST",
+  "last_updated_at": "2026-10-26 01:59:51 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-26 12:59:04 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-26 01:59:51 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-26T19:29:51+05:30",
+      "outcome": "published",
+      "reason": "#6031",
+      "run_id": "40335039767",
+      "run_number": "1658",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 165,
+        "posts": [
+          6031
+        ]
+      }
+    },
     {
       "at": "2026-10-26T18:29:04+05:30",
       "outcome": "published",
@@ -1131,15 +1150,6 @@
       "reason": "run ended (failure) without recording an outcome; see the run log",
       "run_id": "39897672570",
       "run_number": "1589",
-      "event": "workflow_dispatch",
-      "source": "wp-observer"
-    },
-    {
-      "at": "2026-10-23T08:27:24+05:30",
-      "outcome": "failed",
-      "reason": "run ended (failure) without recording an outcome; see the run log",
-      "run_id": "39892303084",
-      "run_number": "1588",
       "event": "workflow_dispatch",
       "source": "wp-observer"
     }
