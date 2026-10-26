@@ -184,7 +184,7 @@
    "2026-10-28"
   ],
   "name": "EAAA India Alternatives Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=EDELALTS&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=EDELALTS&series=EQ&type=Active"
  },
  "elevatecampuses": {
   "dates": [
@@ -320,6 +320,14 @@
   ],
   "name": "Jindal Supreme (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JSIPL&series=EQ&type=Past"
+ },
+ "jioplatforms": {
+  "dates": [
+   "2026-10-21",
+   "2026-10-23"
+  ],
+  "name": "Jio Platforms Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JPL&series=EQ&type=Past"
  },
  "junipergreenenergy": {
   "dates": [
@@ -516,6 +524,14 @@
   ],
   "name": "Papadmalji Agro Foods Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PAPADMALJI&series=SME&type=Past"
+ },
+ "parashealthcare": {
+  "dates": [
+   "2026-10-21",
+   "2026-10-23"
+  ],
+  "name": "Paras Healthcare Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PARASHLTH&series=EQ&type=Past"
  },
  "poojalogistics": {
   "dates": [
