@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-07T07:55:41",
-   "slug": "western-carriers-post-listing-audit-reveals-robust-multi-modal-margins",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "f7b7ab6f3b2232e0",
-   "story": "listing_day",
-   "sector": null,
-   "scene_id": "product:logistics",
-   "setting": "in Kochi",
-   "shot": "medium shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a busy warehouse with forklifts and parcels on conveyor belts",
-   "hint_source": "keyword",
-   "hint_sector": "logistics",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-07T08:52:59",
    "slug": "krn-heat-exchanger-hvac-expansion-signals-strong-export-growth",
    "model": "gemini-2.5-flash-image",
@@ -2820,23 +2802,42 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-10-26T12:58:58",
+   "slug": "meta-equity-raise-what-95b",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "bfbdbf7b5b333536",
+   "story": "stock_move",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Kochi",
+   "shot": "over-the-shoulder shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "META EQUITY RAISE \u00b7 SHARES"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 13.533
+  "2026-10": 13.572
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 235
+  "2026-10": 236
  },
- "provider_seq": 240,
+ "provider_seq": 241,
  "spend": {
-  "2026-10": 0.0796
+  "2026-10": 0.08
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 100,
+   "vision": 101,
    "profile": 66
   }
  }
