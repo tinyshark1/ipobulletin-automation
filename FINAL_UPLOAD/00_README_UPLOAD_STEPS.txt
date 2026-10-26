@@ -1,4 +1,4 @@
-UPLOAD STEPS - checked by Antigravity on 27 Oct 2026 (N31: theme 4.1.17 from 4.0.9 design, hubs 1.3.17, data 1.2.3, accounts 1.0.6, glossary 1.1.1, permalinks 2.0.0, mail 1.9.1)
+UPLOAD STEPS - checked by Antigravity on 27 Oct 2026 (N31: theme 4.1.17 from 4.0.9 design, hubs 1.3.17, data 1.2.3, accounts 1.0.6, glossary 1.1.1, permalinks 2.0.0; ipob-mail 2.0.6 already active on live site)
 ========================================================================================================================
 
 BEFORE YOU START
@@ -10,15 +10,17 @@ UPLOAD ORDER (WP admin > Plugins > Add New > Upload Plugin. If asked, choose "Re
 2. 02_ipob-data-1.2.3.zip       (rejects silent truncation, verifies database option commit, passes stored row counts in response)
 3. 03_ipob-glossary-1.1.1.zip   (68 terms, tooltips with WCAG AA contrast, JSON-LD schemas)
 4. 01_ipob-hubs-1.3.17.zip      (IPO hub pages, thin-hub rules, noindex handling)
-5. 07_ipob-mail-1.9.1.zip       (Morning Brief 07:30 IST window guard, date idempotency tracking, brief send stats)
-6. 04_ipobulletin-v4.1.17.zip   (WP Admin > Appearance > Themes > Upload Theme > Replace active with uploaded:
+5. 04_ipobulletin-v4.1.17.zip   (WP Admin > Appearance > Themes > Upload Theme > Replace active with uploaded:
                                 - 4.0.9 design lineage preserved with modern 4.1.x data backend
                                 - Core4 company hub redesign with date stepper, key facts grid, JSON-LD FAQ
                                 - Strips 49KB stale editor HTML at render time on /upcoming-ipos/
                                 - Displays live open issues banner: "N issues open for bidding today (DD Mon YYYY, IST)"
                                 - /recently-closed-ipos/ shows feed timestamp in IST and marks stale when > 24h
                                 - Category and archive cards fix: eliminates nested <a> tags and research-card clipping, guarantees >= 4.5:1 AA contrast)
-7. 05_ipob-permalinks-2.0.0.zip (HELD: only upload when explicitly instructed)
+6. 05_ipob-permalinks-2.0.0.zip (HELD: only upload when explicitly instructed)
+
+NOTE ON MAIL PLUGIN:
+- The live site already runs ipob-mail 2.0.6 (from origin/main). 07_ipob-mail-1.9.1.zip has been removed as it was older and must not be uploaded.
 
 POST-UPLOAD VERIFICATION
 1. Verify /wp-json/ipob/v1/ipo-data returns full 53+ rows without silent drops.
