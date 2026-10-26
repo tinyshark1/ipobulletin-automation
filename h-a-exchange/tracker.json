@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-26 05:59:03 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-10-26T12:26:11+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'Nifty 50: Global Cues, Key Levels & October 8 Market Outlook'; quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibited claim 'T+6'. Per SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2",
+      "run_id": "40282500065",
+      "run_number": "1650",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 103
+      }
+    },
+    {
       "at": "2026-10-26T11:29:03+05:30",
       "outcome": "published",
       "reason": "#6129",
@@ -1063,15 +1079,6 @@
       "reason": "run ended (failure) without recording an outcome; see the run log",
       "run_id": "39766841809",
       "run_number": "1578",
-      "event": "workflow_dispatch",
-      "source": "wp-observer"
-    },
-    {
-      "at": "2026-10-22T15:27:27+05:30",
-      "outcome": "failed",
-      "reason": "run ended (failure) without recording an outcome; see the run log",
-      "run_id": "39759308441",
-      "run_number": "1577",
       "event": "workflow_dispatch",
       "source": "wp-observer"
     }
