@@ -1,0 +1,55 @@
+name: build-theme-zip
+
+# Manual only. Zips a theme folder from this repo and uploads it as a
+# downloadable artifact on the run page (Actions > build-theme-zip > run >
+# Artifacts). Nothing is pushed to WordPress and nothing is committed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      theme_dir:
+        description: "Theme folder inside the repo"
+        required: true
+        default: "wp-theme/ipobulletin-v4-409"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  zip:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint PHP files
+        run: |
+          set -e
+          test -d "${{ inputs.theme_dir }}"
+          find "${{ inputs.theme_dir }}" -name '*.php' -print0 | xargs -0 -n1 php -l > /tmp/lint.txt || true
+          if grep -v "No syntax errors" /tmp/lint.txt | grep -q "Parse error\|Fatal error"; then
+            cat /tmp/lint.txt
+            echo "PHP lint failed"
+            exit 1
+          fi
+          echo "PHP lint ok"
+      - name: Read theme version
+        id: ver
+        run: |
+          v=$(grep -m1 -i "^ \* Version:" "${{ inputs.theme_dir }}/style.css" | sed 's/.*Version:[[:space:]]*//' | tr -d '\r ')
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Theme version: $v"
+      - name: Build zip
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          base=$(basename "${{ inputs.theme_dir }}")
+          parent=$(dirname "${{ inputs.theme_dir }}")
+          (cd "$parent" && zip -qr "$RUNNER_TEMP/out/${base}-${{ steps.ver.outputs.version }}.zip" "$base")
+          cd "$RUNNER_TEMP/out" && sha256sum *.zip > SHA256SUMS.txt
+          ls -l "$RUNNER_TEMP/out"
+      - name: Upload zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: theme-zip-${{ steps.ver.outputs.version }}
+          path: ${{ runner.temp }}/out/
+          retention-days: 30
