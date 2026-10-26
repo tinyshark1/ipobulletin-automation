@@ -11,7 +11,7 @@ YOU MUST NOT TOUCH: .github/* (any workflow), wp-plugin/ipob-permalinks/* (not i
 1. `git fetch origin`
 2. `git checkout -b theme/v409-n31 origin/theme/v409-fixes`
 3. Bring in the 4.1.x line work that lives on hermes/n29 (head 134e1ae8), WITHOUT switching branches:
-   `git checkout origin/hermes/n29 -- wp-plugin tools tests research n25 n28 n29 n30 h-a-exchange/claude-notes`
+   `git checkout origin/hermes/n29 -- wp-plugin/ipob-data wp-plugin/ipob-hubs wp-plugin/ipob-glossary wp-plugin/ipob-accounts wp-plugin/ipob-mail tools research tests n25 n28 n29`
    Then re-check that wp-theme/ipobulletin-v4-409 is still the 4.0.9 source (it must not be overwritten).
 4. Read the order files for every past round in h-a-exchange/claude-notes/: ORDERS_HERMES_N24_, N24B, N25, N26, N27, N28, N29, N30 (2026-10-25 to 2026-10-27). They are the full list of what was asked. Everything in them is in scope for this build.
 
@@ -104,10 +104,10 @@ Accessibility and speed
 Problem seen 27 Oct: the Morning Brief arrived about 13:08 IST, while the site promises 07:30 IST.
 - Compute the send time with zoneinfo("Asia/Kolkata"): 07:30 IST = 02:00 UTC cron `0 2 * * *` (morning-brief.yml already has this; do not edit the workflow).
 - Send window 07:25 to 08:30 IST. One send per IST date (idempotent: a stored sent-date key).
-- Retry: an extra cron run at `45 2 * * *` (02:45 UTC = 08:15 IST) sends only if today's send has not happened.
+- Retry: no extra cron in this build (AG may not edit `.github/*`). The send must be idempotent, so any later run on the same IST date sends nothing if today's send already happened. Raj may add a retry cron at `45 2 * * *` (02:45 UTC = 08:15 IST) later as a separate decision.
 - The email body says the IST time in words.
 - Find any naive datetime.now()/date() in the send path and make it IST-aware.
-- Tests with a fixed clock: before 07:25 no send, 07:30 send, after send no repeat, retry sends once only when missing.
+- Tests with a fixed clock: before 07:25 no send, 07:30 send, after send no repeat, a repeat run on the same IST date sends nothing.
 - Report: the root cause in one paragraph (WordPress timezone setting, UTC use, or GitHub cron delay). Raj will check WordPress Settings > General > Timezone = Mumbai.
 
 ## 8. Tests and gates (all must pass; fix tests, not the standard)
