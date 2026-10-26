@@ -23,10 +23,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Lint PHP files
+        env:
+          THEME_DIR: ${{ inputs.theme_dir }}
         run: |
           set -e
-          test -d "${{ inputs.theme_dir }}"
-          find "${{ inputs.theme_dir }}" -name '*.php' -print0 | xargs -0 -n1 php -l > /tmp/lint.txt || true
+          test -d "$THEME_DIR"
+          find "$THEME_DIR" -name '*.php' -print0 | xargs -0 -n1 php -l > /tmp/lint.txt || true
           if grep -v "No syntax errors" /tmp/lint.txt | grep -q "Parse error\|Fatal error"; then
             cat /tmp/lint.txt
             echo "PHP lint failed"
@@ -35,16 +37,22 @@ jobs:
           echo "PHP lint ok"
       - name: Read theme version
         id: ver
+        env:
+          THEME_DIR: ${{ inputs.theme_dir }}
         run: |
-          v=$(grep -m1 -i "^ \* Version:" "${{ inputs.theme_dir }}/style.css" | sed 's/.*Version:[[:space:]]*//' | tr -d '\r ')
+          v=$(grep -m1 "Version:" "$THEME_DIR/style.css" | sed 's/.*Version:[[:space:]]*//' | tr -d '\r ')
           echo "version=$v" >> "$GITHUB_OUTPUT"
           echo "Theme version: $v"
       - name: Build zip
+        env:
+          THEME_DIR: ${{ inputs.theme_dir }}
+          VERSION: ${{ steps.ver.outputs.version }}
         run: |
+          set -e
           mkdir -p "$RUNNER_TEMP/out"
-          base=$(basename "${{ inputs.theme_dir }}")
-          parent=$(dirname "${{ inputs.theme_dir }}")
-          (cd "$parent" && zip -qr "$RUNNER_TEMP/out/${base}-${{ steps.ver.outputs.version }}.zip" "$base")
+          base=$(basename "$THEME_DIR")
+          parent=$(dirname "$THEME_DIR")
+          (cd "$parent" && zip -qr "$RUNNER_TEMP/out/${base}-${VERSION}.zip" "$base")
           cd "$RUNNER_TEMP/out" && sha256sum *.zip > SHA256SUMS.txt
           ls -l "$RUNNER_TEMP/out"
       - name: Upload zip
