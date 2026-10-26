@@ -122,3 +122,42 @@ Problem seen 27 Oct: the Morning Brief arrived about 13:08 IST, while the site p
 - n31/REPORT.md with real numbers: rows from API, cleaned, dropped (with reason), merged, pipeline rows, test totals, zip hashes, the Core4 timeline check, the bridge row-count check.
 - Push theme/v409-n31. Do NOT push to main. Do NOT edit workflows; Raj runs the build-theme-zip workflow on the branch and downloads the artifact.
 - Reply once: head commit, test totals, zip list, the bridge 2-row root cause, and anything from the 4.1.x line you could not port to 4.0.9 with the reason.
+
+## 10. Inventory of ready work — integrate or justify each item (nothing left behind)
+These files already exist on hermes/n29 (and theme/v409-fixes for the 4.0.9 folder). For EACH item below, AG either integrates it into this build or writes one line in n31/REPORT.md saying why it is not needed. Silence is not allowed.
+
+Round reports and data (read them, they hold the numbers and rules):
+- n25/API_ISSUES.md (API defects and the fix to request in ipo-bulletin-gcp), n25/REPORT.md, n25/SWITCH_ON.md (manual steps for Raj), n25/exclusions.json (exclusion list, must be used by every list page).
+- n28/DOCUMENTS_SOURCES.md, n28/hub_documents.json (official document links for the hub Documents block), n28/REPORT.md.
+- n29/REPORT.md (live regressions and their status).
+- n30 order (Morning Brief IST) and its tests.
+- tests/fixtures/api_site_bundle_2026-10-25.json (real API fixture; use it for the cleaner, merge and Core4 tests).
+
+Pipeline and tools for the data path:
+- tools/push_ipo_data.py (dry-run, cache, merge, shrink guard, keep-last-known-good, exit codes).
+- tools/ipob_api_client.py (API client).
+- tools/fetch_ipo_documents.py (official document checks, 10 s timeout, 1 s delay).
+- tools/morning_brief.py (Morning Brief send logic; section 7 applies).
+- tools/ipo_alerts.py and tools/find_documents.py (check whether the current build uses them; if yes, integrate and test).
+- tools/n28_apply_part9.py to n28_apply_part13.py, n28_fix_gmp_label.py, n28_fix_taxonomy.py (these applied N28 changes; confirm the same result is present in the 409 theme and do not re-run them blindly).
+- tools/build_n28_packages.py and tools/build_n29_packages.py (packaging scripts; use or replace with one packaging step that produces FINAL_UPLOAD).
+- tools/glossary_import.py and tools/glossary_fill.py (glossary import, 68 terms, dedupe).
+- tools/audit_articles_n27.py, tools/audit_live_noindex.py, tools/audit_noindex_candidates.py, tools/audit_seo_elements.py (N27 audits; run them on the built output).
+- tools/verify_theme_394_zip.py / tools/lint_all_php.py / tools/validate_workflows.py (gates; run the PHP lint on the 409 folder).
+- research/ipo_calendar_updater.py (source of stored page text, see section 5 stale-text rule), research/ipoguru_client.py, research/listed_register.py, research/financial_results_updater.py, research/live_tracker_data.py (check each one is used by the pipeline; any that feed IPO pages must follow the one-list rule).
+
+Plugins (current versions, do not downgrade):
+- wp-plugin/ipob-data (includes/hub-routes.php, ipob-data.php): bridge and routes.
+- wp-plugin/ipob-hubs (includes: api, archives, constituents, hub-data, linking, merges, preview, redirects, rest, retirements, seo, taxonomies, templates, ticker; templates: archive-ipo, hub-ipo, hub-simple, page; PROPOSAL-existing-pages.md, README.md).
+- wp-plugin/ipob-glossary (ipob-glossary.php, assets/glossary.css and glossary.js, data/glossary_terms.json).
+- wp-plugin/ipob-accounts (ipob-accounts.php, includes: admin-settings, avatars, comments, otp, profile, roles; assets: accounts.css, accounts.js, avatars 1-10).
+- wp-plugin/ipob-mail (ipob-mail.php, includes: follow, instant-welcome, referral, resubscribe, tracking, welcome; templates/welcome-day0.json, README.md).
+- wp-plugin/ipob-fixes/ipob-fixes.php (check whether any N24 to N30 fix lives here; if so integrate it).
+
+Out of scope for this release (say so in the report, do not delete):
+- wp-plugin/ipob-permalinks (held until Raj says upload).
+- wp-plugin/ipob-publisher and its dist zips (publisher plugin, not part of the 409 release).
+- wp-plugin/dist/*.zip and wp-plugin/ipob-data-1.0.0.zip (old packages; FINAL_UPLOAD is the only release folder).
+- All other tools/*.py and research/*.py not listed above: these are pre-October helper scripts. AG lists in its report any that it actually used for this build; the rest stay as they are.
+
+Report format for this section (one line per item): name — integrated / not needed — reason or commit.
