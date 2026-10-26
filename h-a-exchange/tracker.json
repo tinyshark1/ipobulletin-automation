@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6701,
+      "title": "India 10-Year G-Sec Yield Hits 3-Year Peak: Why Rates Could Touch 7.75%",
+      "link": "https://ipobulletin.com/2026/10/india-10-year-g-sec-yield-hits.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-26 01:59:04 AM IST"
+    },
+    {
       "id": 6679,
       "title": "Sensex Plunges 1,605 Points: Top 10 Stocks Shed ₹1.55 Lakh Cr Market Cap",
       "link": "https://ipobulletin.com/2026/10/sensex-plunges-points-top-stocks.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/nse-network-security-review-brokers.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-24 07:58:49 AM IST"
-    },
-    {
-      "id": 6363,
-      "title": "BSE 500 Market Sell-Off: 13 Equities Slump 15% to 25% Over 5 Sessions",
-      "link": "https://ipobulletin.com/2026/10/bse-market-sell-off-equities-slump.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-24 06:58:45 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-25 01:59:38 PM IST",
+  "last_updated_at": "2026-10-26 01:59:04 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-25 01:59:38 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-26 01:59:04 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-26T07:29:04+05:30",
+      "outcome": "published",
+      "reason": "#6701",
+      "run_id": "40256638785",
+      "run_number": "1645",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 137,
+        "posts": [
+          6701
+        ]
+      }
+    },
     {
       "at": "2026-10-25T20:29:23+05:30",
       "outcome": "not_due",
@@ -1015,15 +1034,6 @@
       "run_number": "1573",
       "event": "schedule",
       "source": "schedule"
-    },
-    {
-      "at": "2026-10-22T11:27:17+05:30",
-      "outcome": "failed",
-      "reason": "run ended (failure) without recording an outcome; see the run log",
-      "run_id": "39730904412",
-      "run_number": "1572",
-      "event": "workflow_dispatch",
-      "source": "wp-observer"
     }
   ]
 }
