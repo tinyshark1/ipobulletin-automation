@@ -161,3 +161,12 @@ Out of scope for this release (say so in the report, do not delete):
 - All other tools/*.py and research/*.py not listed above: these are pre-October helper scripts. AG lists in its report any that it actually used for this build; the rest stay as they are.
 
 Report format for this section (one line per item): name — integrated / not needed — reason or commit.
+
+## 11. Review of AG's N29 work (hermes/n29, commit 134e1ae8) — inputs for N31
+Verdict from Claude: accepted in principle, with four conditions before N31 relies on it.
+- Carry over (already in this build's inputs): the N29 bridge fix in ipob-data 1.2.3 (explicit row validation, write read-back, stored counts in the response), push_ipo_data.py stored-count check, the upcoming-page render-time banner replacing the 49 KB stale editor HTML, recently-closed feed timestamp in IST with the 24 h stale flag, archive card fix (nested links removed, clipping removed, contrast checked), accounts 1.0.6 wordmark, theme 4.1.16 changes, tests part1 to part5 and the packaged FINAL_UPLOAD files.
+- Condition 1: n29/REPORT.md gives no pytest total. AG must report the pytest count (no PYTHONUTF8) in n31/REPORT.md.
+- Condition 2: the "54 rows" result is from the dry run and a test payload. The live bridge has not been checked since. The live check happens after Raj changes the workflow ref; do not mark N29 item 1 verified until a live bridge read shows the expected rows.
+- Condition 3: remove tools/live_upcoming_content.html (422-line snapshot, not code). Keep the fixture in tests/fixtures instead.
+- Condition 4: the Morning Brief fix (section 7) is not in any commit yet. It is part of N31 and must be built and tested there.
+Version notes for N31: ipob-data is 1.2.3 (N31 may bump it further, never lower); ipob-accounts 1.0.6; theme 4.1.16 on the 4.1.x line, so the 4.0.9-based build is 4.1.17.
