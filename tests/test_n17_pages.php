@@ -86,7 +86,7 @@ function check( $label, $cond, $detail = '' ) {
 	else { $GLOBALS['r']['fail']++; echo "FAIL $label" . ( '' !== $detail ? " [$detail]" : '' ) . "\n"; }
 }
 
-$themeDir = dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4';
+$themeDir = dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409';
 
 // ---- Stub helpers used by templates ----
 function ipob_match_key( $n ) {

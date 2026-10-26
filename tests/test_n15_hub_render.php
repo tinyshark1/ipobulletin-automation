@@ -164,7 +164,7 @@ function ipob_hub_faq_json_ld( $faq ) {
 
 // ---- render, with no content
 ob_start();
-include __DIR__ . '/../wp-theme/ipobulletin-v4/taxonomy-ipob_ipo.php';
+include __DIR__ . '/../wp-theme/ipobulletin-v4-409/taxonomy-ipob_ipo.php';
 $bare = ob_get_clean();
 
 // ---- render, with every optional block filled
@@ -180,7 +180,7 @@ $GLOBALS['r']['meta'] = array(
 	'logo_source' => 'https://core4.example/investors',
 );
 ob_start();
-include __DIR__ . '/../wp-theme/ipobulletin-v4/taxonomy-ipob_ipo.php';
+include __DIR__ . '/../wp-theme/ipobulletin-v4-409/taxonomy-ipob_ipo.php';
 $full = ob_get_clean();
 
 // ---- assertions: the tab bar and every section anchor exist

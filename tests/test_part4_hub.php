@@ -36,7 +36,7 @@ function wpautop( $s ) { return $s; }
 function wp_trim_words( $s, $n = 20 ) { return $s; }
 function wp_strip_all_tags( $s ) { return strip_tags((string)$s); }
 function wp_json_encode( $v ) { return json_encode( $v ); }
-function get_template_directory() { return dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4'; }
+function get_template_directory() { return dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409'; }
 function get_template_directory_uri() { return 'https://ipobulletin.com'; }
 function get_stylesheet_directory() { return get_template_directory(); }
 function get_header() {}

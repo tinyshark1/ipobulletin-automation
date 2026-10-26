@@ -27,7 +27,7 @@ function do_action() {}
 function add_action() {}
 function add_filter() {}
 
-$themeDir = dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4';
+$themeDir = dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409';
 
 /**
  * Extract one function definition from functions.php via string search.

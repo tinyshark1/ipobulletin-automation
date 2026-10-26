@@ -46,7 +46,7 @@ function assert_test( $condition, $msg ) {
 }
 
 // 1. Verify Cache-Control header has max-age=600 (10 minutes)
-$func_src = file_get_contents( dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4/functions.php' );
+$func_src = file_get_contents( dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409/functions.php' );
 assert_test( strpos( $func_src, 'max-age=600' ) !== false, 'functions.php sets Cache-Control max-age=600 (10 minutes)' );
 
 // 2. Extract ipob_is_known_listed, ipob_issue_status, ipob_is_excluded

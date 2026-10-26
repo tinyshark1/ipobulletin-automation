@@ -26,6 +26,7 @@ $comment_mode = get_theme_mod( 'ipob_comment_system', 'option_b' );
 					<span class="article-category-pill"><?php echo esc_html( $valid_cat ); ?></span>
 				<?php endif; ?>
 				<h1 class="article-title"><?php the_title(); ?></h1>
+			<?php echo ipob_hub_chip_html(); ?>
 				
 				<div class="article-byline-row">
 					<div class="author-avatar">IB</div>
@@ -127,4 +128,31 @@ $comment_mode = get_theme_mod( 'ipob_comment_system', 'option_b' );
 	</div>
 </div>
 
+<?php
+// Article JSON-LD structured data (D3)
+if ( function_exists( 'ipob_article_schema' ) ) {
+    echo ipob_article_schema( get_the_ID() );
+} else {
+    $post_id = get_the_ID();
+    $url = get_permalink( $post_id );
+    $img_id = get_post_thumbnail_id( $post_id );
+    $img_url = $img_id ? wp_get_attachment_image_url( $img_id, 'large' ) : '';
+    $author = 'Team IPO Bulletin';
+    $wc = str_word_count( strip_tags( get_the_content( '', '', $post_id ) ) );
+    $schema = array(
+        '@context' => 'https://schema.org',
+        '@type' => 'Article',
+        'headline' => get_the_title( $post_id ),
+        'datePublished' => get_the_date( 'c', $post_id ),
+        'dateModified' => get_the_modified_date( 'c', false, $post_id ),
+        'author' => array( '@type' => 'Organization', 'name' => $author ),
+        'publisher' => array( '@type' => 'Organization', 'name' => 'IPO Bulletin', 'logo' => array( '@type' => 'ImageObject', 'url' => esc_url( home_url( '/favicon-120.png' ) ) ) ),
+        'image' => $img_url ? array( $img_url ) : null,
+        'description' => function_exists( 'wp_trim_words' ) ? wp_trim_words( get_the_content( '', '', $post_id ), 30 ) : '',
+        'wordCount' => $wc,
+        'timeRequired' => 'PT' . ceil( $wc / 200 ) . 'M',
+    );
+    echo '<script type="application/ld+json">' . wp_json_encode( $schema ) . '</script>';
+}
+?>
 <?php get_footer(); ?>

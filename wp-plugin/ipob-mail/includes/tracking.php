@@ -234,6 +234,7 @@ add_action( 'rest_api_init', function () {
 					'paused'       => count( ipob_mail_paused_hashes() ),
 					'unsubscribed' => count( ipob_mail_suppressed() ),
 					'bounced'      => count( ipob_mail_bounced_hashes() ),
+					'brief_sent'   => (object) get_option( 'ipob_mail_brief_sent', array() ),
 				);
 			},
 		),
@@ -248,6 +249,16 @@ add_action( 'rest_api_init', function () {
 					if ( $n && $kind ) {
 						ipob_mail_count( $what, $kind, $n );
 					}
+				}
+				if ( 'brief' === $kind && (int) ( $r['sent'] ?? 0 ) > 0 ) {
+					$sent_log = get_option( 'ipob_mail_brief_sent', array() );
+					$sent_log = is_array( $sent_log ) ? $sent_log : array();
+					$ist_date = sanitize_text_field( (string) ( $r['date'] ?? gmdate( 'Y-m-d', time() + 19800 ) ) );
+					$sent_log[ $ist_date ] = array(
+						'at'   => gmdate( 'Y-m-d H:i:s', time() + 19800 ) . ' IST',
+						'sent' => (int) $r['sent'],
+					);
+					update_option( 'ipob_mail_brief_sent', $sent_log, false );
 				}
 				return array( 'ok' => true );
 			},

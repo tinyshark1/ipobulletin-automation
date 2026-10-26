@@ -81,6 +81,7 @@ def env(monkeypatch, tmp_path):
     for k in ("DIGEST_LIVE", "DIGEST_PREVIEW_TO", "SMTP_USER", "SMTP_PASSWORD", "BREVO_API_KEY", "MAIL_TRANSPORT"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("MAIL_LINK_SECRET", SECRET)
+    monkeypatch.setenv("MORNING_BRIEF_NOW", fx.NOW.isoformat())
     box = send.OutboxSender()
     monkeypatch.setattr(runner, "get_sender", lambda: box)
     monkeypatch.setattr(send.time, "sleep", lambda s: None)
@@ -127,7 +128,7 @@ def test_live_brief_links_are_tracked_once_the_plugin_supports_it(env, monkeypat
     assert runner.main(["--out", str(out), "--send"]) == 0
     assert "/email/c/?" not in box.sent[0].html                       # plugin not confirmed: plain links
     track._CACHE["on"] = True
-    assert runner.main(["--out", str(out), "--send"]) == 0
+    assert runner.main(["--out", str(out), "--send", "--force"]) == 0
     html = box.sent[1].html
     assert "/email/c/?" in html and "/email/o/?" in html and "/email/unsubscribe/?" in html
     assert "/email/c/?" not in box.sent[1].text and "/email/c/?" not in (out / "morning-brief.html").read_text(encoding="utf-8")

@@ -33,7 +33,7 @@ function assert_test( $condition, $msg ) {
 	}
 }
 
-$theme_dir = dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4';
+$theme_dir = dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409';
 
 // 1. Template Files Existence & Markup Structure
 assert_test( file_exists( $theme_dir . '/template-parts/archive-card.php' ), 'archive-card.php partial exists' );

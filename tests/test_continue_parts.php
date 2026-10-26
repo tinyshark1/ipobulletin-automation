@@ -30,7 +30,7 @@ function get_term_link( $t ) { return 'https://ipobulletin.com/ipo/x/'; }
 function post_type_exists() { return false; } function taxonomy_exists( $t ) { return 'ipob_ipo' === $t; }
 if ( ! function_exists( 'current_time' ) ) { function current_time( $t, $gmt = 0 ) { return $t === 'Y-m-d' ? date( 'Y-m-d' ) : ( $t === 'timestamp' ? time() : date( 'Y-m-d H:i:s' ) ); } }
 
-$src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/functions.php' );
+$src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/functions.php' );
 foreach ( array( 'ipob_field_filled', 'ipob_merge_fields', 'ipob_issue_status', 'ipob_status_label', 'ipob_lot_costs', 'ipob_gmp_history', 'ipob_gmp_sparkline', 'ipob_count', 'ipob_filter_open', 'ipob_is_open_now' ) as $fn ) {
 	$start = strpos( $src, 'function ' . $fn . '(' );
 	if ( false === $start ) { echo "MISSING $fn\n"; continue; }
@@ -77,7 +77,7 @@ check( 'the sparkline renders as inline SVG', false !== strpos( ipob_gmp_sparkli
 check( 'one point is not a chart', '' === ipob_gmp_sparkline( array( array( 'gmp' => '5' ) ) ) );
 
 // ---- Part 4: the page and the menu
-$theme = __DIR__ . '/../wp-theme/ipobulletin-v4/';
+$theme = __DIR__ . '/../wp-theme/ipobulletin-v4-409/';
 $page  = file_get_contents( $theme . 'page-recently-closed-ipos.php' );
 check( 'the recently-closed page exists and filters by the one status function', false !== strpos( $page, "=== ipob_issue_status" ) );
 check( 'every row links to its hub', false !== strpos( $page, 'ipob_hub_link_html' ) );

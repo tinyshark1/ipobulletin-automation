@@ -40,7 +40,7 @@ class IPOB_Data {
 }
 function ipob_ipoguru_rows() { return array( 'rows' => array() ); }
 
-$src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/functions.php' );
+$src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/functions.php' );
 foreach ( array( 'ipob_field_filled', 'ipob_merge_fields', 'ipob_issue_status', 'ipob_status_label', 'ipob_all_issues', 'ipob_editor_intro', 'ipob_match_key', 'ipob_hub_url', 'ipob_count', 'ipob_filter_open', 'ipob_is_open_now', 'ipob_short_date' ) as $fn ) {
 	$start = strpos( $src, 'function ' . $fn . '(' );
 	if ( false === $start ) { echo "MISSING $fn\n"; continue; }
@@ -72,11 +72,11 @@ check( 'plain prose survives', false !== strpos( $intro, 'Intro sentence' ) && f
 
 // ---- the templates no longer call the_content for their tables
 foreach ( array( 'page-open-ipos.php', 'page-upcoming-ipos.php', 'page-recently-closed-ipos.php' ) as $tpl ) {
-	$t = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/' . $tpl );
+	$t = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/' . $tpl );
 	check( "$tpl renders its rows from ipob_all_issues()", false !== strpos( $t, 'ipob_all_issues' ) );
 	check( "$tpl never echoes a raw the_content() table", false !== strpos( $t, 'ipob_editor_intro' ) || false === strpos( $t, 'the_content' ) );
 }
-check( 'every name in the rows is linked through the one helper', false !== strpos( file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/page-recently-closed-ipos.php' ), 'ipob_hub_link_html' ) );
+check( 'every name in the rows is linked through the one helper', false !== strpos( file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/page-recently-closed-ipos.php' ), 'ipob_hub_link_html' ) );
 
 echo "\n" . str_repeat( '-', 60 ) . "\n";
 echo ( $GLOBALS['z']['fail'] ? 'FAILURES: ' . $GLOBALS['z']['fail'] : 'ALL TESTS PASSED' ) . ' (' . $GLOBALS['z']['pass'] . " assertions)\n";

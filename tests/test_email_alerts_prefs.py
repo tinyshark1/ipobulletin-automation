@@ -150,6 +150,6 @@ def test_weekly_runner_uses_weekly_audience(monkeypatch, tmp_path):
     monkeypatch.setattr(brief_runner, "get_sender", lambda: box)
     monkeypatch.setattr(send.time, "sleep", lambda s: None)
     monkeypatch.setattr(subscribers, "audience", lambda kind: ["w@example.com"] if kind == "weekly" else ["d@example.com"])
-    assert brief_runner.main(["--weekly", "--out", str(tmp_path), "--send"]) == 0
+    assert brief_runner.main(["--weekly", "--out", str(tmp_path), "--send", "--force"]) == 0
     assert [m.to for m in box.sent] == ["w@example.com"] and (tmp_path / "sunday-roundup.html").exists()
     assert json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))["kind"] == "weekly"

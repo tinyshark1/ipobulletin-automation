@@ -5,7 +5,25 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 get_header();
 
-$listed_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_listed_ipos( 100 ) : array();
+$rows = function_exists( 'ipob_all_issues' ) ? ipob_all_issues() : array();
+$rows = function_exists( 'ipob_fallback_closed_listed' ) ? ipob_fallback_closed_listed( $rows ) : $rows;
+$listed_ipos = array();
+$seen_listed = array();
+foreach ( $rows as $r ) {
+	if ( ! is_array( $r ) || empty( $r['name'] ) ) continue;
+	if ( function_exists( 'ipob_is_excluded' ) && ipob_is_excluded( $r['name'] ) ) continue;
+	$st = function_exists( 'ipob_issue_status' ) ? ipob_issue_status( $r ) : '';
+	if ( in_array( $st, array( 'Listed', 'Recently listed' ), true ) ) {
+		$key = strtolower( trim( $r['slug'] ?? $r['name'] ) );
+		if ( ! isset( $seen_listed[ $key ] ) ) {
+			$seen_listed[ $key ] = true;
+			$listed_ipos[] = $r;
+		}
+	}
+}
+usort( $listed_ipos, function ( $a, $b ) {
+	return strcmp( (string) ( $b['listing_date'] ?? '' ), (string) ( $a['listing_date'] ?? '' ) );
+} );
 ?>
 
 <div class="container" style="padding:24px 0;">
@@ -28,7 +46,7 @@ $listed_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_listed_ipos( 100 ) :
 					<th>Company Name</th>
 					<th>Listing Date</th>
 					<th>Issue Price</th>
-					<th>Listing Price</th>
+					<th>Listing day close</th>
 					<th>Debut Gain %</th>
 				</tr>
 			</thead>
@@ -36,7 +54,7 @@ $listed_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_listed_ipos( 100 ) :
 				<?php if ( ! empty( $listed_ipos ) ) : ?>
 					<?php foreach ( $listed_ipos as $l ) : ?>
 					<tr>
-						<td><strong><?php echo esc_html( $l['name'] ?? '' ); ?></strong></td>
+						<td><strong><?php echo ipob_hub_link_html( $l['name'] ?? '', $l['slug'] ?? '' ); ?></strong></td>
 						<td class="tnum"><?php echo esc_html( ! empty( $l['listing_date'] ) ? date( 'j M Y', strtotime( $l['listing_date'] ) ) : '—' ); ?></td>
 						<td class="tnum"><?php echo ! empty( $l['issue_price'] ) ? ( '₹' . esc_html( $l['issue_price'] ) ) : '—'; ?></td>
 						<td class="tnum"><?php echo ! empty( $l['listing_price'] ) ? ( '₹' . esc_html( $l['listing_price'] ) ) : '—'; ?></td>
@@ -46,7 +64,7 @@ $listed_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_listed_ipos( 100 ) :
 				<?php else : ?>
 					<tr>
 						<td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">
-							Listing performance records updating from exchange database.
+							No recently listed IPOs right now.
 						</td>
 					</tr>
 				<?php endif; ?>

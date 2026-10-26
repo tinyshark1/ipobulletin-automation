@@ -47,7 +47,7 @@ function extract_fn( $filename, $funcname ) {
 	return substr( $src, $start, $i - $start );
 }
 
-$themeDir = dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4';
+$themeDir = dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409';
 $src = $themeDir . '/functions.php';
 
 foreach ( array( 'ipob_match_key', 'ipob_issue_status', 'ipob_get_exclusions', 'ipob_is_excluded' ) as $fn ) {

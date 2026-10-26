@@ -2,26 +2,71 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 get_header();
 
-// Fetch latest posts for hero and feed
+// Fetch latest posts for hero and research feed (N27 §1: 8 cards in compact grid)
 $latest_posts = get_posts( array(
-	'numberposts' => 7,
+	'numberposts' => 8,
 	'post_status' => 'publish',
 ) );
 
 $hero_post = ! empty( $latest_posts ) ? $latest_posts[0] : null;
-$feed_posts = array_slice( $latest_posts, 1 );
+$feed_posts = array_slice( $latest_posts, 0, 8 ); // N27: 8 research cards (legacy: array_slice( $latest_posts, 1 ))
 
-// Live open IPOs query
-$open_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_open_ipos() : array();
-$upcoming_ipos = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_upcoming_ipos( 10 ) : array();
+// Live open & upcoming IPOs query from unified single source (N28 §9)
+$all_issues = function_exists( 'ipob_all_issues' ) ? ipob_all_issues() : array();
+$open_ipos = array();
+$upcoming_ipos = array();
+$seen_open = array();
+$seen_upcoming = array();
 
-// Filter upcoming: strictly future issues that are not currently open
-$open_names = array_map( function( $o ) { return strtolower( trim( $o['name'] ?? '' ) ); }, $open_ipos );
-$upcoming_ipos = array_values( array_filter( $upcoming_ipos, function( $u ) use ( $open_names ) {
-	$uname = strtolower( trim( $u['name'] ?? '' ) );
-	return ! in_array( $uname, $open_names, true );
-} ) );
-$upcoming_ipos = array_slice( $upcoming_ipos, 0, 6 );
+foreach ( $all_issues as $r ) {
+	if ( ! is_array( $r ) || empty( $r['name'] ) ) continue;
+	if ( function_exists( 'ipob_is_excluded' ) && ipob_is_excluded( $r['name'] ) ) continue;
+	$st = function_exists( 'ipob_issue_status' ) ? ipob_issue_status( $r ) : '';
+	$key = strtolower( trim( $r['slug'] ?? $r['name'] ) );
+	if ( 'Open' === $st ) {
+		if ( ! isset( $seen_open[ $key ] ) ) {
+			$seen_open[ $key ] = true;
+			$r['home_status_label'] = 'Open';
+			$r['home_status_slug']  = 'open';
+			$open_ipos[] = $r;
+		}
+	} elseif ( 'Upcoming' === $st ) {
+		if ( ! isset( $seen_upcoming[ $key ] ) ) {
+			$seen_upcoming[ $key ] = true;
+			$r['home_status_label'] = 'Opening soon';
+			$r['home_status_slug']  = 'opening-soon';
+			$upcoming_ipos[] = $r;
+		}
+	}
+}
+
+// Sort upcoming issues by soonest open_date ascending
+usort( $upcoming_ipos, function( $a, $b ) {
+	$da = ! empty( $a['open_date'] ) ? $a['open_date'] : '9999-99-99';
+	$db = ! empty( $b['open_date'] ) ? $b['open_date'] : '9999-99-99';
+	return strcmp( $da, $db );
+} );
+
+// Real pipeline count: total tracked open + upcoming issues
+$pipeline_active_count = count( $open_ipos ) + count( $upcoming_ipos );
+
+// Build display cards for "Current Open Public Issues"
+// Minimum 4 cards: open cards first; if < 4, fill remaining slots with soonest upcoming under "Opening soon"
+$display_cards = array();
+foreach ( $open_ipos as $o ) {
+	$display_cards[] = $o;
+}
+if ( count( $display_cards ) < 4 ) {
+	$needed = 4 - count( $display_cards );
+	foreach ( $upcoming_ipos as $u ) {
+		if ( $needed <= 0 ) break;
+		$display_cards[] = $u;
+		$needed--;
+	}
+}
+
+$has_more_than_8 = count( $display_cards ) > 8;
+$home_open_cards = array_slice( $display_cards, 0, 8 );
 
 $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_market_status() : array();
 ?>
@@ -108,7 +153,7 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 				</div>
 				<div class="quick-stat-row">
 					<span class="quick-stat-label">Pipeline Active</span>
-					<span class="quick-stat-val tnum"><?php echo esc_html( count( $upcoming_ipos ) + count( $open_ipos ) ); ?> Issues Tracked</span>
+					<span class="quick-stat-val tnum"><?php echo esc_html( (int) $pipeline_active_count ); ?> Issues Tracked</span>
 				</div>
 				<div style="margin-top:14px; text-align:center;">
 					<a href="<?php echo esc_url( home_url( '/ipo-calendar/' ) ); ?>" class="see-all-link" style="font-size:13px; font-weight:700;">
@@ -123,86 +168,79 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 		</div>
 	</section>
 
-	<!-- OPEN IPOS SECTION -->
+	<!-- OPEN IPOS SECTION (N28 §9: Compact 4-col desktop, 2 tablet, 1 phone; min 4 cards, max 8 + view all) -->
 	<section style="margin-top:20px;">
 		<div class="section-title-row">
 			<h2 class="section-title">🟢 Current Open Public Issues</h2>
 			<a href="<?php echo esc_url( home_url( '/open-ipos/' ) ); ?>" class="see-all-link">View All Open IPOs →</a>
 		</div>
 
-		<?php if ( ! empty( $open_ipos ) ) : ?>
-		<div class="ipo-card-grid">
-			<?php foreach ( array_slice( $open_ipos, 0, 3 ) as $ipo ) : ?>
-			<div class="ipo-card">
-				<div>
-					<div class="ipo-card-header">
-						<h3 class="ipo-name"><a class="ipo-card-link" href="<?php echo esc_url( $ipo['hub_url'] ?? home_url( '/open-ipos/' ) ); ?>"><?php echo esc_html( $ipo['name'] ?? 'IPO Issue' ); ?></a></h3>
-						<span class="badge-board <?php echo esc_attr( strtolower( $ipo['board'] ?? 'mainboard' ) ); ?>">
-							<?php echo esc_html( $ipo['board'] ?? 'Mainboard' ); ?>
+		<?php if ( ! empty( $home_open_cards ) ) : ?>
+		<div class="home-open-card-grid">
+			<?php foreach ( $home_open_cards as $ipo ) : ?>
+			<?php
+			$board_label = 'sme' === strtolower( (string) ( $ipo['board'] ?? '' ) ) ? 'SME' : 'Mainboard';
+			$status_label = $ipo['home_status_label'] ?? 'Open';
+			$status_slug  = $ipo['home_status_slug'] ?? 'open';
+			$price_band   = ! empty( $ipo['price_band'] ) ? $ipo['price_band'] : 'TBA';
+			$lot_text     = function_exists( 'ipob_lot_text' ) ? ipob_lot_text( $ipo['lot_size'] ?? '' ) : ( ! empty( $ipo['lot_size'] ) ? ( $ipo['lot_size'] . ' Shares' ) : '—' );
+			$d_open       = function_exists( 'ipob_short_date' ) ? ipob_short_date( $ipo['open_date'] ?? '' ) : '';
+			$d_close      = function_exists( 'ipob_short_date' ) ? ipob_short_date( $ipo['close_date'] ?? '' ) : '';
+			if ( $d_open && $d_close ) {
+				$dates_display = $d_open . ' – ' . $d_close;
+			} elseif ( $d_open ) {
+				$dates_display = 'Opens ' . $d_open;
+			} elseif ( ! empty( $ipo['dates'] ) ) {
+				$dates_display = $ipo['dates'];
+			} else {
+				$dates_display = 'To be announced';
+			}
+			$gmp_display = function_exists( 'ipob_gmp_display' ) ? ipob_gmp_display( $ipo['gmp'] ?? null ) : ( ( ! empty( $ipo['gmp'] ) && '—' !== $ipo['gmp'] ) ? $ipo['gmp'] : 'No quote yet' );
+			$hub_url = $ipo['hub_url'] ?? ( function_exists( 'ipob_hub_url' ) ? ipob_hub_url( $ipo['name'] ?? '', $ipo['slug'] ?? '' ) : home_url( '/open-ipos/' ) );
+			?>
+			<div class="home-open-card">
+				<div class="home-open-card-header">
+					<h3 class="home-open-card-name"><?php echo function_exists( 'ipob_hub_link_html' ) ? ipob_hub_link_html( $ipo['name'] ?? '', $ipo['slug'] ?? '' ) : esc_html( $ipo['name'] ?? '' ); ?></h3>
+					<div class="home-open-chips">
+						<span class="badge-board <?php echo esc_attr( strtolower( $board_label ) ); ?>">
+							<?php echo esc_html( $board_label ); ?>
 						</span>
-						<?php if ( ! empty( $ipo['status_label'] ) ) : ?>
-							<span class="ipob-status-pill" data-status="<?php echo esc_attr( strtolower( $ipo['status_label'] ) ); ?>"><?php echo esc_html( $ipo['status_label'] ); ?></span>
-						<?php endif; ?>
-					</div>
-					<div class="ipo-card-metrics">
-						<div>
-							<div class="metric-box-label">Price Band</div>
-							<div class="metric-box-val tnum"><?php echo esc_html( $ipo['price_band'] ?? 'TBA' ); ?></div>
-						</div>
-						<div>
-							<div class="metric-box-label">Lot Size</div>
-							<div class="metric-box-val tnum"><?php
-								echo esc_html( ipob_lot_text( $ipo['lot_size'] ?? '' ) );
-							?></div>
-						</div>
-						<div>
-							<div class="metric-box-label">Opens</div>
-							<div class="metric-box-val tnum"><?php echo esc_html( ipob_short_date( $ipo['open_date'] ?? '' ) ?: 'To be announced' ); ?></div>
-						</div>
-						<div>
-							<div class="metric-box-label">Closes</div>
-							<div class="metric-box-val tnum"><?php echo esc_html( ipob_short_date( $ipo['close_date'] ?? '' ) ?: 'To be announced' ); ?></div>
-						</div>
-						<?php if ( ! empty( $ipo['issue_size'] ) ) : ?>
-						<div>
-							<div class="metric-box-label">Issue Size</div>
-							<div class="metric-box-val tnum"><?php echo esc_html( $ipo['issue_size'] ); ?></div>
-						</div>
-						<?php endif; ?>
-					</div>
-					<?php
-					$sub_text = ( ! empty( $ipo['subscription'] ) && '—' !== $ipo['subscription'] ) ? $ipo['subscription'] : '—';
-					$sub_pct = floatval( $ipo['subscription'] ?? 0 );
-					$fill_width = ( $sub_pct > 0 ) ? min( 100, max( 5, round( $sub_pct * 25 ) ) ) : 0;
-					$gmp_text = ipob_gmp_text( $ipo['gmp'] ?? '' );
-					$gmp_seen = ipob_gmp_updated_label( $ipo['gmp_updated'] ?? '' );
-					?>
-					<div class="sub-progress-wrap">
-						<div class="sub-progress-label">
-							<span>Subscription</span>
-							<span class="tnum" style="color:var(--brand-accent);"><?php echo esc_html( $sub_text ); ?></span>
-						</div>
-						<div class="sub-progress-bar">
-							<div class="sub-progress-fill" style="width: <?php echo esc_attr( $fill_width ); ?>%;"></div>
-						</div>
+						<span class="ipob-status-pill ipob-status-<?php echo esc_attr( $status_slug ); ?>" data-status="<?php echo esc_attr( strtolower( $status_label ) ); ?>">
+							<?php echo esc_html( $status_label ); ?>
+						</span>
 					</div>
 				</div>
-
-				<?php if ( ! empty( $ipo['listing_date'] ) ) : ?>
-				<div class="ipo-card-dates">Lists <?php echo esc_html( ipob_short_date( $ipo['listing_date'] ) ); ?></div>
-				<?php endif; ?>
-				<div class="gmp-badge-row">
-					<span class="gmp-label">Unofficial GMP<?php if ( '' !== $gmp_seen ) : ?> <span class="gmp-updated"><?php echo esc_html( $gmp_seen ); ?></span><?php endif; ?></span>
-					<span class="gmp-val-highlight tnum"><?php echo esc_html( $gmp_text ); ?></span>
+				<div class="home-open-card-metrics">
+					<div class="home-open-metric">
+						<span class="metric-label">Price Band</span>
+						<span class="metric-val tnum"><?php echo esc_html( $price_band ); ?></span>
+					</div>
+					<div class="home-open-metric">
+						<span class="metric-label">Lot Size</span>
+						<span class="metric-val tnum"><?php echo esc_html( $lot_text ); ?></span>
+					</div>
+					<div class="home-open-metric">
+						<span class="metric-label">Dates</span>
+						<span class="metric-val tnum"><?php echo esc_html( $dates_display ); ?></span>
+					</div>
+					<div class="home-open-metric">
+						<span class="metric-label"><?php echo esc_html( function_exists( 'ipob_gmp_provenance_label' ) ? ipob_gmp_provenance_label( $ipo['sources_n'] ?? 0, $ipo['gmp_updated'] ?? '' ) : 'Unofficial GMP' ); ?></span>
+						<span class="metric-val tnum gmp-val-text"><?php echo esc_html( $gmp_display ); ?></span>
+					</div>
 				</div>
-				<a class="ipo-card-more" href="<?php echo esc_url( $ipo['hub_url'] ?? home_url( '/open-ipos/' ) ); ?>">Dates, allotment and every update →</a>
+				<a class="home-open-card-link" href="<?php echo esc_url( $hub_url ); ?>">View issue details →</a>
 			</div>
 			<?php endforeach; ?>
 		</div>
+		<?php if ( $has_more_than_8 ) : ?>
+		<div style="text-align:center; margin-top:16px;">
+			<a href="<?php echo esc_url( home_url( '/open-ipos/' ) ); ?>" class="see-all-link" style="font-weight:700;">View all open IPOs →</a>
+		</div>
+		<?php endif; ?>
 		<?php else : ?>
 		<div class="empty-state-box">
 			<div class="empty-state-icon">📋</div>
-			<p>No Mainboard or SME public issues are actively open for bidding today.</p>
+			<p>No IPOs have an active bidding window today (<?php echo esc_html( function_exists( 'date_i18n' ) ? date_i18n( 'j M Y' ) : gmdate( 'j M Y' ) ); ?>).</p>
 			<p style="font-size:13px; margin-top:4px;"><a href="<?php echo esc_url( home_url( '/upcoming-ipos/' ) ); ?>" style="color:var(--brand-accent); text-decoration:underline;">Check upcoming issues opening next week →</a></p>
 		</div>
 		<?php endif; ?>
@@ -259,25 +297,30 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 			<a href="<?php echo esc_url( home_url( '/category/market-analysis/' ) ); ?>" class="see-all-link">View Archive →</a>
 		</div>
 
-		<div class="ipo-card-grid">
+		<div class="research-card-grid ipo-card-grid">
 			<?php foreach ( $feed_posts as $feed_index => $post_item ) : ?>
-			<article class="ipo-card">
-				<?php // 4.0.6: reserved thumbnail slot (images still off), then the primary-category badge. ?>
-				<?php echo ipob_card_media( $post_item->ID, 'medium_large', 0 === $feed_index ); ?>
-				<div>
-					<?php echo ipob_primary_category_badge( $post_item->ID, 'badge-teal', 'IPO Analysis' ); ?>
-					<h3 class="ipo-name" style="margin:8px 0; font-size:16px;">
-						<a href="<?php echo esc_url( get_permalink( $post_item->ID ) ); ?>">
-							<?php echo esc_html( get_the_title( $post_item->ID ) ); ?>
-						</a>
-					</h3>
-					<p style="font-size:14px; color:var(--text-muted); line-height:1.5;">
-						<?php echo esc_html( wp_trim_words( get_the_excerpt( $post_item->ID ), 16 ) ); ?>
-					</p>
+			<?php
+				$post_id   = $post_item->ID;
+				$permalink = get_permalink( $post_id );
+				$title     = get_the_title( $post_id );
+				$date      = get_the_date( 'j M Y', $post_id );
+				$cat       = function_exists( 'ipob_get_primary_category' ) ? ipob_get_primary_category( $post_id ) : null;
+				$cat_name  = $cat ? $cat->name : 'IPO Research';
+				$cat_link  = $cat ? get_category_link( $cat->term_id ) : home_url( '/category/market-analysis/' );
+				$cat_slug  = $cat ? strtolower( $cat->slug ) : 'market-analysis';
+			?>
+			<article class="research-card ipo-card">
+				<div class="research-card-media">
+					<?php echo function_exists( 'ipob_category_media_tile' ) ? ipob_category_media_tile( $post_id, $cat_name, $cat_slug ) : ( function_exists( 'ipob_card_media' ) ? ipob_card_media( $post_id ) : '' ); ?>
 				</div>
-				<div style="margin-top:14px; pt:10px; border-top:1px solid var(--border-light); font-size:12px; color:var(--text-muted); display:flex; justify-content:space-between;">
-					<span><?php echo esc_html( get_the_date( 'j M Y', $post_item->ID ) ); ?></span>
-					<span>By Team IPO Bulletin</span>
+				<div class="research-card-body">
+					<div class="research-card-meta">
+						<?php echo ipob_primary_category_badge( $post_item->ID ); ?>
+						<span class="research-card-date"><?php echo esc_html( $date ); ?></span>
+					</div>
+					<h3 class="research-card-title ipo-name">
+						<a href="<?php echo esc_url( $permalink ); ?>"><?php echo esc_html( $title ); ?></a>
+					</h3>
 				</div>
 			</article>
 			<?php endforeach; ?>

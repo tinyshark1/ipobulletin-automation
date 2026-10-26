@@ -75,7 +75,7 @@ function get_page_by_path() { return null; }
 function get_posts() { return array(); }
 function wp_date( $f, $ts = null ) { return date( $f, $ts ?? time() ); }
 function number_format_i18n( $n ) { return number_format( (float) $n ); }
-function locate_template( $f ) { return file_exists( __DIR__ . '/../wp-theme/ipobulletin-v4/' . $f ) ? __DIR__ . '/../wp-theme/ipobulletin-v4/' . $f : ''; }
+function locate_template( $f ) { return file_exists( __DIR__ . '/../wp-theme/ipobulletin-v4-409/' . $f ) ? __DIR__ . '/../wp-theme/ipobulletin-v4-409/' . $f : ''; }
 function is_tax( $t = '' ) { return (bool) ( $GLOBALS['m']['is_tax'] ?? false ); }
 function is_singular() { return false; }
 function is_404() { return false; }
@@ -89,7 +89,7 @@ function wp_kses_post( $s ) { return $s; }
 function wpautop( $s ) { return $p = '<p>' . $s . '</p>'; }
 
 require_once __DIR__ . '/../wp-plugin/ipob-data/includes/hub-routes.php';
-function get_template_directory() { return __DIR__ . '/../wp-theme/ipobulletin-v4'; }
+function get_template_directory() { return __DIR__ . '/../wp-theme/ipobulletin-v4-409'; }
 function get_template_directory_uri() { return 'https://ipobulletin.com/wp-content/themes/ipobulletin-v4'; }
 function get_stylesheet_directory_uri() { return get_template_directory_uri(); }
 function wp_enqueue_style() {} function wp_enqueue_script() {} function wp_register_style() {} function wp_register_script() {}
@@ -107,7 +107,7 @@ function wp_trim_words() { return ''; } function wp_strip_all_tags( $s = '' ) { 
 function home_url_ok() {}
 
 // functions.php pulls in the whole data layer; take only the four pure helpers by brace matching
-$theme_src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/functions.php' );
+$theme_src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/functions.php' );
 foreach ( array( 'ipob_field_filled', 'ipob_merge_fields', 'ipob_issue_status', 'ipob_status_label' ) as $fn ) {
 	$start = strpos( $theme_src, 'function ' . $fn . '(' );
 	if ( false === $start ) { continue; }
@@ -170,7 +170,7 @@ check( 'listed a year ago is Listed', 'Listed' === $st( array( 'listing_date' =>
 check( 'the pill wording comes from the same function', 'Open' === ipob_status_label( array( 'open_date' => gmdate( 'Y-m-d', time() - 86400 ), 'close_date' => gmdate( 'Y-m-d', time() + 86400 ) ) ) );
 
 // ------------------------------------------------ Part 2: no list-page links for IPOs
-$theme = realpath( __DIR__ . '/../wp-theme/ipobulletin-v4' );
+$theme = realpath( __DIR__ . '/../wp-theme/ipobulletin-v4-409' );
 $bad   = array();
 foreach ( glob( $theme . '/*.php' ) as $file ) {
 	$src = file_get_contents( $file );

@@ -38,7 +38,7 @@ if ( ! function_exists( 'sanitize_title' ) ) {
 	function sanitize_title( $s ) { return trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( (string) $s ) ), '-' ); }
 }
 if ( ! function_exists( 'get_template_directory' ) ) {
-	function get_template_directory() { return dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4'; }
+	function get_template_directory() { return dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409'; }
 }
 if ( ! function_exists( 'add_action' ) ) { function add_action() {} }
 if ( ! function_exists( 'add_filter' ) ) { function add_filter() {} }
@@ -48,7 +48,7 @@ if ( ! function_exists( 'current_time' ) ) {
 	function current_time( $type ) { return date( $type ); }
 }
 
-require_once dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4/functions.php';
+require_once dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409/functions.php';
 
 echo "--- 1. Testing closed issue qualification (within 30 days & no listing date) ---\n";
 $today = gmdate( 'Y-m-d' );

@@ -93,7 +93,7 @@ if ( ! function_exists( 'number_format_i18n' ) ) { function number_format_i18n( 
 require_once __DIR__ . '/../wp-plugin/ipob-data/ipob-data.php';
 // theme helpers only: functions.php needs the whole theme, so pull ipob_* helpers by running it with stubs
 $theme_helpers = array( 'ipob_issue_status', 'ipob_match_key', 'ipob_status_label', 'ipob_short_date', 'ipob_lot_text', 'ipob_field_filled', 'ipob_merge_fields' );
-$src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/functions.php' );
+$src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/functions.php' );
 foreach ( $theme_helpers as $fn ) {
 	if ( strpos( $src, 'function ' . $fn . '(' ) === false ) continue;
 	if ( function_exists( $fn ) ) continue;
@@ -163,9 +163,9 @@ check( 'an empty date formats as an empty string', '' === ipob_short_date( '' ) 
 check( 'the lot text never says n/a', false === stripos( ipob_lot_text( '' ), 'n/a' ) );
 
 // ---------------------------------------------------------------- 5. every card is clickable
-$hub_url_known = strpos( file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/front-page.php' ), "'hub_url'" ) !== false;
+$hub_url_known = strpos( file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/front-page.php' ), "'hub_url'" ) !== false;
 check( 'the home cards use the hub URL from the data layer', $hub_url_known );
-$tax = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/taxonomy-ipob_ipo.php' );
+$tax = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/taxonomy-ipob_ipo.php' );
 check( 'the hub page renders a dated timeline', false !== strpos( $tax, 'ipob-tl-day' ) && false !== strpos( $tax, 'Jump to date' ) );
 check( 'older days are collapsed, not dropped', false !== strpos( $tax, '<details class="ipob-tl-day"' ) );
 check( 'the timeline paginates past one page', false !== strpos( $tax, 'paginate_links' ) );

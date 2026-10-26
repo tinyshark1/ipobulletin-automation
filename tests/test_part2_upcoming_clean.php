@@ -39,7 +39,7 @@ if ( ! function_exists( 'sanitize_title' ) ) {
 	function sanitize_title( $s ) { return trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( (string) $s ) ), '-' ); }
 }
 if ( ! function_exists( 'get_template_directory' ) ) {
-	function get_template_directory() { return dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4'; }
+	function get_template_directory() { return dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409'; }
 }
 if ( ! function_exists( 'add_action' ) ) { function add_action() {} }
 if ( ! function_exists( 'add_filter' ) ) { function add_filter() {} }
@@ -47,10 +47,13 @@ if ( ! function_exists( 'apply_filters' ) ) { function apply_filters( $t, $v ) {
 if ( ! function_exists( 'add_shortcode' ) ) { function add_shortcode() {} }
 if ( ! function_exists( 'home_url' ) ) { function home_url( $p = '' ) { return 'https://ipobulletin.com' . $p; } }
 
-require_once dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4/functions.php';
+require_once dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409/functions.php';
 
 echo "--- 1. Testing ipob_editor_intro against real live stored text ---\n";
-$html_file = dirname( __DIR__ ) . '/tools/live_upcoming_content.html';
+$html_file = dirname( __DIR__ ) . '/tests/fixtures/live_upcoming_content.html';
+if ( ! file_exists( $html_file ) ) {
+	$html_file = dirname( __DIR__ ) . '/tools/live_upcoming_content.html';
+}
 check( 'live_upcoming_content.html exists for testing', file_exists( $html_file ) );
 
 $raw_html = file_get_contents( $html_file );

@@ -41,7 +41,7 @@ function get_post_meta( $id, $k, $single = true ) { return $GLOBALS['t']['post_m
 function get_term( $id, $tax = '' ) { return (object) array( 'term_id' => $id, 'name' => 'Core4 Engineers', 'taxonomy' => $tax, 'slug' => 'core4-engineers-ipo', 'count' => $GLOBALS['t']['term_count'] ?? 0 ); }
 function get_queried_object() { return get_term( 77, 'ipob_ipo' ); }
 function is_wp_error( $v ) { return false; }
-function locate_template( $f ) { return file_exists( __DIR__ . '/../wp-theme/ipobulletin-v4/' . $f ) ? __DIR__ . '/../wp-theme/ipobulletin-v4/' . $f : ''; }
+function locate_template( $f ) { return file_exists( __DIR__ . '/../wp-theme/ipobulletin-v4-409/' . $f ) ? __DIR__ . '/../wp-theme/ipobulletin-v4-409/' . $f : ''; }
 function get_term_link( $t ) { return 'https://ipobulletin.com/ipo/' . ( is_object( $t ) ? $t->slug : $t ) . '/'; }
 function esc_url( $s ) { return $s; }
 function esc_attr( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES ); }
@@ -73,7 +73,7 @@ function ipob_data_send_hub_header() { $GLOBALS['t']['headers'][] = 'X-IPOB-Temp
 
 require_once __DIR__ . '/../wp-plugin/ipob-data/includes/hub-routes.php';
 
-$theme = __DIR__ . '/../wp-theme/ipobulletin-v4/';
+$theme = __DIR__ . '/../wp-theme/ipobulletin-v4-409/';
 
 // ------------------------------------------------------------------ A. the route
 do_action( 'init' );

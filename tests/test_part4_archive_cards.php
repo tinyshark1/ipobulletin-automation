@@ -45,18 +45,18 @@ if ( ! function_exists( 'get_post_thumbnail_id' ) ) { function get_post_thumbnai
 if ( ! function_exists( 'get_post' ) ) { function get_post( $id = 0 ) { return (object) array( 'ID' => 101, 'post_title' => 'Test Post' ); } }
 if ( ! function_exists( 'get_the_category' ) ) { function get_the_category( $id = 0 ) { return array( (object) array( 'term_id' => 5, 'name' => 'IPO Analysis', 'slug' => 'ipo-analysis' ) ); } }
 if ( ! function_exists( 'get_category_link' ) ) { function get_category_link( $id = 0 ) { return 'https://ipobulletin.com/category/ipo-analysis/'; } }
-if ( ! function_exists( 'get_template_directory' ) ) { function get_template_directory() { return dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4'; } }
+if ( ! function_exists( 'get_template_directory' ) ) { function get_template_directory() { return dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409'; } }
 if ( ! function_exists( 'add_action' ) ) { function add_action() {} }
 if ( ! function_exists( 'add_filter' ) ) { function add_filter() {} }
 if ( ! function_exists( 'apply_filters' ) ) { function apply_filters( $t, $v ) { return $v; } }
 if ( ! function_exists( 'add_shortcode' ) ) { function add_shortcode() {} }
 
 
-require_once dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4/functions.php';
+require_once dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409/functions.php';
 
 echo "--- 1. Testing archive-card.php markup rendering ---\n";
 ob_start();
-require dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4/template-parts/archive-card.php';
+require dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409/template-parts/archive-card.php';
 $html = ob_get_clean();
 
 check( 'archive-card renders non-empty HTML', ! empty( $html ) );
@@ -85,7 +85,7 @@ foreach ( $anchors as $a ) {
 check( 'ZERO nested <a> tags in rendered card', ! $has_nested_anchors );
 
 echo "\n--- 2. Testing CSS rules for card height across breakpoints ---\n";
-$css = file_get_contents( dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4/style.css' );
+$css = file_get_contents( dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409/style.css' );
 
 // Mobile / base .archive-card
 preg_match( '/\.archive-card\s*\{([^}]+)\}/s', $css, $m_base );

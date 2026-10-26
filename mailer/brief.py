@@ -266,7 +266,8 @@ def render_brief(brief: Dict, email: str, secret: str = None, site: str = None) 
         week_start = d - _dt.timedelta(days=6)
         date_label = f"{week_start.day} {week_start.strftime('%b')} – {d.day} {d.strftime('%B %Y')}"
     else:
-        date_label = f"{d.strftime('%A')}, {d.day} {d.strftime('%B %Y')}"
+        time_label = brief["now"].strftime("%H:%M") + " IST"
+        date_label = f"{d.strftime('%A')}, {d.day} {d.strftime('%B %Y')} · {time_label}"
     ctx.update({
         "title": title(brief), "weekly": bool(brief.get("weekly")),
         "date_label": date_label,

@@ -35,7 +35,7 @@ function assert_test( $condition, $msg ) {
 }
 
 // 1. Inspect taxonomy-ipob_ipo.php to verify offline render and attributes
-$tpl = file_get_contents( dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4/taxonomy-ipob_ipo.php' );
+$tpl = file_get_contents( dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409/taxonomy-ipob_ipo.php' );
 
 assert_test( strpos( $tpl, 'id="documents"' ) !== false, 'Hub template contains documents section' );
 assert_test( strpos( $tpl, 'rel="noopener nofollow"' ) !== false || strpos( $tpl, 'rel="nofollow noopener"' ) !== false, 'Download links enforce rel="noopener nofollow"' );

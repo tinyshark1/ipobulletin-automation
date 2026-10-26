@@ -91,7 +91,7 @@ function extract_fn( $filename, $funcname ) {
 	return substr( $src, $start, $i - $start );
 }
 
-$theme_functions = dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4/functions.php';
+$theme_functions = dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409/functions.php';
 foreach ( array( 'ipob_format_gmp_time', 'ipob_gmp_provenance_label', 'ipob_gmp_display' ) as $fn ) {
 	$code = extract_fn( $theme_functions, $fn );
 	if ( $code && ! function_exists( $fn ) ) {

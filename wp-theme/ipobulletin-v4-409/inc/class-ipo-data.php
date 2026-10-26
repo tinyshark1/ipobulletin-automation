@@ -236,7 +236,9 @@ class IPOB_Data {
 				'issue_price'  => isset( $row['issuePrice'] ) ? $row['issuePrice'] : null,
 				'lot_size'     => isset( $row['lotSize'] ) ? $row['lotSize'] : '',
 				'issue_size'   => isset( $row['issueSize']['amount'] ) ? $row['issueSize']['amount'] : '',
-				'subscription' => isset( $sub['timesSubscribed'] ) ? $sub['timesSubscribed'] : null,
+				'subscription'  => isset( $sub['timesSubscribed'] ) ? $sub['timesSubscribed'] : null,
+				'listing_price' => isset( $row['listingPrice'] ) ? $row['listingPrice'] : ( isset( $row['closePrice'] ) ? $row['closePrice'] : null ),
+				'gain_pct'      => isset( $row['gainPct'] ) ? $row['gainPct'] : ( isset( $row['gainedPercentage'] ) ? $row['gainedPercentage'] : null ),
 			);
 		}
 
@@ -344,25 +346,27 @@ class IPOB_Data {
 			}
 		}
 
-		/**
-		 * Fold in the official exchange scrape feed for listed and closed issues.
-		 * Applies 60-day filter to prevent ancient 2024 issues.
+		/** Fold in the official exchange scrape feed for listed and closed issues.
+		 * Listed: recent listings (listing_date < 90 days), requires issue price + symbol.
+		 * Closed: recently closed issues (close_date < 60 days), needs close_date + symbol.
 		 */
-		if ( 'listed' === $status ) {
+		if ( in_array( $status, array( 'listed', 'closed' ), true ) ) {
 			$seen = array();
 			foreach ( $data as $ipo ) {
 				$n = isset( $ipo['companyName'] ) ? $ipo['companyName'] : ( isset( $ipo['name'] ) ? $ipo['name'] : '' );
 				if ( $n ) $seen[ self::normalize_name( $n ) ] = true;
 			}
-			$cutoff_60d = strtotime( '-90 days' );
-			$now = time();
+			$cutoff     = 'closed' === $status ? strtotime( '-60 days' ) : strtotime( '-90 days' );
+			$date_field = 'closed' === $status ? 'close_date'   : 'listing_date';
+			$now        = time();
 
 			foreach ( (array) self::get_exchange_scrape_feed() as $row ) {
-				if ( 'closed' !== strtolower( $row['status'] ) ) continue;
-				if ( ! $row['listing_date'] || $row['issue_price'] === null || ! $row['symbol'] ) continue;
+				if ( $status !== strtolower( isset( $row['status'] ) ? $row['status'] : '' ) ) continue;
+				if ( ! $row[ $date_field ] || ! $row['symbol'] ) continue;
+				if ( 'listed' === $status && null === $row['issue_price'] ) continue;
 
-				$ts = strtotime( $row['listing_date'] );
-				if ( ! $ts || $ts < $cutoff_60d || $ts > $now ) continue;
+				$ts = strtotime( $row[ $date_field ] );
+				if ( ! $ts || $ts < $cutoff || $ts > $now ) continue;
 
 				$key = self::normalize_name( $row['name'] );
 				if ( isset( $seen[ $key ] ) ) continue;
@@ -374,7 +378,9 @@ class IPOB_Data {
 					'issuePrice'  => $row['issue_price'],
 					'listingDate' => $row['listing_date'],
 					'issueSize'   => $row['issue_size'],
-					'board'       => $row['board'],
+					'board'         => $row['board'],
+					'listing_price' => $row['listing_price'] ?? null,
+					'gain_pct'      => $row['gain_pct'] ?? null,
 				);
 			}
 		}
@@ -394,6 +400,8 @@ class IPOB_Data {
 		$bundle    = self::get_bundle_index();
 		$open_list = self::get_calendar_data( 'open' );
 		$upcoming  = self::get_calendar_data( 'upcoming' );
+		$closed_list = self::get_calendar_data( 'closed' );
+		$listed      = self::get_calendar_data( 'listed' );
 
 		$gmp_by_symbol = array();
 		foreach ( (array) $gmp_list as $item ) {
@@ -411,13 +419,28 @@ class IPOB_Data {
 		$merged = array();
 		$seen_names = array();
 
-		foreach ( array_merge( (array) $open_list, (array) $upcoming ) as $ipo ) {
+		foreach ( array_merge( (array) $open_list, (array) $upcoming, (array) $closed_list, (array) $listed ) as $ipo ) {
 			$symbol = strtoupper( isset( $ipo['symbol'] ) ? $ipo['symbol'] : '' );
 			$name   = isset( $ipo['companyName'] ) ? $ipo['companyName'] : ( isset( $ipo['name'] ) ? $ipo['name'] : 'Unnamed IPO' );
 
-			// STRICT HARD FILTER: Exclude already-listed companies from upcoming and open
-			if ( self::is_already_listed( $name, $symbol ) ) {
+			$st = strtolower( isset( $ipo['status'] ) ? $ipo['status'] : '' );
+
+			// STRICT HARD FILTER: Exclude already-listed companies from upcoming and open only.
+			// (closed/listed issues are already known-listed; do not filter them out.)
+			if ( in_array( $st, array( 'open', 'upcoming' ), true ) && self::is_already_listed( $name, $symbol ) ) {
 				continue;
+			}
+
+			// Cut-off: closed issues within 60 days, listed issues within 90 days.
+			if ( 'closed' === $st ) {
+				$close_raw = isset( $ipo['closeDate'] ) ? $ipo['closeDate'] : ( isset( $ipo['endDate'] ) ? $ipo['endDate'] : '' );
+				$close_ts  = strtotime( (string) $close_raw );
+				if ( ! $close_ts || $close_ts < strtotime( '-60 days' ) ) continue;
+			}
+			if ( 'listed' === $st ) {
+				$listing_raw = isset( $ipo['listingDate'] ) ? $ipo['listingDate'] : '';
+				$listing_ts  = strtotime( (string) $listing_raw );
+				if ( ! $listing_ts || $listing_ts < strtotime( '-90 days' ) ) continue;
 			}
 
 			$gmp    = isset( $gmp_by_symbol[ $symbol ] ) ? $gmp_by_symbol[ $symbol ] : null;
@@ -460,7 +483,16 @@ class IPOB_Data {
 		$settings = self::settings();
 		if ( ! empty( $settings['enable_community_gmp_feed'] ) ) {
 			foreach ( (array) self::get_investorgain_gmp_feed() as $exp ) {
-				if ( ! in_array( strtolower( $exp['status'] ), array( 'open', 'upcoming' ), true ) ) continue;
+				$ig_st = strtolower( $exp['status'] );
+				if ( 'closed' === $ig_st ) {
+					$ig_close_ts = strtotime( $exp['close_date'] ?? '' );
+					if ( ! $ig_close_ts || $ig_close_ts < strtotime( '-60 days' ) ) continue;
+				}
+				if ( 'listed' === $ig_st ) {
+					$ig_list_ts = strtotime( $exp['listing_date'] ?? '' );
+					if ( ! $ig_list_ts || $ig_list_ts < strtotime( '-90 days' ) ) continue;
+				}
+				if ( ! in_array( $ig_st, array( 'open', 'upcoming', 'closed', 'listed' ), true ) ) continue;
 				$key = self::normalize_name( $exp['name'] );
 				if ( isset( $seen_names[ $key ] ) ) continue;
 
@@ -509,8 +541,17 @@ class IPOB_Data {
 				}
 				continue;
 			}
-			if ( ! in_array( strtolower( $row['status'] ), array( 'open', 'upcoming' ), true ) ) continue;
-			if ( self::is_already_listed( $row['name'], $row['symbol'] ) ) continue;
+			$st = strtolower( $row['status'] );
+			if ( 'closed' === $st ) {
+				$close_ts = strtotime( $row['close_date'] ?? '' );
+				if ( ! $close_ts || $close_ts < strtotime( '-60 days' ) ) continue;
+			}
+			if ( 'listed' === $st ) {
+				$listing_ts = strtotime( $row['listing_date'] ?? '' );
+				if ( ! $listing_ts || $listing_ts < strtotime( '-90 days' ) ) continue;
+			}
+			if ( ! in_array( $st, array( 'open', 'upcoming', 'closed', 'listed' ), true ) ) continue;
+			if ( in_array( $st, array( 'open', 'upcoming' ), true ) && self::is_already_listed( $row['name'], $row['symbol'] ) ) continue;
 
 			$seen_names[ $key ] = true;
 			$merged[] = array(
@@ -525,6 +566,9 @@ class IPOB_Data {
 				'close_date'   => $row['close_date'],
 				'listing_date' => $row['listing_date'],
 				'lot_size'     => self::pick_lot( array( $row['lot_size'], isset( $bundle['lot'][ $key ] ) ? $bundle['lot'][ $key ] : null ) ),
+				'issue_price'  => isset( $row['issue_price'] ) ? $row['issue_price'] : null,
+				'listing_price'=> isset( $row['listing_price'] ) ? $row['listing_price'] : null,
+				'gain_pct'     => isset( $row['gain_pct'] ) ? $row['gain_pct'] : null,
 				'gmp'          => isset( $bundle['gmp'][ $key ] ) ? $bundle['gmp'][ $key ]['gmp'] : null,
 				'gmp_percent'  => isset( $bundle['gmp'][ $key ] ) ? $bundle['gmp'][ $key ]['percent'] : null,
 				'gmp_source'   => isset( $bundle['gmp'][ $key ] ) ? $bundle['gmp'][ $key ]['source'] : null,
@@ -546,6 +590,12 @@ class IPOB_Data {
 				if ( ! $push ) {
 					continue;
 				}
+				// Part 0b: field-level merge - an empty placeholder never masks a filled value, and a GMP of 0
+				// with a fresh timestamp counts as a real quote.
+				$mrow = ipob_merge_fields( $mrow, $push, array(
+					'open_date', 'close_date', 'allotment_date', 'listing_date', 'issue_size', 'price_band',
+					'lot_size', 'subscription', 'gmp', 'gmp_updated', 'board', 'status', 'source', 'sources_n',
+				) );
 				foreach ( array( 'open_date', 'close_date', 'allotment_date', 'listing_date', 'issue_size', 'price_band' ) as $f ) {
 					if ( empty( $mrow[ $f ] ) && ! empty( $push[ $f ] ) ) {
 						$mrow[ $f ] = $push[ $f ];
@@ -676,6 +726,17 @@ class IPOB_Data {
 	/** Helper for v4 templates: returns array of recently listed IPOs */
 	public static function get_listed_ipos( $limit = 60 ) {
 		$listed = self::get_calendar_data( 'listed' );
+
+		// Sort by listing date descending (newest first).
+		usort( $listed, function ( $a, $b ) {
+			$da = strtotime( $a['listingDate'] ?? $a['listing_date'] ?? '' );
+			$db = strtotime( $b['listingDate'] ?? $b['listing_date'] ?? '' );
+			if ( ! $da && ! $db ) return 0;
+			if ( ! $da ) return 1;
+			if ( ! $db ) return -1;
+			return $db <=> $da;
+		} );
+
 		$formatted = array();
 
 		foreach ( array_slice( (array) $listed, 0, $limit ) as $l ) {
@@ -690,6 +751,16 @@ class IPOB_Data {
 			if ( $perf && $perf['listing_gain'] !== null ) {
 				$gain_str = ( $perf['listing_gain'] >= 0 ? '+' : '' ) . number_format( $perf['listing_gain'], 2 ) . '%';
 				$listing_price = $perf['ltp'] ? number_format( $perf['ltp'], 2 ) : '—';
+			} elseif ( ! empty( $l['listing_price'] ) || ! empty( $l['gain_pct'] ) ) {
+				if ( ! empty( $l['listing_price'] ) ) {
+					$listing_price = number_format( (float) $l['listing_price'], 2 );
+				}
+				if ( ! empty( $l['gain_pct'] ) ) {
+					$gain_str = ( $l['gain_pct'] >= 0 ? '+' : '' ) . number_format( (float) $l['gain_pct'], 2 ) . '%';
+				} elseif ( $issue_price && (float) $issue_price > 0 && ! empty( $l['listing_price'] ) ) {
+					$gain = ( ( (float) $l['listing_price'] - (float) $issue_price ) / (float) $issue_price ) * 100;
+					$gain_str = ( $gain >= 0 ? '+' : '' ) . number_format( $gain, 2 ) . '%';
+				}
 			}
 
 			$formatted[] = array(

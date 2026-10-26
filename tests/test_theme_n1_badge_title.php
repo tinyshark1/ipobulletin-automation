@@ -174,7 +174,7 @@ function get_search_query( $escaped = true ) { return $GLOBALS['ipob_test']['sea
  * 2. Load the real theme code
  * ------------------------------------------------------------------------- */
 
-$theme = __DIR__ . '/../wp-theme/ipobulletin-v4';
+$theme = __DIR__ . '/../wp-theme/ipobulletin-v4-409';
 require_once $theme . '/functions.php';
 
 /* ---------------------------------------------------------------------------
@@ -234,7 +234,7 @@ $GLOBALS['ipob_test_mode'] = $ipob_test_mode;
 function ipob_test_render_front_page() {
 	global $theme;
 	ob_start();
-	include __DIR__ . '/../wp-theme/ipobulletin-v4/front-page.php';
+	include __DIR__ . '/../wp-theme/ipobulletin-v4-409/front-page.php';
 	return ob_get_clean();
 }
 
@@ -401,7 +401,7 @@ check( 'the GMP label carries the update time the feed gives', 'Updated 23 Oct 2
 check( 'no time means no label', '' === ipob_gmp_updated_label( '' ) );
 
 // --- the templates really use those helpers ---------------------------------
-$fp = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/front-page.php' );
+$fp = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/front-page.php' );
 check( 'the homepage card uses the badge helper', false !== strpos( $fp, 'ipob_primary_category_badge( $post_item->ID' ) );
 check( 'the hero uses the hero-badge helper (category for IPO Guides, else Top Market Story)', false !== strpos( $fp, 'ipob_hero_badge( $hero_post->ID' ) );
 check( 'the homepage card uses the lot helper', false !== strpos( $fp, 'ipob_lot_text( $ipo[' ) );
@@ -409,7 +409,7 @@ check( 'the homepage card labels the GMP unofficial', false !== strpos( $fp, 'Un
 check( 'the homepage no longer vendors a source name', false === strpos( $fp, 'Yahoo' ) && false === strpos( $fp, 'Data: NSE/BSE' ) );
 
 foreach ( array( 'archive.php', 'search.php' ) as $tpl ) {
-	$src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/' . $tpl );
+	$src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/' . $tpl );
 	check( $tpl . ' uses the badge helper', false !== strpos( $src, 'ipob_primary_category_badge(' ) );
 }
 
@@ -433,8 +433,8 @@ ob_start();
 ipob_ticker_guard();
 $guard = ob_get_clean();
 check( 'the ticker guard is printed after the Customizer CSS', false !== strpos( $guard, 'ipob-ticker-guard' ) && false !== strpos( $guard, '.ticker-bar{display:block !important' ), $guard );
-check( 'the guard is hooked at wp_head priority 999', false !== strpos( file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/functions.php' ), "add_action( 'wp_head', 'ipob_ticker_guard', 999 )" ) );
-check( 'the old ticker mod is never read at render time', false === strpos( file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/header.php' ), 'ipob_enable_live_ticker' ) );
+check( 'the guard is hooked at wp_head priority 999', false !== strpos( file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/functions.php' ), "add_action( 'wp_head', 'ipob_ticker_guard', 999 )" ) );
+check( 'the old ticker mod is never read at render time', false === strpos( file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/header.php' ), 'ipob_enable_live_ticker' ) );
 
 // --- thumbnails ---------------------------------------------------------------
 $GLOBALS['ipob_test_filter_overrides'] = array();
@@ -492,12 +492,12 @@ check( 'the filter can still switch images off', '' === ipob_card_media( 601 ) )
 $GLOBALS['ipob_test_filter_overrides'] = array();
 
 // --- OG fallback uses the same helper ----------------------------------------
-$fn = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/functions.php' );
+$fn = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/functions.php' );
 check( 'og:image falls back to the card thumbnail', 3 === substr_count( $fn, 'ipob_card_thumbnail( get_the_ID()' ), (string) substr_count( $fn, 'ipob_card_thumbnail( get_the_ID()' ) );
 
 // --- lot size: the calendar row's minQty is the number Raj saw ----------------
 check( 'minQty 1200 from the calendar becomes a lot size', 1200 === IPOB_Data_Stub::pick_lot_test( array( 1200, null ) ) );
-$data_src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4/inc/class-ipo-data.php' );
+$data_src = file_get_contents( __DIR__ . '/../wp-theme/ipobulletin-v4-409/inc/class-ipo-data.php' );
 check( 'the calendar branch reads minQty', false !== strpos( $data_src, 'minQty' ) );
 check( 'the exchange branch reads lotSize', false !== strpos( $data_src, 'lotSize' ) );
 

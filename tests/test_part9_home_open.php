@@ -41,7 +41,7 @@ function assert_test( $condition, $msg ) {
 }
 
 // 1. Verify CSS rules in style.css for 4-col desktop, 2-col tablet, 1-col phone
-$css = file_get_contents( dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4/style.css' );
+$css = file_get_contents( dirname( __DIR__ ) . '/wp-theme/ipobulletin-v4-409/style.css' );
 assert_test( strpos( $css, '.home-open-card-grid' ) !== false, 'style.css defines .home-open-card-grid' );
 assert_test( preg_match( '/\.home-open-card-grid\s*\{[^}]*grid-template-columns:\s*1fr;/s', $css ), 'Default mobile is 1 column' );
 assert_test( preg_match( '/@media\s*\(min-width:\s*600px\)\s*\{\s*\.home-open-card-grid\s*\{[^}]*repeat\(2,\s*1fr\)/s', $css ), 'Tablet breakpoint (600px) is 2 columns' );

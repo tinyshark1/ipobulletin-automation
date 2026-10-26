@@ -70,6 +70,18 @@ foreach ( (array) $listed as $ipo ) {
 		</p>
 	</header>
 
+	<?php
+	$tr = function_exists( 'ipob_data_get' ) ? ( ipob_data_get()['data']['track_record'] ?? array() ) : array();
+	$tr_measured = isset( $tr['ipos_measured'] ) ? (int) $tr['ipos_measured'] : 0;
+	$tr_within10 = isset( $tr['within_10_count'] ) ? (int) $tr['within_10_count'] : ( ( $tr_measured > 0 && isset( $tr['within_10_pct'] ) ) ? (int) round( $tr_measured * floatval( $tr['within_10_pct'] ) / 100 ) : 0 );
+	if ( $tr_measured > 0 && $tr_within10 > 0 ) :
+	?>
+		<div class="gmp-track-record-banner" style="display:inline-flex; align-items:center; gap:8px; margin-bottom:16px; padding:8px 14px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25); border-radius:6px; font-size:13px; color:var(--text-dark, #0f172a); font-weight:500;">
+			<span>🎯</span>
+			<span>Our GMP was within 10% of listing price for <strong><?php echo esc_html( $tr_within10 ); ?></strong> of <strong><?php echo esc_html( $tr_measured ); ?></strong> IPOs</span>
+		</div>
+	<?php endif; ?>
+
 	<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
 		<input type="search" id="ipob-table-search" placeholder="Search GMP tracker by company…" class="ipob-search-input" style="padding:8px 14px; border:1px solid var(--border-color); border-radius:8px; width:100%; max-width:320px; font-size:13px;">
 	</div>
@@ -107,11 +119,11 @@ foreach ( (array) $listed as $ipo ) {
 							}
 						}
 					} elseif ( ! $is_listed ) {
-						$gmp_str = 'Estimating';
+						$gmp_str = 'No quote yet';
 					}
 					?>
 					<tr>
-						<td><strong><?php echo esc_html( $r['name'] ?? '' ); ?></strong></td>
+						<td><strong><?php echo ipob_hub_link_html( $r['name'] ?? '', $r['slug'] ?? '' ); ?></strong></td>
 						<td><span class="badge-board"><?php echo esc_html( ucfirst( $r['board'] ?? 'Mainboard' ) ); ?></span></td>
 						<td class="tnum"><?php echo esc_html( $r['price_band'] ?: '—' ); ?></td>
 						<td class="tnum" style="color:var(--color-gain); font-weight:700;">

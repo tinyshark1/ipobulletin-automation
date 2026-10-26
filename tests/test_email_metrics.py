@@ -65,7 +65,7 @@ def test_live_sends_are_recorded_by_kind(monkeypatch, tmp_path):
     monkeypatch.setattr(runner, "get_sender", lambda: box)
     monkeypatch.setattr(send.time, "sleep", lambda s: None)
     monkeypatch.setattr(subscribers, "audience", lambda kind: ["a@example.com", "b@example.com"])
-    assert runner.main(["--out", str(tmp_path), "--send"]) == 0
+    assert runner.main(["--out", str(tmp_path), "--send", "--force"]) == 0
     assert stats.RECORDED == [("brief", 2)]
 
 

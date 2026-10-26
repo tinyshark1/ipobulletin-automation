@@ -4,9 +4,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PHP_EXE = ROOT / "scratch" / "php" / "php.exe"
+php_cmd = str(PHP_EXE) if PHP_EXE.exists() else "php"
 
 targets = [
-    ROOT / "wp-theme" / "ipobulletin-v4",
+    ROOT / "wp-theme" / "ipobulletin-v4-409",
     ROOT / "wp-plugin" / "ipob-hubs",
     ROOT / "wp-plugin" / "ipob-accounts"
 ]
@@ -20,7 +21,7 @@ for target in targets:
             if f.endswith(".php"):
                 total += 1
                 p = os.path.join(root, f)
-                res = subprocess.run([str(PHP_EXE), "-l", p], capture_output=True, text=True)
+                res = subprocess.run([php_cmd, "-l", p], capture_output=True, text=True)
                 if res.returncode != 0:
                     errors.append((p, res.stderr or res.stdout))
 
