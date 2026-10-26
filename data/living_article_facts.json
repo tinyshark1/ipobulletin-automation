@@ -93,10 +93,10 @@
     "updated_at": "2026-10-19T16:27:42.553719+05:30"
   },
   "6129": {
-    "hash": "e844abc3d0294eb20938f4a42e1c2a91dd917838274dd38e38dfb3069dafb04d",
+    "hash": "5d41ff484c3efe6754368f351bf77c75b38c706929c5bd5a0c3226cb3bea42bb",
     "facts": {
       "milestone": "awaiting-listing",
-      "total_sub": "12.45x",
+      "total_sub": "22.19x",
       "qib_sub": "70.55x",
       "nii_sub": "14.00x",
       "retail_sub": "2.72x",
@@ -107,7 +107,7 @@
       "issue_size": "{'shares': None, 'amount': None} Cr",
       "reason": "Issue closed, awaiting allotment and listing"
     },
-    "updated_at": "2026-10-24T10:29:16.590587+05:30"
+    "updated_at": "2026-10-26T11:28:59.886237+05:30"
   },
   "4762": {
     "hash": "b088938ad8938d214194648b35f00d442e5639c0e410d01076b30a3efcc004a9",
