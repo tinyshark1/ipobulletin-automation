@@ -71,6 +71,12 @@
   "updated": "2026-10-13",
   "what_it_does": "bankers in suits and ties around a large conference table, reviewing financial charts and reports on laptops"
  },
+ "diwali muhurat picks": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-10-27",
+  "what_it_does": "financial analysts sitting around a conference table reviewing stock charts on laptops"
+ },
  "employee": {
   "confidence": "high",
   "sector": "financial_services",

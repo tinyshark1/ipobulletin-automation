@@ -1,13 +1,13 @@
 {
-  "last_updated": "2026-10-27T12:17:53.100297+05:30",
+  "last_updated": "2026-10-27T13:28:49.709795+05:30",
   "open_count": 3,
   "upcoming_count": 2,
   "pipeline_count": 37,
   "awaiting_listing_count": 2,
   "benchmark_quotes": {
-    "BAJAJHFL.NS": 78.89,
-    "PREMIERENE.NS": 844.95,
-    "OLAELEC.NS": 33.54
+    "BAJAJHFL.NS": 78.55,
+    "PREMIERENE.NS": 834.8,
+    "OLAELEC.NS": 33.44
   },
   "gmp_rows": 7,
   "subscription_rows": 1,
