@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-07T13:51:57",
-   "slug": "indian-ipo-market-why-demand-remains-robust-amidst-broader-weakness",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "26f6465f17373213",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:neutral:0",
-   "setting": "in Kolkata",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-07T14:50:47",
    "slug": "acme-india-ipo-allotment-how-to-check-status-listing-day-outlook",
    "model": "gemini-3.1-flash-image",
@@ -2824,24 +2806,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "DIWALI MUHURAT PICKS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-27T11:58:39",
+   "slug": "mazagon-dock-share-price-drops",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0b139199b9b14181",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:steel",
+   "setting": "in Delhi NCR",
+   "shot": "wide establishing shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "naval shipbuilders welding massive steel hulls inside a large industrial shipyard dry",
+   "hint_source": "profile",
+   "hint_sector": "steel",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MAZAGON DOCK SHARE PRICE \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 13.773
+  "2026-10": 13.84
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 239
+  "2026-10": 240
  },
- "provider_seq": 244,
+ "provider_seq": 245,
  "spend": {
-  "2026-10": 0.082
+  "2026-10": 0.083
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 103,
-   "profile": 68
+   "vision": 104,
+   "profile": 69
   }
  }
 }
