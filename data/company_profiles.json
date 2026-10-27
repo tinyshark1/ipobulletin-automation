@@ -41,6 +41,12 @@
   "updated": "2026-10-13",
   "what_it_does": "economists in a meeting room discussing charts and data projections on screens and whiteboards"
  },
+ "bombay coated special steels": {
+  "confidence": "high",
+  "sector": "steel_manufacturing",
+  "updated": "2026-10-27",
+  "what_it_does": "industrial workers handling heavy steel coils on a factory floor with overhead cranes"
+ },
  "bonfiglioli transmissions": {
   "confidence": "high",
   "sector": "industrial_manufacturing",

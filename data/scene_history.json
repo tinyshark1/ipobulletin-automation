@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-07T14:50:47",
-   "slug": "acme-india-ipo-allotment-how-to-check-status-listing-day-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3131712119110118",
-   "story": "allotment",
-   "sector": null,
-   "scene_id": "story:neutral:3",
-   "setting": "in Kochi",
-   "shot": "high-angle overhead shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true
-  },
-  {
    "date": "2026-10-07T17:50:51",
    "slug": "sebi-t3-faster-allotment-listing-boosts-investor-liquidity",
    "model": "gemini-3.1-flash-image",
@@ -2825,24 +2807,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MAZAGON DOCK SHARE PRICE \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-27T13:33:54",
+   "slug": "bombay-coated-special-steels-ipo",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "290f4f19cddb33a3",
+   "story": "ipo_open",
+   "sector": "power_steel",
+   "scene_id": "product:steel",
+   "setting": "in Bengaluru",
+   "shot": "medium shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "industrial workers handling heavy steel coils on a factory floor with overhead cranes",
+   "hint_source": "profile",
+   "hint_sector": "steel",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BOMBAY COATED & SPECIAL STEELS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 13.84
+  "2026-10": 13.907
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 240
+  "2026-10": 241
  },
- "provider_seq": 245,
+ "provider_seq": 246,
  "spend": {
-  "2026-10": 0.083
+  "2026-10": 0.084
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 104,
-   "profile": 69
+   "vision": 105,
+   "profile": 70
   }
  }
 }
