@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6800,
+      "title": "JPMorgan Asset Management: Why US Treasuries Offer Up to 8% Returns",
+      "link": "https://ipobulletin.com/2026/10/jpmorgan-asset-management-us-treasuries.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-27 03:59:37 AM IST"
+    },
+    {
       "id": 6791,
       "title": "Ajwa Projects IPO: Issue Structure, Issue Size, Dates & DRHP Details",
       "link": "https://ipobulletin.com/2026/10/ajwa-projects-ipo-issue-structure.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/indian-ipo-pipeline-focus-valuation.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-25 12:46:09 PM IST"
-    },
-    {
-      "id": 6665,
-      "title": "Peter Lynch Stock Strategy: Core Rules for Evaluating Business Fundamentals",
-      "link": "https://ipobulletin.com/2026/10/peter-lynch-stock-strategy-core.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-25 11:59:27 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-27 02:59:29 AM IST",
+  "last_updated_at": "2026-10-27 03:59:37 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-27 02:59:29 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-27 03:59:37 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-27T09:29:37+05:30",
+      "outcome": "published",
+      "reason": "#6800",
+      "run_id": "40446961995",
+      "run_number": "1666",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          6800
+        ]
+      }
+    },
     {
       "at": "2026-10-27T08:29:29+05:30",
       "outcome": "published",
@@ -1165,25 +1184,6 @@
         "candidates": 118,
         "posts": [
           5766
-        ]
-      }
-    },
-    {
-      "at": "2026-10-23T12:29:26+05:30",
-      "outcome": "published",
-      "reason": "#5158",
-      "run_id": "39914616097",
-      "run_number": "1593",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          5158
         ]
       }
     }

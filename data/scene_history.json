@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-07T10:52:22",
-   "slug": "institutional-lock-in-sebis-dual-rule-post-listing-volatility-impact",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9f5f3f3b1b3b1f1f",
-   "story": "listing_day",
-   "sector": "exchanges",
-   "scene_id": "story:listing_day:3",
-   "setting": "in Jaipur",
-   "shot": "medium shot",
-   "light": "bright midday light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-07T11:50:22",
    "slug": "indian-equities-global-cues-rbi-hike-key-factors-driving-todays-volatility",
    "model": "gemini-2.5-flash-image",
@@ -2822,23 +2804,42 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "AJWA PROJECTS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-27T03:59:30",
+   "slug": "jpmorgan-asset-management-us-treasuries",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "343666e6c70e6f27",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:amc_broking",
+   "setting": "in Coimbatore",
+   "shot": "over-the-shoulder shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
+   "hint_source": "keyword",
+   "hint_sector": "amc_broking",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "JPMORGAN ASSET MANAGEMENT \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 13.639
+  "2026-10": 13.706
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 237
+  "2026-10": 238
  },
- "provider_seq": 242,
+ "provider_seq": 243,
  "spend": {
-  "2026-10": 0.0806
+  "2026-10": 0.081
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 101,
+   "vision": 102,
    "profile": 67
   }
  }

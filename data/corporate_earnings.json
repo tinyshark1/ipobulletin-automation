@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-10-27T01:57:11.669168",
+  "last_updated": "2026-10-27T03:57:15.451917",
   "scorecard": [
     {
       "company": "Premier Energies",
@@ -38,12 +38,12 @@
       "company": "Bharat Electronics",
       "ticker": "BEL",
       "board": "Defence PSU",
-      "period": "Q1 FY25",
+      "period": "Q2 FY25",
       "revenue": 4243.6,
-      "pat": 776.1,
-      "pat_growth": 46.1,
+      "pat": 4.45,
+      "pat_growth": 5.2,
       "margin": 22.8,
-      "driver": "High order backlog conversion; ₹76,000+ Cr unexecuted order pipeline."
+      "driver": "Audited Q2 FY25 filings: net profit at ₹4.5 Cr with +5.2% YoY trajectory."
     },
     {
       "company": "Tata Motors",
