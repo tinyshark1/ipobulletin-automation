@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6536,
+      "title": "[LIVING UPDATE] BLS Polymers IPO: ₹255 Cr Issue, Issue Size, Dates & DRHP Details",
+      "link": "https://ipowatch.in/bls-polymers-ipo-gmp-grey-market-premium/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-27 04:57:44 AM IST"
+    },
+    {
       "id": 6800,
       "title": "JPMorgan Asset Management: Why US Treasuries Offer Up to 8% Returns",
       "link": "https://ipobulletin.com/2026/10/jpmorgan-asset-management-us-treasuries.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/sensex-plunges-points-top-stocks.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-25 01:59:38 PM IST"
-    },
-    {
-      "id": 6671,
-      "title": "Indian IPO Pipeline in Focus: Valuation Scrutiny Rises Across New Issues",
-      "link": "https://ipobulletin.com/2026/10/indian-ipo-pipeline-focus-valuation.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-25 12:46:09 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-27 03:59:37 AM IST",
+  "last_updated_at": "2026-10-27 04:57:44 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-27 03:59:37 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-27 04:57:44 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-27T10:27:44+05:30",
+      "outcome": "published",
+      "reason": "#6536",
+      "run_id": "40452491456",
+      "run_number": "1667",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 175,
+        "posts": [
+          6536
+        ]
+      }
+    },
     {
       "at": "2026-10-27T09:29:37+05:30",
       "outcome": "published",
@@ -1165,25 +1184,6 @@
         "candidates": 171,
         "posts": [
           6261
-        ]
-      }
-    },
-    {
-      "at": "2026-10-23T13:03:20+05:30",
-      "outcome": "published",
-      "reason": "#5766",
-      "run_id": "39918274186",
-      "run_number": "1594",
-      "event": "workflow_dispatch",
-      "source": "manual",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 118,
-        "posts": [
-          5766
         ]
       }
     }
