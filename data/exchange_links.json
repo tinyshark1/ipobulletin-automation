@@ -131,7 +131,15 @@
    "2026-10-29"
   ],
   "name": "BLS Polymers Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BLSPOLY&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BLSPOLY&series=EQ&type=Active"
+ },
+ "bombaycoatedandspecialsteels": {
+  "dates": [
+   "2026-10-29",
+   "2026-11-02"
+  ],
+  "name": "Bombay Coated and Special Steels Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BCSSL&series=EQ&type=Upcoming"
  },
  "bonfigliolitransmissions": {
   "dates": [
@@ -665,7 +673,7 @@
    "2026-10-29"
   ],
   "name": "SFC Environmental Technologies Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFCTECH&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFCTECH&series=EQ&type=Active"
  },
  "shahinvestorshome": {
   "dates": [
