@@ -153,16 +153,19 @@
     "updated_at": "2026-10-27T14:27:42.804041+05:30"
   },
   "6536": {
-    "hash": "6ec003eda2d3ef867a8228357d030fe87b9925ef882fbb20d889c0ca11156fbb",
+    "hash": "cc9009d0b9c16cde0701ac94bbbc1fa6feacaacc1277592ad0acd03011fdfa48",
     "facts": {
-      "milestone": "opening-day",
-      "total_sub": "0.00x",
+      "milestone": "subscription-update",
+      "total_sub": "5.02x",
+      "qib_sub": "12.03x",
+      "nii_sub": "12.99x",
+      "retail_sub": "6.76x",
       "registrar": "KFin Technologies Limited",
       "price_band": "{'min': 142.0, 'max': 150.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
-      "reason": "Issue opens for bidding today (27 Oct 2026)"
+      "reason": "Active issue open for subscription (27 Oct – 29 Oct 2026)"
     },
-    "updated_at": "2026-10-27T10:27:41.800852+05:30"
+    "updated_at": "2026-10-28T11:28:09.453397+05:30"
   },
   "6167": {
     "hash": "a78a31dc9029fb385bfafd9d321990bd358fc7069283e6dee80e7e92117b08aa",
