@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-07T20:02:56",
-   "slug": "fresh-issue-vs-offer-for-sale-ofs-in-an-ipo-key-differences--v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9091829a82024a7a",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:neutral:0",
-   "setting": "in Delhi NCR",
-   "shot": "close-up detail shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-07T20:03:11",
    "slug": "what-is-an-anchor-book-in-an-ipo-allocation-rules-lock-in-pe-v2",
    "model": "gemini-3.1-flash-image",
@@ -2828,24 +2810,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "DATA PATTERNS IN FOCUS 7 \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-28T06:58:27",
+   "slug": "hul-share-price-q2-results",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "ed454ccc8baa2e00",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:fmcg",
+   "setting": "in Ahmedabad",
+   "shot": "high-angle overhead shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "workers in a manufacturing plant packaging consumer goods on high speed assembly lines",
+   "hint_source": "profile",
+   "hint_sector": "fmcg",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "HUL SHARE PRICE & Q2 RESULTS \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 14.013
+  "2026-10": 14.08
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 243
+  "2026-10": 244
  },
- "provider_seq": 248,
+ "provider_seq": 249,
  "spend": {
-  "2026-10": 0.0854
+  "2026-10": 0.0864
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 107,
-   "profile": 71
+   "vision": 108,
+   "profile": 72
   }
  }
 }
