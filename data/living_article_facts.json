@@ -168,16 +168,19 @@
     "updated_at": "2026-10-28T11:28:09.453397+05:30"
   },
   "6167": {
-    "hash": "a78a31dc9029fb385bfafd9d321990bd358fc7069283e6dee80e7e92117b08aa",
+    "hash": "88c664816b056c7c14b4306b9344c2a6d28b75a2f4f843f2a39e8647b1b1d139",
     "facts": {
-      "milestone": "opening-day",
-      "total_sub": "0.00x",
+      "milestone": "subscription-update",
+      "total_sub": "0.06x",
+      "qib_sub": "7.56x",
+      "nii_sub": "0.09x",
+      "retail_sub": "0.16x",
       "registrar": "MUFG Intime India Private Limited",
       "price_band": "{'min': 313.0, 'max': 330.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
-      "reason": "Issue opens for bidding today (27 Oct 2026)"
+      "reason": "Active issue open for subscription (27 Oct – 29 Oct 2026)"
     },
-    "updated_at": "2026-10-27T11:27:53.334427+05:30"
+    "updated_at": "2026-10-28T14:27:36.813829+05:30"
   },
   "6548": {
     "hash": "25cb386b31494b3820508bb8c44417c6da1a194acb26a90f395e7cec76509bf4",
