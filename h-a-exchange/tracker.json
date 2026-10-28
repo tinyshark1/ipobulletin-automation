@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6210,
+      "title": "[LIVING UPDATE] EAAA India Alternatives IPO: Price Band ₹1,585–₹1,665, Dates, GMP",
+      "link": "https://ipowatch.in/eaaa-india-alternatives-ipo-gmp-today/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-28 09:58:03 AM IST"
+    },
+    {
       "id": 6167,
       "title": "[LIVING UPDATE] SFC Environmental IPO: Price Band ₹313–₹330, ₹667.5 Cr Issue Opens Oct 27",
       "link": "https://ipowatch.in/sfc-environmental-technologies-ipo-gmp-grey-market-premium/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/market-trade-setup-nifty-near.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-27 06:50:14 AM IST"
-    },
-    {
-      "id": 6167,
-      "title": "[LIVING UPDATE] SFC Environmental IPO: Price Band ₹313–₹330, ₹667.5 Cr Issue Opens Oct 27",
-      "link": "https://ipowatch.in/sfc-environmental-technologies-ipo-gmp-grey-market-premium/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-27 05:57:57 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-28 08:57:38 AM IST",
+  "last_updated_at": "2026-10-28 09:58:03 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-28 08:57:38 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-28 09:58:03 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-28T15:28:03+05:30",
+      "outcome": "published",
+      "reason": "#6210",
+      "run_id": "40668181206",
+      "run_number": "1690",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 185,
+        "posts": [
+          6210
+        ]
+      }
+    },
     {
       "at": "2026-10-28T14:27:39+05:30",
       "outcome": "published",
@@ -1183,22 +1202,6 @@
         "api_errors": 0,
         "recovery": false,
         "candidates": 107
-      }
-    },
-    {
-      "at": "2026-10-24T16:27:40+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "40087889241",
-      "run_number": "1617",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 168
       }
     }
   ]
