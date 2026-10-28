@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-10-27T19:26:53.755034+05:30",
-    "last_call_timestamp": "2026-10-27T19:26:53.755034+05:30",
-    "calls_today": 3,
-    "call_date_ist": "2026-10-27",
+    "updated_at": "2026-10-28T12:21:26.278310+05:30",
+    "last_call_timestamp": "2026-10-28T12:21:26.278310+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-10-28",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,14 +12,71 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 5,
-      "gmp": 5
+      "ipos": 7,
+      "gmp": 7
     },
-    "calendar_date_ist": "2026-10-27",
-    "calendar_updated_at": "2026-10-27T11:44:23.555240+05:30",
+    "calendar_date_ist": "2026-10-28",
+    "calendar_updated_at": "2026-10-28T12:20:24.278310+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
+    {
+      "slug": "mksons-fine-jewels-ipo",
+      "name": "M.K.Sons Fine Jewels",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "153-162",
+      "issue_price": "162",
+      "gmp": {
+        "price": "10",
+        "percentage": "6.17",
+        "kostak": null,
+        "subject_to_sauda": "600,,8400",
+        "estimated_listing_price": 172,
+        "updated_at": "2026-10-28T06:30:08.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
+      }
+    },
+    {
+      "slug": "ajwa-projects-sme-ipo",
+      "name": "Ajwa Projects",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "203",
+      "issue_price": "203",
+      "gmp": {
+        "price": "38",
+        "percentage": "18.72",
+        "kostak": null,
+        "subject_to_sauda": "17300",
+        "estimated_listing_price": 241,
+        "updated_at": "2026-10-28T06:30:10.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
+      }
+    },
+    {
+      "slug": "carver-roboweld-sme-ipo",
+      "name": "Carver Roboweld",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "76-80",
+      "issue_price": "80",
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": "0",
+        "estimated_listing_price": 80,
+        "updated_at": "2026-10-28T06:30:10.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
+      }
+    },
     {
       "slug": "sfc-environmental-technologies-ipo",
       "name": "SFC Environmental Technologies",
@@ -30,13 +87,13 @@
       "price_band": "313-330",
       "issue_price": "330",
       "gmp": {
-        "price": "15",
-        "percentage": "4.55",
+        "price": "17",
+        "percentage": "5.15",
         "kostak": null,
-        "subject_to_sauda": "800,,11200",
-        "estimated_listing_price": 345,
-        "updated_at": "2026-10-27T13:42:04.000000Z",
-        "updated_at_label": "27 Oct 2026, 07:12 PM IST"
+        "subject_to_sauda": "600,,8400",
+        "estimated_listing_price": 347,
+        "updated_at": "2026-10-28T06:30:08.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
       }
     },
     {
@@ -49,13 +106,13 @@
       "price_band": "142-150",
       "issue_price": "150",
       "gmp": {
-        "price": "44",
-        "percentage": "29.33",
+        "price": "43",
+        "percentage": "28.67",
         "kostak": null,
-        "subject_to_sauda": "3300,,46200",
-        "estimated_listing_price": 194,
-        "updated_at": "2026-10-27T13:42:04.000000Z",
-        "updated_at_label": "27 Oct 2026, 07:12 PM IST"
+        "subject_to_sauda": "3400,,46600",
+        "estimated_listing_price": 193,
+        "updated_at": "2026-10-28T06:30:08.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
       }
     },
     {
@@ -73,8 +130,8 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 204,
-        "updated_at": "2026-10-27T13:42:04.000000Z",
-        "updated_at_label": "27 Oct 2026, 07:12 PM IST"
+        "updated_at": "2026-10-28T06:30:10.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
       }
     },
     {
@@ -92,31 +149,126 @@
         "kostak": null,
         "subject_to_sauda": "100,,1400",
         "estimated_listing_price": 1675,
-        "updated_at": "2026-10-27T13:42:04.000000Z",
-        "updated_at_label": "27 Oct 2026, 07:12 PM IST"
+        "updated_at": "2026-10-28T06:30:08.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
       }
-    },
+    }
+  ],
+  "ipos": [
     {
-      "slug": "core4-engineers-sme-ipo",
-      "name": "Core4 Engineers",
-      "type": "SME",
+      "slug": "mksons-fine-jewels-ipo",
+      "name": "M.K.Sons Fine Jewels",
+      "display_name": "M.K.Sons Fine Jewels",
+      "type": "Mainboard",
+      "sub_type": "Equity",
       "status": "Open",
       "stage": "live",
       "dates_tba": false,
-      "price_band": "88-93",
-      "issue_price": "93",
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/mksons-fine-jewels-ipo.webp",
+      "open_date": "2026-10-28",
+      "close_date": "2026-10-30",
+      "allotment_date": "2026-11-02",
+      "listing_date": "2026-11-04",
+      "price_band": "153-162",
+      "price_min": 153,
+      "price_max": 162,
+      "issue_price": "162",
+      "issue_size": "275.4",
+      "lot_size": 91,
+      "min_investment": 14742,
+      "gmp": {
+        "price": "10",
+        "percentage": "6.17",
+        "kostak": null,
+        "subject_to_sauda": "600,,8400",
+        "estimated_listing_price": 172,
+        "updated_at": "2026-10-28T06:30:08.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
+      },
+      "subscription_total": "0.2",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/mksons-fine-jewels-ipo"
+    },
+    {
+      "slug": "ajwa-projects-sme-ipo",
+      "name": "Ajwa Projects",
+      "display_name": "Ajwa Projects",
+      "type": "SME",
+      "sub_type": "BSE SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/ajwa-projects-sme-ipo.webp",
+      "open_date": "2026-10-28",
+      "close_date": "2026-10-30",
+      "allotment_date": "2026-11-02",
+      "listing_date": "2026-11-04",
+      "price_band": "203",
+      "price_min": 203,
+      "price_max": 203,
+      "issue_price": "203",
+      "issue_size": "38.05",
+      "lot_size": 600,
+      "min_investment": 121800,
+      "gmp": {
+        "price": "38",
+        "percentage": "18.72",
+        "kostak": null,
+        "subject_to_sauda": "17300",
+        "estimated_listing_price": 241,
+        "updated_at": "2026-10-28T06:30:10.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
+      },
+      "subscription_total": "0.11",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/ajwa-projects-sme-ipo"
+    },
+    {
+      "slug": "carver-roboweld-sme-ipo",
+      "name": "Carver Roboweld",
+      "display_name": "Carver Roboweld",
+      "type": "SME",
+      "sub_type": "BSE SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/carver-roboweld-sme-ipo.webp",
+      "open_date": "2026-10-28",
+      "close_date": "2026-10-30",
+      "allotment_date": "2026-11-02",
+      "listing_date": "2026-11-04",
+      "price_band": "76-80",
+      "price_min": 76,
+      "price_max": 80,
+      "issue_price": "80",
+      "issue_size": "28.29",
+      "lot_size": 1600,
+      "min_investment": 128000,
       "gmp": {
         "price": "0",
         "percentage": "0.00",
         "kostak": null,
         "subject_to_sauda": "0",
-        "estimated_listing_price": 93,
-        "updated_at": "2026-10-27T13:42:04.000000Z",
-        "updated_at_label": "27 Oct 2026, 07:12 PM IST"
-      }
-    }
-  ],
-  "ipos": [
+        "estimated_listing_price": 80,
+        "updated_at": "2026-10-28T06:30:10.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
+      },
+      "subscription_total": "0.06",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/carver-roboweld-sme-ipo"
+    },
     {
       "slug": "sfc-environmental-technologies-ipo",
       "name": "SFC Environmental Technologies",
@@ -140,15 +292,15 @@
       "lot_size": 45,
       "min_investment": 14850,
       "gmp": {
-        "price": "20",
-        "percentage": "6.06",
+        "price": "17",
+        "percentage": "5.15",
         "kostak": null,
-        "subject_to_sauda": "800,,11200",
-        "estimated_listing_price": 350,
-        "updated_at": "2026-10-27T05:54:03.000000Z",
-        "updated_at_label": "27 Oct 2026, 11:24 AM IST"
+        "subject_to_sauda": "600,,8400",
+        "estimated_listing_price": 347,
+        "updated_at": "2026-10-28T06:30:08.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
       },
-      "subscription_total": "0.04",
+      "subscription_total": "0.16",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -178,15 +330,15 @@
       "lot_size": 100,
       "min_investment": 15000,
       "gmp": {
-        "price": "40",
-        "percentage": "26.67",
+        "price": "43",
+        "percentage": "28.67",
         "kostak": null,
-        "subject_to_sauda": "3000,,42000",
-        "estimated_listing_price": 190,
-        "updated_at": "2026-10-27T05:54:03.000000Z",
-        "updated_at_label": "27 Oct 2026, 11:24 AM IST"
+        "subject_to_sauda": "3400,,46600",
+        "estimated_listing_price": 193,
+        "updated_at": "2026-10-28T06:30:08.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
       },
-      "subscription_total": "3.55",
+      "subscription_total": "19.31",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -221,10 +373,10 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 204,
-        "updated_at": "2026-10-27T05:54:03.000000Z",
-        "updated_at_label": "27 Oct 2026, 11:24 AM IST"
+        "updated_at": "2026-10-28T06:30:10.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
       },
-      "subscription_total": "0.62",
+      "subscription_total": "0.85",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -254,58 +406,20 @@
       "lot_size": 9,
       "min_investment": 14985,
       "gmp": {
-        "price": "12",
-        "percentage": "0.72",
+        "price": "10",
+        "percentage": "0.60",
         "kostak": null,
         "subject_to_sauda": "100,,1400",
-        "estimated_listing_price": 1677,
-        "updated_at": "2026-10-27T05:54:03.000000Z",
-        "updated_at_label": "27 Oct 2026, 11:24 AM IST"
+        "estimated_listing_price": 1675,
+        "updated_at": "2026-10-28T06:30:08.000000Z",
+        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
       },
-      "subscription_total": "0.13",
+      "subscription_total": "0.65",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
       "current_gain_percent": null,
       "web_url": "https://www.ipoguru.in/ipo/eaaa-india-alternatives-ipo"
-    },
-    {
-      "slug": "core4-engineers-sme-ipo",
-      "name": "Core4 Engineers",
-      "display_name": "Core4 Engineers",
-      "type": "SME",
-      "sub_type": "BSE SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "is_listed": false,
-      "logo": "https://www.ipoguru.in/storage/logos/core4-engineers-sme-ipo.webp",
-      "open_date": "2026-10-23",
-      "close_date": "2026-10-27",
-      "allotment_date": "2026-10-28",
-      "listing_date": "2026-10-30",
-      "price_band": "88-93",
-      "price_min": 88,
-      "price_max": 93,
-      "issue_price": "93",
-      "issue_size": "54.82",
-      "lot_size": 1200,
-      "min_investment": 111600,
-      "gmp": {
-        "price": "0",
-        "percentage": "0.00",
-        "kostak": null,
-        "subject_to_sauda": "0",
-        "estimated_listing_price": 93,
-        "updated_at": "2026-10-27T05:54:03.000000Z",
-        "updated_at_label": "27 Oct 2026, 11:24 AM IST"
-      },
-      "subscription_total": "1.16",
-      "listing_price": null,
-      "listing_gain_percent": null,
-      "cmp": null,
-      "current_gain_percent": null,
-      "web_url": "https://www.ipoguru.in/ipo/core4-engineers-sme-ipo"
     }
   ],
   "subscriptions": {}
