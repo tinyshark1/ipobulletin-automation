@@ -93,9 +93,9 @@
     "updated_at": "2026-10-19T16:27:42.553719+05:30"
   },
   "6129": {
-    "hash": "5d41ff484c3efe6754368f351bf77c75b38c706929c5bd5a0c3226cb3bea42bb",
+    "hash": "e04f4621a36ad551ae8be4a33a2a008fcbe9183fe645a60e138f777f7cf0abe4",
     "facts": {
-      "milestone": "awaiting-listing",
+      "milestone": "listing-day",
       "total_sub": "22.19x",
       "qib_sub": "70.55x",
       "nii_sub": "14.00x",
@@ -103,11 +103,12 @@
       "employee_sub": "2.93x",
       "shareholders_sub": "7.60x",
       "registrar": "Kfin Technologies Limited",
+      "issue_price": "₹1119",
       "price_band": "{'min': 1065.0, 'max': 1119.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
-      "reason": "Issue closed, awaiting allotment and listing"
+      "reason": "Listing debut today (28 Oct 2026)"
     },
-    "updated_at": "2026-10-26T11:28:59.886237+05:30"
+    "updated_at": "2026-10-28T16:27:39.914441+05:30"
   },
   "4762": {
     "hash": "b088938ad8938d214194648b35f00d442e5639c0e410d01076b30a3efcc004a9",

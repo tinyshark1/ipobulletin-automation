@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6129,
+      "title": "[LIVING UPDATE] Meta Platforms Q3 Results: AI Spending, Muse Adoption & Revenue Growth Focus",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/metas-ai-spending-muse-assistant-adoption-in-focus-for-quarterly-results/articleshow/135068976.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-28 10:57:43 AM IST"
+    },
+    {
       "id": 6210,
       "title": "[LIVING UPDATE] EAAA India Alternatives IPO: Price Band ₹1,585–₹1,665, Dates, GMP",
       "link": "https://ipowatch.in/eaaa-india-alternatives-ipo-gmp-today/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/diwali-muhurat-picks-axis-research.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-27 08:00:16 AM IST"
-    },
-    {
-      "id": 6815,
-      "title": "Market Trade Setup: Nifty 50 Near Expiry, ₹9,400 Cr ITC Deal & Top Stocks",
-      "link": "https://ipobulletin.com/2026/10/market-trade-setup-nifty-near.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-27 06:50:14 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-28 09:58:03 AM IST",
+  "last_updated_at": "2026-10-28 10:57:43 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-28 09:58:03 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-28 10:57:43 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-28T16:27:43+05:30",
+      "outcome": "published",
+      "reason": "#6129",
+      "run_id": "40676057702",
+      "run_number": "1691",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 181,
+        "posts": [
+          6129
+        ]
+      }
+    },
     {
       "at": "2026-10-28T15:28:03+05:30",
       "outcome": "published",
@@ -1186,22 +1205,6 @@
         "posts": [
           6402
         ]
-      }
-    },
-    {
-      "at": "2026-10-24T17:03:38+05:30",
-      "outcome": "no_candidate",
-      "reason": "fact validation failed: Article content appears truncated mid-sentence (ends with ':')",
-      "run_id": "40090269611",
-      "run_number": "1618",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 107
       }
     }
   ]
