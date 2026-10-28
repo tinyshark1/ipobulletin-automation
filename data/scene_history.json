@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-07T20:03:11",
-   "slug": "what-is-an-anchor-book-in-an-ipo-allocation-rules-lock-in-pe-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "a525691a1a593cb2",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "sector:it_software:1",
-   "setting": "in Lucknow",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-07T20:03:29",
    "slug": "how-does-the-ipo-book-building-process-work-in-india-price-b-v2",
    "model": "gemini-3.1-flash-image",
@@ -2829,24 +2811,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "HUL SHARE PRICE & Q2 RESULTS \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-28T11:59:22",
+   "slug": "vedant-poly-fabs-ipo-price",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0d19092d2723775c",
+   "story": "ipo_open",
+   "sector": "media",
+   "scene_id": "product:entertainment",
+   "setting": "in Ahmedabad",
+   "shot": "medium shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "industrial factory floor with large plastic film extrusion machines and printed packaging rolls",
+   "hint_source": "profile",
+   "hint_sector": "entertainment",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "VEDANT POLY FABS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 14.08
+  "2026-10": 14.147
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 244
+  "2026-10": 245
  },
- "provider_seq": 249,
+ "provider_seq": 250,
  "spend": {
-  "2026-10": 0.0864
+  "2026-10": 0.0874
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 108,
-   "profile": 72
+   "vision": 109,
+   "profile": 73
   }
  }
 }
