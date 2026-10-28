@@ -1,9 +1,9 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-10-28T12:21:26.278310+05:30",
-    "last_call_timestamp": "2026-10-28T12:21:26.278310+05:30",
-    "calls_today": 2,
+    "updated_at": "2026-10-28T20:20:30.136307+05:30",
+    "last_call_timestamp": "2026-10-28T20:20:30.136307+05:30",
+    "calls_today": 3,
     "call_date_ist": "2026-10-28",
     "daily_limit": 8,
     "min_gap_seconds": 60,
@@ -30,13 +30,13 @@
       "price_band": "153-162",
       "issue_price": "162",
       "gmp": {
-        "price": "10",
-        "percentage": "6.17",
+        "price": "13",
+        "percentage": "8.02",
         "kostak": null,
         "subject_to_sauda": "600,,8400",
-        "estimated_listing_price": 172,
-        "updated_at": "2026-10-28T06:30:08.000000Z",
-        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
+        "estimated_listing_price": 175,
+        "updated_at": "2026-10-28T14:18:04.000000Z",
+        "updated_at_label": "28 Oct 2026, 07:48 PM IST"
       }
     },
     {
@@ -49,13 +49,13 @@
       "price_band": "203",
       "issue_price": "203",
       "gmp": {
-        "price": "38",
-        "percentage": "18.72",
+        "price": "35",
+        "percentage": "17.24",
         "kostak": null,
         "subject_to_sauda": "17300",
-        "estimated_listing_price": 241,
-        "updated_at": "2026-10-28T06:30:10.000000Z",
-        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
+        "estimated_listing_price": 238,
+        "updated_at": "2026-10-28T14:18:05.000000Z",
+        "updated_at_label": "28 Oct 2026, 07:48 PM IST"
       }
     },
     {
@@ -73,8 +73,8 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 80,
-        "updated_at": "2026-10-28T06:30:10.000000Z",
-        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
+        "updated_at": "2026-10-28T14:18:05.000000Z",
+        "updated_at_label": "28 Oct 2026, 07:48 PM IST"
       }
     },
     {
@@ -87,13 +87,13 @@
       "price_band": "313-330",
       "issue_price": "330",
       "gmp": {
-        "price": "17",
-        "percentage": "5.15",
+        "price": "13",
+        "percentage": "3.94",
         "kostak": null,
         "subject_to_sauda": "600,,8400",
-        "estimated_listing_price": 347,
-        "updated_at": "2026-10-28T06:30:08.000000Z",
-        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
+        "estimated_listing_price": 343,
+        "updated_at": "2026-10-28T14:18:04.000000Z",
+        "updated_at_label": "28 Oct 2026, 07:48 PM IST"
       }
     },
     {
@@ -106,13 +106,13 @@
       "price_band": "142-150",
       "issue_price": "150",
       "gmp": {
-        "price": "43",
-        "percentage": "28.67",
+        "price": "50",
+        "percentage": "33.33",
         "kostak": null,
-        "subject_to_sauda": "3400,,46600",
-        "estimated_listing_price": 193,
-        "updated_at": "2026-10-28T06:30:08.000000Z",
-        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
+        "subject_to_sauda": "3700,,50600",
+        "estimated_listing_price": 200,
+        "updated_at": "2026-10-28T14:18:04.000000Z",
+        "updated_at_label": "28 Oct 2026, 07:48 PM IST"
       }
     },
     {
@@ -130,8 +130,8 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 204,
-        "updated_at": "2026-10-28T06:30:10.000000Z",
-        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
+        "updated_at": "2026-10-28T14:18:05.000000Z",
+        "updated_at_label": "28 Oct 2026, 07:48 PM IST"
       }
     },
     {
@@ -144,13 +144,13 @@
       "price_band": "1585-1665",
       "issue_price": "1665",
       "gmp": {
-        "price": "10",
-        "percentage": "0.60",
+        "price": "25",
+        "percentage": "1.50",
         "kostak": null,
         "subject_to_sauda": "100,,1400",
-        "estimated_listing_price": 1675,
-        "updated_at": "2026-10-28T06:30:08.000000Z",
-        "updated_at_label": "28 Oct 2026, 12:00 PM IST"
+        "estimated_listing_price": 1690,
+        "updated_at": "2026-10-28T14:18:03.000000Z",
+        "updated_at_label": "28 Oct 2026, 07:48 PM IST"
       }
     }
   ],
