@@ -1,4 +1,4 @@
-{"updated":"2026-10-27","sources":{"nse_main":{"ok":true,"fetched":"2026-10-27","rows":2615},"nse_sme":{"ok":true,"fetched":"2026-10-27","rows":582},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-10-28","sources":{"nse_main":{"ok":true,"fetched":"2026-10-28","rows":2618},"nse_sme":{"ok":true,"fetched":"2026-10-28","rows":582},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -391,6 +391,7 @@
 {"name":"Bodal Chemicals Limited","symbol":"BODALCHEM","exchange":"NSE","board":"main","listed":"2011-08-22","source":"nse_main","first_seen":null},
 {"name":"Bohra Industries Limited","symbol":"BOHRAIND","exchange":"NSE","board":"main","listed":"2022-10-27","source":"nse_main","first_seen":null},
 {"name":"Bombay Dyeing & Mfg Company Limited","symbol":"BOMDYEING","exchange":"NSE","board":"main","listed":"1995-04-26","source":"nse_main","first_seen":null},
+{"name":"Bondada Engineering Limited","symbol":"BONDADA","exchange":"NSE","board":"main","listed":"2026-10-29","source":"nse_main","first_seen":null},
 {"name":"Bonfiglioli Transmissions Limited","symbol":"BONFIG","exchange":"NSE","board":"main","listed":"2026-10-23","source":"nse_main","first_seen":null},
 {"name":"Bonlon Industries Limited","symbol":"BONLON","exchange":"NSE","board":"main","listed":"2026-02-20","source":"nse_main","first_seen":null},
 {"name":"Borana Weaves Limited","symbol":"BORANA","exchange":"NSE","board":"main","listed":"2025-05-27","source":"nse_main","first_seen":null},
@@ -1157,6 +1158,7 @@
 {"name":"JNK India Limited","symbol":"JNKINDIA","exchange":"NSE","board":"main","listed":"2024-04-30","source":"nse_main","first_seen":null},
 {"name":"Juniper Green Energy Limited","symbol":"JNPR","exchange":"NSE","board":"main","listed":"2026-08-06","source":"nse_main","first_seen":null},
 {"name":"Jocil Limited","symbol":"JOCIL","exchange":"NSE","board":"main","listed":"2008-10-08","source":"nse_main","first_seen":null},
+{"name":"Jio Platforms Limited","symbol":"JPL","exchange":"NSE","board":"main","listed":"2026-10-28","source":"nse_main","first_seen":null},
 {"name":"Jindal Poly Investment and Finance Company Limited","symbol":"JPOLYINVST","exchange":"NSE","board":"main","listed":"2013-11-11","source":"nse_main","first_seen":null},
 {"name":"Jaiprakash Power Ventures Limited","symbol":"JPPOWER","exchange":"NSE","board":"main","listed":"2005-04-18","source":"nse_main","first_seen":null},
 {"name":"Jana Small Finance Bank Limited","symbol":"JSFB","exchange":"NSE","board":"main","listed":"2024-02-14","source":"nse_main","first_seen":null},
@@ -1699,6 +1701,7 @@
 {"name":"Paradeep Phosphates Limited","symbol":"PARADEEP","exchange":"NSE","board":"main","listed":"2022-05-27","source":"nse_main","first_seen":null},
 {"name":"Parag Milk Foods Limited","symbol":"PARAGMILK","exchange":"NSE","board":"main","listed":"2016-05-19","source":"nse_main","first_seen":null},
 {"name":"Paras Defence and Space Technologies Limited","symbol":"PARAS","exchange":"NSE","board":"main","listed":"2021-10-01","source":"nse_main","first_seen":null},
+{"name":"Paras Healthcare Limited","symbol":"PARASHLTH","exchange":"NSE","board":"main","listed":"2026-10-28","source":"nse_main","first_seen":null},
 {"name":"Paras Petrofils Limited","symbol":"PARASPETRO","exchange":"NSE","board":"main","listed":"1996-02-14","source":"nse_main","first_seen":null},
 {"name":"Parin Enterprises Limited","symbol":"PARIN","exchange":"NSE","board":"main","listed":"2026-09-25","source":"nse_main","first_seen":null},
 {"name":"Park Medi World Limited","symbol":"PARKHOSPS","exchange":"NSE","board":"main","listed":"2025-12-17","source":"nse_main","first_seen":null},
