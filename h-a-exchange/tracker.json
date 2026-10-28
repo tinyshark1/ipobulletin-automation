@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6879,
+      "title": "Data Patterns in Focus 7%: Marubozu Breakout & Brokerage Upside Targets",
+      "link": "https://ipobulletin.com/2026/10/data-patterns-focus-marubozu-breakout.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-28 03:59:39 AM IST"
+    },
+    {
       "id": 5549,
       "title": "[LIVING UPDATE] Paras Healthcare Lists Today: ₹1,450 Cr IPO, ₹693 Issue Price & Debut Analysis",
       "link": "https://ipocentral.in/paras-healthcare-ipo-gmp-price-allotment/",
@@ -98,21 +105,35 @@
       "link": "https://ipocentral.in/core4-engineers-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-26 01:59:51 PM IST"
-    },
-    {
-      "id": 6758,
-      "title": "Meta Equity Raise: What $95B AI Plan & Stock Dilution Mean for Investors",
-      "link": "https://ipobulletin.com/2026/10/meta-equity-raise-what-95b.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-26 12:59:04 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-28 02:58:26 AM IST",
+  "last_updated_at": "2026-10-28 03:59:39 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-28 02:58:26 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-28 03:59:39 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-28T09:29:39+05:30",
+      "outcome": "published",
+      "reason": "#6879",
+      "run_id": "40629497094",
+      "run_number": "1683",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [
+          6876
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 180,
+        "posts": [
+          6879
+        ]
+      }
+    },
     {
       "at": "2026-10-28T08:28:26+05:30",
       "outcome": "published",
@@ -1169,22 +1190,6 @@
         "api_errors": 0,
         "recovery": false,
         "candidates": 110
-      }
-    },
-    {
-      "at": "2026-10-24T11:27:39+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "40068219911",
-      "run_number": "1611",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166
       }
     }
   ]

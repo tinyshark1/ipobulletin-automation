@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-07T20:02:37",
-   "slug": "how-to-apply-for-an-ipo-online-via-asba-upi-step-by-step-gui-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "de9e8ebab4ac6464",
-   "story": "ipo_open",
-   "sector": "retail",
-   "scene_id": "product:fintech_payments",
-   "setting": "in Coimbatore",
-   "shot": "medium shot",
-   "light": "bright midday light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a phone making a UPI payment at a shop counter",
-   "hint_source": "keyword",
-   "hint_sector": "fintech_payments",
-   "hint_confidence": "high",
-   "logo": false
-  },
-  {
    "date": "2026-10-07T20:02:56",
    "slug": "fresh-issue-vs-offer-for-sale-ofs-in-an-ipo-key-differences--v2",
    "model": "gemini-3.1-flash-image",
@@ -2827,23 +2809,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "CIPLA SHARE PRICE \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-28T03:59:34",
+   "slug": "data-patterns-focus-marubozu-breakout",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6363e5c447258098",
+   "story": "ipo_open",
+   "sector": "defence",
+   "scene_id": "product:amc_broking",
+   "setting": "in Lucknow",
+   "shot": "wide establishing shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
+   "hint_source": "keyword",
+   "hint_sector": "amc_broking",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "DATA PATTERNS IN FOCUS 7 \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 13.946
+  "2026-10": 14.013
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 242
+  "2026-10": 243
  },
- "provider_seq": 247,
+ "provider_seq": 248,
  "spend": {
-  "2026-10": 0.085
+  "2026-10": 0.0854
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 106,
+   "vision": 107,
    "profile": 71
   }
  }
