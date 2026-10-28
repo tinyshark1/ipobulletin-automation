@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6936,
+      "title": "Vedanta Aluminium Q2 Profit Jumps 105% to ₹6,187 Cr: Debt & Margin Analysis",
+      "link": "https://ipobulletin.com/2026/10/vedanta-aluminium-q2-profit-jumps.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-28 01:59:19 PM IST"
+    },
+    {
       "id": 6929,
       "title": "Meesho Q2 Results: Revenue Hits ₹4,132 Cr as Net Loss Drops 68%",
       "link": "https://ipobulletin.com/2026/10/meesho-q2-results-revenue-hits.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/wiscon-industries-ipo-issue-opens.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-27 12:59:29 PM IST"
-    },
-    {
-      "id": 6841,
-      "title": "Mazagon Dock Share Price Drops 10%: Q2 Net Profit Falls 54% to ₹344 Cr",
-      "link": "https://ipobulletin.com/2026/10/mazagon-dock-share-price-drops.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-27 11:58:44 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-28 12:59:27 PM IST",
+  "last_updated_at": "2026-10-28 01:59:19 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-28 12:59:27 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-28 01:59:19 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-28T19:29:19+05:30",
+      "outcome": "published",
+      "reason": "#6936",
+      "run_id": "40701179975",
+      "run_number": "1694",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 186,
+        "posts": [
+          6936
+        ]
+      }
+    },
     {
       "at": "2026-10-28T18:29:27+05:30",
       "outcome": "published",
@@ -1186,25 +1205,6 @@
         "api_errors": 0,
         "recovery": false,
         "candidates": 114
-      }
-    },
-    {
-      "at": "2026-10-24T19:36:51+05:30",
-      "outcome": "published",
-      "reason": "#6415",
-      "run_id": "40100302221",
-      "run_number": "1621",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          6415
-        ]
       }
     }
   ]
