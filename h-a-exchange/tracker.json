@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6864,
+      "title": "Cipla Share Price Drops: Q2 Net Profit Down 35% to ₹878 Cr on US Base",
+      "link": "https://ipobulletin.com/2026/10/cipla-share-price-drops-q2.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-28 02:00:28 AM IST"
+    },
+    {
       "id": 6852,
       "title": "Bombay Coated & Special Steels IPO: ₹183 Cr Offer Opens Oct 29 & RHP Snapshot",
       "link": "https://ipobulletin.com/2026/10/bombay-coated-special-steels-ipo.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/core4-engineers-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-26 11:58:40 AM IST"
-    },
-    {
-      "id": 6738,
-      "title": "FII Equity Inflows: Institutional Accumulation Fuels Up to 135% Rallies",
-      "link": "https://ipobulletin.com/2026/10/fii-equity-inflows-institutional-accumulation.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-26 07:58:35 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-27 01:33:59 PM IST",
+  "last_updated_at": "2026-10-28 02:00:28 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-27 01:33:59 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-28 02:00:28 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-28T07:30:28+05:30",
+      "outcome": "published",
+      "reason": "#6864",
+      "run_id": "40617998117",
+      "run_number": "1681",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 177,
+        "posts": [
+          6864
+        ]
+      }
+    },
     {
       "at": "2026-10-27T20:27:50+05:30",
       "outcome": "not_due",
@@ -1165,25 +1184,6 @@
         "candidates": 177,
         "posts": [
           6129
-        ]
-      }
-    },
-    {
-      "at": "2026-10-24T09:28:57+05:30",
-      "outcome": "published",
-      "reason": "#6333",
-      "run_id": "40060379059",
-      "run_number": "1609",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          6333
         ]
       }
     }
