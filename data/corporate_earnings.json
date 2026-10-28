@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-10-27T11:57:24.700415",
+  "last_updated": "2026-10-28T07:57:24.992281",
   "scorecard": [
     {
       "company": "Premier Energies",
@@ -27,12 +27,12 @@
       "company": "Hindustan Aeronautics",
       "ticker": "HAL",
       "board": "Defence PSU",
-      "period": "Q1 FY25",
+      "period": "Q2 FY25",
       "revenue": 4347.5,
-      "pat": 1437.1,
-      "pat_growth": 76.5,
+      "pat": 2790.0,
+      "pat_growth": 4.0,
       "margin": 33.1,
-      "driver": "Execution acceleration in fighter jet programs & high repair overhaul margins."
+      "driver": "Audited Q2 FY25 filings: net profit at ₹2,790.0 Cr with +4.0% YoY trajectory."
     },
     {
       "company": "Bharat Electronics",
