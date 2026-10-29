@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-07T20:03:46",
-   "slug": "what-is-grey-market-premium-gmp-in-ipos-meaning-calculation--v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "676727668c32336b",
-   "story": "gmp",
-   "sector": null,
-   "scene_id": "story:gmp:0",
-   "setting": "in Mumbai",
-   "shot": "high-angle overhead shot",
-   "light": "warm tungsten interior light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-08T01:02:45",
    "slug": "why-nifty-50-shines-dalal-street-momentum-key-catalysts-inde-v2",
    "model": "gemini-2.5-flash-image",
@@ -2831,24 +2813,43 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-29T01:59:48",
+   "slug": "polycab-india-focus-msci-pauses",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "707b6632a9cc686d",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:cables_wires",
+   "setting": "in Jaipur",
+   "shot": "over-the-shoulder shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "electricians pulling heavy electrical cables through industrial conduits in a large manufacturing warehouse",
+   "hint_source": "profile",
+   "hint_sector": "cables_wires",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "POLYCAB INDIA IN FOCUS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 14.214
+  "2026-10": 14.281
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 246
+  "2026-10": 247
  },
- "provider_seq": 251,
+ "provider_seq": 252,
  "spend": {
-  "2026-10": 0.0874
+  "2026-10": 0.0884
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 109,
-   "profile": 73
+   "vision": 110,
+   "profile": 74
   }
  }
 }

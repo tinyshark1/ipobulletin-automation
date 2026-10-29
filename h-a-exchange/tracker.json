@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6947,
+      "title": "Polycab India in Focus: MSCI Pauses Index Removal Following NCLAT Stay",
+      "link": "https://ipobulletin.com/2026/10/polycab-india-focus-msci-pauses.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-29 01:59:54 AM IST"
+    },
+    {
       "id": 6936,
       "title": "Vedanta Aluminium Q2 Profit Jumps 105% to ₹6,187 Cr: Debt & Margin Analysis",
       "link": "https://ipobulletin.com/2026/10/vedanta-aluminium-q2-profit-jumps.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/bombay-coated-special-steels-ipo.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-27 01:33:59 PM IST"
-    },
-    {
-      "id": 6846,
-      "title": "Wiscon Industries IPO: ₹110 Cr Issue Opens, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/2026/10/wiscon-industries-ipo-issue-opens.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-27 12:59:29 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-28 01:59:19 PM IST",
+  "last_updated_at": "2026-10-29 01:59:54 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-28 01:59:19 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-29 01:59:54 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-29T07:29:54+05:30",
+      "outcome": "published",
+      "reason": "#6947",
+      "run_id": "40803439080",
+      "run_number": "1700",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 189,
+        "posts": [
+          6947
+        ]
+      }
+    },
     {
       "at": "2026-10-28T20:28:21+05:30",
       "outcome": "not_due",
@@ -1189,22 +1208,6 @@
         "posts": [
           6536
         ]
-      }
-    },
-    {
-      "at": "2026-10-24T20:27:42+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "40104728460",
-      "run_number": "1623",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 176
       }
     }
   ]
