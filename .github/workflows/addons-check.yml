@@ -2,8 +2,22 @@ name: Add-ons check (quality gate + scene images)
 
 on:
   pull_request:
-    paths: ["media/**", "mailer/**", "quality/**", "tests/**", "research/**", "publisher/**", "tools/**", "content/**", "run_pipeline.py", "data/entity_map.json"]
-    paths-ignore: ['h-a-exchange/**', '**/*.md', 'docs/**', 'skills/**', '.agent/**']
+    paths:
+      - 'media/**'
+      - 'mailer/**'
+      - 'quality/**'
+      - 'tests/**'
+      - 'research/**'
+      - 'publisher/**'
+      - 'tools/**'
+      - 'content/**'
+      - 'run_pipeline.py'
+      - 'data/entity_map.json'
+      - '!h-a-exchange/**'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!skills/**'
+      - '!.agent/**'
   workflow_dispatch:
     inputs:
       samples:
