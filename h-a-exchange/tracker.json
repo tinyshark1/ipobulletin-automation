@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7001,
+      "title": "Mahindra Lifespace: H1 Pre-Sales Surge 66% to ₹1,988 Cr, Q2 Net at ₹16.34 Cr",
+      "link": "https://ipobulletin.com/2026/10/mahindra-lifespace-h1-pre-sales-surge.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-29 01:00:38 PM IST"
+    },
+    {
       "id": 6994,
       "title": "InterGlobe Aviation Q2 Review: 26% Topline Jump Cuts Net Loss to ₹1,879 Cr",
       "link": "https://ipobulletin.com/2026/10/interglobe-aviation-q2-review-topline.html",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/metas-ai-spending-muse-assistant-adoption-in-focus-for-quarterly-results/articleshow/135068976.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-10-28 10:57:43 AM IST"
-    },
-    {
-      "id": 6210,
-      "title": "[LIVING UPDATE] EAAA India Alternatives IPO: Price Band ₹1,585–₹1,665, Dates, GMP",
-      "link": "https://ipowatch.in/eaaa-india-alternatives-ipo-gmp-today/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-28 09:58:03 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-29 12:00:07 PM IST",
+  "last_updated_at": "2026-10-29 01:00:38 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-29 12:00:07 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-29 01:00:38 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-29T18:30:38+05:30",
+      "outcome": "published",
+      "reason": "#7001",
+      "run_id": "40877522213",
+      "run_number": "1712",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 188,
+        "posts": [
+          7001
+        ]
+      }
+    },
     {
       "at": "2026-10-29T17:30:07+05:30",
       "outcome": "published",
@@ -1198,22 +1217,6 @@
         "posts": [
           6665
         ]
-      }
-    },
-    {
-      "at": "2026-10-25T16:27:49+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "40186816640",
-      "run_number": "1637",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 145
       }
     }
   ]
