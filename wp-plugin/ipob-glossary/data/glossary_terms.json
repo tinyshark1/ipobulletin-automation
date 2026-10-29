@@ -1,0 +1,2121 @@
+{
+  "version": 3,
+  "terms": [
+    {
+      "slug": "cut-off-price",
+      "title": "Cut-off price",
+      "definition": "In a book-built IPO the company does not fix one price in advance. It announces a price band, for example Rs 95 to Rs 100, and invites bids inside that range. When bidding closes, the company and its lead managers study the order book, see how many shares were demanded at each price, and choose a single final issue price. That final price is called the cut-off price, and every successful bidder pays it regardless of the price they bid. Retail investors can tick the cut-off option on the application form. This means they agree to pay whatever final price is set within the band, so their bid cannot be rejected for being below the final price. Because the final price is unknown when you apply, the bank blocks money at the upper end of the band. After allotment, the difference between the amount blocked and the amount actually due is released back to you. Larger investors in the non-institutional and institutional categories must name a specific price and do not get this option.",
+      "example": "Suppose the band is Rs 95 to Rs 100 and one lot has 150 shares. A retail investor applying at cut-off has Rs 15,000 blocked, which is 150 shares times Rs 100. If the final price is fixed at Rs 96, only Rs 14,400 is used and the remaining Rs 600 is released.",
+      "faq": [
+        {
+          "q": "Should retail investors apply at cut-off?",
+          "a": "Most do, because it protects the application from being rejected if the final price lands above a lower bid. It does not change what you pay beyond the final price."
+        },
+        {
+          "q": "Do I pay the upper band price if I apply at cut-off?",
+          "a": "Only that amount is blocked at first. You pay the final cut-off price, and any excess is released after allotment."
+        },
+        {
+          "q": "Can a large investor apply at cut-off?",
+          "a": "No. The cut-off option is for retail individuals and employees. Other categories must bid at a specific price."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "price-band",
+        "book-building",
+        "asba"
+      ],
+      "kind": "term",
+      "short": "The final price set after bidding closes. Retail investors who tick the cut-off option pay this price, and their bid stays valid anywhere inside the price band.",
+      "seo_title": "Cut-off Price in IPO Bidding Explained | IPO Bulletin",
+      "seo_description": "The cut-off price is the final issue price set by a company in a book-built IPO, allowing retail investors to bid without naming a fixed price."
+    },
+    {
+      "slug": "lot-size",
+      "title": "Lot size",
+      "definition": "The lot size is the smallest number of shares you can apply for in an IPO, and every application must be a whole multiple of it. The company and its lead managers set the lot size so that one lot costs roughly Rs 14,000 to Rs 15,000 at the upper end of the price band for a mainboard issue. This keeps the smallest application inside the retail range, because a retail investor may apply for no more than Rs 2 lakh in total. If a lot is 100 shares and the upper price is Rs 150, one lot costs Rs 15,000 and a retail investor can apply for up to thirteen lots without crossing the limit. In SME issues lots are much larger, usually costing Rs 1 lakh or more, because the exchange sets a higher minimum application size for that segment. The lot size also decides how many shares you receive if you are allotted: you are never given a fraction of a lot. Always read the lot size in the price band announcement before you apply.",
+      "example": "A mainboard IPO has a price band of Rs 140 to Rs 150 and a lot of 100 shares. One lot at the upper price costs Rs 15,000. Applying for 13 lots costs Rs 1,95,000, which stays below the Rs 2 lakh retail limit; applying for 14 lots would not.",
+      "faq": [
+        {
+          "q": "Can I buy a single share in an IPO?",
+          "a": "No. You must apply for at least one full lot, and in multiples of it."
+        },
+        {
+          "q": "Why are SME lot sizes so large?",
+          "a": "Exchanges require a higher minimum application value for SME issues, so one lot often costs Rs 1 lakh or more."
+        },
+        {
+          "q": "Does a bigger lot raise my allotment chances?",
+          "a": "No. In oversubscribed retail issues allotment is by lottery, one lot per winning application, so more lots do not improve the odds per application."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and exchange SME guidelines",
+      "related": [
+        "price-band",
+        "minimum-investment",
+        "sme-ipo"
+      ],
+      "kind": "term",
+      "short": "The minimum number of shares you can apply for in an IPO. You bid in whole lots only, so one lot is your smallest possible investment.",
+      "seo_title": "IPO Lot Size Meaning & Minimum Shares | IPO Bulletin",
+      "seo_description": "An IPO lot size is the fixed minimum number of shares an investor subscribes for, defining the smallest bid unit available in a public offer."
+    },
+    {
+      "slug": "gmp",
+      "title": "GMP (grey market premium)",
+      "definition": "The grey market premium, usually shortened to GMP, is the extra price at which an IPO share is quoted in the unofficial grey market before it lists, shown as a premium over the issue price. Dealers in this market trade the right to receive shares, and their quotes reflect how much demand they expect on listing day. GMP is not regulated, not reported to any exchange and not guaranteed, so it can change several times a day and can fall to zero or turn into a discount without warning. It is a mood indicator, not a price forecast. A high premium often signals strong demand, but many issues with big premiums have still listed flat, and some with no premium have listed well. We always label GMP as unofficial and never treat it as a promise of listing gains. Use it only as one signal alongside subscription numbers, the company financials, the valuation and the overall market condition. Never borrow money to apply for an IPO because of a GMP figure.",
+      "example": "If an issue is priced at Rs 100 and the GMP is Rs 18, the grey market suggests a listing near Rs 118, an 18% premium. Nothing obliges the stock to open there, and a weak debut can erase the premium completely.",
+      "faq": [
+        {
+          "q": "Is GMP reliable?",
+          "a": "No. It is an unofficial dealer quote that moves quickly and often proves wrong, especially in the last two days of bidding."
+        },
+        {
+          "q": "Who sets the GMP?",
+          "a": "Unregulated dealers in the grey market. There is no official source or audit."
+        },
+        {
+          "q": "Does GMP change my allotment chances?",
+          "a": "No. Allotment depends only on the bids received and the rules for each category."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin price tracking; concept checked against exchange and SEBI investor material",
+      "related": [
+        "listing-gain",
+        "grey-market",
+        "oversubscription"
+      ],
+      "kind": "term",
+      "short": "Grey Market Premium is the unofficial extra price traders pay for IPO shares before listing. It is a rumour-based signal, not a forecast or a promise.",
+      "seo_title": "GMP (Grey Market Premium) in Indian IPOs | IPO Bulletin",
+      "seo_description": "Grey market premium is an unofficial over-the-counter indicator showing traded premium for an IPO share before its official exchange listing."
+    },
+    {
+      "slug": "asba",
+      "title": "ASBA (Application Supported by Blocked Amount)",
+      "definition": "ASBA stands for Application Supported by Blocked Amount. It is the method every IPO investor in India uses to pay for an application. Instead of sending a cheque or a demand draft to the company, you authorise your own bank to block the application amount in your savings account. The money stays with you, keeps earning savings interest, and is debited only if you are allotted shares. If you get no shares, or fewer than you applied for, the bank simply releases the blocked amount. You can use ASBA through your bank's net banking, through a broker, or through the UPI mandate option, which sends a request to your UPI app that you approve to place the block. ASBA removed the old problem of money being stuck with the company for weeks and of refund cheques going missing. It also means your funds are protected until the exact moment shares are allotted. Make sure the account you name has enough balance for the full application, or the bid will be rejected.",
+      "example": "You apply for one lot worth Rs 15,000 with ASBA. The bank blocks Rs 15,000 but does not debit it. If you receive the shares, Rs 15,000 is debited at allotment. If not, the block is lifted and the money is fully free again.",
+      "faq": [
+        {
+          "q": "Do I lose interest while the money is blocked?",
+          "a": "No. The amount stays in your account and keeps earning savings interest during the block."
+        },
+        {
+          "q": "Can I pay for an IPO without ASBA?",
+          "a": "No. ASBA, including its UPI form, is the only payment method for public issues in India."
+        },
+        {
+          "q": "What if my balance is too low?",
+          "a": "The bank cannot place the block and the application is rejected."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended)",
+      "related": [
+        "upi-mandate",
+        "refund",
+        "application"
+      ],
+      "kind": "term",
+      "short": "Application Supported by Blocked Amount. Your bank blocks the money in your account while you apply and debits it only if shares are allotted to you.",
+      "seo_title": "ASBA Process for IPO Application Bids | IPO Bulletin",
+      "seo_description": "ASBA is a bank process that blocks IPO application money in your account until share allotment, ensuring your funds earn interest until used."
+    },
+    {
+      "slug": "anchor-investor",
+      "title": "Anchor investor",
+      "definition": "An anchor investor is a large institutional investor, such as a mutual fund, insurance company or foreign fund, that agrees to buy shares in an IPO a day before the issue opens to the public. Under SEBI rules, up to 60% of the portion reserved for qualified institutional buyers can be set aside for anchors, and each anchor must bid at least Rs 10 crore in a mainboard issue. The shares are allotted to them at a price decided before the issue opens, and that price is disclosed in the announcement. Anchors help the company because their names and bids show other investors that serious institutions have already taken a position. To discourage quick flipping, the shares allotted to anchors carry a lock-in: half is locked for 30 days and the rest for 90 days from allotment. When these lock-ins end, a large number of shares can become tradable at once, and the stock sometimes drops around those dates. Retail investors cannot be anchors, but the anchor list and amount are good context for judging demand.",
+      "example": "An issue raises Rs 500 crore, with 50% reserved for qualified institutions. Up to 60% of that portion, Rs 150 crore, can go to anchors the day before opening. Those anchors cannot sell half their shares for 30 days.",
+      "faq": [
+        {
+          "q": "Is a big anchor book a good sign?",
+          "a": "It shows institutions were willing to commit early, but it does not guarantee listing gains."
+        },
+        {
+          "q": "Why do prices sometimes fall when anchor lock-in ends?",
+          "a": "Locked shares become tradable, so selling can increase around those dates."
+        },
+        {
+          "q": "Can a retail investor be an anchor?",
+          "a": "No. Anchors are institutional investors with a minimum bid of Rs 10 crore."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended); figures can change with SEBI circulars",
+      "related": [
+        "qib",
+        "lock-in",
+        "book-building"
+      ],
+      "kind": "category",
+      "short": "A large institution that buys IPO shares a day before the issue opens, at a fixed price, and agrees to hold them for a lock-in period.",
+      "seo_title": "Anchor Investor Role in Mainboard IPOs | IPO Bulletin",
+      "seo_description": "Anchor investors are institutional buyers who subscribe to large IPO portions a day before public opening, building confidence for investors."
+    },
+    {
+      "slug": "allotment",
+      "title": "Allotment",
+      "definition": "Allotment is the step after an IPO closes in which the company decides who receives shares and how many. Once bidding ends, the registrar prepares the basis of allotment, which explains how the shares were shared between categories and applicants. If an issue is not oversubscribed in a category, most valid applicants get what they asked for. If it is oversubscribed, shares are rationed. In the retail category, successful applicants are chosen by a computerised lottery and each winner usually receives one lot, because the demand is far larger than the supply. Larger categories receive shares in proportion to their bids. After allotment, shares are credited to the demat accounts of successful applicants, and money for unsuccessful applications is released from the ASBA block. SEBI requires the whole process, from issue close to listing, to be completed within three working days. You can check your allotment status on the registrar's website using your application number, PAN or demat details, and on the exchange page for the issue.",
+      "example": "An IPO is subscribed 40 times in the retail category. Only about one in forty applications can win a lot. If your application wins, one lot is credited to your demat account; if not, your blocked amount is released.",
+      "faq": [
+        {
+          "q": "Where do I check allotment?",
+          "a": "On the registrar's website, and also on the BSE or NSE allotment pages, using your application number or PAN."
+        },
+        {
+          "q": "Can I increase my chances by applying more times?",
+          "a": "Not legally. Multiple applications from the same PAN are rejected."
+        },
+        {
+          "q": "When do I get my shares?",
+          "a": "They are credited to your demat account on the day before listing."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and registrar practice",
+      "related": [
+        "basis-of-allotment",
+        "credit-of-shares",
+        "refund"
+      ],
+      "kind": "term",
+      "short": "The process of deciding how many IPO shares each applicant receives after the issue closes. If demand exceeds supply, retail applicants are picked by lottery.",
+      "seo_title": "IPO Allotment Process & Status Check | IPO Bulletin",
+      "seo_description": "IPO allotment is the allocation of shares to applicants based on demand and SEBI rules, determining whether an applicant receives shares in an issue."
+    },
+    {
+      "slug": "ofs",
+      "title": "OFS (Offer for Sale)",
+      "definition": "An offer for sale, or OFS, is the part of an IPO in which existing shareholders sell some of their shares to the public. The company itself receives no money from this part, because the proceeds go to the shareholders who are selling, who are often promoters, private equity funds or early investors using the IPO to exit or reduce their holding. This is different from a fresh issue, where the company creates new shares and receives the money for its own use, such as paying debt or expanding. Many IPOs combine both. A large OFS component with little fresh issue can mean the IPO mainly benefits early investors rather than the business, so it is worth checking the split in the offer document, where the use of proceeds is described. An OFS also does not change the number of shares outstanding, so it does not dilute existing holders, whereas a fresh issue does. A separate OFS route exists for large listed companies, where promoters sell shares through a special exchange window.",
+      "example": "An IPO raises Rs 1,000 crore through Rs 400 crore of fresh issue and Rs 600 crore of OFS. The company receives only the Rs 400 crore; the selling shareholders share the other Rs 600 crore.",
+      "faq": [
+        {
+          "q": "Is an OFS a bad sign?",
+          "a": "Not always. Exits by early investors are normal, but a very high OFS share deserves a closer look at why holders are selling."
+        },
+        {
+          "q": "Does OFS dilute my stake?",
+          "a": "No. No new shares are created, so total share count stays the same."
+        },
+        {
+          "q": "Where can I see the OFS amount?",
+          "a": "In the price band announcement and in the issue structure section of the RHP."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended)",
+      "related": [
+        "fresh-issue",
+        "promoter-holding",
+        "rhp"
+      ],
+      "kind": "term",
+      "short": "Offer for Sale: existing shareholders sell their shares in the IPO. The money goes to those sellers, not to the company, unlike a fresh issue.",
+      "seo_title": "Offer for Sale (OFS) in Indian IPOs | IPO Bulletin",
+      "seo_description": "An Offer for Sale allows existing shareholders like promoters to sell holdings to the public without creating new equity capital for the company."
+    },
+    {
+      "slug": "sme-ipo",
+      "title": "SME IPO",
+      "definition": "An SME IPO is a public issue by a small or medium-sized company that lists on a dedicated exchange platform, such as BSE SME or NSE Emerge, instead of the main board. These platforms have lighter listing requirements than the mainboard, which lets smaller companies raise money from the public. The trade-off is higher risk for investors. SME companies are usually smaller, have shorter track records, and their shares trade less often, so prices can swing sharply and exits can be difficult. Application sizes are also larger: one lot usually costs Rs 1 lakh or more, so SME issues are aimed mostly at investors who can accept bigger bets. A market maker is required to quote prices for a period after listing to keep some trading going. Retail investors can apply, but the lot size and the risk level are very different from a mainboard issue. Read the offer document carefully, check the promoters' track record, and understand that the exchange rules for SME stocks, including trading bands and later migration to the mainboard, are different.",
+      "example": "An SME IPO has a lot of 1,200 shares at Rs 100, so one lot costs Rs 1,20,000. A retail investor cannot apply for less than that amount, which is much higher than a typical mainboard minimum.",
+      "faq": [
+        {
+          "q": "Are SME IPOs riskier?",
+          "a": "Generally yes. The companies are smaller, trading volumes are thin and prices can move sharply."
+        },
+        {
+          "q": "Why is the minimum investment so high?",
+          "a": "Exchange rules set a higher minimum application size for SME issues."
+        },
+        {
+          "q": "Can an SME stock move to the mainboard?",
+          "a": "Yes, if it later meets the exchange's eligibility conditions for migration."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against BSE SME and NSE Emerge listing guidelines",
+      "related": [
+        "market-maker",
+        "mainboard",
+        "lot-size"
+      ],
+      "kind": "term",
+      "short": "An IPO by a small or medium enterprise listed on the NSE Emerge or BSE SME platform. Lots are larger, liquidity is lower and risk is higher.",
+      "seo_title": "SME IPO Meaning, Rules & Listing Guide | IPO Bulletin",
+      "seo_description": "An SME IPO allows small and medium enterprises to raise capital and list on exchange SME platforms under simplified regulatory requirements."
+    },
+    {
+      "slug": "ipo-date",
+      "title": "IPO date",
+      "definition": "When people say the IPO date they usually mean a small set of dates, not a single one. The opening date is the first day you can place a bid, and the closing date is the last day, normally three working days later. Between them, you can apply, modify or cancel your bid. Anchor investors bid one day before the opening date. After the issue closes, the basis of allotment is finalised, then unsuccessful bids are released, and shares are credited to successful bidders. The listing date is the day the shares begin trading on the exchange, and SEBI's rules require this to happen within three working days after the close. Dates can shift because of market conditions, exchange holidays or regulatory comments, so always confirm them against the red herring prospectus or the exchange page. Our tracker shows open, close, allotment and listing dates side by side, and we update them when the company announces any change. Bids close at a fixed time on the last day, so apply early in the day.",
+      "example": "An IPO opens on Monday and closes on Wednesday. Anchors bid on Friday. Allotment is finalised on Thursday and the shares are listed the next Monday, within three working days of the close.",
+      "faq": [
+        {
+          "q": "Can the IPO date change?",
+          "a": "Yes, but rarely. A company can extend the closing date, for example if the price band is revised."
+        },
+        {
+          "q": "When should I apply?",
+          "a": "Any time before the closing time on the last day, but earlier is safer in case of bank or UPI delays."
+        },
+        {
+          "q": "What is the listing date?",
+          "a": "The day trading begins on the exchange, normally three working days after the issue closes."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and exchange issue calendars",
+      "related": [
+        "listing-date",
+        "allotment",
+        "price-band"
+      ],
+      "kind": "phase",
+      "short": "The dates on which an IPO opens, closes, is allotted and lists. The opening and closing dates are the bidding window for investors.",
+      "seo_title": "IPO Date Schedule & Bidding Timetable | IPO Bulletin",
+      "seo_description": "An IPO date schedule defines the opening and closing timetable during which investors can submit or modify bids for shares in a public offering."
+    },
+    {
+      "slug": "price-band",
+      "title": "Price band",
+      "definition": "A price band is the range, with a lower limit (floor) and an upper limit (cap), within which investors may bid for shares in a book-built IPO. The company and its lead managers announce the band in the price band advertisement, usually a few working days before the issue opens, and the Red Herring Prospectus carries the same range. The final issue price is discovered through bidding and is fixed inside this range, so it can never be higher than the cap or lower than the floor. Under SEBI rules the cap should not exceed 120 percent of the floor price, which keeps the range reasonably tight. Retail investors normally bid at the cap or at the cut-off price so that their bid stays valid whatever the final price turns out to be. The band matters because it sets the maximum money you must keep blocked in your bank account: lot size multiplied by the cap price. Companies can revise the band during the issue, but that requires public notice and an extension of the bidding period by at least three working days. Fixed-price issues do not have a band; they have a single price.",
+      "example": "Suppose a company announces a price band of Rs 95 to Rs 100 and a lot size of 150 shares. One lot at the cap costs Rs 15,000 (150 x Rs 100). If book-building ends with the price fixed at Rs 98, you are allotted shares at Rs 98 and the extra blocked money is released after allotment.",
+      "faq": [
+        {
+          "q": "Can the final IPO price be outside the price band?",
+          "a": "No. In a book-built IPO the final price is fixed within the announced band, at or below the cap and at or above the floor. A revised band must be announced publicly and the issue period extended."
+        },
+        {
+          "q": "Which price should a retail investor bid at?",
+          "a": "Most retail investors bid at the cap price or choose the cut-off option. Both make sure the bid is valid at any final price in the band, and you pay only the final price."
+        },
+        {
+          "q": "Where can I find the price band?",
+          "a": "The price band is published in the company's newspaper advertisement, the RHP, the exchange websites and on IPO Bulletin's IPO pages once announced."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "cut-off-price",
+        "book-building",
+        "lot-size"
+      ],
+      "kind": "phase",
+      "short": "The range, from a floor to a cap, within which investors may bid in a book-built IPO. The final issue price is fixed inside this range.",
+      "seo_title": "IPO Price Band Meaning & Bidding Range | IPO Bulletin",
+      "seo_description": "An IPO price band is the minimum and maximum price range announced by an issuing company, within which investors can place their bids for shares."
+    },
+    {
+      "slug": "minimum-investment",
+      "title": "Minimum investment",
+      "definition": "Minimum investment is the smallest amount you must put in to apply for an IPO. It equals the price per share multiplied by the lot size, which is the minimum number of shares you can bid for. In a mainboard IPO the minimum application is meant to fall roughly in the range of Rs 14,000 to Rs 15,000, and the maximum a retail individual investor can apply for is Rs 2 lakh in total. You can bid for more lots, one lot at a time, until you reach that retail ceiling. SME IPOs work differently: lot sizes are set so that one lot usually costs Rs 1 lakh or more, so the minimum investment is far higher and is aimed at investors with a bigger appetite for risk. The figure shown on our IPO pages is calculated at the upper end of the price band, because that is the amount your bank will block through UPI or ASBA when you apply. If the final price is lower, the difference is released. Always check the lot size in the offer document, since it can change from issue to issue and from one exchange notice to another.",
+      "example": "A mainboard IPO has a price band of Rs 140 to Rs 148 and a lot size of 101 shares. The minimum investment at the cap is 101 x Rs 148 = Rs 14,948. You could apply for up to 13 lots, which stays within the Rs 2 lakh retail ceiling.",
+      "faq": [
+        {
+          "q": "Why is the SME IPO minimum investment so high?",
+          "a": "SME lot sizes are set so that one lot is worth about Rs 1 lakh or more. This is to limit participation to investors who can bear the higher risk of smaller companies."
+        },
+        {
+          "q": "Is the minimum investment calculated at the lower or upper price?",
+          "a": "It is shown at the upper end of the price band because that is the amount blocked in your account. You only pay the final issue price."
+        },
+        {
+          "q": "Can I invest less than one lot?",
+          "a": "No. An IPO application must be for at least one lot, and further bids are in multiples of the lot size."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "lot-size",
+        "price-band",
+        "rii-retail"
+      ],
+      "kind": "term",
+      "short": "The least amount needed to apply, equal to lot size multiplied by the upper price. Mainboard retail lots usually cost around Rs 14,000 to Rs 15,000.",
+      "seo_title": "Minimum Investment for IPO Applications | IPO Bulletin",
+      "seo_description": "Minimum investment in an IPO is the smallest monetary amount needed to bid for one lot of shares at the upper price band in a public offering."
+    },
+    {
+      "slug": "qib",
+      "title": "QIB (Qualified Institutional Buyer)",
+      "definition": "A Qualified Institutional Buyer, or QIB, is a large professional investor that SEBI recognises as having the knowledge and financial strength to invest in securities without the extra protection given to small investors. The category includes mutual funds, insurance companies, banks, pension and provident funds, foreign portfolio investors, public financial institutions and certain other registered entities. In an IPO, a part of the issue is reserved for QIBs. For a typical book-built issue where the company meets profitability norms, not more than 50 percent of the net offer is allotted to QIBs, and a portion of that, up to 60 percent, can be given to anchor investors before the issue opens. QIBs usually bid on the last day of the issue, and their subscription figure is watched closely because strong institutional demand is read as a sign of confidence in the company's valuation and prospects. Unlike retail investors, QIBs bid through a different route and are allotted on a proportionate basis within their quota. QIB subscription is shown separately on exchange data and on IPO Bulletin's live subscription tables.",
+      "example": "If an IPO has a net offer of 1 crore shares with 50 percent for QIBs, 50 lakh shares go to that category. If QIBs place bids for 2 crore shares, the QIB portion is subscribed 4 times, and each bidder receives roughly a quarter of what it asked for.",
+      "faq": [
+        {
+          "q": "Why does QIB subscription matter to retail investors?",
+          "a": "It shows how much professional money wants the shares at the offered price. Strong QIB demand often supports better listing sentiment, though it never guarantees a gain."
+        },
+        {
+          "q": "Can a retail investor apply in the QIB category?",
+          "a": "No. The QIB quota is only for registered institutional investors that meet SEBI's definition."
+        },
+        {
+          "q": "When do QIBs usually bid?",
+          "a": "Most QIB bids arrive on the last day of the issue, so the QIB subscription number often jumps sharply on day three."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "anchor-investor",
+        "nii-snii-bnii",
+        "oversubscription"
+      ],
+      "kind": "category",
+      "short": "Qualified Institutional Buyers are large professional investors such as mutual funds, insurers and banks. They hold a reserved share of the IPO and usually bid on the last day.",
+      "seo_title": "Qualified Institutional Buyer (QIB) IPOs | IPO Bulletin",
+      "seo_description": "A Qualified Institutional Buyer is a SEBI-registered institutional investor, such as a mutual fund or bank, that bids in large IPO offerings."
+    },
+    {
+      "slug": "nii-snii-bnii",
+      "title": "NII, sNII and bNII",
+      "definition": "NII stands for Non-Institutional Investor. It covers individuals, HUFs, companies, trusts and other investors who bid for more than Rs 2 lakh in an IPO but are not Qualified Institutional Buyers. Because many high-net-worth individuals sit in this group, it is often called the HNI category. To be fairer to mid-sized bidders, SEBI split this category into two sub-categories: sNII, the small NII, for bids above Rs 2 lakh and up to Rs 10 lakh, and bNII, the big NII, for bids above Rs 10 lakh. One third of the NII portion is reserved for sNII and the remaining two thirds for bNII. Each sub-category is allotted separately, and the subscription of each is displayed on exchange data. The NII portion is usually not more than 15 percent of the net offer in a standard book-built issue. Allotment within this quota is by lot, so heavy oversubscription can mean many bids receive nothing. NII bids are commonly financed through UPI or ASBA, and some investors use short-term funding that is repaid after allotment, which influences how subscription looks on the last day.",
+      "example": "A net offer reserves 15 percent for NIIs. One third of that 15 percent goes to sNII bidders (Rs 2 lakh to Rs 10 lakh) and two thirds to bNII bidders (above Rs 10 lakh). If sNII is subscribed 30 times, a lot-based draw decides who gets shares.",
+      "faq": [
+        {
+          "q": "What is the difference between sNII and bNII?",
+          "a": "sNII bids are above Rs 2 lakh and up to Rs 10 lakh, while bNII bids are above Rs 10 lakh. Each gets its own reserved portion and its own allotment."
+        },
+        {
+          "q": "Is NII the same as HNI?",
+          "a": "In everyday language yes. HNI means high-net-worth individual, and NII is the formal category name that also includes companies and trusts."
+        },
+        {
+          "q": "Can I move from retail to NII by bidding more?",
+          "a": "Yes. A single application above Rs 2 lakh is placed in the NII category, which has its own quota and demand level."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "rii-retail",
+        "qib",
+        "basis-of-allotment"
+      ],
+      "kind": "category",
+      "short": "Non-Institutional Investors bid above Rs 2 lakh. The small group (sNII) bids up to Rs 10 lakh and the big group (bNII) bids above Rs 10 lakh.",
+      "seo_title": "NII, sNII & bNII Quota Rules in IPOs | IPO Bulletin",
+      "seo_description": "NII categories group non-institutional bidders above 2 lakh rupees in IPOs, split into sNII and bNII sub-quotas to allocate shares systematically."
+    },
+    {
+      "slug": "rii-retail",
+      "title": "RII (Retail Individual Investor)",
+      "definition": "A Retail Individual Investor, or RII, is an individual who applies for shares in an IPO for a value of up to Rs 2 lakh. This is the category most ordinary investors fall into. In a standard book-built mainboard issue, at least 35 percent of the net offer is reserved for retail investors, so even when institutions dominate the book, a fixed share of shares is kept for small applicants. Each retail investor can submit one application per PAN, and the application can be for one lot up to the number of lots that keep the total value within Rs 2 lakh. Retail applications are usually made through a UPI ID linked to the bank account, which blocks the money until allotment. If the retail category is oversubscribed, allotment is made by a computerised lottery in which each valid applicant is given a chance to receive one lot. If it is not oversubscribed, everyone receives what they applied for. Retail subscription is reported live each day and is one of the figures people follow most closely.",
+      "example": "If the retail quota is 35 lakh shares and the lot is 100 shares, there are 35,000 lots available. If 3.5 lakh valid retail applications arrive, demand is 10 times the quota and a lottery picks about 35,000 winners, each receiving one lot.",
+      "faq": [
+        {
+          "q": "What is the maximum a retail investor can apply for?",
+          "a": "The cap is Rs 2 lakh per application in the retail category. Bidding above that moves the application to the NII category."
+        },
+        {
+          "q": "Can I submit more than one application?",
+          "a": "Not on the same PAN. Multiple applications on one PAN can be rejected. Family members with their own PAN and demat account can each apply."
+        },
+        {
+          "q": "Why do I get allotment in some IPOs and not others?",
+          "a": "When the retail category is heavily oversubscribed, allotment is by lottery, so luck decides. A weakly subscribed issue gives everyone shares."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "basis-of-allotment",
+        "minimum-investment",
+        "upi-mandate"
+      ],
+      "kind": "category",
+      "short": "A Retail Individual Investor applies for up to Rs 2 lakh in an IPO. At least 35 percent of a standard issue is reserved for this category.",
+      "seo_title": "Retail Individual Investor (RII) IPOs | IPO Bulletin",
+      "seo_description": "A Retail Individual Investor is a resident or NRI applicant bidding up to 2 lakh rupees in an IPO, receiving a dedicated retail allocation quota."
+    },
+    {
+      "slug": "upi-mandate",
+      "title": "UPI mandate",
+      "definition": "A UPI mandate is the payment request that blocks money in your bank account when you apply for an IPO using UPI. After you enter your UPI ID in your broker's app or on the exchange platform, the exchange sends a mandate request to your UPI app. You must approve it by entering your UPI PIN before the deadline, which is normally the end of the bidding window on the closing day. Approving the mandate does not take the money out of your account; it only places a hold on the amount, so the funds keep earning interest in a savings account until allotment is finalised. If you receive shares, the amount for them is debited and the balance is released. If you do not, the whole block is lifted. A mandate you forget to approve means the application is not valid and cannot be allotted. The maximum value that can be blocked through UPI for an IPO is Rs 5 lakh in the case of certain retail and small NII applications. Always use your own UPI ID that is linked to the same bank account as your demat PAN details.",
+      "example": "You apply for 1 lot worth Rs 14,950. Within minutes you get a mandate request on your UPI app. You approve it with your PIN, and Rs 14,950 shows as blocked. After allotment, either Rs 14,950 is debited (shares allotted) or the block is removed (no allotment).",
+      "faq": [
+        {
+          "q": "Is money deducted when I approve the UPI mandate?",
+          "a": "No. The amount is only blocked. It is debited only if shares are allotted to you, and any unused block is released."
+        },
+        {
+          "q": "What happens if I do not approve the mandate in time?",
+          "a": "The application is incomplete and will not be considered, so you cannot receive shares for that bid."
+        },
+        {
+          "q": "Can I use someone else's UPI ID?",
+          "a": "The bank account must belong to the applicant, matching the PAN and demat account, otherwise the application can be rejected."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI circulars on UPI for public issues and exchange investor guides",
+      "related": [
+        "asba",
+        "application",
+        "refund"
+      ],
+      "kind": "term",
+      "short": "The payment request sent to your UPI app when you apply. Approving it with your PIN blocks the money in your account; nothing is debited until allotment.",
+      "seo_title": "UPI Mandate Approval Process for IPOs | IPO Bulletin",
+      "seo_description": "A UPI mandate is an electronic payment block request created on a UPI app to hold IPO application money in your bank account until share allotment."
+    },
+    {
+      "slug": "basis-of-allotment",
+      "title": "Basis of allotment",
+      "definition": "The basis of allotment is the method and result by which shares are distributed among applicants after an IPO closes. It is finalised by the registrar to the issue in consultation with the stock exchange, and the exchange approves it before shares are credited. The document lists, for each category, how many applications were received, how many shares were applied for, the oversubscription ratio, and how many applicants received how many lots. Where a category is undersubscribed, every valid applicant gets the full quantity applied for. Where it is oversubscribed, shares are allotted proportionately in the QIB and NII categories, and by a computerised lottery in the retail category, so the minimum allotment is one lot. Because the basis shows exactly how many lots each applicant got, it is the best proof of how fair the process was. The basis of allotment is usually published on the registrar's website and the exchanges one working day after the issue closes, around the T plus 1 day. Investors can then check their status using their application number or PAN.",
+      "example": "A retail category has 20,000 lots to give and receives 200,000 valid applications. The basis of allotment would record that 1 out of every 10 applicants gets 1 lot, selected by lottery, and the other 9 get none.",
+      "faq": [
+        {
+          "q": "Where can I see the basis of allotment?",
+          "a": "The registrar's website and the BSE and NSE sites publish it after the issue closes. IPO Bulletin links to it on each IPO page."
+        },
+        {
+          "q": "Is allotment random?",
+          "a": "Retail allotment in an oversubscribed IPO is by computerised lottery. QIB and NII allotments are proportionate."
+        },
+        {
+          "q": "How soon after closing is the basis finalised?",
+          "a": "Normally within one working day after the issue closes, with shares credited by the third working day."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "allotment",
+        "registrar",
+        "credit-of-shares"
+      ],
+      "kind": "phase",
+      "short": "The registrar's final table showing how many applicants in each category received how many lots. It is published after bidding closes and before shares are credited.",
+      "seo_title": "Basis of Allotment in Indian IPOs Explained | IPO Bulletin",
+      "seo_description": "The basis of allotment is the official document published by the IPO registrar detailing how shares were distributed among applicant categories."
+    },
+    {
+      "slug": "refund",
+      "title": "IPO refund",
+      "definition": "An IPO refund is the return of the money that was blocked or paid for an application that did not result in shares, or only in part. With ASBA and UPI, which is how nearly all applications are made now, no money actually leaves your account while the application is pending, so a refund is simply the unblocking of the held amount. If you are not allotted any shares, the full block is released. If you receive fewer shares than you applied for, only the proportionate amount is debited and the rest is released. If the final issue price is below the cap price at which you bid, the difference between the two for each allotted share is also released. Under SEBI timelines, unblocking has to be completed within the period set for allotment, which is currently three working days after the issue closes, and delays can attract compensation payable by the intermediary. If your funds stay blocked beyond this period, you should contact your bank, the registrar and the Self-Certified Syndicate Bank, and escalate through SEBI SCORES if needed.",
+      "example": "You bid at the cap of Rs 100 for 150 shares and Rs 15,000 is blocked. The final price is Rs 96 and you receive 150 shares. Rs 14,400 is debited and Rs 600 is released. Had you received nothing, the whole Rs 15,000 would be released.",
+      "faq": [
+        {
+          "q": "How long does an IPO refund take?",
+          "a": "Unblocking should happen by the listing timeline, about three working days after the issue closes. If it is delayed, contact your bank and the registrar."
+        },
+        {
+          "q": "Do I get interest on the blocked amount?",
+          "a": "The money stays in your savings account while blocked, so it continues to earn the normal savings interest."
+        },
+        {
+          "q": "Who do I complain to if the block is not removed?",
+          "a": "Contact your bank and the registrar first, then lodge a complaint on SEBI SCORES."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI circulars on public issue timelines and investor grievance redress",
+      "related": [
+        "asba",
+        "upi-mandate",
+        "allotment"
+      ],
+      "kind": "phase",
+      "short": "The release of money blocked for an IPO application that gets no shares, partial shares, or a final price below your bid. It is an unblock, not a payment.",
+      "seo_title": "IPO Refund & Bank Funds Unblock Process | IPO Bulletin",
+      "seo_description": "An IPO refund is the release of blocked bank funds or money return when an applicant receives fewer or no shares after the allotment process."
+    },
+    {
+      "slug": "credit-of-shares",
+      "title": "Credit of shares",
+      "definition": "Credit of shares is the step in which the shares you were allotted in an IPO are transferred electronically into your demat account. It happens after the basis of allotment is approved. The registrar sends the details to the depositories, NSDL or CDSL, which credit the shares to the demat account mentioned in your application. You normally see the shares in your holdings on the evening of the allotment-finalisation day or the next morning, which is one working day before listing under the present three-day timetable. Along with the credit, the unblocking of unused money in your bank account is completed. The shares allotted are shown in your demat statement with the ISIN of the company, and you can sell them from the first trading day after listing. If shares are not credited within the expected time, the first thing to check is that the DP ID and client ID in your application were correct and that your PAN, bank and demat details match. Your broker's app and the depository's investor service will show the credit.",
+      "example": "An IPO closes on Monday, the basis of allotment is finalised on Tuesday, shares are credited to demat accounts on Wednesday evening, and the stock lists on Thursday. You can sell as soon as trading opens on Thursday.",
+      "faq": [
+        {
+          "q": "When will I see the shares in my demat account?",
+          "a": "Usually on the allotment-finalisation evening or the following morning, before the listing day."
+        },
+        {
+          "q": "Can I sell shares before they are credited?",
+          "a": "No. You can sell only after they appear in your demat account and the stock has started trading."
+        },
+        {
+          "q": "What if my demat details were wrong?",
+          "a": "Contact the registrar and your depository participant. Wrong DP ID or client ID are common reasons for a delayed credit."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI circulars on the T plus 3 IPO timeline and depository practice",
+      "related": [
+        "demat",
+        "listing-date",
+        "basis-of-allotment"
+      ],
+      "kind": "phase",
+      "short": "The step in which allotted shares are transferred into your demat account, usually the evening before listing. You can sell only after they appear.",
+      "seo_title": "Credit of Shares to Demat Account IPOs | IPO Bulletin",
+      "seo_description": "Credit of shares is the electronic transfer of allotted IPO stock into an investor's demat account before trading commences on the stock exchange."
+    },
+    {
+      "slug": "listing-date",
+      "title": "Listing date",
+      "definition": "The listing date is the day on which a company's shares start trading on the stock exchange after its IPO. Before this day the shares exist only as an allotment in the registrar's records and, after the credit step, in your demat account, but they cannot be traded. Under SEBI's present timetable the shares must list within three working days of the issue closing, a schedule known as T plus 3, where T is the closing day. The exchange announces the exact date in a circular once the basis of allotment is finalised. On listing day there is a special pre-open session in which the opening price is discovered through an auction-like process, followed by normal trading. The price at which the stock opens, compared with the issue price, gives the listing gain or loss. Investors who received shares can sell from the first minute of trading, subject to price bands the exchange applies to new listings, which are tighter for SME and certain other issues. Listing dates appear on every IPO page on IPO Bulletin along with the issue price, so you can plan ahead.",
+      "example": "An IPO closes on Monday 20 October. Counting three working days gives Thursday 23 October as the listing date. Allotment is finalised on Tuesday, shares reach demat on Wednesday evening, and trading starts on Thursday morning.",
+      "faq": [
+        {
+          "q": "How many days after closing does an IPO list?",
+          "a": "Within three working days of the close under the current T plus 3 rule. Holidays move the date to the next working day."
+        },
+        {
+          "q": "Can I sell shares on the listing day?",
+          "a": "Yes, once the shares are in your demat account and trading opens, you can sell them on the listing day."
+        },
+        {
+          "q": "Where is the opening price decided?",
+          "a": "In the pre-open call auction session run by the exchange before normal trading starts on the listing day."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI circulars on the T plus 3 IPO timeline and exchange listing practice",
+      "related": [
+        "listing-gain",
+        "credit-of-shares",
+        "ipo-date"
+      ],
+      "kind": "phase",
+      "short": "The day the company's shares start trading on the stock exchange, normally three working days after the issue closes.",
+      "seo_title": "IPO Listing Date Schedule & Exchange Rules | IPO Bulletin",
+      "seo_description": "The IPO listing date is the official day when newly allotted equity shares start public trading on stock exchange platforms such as the NSE and BSE."
+    },
+    {
+      "slug": "face-value",
+      "title": "Face value",
+      "definition": "Face value, also called par value or nominal value, is the value printed on a share in the company's books when it is first created. It is typically Rs 1, Rs 2, Rs 5 or Rs 10 per share and is fixed in the company's charter documents. It is an accounting number and has nothing to do with what the share is worth in the market or what you pay in an IPO. The issue price can be many times the face value; the portion above face value is called the premium. For example, a company with a face value of Rs 10 that sells shares at Rs 150 collects Rs 10 as share capital and Rs 140 as securities premium. Face value matters in a few places: dividends are often quoted as a percentage of face value, bonus issues and stock splits change it, and the share capital shown in the balance sheet is the number of shares multiplied by the face value. When a company splits its shares, the face value falls and the number of shares rises, while the total value of your holding stays the same. The face value is always stated on the front of the prospectus summary.",
+      "example": "A company has a face value of Rs 10 and an issue price of Rs 120. For every share issued it books Rs 10 in share capital and Rs 110 as premium. If it later splits each share into two, the face value becomes Rs 5 and you hold twice as many shares.",
+      "faq": [
+        {
+          "q": "Is face value the same as the issue price?",
+          "a": "No. Face value is an accounting figure. The issue price is what investors pay and is almost always higher."
+        },
+        {
+          "q": "Why do dividends mention face value?",
+          "a": "Some companies state dividends as a percentage of face value. A 100 percent dividend on a Rs 10 share means Rs 10 per share."
+        },
+        {
+          "q": "What happens to face value in a stock split?",
+          "a": "It reduces in proportion. A Rs 10 share split into two becomes two shares of Rs 5 each."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against Companies Act 2013 terminology and offer-document practice",
+      "related": [
+        "price-band",
+        "eps",
+        "fresh-issue"
+      ],
+      "kind": "term",
+      "short": "The nominal value printed on a share, such as Rs 1, Rs 2, Rs 5 or Rs 10. It is an accounting figure, not the market or issue price.",
+      "seo_title": "Face Value of IPO Shares Explained in Detail | IPO Bulletin",
+      "seo_description": "Face value is the nominal value assigned to a share in a company's accounting records, used to calculate equity capital and dividend payouts."
+    },
+    {
+      "slug": "market-maker",
+      "title": "Market maker",
+      "definition": "A market maker is a broker-dealer that is obliged to keep buying and selling the shares of a particular company so that investors can always find a buyer or seller. In India, market makers are mandatory for SME IPOs. The lead manager appoints at least one market maker, who commits to quoting two-way prices for the shares for a minimum period, typically three years from listing, and to maintain a minimum quote size and a maximum spread between the buy and sell price. This is needed because small-company shares trade thinly, and without a market maker a seller might not find any buyer at all. The market maker usually receives a part of the issue, often around five percent, as a reserved portion so that it can start with some inventory. It earns its income from the spread between buy and sell prices. For investors the presence of a market maker supports liquidity but does not protect against price falls. The name of the market maker and the reserved portion are stated in the offer document and shown on IPO Bulletin's SME IPO pages.",
+      "example": "An SME IPO reserves 5 percent of shares for its market maker. After listing, the market maker keeps quoting, say, Rs 100 to buy and Rs 102 to sell for a minimum lot, so small investors can sell without waiting for another buyer.",
+      "faq": [
+        {
+          "q": "Why do SME IPOs need a market maker?",
+          "a": "Their shares trade in small volumes. A market maker keeps continuous buy and sell quotes so that investors can enter and exit."
+        },
+        {
+          "q": "Does a market maker guarantee profit?",
+          "a": "No. It provides liquidity, not price protection. The share price can still fall."
+        },
+        {
+          "q": "Do mainboard IPOs have market makers?",
+          "a": "Mandatory market making applies to SME listings. Mainboard shares are liquid enough in most cases without it."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and exchange SME platform rules",
+      "related": [
+        "sme-ipo",
+        "lead-manager",
+        "lot-size"
+      ],
+      "kind": "term",
+      "short": "A broker obliged to keep buying and selling an SME stock so investors can always find a counterparty. It is mandatory for SME IPOs.",
+      "seo_title": "Market Maker Role in SME IPO Liquidity | IPO Bulletin",
+      "seo_description": "A market maker is a SEBI-registered broker who provides continuous two-way quotes to ensure trading liquidity for SME IPO shares post-listing."
+    },
+    {
+      "slug": "book-building",
+      "title": "Book building",
+      "definition": "Book building is the process of discovering an IPO's price by collecting bids from investors within a price band. The company and its lead managers announce a floor and a cap price and open the issue for a few days. During that time investors submit bids stating how many shares they want and the price they are willing to pay. The registrar and the exchanges collect these bids in an electronic book. When the issue closes, the demand at each price level is totalled and the lead managers, with the company, decide the highest price at which the whole issue is subscribed, called the clearing price. Everyone who is allotted shares pays this one price, even if they bid higher. Most IPOs in India use book building because it lets the market, not just the issuer, determine the price, and because it is hard for the issuer to underprice or overprice without seeing demand. In a book-built issue at least 75 percent of the net offer is generally allotted to qualified institutional buyers and non-institutional investors together with retail, in the proportions the rules fix.",
+      "example": "A price band of Rs 200 to Rs 210 is announced. After three days of bidding, the book shows enough demand to sell all shares at Rs 210, so Rs 210 becomes the final price. All allotted investors pay Rs 210 per share.",
+      "faq": [
+        {
+          "q": "How is book building different from a fixed-price issue?",
+          "a": "In book building the price is discovered through bids within a range. In a fixed-price issue the price is declared upfront."
+        },
+        {
+          "q": "Do I pay what I bid?",
+          "a": "You pay only the final issue price. If you bid at the cap, the difference is released."
+        },
+        {
+          "q": "Who decides the final price?",
+          "a": "The company decides with its lead managers after studying the demand recorded in the book."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "price-band",
+        "cut-off-price",
+        "fixed-price-issue"
+      ],
+      "kind": "term",
+      "short": "The process of finding an IPO's price by collecting bids within a price band. The final price is the one at which the whole issue is covered.",
+      "seo_title": "Book Building Process in Public IPOs | IPO Bulletin",
+      "seo_description": "Book building is a price discovery mechanism where a company announces a price band and collects investor bids to determine the final issue price."
+    },
+    {
+      "slug": "fixed-price-issue",
+      "title": "Fixed-price issue",
+      "definition": "A fixed-price issue is an IPO in which the company offers its shares at one price that is declared in advance in the prospectus. There is no price band and no bidding on price: every investor applies at the same published price, and the full amount is payable at the time of application. Fixed-price issues were the standard method before book building was introduced, and they are now rare for large companies but are still used by some small companies and SME offerings. Because the price is set by the issuer and its advisers rather than by market demand, there is a greater risk that the issue is priced too high, leaving it undersubscribed, or too low, leaving value on the table. The demand is known only when the issue closes, and allotment follows the same logic as other issues: proportionate if oversubscribed and full if not. Investors should compare the stated price with the company's earnings, book value and the valuations of similar listed firms, because the lack of a price discovery process means they have less market evidence to rely on. Cut-off pricing does not apply here.",
+      "example": "A small company announces an IPO of 40 lakh shares at a fixed price of Rs 60. Every applicant applies at Rs 60. If the issue gets bids for 80 lakh shares, it is oversubscribed twice and allotment is made proportionately.",
+      "faq": [
+        {
+          "q": "Is there a cut-off price in a fixed-price issue?",
+          "a": "No. The price is fixed, so the cut-off option used in book-built issues does not exist."
+        },
+        {
+          "q": "Why are fixed-price issues rare now?",
+          "a": "Book building gives better price discovery, so most companies prefer it."
+        },
+        {
+          "q": "Is a fixed-price issue riskier?",
+          "a": "It can be, because the price is set without market bidding. Check valuation carefully before applying."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "book-building",
+        "price-band",
+        "sme-ipo"
+      ],
+      "kind": "term",
+      "short": "An IPO where the price is declared in advance and every applicant pays that single price. There is no price band and no cut-off option.",
+      "seo_title": "Fixed-Price IPO Issue Process Explained | IPO Bulletin",
+      "seo_description": "A fixed-price issue is an IPO where the company offers shares at a predetermined price, requiring investors to apply at that single stated price."
+    },
+    {
+      "slug": "fresh-issue",
+      "title": "Fresh issue",
+      "definition": "A fresh issue is the part of an IPO in which the company creates and sells new shares, so the money raised goes to the company itself. Because new shares are added, the total number of shares outstanding rises, and the ownership of existing shareholders, including the promoters, is diluted. The proceeds are used for the purposes stated in the offer document under objects of the issue, such as building a factory, repaying debt, funding working capital, expanding a brand or general corporate purposes. Many IPOs combine a fresh issue with an offer for sale, and the split between the two is a useful clue. A larger fresh issue suggests that the company is raising capital to grow, whereas a mostly offer-for-sale issue means existing shareholders are cashing out, and the company receives little. Investors should read the objects of the issue carefully, check how much is earmarked for debt repayment compared with expansion, and see whether proceeds from the issue are expected to raise earnings per share in the coming years. The size of the fresh issue is stated in the price band announcement.",
+      "example": "An IPO of Rs 500 crore has a fresh issue of Rs 350 crore and an offer for sale of Rs 150 crore. The company receives the Rs 350 crore to expand a plant and repay loans, while the selling shareholders receive the Rs 150 crore.",
+      "faq": [
+        {
+          "q": "Does the company get money in a fresh issue?",
+          "a": "Yes. The proceeds of a fresh issue go to the company, unlike an offer for sale where they go to selling shareholders."
+        },
+        {
+          "q": "Does a fresh issue dilute my ownership?",
+          "a": "It dilutes existing shareholders because the number of shares increases. Your value per share depends on how the money is used."
+        },
+        {
+          "q": "Where do I find how the money will be used?",
+          "a": "In the objects of the issue section of the RHP and prospectus."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "ofs",
+        "promoter-holding",
+        "pre-post-issue-shareholding"
+      ],
+      "kind": "term",
+      "short": "New shares created and sold in the IPO. The money raised goes to the company, and existing owners' percentage holdings fall as a result.",
+      "seo_title": "Fresh Issue Capital Meaning in IPOs | IPO Bulletin",
+      "seo_description": "A fresh issue in an IPO creates brand new shares to raise capital for the company, expanding share capital and diluting existing shareholding."
+    },
+    {
+      "slug": "drhp",
+      "title": "DRHP (Draft Red Herring Prospectus)",
+      "definition": "The Draft Red Herring Prospectus, or DRHP, is the first detailed offer document that a company files with SEBI when it plans to go public. It is prepared by the lead managers and describes the business, the industry, the management and promoters, the financial statements for several years, the risk factors, the legal proceedings, and the proposed objects of the issue. It does not contain the final price, the size of the issue at that price or the dates. SEBI examines the draft and may ask for changes or clarifications, and it also publishes the DRHP on its website and the lead managers' sites for public comments, usually for 21 days. Once SEBI issues its observation letter, the company can proceed to file the Red Herring Prospectus within a set validity period, normally twelve months. Reading the DRHP early can reveal how the business makes money, who the major shareholders are and what risks the company itself highlights. A DRHP being filed does not guarantee an IPO will happen; many are delayed or withdrawn. IPO Bulletin lists the pipeline of DRHP filings for readers who want to track them.",
+      "example": "A company files its DRHP with SEBI in March. SEBI gives its observations in June, and the company then has up to a year to launch the IPO, filing the RHP with the final price band shortly before the issue opens.",
+      "faq": [
+        {
+          "q": "Is a DRHP filing the same as an IPO launch?",
+          "a": "No. It is only the first step. The company may launch months later or not at all."
+        },
+        {
+          "q": "Can the public read the DRHP?",
+          "a": "Yes. It is published on SEBI's website and on the lead managers' websites for public comments."
+        },
+        {
+          "q": "Does SEBI approval mean the IPO is safe?",
+          "a": "No. SEBI checks disclosure, not the quality or future performance of the business."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "rhp",
+        "prospectus",
+        "lead-manager"
+      ],
+      "kind": "term",
+      "short": "The Draft Red Herring Prospectus, the first detailed offer document a company files with SEBI before an IPO. It carries no final price or dates.",
+      "seo_title": "DRHP (Draft Red Herring Prospectus) SEBI | IPO Bulletin",
+      "seo_description": "A DRHP is a preliminary document filed with SEBI containing company background, financial statements, and issue objectives for public review."
+    },
+    {
+      "slug": "rhp",
+      "title": "RHP (Red Herring Prospectus)",
+      "definition": "The Red Herring Prospectus, or RHP, is the offer document filed with the Registrar of Companies before an IPO opens. It is based on the earlier draft, the DRHP, updated for SEBI's observations and for the latest financial results. The RHP contains almost everything an investor needs: business description, risk factors, financials, promoter details, litigation, capital structure, the objects of the issue and the price band. What it does not contain is the final issue price and the exact size of the issue at that price, which are decided after book building and appear in the final prospectus. The name comes from the red-coloured disclaimer on its cover noting that the document is not yet final. Companies usually file the RHP a few days before the opening of the issue, and it is available on the websites of the exchanges, SEBI, the registrar and the lead managers. For a serious investor the RHP is the single most important document to read before applying, particularly the risk factors, the related-party transactions, the use of proceeds, and the comparison with listed peers. IPO Bulletin links to the RHP on each IPO page where available.",
+      "example": "Before the issue opens on Wednesday, a company files its RHP with the price band of Rs 300 to Rs 315. The final price of Rs 310 is added to the prospectus only after the book closes.",
+      "faq": [
+        {
+          "q": "What is the difference between DRHP and RHP?",
+          "a": "The DRHP is the early draft filed with SEBI. The RHP is the near-final version filed before the issue with the price band."
+        },
+        {
+          "q": "Why is it called red herring?",
+          "a": "A red disclaimer on its cover says certain details, like the final price, are still to be added."
+        },
+        {
+          "q": "Where can I download the RHP?",
+          "a": "From the exchange websites, SEBI, the registrar and the lead managers, and via the link on IPO Bulletin."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and Companies Act 2013",
+      "related": [
+        "drhp",
+        "prospectus",
+        "price-band"
+      ],
+      "kind": "term",
+      "short": "The Red Herring Prospectus is the near-final offer document filed before the issue opens. It has the price band but not the final price.",
+      "seo_title": "RHP (Red Herring Prospectus) IPO Rules | IPO Bulletin",
+      "seo_description": "An RHP is an updated prospectus filed with ROC that includes complete offer details except the final issue price or exact price band numbers."
+    },
+    {
+      "slug": "prospectus",
+      "title": "Prospectus",
+      "definition": "A prospectus is the legal document in which a company invites the public to subscribe to its shares or debentures and discloses the information investors need to decide. In India the Companies Act 2013 and SEBI regulations require it to contain complete and accurate details about the business, promoters, directors, financial statements, risks, legal cases, capital structure and the purpose for which funds are being raised. There are stages in the document trail of an IPO: the Draft Red Herring Prospectus filed with SEBI, the Red Herring Prospectus filed before the issue opens, and the final Prospectus filed with the Registrar of Companies after the price and size have been fixed. The final prospectus is the binding document that records the issue price, the amount raised and the allotment details. Because investors rely on it, the company, its directors and the lead managers carry legal liability for any misstatement, and investors can seek remedies for material misrepresentation. For ordinary investors a long prospectus can be daunting, so start with the summary of the issue, the risk factors, the objects of the issue and the financial tables, and then read the rest as needed.",
+      "example": "After book building closes at Rs 310, the company files the final prospectus with the Registrar of Companies stating the issue price of Rs 310 and the total shares sold.",
+      "faq": [
+        {
+          "q": "Who is responsible for what is in the prospectus?",
+          "a": "The company and its directors, along with the lead managers, are legally responsible for the accuracy of the disclosures."
+        },
+        {
+          "q": "Is the prospectus different from the RHP?",
+          "a": "The final prospectus adds the issue price and size that the RHP leaves out."
+        },
+        {
+          "q": "Where do I start reading it?",
+          "a": "Begin with the summary, risk factors, objects of the issue and financial statements."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against Companies Act 2013 and SEBI ICDR Regulations 2018 (as amended)",
+      "related": [
+        "rhp",
+        "drhp",
+        "lead-manager"
+      ],
+      "kind": "term",
+      "short": "The legal document in which a company invites the public to buy its shares and discloses its business, risks, finances and use of funds.",
+      "seo_title": "IPO Prospectus Document Rules Explained | IPO Bulletin",
+      "seo_description": "An IPO prospectus is the final legal offering document containing complete company disclosures, capital structure, and final issue pricing details."
+    },
+    {
+      "slug": "mainboard",
+      "title": "Mainboard IPO",
+      "definition": "A mainboard IPO is a public issue by a company that lists on the main platform of the BSE or the NSE, as opposed to the SME platforms made for smaller businesses. Mainboard companies must meet stricter eligibility tests set by SEBI, including a track record of operating profit, minimum net worth and a minimum post-issue market capitalisation, or alternatively use the route in which at least 75 percent of the issue is allotted to qualified institutional buyers. Issue sizes are larger, disclosure is more extensive, and the shares are generally more liquid after listing, because a bigger number of investors, funds and analysts follow them. Retail investors can apply for up to Rs 2 lakh, a lot normally costs around Rs 14,000 to Rs 15,000, and there is no mandatory market maker. Mainboard companies are also included in the broader indices after meeting criteria and are subject to continuing disclosure norms under the listing regulations. A mainboard listing is no guarantee of quality, but the checks are heavier than for SME issues. IPO Bulletin separates mainboard and SME IPOs on its pages so that investors can compare like with like.",
+      "example": "A manufacturing company with three years of profits raises Rs 800 crore through a mainboard IPO and lists on both the NSE and BSE main boards. A small firm raising Rs 20 crore lists on the SME platform instead.",
+      "faq": [
+        {
+          "q": "What is the main difference between mainboard and SME IPOs?",
+          "a": "Mainboard IPOs are larger and meet stricter eligibility. SME IPOs are small, have higher lot values and need a market maker."
+        },
+        {
+          "q": "Is a mainboard IPO safer?",
+          "a": "It has stricter checks and better liquidity, but the shares can still fall. Safety depends on the business and price."
+        },
+        {
+          "q": "How much can a retail investor put in a mainboard IPO?",
+          "a": "Up to Rs 2 lakh per application in the retail category."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and exchange listing rules",
+      "related": [
+        "sme-ipo",
+        "rii-retail",
+        "book-building"
+      ],
+      "kind": "term",
+      "short": "An IPO listed on the main platform of NSE or BSE. Mainboard issues are larger, meet stricter eligibility and generally trade with higher liquidity than SME issues.",
+      "seo_title": "Mainboard IPO Meaning & Criteria Guide | IPO Bulletin",
+      "seo_description": "A mainboard IPO is a public offering by established companies listing directly on the main trading boards of national exchanges like NSE and BSE."
+    },
+    {
+      "slug": "subscription-times",
+      "title": "Subscription (times subscribed)",
+      "definition": "Subscription, also written as times subscribed, tells you how many shares investors have applied for compared with how many shares are on offer. It is calculated by dividing the number of shares bid for by the number of shares offered. A subscription of 1 time means the issue is fully covered, 10 times means ten shares were asked for each share available, and below 1 time means the issue is undersubscribed. The figure is reported separately for each category: qualified institutional buyers, non-institutional investors including the small and big sub-categories, retail investors and sometimes employees or shareholders. It is updated through the day by the exchanges, usually every hour, and the last day's number is the most important because institutions tend to bid late. High subscription indicates strong demand and often a competitive allotment lottery for retail investors, while low subscription indicates weak interest. Subscription alone does not decide whether an IPO is a good investment, since demand can be driven by hype and short-term borrowing, but it is a useful sign of sentiment. IPO Bulletin publishes live subscription tables for every open IPO and the final day-wise numbers after closing.",
+      "example": "An IPO offers 1 crore shares and receives bids for 25 crore shares. It is subscribed 25 times overall. If the retail category was subscribed 8 times, roughly one in eight retail applicants would receive shares.",
+      "faq": [
+        {
+          "q": "What does 50 times subscription mean?",
+          "a": "Investors bid for 50 shares for every share on offer. Allotment will be proportionate or by lottery."
+        },
+        {
+          "q": "When is the subscription figure final?",
+          "a": "After the issue closes on the last day and the exchanges consolidate the bids, usually that evening."
+        },
+        {
+          "q": "Does high subscription guarantee listing gains?",
+          "a": "No. It shows demand during the issue, but the listing price depends on market conditions on the day."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; based on BSE and NSE bid-data disclosure practice",
+      "related": [
+        "oversubscription",
+        "rii-retail",
+        "qib"
+      ],
+      "kind": "term",
+      "short": "How many shares investors bid for compared with shares on offer. A subscription of 10 times means ten shares were requested for every one available.",
+      "seo_title": "IPO Subscription Times & Demand Metric | IPO Bulletin",
+      "seo_description": "Subscription times measure total share demand against available offer shares, indicating overall investor interest across applicant categories."
+    },
+    {
+      "slug": "lead-manager",
+      "title": "Lead manager (BRLM)",
+      "definition": "A lead manager, formally called a Book Running Lead Manager or BRLM, is the merchant banker or investment bank that manages the IPO process for the company. It must be registered with SEBI. Its work includes due diligence on the company, drafting the offer documents, filing them with SEBI, helping to set the price band, marketing the issue to institutions through roadshows, running the book, coordinating with the registrar and exchanges for allotment and refunds, and ensuring compliance until listing. A large issue usually has several lead managers, with one designated as the coordinator. The lead managers sign a due diligence certificate, so they carry legal responsibility for the accuracy of the disclosures, and SEBI can take action against them. They are paid a fee that is a percentage of the issue size. For investors, the track record of the lead manager is a useful quality check: look at how its earlier IPOs performed after listing and whether it had disciplinary issues. The names of the lead managers are on the first page of every RHP, and IPO Bulletin lists them on each IPO page along with the registrar and the contact details.",
+      "example": "A Rs 1,000 crore IPO appoints three BRLMs. One of them is the coordinator and handles filings with SEBI, while all three market the issue to institutional investors and sign due diligence certificates.",
+      "faq": [
+        {
+          "q": "What does BRLM stand for?",
+          "a": "Book Running Lead Manager, the merchant banker that runs the book-building process."
+        },
+        {
+          "q": "How can I judge a lead manager?",
+          "a": "Check how its past IPOs have traded after listing and whether SEBI has acted against it."
+        },
+        {
+          "q": "Are lead managers legally responsible?",
+          "a": "Yes. They certify that due diligence was done and can face SEBI action for misleading disclosures."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI (Merchant Bankers) Regulations and ICDR Regulations 2018",
+      "related": [
+        "registrar",
+        "drhp",
+        "book-building"
+      ],
+      "kind": "term",
+      "short": "The SEBI-registered merchant banker that runs the IPO: due diligence, documents, price band, marketing and allotment. It carries legal responsibility for the disclosures.",
+      "seo_title": "Lead Manager (BRLM) Role in Public IPOs | IPO Bulletin",
+      "seo_description": "A Book Running Lead Manager is a SEBI-registered merchant banker managing IPO valuation, regulatory filings, marketing, and issue execution."
+    },
+    {
+      "slug": "registrar",
+      "title": "Registrar to the issue",
+      "definition": "The registrar to the issue, often just called the IPO registrar, is the SEBI-registered agency that handles the administrative backbone of an IPO after the bidding closes. It collects and validates the applications received from the exchanges and banks, matches PAN and demat details, removes duplicates and invalid bids, prepares the basis of allotment with the exchange, instructs the depositories to credit shares, arranges unblocking of money through banks, and handles investor queries and complaints about allotment and refunds. Well-known registrars include KFin Technologies, MUFG Intime India, Bigshare Services and Link Intime, among others, and their websites provide an allotment status page where you can check whether you received shares using your PAN, application number or DP ID. After listing, the same agency often continues as the company's share transfer agent. The registrar's name and contact details are printed in the offer documents and on IPO Bulletin's IPO pages. If your allotment status does not match your bank statement or demat account, contact the registrar first, then the lead manager and your bank, and if still unresolved, lodge a complaint on SEBI's SCORES platform.",
+      "example": "After an IPO closes, you open the registrar's allotment status page, select the company name, enter your PAN, and the page shows how many shares were allotted to you or that none were allotted.",
+      "faq": [
+        {
+          "q": "How do I check IPO allotment status?",
+          "a": "Use the registrar's website or the BSE and NSE allotment pages, entering your PAN or application number."
+        },
+        {
+          "q": "Who do I contact for missing shares or refund?",
+          "a": "First the registrar, then your bank and broker, and finally SEBI SCORES if unresolved."
+        },
+        {
+          "q": "Is the registrar the same as the lead manager?",
+          "a": "No. The lead manager runs the offer process; the registrar manages applications, allotment and refunds."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI (Registrars to an Issue and Share Transfer Agents) Regulations 1993",
+      "related": [
+        "basis-of-allotment",
+        "allotment",
+        "credit-of-shares"
+      ],
+      "kind": "term",
+      "short": "The agency that processes IPO applications, finalises allotment, credits shares, arranges refunds and answers investor queries. You check allotment status on its website.",
+      "seo_title": "Registrar to the Issue Role in IPO Allotment | IPO Bulletin",
+      "seo_description": "An IPO registrar is an agency responsible for processing bids, managing allotment, executing refunds, and crediting shares to demat accounts."
+    },
+    {
+      "slug": "promoter-holding",
+      "title": "Promoter holding",
+      "definition": "Promoter holding is the percentage of a company's shares owned by its promoters, the people or entities that founded the business or control it. It is shown before the IPO as pre-issue holding and after the IPO as post-issue holding, and the change between the two tells you how much the promoters are selling or being diluted. Promoters are expected to keep a significant stake because it aligns their interests with outside shareholders. SEBI requires that promoters hold at least 20 percent of the post-issue capital, known as the minimum promoters' contribution, for a lock-in of 18 months in most cases, and the rest of their holding is locked in for six months. A high promoter holding after the IPO is generally seen as a sign of commitment, while a steep fall, especially through a large offer for sale, may signal that insiders are exiting. Investors should also check whether any of the promoter shares are pledged to lenders, as that increases risk. Promoter holding is reported every quarter after listing in the shareholding pattern filings.",
+      "example": "Before an IPO the promoters hold 85 percent. The company issues new shares and the promoters sell a few in an offer for sale, so their post-issue holding falls to 68 percent, which is still comfortably above the 20 percent minimum.",
+      "faq": [
+        {
+          "q": "Is a lower promoter holding bad?",
+          "a": "Not always. Look at why it fell, whether through fresh issue dilution or promoters selling, and how much they still hold."
+        },
+        {
+          "q": "What is the minimum promoters' contribution?",
+          "a": "Generally 20 percent of post-issue capital, locked in for 18 months, under SEBI's rules."
+        },
+        {
+          "q": "What is pledged promoter holding?",
+          "a": "Promoter shares given as security for loans. High pledging raises risk if the share price falls."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and SEBI LODR shareholding disclosure norms",
+      "related": [
+        "lock-in",
+        "pledge",
+        "pre-post-issue-shareholding"
+      ],
+      "kind": "term",
+      "short": "The percentage of a company's shares owned by its promoters. A large fall after the IPO may mean promoters are selling; pledged shares add risk.",
+      "seo_title": "Promoter Holding in IPO Companies Guide | IPO Bulletin",
+      "seo_description": "Promoter holding represents the equity percentage owned by founders, reflecting their financial stake and ownership control before and after an IPO."
+    },
+    {
+      "slug": "lock-in",
+      "title": "Lock-in period",
+      "definition": "A lock-in period is the time after an IPO during which certain shareholders are not allowed to sell their shares. It exists to prevent insiders from selling immediately after listing and leaving new investors with the risk. Under SEBI rules the promoters' minimum contribution of 20 percent is locked in for 18 months, and the remaining pre-issue promoter shares are generally locked in for six months. Other pre-IPO shareholders, such as venture funds and employees holding shares, are typically locked in for six months from the date of allotment. Anchor investors have their own lock-in: half of the shares allotted to them are locked in for 30 days and the rest for 90 days. Shares allotted to ordinary IPO applicants have no lock-in and can be sold on listing day. When a lock-in expires, a large number of previously restricted shares becomes tradable, and the share price can come under pressure if holders sell. For this reason many investors watch lock-in expiry dates, which are published by the exchanges and by sites like IPO Bulletin. The details of each lock-in are stated in the capital structure section of the offer document.",
+      "example": "A stock lists on 1 November. Half of the anchor shares become free to sell on about 1 December (30 days after allotment) and the rest around 1 February. Pre-IPO investors become free around 1 May, six months after listing.",
+      "faq": [
+        {
+          "q": "Is there a lock-in on shares I get in the IPO?",
+          "a": "No. Shares allotted to retail, NII and QIB applicants other than anchors can be sold on the listing day."
+        },
+        {
+          "q": "Why do prices sometimes fall on lock-in expiry?",
+          "a": "A large block of shares becomes tradable at once, which can increase selling."
+        },
+        {
+          "q": "Where can I find lock-in expiry dates?",
+          "a": "In the offer document and on the exchange filings; IPO Bulletin lists upcoming expiries."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended)",
+      "related": [
+        "anchor-investor",
+        "promoter-holding",
+        "listing-date"
+      ],
+      "kind": "term",
+      "short": "A period during which certain shareholders cannot sell. Promoters are locked in for up to 18 months, pre-IPO holders for six, and anchors for 30 to 90 days.",
+      "seo_title": "IPO Lock-in Period Rules & Duration | IPO Bulletin",
+      "seo_description": "A lock-in period restricts promoters and pre-IPO shareholders from selling their shares for a set period following the exchange listing date."
+    },
+    {
+      "slug": "pre-post-issue-shareholding",
+      "title": "Pre-issue and post-issue shareholding",
+      "definition": "Pre-issue and post-issue shareholding describe how the ownership of a company is divided before and after its IPO. The pre-issue table shows the percentages held by promoters, promoter group, venture funds, employees and other early investors. The post-issue table shows how those percentages change after the IPO has added new shares from a fresh issue and some existing shares have been sold in an offer for sale. Typically, the promoter percentage falls, and a new category called the public, made up of IPO investors, appears or grows. The comparison tells you whether the company is raising capital for itself or whether insiders are using the IPO to sell, and it shows how much control the promoters retain. It is also used to compute the market capitalisation at the issue price, which is the post-issue number of shares multiplied by the price. The tables are in the capital structure and objects-of-issue sections of the RHP, and they are mentioned on IPO Bulletin's IPO pages in a simplified form. Check the footnotes, because some holders are classified as promoter group rather than public.",
+      "example": "Before the IPO, promoters hold 90 percent and a fund holds 10 percent of 10 crore shares. The company issues 2.5 crore fresh shares. Post-issue, the total is 12.5 crore: promoters 72 percent, the fund 8 percent and the public 20 percent.",
+      "faq": [
+        {
+          "q": "Why does promoter holding fall after the IPO?",
+          "a": "New shares are issued to the public, which dilutes the percentage, and promoters may sell some shares in an offer for sale."
+        },
+        {
+          "q": "Where do I find this table?",
+          "a": "In the capital structure section of the RHP and on the IPO's page here."
+        },
+        {
+          "q": "Does the public category mean only IPO investors?",
+          "a": "It includes IPO allottees and may include other non-promoter holders, depending on the filing."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against offer-document capital structure disclosures",
+      "related": [
+        "promoter-holding",
+        "fresh-issue",
+        "ofs"
+      ],
+      "kind": "term",
+      "short": "The ownership split before and after the IPO. It shows how much the promoters are diluted and how many shares go to the public.",
+      "seo_title": "Pre & Post-Issue Shareholding in IPOs | IPO Bulletin",
+      "seo_description": "Pre and post-issue shareholding structures show how ownership percentages shift among promoters, institutional buyers, and public investors."
+    },
+    {
+      "slug": "eps",
+      "title": "EPS (Earnings per share)",
+      "definition": "Earnings per share, or EPS, is the portion of a company's profit that belongs to each ordinary share. It is calculated by dividing the profit after tax attributable to equity shareholders by the weighted average number of shares outstanding. EPS is one of the most used measures in valuation because it links the profit to the unit you actually buy. Offer documents show both basic EPS, which uses the existing shares, and diluted EPS, which also counts potential shares from options and convertible instruments. Because an IPO changes the number of shares, compare the pre-IPO EPS with the figure after adding the new shares, as the post-issue EPS may be lower. A rising EPS over several years suggests growing profits, but the quality matters: profits boosted by one-off items or a low tax year can mislead. Use EPS together with the price to see how expensive the shares are, since dividing the issue price by EPS gives the price-to-earnings ratio. IPO Bulletin shows the latest EPS from the RHP in the key-financials block of each IPO page, along with the period it covers.",
+      "example": "A company earns a profit after tax of Rs 60 crore on 6 crore shares, so its EPS is Rs 10. At an issue price of Rs 150, the price-to-earnings multiple is 15 times.",
+      "faq": [
+        {
+          "q": "What is the difference between basic and diluted EPS?",
+          "a": "Basic EPS uses current shares. Diluted EPS adds potential shares from options and convertibles, so it is lower or equal."
+        },
+        {
+          "q": "Is a higher EPS always better?",
+          "a": "Not on its own. Look at the trend, the quality of profits and the price you are paying for each rupee of earnings."
+        },
+        {
+          "q": "Why does EPS change after the IPO?",
+          "a": "New shares increase the share count, so the same profit is spread over more shares."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against Indian Accounting Standard 33 (Earnings per Share)",
+      "related": [
+        "pe-ratio",
+        "roe",
+        "market-cap-at-issue-price"
+      ],
+      "kind": "term",
+      "short": "Earnings per share is net profit divided by the number of shares. It shows how much profit each share earns and feeds the P/E ratio.",
+      "seo_title": "EPS (Earnings Per Share) Metric in IPOs | IPO Bulletin",
+      "seo_description": "Earnings per share measures net profit allocated to each equity share, serving as a key financial metric for evaluating IPO share valuation."
+    },
+    {
+      "slug": "pe-ratio",
+      "title": "P/E ratio (Price to earnings)",
+      "definition": "The price-to-earnings ratio, or P/E, tells you how many rupees investors pay for each rupee of a company's annual earnings. It is calculated by dividing the share price by the earnings per share. For an IPO, the P/E at the upper end of the price band is a quick way to judge whether the issue looks expensive or cheap. A P/E of 20 means you pay Rs 20 for every Re 1 of yearly profit. A high P/E can be justified when profits are expected to grow quickly or when the business is steady and high quality, while a low P/E may point to a cheap stock or to a business with poor prospects. The ratio is most useful when compared with listed peers in the same industry and with the company's own growth rate, because sectors have different norms. Be careful about which earnings figure is used: trailing twelve months, the latest financial year, or an annualised partial period can give very different results, and one-off gains distort it. Companies with losses have no meaningful P/E. IPO Bulletin shows the P/E at the cap price with the earnings period used and a peer comparison.",
+      "example": "An IPO has a cap price of Rs 240 and an EPS of Rs 12. The P/E is 240 / 12 = 20 times. A listed peer trades at 28 times, which suggests the IPO is priced at a discount to that peer.",
+      "faq": [
+        {
+          "q": "What is a good P/E for an IPO?",
+          "a": "There is no fixed number. Compare it with similar listed companies and with the company's growth rate."
+        },
+        {
+          "q": "Why is there no P/E for loss-making companies?",
+          "a": "The ratio divides by earnings. If earnings are negative, it is not meaningful."
+        },
+        {
+          "q": "Which EPS does the IPO P/E use?",
+          "a": "It depends on the source. Check whether the figure is for the latest full year or a recent period, and whether it is post-issue."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; standard valuation method, figures taken from offer documents",
+      "related": [
+        "eps",
+        "roe",
+        "market-cap-at-issue-price"
+      ],
+      "kind": "term",
+      "short": "Price divided by earnings per share. A P/E of 20 means you pay Rs 20 for each rupee of yearly profit. Compare it with similar listed peers.",
+      "seo_title": "P/E Ratio (Price to Earnings) in IPOs | IPO Bulletin",
+      "seo_description": "The P/E ratio compares an IPO share price to its annual earnings per share, helping investors assess valuation against listed industry peers."
+    },
+    {
+      "slug": "ronw",
+      "title": "RoNW (Return on net worth)",
+      "definition": "Return on net worth, written RoNW, measures how much profit a company earns on the money that shareholders have invested in it, including retained earnings. It is calculated by dividing net profit after tax by the net worth, which is the sum of share capital and reserves and surplus, and expressing the result as a percentage. Indian offer documents list RoNW in the summary of key performance indicators, often for the last three financial years, and SEBI requires it to be disclosed in the basis for issue price section along with EPS, P/E and NAV. A higher RoNW means the company turns shareholder capital into profit efficiently, and a consistent figure above about 15 percent is usually considered healthy in many sectors, though capital-heavy industries may look lower. Be careful with a very high RoNW, because it can come from a small net worth caused by past losses or heavy debt rather than strong operations. Also check which net worth is used, since the figure can be calculated on year-end or average net worth. RoNW is closely related to return on equity, and the two are often used interchangeably, but the exact formula should be read from the footnote of the offer document.",
+      "example": "A company reports a net profit of Rs 30 crore and a net worth of Rs 150 crore. Its RoNW is 30 / 150 = 20 percent, which means it earned Rs 20 for every Rs 100 of shareholder funds.",
+      "faq": [
+        {
+          "q": "Is RoNW the same as ROE?",
+          "a": "They are very similar. RoNW uses net worth as stated in the offer document, and the exact formula is given in its footnotes."
+        },
+        {
+          "q": "What is a good RoNW?",
+          "a": "Many investors look for steady figures above 15 percent, but it varies by industry and should be read with debt levels."
+        },
+        {
+          "q": "Why can a very high RoNW mislead?",
+          "a": "A small net worth or high borrowing can inflate the percentage without real strength."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 basis-for-issue-price disclosures",
+      "related": [
+        "roe",
+        "roce",
+        "nav"
+      ],
+      "kind": "term",
+      "short": "Return on net worth is net profit divided by shareholders' funds. It shows how efficiently a company turns owners' money into profit.",
+      "seo_title": "RoNW (Return on Net Worth) in Public IPOs | IPO Bulletin",
+      "seo_description": "Return on net worth measures net profit generated relative to shareholder equity, indicating financial performance in an IPO offering prospectus."
+    },
+    {
+      "slug": "roe",
+      "title": "ROE (Return on equity)",
+      "definition": "Return on equity, or ROE, shows how much profit a company generates for each rupee of shareholders' equity. It is calculated by dividing the net profit after tax by the average or year-end shareholders' equity, and it is quoted as a percentage. ROE is popular because it captures the efficiency with which management uses the owners' money to grow the business. A company with an ROE of 18 percent earns Rs 18 on every Rs 100 invested by shareholders, including past retained profits. To judge it properly, look at the trend for several years instead of a single year, compare it with peers in the same sector, and check how debt affects it. The DuPont breakdown separates ROE into profit margin, asset turnover and financial leverage, which helps reveal whether it is driven by operations or by borrowing. A high ROE that depends on large debt is riskier than one built on high margins. In an IPO, the equity base grows after fresh shares are issued, so the post-issue ROE may dip unless profits rise as well. IPO Bulletin shows ROE from the RHP in the key financials with the years covered.",
+      "example": "A firm earns Rs 45 crore on average equity of Rs 250 crore, giving an ROE of 18 percent. If it borrows heavily and its equity shrinks to Rs 150 crore with the same profit, ROE rises to 30 percent, but with more risk.",
+      "faq": [
+        {
+          "q": "How is ROE different from ROCE?",
+          "a": "ROE looks at profit against shareholders' equity only. ROCE looks at operating profit against all capital, including debt."
+        },
+        {
+          "q": "Is a higher ROE always better?",
+          "a": "Not if it comes from heavy borrowing. Check debt levels and consistency over several years."
+        },
+        {
+          "q": "Why can ROE fall after an IPO?",
+          "a": "Fresh capital enlarges the equity base, so unless profit grows too, the ratio drops."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; standard financial ratio, figures taken from offer documents",
+      "related": [
+        "ronw",
+        "roce",
+        "pe-ratio"
+      ],
+      "kind": "term",
+      "short": "Return on equity is profit earned for each rupee of shareholders' equity. A steady, high figure that is not driven by heavy debt is a good sign.",
+      "seo_title": "ROE (Return on Equity) in IPOs Explained | IPO Bulletin",
+      "seo_description": "Return on equity reflects how efficiently a company generates profits from shareholder capital, helping evaluate financial performance in IPOs."
+    },
+    {
+      "slug": "roce",
+      "title": "ROCE (Return on capital employed)",
+      "definition": "Return on capital employed, or ROCE, measures how well a company earns operating profit from all the long-term capital used in the business, both equity and debt. It is calculated by dividing earnings before interest and tax, called EBIT, by capital employed, which is total assets minus current liabilities or equivalently equity plus long-term borrowings. Because it ignores how the business is financed, ROCE is useful for comparing firms with different amounts of debt, and it is especially relevant for capital-intensive industries like manufacturing, infrastructure and utilities. A ROCE that is higher than the company's cost of borrowing means the business creates value from the funds it raises; a ROCE lower than the interest rate it pays signals value destruction. Investors usually prefer a ROCE that is stable or rising over several years, and many look for figures above 15 percent, though norms differ by sector. When an IPO raises money to repay debt, ROCE may improve because interest costs fall and capital employed shrinks. Offer documents list ROCE among the key performance indicators, and the formula used is explained in the footnotes, so read it before comparing across companies.",
+      "example": "A company earns EBIT of Rs 40 crore on capital employed of Rs 200 crore. ROCE is 20 percent. If its loans cost 11 percent a year, the business is earning well above its cost of funds.",
+      "faq": [
+        {
+          "q": "Why use ROCE and not just ROE?",
+          "a": "ROCE ignores financing choices, so it shows the strength of the operations whether funded by debt or equity."
+        },
+        {
+          "q": "What ROCE is good?",
+          "a": "Above the company's borrowing cost at least, and often 15 percent or higher in many sectors."
+        },
+        {
+          "q": "Does repaying debt with IPO money change ROCE?",
+          "a": "It can raise ROCE by lowering capital employed and interest costs, if operating profit holds."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; standard financial ratio, figures taken from offer documents",
+      "related": [
+        "roe",
+        "ronw",
+        "eps"
+      ],
+      "kind": "term",
+      "short": "Return on capital employed is operating profit divided by all long-term capital, debt plus equity. It shows how well the business uses the funds it raises.",
+      "seo_title": "ROCE (Return on Capital Employed) in IPOs | IPO Bulletin",
+      "seo_description": "ROCE measures operating profit against total capital employed, illustrating how effectively capital is utilized in an issuing company's business."
+    },
+    {
+      "slug": "nav",
+      "title": "NAV (Net asset value per share)",
+      "definition": "Net asset value per share, usually written NAV, is the book value of a company attributable to each share. It is calculated by dividing the net worth, meaning share capital plus reserves and surplus, by the number of equity shares outstanding. It indicates what each share would be worth on paper if the company's assets were sold at their book value and all liabilities were paid. IPO offer documents report NAV per share along with EPS, P/E and RoNW in the basis for issue price section. Comparing the issue price with NAV gives the price-to-book multiple, which shows how much of the price rests on the value of the assets and how much on expectations of future growth. A price far above NAV is normal for asset-light businesses such as software or consumer brands, while a price close to NAV is more typical for banks, real estate and heavy industry. Note that the NAV of a share has no connection with the NAV of a mutual fund, though the term is the same. After an IPO, NAV per share usually rises because the new shares are sold at a premium to face value and the premium is added to reserves.",
+      "example": "A company has a net worth of Rs 200 crore and 10 crore shares, so NAV per share is Rs 20. At an issue price of Rs 100, the price-to-book ratio is 5 times.",
+      "faq": [
+        {
+          "q": "Is NAV per share the same as mutual fund NAV?",
+          "a": "The idea is similar, but a mutual fund NAV is the unit price of the fund, while a company NAV is book value per share."
+        },
+        {
+          "q": "Why does NAV rise after an IPO?",
+          "a": "New shares sold above face value add the premium to reserves, which raises net worth."
+        },
+        {
+          "q": "Should the IPO price be close to NAV?",
+          "a": "Not necessarily. Asset-light businesses often trade at many times NAV."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 basis-for-issue-price disclosures",
+      "related": [
+        "ronw",
+        "eps",
+        "face-value"
+      ],
+      "kind": "term",
+      "short": "Net asset value per share is net worth divided by shares outstanding, the book value of each share. Compare it with the issue price.",
+      "seo_title": "NAV (Net Asset Value Per Share) in IPOs | IPO Bulletin",
+      "seo_description": "Net asset value per share represents book value per share, calculated by dividing net worth by total outstanding equity shares before an IPO."
+    },
+    {
+      "slug": "market-cap-at-issue-price",
+      "title": "Market capitalisation at issue price",
+      "definition": "Market capitalisation at the issue price is the total value the market places on a company at the IPO price. It is calculated by multiplying the post-issue number of equity shares by the issue price, or by the cap price of the band when the final price is not yet known. This is the figure that tells you how big the company is being valued at listing, and it is the base for judging whether the IPO is cheap or expensive when compared with listed peers. Because it uses the post-issue share count, the fresh issue shares are included. Analysts also compute the enterprise value, which adds debt and subtracts cash, and then compare it with sales or operating profit. Market capitalisation determines the size class of the company, such as small, mid or large cap, and it affects which funds and indices can buy the stock. After listing, the market cap moves with the share price. IPO Bulletin shows market capitalisation at the cap price in the key numbers of each IPO page, and states the share count used so that readers can verify the calculation from the RHP.",
+      "example": "A company will have 12.5 crore shares after the IPO and the cap price is Rs 160. Market cap at the issue price is 12.5 crore x Rs 160 = Rs 2,000 crore.",
+      "faq": [
+        {
+          "q": "Which share count is used?",
+          "a": "The post-issue count, including fresh shares, multiplied by the issue price or the cap price."
+        },
+        {
+          "q": "Is market cap the same as the amount raised?",
+          "a": "No. The IPO raises only part of it. Market cap is the value of the entire company at that price."
+        },
+        {
+          "q": "Why compare market cap with peers?",
+          "a": "It shows whether the company is valued above or below similar listed businesses when seen with earnings and sales."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; standard valuation method, figures taken from offer documents",
+      "related": [
+        "pe-ratio",
+        "pre-post-issue-shareholding",
+        "price-band"
+      ],
+      "kind": "term",
+      "short": "The company's total value at the IPO price: post-issue shares multiplied by the issue price. Compare it with listed peers to judge valuation.",
+      "seo_title": "Market Capitalisation at IPO Issue Price | IPO Bulletin",
+      "seo_description": "Market capitalisation at issue price is total company value computed by multiplying post-issue share count by the final IPO allotment price."
+    },
+    {
+      "slug": "listing-gain",
+      "title": "Listing gain",
+      "definition": "Listing gain is the percentage by which a stock's price on listing day is higher than its IPO issue price. It is measured most often at the opening price, but can also be quoted at the day's close. A stock issued at Rs 100 that opens at Rs 125 has a listing gain of 25 percent. A negative figure is a listing loss, sometimes called a discount listing. Listing gain depends on subscription levels, the market mood on listing day, the valuation, the news around the company and the grey market premium, although none of these is a reliable predictor. Many investors apply for IPOs mainly in the hope of a listing gain and sell on the first day, while others hold for the long term. Remember that the gain is only realised when you sell, and that trading costs and taxes apply. Short-term gains on listed shares sold within a year are taxed at the short-term capital gains rate in force, so check the current rate with a tax adviser. IPO Bulletin records the listing price and gain for each listed IPO, which is useful for judging how similar issues have performed historically.",
+      "example": "An IPO is priced at Rs 200 and opens at Rs 230 on listing day. The listing gain is (230 - 200) / 200 = 15 percent. If it closes at Rs 190, the closing day return is minus 5 percent.",
+      "faq": [
+        {
+          "q": "Is listing gain guaranteed for subscribed IPOs?",
+          "a": "No. Even heavily subscribed IPOs have listed at a loss when markets were weak."
+        },
+        {
+          "q": "Is the listing gain measured at open or close?",
+          "a": "It is usually quoted at the opening price, but some sources also give the closing figure."
+        },
+        {
+          "q": "Are listing gains taxable?",
+          "a": "Yes, profit on selling shares is taxed as capital gains. Check current rates with a tax professional."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; based on exchange listing-day data",
+      "related": [
+        "gmp",
+        "listing-date",
+        "oversubscription"
+      ],
+      "kind": "term",
+      "short": "The percentage by which the listing-day price exceeds the issue price. A negative figure is a listing loss. It is realised only if you sell.",
+      "seo_title": "Listing Gain Meaning in Indian IPOs | IPO Bulletin",
+      "seo_description": "Listing gain is the percentage difference between a share's opening exchange price on listing day and its original IPO issue allotment price."
+    },
+    {
+      "slug": "grey-market",
+      "title": "Grey market",
+      "definition": "The grey market is an unofficial, unregulated market in which IPO shares or applications are traded before the shares are listed on an exchange. Participants buy and sell the right to receive allotted shares, or the application itself, at a premium or discount to the issue price, and that premium is the grey market premium, or GMP. Deals are made on trust between dealers, with no exchange, no clearing house and no legal protection, and they are not recognised by SEBI. The grey market is closely watched because the premium reflects what a small group of traders expects the listing price to be, but the signal is often wrong and can be manipulated by those who have an interest in the outcome. Investors should never pay money in the grey market or treat GMP as a promise, and it should not be the sole reason to apply for an IPO. Participating in unofficial trades carries counterparty risk, the possibility of default, and potential legal and tax issues. IPO Bulletin reports GMP only as market information, with the date and a clear warning, and not as advice or a forecast.",
+      "example": "An IPO is priced at Rs 100 and the grey market quotes a premium of Rs 20. That suggests traders expect a listing near Rs 120, but if the market falls before listing, the real listing price can be lower or even below Rs 100.",
+      "faq": [
+        {
+          "q": "Is the grey market legal?",
+          "a": "It is unofficial and unregulated, with no recognition from SEBI or the exchanges, and it offers no investor protection."
+        },
+        {
+          "q": "Can I rely on GMP to decide on an IPO?",
+          "a": "No. It is a rumour-based indicator that can be wrong or manipulated. Use fundamentals and the offer document."
+        },
+        {
+          "q": "Does IPO Bulletin trade in the grey market?",
+          "a": "No. We only report the premium as market information."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI investor-awareness material on unofficial markets",
+      "related": [
+        "gmp",
+        "listing-gain",
+        "oversubscription"
+      ],
+      "kind": "term",
+      "short": "An unofficial, unregulated market where IPO shares or applications change hands before listing. It offers no investor protection and is not recognised by SEBI.",
+      "seo_title": "Grey Market Trading in Indian Public IPOs | IPO Bulletin",
+      "seo_description": "The grey market is an unofficial, unregulated network where investors trade IPO shares or applications before formal listing on stock exchanges."
+    },
+    {
+      "slug": "oversubscription",
+      "title": "Oversubscription",
+      "definition": "Oversubscription happens when investors apply for more shares in an IPO than the company is offering. If a category is subscribed 5 times, applicants asked for five shares for each one available. When this occurs, not everyone can receive what they asked for, so allotment follows rules set by SEBI. In the retail category, a computerised lottery picks applicants who each get the minimum lot, which means many applicants receive nothing. In the QIB and NII categories, shares are allotted proportionately, so each bidder gets a smaller share of what it applied for, subject to minimum lot rules. Heavy oversubscription is read as a sign of strong interest, and it often lowers the retail allotment odds. A company can retain the oversubscription only up to the limits in the offer document; the greenshoe option, available in some issues, allows a stabilising agent to handle part of the excess demand after listing. Investors should remember that many bids are placed with borrowed money and are cancelled or reduced after allotment, so high figures do not always mean sustained demand. The reverse, undersubscription, means the issue is not fully taken up, and the company may fail to raise the minimum amount.",
+      "example": "A retail quota has 10,000 lots and receives 150,000 valid applications. That is 15 times oversubscribed, so about 1 in 15 applicants wins one lot in the lottery.",
+      "faq": [
+        {
+          "q": "What are my chances in an oversubscribed IPO?",
+          "a": "In retail, about one divided by the subscription ratio, since a lottery picks the winners. At 20 times, roughly 5 percent."
+        },
+        {
+          "q": "Can I improve my chances with a bigger bid?",
+          "a": "In the retail category, no. Each valid applicant gets one chance, regardless of how many lots were applied for."
+        },
+        {
+          "q": "What is undersubscription?",
+          "a": "It means fewer shares were applied for than offered. Everyone gets full allotment, but the issue may fail if it falls below the minimum subscription."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and allotment practice",
+      "related": [
+        "subscription-times",
+        "basis-of-allotment",
+        "rii-retail"
+      ],
+      "kind": "term",
+      "short": "More bids than shares on offer. When a category is oversubscribed, retail applicants receive shares by lottery and larger investors by proportionate allotment.",
+      "seo_title": "Oversubscription in Public IPOs Explained | IPO Bulletin",
+      "seo_description": "Oversubscription occurs when total investor application demand exceeds the available offer shares, leading to proportional or lottery allotment."
+    },
+    {
+      "slug": "bid",
+      "title": "Bid",
+      "definition": "A bid is an investor's offer to buy a specified number of shares in an IPO at a price within the announced price band. In a book-built issue, you submit a bid through your broker, your bank's net banking or a UPI-enabled app, stating the quantity in lots and either a specific price or the cut-off option. A bid can be revised upward or downward, or cancelled, while the issue is open, and a revised bid replaces the earlier one. Each bid is recorded in the exchange's order book, and the totals across all prices form the book from which the final price is discovered. The amount blocked for a bid is the number of shares multiplied by the highest price at which you bid, so bidding at the cap blocks the largest sum. If the final price is lower, the extra is released. Only one bid per category per PAN is generally allowed, with bids from the same PAN in the same category treated as duplicates. Bids placed by retail investors on the last day are accepted until the exchange cut-off, typically 5 pm, though UPI approval for the mandate needs to be completed within the same window.",
+      "example": "You place a bid for 2 lots of 100 shares at the cap price of Rs 150. Rs 30,000 is blocked. If the final price is Rs 145, Rs 29,000 is debited on allotment and Rs 1,000 is released.",
+      "faq": [
+        {
+          "q": "Can I change or cancel my bid?",
+          "a": "Yes, while the issue is open. After the closing time, the bid is final."
+        },
+        {
+          "q": "What is the difference between a bid and an application?",
+          "a": "The terms are often used together. The application is the form you submit, and each line on it is a bid."
+        },
+        {
+          "q": "Why bid at the cap price?",
+          "a": "It makes sure your bid stays valid at any final price in the band. You still pay only the final price."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and exchange bidding guidelines",
+      "related": [
+        "application",
+        "cut-off-price",
+        "price-band"
+      ],
+      "kind": "term",
+      "short": "Your offer to buy a set number of IPO shares at a price in the band, or at the cut-off. You can revise or cancel it while open.",
+      "seo_title": "IPO Bid Meaning & Submission Bidding Rules | IPO Bulletin",
+      "seo_description": "An IPO bid is an offer submitted by an investor to buy a specified number of shares within the announced price band during the open issue period."
+    },
+    {
+      "slug": "application",
+      "title": "IPO application",
+      "definition": "An IPO application is the request you submit to buy shares in a public issue. You can make it through your stock broker's app, your bank's net banking IPO section, or a UPI-enabled platform. The form asks for the company name, the category you belong to, such as retail individual, the number of lots, the bid price or the cut-off option, your PAN, your demat account details and the UPI ID or bank account to be used for the blocked amount. Each application is checked against the depository and tax databases, and applications with errors, such as a mismatch between PAN and demat name, or with duplicates, are rejected. After you submit, you must approve the UPI mandate request on your phone so the money can be blocked. Allotment results are then declared by the registrar, and shares are credited to your demat account. Keep a copy of the application number, since it is used to check status. Do not apply through unknown agents or share your UPI PIN. Each family member can apply separately with their own PAN and bank account. IPO Bulletin links to the official application guidance for each live issue, along with the closing time.",
+      "example": "You open your broker's app, select the IPO, enter 1 lot at the cap price, type your UPI ID, and submit. A mandate request appears in your UPI app. After you approve it with your PIN, the application is complete.",
+      "faq": [
+        {
+          "q": "How do I apply for an IPO?",
+          "a": "Use your broker's app, bank net banking or a UPI app, choose the IPO, enter lots and price, and approve the UPI mandate."
+        },
+        {
+          "q": "Why are applications rejected?",
+          "a": "Common reasons are PAN and demat mismatch, duplicate applications on the same PAN, an unapproved mandate or insufficient funds."
+        },
+        {
+          "q": "Can I apply with a joint demat account?",
+          "a": "The application must use the first holder's PAN, and the bank account should match the applicant. Check your broker's rules."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI circulars on UPI for public issues and exchange investor guides",
+      "related": [
+        "upi-mandate",
+        "bid",
+        "demat"
+      ],
+      "kind": "term",
+      "short": "The form you submit through a broker, bank or UPI app to apply for an IPO, with your PAN, demat details, lots, price and UPI ID.",
+      "seo_title": "IPO Application Form Submission Rules | IPO Bulletin",
+      "seo_description": "An IPO application is a formal request form submitted via ASBA or UPI to request share allotment during a company's initial public offering."
+    },
+    {
+      "slug": "demat",
+      "title": "Demat account",
+      "definition": "A demat account, short for dematerialised account, is an electronic account that holds your shares and other securities in digital form, much as a bank account holds money. It is opened with a depository participant, such as a broker or bank, and the securities are recorded with one of the two depositories in India, NSDL or CDSL. You need a demat account to apply for an IPO, because allotted shares are credited there. To open one you need your PAN, Aadhaar-based or other KYC documents, a bank account and a mobile number linked for verification, and the process is usually completed online. Each account has a Depository Participant ID and a client ID, which together identify it in IPO applications. Most investors also have a trading account linked to the demat account so they can buy and sell shares on the exchange. Demat accounts have charges such as annual maintenance and transaction fees, which vary between brokers. For safety, nominate a beneficiary, never share your login or OTP, and check your holdings statements regularly. Securities held in demat form cannot be lost, forged or damaged, unlike paper certificates.",
+      "example": "You apply for an IPO using your demat account number, with a DP ID and client ID. After allotment, the registrar sends the details to the depository, and 10 shares appear in your holdings in your broker's app.",
+      "faq": [
+        {
+          "q": "Do I need a demat account for an IPO?",
+          "a": "Yes. Allotted shares are credited only to a demat account in your name."
+        },
+        {
+          "q": "Are there charges?",
+          "a": "Many brokers charge an annual maintenance fee and small transaction fees. Compare before opening."
+        },
+        {
+          "q": "What are DP ID and client ID?",
+          "a": "They identify your demat account. Enter them carefully in IPO applications; errors cause failed credits."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against Depositories Act 1996 and NSDL and CDSL investor guides",
+      "related": [
+        "credit-of-shares",
+        "application",
+        "allotment"
+      ],
+      "kind": "term",
+      "short": "A demat account holds your shares in electronic form. You need one to apply for an IPO, because allotted shares are credited there.",
+      "seo_title": "Demat Account Requirement for Public IPOs | IPO Bulletin",
+      "seo_description": "A demat account holds shares electronically in digital form, serving as a mandatory requirement for receiving and trading allotted IPO stock."
+    },
+    {
+      "slug": "pledge",
+      "title": "Pledge of shares",
+      "definition": "A pledge of shares is an arrangement in which shareholders, often promoters, hand over their shares as security to a lender in return for a loan. The shares stay in the borrower's name but are marked as pledged in the depository records, and the lender can sell them if the loan is not repaid or if the share price falls too far and the margin is not topped up. Pledging is not illegal and is common, but it adds risk to the company's shareholders. If the share price drops, the lender may demand more collateral, and a forced sale of promoter shares can push the price down further, creating a spiral. A high percentage of promoter shares pledged is therefore seen as a warning sign, especially when the loan is not for the company's business. Companies must disclose pledges in their quarterly shareholding pattern filings, and the offer document lists any shares that are pledged or encumbered. Under SEBI rules, promoter shares that are locked in at the time of the IPO can be pledged only to a limited extent for specific loans. Always check the pledge percentage when comparing IPO companies.",
+      "example": "A promoter owns 60 percent of a company and has pledged half of those shares for a loan. If the stock falls 40 percent, the lender can sell the pledged shares, which would increase the selling pressure on the stock.",
+      "faq": [
+        {
+          "q": "Is pledging always bad?",
+          "a": "Not always, but a high percentage of pledged promoter shares raises risk, especially if the loan is unrelated to the business."
+        },
+        {
+          "q": "Where can I find pledge data?",
+          "a": "In the offer document and in the quarterly shareholding pattern filed on the exchanges."
+        },
+        {
+          "q": "Can locked-in shares be pledged?",
+          "a": "Only in limited cases defined by SEBI, such as for loans taken to fund the company's business."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 and SEBI takeover and LODR disclosure norms",
+      "related": [
+        "promoter-holding",
+        "lock-in",
+        "pre-post-issue-shareholding"
+      ],
+      "kind": "term",
+      "short": "Shares given to a lender as security for a loan. A high share of pledged promoter holding raises risk if the price falls.",
+      "seo_title": "Pledge of Shares by Promoters in IPOs | IPO Bulletin",
+      "seo_description": "A pledge of shares occurs when shareholders or promoters collateralize holdings for loans, creating an encumbrance disclosed in IPO filings."
+    },
+    {
+      "slug": "buyback",
+      "title": "Buyback",
+      "definition": "A buyback is when a company buys its own shares from existing shareholders, usually at a price above the market price, and then cancels them. It reduces the number of shares outstanding, so earnings per share rises for the same profit, and it is one way a company with surplus cash can return money to shareholders besides paying dividends. Buybacks can be made through a tender offer, where shareholders tender shares at a fixed price within a window, or on the open market. In a tender offer, a part of the buyback, at least 15 percent, is reserved for small shareholders, those holding shares worth up to Rs 2 lakh. The company must follow limits under the Companies Act and SEBI rules, including a cap on the amount that can be spent in relation to its net worth and paid-up capital, and approval from the board and in some cases shareholders. Companies cannot do a buyback right after an IPO; there are restrictions on buying back shares issued within a recent period. For investors, a buyback signals management's belief that shares are undervalued, but it can also be used to prop up the price. Tax treatment has changed in recent years, so check the current rules.",
+      "example": "A company with 10 crore shares offers to buy back 50 lakh shares at Rs 200 when the market price is Rs 170. Shareholders can tender shares at Rs 200, and the shares bought are extinguished, leaving 9.5 crore.",
+      "faq": [
+        {
+          "q": "Why do companies do buybacks?",
+          "a": "To return surplus cash, support the share price and raise earnings per share by reducing the share count."
+        },
+        {
+          "q": "Do small investors get priority in buybacks?",
+          "a": "Yes, at least 15 percent of a tender offer buyback is reserved for small shareholders."
+        },
+        {
+          "q": "Is a buyback taxed?",
+          "a": "Tax rules for buybacks have changed over time, so check the current treatment with a tax adviser."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against Companies Act 2013 and SEBI (Buy-back of Securities) Regulations 2018",
+      "related": [
+        "eps",
+        "rights-issue",
+        "face-value"
+      ],
+      "kind": "term",
+      "short": "A company buying its own shares from shareholders, usually at a premium, and cancelling them. It reduces the share count and raises earnings per share.",
+      "seo_title": "Share Buyback Meaning & Context in IPOs | IPO Bulletin",
+      "seo_description": "A buyback is a corporate action where a company repurchases its own shares from existing holders, reducing share count and boosting equity value."
+    },
+    {
+      "slug": "rights-issue",
+      "title": "Rights issue",
+      "definition": "A rights issue is an offer of new shares made by an already listed company to its existing shareholders, in proportion to what they already hold, usually at a discount to the market price. For example, a company might offer one new share for every five held. Shareholders have the right but not the obligation to subscribe, and the right itself, called a rights entitlement, can be traded on the exchange or renounced in favour of someone else during the offer period. A rights issue is a way for a company to raise capital without bringing in new owners, and it avoids the dilution of existing investors if they take up their entitlement. If a shareholder does not subscribe or sell the entitlement, their percentage holding falls and the entitlement lapses. Rights issues are different from IPOs because the company is already listed and the offer is restricted to a record date list of holders. Applications are made through ASBA or the registrar's portal, and the entitlements are credited to the demat account with a temporary ISIN. Companies often use them to repay debt or fund expansion, and investors should judge the use of funds as they would with an IPO.",
+      "example": "A company announces a 1:5 rights issue at Rs 80 when its share trades at Rs 100. If you hold 100 shares, you can buy 20 new shares at Rs 80 each, paying Rs 1,600, or sell the entitlement.",
+      "faq": [
+        {
+          "q": "Do I have to subscribe to a rights issue?",
+          "a": "No. You can subscribe, sell your entitlement on the exchange, or let it lapse, but lapsing dilutes your holding."
+        },
+        {
+          "q": "How is it different from an IPO?",
+          "a": "It is made by an already listed company only to its existing shareholders, not to the public at large."
+        },
+        {
+          "q": "What is a rights entitlement?",
+          "a": "The right to buy a given number of new shares. It is credited to your demat account and can be traded."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against Companies Act 2013 and SEBI ICDR Regulations 2018 (rights issue provisions)",
+      "related": [
+        "fresh-issue",
+        "buyback",
+        "asba"
+      ],
+      "kind": "term",
+      "short": "An offer of new shares by a listed company to its existing shareholders, in proportion to their holdings and usually at a discount.",
+      "seo_title": "Rights Issue vs Public IPO Comparison | IPO Bulletin",
+      "seo_description": "A rights issue offers additional shares to existing shareholders in proportion to holdings, unlike an IPO which invites new public investors."
+    },
+    {
+      "slug": "ncd",
+      "title": "NCD (Non-convertible debenture)",
+      "definition": "A non-convertible debenture, or NCD, is a debt instrument issued by a company to raise money from investors at a fixed or floating interest rate for a fixed period. Unlike a convertible debenture, it cannot be converted into shares, so the investor remains a lender and earns interest and the return of principal, rather than ownership in the company. Public NCD issues are open to retail investors, who apply with a method similar to an IPO using ASBA or UPI, and the NCDs are then listed on the exchange. Interest may be paid monthly, annually or on maturity, and some NCDs are secured by assets of the company while others are unsecured, which affects risk. Credit rating agencies assign a rating to each issue, and a higher rating signals a lower risk of default, though not zero. NCD interest rates are usually higher than bank fixed deposits to compensate for the risk, and the interest is taxable. Liquidity can be limited if trading volumes on the exchange are thin. IPO Bulletin covers upcoming public NCD issues separately from equity IPOs, with the rating, coupon options, tenure and application details.",
+      "example": "A finance company issues NCDs with a face value of Rs 1,000 at 9.5 percent a year for three years. An investor who buys 10 NCDs invests Rs 10,000 and receives Rs 950 a year, plus the principal at maturity.",
+      "faq": [
+        {
+          "q": "Is an NCD safer than a share?",
+          "a": "It ranks above equity for repayment, but it still carries credit risk. Check the rating and security."
+        },
+        {
+          "q": "Can I sell an NCD before maturity?",
+          "a": "Listed NCDs can be sold on the exchange, but trading may be thin, so you may not get an easy exit."
+        },
+        {
+          "q": "How do I apply for a public NCD issue?",
+          "a": "Through your broker, bank or UPI app in the same way as an IPO application, during the issue window."
+        }
+      ],
+      "reviewed": "2026-10-24",
+      "source": "IPO Bulletin explainer; checked against SEBI (Issue and Listing of Non-Convertible Securities) Regulations 2021",
+      "related": [
+        "asba",
+        "application",
+        "rights-issue"
+      ],
+      "kind": "term",
+      "short": "A non-convertible debenture is a loan to a company that pays fixed interest and returns principal at maturity. It cannot be converted into shares.",
+      "seo_title": "Non-Convertible Debenture (NCD) IPOs | IPO Bulletin",
+      "seo_description": "A non-convertible debenture is a fixed-income debt security issued by companies to raise long-term capital without offering equity conversion."
+    },
+    {
+      "slug": "anchor-allocation",
+      "title": "Anchor allocation",
+      "kind": "phase",
+      "definition": "Anchor allocation is the first step of a mainboard IPO's public timetable. One working day before the issue opens to the public, the company and its lead managers allot shares to anchor investors, who are large institutions such as mutual funds, insurance companies and foreign funds. The price is fixed in advance, usually at the upper end of the price band or at a price the company chooses inside it, and the portion offered to anchors can be up to 60 percent of the QIB quota, with one third of that portion reserved for domestic mutual funds. The minimum bid for an anchor investor is Rs 10 crore. Anchors cannot sell immediately: half of their shares are locked in for 30 days and the rest for 90 days from allotment. The names of anchor investors and the number of shares each receives are disclosed in an exchange filing the same day, and retail investors often read a strong anchor list as a sign of institutional confidence. It is only a signal, not a guarantee of listing performance. SME issues do not use anchor allocation in the same way.",
+      "example": "An IPO opens on Wednesday. On Tuesday, the lead managers allot 30 lakh shares to 12 anchor investors at Rs 150, the top of the price band. The anchor list is published that evening, and public bidding starts the next morning.",
+      "faq": [
+        {
+          "q": "When does anchor allocation happen?",
+          "a": "One working day before the IPO opens for public bidding, which is the T minus 1 working day in the issue timetable."
+        },
+        {
+          "q": "Do anchor investors pay a different price?",
+          "a": "They pay a price fixed before the issue opens, which is within the band. Retail investors pay the final issue price, which is normally the same or close to it."
+        },
+        {
+          "q": "Why does the anchor lock-in matter?",
+          "a": "When the lock-in ends at 30 and 90 days, anchor shares become tradable, and the stock price can come under pressure if they sell."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "anchor-investor",
+        "qib",
+        "lock-in"
+      ],
+      "short": "The allotment of shares to anchor investors one working day before the public issue opens, at a price fixed within the band.",
+      "seo_title": "Anchor Allocation Process in Public IPOs | IPO Bulletin",
+      "seo_description": "Anchor allocation is the institutional share distribution to qualified institutional buyers executed one business day prior to public IPO opening."
+    },
+    {
+      "slug": "bidding-window",
+      "title": "Bidding window",
+      "kind": "phase",
+      "definition": "The bidding window is the period during which investors can submit, revise or cancel their bids in an IPO. For most mainboard and SME issues it runs for three working days, from the opening date to the closing date, and bidding is open between 10:00 in the morning and 5:00 in the afternoon on most days, with the last day closing earlier for some categories. The dates are announced in the price band advertisement and the Red Herring Prospectus, and can be extended in some cases, for example when the price band is revised. During the window the exchanges publish subscription figures through the day, and you can see how many times each category has been subscribed. Retail applications made with UPI must also be approved by you in the UPI app before the window closes, otherwise the application will not be counted. Many large institutions bid only on the last day, so the day-three subscription figures often change sharply in the last hours. Once the window closes, no further bids can be placed, and the process moves on to finalising the price and the basis of allotment.",
+      "example": "An IPO opens on Monday and closes on Wednesday. You can place your bid on any of the three days, change the quantity on Tuesday, and approve the UPI mandate before the closing time on Wednesday.",
+      "faq": [
+        {
+          "q": "How long does an IPO stay open?",
+          "a": "Usually three working days. A revision in the price band can extend the window by at least three working days."
+        },
+        {
+          "q": "Can I change my bid during the window?",
+          "a": "Yes. You can revise or cancel the bid while the window is open. After it closes, the bid is final."
+        },
+        {
+          "q": "Is it better to bid on the first or the last day?",
+          "a": "There is no allotment advantage. Retail allotment in an oversubscribed IPO is by lottery, so the timing of your bid does not change the odds."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and exchange bidding guidelines",
+      "related": [
+        "bid",
+        "price-band",
+        "subscription-times"
+      ],
+      "short": "The days, usually three working days, during which investors can place, revise or cancel bids. Bidding runs from the opening to the closing date.",
+      "seo_title": "IPO Bidding Window Hours & Timetable | IPO Bulletin",
+      "seo_description": "The bidding window is the designated time period, usually three working days, during which investors can submit or revise their IPO applications."
+    },
+    {
+      "slug": "t-plus-3-timeline",
+      "title": "T+3 timeline",
+      "kind": "phase",
+      "definition": "The T plus 3 timeline is the schedule SEBI requires for completing an IPO after it closes. T stands for the closing day of the issue, and the three working days that follow are used to finish allotment and list the shares. On T plus 1, the registrar finalises the basis of allotment with the exchange. On T plus 2, the shares are credited to the demat accounts of successful applicants and the unused money blocked through UPI or ASBA is released. On T plus 3, the company's shares start trading on the exchange. The shorter timeline replaced the older six-day cycle and reduced the time that investors' money stays blocked, and it also cuts the gap in which the grey market operates. Holidays and weekends are not counted as working days, so the calendar dates move accordingly. Delays by intermediaries can attract penalties, and investors whose refunds or credits are late can complain to the registrar, the bank or SEBI. IPO Bulletin shows the expected allotment, credit and listing dates on every IPO page, based on the issue's closing date.",
+      "example": "An IPO closes on Friday. T plus 1 is Monday, the day the basis of allotment is finalised. T plus 2 is Tuesday, when shares are credited and refunds released. T plus 3 is Wednesday, the listing date.",
+      "faq": [
+        {
+          "q": "What does T mean in T plus 3?",
+          "a": "T is the closing date of the IPO bidding window. T plus 3 is the third working day after it."
+        },
+        {
+          "q": "Do weekends count?",
+          "a": "No. Only working days count, so a Friday close lists on Wednesday unless a holiday intervenes."
+        },
+        {
+          "q": "Who enforces the timeline?",
+          "a": "SEBI sets it, and the lead managers, registrar and banks must follow it. Delays can attract penalties and compensation."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; checked against SEBI circulars on the T plus 3 IPO timeline",
+      "related": [
+        "listing-date",
+        "basis-of-allotment",
+        "credit-of-shares"
+      ],
+      "short": "The standard schedule where shares list within three working days of the issue closing: allotment on T+1, credit of shares on T+2, listing on T+3.",
+      "seo_title": "T+3 IPO Timeline Rules & SEBI Mandate | IPO Bulletin",
+      "seo_description": "The T+3 timeline is SEBI's mandate requiring share allotment, refund processing, and exchange listing within three working days of IPO closure."
+    },
+    {
+      "slug": "snii",
+      "title": "sNII (Small Non-Institutional Investor)",
+      "kind": "category",
+      "definition": "sNII stands for Small Non-Institutional Investor. It is the sub-category of the non-institutional investor group for bids above Rs 2 lakh and up to Rs 10 lakh. SEBI created it so that mid-sized bidders do not compete directly with very large bidders, who put in applications worth crores. One third of the non-institutional portion of a standard IPO is reserved for sNII, and the rest goes to the big group, called bNII. Because sNII bids need more than the retail cap, applicants in this category usually put in several lots, for example two to nine lots in a mainboard issue. The subscription of this category is reported separately on the exchanges and on IPO Bulletin, and if it is oversubscribed, allotment is by a lot-based lottery, so the minimum allotment is one lot. Many investors in this category fund their bids through short-term arrangements and cancel or reduce bids, so the number can drop after the last day. Check the limit carefully: if your total bid goes above Rs 10 lakh, it moves into the bNII category.",
+      "example": "In an issue with a lot costing Rs 14,950, an investor who bids for 14 lots, a total of about Rs 2.09 lakh, falls in the sNII category and competes with other bids between Rs 2 lakh and Rs 10 lakh.",
+      "faq": [
+        {
+          "q": "What is the sNII limit?",
+          "a": "Bids above Rs 2 lakh and up to Rs 10 lakh. Above Rs 10 lakh a bid falls in bNII."
+        },
+        {
+          "q": "How much of the issue is reserved for sNII?",
+          "a": "One third of the non-institutional portion. In a standard issue with 15 percent for NIIs, that is about 5 percent of the net offer."
+        },
+        {
+          "q": "How is allotment done in sNII?",
+          "a": "By a lot-based draw if the category is oversubscribed, with each successful applicant getting at least the minimum number of lots."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and SEBI circular on NII sub-categories",
+      "related": [
+        "nii-snii-bnii",
+        "bnii",
+        "hni"
+      ],
+      "short": "Small Non-Institutional Investors bid above Rs 2 lakh and up to Rs 10 lakh. One third of the non-institutional portion is reserved for them.",
+      "seo_title": "sNII Category Bidding Rules in Public IPOs | IPO Bulletin",
+      "seo_description": "Small Non-Institutional Investors bid between 2 lakh and 10 lakh rupees in IPOs, receiving a reserved sub-quota under non-institutional rules."
+    },
+    {
+      "slug": "bnii",
+      "title": "bNII (Big Non-Institutional Investor)",
+      "kind": "category",
+      "definition": "bNII stands for Big Non-Institutional Investor. It is the sub-category for bids above Rs 10 lakh by investors who are not qualified institutional buyers, such as wealthy individuals, family offices, companies, trusts and partnership firms. Two thirds of the non-institutional portion is reserved for this category, which in a standard mainboard issue works out to about 10 percent of the net offer. Because the amounts are large, bNII bids can strongly influence the headline subscription number, and the category often sees the highest oversubscription, especially in popular issues. Allotment, when oversubscribed, is based on a lot-wise draw, and all successful applicants get at least the minimum quantity. A significant share of bNII bids is placed on the last day, and many are funded using short-term borrowing that is repaid after allotment, so the final numbers can change when bids are cancelled or reduced. Investors should treat the bNII figure as a signal of interest from large private investors, not as proof of the company's quality. IPO Bulletin lists the bNII subscription separately from sNII and retail.",
+      "example": "A company reserves 10 percent of a 1 crore share issue for bNII, which is 10 lakh shares. If bNII bidders ask for 3 crore shares, the category is subscribed 30 times and a draw decides who receives shares.",
+      "faq": [
+        {
+          "q": "What is the bNII limit?",
+          "a": "Any bid above Rs 10 lakh by a non-institutional investor falls in bNII."
+        },
+        {
+          "q": "Why does bNII subscription change after the last day?",
+          "a": "Some large bids are cancelled or reduced after allotment, so the final number can differ from the reported peak."
+        },
+        {
+          "q": "Is bNII the same as HNI?",
+          "a": "HNI is the everyday term for wealthy investors in the non-institutional category. bNII is the exact category above Rs 10 lakh."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and SEBI circular on NII sub-categories",
+      "related": [
+        "nii-snii-bnii",
+        "snii",
+        "hni"
+      ],
+      "short": "Big Non-Institutional Investors bid above Rs 10 lakh. Two thirds of the non-institutional portion is reserved for them, and allotment is by lot.",
+      "seo_title": "bNII Category Bidding Rules in Public IPOs | IPO Bulletin",
+      "seo_description": "Big Non-Institutional Investors bid above 10 lakh rupees in IPOs, applying under a dedicated sub-category within non-institutional allotment."
+    },
+    {
+      "slug": "hni",
+      "title": "HNI (High Net-worth Individual)",
+      "kind": "category",
+      "definition": "HNI stands for High Net-worth Individual, a common market term for a wealthy investor who applies for a large amount in an IPO. It is not a formal category in SEBI's rules. In an IPO, an investor who bids above Rs 2 lakh falls into the non-institutional category, which is then split into sNII for bids up to Rs 10 lakh and bNII for bids above Rs 10 lakh, and in everyday language both groups are often called HNI. The HNI category is important to watch because its subscription is often the highest in popular IPOs and it can swing sharply on the last day, as many bids are funded by short-term loans and are reduced or cancelled after allotment. HNI investors cannot use the retail quota, and they cannot place bids above Rs 2 lakh in the retail category, because the retail ceiling applies to individual applications. The HNI quota is allotted by lottery in the case of oversubscription, and the minimum quantity is one lot. When reading subscription tables, compare HNI demand with retail and institutional demand before drawing conclusions.",
+      "example": "An investor applies for Rs 5 lakh of shares in an IPO. This bid is above the Rs 2 lakh retail cap, so it goes into the non-institutional category as an sNII bid, often referred to as an HNI bid.",
+      "faq": [
+        {
+          "q": "Is there a legal definition of HNI?",
+          "a": "Not in SEBI's rules. The formal terms are non-institutional investor, sNII and bNII."
+        },
+        {
+          "q": "Can an HNI also apply in the retail category?",
+          "a": "Only for a bid up to Rs 2 lakh. The same person cannot use the retail quota for larger amounts."
+        },
+        {
+          "q": "Why is HNI subscription so high?",
+          "a": "Bids are often leveraged with short-term funding and later cancelled or reduced, so reported demand can be higher than real demand."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended)",
+      "related": [
+        "snii",
+        "bnii",
+        "rii-retail"
+      ],
+      "short": "A High Net-worth Individual is an investor who bids above Rs 2 lakh. In an IPO such bids fall in the non-institutional category.",
+      "seo_title": "High Net-Worth Individual (HNI) IPO Bids | IPO Bulletin",
+      "seo_description": "HNI refers to high net-worth individuals bidding above 2 lakh rupees in public IPOs under non-institutional investor rules for share allocation."
+    },
+    {
+      "slug": "fpi",
+      "title": "FPI (Foreign Portfolio Investor)",
+      "kind": "category",
+      "definition": "A Foreign Portfolio Investor, or FPI, is an overseas investor registered with SEBI to buy Indian shares, bonds and other listed securities without taking control of a company. FPIs include foreign mutual funds, pension funds, sovereign wealth funds, insurance companies and hedge funds, and they register through a designated depository participant under the SEBI FPI regulations. In an IPO, FPIs generally bid in the institutional category, and many are also anchor investors, since they are treated as qualified institutional buyers if they meet the conditions. Their flows matter because large foreign buying or selling can move the whole market, and their participation in an IPO is usually read as a sign that global investors find the valuation acceptable. Foreign ownership in Indian companies is also subject to sector limits and to the overall cap set by the Government and the company. FPI holdings are disclosed in the quarterly shareholding pattern, so investors can see whether foreign ownership is rising or falling after listing. FPI data is published daily by the depositories, which makes it a widely watched market indicator.",
+      "example": "A global pension fund registered as an FPI becomes an anchor investor in an Indian IPO and receives shares a day before the issue opens. Its name appears in the anchor list filed with the exchange.",
+      "faq": [
+        {
+          "q": "Can an FPI invest in IPOs?",
+          "a": "Yes. FPIs bid in the institutional category and can be anchor investors if they qualify."
+        },
+        {
+          "q": "Where can I see FPI holding in a company?",
+          "a": "In the quarterly shareholding pattern filed with the exchanges, which lists FPI ownership as a separate category."
+        },
+        {
+          "q": "Why do FPI flows matter to the market?",
+          "a": "Large foreign purchases or sales can move indices and sentiment, and they are tracked daily by the depositories."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; checked against SEBI (Foreign Portfolio Investors) Regulations 2019 and ICDR Regulations 2018",
+      "related": [
+        "qib",
+        "anchor-investor",
+        "sebi"
+      ],
+      "short": "A Foreign Portfolio Investor is a registered overseas investor that buys Indian listed securities. FPIs bid in the institutional category of an IPO.",
+      "seo_title": "Foreign Portfolio Investor (FPI) IPO Rules | IPO Bulletin",
+      "seo_description": "Foreign Portfolio Investors are overseas entities registered with SEBI that invest in Indian public IPOs under the qualified institutional quota."
+    },
+    {
+      "slug": "employee-quota",
+      "title": "Employee quota",
+      "kind": "category",
+      "definition": "An employee quota is a portion of an IPO reserved for the company's own employees. It lets staff buy shares in the company they work for, and it is often offered at a discount to the final issue price, which the offer document must state clearly. The reservation is limited in size, usually a small percentage of the issue, and individual employees can apply only up to a maximum amount set by the rules, commonly Rs 5 lakh, in addition to the retail limits that apply to other categories. Only eligible employees and directors, as defined in the offer document, can apply in this category, and they must use their own PAN and demat account. If the employee portion is not fully subscribed, the unsubscribed part can be moved to other categories. Employees who apply here are not locked in by the quota itself, but they may be subject to the company's internal trading rules. For other investors, the discounted employee price does not change the price they pay, but a large employee reservation can slightly reduce the shares available to the public.",
+      "example": "A company reserves 2 lakh shares for employees at a Rs 10 discount to the issue price of Rs 200. An eligible employee can apply in the employee category at Rs 190 per share, up to the allowed maximum.",
+      "faq": [
+        {
+          "q": "Do employees get a discount?",
+          "a": "Often yes. The discount, if any, is stated in the offer document."
+        },
+        {
+          "q": "Can anyone apply in the employee quota?",
+          "a": "No. Only eligible employees and directors named in the offer document can apply there."
+        },
+        {
+          "q": "What happens to unsubscribed employee shares?",
+          "a": "They can be allotted to other categories, as allowed by the offer document and the rules."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "rii-retail",
+        "shareholder-quota",
+        "price-band"
+      ],
+      "short": "A small part of an IPO reserved for the company's employees, often with a price discount. Employees apply up to a lower limit.",
+      "seo_title": "Employee Quota Reservation in Public IPOs | IPO Bulletin",
+      "seo_description": "An employee quota reserves a dedicated portion of public IPO shares for eligible company staff, often offered at a discounted price per share."
+    },
+    {
+      "slug": "shareholder-quota",
+      "title": "Shareholder quota",
+      "kind": "category",
+      "definition": "A shareholder quota is a part of an IPO reserved for existing shareholders of the listed parent or promoter company when one of its subsidiaries or group companies comes to the market. The idea is to reward the loyal shareholders of the listed company by giving them a reserved portion in the new issue, and sometimes at a small discount to the issue price. To qualify, an investor must hold shares of the parent on a record date stated in the offer document, and must apply with the demat account in which those shares are held. The reserved portion is generally small, and an individual shareholder can apply up to the retail limit of Rs 2 lakh in this category. If the shareholder category is not fully subscribed, the unsubscribed part can be allotted to other categories. For ordinary investors who are not eligible, the shareholder quota slightly reduces the shares available to the public but does not change the issue price. Always check the record date and eligibility rules in the Red Herring Prospectus, because missing the date means you cannot apply in this category.",
+      "example": "A listed company brings its subsidiary to the market and reserves 10 percent of the IPO for its own shareholders. A shareholder holding the parent's shares on the record date can apply for up to Rs 2 lakh in this reserved category.",
+      "faq": [
+        {
+          "q": "Who can apply in the shareholder quota?",
+          "a": "Investors who held shares of the parent company on the record date given in the offer document."
+        },
+        {
+          "q": "Is there a discount?",
+          "a": "Sometimes. The offer document states whether a discount applies."
+        },
+        {
+          "q": "What is the maximum I can apply for?",
+          "a": "Up to Rs 2 lakh in this category, the same as the retail limit."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; checked against SEBI ICDR Regulations 2018 (as amended) and offer-document practice",
+      "related": [
+        "employee-quota",
+        "rii-retail",
+        "rhp"
+      ],
+      "short": "A portion reserved for existing shareholders of a listed parent or group company, sometimes at a discount, when a subsidiary comes for an IPO.",
+      "seo_title": "Shareholder Quota Allocation in Public IPOs | IPO Bulletin",
+      "seo_description": "A shareholder quota reserves equity shares for existing investors of a listed parent company during a subsidiary company public offer listing."
+    },
+    {
+      "slug": "sebi",
+      "title": "SEBI (Securities and Exchange Board of India)",
+      "kind": "entity",
+      "official_url": "https://www.sebi.gov.in",
+      "definition": "The Securities and Exchange Board of India, or SEBI, is the statutory regulator of the Indian securities market. It was set up in 1988 and given legal powers under the SEBI Act of 1992, with a mandate to protect investors, develop the market and regulate intermediaries. For IPOs, SEBI writes the rules in the Issue of Capital and Disclosure Requirements Regulations, 2018, reviews every Draft Red Herring Prospectus, publishes its observations, and sets timelines such as the three-day listing cycle. SEBI approval of an offer document means the disclosures meet the rules; it does not mean the company is good or the price is fair, and the offer document says so on its cover. SEBI also registers and supervises lead managers, registrars, depositories, brokers and mutual funds, investigates insider trading and market manipulation, and can impose penalties. Investors can complain through the SEBI SCORES platform if an issuer or intermediary does not resolve a problem, such as a missing refund. SEBI circulars are the best primary source for changes in IPO rules, and IPO Bulletin links to the relevant circular whenever a rule is quoted in an article.",
+      "example": "A company files its DRHP with SEBI. SEBI examines the disclosures, issues observations, and the company can then launch the IPO within the validity period, after filing the RHP with the Registrar of Companies.",
+      "faq": [
+        {
+          "q": "Does SEBI approve an IPO as a good investment?",
+          "a": "No. It checks that disclosures meet its rules. It does not judge the business, valuation or future returns."
+        },
+        {
+          "q": "How do I complain about a missing refund or allotment?",
+          "a": "Contact the registrar and your bank first, then lodge a complaint on SEBI SCORES if it is unresolved."
+        },
+        {
+          "q": "Where are the IPO rules published?",
+          "a": "In the SEBI ICDR Regulations 2018 and the circulars issued under them, available on the SEBI website."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; checked against the SEBI Act 1992 and SEBI ICDR Regulations 2018 (as amended)",
+      "related": [
+        "drhp",
+        "lead-manager",
+        "registrar"
+      ],
+      "short": "The Securities and Exchange Board of India is the market regulator. It writes the IPO rules and reviews every offer document before an issue.",
+      "seo_title": "SEBI Role in Indian Public IPO Regulation | IPO Bulletin",
+      "seo_description": "SEBI is the statutory securities market regulator in India overseeing IPO disclosures, investor protection standards, and exchange compliance."
+    },
+    {
+      "slug": "nse",
+      "title": "NSE (National Stock Exchange of India)",
+      "kind": "entity",
+      "official_url": "https://www.nseindia.com",
+      "definition": "The National Stock Exchange of India, or NSE, is one of the two main stock exchanges in India, along with the BSE. It was incorporated in 1992 and began equity trading in 1994, and it is known for introducing screen-based electronic trading across the country. Its flagship index is the Nifty 50, which tracks 50 large companies and is widely used as a benchmark for the Indian market. Companies can list their shares on the NSE main board after an IPO if they meet its eligibility rules, and small companies can list on NSE Emerge, its SME platform. The exchange publishes the bidding data of every IPO during the issue, including category-wise subscription figures, and issues the listing circulars that fix the listing date and the trading rules for new stocks. It also runs the IPO bidding platform used by brokers and banks. Investors can find official offer documents, anchor investor lists and listing notices on the NSE website, and IPO Bulletin uses these exchange disclosures as primary sources for its data and links back to them from each IPO page.",
+      "example": "A company completes its IPO and lists on the NSE on the third working day after closing. Its shares start trading in the pre-open session, and the opening price becomes part of the Nifty-listed universe once it qualifies.",
+      "faq": [
+        {
+          "q": "What is the difference between NSE and BSE?",
+          "a": "They are two separate exchanges. Both list companies and run IPO platforms; NSE is known for the Nifty 50 and BSE for the Sensex."
+        },
+        {
+          "q": "What is NSE Emerge?",
+          "a": "The NSE platform for small and medium enterprises. It has its own listing rules and a mandatory market maker."
+        },
+        {
+          "q": "Where do I find official IPO data on the NSE?",
+          "a": "On the NSE website under the public issues section, including subscription data and the offer documents."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; based on NSE public information and exchange listing rules",
+      "related": [
+        "bse",
+        "sme-ipo",
+        "listing-date"
+      ],
+      "short": "The National Stock Exchange is one of India's two main stock exchanges. Its SME platform is NSE Emerge, and Nifty 50 is its main index.",
+      "seo_title": "NSE (National Stock Exchange) Public IPOs | IPO Bulletin",
+      "seo_description": "The National Stock Exchange of India is a major equity stock exchange platform where companies list shares post-IPO for public secondary trading."
+    },
+    {
+      "slug": "bse",
+      "title": "BSE (Bombay Stock Exchange)",
+      "kind": "entity",
+      "official_url": "https://www.bseindia.com",
+      "definition": "The Bombay Stock Exchange, or BSE, is one of the two main stock exchanges in India and is widely described as Asia's oldest, with roots going back to 1875. Its best-known index is the S&P BSE Sensex, which tracks 30 large companies and has been a barometer of the Indian market since 1986. The BSE lists companies on its main board and on its SME platform, which is meant for small and medium enterprises and follows its own eligibility and market-making rules. During an IPO, the BSE and the NSE both publish bidding data, so investors can see category-wise subscription figures through the issue, and the BSE issues the listing circular announcing the date on which a stock begins trading. Companies often list on both exchanges, though some choose one. The BSE website publishes offer documents, anchor investor details, allotment notices and corporate filings, and these are primary sources for any IPO analysis. IPO Bulletin uses the BSE's disclosures and links to them from each IPO page, so readers can check the figures themselves.",
+      "example": "A company lists on both the BSE and the NSE. The BSE's Sensex may later include the stock if it meets the index criteria, but a new listing is not automatically part of the index.",
+      "faq": [
+        {
+          "q": "What is the Sensex?",
+          "a": "An index of 30 large, actively traded companies listed on the BSE, used as a benchmark for the market."
+        },
+        {
+          "q": "Is there a BSE SME platform?",
+          "a": "Yes. Small and medium enterprises can list on the BSE SME platform under separate rules, including a market maker."
+        },
+        {
+          "q": "Can a company list on both exchanges?",
+          "a": "Yes. Many companies list on both the BSE and the NSE."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; based on BSE public information and exchange listing rules",
+      "related": [
+        "nse",
+        "sme-ipo",
+        "listing-date"
+      ],
+      "short": "The Bombay Stock Exchange is Asia's oldest stock exchange and runs the Sensex index. It also has an SME platform for small companies.",
+      "seo_title": "BSE (Bombay Stock Exchange) IPO Listing Guide | IPO Bulletin",
+      "seo_description": "The Bombay Stock Exchange is Asia's oldest stock exchange providing capital raising and secondary trading infrastructure for Indian public IPOs."
+    },
+    {
+      "slug": "nsdl",
+      "title": "NSDL (National Securities Depository Limited)",
+      "kind": "entity",
+      "official_url": "https://nsdl.co.in",
+      "definition": "The National Securities Depository Limited, or NSDL, is the first and one of the two depositories in India, set up in 1996 after the Depositories Act of 1996 made it possible to hold securities in electronic form. A depository works like a bank for shares: it keeps records of who owns which securities and moves them between accounts when trades happen. You do not deal with NSDL directly. You open a demat account with a depository participant, which may be a broker or a bank, and that participant is linked to NSDL or to the other depository, CDSL. When an IPO is allotted, the registrar tells the depositories how many shares each applicant gets, and they credit the shares to the demat accounts. NSDL also provides statements, account monitoring and investor grievance support. Dematerialised holding replaced paper share certificates, which could be lost, forged or delayed, and made transfers much faster and safer. IPO applicants must have a demat account at either depository to receive shares, and the DP ID and client ID printed on the statement must be entered correctly in the application.",
+      "example": "You hold a demat account with a broker that is linked to NSDL. When your IPO allotment is final, the registrar sends the data to NSDL, and the shares appear in your holdings.",
+      "faq": [
+        {
+          "q": "Do I have an account directly with NSDL?",
+          "a": "No. You open a demat account with a depository participant, which is linked to NSDL or CDSL."
+        },
+        {
+          "q": "What is the difference between NSDL and CDSL?",
+          "a": "They are the two depositories in India. They do the same job, and your broker decides which one your account uses."
+        },
+        {
+          "q": "Why do shares sometimes fail to credit?",
+          "a": "Common reasons are a wrong DP ID or client ID, or a mismatch between PAN and the demat account details."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; checked against the Depositories Act 1996 and NSDL investor information",
+      "related": [
+        "cdsl",
+        "demat",
+        "credit-of-shares"
+      ],
+      "short": "National Securities Depository Limited is one of the two depositories that hold shares in electronic form and credit allotted IPO shares to demat accounts.",
+      "seo_title": "NSDL Depository Role in Public IPO Shares | IPO Bulletin",
+      "seo_description": "NSDL is an Indian securities depository that holds shares electronically and manages digital credit of allotted stock to investor demat accounts."
+    },
+    {
+      "slug": "cdsl",
+      "title": "CDSL (Central Depository Services India Limited)",
+      "kind": "entity",
+      "official_url": "https://www.cdslindia.com",
+      "definition": "Central Depository Services (India) Limited, or CDSL, is one of the two depositories in India, along with NSDL. It began operating in 1999 and holds securities in electronic form on behalf of investors, who access it through a depository participant such as a broker or a bank. When an IPO is allotted, the registrar sends the allotment details to the depositories, and CDSL credits the shares to the demat accounts of successful applicants that are linked to it. It also provides investors with facilities such as statements, an online portal for viewing holdings, and a grievance process. CDSL is itself a listed company, and it is promoted by the BSE together with banks, which gives it a link to the exchange ecosystem. Dematerialised shares replaced paper certificates, which removed the risks of loss, forgery and delayed transfers. For IPO applicants, the main thing to know is that the shares are credited to the demat account named in the application, so the DP ID and client ID must be entered correctly. If shares do not appear, the registrar and your depository participant are the first contacts.",
+      "example": "Your demat account is with a broker linked to CDSL. After the basis of allotment is finalised, CDSL receives the credit instruction, and your allotted shares show in your holdings before listing.",
+      "faq": [
+        {
+          "q": "Is CDSL the same as NSDL?",
+          "a": "No, but they do the same job. India has two depositories, and your broker's choice decides which one holds your shares."
+        },
+        {
+          "q": "Who owns CDSL?",
+          "a": "It was promoted by the BSE with banks and is itself a listed company."
+        },
+        {
+          "q": "What should I do if shares are not credited?",
+          "a": "Check your DP ID and client ID, then contact the registrar and your depository participant."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; checked against the Depositories Act 1996 and CDSL investor information",
+      "related": [
+        "nsdl",
+        "demat",
+        "credit-of-shares"
+      ],
+      "short": "Central Depository Services (India) Limited is one of the two depositories that keep shares in demat form and credit allotted IPO shares.",
+      "seo_title": "CDSL Depository Role in Public IPO Shares | IPO Bulletin",
+      "seo_description": "CDSL is an Indian securities depository holding equity assets electronically and executing electronic share credits following public IPO allotment."
+    },
+    {
+      "slug": "rbi",
+      "title": "RBI (Reserve Bank of India)",
+      "kind": "entity",
+      "official_url": "https://www.rbi.org.in",
+      "definition": "The Reserve Bank of India, or RBI, is India's central bank. It was established in 1935 and is responsible for issuing currency, managing the country's monetary policy, regulating banks and non-banking finance companies, and overseeing the payment system. For investors, the RBI matters because its decisions on interest rates, especially the repo rate, influence borrowing costs, inflation expectations, the value of the rupee and the mood of the stock market. When rates are cut, borrowing becomes cheaper and equity valuations often rise, while rate hikes can have the opposite effect. The RBI also regulates banks that provide UPI and ASBA facilities used to apply for IPOs, and it sets rules on foreign exchange and foreign investment that affect foreign portfolio investors. The central bank publishes a monetary policy statement after each meeting of its Monetary Policy Committee, usually every two months, and these announcements can move markets on the day. The RBI does not regulate the stock market or IPOs; that is SEBI's job. IPO Bulletin covers RBI decisions when they affect market conditions or specific sectors such as banks and NBFCs.",
+      "example": "The RBI cuts the repo rate by 25 basis points. Bank stocks and rate-sensitive sectors may rally, and companies planning IPOs may find market conditions more favourable.",
+      "faq": [
+        {
+          "q": "Does the RBI regulate IPOs?",
+          "a": "No. SEBI regulates IPOs. The RBI regulates banks and monetary policy."
+        },
+        {
+          "q": "Why do RBI announcements move the market?",
+          "a": "Interest rate and liquidity decisions change borrowing costs and growth expectations, which affect company valuations."
+        },
+        {
+          "q": "How often does the RBI announce its policy?",
+          "a": "After each Monetary Policy Committee meeting, usually about every two months."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; based on the Reserve Bank of India Act 1934 and RBI public information",
+      "related": [
+        "sebi",
+        "upi-mandate",
+        "asba"
+      ],
+      "short": "The Reserve Bank of India is the central bank. It sets interest rates and regulates banks, which affects markets and IPO demand.",
+      "seo_title": "RBI Regulations on Banking & IPO Financing | IPO Bulletin",
+      "seo_description": "The Reserve Bank of India regulates monetary policy, banking channels, and credit limits applied to ASBA and IPO financing in financial markets."
+    },
+    {
+      "slug": "roc",
+      "title": "ROC (Registrar of Companies)",
+      "kind": "entity",
+      "official_url": "https://www.mca.gov.in",
+      "definition": "The Registrar of Companies, or ROC, is the government office that registers companies in India and keeps their public records. It works under the Ministry of Corporate Affairs, and there are offices in each state or region. A company must file its Red Herring Prospectus with the ROC before an IPO opens, and the final prospectus after the price and issue size are fixed. The ROC also holds incorporation documents, annual returns, financial statements, charges on assets and details of directors, and anyone can view these records by paying a small fee on the Ministry's portal. For investors, these filings are a way to check a company's background, such as its registered address, authorised capital, director history and any charges created over its assets. The ROC is different from the registrar to an issue, which is a private agency that handles IPO applications and allotment. People often confuse the two names, but the ROC is a government authority and the registrar to the issue is a service provider. IPO Bulletin links to the RHP as filed so readers can verify details.",
+      "example": "A company files its RHP with the ROC in Mumbai a few days before its IPO opens. After pricing, it files the final prospectus with the same ROC.",
+      "faq": [
+        {
+          "q": "Is the ROC the same as the IPO registrar?",
+          "a": "No. The ROC is a government office. The registrar to the issue is a private agency that processes applications and allotment."
+        },
+        {
+          "q": "Where can I see a company's filings?",
+          "a": "On the Ministry of Corporate Affairs portal, where company records can be viewed for a small fee."
+        },
+        {
+          "q": "Why is the RHP filed with the ROC?",
+          "a": "The Companies Act requires offer documents to be filed with the ROC before the shares are offered to the public."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; checked against the Companies Act 2013 and Ministry of Corporate Affairs information",
+      "related": [
+        "rhp",
+        "prospectus",
+        "registrar"
+      ],
+      "short": "The Registrar of Companies registers companies and holds their filings. Offer documents are filed with it before an IPO opens.",
+      "seo_title": "ROC Filing Requirements for Public IPOs | IPO Bulletin",
+      "seo_description": "The Registrar of Companies is the regulatory authority where issuing companies file red herring prospectuses and corporate statutory records."
+    },
+    {
+      "slug": "npci",
+      "title": "NPCI (National Payments Corporation of India)",
+      "kind": "entity",
+      "official_url": "https://www.npci.org.in",
+      "definition": "The National Payments Corporation of India, or NPCI, is the organisation that runs India's retail payment systems. It was set up in 2008 with guidance from the RBI and the Indian Banks' Association, and it operates UPI, the Unified Payments Interface, which launched in 2016 and became the main way Indians make digital payments. NPCI also runs RuPay, IMPS and other payment networks. For IPO investors, UPI matters because it is the standard way to apply: you enter your UPI ID in your broker's app, a mandate request is sent to your UPI app, and approving it blocks the amount in your bank account until allotment. This system replaced the earlier practice of paying by cheque or net banking, and it cut the time and friction of applying. NPCI sets the technical rules and limits for UPI, including the maximum amount that can be blocked for IPO applications, which SEBI and NPCI have raised over time. If your UPI mandate fails, the cause is usually a bank limit, an app issue or a wrong UPI ID, and your bank is the first contact.",
+      "example": "You apply for an IPO with your UPI ID. NPCI's UPI system sends the mandate request to your app. After you approve it with your PIN, the amount is blocked until allotment.",
+      "faq": [
+        {
+          "q": "Is NPCI a bank?",
+          "a": "No. It is a not-for-profit organisation that runs payment systems such as UPI and RuPay."
+        },
+        {
+          "q": "What does UPI have to do with IPOs?",
+          "a": "It lets you apply for an IPO by approving a blocking request in your UPI app, with no money leaving your account until allotment."
+        },
+        {
+          "q": "Who do I contact if my UPI mandate fails?",
+          "a": "Your bank and UPI app provider first. They can see whether it failed because of a limit, a wrong ID or a technical issue."
+        }
+      ],
+      "reviewed": "2026-10-25",
+      "source": "IPO Bulletin explainer; based on NPCI public information and SEBI circulars on UPI for public issues",
+      "related": [
+        "upi-mandate",
+        "asba",
+        "rbi"
+      ],
+      "short": "The National Payments Corporation of India runs UPI. IPO applicants use UPI mandates to block money during bidding.",
+      "seo_title": "NPCI UPI Payment Systems in Public IPOs | IPO Bulletin",
+      "seo_description": "NPCI operates India's retail payment systems, managing the UPI mandate infrastructure used by retail investors to apply for public IPO issues."
+    }
+  ]
+}
