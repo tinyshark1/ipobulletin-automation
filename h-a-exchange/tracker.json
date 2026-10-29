@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6261,
+      "title": "[LIVING UPDATE] Small-Cap Stocks Under ₹50: Analyzing the 7% Counter-Rally on Dalal Street",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/broader-markets-crash-small-midcap-indices-tumble-up-to-4-why-analysts-are-sounding-the-alarm/articleshow/135138924.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-29 07:40:13 AM IST"
+    },
+    {
       "id": 6567,
       "title": "[LIVING UPDATE] Jio Platforms Lists at 27% Premium: What It Signals for Mega IPOs",
       "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/post-jio-boost-5-ipos-to-raise-rs-2581-crore-next-week-alongside-indias-biggest-listing/articleshow/135182846.cms",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/hul-share-price-q2-results.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-28 06:58:33 AM IST"
-    },
-    {
-      "id": 6536,
-      "title": "[LIVING UPDATE] BLS Polymers IPO: ₹255 Cr Issue, Issue Size, Dates & DRHP Details",
-      "link": "https://ipowatch.in/bls-polymers-ipo-gmp-grey-market-premium/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-28 05:58:12 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-29 06:58:49 AM IST",
+  "last_updated_at": "2026-10-29 07:40:13 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-29 06:58:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-29 07:40:13 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-29T13:10:13+05:30",
+      "outcome": "published",
+      "reason": "#6261",
+      "run_id": "40836752495",
+      "run_number": "1706",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 132,
+        "posts": [
+          6261
+        ]
+      }
+    },
     {
       "at": "2026-10-29T12:28:49+05:30",
       "outcome": "published",
@@ -1192,22 +1211,6 @@
         "posts": [
           6567
         ]
-      }
-    },
-    {
-      "at": "2026-10-25T12:17:03+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: near-duplicate of recent post 'Indian IPO Market: Why Demand Remains Robust Amidst Broader Weakness'",
-      "run_id": "40170211486",
-      "run_number": "1632",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 109
       }
     }
   ]
