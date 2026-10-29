@@ -273,11 +273,17 @@ MARKET_ENTITIES = {
     "nifty 50", "sensex", "gift nifty", "bank nifty", "sebi", "rbi", "crude oil", "gold", "indian rupee",
     "fii & dii flows", "asian markets", "stock market today", "primary market debuts", "us markets",
     "indian indices", "indian markets", "top stocks",
+    "shareholder quota", "offer for sale", "anchor investors", "employee quota", "ipo allotment process",
 }
 
 
 def is_company(name: str) -> bool:
-    return bool(name and name.strip()) and name.strip().lower() not in MARKET_ENTITIES
+    if not name or not name.strip():
+        return False
+    low = name.strip().lower()
+    if low in MARKET_ENTITIES or "quota" in low or "offer for sale" in low or "anchor investor" in low or "allotment process" in low:
+        return False
+    return True
 
 
 _WORD = re.compile(r"[A-Za-z][A-Za-z'&.-]*")

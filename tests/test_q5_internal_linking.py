@@ -54,6 +54,8 @@ def test_descriptive_anchors_no_generic():
                 assert len(anchor.split()) >= 2, f"Post {pid} anchor too short: {anchor}"
 
 def test_determinism_and_reproducibility(linker):
+    if not linker.posts_cache:
+        pytest.skip("linker.posts_cache is empty (data/all_wp_posts_cache.json absent)")
     sample = linker.posts_cache[0]
     p_item = linker.posts_by_id[sample['id']]
     res1 = linker.generate_linking_proposal_for_post(p_item)
