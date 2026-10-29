@@ -3,7 +3,7 @@
  * Plugin Name: IPO Bulletin Glossary
  * Description: A glossary custom post type at /glossary/, an A-Z index, and first-mention auto-linking with a
  *              hover/focus/tap card. Definitions are ours; every term carries a reviewed date.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 const IPOB_GLOSSARY_CPT      = 'ipob_term';
-defined( 'IPOB_GLOSSARY_MAXLINKS' ) || define( 'IPOB_GLOSSARY_MAXLINKS', 20 );
+defined( 'IPOB_GLOSSARY_MAXLINKS' ) || define( 'IPOB_GLOSSARY_MAXLINKS', 10 );
 const IPOB_GLOSSARY_DATA     = __DIR__ . '/data/glossary_terms.json';
 const IPOB_GLOSSARY_MIN_WORDS = 150;  // threshold: update existing if definition < this many words
 
@@ -84,8 +84,9 @@ function ipob_glossary_terms() {
 	}
 	$terms = array();
 	$posts = get_posts( array( 'post_type' => IPOB_GLOSSARY_CPT, 'numberposts' => -1, 'post_status' => 'publish' ) );
-	foreach ( $posts as $p ) {
-		$definition = (string) get_post_meta( $p->ID, '_ipob_definition', true );
+	if ( ! empty( $posts ) ) {
+		foreach ( $posts as $p ) {
+			$definition = (string) get_post_meta( $p->ID, '_ipob_definition', true );
 		if ( '' === $definition ) {
 			$definition = wp_strip_all_tags( (string) $p->post_excerpt ?: wp_trim_words( wp_strip_all_tags( $p->post_content ), 40 ) );
 		}
@@ -102,6 +103,24 @@ function ipob_glossary_terms() {
 			'kind'       => $kind ?: 'term',
 			'url'        => get_permalink( $p ),
 		);
+		}
+	}
+	if ( empty( $terms ) && function_exists( 'ipob_glossary_load_terms' ) ) {
+		$seed = ipob_glossary_load_terms();
+		if ( is_array( $seed ) ) {
+			foreach ( $seed as $t ) {
+				$s = $t['slug'];
+				$u = function_exists( 'home_url' ) ? home_url( '/glossary/' . $s . '/' ) : ( '/glossary/' . $s . '/' );
+				$terms[ $s ] = array(
+					'id'         => 0,
+					'title'      => $t['title'],
+					'definition' => $t['definition'] ?? '',
+					'short'      => $t['short'] ?? ( $t['definition'] ?? '' ),
+					'kind'       => $t['kind'] ?? 'term',
+					'url'        => $u,
+				);
+			}
+		}
 	}
 	return $terms;
 }
@@ -124,12 +143,33 @@ function ipob_glossary_autolink( $html ) {
 	// Build needle list, longest first so "cut-off price" wins over "price".
 	$needles = array();
 	foreach ( $terms as $slug => $t ) {
-		$needles[ $t['title'] ] = $slug;
+		$title = $t['title'];
+		$needles[ $title ] = $slug;
+		if ( preg_match( '/^(.+?)\s*\((.+?)\)$/', $title, $m ) ) {
+			$primary = trim( $m[1] );
+			$alt     = trim( $m[2] );
+			if ( strlen( $primary ) >= 2 && ! isset( $needles[ $primary ] ) ) {
+				$needles[ $primary ] = $slug;
+			}
+			if ( strlen( $alt ) >= 3 && ! isset( $needles[ $alt ] ) ) {
+				$needles[ $alt ] = $slug;
+			}
+		}
 	}
 	uksort( $needles, function ( $a, $b ) { return strlen( $b ) <=> strlen( $a ); } );
 
 	$used       = array();
 	$link_count = 0;
+	$current_slug = '';
+	if ( function_exists( 'is_singular' ) && is_singular( IPOB_GLOSSARY_CPT ) ) {
+		$curr_post = function_exists( 'get_post' ) ? get_post() : null;
+		if ( $curr_post && isset( $curr_post->post_name ) ) {
+			$current_slug = $curr_post->post_name;
+		}
+	}
+	if ( '' !== $current_slug ) {
+		$used[ $current_slug ] = true;
+	}
 
 	$doc = new DOMDocument();
 	// Suppress libxml errors from malformed HTML fragments.
@@ -145,7 +185,7 @@ function ipob_glossary_autolink( $html ) {
 	}
 
 	// Walk every text node, skipping those inside excluded elements.
-	$skip_tags = array( 'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'code', 'pre', 'th', 'script', 'style' );
+	$skip_tags = array( 'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'button', 'code', 'pre', 'th', 'script', 'style' );
 	$xpath     = new DOMXPath( $doc );
 	$all_text  = $xpath->query( '//text()' ) ?: array();
 	$text_nodes = array();
@@ -164,7 +204,11 @@ function ipob_glossary_autolink( $html ) {
 		}
 	}
 
+	$linked_slugs = array();
 	foreach ( $text_nodes as $node ) {
+		if ( $link_count >= IPOB_GLOSSARY_MAXLINKS ) {
+			break;
+		}
 		$text = $node->nodeValue;
 		if ( '' === trim( $text ) ) {
 			continue;
@@ -205,12 +249,13 @@ function ipob_glossary_autolink( $html ) {
 			$node->parentNode->replaceChild( $frag, $node );
 
 			$used[ $slug ] = true;
+			$linked_slugs[ $slug ] = true;
 			$link_count++;
 			break; // only one link per text node (first-mention only)
 		}
 	}
 
-	if ( empty( $used ) ) {
+	if ( empty( $linked_slugs ) ) {
 		return $html;
 	}
 
@@ -222,7 +267,7 @@ function ipob_glossary_autolink( $html ) {
 
 	// Embed short + kind + title in hidden divs, one per used term.
 	$out .= '<div class="ipob-terms-data" hidden>';
-	foreach ( array_keys( $used ) as $slug ) {
+	foreach ( array_keys( $linked_slugs ) as $slug ) {
 		$t = $terms[ $slug ];
 		$out .= '<div class="ipob-term-data" data-term="' . esc_attr( $slug ) . '" data-kind="' . esc_attr( $t['kind'] ) . '" data-title="' . esc_attr( $t['title'] ) . '">'
 		        . '<span class="ipob-term-short">' . esc_html( $t['short'] ) . '</span>'
@@ -328,9 +373,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( is_admin() ) {
 		return;
 	}
-	wp_register_style( 'ipob-glossary', plugins_url( 'assets/glossary.css', __FILE__ ), array(), '1.1.1' );
+	wp_register_style( 'ipob-glossary', plugins_url( 'assets/glossary.css', __FILE__ ), array(), '1.1.2' );
 	wp_enqueue_style( 'ipob-glossary' );
-	wp_register_script( 'ipob-glossary', plugins_url( 'assets/glossary.js', __FILE__ ), array(), '1.1.1', true );
+	wp_register_script( 'ipob-glossary', plugins_url( 'assets/glossary.js', __FILE__ ), array(), '1.1.2', true );
 
 	// Hydrate dictionary for hover/focus/tap previews everywhere
 	$terms = ipob_glossary_terms();

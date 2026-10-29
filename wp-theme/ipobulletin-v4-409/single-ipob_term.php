@@ -64,6 +64,31 @@ while ( have_posts() ) :
 		</section>
 	<?php endif; ?>
 
+	<?php
+	// Mentioned in (N33 §1.5): up to 5 recent posts mentioning this term
+	$clean_keyword = preg_replace( '/\s*\(.*?\)/', '', get_the_title( $term_id ) );
+	$recent_posts = get_posts( array(
+		'post_type'      => 'post',
+		'posts_per_page' => 5,
+		'post_status'    => 'publish',
+		's'              => $clean_keyword,
+	) );
+	if ( ! empty( $recent_posts ) ) : ?>
+		<section class="hero-card" style="margin:18px 0; padding:16px;">
+			<h2 style="font-size:16px; margin:0 0 10px; font-weight:700;">Mentioned in recent coverage</h2>
+			<ul style="padding-left:18px; margin:0; line-height:1.6;">
+				<?php foreach ( $recent_posts as $rp ) : ?>
+					<li style="margin-bottom:6px;">
+						<a href="<?php echo esc_url( get_permalink( $rp ) ); ?>" style="font-weight:600; color:var(--brand-primary, #1e3a8a); text-decoration:none;">
+							<?php echo esc_html( get_the_title( $rp ) ); ?>
+						</a>
+						<span class="post-meta-date" style="font-size:12px; margin-left:6px;"><?php echo esc_html( get_the_date( 'd M Y', $rp ) ); ?></span>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</section>
+	<?php endif; ?>
+
 	<p style="font-size:13px;">Next: <a href="<?php echo esc_url( home_url( '/open-ipos/' ) ); ?>">open IPOs</a> ·
 		<a href="<?php echo esc_url( home_url( '/upcoming-ipos/' ) ); ?>">upcoming IPOs</a> ·
 		<a href="<?php echo esc_url( home_url( '/check-allotment/' ) ); ?>">check allotment</a>.</p>
