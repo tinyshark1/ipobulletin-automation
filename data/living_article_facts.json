@@ -194,5 +194,17 @@
       "reason": "Issue opens for bidding today (28 Oct 2026)"
     },
     "updated_at": "2026-10-28T10:27:47.164468+05:30"
+  },
+  "6852": {
+    "hash": "fe348ccc88f198dfae92266456c2719c3edc076fb959522cfba0b5cf460a3ce0",
+    "facts": {
+      "milestone": "opening-day",
+      "total_sub": "0.00x",
+      "registrar": "KFin Technologies Limited",
+      "price_band": "{'min': 78.0, 'max': 82.0, 'currency': 'INR'}",
+      "issue_size": "{'shares': 6597500, 'amount': None} Cr",
+      "reason": "Issue opens for bidding today (29 Oct 2026)"
+    },
+    "updated_at": "2026-10-29T10:27:50.929830+05:30"
   }
 }
