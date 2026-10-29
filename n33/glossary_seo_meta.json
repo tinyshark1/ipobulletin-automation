@@ -1,0 +1,342 @@
+[
+  {
+    "slug": "cut-off-price",
+    "seo_title": "Cut-off Price in IPO Bidding Explained | IPO Bulletin",
+    "seo_description": "The cut-off price is the final issue price set after IPO bidding, enabling retail investors to apply at any final price determined within the price band."
+  },
+  {
+    "slug": "lot-size",
+    "seo_title": "IPO Lot Size Calculation and Rules Guide | IPO Bulletin",
+    "seo_description": "Lot size is the minimum fixed number of shares an investor must apply for in an IPO, establishing the base application value required for retail bidding."
+  },
+  {
+    "slug": "gmp",
+    "seo_title": "IPO Grey Market Premium (GMP) Explained | IPO Bulletin",
+    "seo_description": "Grey market premium is an unofficial estimate of expected IPO listing gains and reflects informal market demand prior to official stock exchange listing."
+  },
+  {
+    "slug": "asba",
+    "seo_title": "ASBA Process for IPO Bidding Applications | IPO Bulletin",
+    "seo_description": "ASBA is a bank facility that blocks application money directly in your account for an IPO without debiting funds until share allotment is finalised."
+  },
+  {
+    "slug": "anchor-investor",
+    "seo_title": "Anchor Investor Allocation in IPO Offers | IPO Bulletin",
+    "seo_description": "Anchor investors are institutional buyers who subscribe to an IPO share quota at a fixed price one day prior to the official public opening date."
+  },
+  {
+    "slug": "allotment",
+    "seo_title": "IPO Allotment Process and Status Guide | IPO Bulletin",
+    "seo_description": "IPO allotment is the allocation of shares to applicants by the registrar based on investor demand, category quotas, and official SEBI allotment rules."
+  },
+  {
+    "slug": "ofs",
+    "seo_title": "Offer for Sale (OFS) in IPOs Explained | IPO Bulletin",
+    "seo_description": "An Offer for Sale in an IPO allows existing promoters to sell shares to public investors, with zero proceeds entering company equity capital reserves."
+  },
+  {
+    "slug": "sme-ipo",
+    "seo_title": "SME IPO Meaning, Bidding Process & Rules | IPO Bulletin",
+    "seo_description": "SME IPOs allow small and medium enterprises to raise equity capital on dedicated NSE Emerge and BSE SME stock exchange platforms across India."
+  },
+  {
+    "slug": "ipo-date",
+    "seo_title": "IPO Opening, Closing & Listing Dates | IPO Bulletin",
+    "seo_description": "IPO dates define the official schedule for bidding opening, public offer closing, share allotment finalisation, and official stock exchange listing."
+  },
+  {
+    "slug": "price-band",
+    "seo_title": "IPO Price Band Limits & Bidding Selection | IPO Bulletin",
+    "seo_description": "A price band is the floor and cap price range announced by a company, establishing the valid bidding price limits for public IPO applicants."
+  },
+  {
+    "slug": "minimum-investment",
+    "seo_title": "Minimum Investment Amount Needed for IPOs | IPO Bulletin",
+    "seo_description": "Minimum investment is the minimum rupee amount needed to bid for one lot of IPO shares, calculated as lot size multiplied by the upper price."
+  },
+  {
+    "slug": "qib",
+    "seo_title": "Qualified Institutional Buyers (QIB) IPOs | IPO Bulletin",
+    "seo_description": "Qualified Institutional Buyers are institutional investors like mutual funds and banks allocated fifty percent of mainboard IPO shares in India."
+  },
+  {
+    "slug": "nii-snii-bnii",
+    "seo_title": "NII, sNII and bNII Quotas in IPO Bidding | IPO Bulletin",
+    "seo_description": "Non-Institutional Investor categories group bids above two lakh rupees into small and big sub-quotas with proportional share allotment rules."
+  },
+  {
+    "slug": "rii-retail",
+    "seo_title": "Retail Individual Investor (RII) IPO Bids | IPO Bulletin",
+    "seo_description": "Retail Individual Investors are individual applicants bidding up to two lakh rupees in an IPO, benefitting from lottery-based share allotment."
+  },
+  {
+    "slug": "upi-mandate",
+    "seo_title": "UPI Mandate Approval for IPO Applications | IPO Bulletin",
+    "seo_description": "A UPI mandate is an online payment request sent to your UPI app to block application funds directly in your bank account for an IPO submission."
+  },
+  {
+    "slug": "basis-of-allotment",
+    "seo_title": "Basis of Allotment Document in IPO Offers | IPO Bulletin",
+    "seo_description": "Basis of allotment is the official document published by the registrar detailing category subscription ratios and share distribution rules in an IPO."
+  },
+  {
+    "slug": "refund",
+    "seo_title": "IPO Refund Process & Bank Unblocking Guide | IPO Bulletin",
+    "seo_description": "An IPO refund is the unblocking of application funds in your bank account when shares are not allotted or only partially allocated to you after bidding."
+  },
+  {
+    "slug": "credit-of-shares",
+    "seo_title": "Credit of Shares to Demat Account in IPOs | IPO Bulletin",
+    "seo_description": "Credit of shares is the transfer of allotted IPO stock into your demat account prior to official stock exchange trading commencement in India."
+  },
+  {
+    "slug": "listing-date",
+    "seo_title": "IPO Listing Date & Exchange Trading Start | IPO Bulletin",
+    "seo_description": "The listing date is the official day when newly allotted IPO shares commence public trading on stock exchanges such as the Indian NSE and BSE."
+  },
+  {
+    "slug": "face-value",
+    "seo_title": "Face Value of Shares in IPO Offers Guide | IPO Bulletin",
+    "seo_description": "Face value is the nominal value per share stated in the corporate charter, used to calculate dividend payouts and accounting equity capital."
+  },
+  {
+    "slug": "market-maker",
+    "seo_title": "Market Maker Role in SME IPO Trading Rules | IPO Bulletin",
+    "seo_description": "A market maker is a SEBI-registered broker who provides continuous buy and sell quotes for SME IPO shares to ensure liquidity post exchange listing."
+  },
+  {
+    "slug": "book-building",
+    "seo_title": "Book Building Process in IPO Share Offers | IPO Bulletin",
+    "seo_description": "Book building is a price discovery mechanism where investor bids across a price band determine the final issue price for a public IPO offer."
+  },
+  {
+    "slug": "fixed-price-issue",
+    "seo_title": "Fixed-Price Issue in IPO Bidding Guide | IPO Bulletin",
+    "seo_description": "A fixed-price issue is an IPO where the issuing company offers shares at one predetermined price rather than announcing a flexible price range."
+  },
+  {
+    "slug": "fresh-issue",
+    "seo_title": "Fresh Issue Meaning in Public IPO Offers | IPO Bulletin",
+    "seo_description": "A fresh issue involves creating new equity shares to raise fresh capital for company business expansion, debt repayment, or corporate funding."
+  },
+  {
+    "slug": "drhp",
+    "seo_title": "DRHP Draft Prospectus Filing in IPO Offers | IPO Bulletin",
+    "seo_description": "A Draft Red Herring Prospectus is the preliminary document filed with SEBI containing detailed company disclosures before issue terms are finalized."
+  },
+  {
+    "slug": "rhp",
+    "seo_title": "RHP Red Herring Prospectus Details for IPO | IPO Bulletin",
+    "seo_description": "A Red Herring Prospectus is the final offer document filed with the Registrar of Companies containing official issue dates and share quantities."
+  },
+  {
+    "slug": "prospectus",
+    "seo_title": "IPO Prospectus Document Rules & Details | IPO Bulletin",
+    "seo_description": "An IPO prospectus is the official legal document offering shares to the public and detailing company financials, risk factors, and business goals."
+  },
+  {
+    "slug": "mainboard",
+    "seo_title": "Mainboard IPO Process & Exchange Listing | IPO Bulletin",
+    "seo_description": "Mainboard IPOs are public offers by large companies listing directly on the main trading boards of the NSE and BSE stock exchanges in India."
+  },
+  {
+    "slug": "subscription-times",
+    "seo_title": "IPO Subscription Times & Demand Metrics | IPO Bulletin",
+    "seo_description": "Subscription times measure total investor demand by showing how many times submitted bids exceed the total shares available in an IPO category."
+  },
+  {
+    "slug": "lead-manager",
+    "seo_title": "Lead Manager (BRLM) Role in Public IPOs | IPO Bulletin",
+    "seo_description": "A merchant banker managing an IPO leads issue structuring, SEBI document filings, investor roadshows, and pricing for public share offerings."
+  },
+  {
+    "slug": "registrar",
+    "seo_title": "Registrar to the Issue Role in Public IPOs | IPO Bulletin",
+    "seo_description": "The IPO registrar processes applications, manages share allotment, handles bank mandate unblocks, and coordinates electronic demat share credits."
+  },
+  {
+    "slug": "promoter-holding",
+    "seo_title": "Promoter Holding Pre and Post Public IPO | IPO Bulletin",
+    "seo_description": "Promoter holding is the percentage of total company equity owned by founding promoters before and after a public IPO share offering is completed."
+  },
+  {
+    "slug": "lock-in",
+    "seo_title": "Lock-in Period Rules for IPO Promoters | IPO Bulletin",
+    "seo_description": "The lock-in period restricts promoters and anchor investors from selling their shares for a specified duration following official IPO listing."
+  },
+  {
+    "slug": "pre-post-issue-shareholding",
+    "seo_title": "Pre & Post Issue Shareholding Pattern IPO | IPO Bulletin",
+    "seo_description": "Pre and post issue shareholding displays ownership changes by comparing promoter and public equity percentages before and after an IPO offer."
+  },
+  {
+    "slug": "eps",
+    "seo_title": "Earnings Per Share (EPS) in IPO Analysis | IPO Bulletin",
+    "seo_description": "Earnings per share measures net company profit allocated to each individual share, aiding fundamental valuation analysis for prospective investors."
+  },
+  {
+    "slug": "pe-ratio",
+    "seo_title": "P/E Ratio Valuation Guide for IPO Bidding | IPO Bulletin",
+    "seo_description": "The P/E ratio compares share price to earnings per share, helping investors evaluate whether an IPO issue price is attractively valued for bidding."
+  },
+  {
+    "slug": "ronw",
+    "seo_title": "Return on Net Worth (RoNW) in IPO Analysis | IPO Bulletin",
+    "seo_description": "Return on net worth measures company profitability by showing how efficiently management generates net profit from total shareholder equity."
+  },
+  {
+    "slug": "roe",
+    "seo_title": "Return on Equity (ROE) Valuation for IPOs | IPO Bulletin",
+    "seo_description": "Return on equity reveals company profitability by measuring how effectively management generates net income relative to total shareholder equity."
+  },
+  {
+    "slug": "roce",
+    "seo_title": "ROCE Efficiency Ratio Guide in IPO Analysis | IPO Bulletin",
+    "seo_description": "Return on capital employed measures operating efficiency by comparing operating earnings against total capital deployed in business operations."
+  },
+  {
+    "slug": "nav",
+    "seo_title": "Net Asset Value (NAV) Per Share in IPOs | IPO Bulletin",
+    "seo_description": "Net asset value per share represents net company assets divided by total equity shares, serving as a fundamental balance sheet book value baseline."
+  },
+  {
+    "slug": "market-cap-at-issue-price",
+    "seo_title": "Market Capitalisation at Issue Price IPO | IPO Bulletin",
+    "seo_description": "Market capitalisation at issue price is total company valuation calculated by multiplying total post-issue shares by the upper price band limit."
+  },
+  {
+    "slug": "listing-gain",
+    "seo_title": "Listing Gain Percentage in IPO Share Trading | IPO Bulletin",
+    "seo_description": "Listing gain is the percentage price difference between the official IPO offer price and the opening trade price on official exchange listing day."
+  },
+  {
+    "slug": "grey-market",
+    "seo_title": "Grey Market Unofficial IPO Trading Guide | IPO Bulletin",
+    "seo_description": "The grey market is an unofficial, unregulated over-the-counter market where traders deal in IPO shares prior to official stock exchange listing."
+  },
+  {
+    "slug": "oversubscription",
+    "seo_title": "Oversubscription Meaning in IPO Applications | IPO Bulletin",
+    "seo_description": "Oversubscription occurs when total shares demanded by applying investors exceed the total quota of shares offered in a public IPO offer category."
+  },
+  {
+    "slug": "bid",
+    "seo_title": "IPO Bid Submission & Application Process | IPO Bulletin",
+    "seo_description": "An IPO bid is a formal application submitted by an investor specifying the number of shares and price within the offered price band range in India."
+  },
+  {
+    "slug": "application",
+    "seo_title": "IPO Application Form & Bidding Process | IPO Bulletin",
+    "seo_description": "An IPO application is the formal submission made through bank ASBA or UPI to request share allotment in a public equity share offering in India."
+  },
+  {
+    "slug": "demat",
+    "seo_title": "Demat Account Requirements for IPO Bids | IPO Bulletin",
+    "seo_description": "A demat account holds shares electronically and is mandatory for receiving, storing, and trading allotted IPO shares on Indian stock exchanges."
+  },
+  {
+    "slug": "pledge",
+    "seo_title": "Pledge of Shares Meaning in Demat Trading | IPO Bulletin",
+    "seo_description": "Pledging shares involves using demat holdings as collateral to obtain trading margins or loans without transferring equity stock ownership in India."
+  },
+  {
+    "slug": "buyback",
+    "seo_title": "Share Buyback Process & Rules for Equity | IPO Bulletin",
+    "seo_description": "A share buyback is a corporate event where a listed company repurchases its own shares from existing equity shareholders using cash reserves."
+  },
+  {
+    "slug": "rights-issue",
+    "seo_title": "Rights Issue Explanation for Equity Shares | IPO Bulletin",
+    "seo_description": "A rights issue offers existing shareholders the option to purchase additional company shares at a set price in proportion to current holding."
+  },
+  {
+    "slug": "ncd",
+    "seo_title": "NCD Non-Convertible Debentures IPO Guide | IPO Bulletin",
+    "seo_description": "Non-convertible debentures are fixed-income debt instruments issued by corporate entities to raise capital without equity share dilution in India."
+  },
+  {
+    "slug": "anchor-allocation",
+    "seo_title": "Anchor Allocation Process in IPO Offers | IPO Bulletin",
+    "seo_description": "Anchor allocation is the distribution of shares to institutional anchor investors completed one business day prior to public IPO opening date."
+  },
+  {
+    "slug": "bidding-window",
+    "seo_title": "IPO Bidding Window Hours & Trading Schedule | IPO Bulletin",
+    "seo_description": "The bidding window defines active daily hours on trading days during which investors can submit, modify, or cancel public IPO applications in India."
+  },
+  {
+    "slug": "t-plus-3-timeline",
+    "seo_title": "T+3 Timeline for IPO Allotment & Listing | IPO Bulletin",
+    "seo_description": "The T+3 timeline is SEBI's mandate requiring official IPO share listing on stock exchanges within three business days of public offer closing date."
+  },
+  {
+    "slug": "snii",
+    "seo_title": "sNII Small Non-Institutional Category IPO | IPO Bulletin",
+    "seo_description": "Small Non-Institutional Investors bid between two lakh and ten lakh rupees in IPOs, with a fifteen percent category quota reserved for them in India."
+  },
+  {
+    "slug": "bnii",
+    "seo_title": "bNII Big Non-Institutional Category IPOs | IPO Bulletin",
+    "seo_description": "Big Non-Institutional Investors bid above ten lakh rupees in IPOs, competing within a dedicated sub-category share allotment quota in India."
+  },
+  {
+    "slug": "hni",
+    "seo_title": "High Net-Worth Individual (HNI) IPO Bids | IPO Bulletin",
+    "seo_description": "High Net-Worth Individuals are non-institutional applicants bidding above two lakh rupees in IPO offers without retail application caps in India."
+  },
+  {
+    "slug": "fpi",
+    "seo_title": "Foreign Portfolio Investor (FPI) IPO Rules | IPO Bulletin",
+    "seo_description": "Foreign Portfolio Investors are overseas funds registered with SEBI to invest in Indian stock market securities and public IPO offers in India."
+  },
+  {
+    "slug": "employee-quota",
+    "seo_title": "Employee Quota Reservation in Public IPOs | IPO Bulletin",
+    "seo_description": "The employee quota is a portion of IPO shares reserved for eligible company staff, often offered at a discounted share issue price in India."
+  },
+  {
+    "slug": "shareholder-quota",
+    "seo_title": "Shareholder Quota Rules in Parent IPOs | IPO Bulletin",
+    "seo_description": "The shareholder quota reserves IPO shares for equity holders of listed parent companies launching a subsidiary public share offering in India."
+  },
+  {
+    "slug": "sebi",
+    "seo_title": "SEBI Market Regulator Role in Public IPOs | IPO Bulletin",
+    "seo_description": "SEBI is the primary securities market regulator in India established to protect investor interests and regulate public IPO offerings across exchanges."
+  },
+  {
+    "slug": "nse",
+    "seo_title": "NSE National Stock Exchange India IPO Board | IPO Bulletin",
+    "seo_description": "The National Stock Exchange of India is a leading stock exchange platform supporting mainboard and SME equity listings and IPO trading in India."
+  },
+  {
+    "slug": "bse",
+    "seo_title": "BSE Bombay Stock Exchange IPO Bidding Board | IPO Bulletin",
+    "seo_description": "The Bombay Stock Exchange is Asia's oldest stock exchange platform, providing trading platforms and listing services for public IPO offers in India."
+  },
+  {
+    "slug": "nsdl",
+    "seo_title": "NSDL Share Depository Role in Public IPOs | IPO Bulletin",
+    "seo_description": "NSDL is a major Indian securities depository that stores dematerialised shares and facilitates electronic credit for public IPO share allotments."
+  },
+  {
+    "slug": "cdsl",
+    "seo_title": "CDSL Securities Depository Guide for IPOs | IPO Bulletin",
+    "seo_description": "CDSL is an Indian securities depository that maintains demat accounts and credits allotted IPO shares electronically to equity investors in India."
+  },
+  {
+    "slug": "rbi",
+    "seo_title": "RBI Reserve Bank Role in IPO Banking ASBA | IPO Bulletin",
+    "seo_description": "The Reserve Bank of India regulates banking institutions, ASBA payment infrastructure, and monetary frameworks affecting IPO applications in India."
+  },
+  {
+    "slug": "roc",
+    "seo_title": "ROC Registrar of Companies IPO Filing Role | IPO Bulletin",
+    "seo_description": "The Registrar of Companies is a government agency that registers corporate offer documents and verifies legal compliance for IPO filings in India."
+  },
+  {
+    "slug": "npci",
+    "seo_title": "NPCI UPI Payment Role in IPO Applications | IPO Bulletin",
+    "seo_description": "NPCI manages the Unified Payments Interface infrastructure that processes electronic UPI mandate blocks for retail IPO applications in India."
+  }
+]
