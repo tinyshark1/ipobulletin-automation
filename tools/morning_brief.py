@@ -55,20 +55,92 @@ def fit(brief: dict, secret: str) -> tuple:
 
 
 
+def parse_time_str(val: str) -> tuple:
+    if not val or not isinstance(val, str):
+        return None
+    val = val.strip()
+    if not val:
+        return None
+    parts = val.split(":")
+    if len(parts) != 2:
+        return None
+    try:
+        h, m = int(parts[0]), int(parts[1])
+        if 0 <= h <= 23 and 0 <= m <= 59:
+            return (h, m)
+    except ValueError:
+        return None
+    return None
+
+
 def check_window(now_ist: _dt.datetime, weekly: bool = False, force: bool = False) -> tuple:
     """Morning Brief window: 07:25 to 08:30 IST; Sunday Roundup: 08:55 to 10:00 IST."""
-    if force:
+    if force or truthy(os.getenv("FORCE")):
         return True, "forced"
-    t = (now_ist.hour, now_ist.minute)
+
     if weekly:
-        in_win = (8, 55) <= t <= (10, 0)
-        win_str = "08:55-10:00 IST"
+        def_start, def_end = (8, 55), (10, 0)
+        start_raw = os.getenv("BRIEF_WEEKLY_WINDOW_START_IST")
+        end_raw = os.getenv("BRIEF_WEEKLY_WINDOW_END_IST")
     else:
-        in_win = (7, 25) <= t <= (8, 30)
-        win_str = "07:25-08:30 IST"
-    if not in_win:
-        return False, f"outside window ({now_ist.strftime('%H:%M')} IST, need {win_str})"
-    return True, "in_window"
+        def_start, def_end = (7, 25), (8, 30)
+        start_raw = os.getenv("BRIEF_WINDOW_START_IST")
+        end_raw = os.getenv("BRIEF_WINDOW_END_IST")
+
+    cutoff_raw = os.getenv("BRIEF_LATE_CUTOFF_IST")
+
+    is_invalid = False
+
+    start_t = def_start
+    if start_raw and start_raw.strip():
+        parsed = parse_time_str(start_raw)
+        if parsed is None:
+            is_invalid = True
+        else:
+            start_t = parsed
+
+    end_t = def_end
+    if end_raw and end_raw.strip():
+        parsed = parse_time_str(end_raw)
+        if parsed is None:
+            is_invalid = True
+        else:
+            end_t = parsed
+
+    if end_t < start_t:
+        is_invalid = True
+
+    cutoff_t = None
+    if cutoff_raw and cutoff_raw.strip():
+        parsed = parse_time_str(cutoff_raw)
+        if parsed is None:
+            is_invalid = True
+        else:
+            cutoff_t = parsed
+
+    if cutoff_t is not None:
+        valid_end_t = def_end if is_invalid else end_t
+        if cutoff_t < valid_end_t:
+            is_invalid = True
+
+    if is_invalid:
+        print("[BRIEF] warning: invalid window environment variables, falling back to defaults")
+        start_t, end_t = def_start, def_end
+        cutoff_t = None
+
+    t = (now_ist.hour, now_ist.minute)
+    win_str = f"{start_t[0]:02d}:{start_t[1]:02d}-{end_t[0]:02d}:{end_t[1]:02d} IST"
+
+    if start_t <= t <= end_t:
+        return True, "in_window"
+
+    if cutoff_t is not None and end_t < t <= cutoff_t:
+        now_str = now_ist.strftime("%H:%M")
+        cutoff_str = f"{cutoff_t[0]:02d}:{cutoff_t[1]:02d}"
+        print(f"[BRIEF] late send allowed ({now_str} IST, cutoff {cutoff_str})")
+        return True, f"late send allowed ({now_str} IST, cutoff {cutoff_str})"
+
+    return False, f"outside window ({now_ist.strftime('%H:%M')} IST, need {win_str})"
 
 
 def get_sent_log(path: Path) -> dict:
@@ -131,11 +203,13 @@ def main(argv=None) -> int:
     sent_file = Path(os.getenv("BRIEF_SENT_LOG") or (out / ".sent_dates.json"))
     ist_date = now.date().isoformat()
 
+    force = args.force or truthy(os.getenv("FORCE"))
+
     if args.send:
-        ok_win, win_msg = check_window(now, weekly=args.weekly, force=args.force)
+        ok_win, win_msg = check_window(now, weekly=args.weekly, force=force)
         if not ok_win:
             return finish(f"skipped: {win_msg}")
-        if is_already_sent(kind, ist_date, sent_file, force=args.force):
+        if is_already_sent(kind, ist_date, sent_file, force=force):
             return finish(f"skipped: already sent for {ist_date} IST")
 
     if len(brief["stories"]) < mb.MIN_STORIES:

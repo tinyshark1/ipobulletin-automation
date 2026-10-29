@@ -130,6 +130,89 @@ def test_email_body_includes_ist_time_in_words(env):
     assert "07:30 IST" in txt or "7:30 AM IST" in txt
 
 
+def test_late_cutoff_1430_sends_at_1337_once_and_not_twice(env, monkeypatch, capsys):
+    out, box = env
+    monkeypatch.setenv("BRIEF_LATE_CUTOFF_IST", "14:30")
+    t = "2026-10-27T13:37:00+05:30"
+
+    ret1 = runner.main(["--out", str(out), "--send", "--now", t])
+    assert ret1 == 0
+    assert len(box.sent) == 1
+    s1 = summary(out)
+    assert s1["status"] == "sent"
+    captured = capsys.readouterr().out
+    assert "[BRIEF] late send allowed (13:37 IST, cutoff 14:30)" in captured
+
+    # Second call on same date at 14:00 IST must skip (already sent)
+    t2 = "2026-10-27T14:00:00+05:30"
+    ret2 = runner.main(["--out", str(out), "--send", "--now", t2])
+    assert ret2 == 0
+    assert len(box.sent) == 1
+    s2 = summary(out)
+    assert "already sent for 2026-10-27 IST" in s2["status"]
+
+
+def test_cutoff_1200_skips_at_1337(env, monkeypatch):
+    out, box = env
+    monkeypatch.setenv("BRIEF_LATE_CUTOFF_IST", "12:00")
+    t = "2026-10-27T13:37:00+05:30"
+    ret = runner.main(["--out", str(out), "--send", "--now", t])
+    assert ret == 0
+    assert box.sent == []
+    s = summary(out)
+    assert "outside window" in s["status"]
+    assert "13:37 IST" in s["status"]
+
+
+def test_weekly_window_env_vars(env, monkeypatch):
+    out, box = env
+    monkeypatch.setenv("BRIEF_WEEKLY_WINDOW_START_IST", "11:00")
+    monkeypatch.setenv("BRIEF_WEEKLY_WINDOW_END_IST", "12:00")
+
+    # 09:30 IST is default weekly window (08:55-10:00), but with env set to 11:00-12:00 it should skip
+    t_early = "2026-10-25T09:30:00+05:30"
+    ret1 = runner.main(["--out", str(out), "--weekly", "--send", "--now", t_early])
+    assert ret1 == 0
+    assert box.sent == []
+    assert "outside window" in summary(out)["status"]
+
+    # 11:30 IST is in custom weekly window -> sends
+    t_win = "2026-10-25T11:30:00+05:30"
+    ret2 = runner.main(["--out", str(out), "--weekly", "--send", "--now", t_win])
+    assert ret2 == 0
+    assert len(box.sent) == 1
+    assert summary(out)["status"] == "sent"
+
+
+def test_force_env_var(env, monkeypatch):
+    out, box = env
+    monkeypatch.setenv("FORCE", "true")
+    # Outside normal window (13:37 IST)
+    t = "2026-10-27T13:37:00+05:30"
+    ret = runner.main(["--out", str(out), "--send", "--now", t])
+    assert ret == 0
+    assert len(box.sent) == 1
+    assert summary(out)["status"] == "sent"
+
+
+def test_invalid_env_values_fall_back_and_warn(env, monkeypatch, capsys):
+    out, box = env
+    # End before start, invalid cutoff format
+    monkeypatch.setenv("BRIEF_WINDOW_START_IST", "09:00")
+    monkeypatch.setenv("BRIEF_WINDOW_END_IST", "08:00")
+    monkeypatch.setenv("BRIEF_LATE_CUTOFF_IST", "invalid")
+
+    # 07:30 IST is default window. Fallback to default (07:25-08:30) should allow send.
+    t = "2026-10-27T07:30:00+05:30"
+    ret = runner.main(["--out", str(out), "--send", "--now", t])
+    assert ret == 0
+    assert len(box.sent) == 1
+    assert summary(out)["status"] == "sent"
+
+    captured = capsys.readouterr().out
+    assert "[BRIEF] warning: invalid window environment variables, falling back to defaults" in captured
+
+
 def test_grep_no_naive_datetime_in_send_path():
     root = Path(__file__).resolve().parent.parent
     files_to_check = [
