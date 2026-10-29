@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7010,
+      "title": "Johnsoncab Electricals IPO: ₹56 Cr Issue Size, Price Band ₹190–₹200 & Dates",
+      "link": "https://ipobulletin.com/2026/10/johnsoncab-electricals-ipo-issue-size.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-29 02:00:32 PM IST"
+    },
+    {
       "id": 7001,
       "title": "Mahindra Lifespace: H1 Pre-Sales Surge 66% to ₹1,988 Cr, Q2 Net at ₹16.34 Cr",
       "link": "https://ipobulletin.com/2026/10/mahindra-lifespace-h1-pre-sales-surge.html",
@@ -98,21 +105,35 @@
       "link": "https://ipobulletin.com/2026/10/vedant-poly-fabs-ipo-price.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-28 11:59:27 AM IST"
-    },
-    {
-      "id": 6129,
-      "title": "[LIVING UPDATE] Meta Platforms Q3 Results: AI Spending, Muse Adoption & Revenue Growth Focus",
-      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/metas-ai-spending-muse-assistant-adoption-in-focus-for-quarterly-results/articleshow/135068976.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-28 10:57:43 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-29 01:00:38 PM IST",
+  "last_updated_at": "2026-10-29 02:00:32 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-29 01:00:38 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-29 02:00:32 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-29T19:30:32+05:30",
+      "outcome": "published",
+      "reason": "#7010",
+      "run_id": "40886658653",
+      "run_number": "1713",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [
+          7007
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 196,
+        "posts": [
+          7010
+        ]
+      }
+    },
     {
       "at": "2026-10-29T18:30:38+05:30",
       "outcome": "published",
@@ -1197,25 +1218,6 @@
         "candidates": 99,
         "posts": [
           6671
-        ]
-      }
-    },
-    {
-      "at": "2026-10-25T17:29:27+05:30",
-      "outcome": "published",
-      "reason": "#6665",
-      "run_id": "40190978108",
-      "run_number": "1638",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 143,
-        "posts": [
-          6665
         ]
       }
     }

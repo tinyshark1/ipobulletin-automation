@@ -179,6 +179,12 @@
   "updated": "2026-10-10",
   "what_it_does": "a telecom network operations room with glowing fibre-optic server racks and tower antennas outside"
  },
+ "johnsoncab electricals": {
+  "confidence": "high",
+  "sector": "electricals",
+  "updated": "2026-10-29",
+  "what_it_does": "factory workers operating heavy machinery spooling copper wires and cables on industrial spools"
+ },
  "lenskart solutions block deal triggers 5": {
   "confidence": "high",
   "sector": "eyewear_retail",

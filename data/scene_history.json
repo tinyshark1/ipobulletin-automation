@@ -1,42 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-08T01:03:09",
-   "slug": "small-cap-ai-stock-trades-green-amid-broad-dalal-street-weak-v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "80200404682c9e1d",
-   "story": "market_wrap",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Hyderabad",
-   "shot": "medium shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false
-  },
-  {
-   "date": "2026-10-08T01:39:01",
-   "slug": "nifty-50-global-cues-key-levels-october-8-market-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4fcf74ed6d4c5858",
-   "story": "market_wrap",
-   "sector": null,
-   "scene_id": "story:market_wrap:2",
-   "setting": "in Bengaluru",
-   "shot": "over-the-shoulder shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-08T03:52:30",
    "slug": "angel-one-groww-why-shares-are-surging-38-amidst-market-sell-off",
    "model": "gemini-2.5-flash-image",
@@ -2833,24 +2797,62 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INTERGLOBE AVIATION Q2 : 26% T \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-10-29T13:58:59",
+   "slug": "pharma-healthcare-deals-hit-3b",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "228773331c0c4653",
+   "story": "stock_move",
+   "sector": "pharma",
+   "scene_id": "product:pharma",
+   "setting": "in Coimbatore",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "medicine blister packs moving through a pharmaceutical lab line",
+   "hint_source": "keyword",
+   "hint_sector": "pharma",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "PHARMA & HEALTHCARE DEALS HIT \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-10-29T14:00:26",
+   "slug": "johnsoncab-electricals-ipo-issue-size",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "19d3ca6c25254e59",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:aluminium_copper",
+   "setting": "in Hyderabad",
+   "shot": "medium shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "factory workers operating heavy machinery spooling copper wires and cables on industrial spools",
+   "hint_source": "profile",
+   "hint_sector": "aluminium_copper",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "JOHNSONCAB ELECTRICALS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 14.32
+  "2026-10": 14.521
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 248
+  "2026-10": 251
  },
- "provider_seq": 253,
+ "provider_seq": 255,
  "spend": {
-  "2026-10": 0.0888
+  "2026-10": 0.0906
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 111,
-   "profile": 74
+   "vision": 114,
+   "profile": 75
   }
  }
 }
