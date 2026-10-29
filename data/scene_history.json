@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-08T01:02:45",
-   "slug": "why-nifty-50-shines-dalal-street-momentum-key-catalysts-inde-v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "468696969c966390",
-   "story": "market_wrap",
-   "sector": null,
-   "scene_id": "story:market_wrap:3",
-   "setting": "in Hyderabad",
-   "shot": "medium shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-08T01:03:09",
    "slug": "small-cap-ai-stock-trades-green-amid-broad-dalal-street-weak-v2",
    "model": "gemini-2.5-flash-image",
@@ -2832,23 +2814,42 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "POLYCAB INDIA IN FOCUS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-29T12:00:00",
+   "slug": "interglobe-aviation-q2-review-topline",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "0d1f0b2f0f0f2e16",
+   "story": "results",
+   "sector": "aviation",
+   "scene_id": "product:aviation",
+   "setting": "in Pune",
+   "shot": "over-the-shoulder shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a passenger jet taking off at sunset",
+   "hint_source": "keyword",
+   "hint_sector": "aviation",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INTERGLOBE AVIATION Q2 : 26% T \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 14.281
+  "2026-10": 14.32
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 247
+  "2026-10": 248
  },
- "provider_seq": 252,
+ "provider_seq": 253,
  "spend": {
-  "2026-10": 0.0884
+  "2026-10": 0.0888
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 110,
+   "vision": 111,
    "profile": 74
   }
  }
