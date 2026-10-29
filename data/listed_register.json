@@ -1,4 +1,4 @@
-{"updated":"2026-10-28","sources":{"nse_main":{"ok":true,"fetched":"2026-10-28","rows":2618},"nse_sme":{"ok":true,"fetched":"2026-10-28","rows":582},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-10-29","sources":{"nse_main":{"ok":true,"fetched":"2026-10-29","rows":2620},"nse_sme":{"ok":true,"fetched":"2026-10-29","rows":582},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -187,6 +187,7 @@
 {"name":"Amara Raja Energy & Mobility Limited","symbol":"ARE&M","exchange":"NSE","board":"main","listed":"2003-09-05","source":"nse_main","first_seen":null},
 {"name":"Rajdarshan Industries Limited","symbol":"ARENTERP","exchange":"NSE","board":"main","listed":"1995-10-18","source":"nse_main","first_seen":null},
 {"name":"Arfin India Limited","symbol":"ARFIN","exchange":"NSE","board":"main","listed":"2025-07-22","source":"nse_main","first_seen":null},
+{"name":"Arham Technologies Limited","symbol":"ARHAM","exchange":"NSE","board":"main","listed":"2026-10-30","source":"nse_main","first_seen":null},
 {"name":"Aries Agro Limited","symbol":"ARIES","exchange":"NSE","board":"main","listed":"2008-01-11","source":"nse_main","first_seen":null},
 {"name":"Arihant Foundations & Housing Limited","symbol":"ARIHANT","exchange":"NSE","board":"main","listed":"2026-04-20","source":"nse_main","first_seen":null},
 {"name":"Arihant Capital Markets Limited","symbol":"ARIHANTCAP","exchange":"NSE","board":"main","listed":"2021-06-15","source":"nse_main","first_seen":null},
@@ -1066,6 +1067,7 @@
 {"name":"Indraprastha Medical Corporation Limited","symbol":"INDRAMEDCO","exchange":"NSE","board":"main","listed":"1997-04-17","source":"nse_main","first_seen":null},
 {"name":"Ind-Swift Laboratories Limited","symbol":"INDSWFTLAB","exchange":"NSE","board":"main","listed":"1997-07-02","source":"nse_main","first_seen":null},
 {"name":"Indian Terrain Fashions Limited","symbol":"INDTERRAIN","exchange":"NSE","board":"main","listed":"2011-03-11","source":"nse_main","first_seen":null},
+{"name":"Indian Toners & Developers Limited","symbol":"INDTONER","exchange":"NSE","board":"main","listed":"2026-10-30","source":"nse_main","first_seen":null},
 {"name":"IndusInd Bank Limited","symbol":"INDUSINDBK","exchange":"NSE","board":"main","listed":"1998-01-28","source":"nse_main","first_seen":null},
 {"name":"Indus Towers Limited","symbol":"INDUSTOWER","exchange":"NSE","board":"main","listed":"2012-12-28","source":"nse_main","first_seen":null},
 {"name":"InfoBeans Technologies Limited","symbol":"INFOBEAN","exchange":"NSE","board":"main","listed":"2019-07-15","source":"nse_main","first_seen":null},
