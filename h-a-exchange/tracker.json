@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6288,
+      "title": "[LIVING UPDATE] GIFT Nifty Signals Weak Start: Tech Selloff Drags Asian Indices",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/market-wrap-eternal-apollo-hospital-shriram-finance-adani-enterprises-among-top-gainers-and-losers-on-nifty-and-sensex-on-friday/articleshow/135144888.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-30 02:59:46 AM IST"
+    },
+    {
       "id": 7024,
       "title": "Hero MotoCorp Drops 4% Post-Q2: 42% Profit Surge vs Margin Squeeze",
       "link": "https://ipobulletin.com/2026/10/hero-motocorp-drops-post-q2-profit.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/vedanta-aluminium-q2-profit-jumps.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-28 01:59:19 PM IST"
-    },
-    {
-      "id": 6929,
-      "title": "Meesho Q2 Results: Revenue Hits ₹4,132 Cr as Net Loss Drops 68%",
-      "link": "https://ipobulletin.com/2026/10/meesho-q2-results-revenue-hits.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-28 12:59:27 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-30 01:59:25 AM IST",
+  "last_updated_at": "2026-10-30 02:59:46 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-30 01:59:25 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-30 02:59:46 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-30T08:29:46+05:30",
+      "outcome": "published",
+      "reason": "#6288",
+      "run_id": "40994639666",
+      "run_number": "1719",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 190,
+        "posts": [
+          6288
+        ]
+      }
+    },
     {
       "at": "2026-10-30T07:29:25+05:30",
       "outcome": "published",
@@ -1200,22 +1219,6 @@
         "posts": [
           6701
         ]
-      }
-    },
-    {
-      "at": "2026-10-25T20:29:23+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "40204711177",
-      "run_number": "1641",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 145
       }
     }
   ]
