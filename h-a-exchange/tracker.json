@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6167,
+      "title": "[LIVING UPDATE] SFC Environmental IPO: Price Band ₹313–₹330, ₹667.5 Cr Issue Opens Oct 27",
+      "link": "https://ipowatch.in/sfc-environmental-technologies-ipo-gmp-grey-market-premium/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-30 02:57:58 PM IST"
+    },
+    {
       "id": 7092,
       "title": "Wall Street High-Yield Stocks: The 16% Dividend Trap & Capital Decay Risk",
       "link": "https://ipobulletin.com/2026/10/wall-street-high-yield-stocks-dividend.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/johnsoncab-electricals-ipo-issue-size.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-29 02:00:32 PM IST"
-    },
-    {
-      "id": 7001,
-      "title": "Mahindra Lifespace: H1 Pre-Sales Surge 66% to ₹1,988 Cr, Q2 Net at ₹16.34 Cr",
-      "link": "https://ipobulletin.com/2026/10/mahindra-lifespace-h1-pre-sales-surge.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-29 01:00:38 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-30 02:00:35 PM IST",
+  "last_updated_at": "2026-10-30 02:57:58 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-30 02:00:35 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-30 02:57:58 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-30T20:27:58+05:30",
+      "outcome": "published",
+      "reason": "#6167",
+      "run_id": "41076138162",
+      "run_number": "1731",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 185,
+        "posts": [
+          6167
+        ]
+      }
+    },
     {
       "at": "2026-10-30T19:30:35+05:30",
       "outcome": "published",
@@ -1213,25 +1232,6 @@
         "candidates": 162,
         "posts": [
           6758
-        ]
-      }
-    },
-    {
-      "at": "2026-10-26T17:28:40+05:30",
-      "outcome": "published",
-      "reason": "#6031",
-      "run_id": "40318776525",
-      "run_number": "1656",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 165,
-        "posts": [
-          6031
         ]
       }
     }
