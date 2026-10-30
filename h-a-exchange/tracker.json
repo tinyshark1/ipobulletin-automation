@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7024,
+      "title": "Hero MotoCorp Drops 4% Post-Q2: 42% Profit Surge vs Margin Squeeze",
+      "link": "https://ipobulletin.com/2026/10/hero-motocorp-drops-post-q2-profit.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-30 01:59:25 AM IST"
+    },
+    {
       "id": 7010,
       "title": "Johnsoncab Electricals IPO: ₹56 Cr Issue Size, Price Band ₹190–₹200 & Dates",
       "link": "https://ipobulletin.com/2026/10/johnsoncab-electricals-ipo-issue-size.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/meesho-q2-results-revenue-hits.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-28 12:59:27 PM IST"
-    },
-    {
-      "id": 6921,
-      "title": "Vedant Poly Fabs IPO: Price Band ₹88–₹94, Dates, Lot Size & Issue Details",
-      "link": "https://ipobulletin.com/2026/10/vedant-poly-fabs-ipo-price.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-28 11:59:27 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-29 02:00:32 PM IST",
+  "last_updated_at": "2026-10-30 01:59:25 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-29 02:00:32 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-30 01:59:25 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-30T07:29:25+05:30",
+      "outcome": "published",
+      "reason": "#7024",
+      "run_id": "40988776895",
+      "run_number": "1718",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 192,
+        "posts": [
+          7024
+        ]
+      }
+    },
     {
       "at": "2026-10-29T20:27:50+05:30",
       "outcome": "not_due",
@@ -1197,25 +1216,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 145
-      }
-    },
-    {
-      "at": "2026-10-25T19:29:38+05:30",
-      "outcome": "published",
-      "reason": "#6679",
-      "run_id": "40199926086",
-      "run_number": "1640",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 143,
-        "posts": [
-          6679
-        ]
       }
     }
   ]
