@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-08T04:38:55",
-   "slug": "small-cap-investors-market-correction-triggers-losses-valuation-reset",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "266603873f1bdb8e",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:neutral:1",
-   "setting": "in Indore",
-   "shot": "medium shot",
-   "light": "warm tungsten interior light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true
-  },
-  {
    "date": "2026-10-08T06:58:28",
    "slug": "global-markets-treasury-yields-climb-us-stocks-retreat-from-record-highs",
    "model": "gemini-2.5-flash-image",
@@ -2836,24 +2818,43 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "VECTRAS ENPROCON \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-30T07:43:38",
+   "slug": "veer-global-rights-issue-valuation",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "5b333b331b1b1bcc",
+   "story": "ipo_open",
+   "sector": "infrastructure",
+   "scene_id": "product:infrastructure",
+   "setting": "in Delhi NCR",
+   "shot": "low-angle shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "construction workers in hard hats pouring concrete at a large building site",
+   "hint_source": "profile",
+   "hint_sector": "infrastructure",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "VEER GLOBAL RIGHTS ISSUE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 14.588
+  "2026-10": 14.655
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 252
+  "2026-10": 253
  },
- "provider_seq": 256,
+ "provider_seq": 257,
  "spend": {
-  "2026-10": 0.0916
+  "2026-10": 0.0926
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 115,
-   "profile": 76
+   "vision": 116,
+   "profile": 77
   }
  }
 }
