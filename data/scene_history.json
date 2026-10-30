@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-08T03:52:30",
-   "slug": "angel-one-groww-why-shares-are-surging-38-amidst-market-sell-off",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "c74f0f5b696cce8e",
-   "story": "stock_move",
-   "sector": null,
-   "scene_id": "story:neutral:4",
-   "setting": "in Kolkata",
-   "shot": "low-angle shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-08T04:38:55",
    "slug": "small-cap-investors-market-correction-triggers-losses-valuation-reset",
    "model": "gemini-3.1-flash-image",
@@ -2835,24 +2817,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "JOHNSONCAB ELECTRICALS \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-30T03:58:31",
+   "slug": "vectras-enprocon-ipo-bse-sme",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "99999019030e0d63",
+   "story": "ipo_open",
+   "sector": "infrastructure",
+   "scene_id": "product:infrastructure",
+   "setting": "in Mumbai",
+   "shot": "close-up detail shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "civil engineers examining architectural blueprints on a construction site with heavy machinery",
+   "hint_source": "profile",
+   "hint_sector": "infrastructure",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "VECTRAS ENPROCON \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 14.521
+  "2026-10": 14.588
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 251
+  "2026-10": 252
  },
- "provider_seq": 255,
+ "provider_seq": 256,
  "spend": {
-  "2026-10": 0.0906
+  "2026-10": 0.0916
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 114,
-   "profile": 75
+   "vision": 115,
+   "profile": 76
   }
  }
 }
