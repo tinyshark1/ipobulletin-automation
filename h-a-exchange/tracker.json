@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6852,
+      "title": "[LIVING UPDATE] Bombay Coated & Special Steels IPO: ₹183 Cr Offer Opens Oct 29 & RHP Snapshot",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSlJHclhZeFFrVDZreXZ3V2ZYNGxjYUYzVlZUTzZlazMxczBuZjJaUXRBNGhjUnh3UlZPZHpsdzZKRExVeHJHNUF4WnU2RE5jZ0loOVljTzFpYTE1SHlvMVFxa2c5YWw0V1FjajRYRURTUFp2alJOZDlTYTAzT095c3VqaGFHdFJBUjlHbWV5QVprdjNiWDV1aA?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-30 08:58:00 AM IST"
+    },
+    {
       "id": 7057,
       "title": "Veer Global Rights Issue: Valuation & Shareholder Impact Analysis",
       "link": "https://ipobulletin.com/2026/10/veer-global-rights-issue-valuation.html",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/post-jio-boost-5-ipos-to-raise-rs-2581-crore-next-week-alongside-indias-biggest-listing/articleshow/135182846.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-10-29 06:58:49 AM IST"
-    },
-    {
-      "id": 6548,
-      "title": "[LIVING UPDATE] MK Sons Fine Jewels IPO: Price Band ₹153–₹162, ₹275 Cr Size & Dates",
-      "link": "https://ipowatch.in/mksons-fine-jewels-ipo-gmp-today/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-29 05:58:08 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-30 07:43:44 AM IST",
+  "last_updated_at": "2026-10-30 08:58:00 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-30 07:43:44 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-30 08:58:00 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-30T14:28:00+05:30",
+      "outcome": "published",
+      "reason": "#6852",
+      "run_id": "41029855852",
+      "run_number": "1725",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 184,
+        "posts": [
+          6852
+        ]
+      }
+    },
     {
       "at": "2026-10-30T13:13:44+05:30",
       "outcome": "published",
@@ -1205,22 +1224,6 @@
         "posts": [
           6733
         ]
-      }
-    },
-    {
-      "at": "2026-10-26T12:26:11+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: near-duplicate of recent post 'Nifty 50: Global Cues, Key Levels & October 8 Market Outlook'; quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibited claim 'T+6'. Per SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2",
-      "run_id": "40282500065",
-      "run_number": "1650",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 103
       }
     }
   ]
