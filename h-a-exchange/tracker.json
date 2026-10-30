@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6548,
+      "title": "[LIVING UPDATE] MK Sons Fine Jewels IPO: Price Band ₹153–₹162, ₹275 Cr Size & Dates",
+      "link": "https://ipowatch.in/mksons-fine-jewels-ipo-gmp-today/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-30 09:58:21 AM IST"
+    },
+    {
       "id": 6852,
       "title": "[LIVING UPDATE] Bombay Coated & Special Steels IPO: ₹183 Cr Offer Opens Oct 29 & RHP Snapshot",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSlJHclhZeFFrVDZreXZ3V2ZYNGxjYUYzVlZUTzZlazMxczBuZjJaUXRBNGhjUnh3UlZPZHpsdzZKRExVeHJHNUF4WnU2RE5jZ0loOVljTzFpYTE1SHlvMVFxa2c5YWw0V1FjajRYRURTUFp2alJOZDlTYTAzT095c3VqaGFHdFJBUjlHbWV5QVprdjNiWDV1aA?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/broader-markets-crash-small-midcap-indices-tumble-up-to-4-why-analysts-are-sounding-the-alarm/articleshow/135138924.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-10-29 07:40:13 AM IST"
-    },
-    {
-      "id": 6567,
-      "title": "[LIVING UPDATE] Jio Platforms Lists at 27% Premium: What It Signals for Mega IPOs",
-      "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/post-jio-boost-5-ipos-to-raise-rs-2581-crore-next-week-alongside-indias-biggest-listing/articleshow/135182846.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-29 06:58:49 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-30 08:58:00 AM IST",
+  "last_updated_at": "2026-10-30 09:58:21 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-30 08:58:00 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-30 09:58:21 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-30T15:28:21+05:30",
+      "outcome": "published",
+      "reason": "#6548",
+      "run_id": "41037136613",
+      "run_number": "1726",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 185,
+        "posts": [
+          6548
+        ]
+      }
+    },
     {
       "at": "2026-10-30T14:28:00+05:30",
       "outcome": "published",
@@ -1204,25 +1223,6 @@
         "candidates": 150,
         "posts": [
           6738
-        ]
-      }
-    },
-    {
-      "at": "2026-10-26T12:33:39+05:30",
-      "outcome": "published",
-      "reason": "#6733",
-      "run_id": "40282779458",
-      "run_number": "1651",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 7,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 151,
-        "posts": [
-          6733
         ]
       }
     }
