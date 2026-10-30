@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 5156,
+      "title": "[LIVING UPDATE] Ravita Engineering Services IPO: Price Band ₹105–₹112, ₹116 Cr Issue & Key Details",
+      "link": "https://ipowatch.in/ravita-engineering-services-ipo-gmp-grey-market-premium/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-30 05:58:51 AM IST"
+    },
+    {
       "id": 4906,
       "title": "[LIVING UPDATE] Bajaj Broking: TradingView Charts Boost Trader Analysis, Cut Market Noise",
       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNbkhtdHl2SV9neFV2aUNnYzlhSEY5YXVoeUE1X25Gem9USVA3SDVqQ3laQVZEREhiVGZUa3NrUU5UeUhGSjM3MlhoY081bjdGX0J2VHo1cnhxTHJENXViM0s3c2lQclg1ZldQM0s3NWg2UkRMYVNSWjktRU43aW1Od0FxWVJONV8yY05sWW1iS25hVWxFWEozVTZna3VnTnh1bjhRbDVTLVRzSEZKR2JCajNzX0VyRzFROEh4N294UkMtZ2IxVDkxZWRCNy12SlVfbjhj?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipowatch.in/eaaa-india-alternatives-ipo-gmp-today/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-29 03:59:50 AM IST"
-    },
-    {
-      "id": 6129,
-      "title": "[LIVING UPDATE] Jio Platforms Lists at 21% Premium: $100B Valuation & Day-2 Trade Focus",
-      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/metas-ai-spending-muse-assistant-adoption-in-focus-for-quarterly-results/articleshow/135068976.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-29 02:58:35 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-30 04:57:44 AM IST",
+  "last_updated_at": "2026-10-30 05:58:51 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-30 04:57:44 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-30 05:58:51 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-30T11:28:51+05:30",
+      "outcome": "published",
+      "reason": "#5156",
+      "run_id": "41011291927",
+      "run_number": "1722",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 186,
+        "posts": [
+          5156
+        ]
+      }
+    },
     {
       "at": "2026-10-30T10:27:44+05:30",
       "outcome": "published",
@@ -1201,25 +1220,6 @@
         "candidates": 142,
         "posts": [
           6210
-        ]
-      }
-    },
-    {
-      "at": "2026-10-26T09:29:30+05:30",
-      "outcome": "published",
-      "reason": "#6714",
-      "run_id": "40266571115",
-      "run_number": "1647",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 146,
-        "posts": [
-          6714
         ]
       }
     }
