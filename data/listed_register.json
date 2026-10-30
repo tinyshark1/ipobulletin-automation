@@ -1,4 +1,4 @@
-{"updated":"2026-10-29","sources":{"nse_main":{"ok":true,"fetched":"2026-10-29","rows":2620},"nse_sme":{"ok":true,"fetched":"2026-10-29","rows":582},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-10-30","sources":{"nse_main":{"ok":true,"fetched":"2026-10-30","rows":2620},"nse_sme":{"ok":true,"fetched":"2026-10-30","rows":581},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -2663,7 +2663,6 @@
 {"name":"Apsis Aerocom Limited","symbol":"APSISAERO","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Arabian Petroleum Limited","symbol":"ARABIAN","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"ARC Insulation & Insulators Limited","symbol":"ARCIIL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
-{"name":"Arham Technologies Limited","symbol":"ARHAM","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Arihant Academy Limited","symbol":"ARIHANTACA","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Aristo Bio-Tech And Lifescience Limited","symbol":"ARISTO","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Armour Security (India) Limited","symbol":"ARMOUR","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
