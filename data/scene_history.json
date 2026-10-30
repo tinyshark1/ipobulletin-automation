@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-08T07:42:57",
-   "slug": "openai-trust-rebuilding-after-hack-amidst-12-trillion-ipo-delay",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "166662626e2e173f",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:ai_tech",
-   "setting": "in Surat",
-   "shot": "low-angle shot",
-   "light": "bright midday light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "lines of code on a screen, a glowing artificial intelligence interface",
-   "hint_source": "llm",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "medium",
-   "logo": true
-  },
-  {
    "date": "2026-10-08T09:41:31",
    "slug": "kalyan-jewellers-q2-revenue-in-focus-26-india-business-fuels-festive-outlook",
    "model": "gemini-2.5-flash-image",
@@ -2838,24 +2820,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "VEDANTA \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-10-30T14:00:29",
+   "slug": "wall-street-high-yield-stocks-dividend",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "90b5b5f0a6b7b657",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:real_estate",
+   "setting": "in Chennai",
+   "shot": "medium shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a hand holding new house keys in front of a modern residential apartment building",
+   "hint_source": "keyword",
+   "hint_sector": "real_estate",
+   "hint_confidence": "medium",
+   "logo": true,
+   "story_tag": "WALL STREET HIGH \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 14.722
+  "2026-10": 14.761
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 254
+  "2026-10": 255
  },
- "provider_seq": 258,
+ "provider_seq": 259,
  "spend": {
-  "2026-10": 0.0936
+  "2026-10": 0.0946
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 117,
-   "profile": 78
+   "vision": 118,
+   "profile": 79
   }
  }
 }

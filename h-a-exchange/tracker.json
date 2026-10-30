@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7092,
+      "title": "Wall Street High-Yield Stocks: The 16% Dividend Trap & Capital Decay Risk",
+      "link": "https://ipobulletin.com/2026/10/wall-street-high-yield-stocks-dividend.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-30 02:00:35 PM IST"
+    },
+    {
       "id": 7087,
       "title": "Vedanta Surges 13.5%, Suzlon Tumbles 10%: Key Market Drivers & Earnings Impact",
       "link": "https://ipobulletin.com/2026/10/vedanta-surges-suzlon-tumbles-key.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/mahindra-lifespace-h1-pre-sales-surge.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-29 01:00:38 PM IST"
-    },
-    {
-      "id": 6994,
-      "title": "InterGlobe Aviation Q2 Review: 26% Topline Jump Cuts Net Loss to ₹1,879 Cr",
-      "link": "https://ipobulletin.com/2026/10/interglobe-aviation-q2-review-topline.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-29 12:00:07 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-30 12:58:48 PM IST",
+  "last_updated_at": "2026-10-30 02:00:35 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-30 12:58:48 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-30 02:00:35 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-30T19:30:35+05:30",
+      "outcome": "published",
+      "reason": "#7092",
+      "run_id": "41067624193",
+      "run_number": "1730",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 182,
+        "posts": [
+          7092
+        ]
+      }
+    },
     {
       "at": "2026-10-30T18:28:48+05:30",
       "outcome": "published",
@@ -1214,22 +1233,6 @@
         "posts": [
           6031
         ]
-      }
-    },
-    {
-      "at": "2026-10-26T16:40:16+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "40311308469",
-      "run_number": "1655",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 132
       }
     }
   ]
