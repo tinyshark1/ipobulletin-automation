@@ -371,6 +371,12 @@
   "updated": "2026-10-28",
   "what_it_does": "industrial factory floor with large plastic film extrusion machines and printed packaging rolls"
  },
+ "vedanta": {
+  "confidence": "high",
+  "sector": "mining_metals",
+  "updated": "2026-10-30",
+  "what_it_does": "industrial miners operating heavy machinery in a large open pit metal mine"
+ },
  "veer global rights issue": {
   "confidence": "high",
   "sector": "infrastructure_construction",

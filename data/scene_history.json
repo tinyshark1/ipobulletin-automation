@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-08T06:58:28",
-   "slug": "global-markets-treasury-yields-climb-us-stocks-retreat-from-record-highs",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "0a0e4d412b070f0f",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:neutral:0",
-   "setting": "in Hyderabad",
-   "shot": "over-the-shoulder shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-08T07:42:57",
    "slug": "openai-trust-rebuilding-after-hack-amidst-12-trillion-ipo-delay",
    "model": "gemini-2.5-flash-image",
@@ -2837,24 +2819,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "VEER GLOBAL RIGHTS ISSUE \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-30T12:58:43",
+   "slug": "vedanta-surges-suzlon-tumbles-key",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1b5717173bab6d6f",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:coal_mining",
+   "setting": "in Coimbatore",
+   "shot": "low-angle shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "industrial miners operating heavy machinery in a large open pit metal mine",
+   "hint_source": "profile",
+   "hint_sector": "coal_mining",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "VEDANTA \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 14.655
+  "2026-10": 14.722
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 253
+  "2026-10": 254
  },
- "provider_seq": 257,
+ "provider_seq": 258,
  "spend": {
-  "2026-10": 0.0926
+  "2026-10": 0.0936
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 116,
-   "profile": 77
+   "vision": 117,
+   "profile": 78
   }
  }
 }
