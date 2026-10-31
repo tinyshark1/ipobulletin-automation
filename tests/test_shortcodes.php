@@ -176,7 +176,7 @@ $out_gmp_err = ipob_hubs_gmp_table_shortcode();
 it_assert( strpos( $out_gmp_err, 'GMP data unavailable. Please check again in a few minutes.' ) !== false, "GMP error fallback shown when API unreachable" );
 
 $out_ipo_err = ipob_hubs_ipo_list_shortcode();
-it_assert( strpos( $out_ipo_err, 'GMP data unavailable. Please check again in a few minutes.' ) !== false, "IPO list error fallback shown when API unreachable" );
+it_assert( strpos( $out_ipo_err, 'IPO list data unavailable. Please check again in a few minutes.' ) !== false, "IPO list error fallback shown when API unreachable" );
 
 // 3. Test Caching (15 min transient = 900s)
 function load_clean_json( $file ) {

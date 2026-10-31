@@ -132,12 +132,12 @@ function ipob_hubs_ipo_list_shortcode( $atts = array() ) {
 	// Fetch cached IPO list data (15-min transient cache)
 	$res = ipob_hubs_api_get( '/api/v1/ipos' );
 	if ( empty( $res ) || ! is_array( $res ) || empty( $res['data'] ) ) {
-		return '<p class="ipob-shortcode-unavailable">' . esc_html__( 'GMP data unavailable. Please check again in a few minutes.', 'ipob-hubs' ) . '</p>';
+		return '<p class="ipob-shortcode-unavailable">' . esc_html__( 'IPO list data unavailable. Please check again in a few minutes.', 'ipob-hubs' ) . '</p>';
 	}
 
 	list( $raw_rows, $payload_ts ) = ipob_hubs_api_rows( $res['data'] );
 	if ( empty( $raw_rows ) ) {
-		return '<p class="ipob-shortcode-unavailable">' . esc_html__( 'GMP data unavailable. Please check again in a few minutes.', 'ipob-hubs' ) . '</p>';
+		return '<p class="ipob-shortcode-unavailable">' . esc_html__( 'IPO list data unavailable. Please check again in a few minutes.', 'ipob-hubs' ) . '</p>';
 	}
 
 	$as_of = $payload_ts ? $payload_ts : ( $res['fetched'] ?? time() );
