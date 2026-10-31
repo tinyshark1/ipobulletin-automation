@@ -135,9 +135,9 @@ function ipob_get_ticker_indices() {
 		$updated_at_ist = ! empty( $feed['updated_at_ist'] ) ? $feed['updated_at_ist'] : '';
 
 		foreach ( $raw_indices as $label => $data ) {
-			$val = ( isset( $data['value'] ) && '—' !== $data['value'] && null !== $data['value'] )
+			$val = ( isset( $data['value'] ) && '—' !== $data['value'] && null !== $data['value'] && 'Data updating' !== $data['value'] )
 				? (float) $data['value']
-				: '—';
+				: 'Data updating';
 			$pct = isset( $data['change_pct'] ) && null !== $data['change_pct']
 				? (float) $data['change_pct']
 				: null;
@@ -156,7 +156,7 @@ function ipob_get_ticker_indices() {
 			);
 		}
 
-		$out['_source']        = $overall_source;
+		$out['_source']         = $overall_source;
 		$out['_updated_at_ist'] = $updated_at_ist;
 		$out['_cached_at']      = current_time( 'timestamp' );
 		$out['_is_stale']       = false;
@@ -168,8 +168,76 @@ function ipob_get_ticker_indices() {
 		return $out;
 	}
 
-	error_log( 'IPOB Ticker: Upstream API unreachable (HTTP 404/error on /markets). Falling back to stale transient or stored last close.' );
+	// Upstream /markets returned 404/error. Fetch directly from working market data provider (Yahoo Finance)
+	$symbol_map = array(
+		'NIFTY 50'    => array( 'symbol' => '^NSEI',     'source' => 'NSE via Yahoo Finance',   'currency' => 'INR' ),
+		'SENSEX'      => array( 'symbol' => '^BSESN',    'source' => 'BSE via Yahoo Finance',   'currency' => 'INR' ),
+		'BANK NIFTY'  => array( 'symbol' => '^NSEBANK',  'source' => 'NSE via Yahoo Finance',   'currency' => 'INR' ),
+		'INDIA VIX'   => array( 'symbol' => '^INDIAVIX', 'source' => 'NSE via Yahoo Finance',   'currency' => '' ),
+		'GOLD'        => array( 'symbol' => 'GC=F',      'source' => 'COMEX via Yahoo Finance', 'currency' => 'USD' ),
+		'BRENT CRUDE' => array( 'symbol' => 'BZ=F',      'source' => 'ICE via Yahoo Finance',   'currency' => 'USD' ),
+		'USDINR'      => array( 'symbol' => 'INR=X',     'source' => 'FX via Yahoo Finance',    'currency' => 'INR' ),
+	);
 
+	$fetched_out   = array();
+	$success_count = 0;
+	foreach ( $symbol_map as $label => $info ) {
+		$quote = ipob_fetch_yahoo_quote( $info['symbol'] );
+		if ( $quote && isset( $quote['value'] ) && is_numeric( $quote['value'] ) && (float) $quote['value'] > 0 ) {
+			$time  = ! empty( $quote['time'] ) ? (int) $quote['time'] : null;
+			$as_of = $time && function_exists( 'ipob_ist_format' ) ? ( ipob_ist_format( $time, 'j M Y, H:i' ) . ' IST' ) : '';
+			$fetched_out[ $label ] = array(
+				'value'      => (float) $quote['value'],
+				'change_pct' => ( isset( $quote['change_pct'] ) && null !== $quote['change_pct'] ) ? round( (float) $quote['change_pct'], 2 ) : null,
+				'time'       => $time,
+				'as_of'      => $as_of,
+				'source'     => $info['source'],
+				'status'     => 'active',
+				'currency'   => $info['currency'],
+			);
+			$success_count++;
+		}
+	}
+
+	if ( $success_count > 0 ) {
+		$is_nse_open = function_exists( 'ipob_is_market_open' ) ? ipob_is_market_open( 'nse' ) : false;
+		$close_date  = ! empty( $fetched_out['NIFTY 50']['time'] ) && function_exists( 'ipob_ist_format' )
+			? ipob_ist_format( $fetched_out['NIFTY 50']['time'], 'j M' )
+			: ( function_exists( 'ipob_ist_format' ) ? ipob_ist_format( time(), 'j M' ) : '30 Oct' );
+
+		$fetched_out['_source']         = 'Yahoo Finance';
+		$fetched_out['_updated_at_ist'] = function_exists( 'ipob_ist_format' ) ? ( ipob_ist_format( time(), 'j M Y, H:i' ) . ' IST' ) : '';
+		$fetched_out['_cached_at']      = current_time( 'timestamp' );
+		$fetched_out['_is_stale']       = ! $is_nse_open;
+		$fetched_out['_status_text']    = $is_nse_open ? 'Live' : ( 'Last close, ' . $close_date );
+
+		// Fill any individual symbol that failed with last close or "Data updating"
+		$prev_close_store = get_option( 'ipob_ticker_indices_last_close' );
+		foreach ( $symbol_map as $label => $info ) {
+			if ( ! isset( $fetched_out[ $label ] ) ) {
+				if ( is_array( $prev_close_store ) && ! empty( $prev_close_store[ $label ]['value'] ) && is_numeric( $prev_close_store[ $label ]['value'] ) ) {
+					$fetched_out[ $label ] = $prev_close_store[ $label ];
+				} else {
+					$fetched_out[ $label ] = array(
+						'value'      => 'Data updating',
+						'change_pct' => null,
+						'time'       => null,
+						'as_of'      => '',
+						'source'     => $info['source'],
+						'status'     => 'inactive',
+						'currency'   => $info['currency'],
+					);
+				}
+			}
+		}
+
+		set_transient( 'ipob_ticker_indices', $fetched_out, 5 * MINUTE_IN_SECONDS );
+		set_transient( 'ipob_ticker_indices_stale', $fetched_out, WEEK_IN_SECONDS );
+		update_option( 'ipob_ticker_indices_last_close', $fetched_out, false );
+		return $fetched_out;
+	}
+
+	// Live fetching failed (e.g. offline/timeout). Fallback to stale transient or stored last close.
 	$stale = get_transient( 'ipob_ticker_indices_stale' );
 	if ( false !== $stale && is_array( $stale ) && ! empty( $stale ) ) {
 		$stale['_is_stale'] = true;
@@ -189,30 +257,32 @@ function ipob_get_ticker_indices() {
 	}
 
 	$last_close = get_option( 'ipob_ticker_indices_last_close' );
-	if ( false !== $last_close && is_array( $last_close ) && ! empty( $last_close['NIFTY 50']['value'] ) && '—' !== $last_close['NIFTY 50']['value'] ) {
+	if ( false !== $last_close && is_array( $last_close ) && ! empty( $last_close['NIFTY 50']['value'] ) && is_numeric( $last_close['NIFTY 50']['value'] ) ) {
 		$last_close['_is_stale'] = true;
 		$close_date = ! empty( $last_close['_updated_at_ist'] ) ? ( function_exists( 'ipob_ist_format' ) ? ipob_ist_format( $last_close['_updated_at_ist'], 'j M' ) : '30 Oct' ) : '30 Oct';
 		$last_close['_status_text'] = 'Last close, ' . $close_date;
 		return $last_close;
 	}
 
-	// Stored verified last-close from the last completed trading session (Friday, 30 Oct 2026)
-	$fallback_close = array(
-		'NIFTY 50'    => array( 'value' => 23053.10, 'change_pct' => null, 'time' => 1793354471, 'as_of' => '30 Oct 2026, 15:30 IST', 'source' => 'NSE via IPO Bulletin' ),
-		'BANK NIFTY'  => array( 'value' => 54686.95, 'change_pct' => null, 'time' => 1793354471, 'as_of' => '30 Oct 2026, 15:30 IST', 'source' => 'NSE via IPO Bulletin' ),
-		'SENSEX'      => array( 'value' => 74459.53, 'change_pct' => null, 'time' => 1793354550, 'as_of' => '30 Oct 2026, 15:30 IST', 'source' => 'BSE via IPO Bulletin' ),
-		'INDIA VIX'   => array( 'value' => 15.30,    'change_pct' => null, 'time' => 1793355214, 'as_of' => '30 Oct 2026, 15:30 IST', 'source' => 'NSE via IPO Bulletin' ),
-		'GOLD'        => array( 'value' => 3898.90,  'change_pct' => null, 'time' => 1793393999, 'as_of' => '30 Oct 2026, 15:30 IST', 'source' => 'COMEX via IPO Bulletin' ),
-		'BRENT CRUDE' => array( 'value' => 113.43,   'change_pct' => null, 'time' => 1793393997, 'as_of' => '30 Oct 2026, 15:30 IST', 'source' => 'ICE via IPO Bulletin' ),
-		'USDINR'      => array( 'value' => 94.95,    'change_pct' => null, 'time' => 1793417417, 'as_of' => '30 Oct 2026, 15:30 IST', 'source' => 'RBI Reference via IPO Bulletin' ),
-		'_source'         => 'IPO Bulletin',
-		'_updated_at_ist' => '30 Oct 2026, 15:30 IST',
-		'_cached_at'      => 1793354471,
-		'_is_stale'       => true,
-		'_status_text'    => 'Last close, 30 Oct',
-	);
-	update_option( 'ipob_ticker_indices_last_close', $fallback_close, false );
-	return $fallback_close;
+	// If nothing exists: show "Data updating" for every symbol. Zero hardcoded numbers.
+	$no_data = array();
+	foreach ( $symbol_map as $label => $info ) {
+		$no_data[ $label ] = array(
+			'value'      => 'Data updating',
+			'change_pct' => null,
+			'time'       => null,
+			'as_of'      => '',
+			'source'     => $info['source'],
+			'status'     => 'inactive',
+			'currency'   => $info['currency'],
+		);
+	}
+	$no_data['_source']         = 'IPO Bulletin';
+	$no_data['_updated_at_ist'] = '';
+	$no_data['_cached_at']      = current_time( 'timestamp' );
+	$no_data['_is_stale']       = true;
+	$no_data['_status_text']    = 'Data updating';
+	return $no_data;
 }
 
 /** 4 quick indices for the sidebar widget: Nifty 50, Bank Nifty, Nifty IT, Nifty Auto. */

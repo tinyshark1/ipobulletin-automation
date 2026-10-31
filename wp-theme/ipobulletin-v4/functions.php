@@ -1177,10 +1177,17 @@ function ipob_milestone_timeline( $row ) {
 		array( 'label' => 'Listing',          'key' => 'listing_date' ),
 	);
 	// Pre-compute ISO strings and timestamps.
-	$resolved = array();
+	$resolved       = array();
+	$expected_flags = array();
 	foreach ( $keys as $k ) {
-		$val              = substr( (string) ( $row[ $k ] ?? '' ), 0, 10 );
-		$resolved[ $k ]    = $val ? strtotime( $val ) : false;
+		$val    = substr( (string) ( $row[ $k ] ?? '' ), 0, 10 );
+		$is_exp = false;
+		if ( ! $val && ! empty( $row[ $k . '_expected' ] ) ) {
+			$val    = substr( (string) $row[ $k . '_expected' ], 0, 10 );
+			$is_exp = true;
+		}
+		$resolved[ $k ]       = $val ? strtotime( $val ) : false;
+		$expected_flags[ $k ] = $is_exp;
 	}
 	// If the chain is invalid (e.g. credit > listing), walk the steps in reverse
 	// order and hide any step whose date is later than a step that comes after it.
@@ -1207,6 +1214,9 @@ function ipob_milestone_timeline( $row ) {
 		$has_any = true;
 		$val     = date( 'Y-m-d', $ts );
 		$label   = function_exists( 'ipob_short_date' ) ? ipob_short_date( $val ) : date( 'j M Y', $ts );
+		if ( ! empty( $expected_flags[ $s['key'] ] ) ) {
+			$label .= ' (Expected)';
+		}
 		$out    .= '<li style="flex:1 1 140px; min-width:140px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center;">
 			<div style="font-size:11px; font-weight:700; color:var(--muted-foreground); text-transform:uppercase;">' . esc_html( $s['label'] ) . '</div>
 			<div style="font-size:14px; font-weight:600; margin-top:4px;">' . esc_html( $label ) . '</div>
@@ -2131,7 +2141,7 @@ function ipob_all_issues() {
 		}
 		$key = function_exists( 'ipob_match_key' ) ? ipob_match_key( $row['name'] ) : strtolower( (string) $row['name'] );
 		$by_key[ $key ] = isset( $by_key[ $key ] )
-			? ipob_merge_fields( $by_key[ $key ], $row, array( 'open_date', 'close_date', 'allotment_date', 'listing_date', 'issue_size', 'price_band', 'lot_size', 'subscription', 'gmp', 'gmp_updated', 'board', 'status', 'slug', 'source', 'sources_n', 'issue_price', 'listing_open', 'listing_close', 'listing_price', 'listing_gain_pct', 'exchange' ) )
+			? ipob_merge_fields( $by_key[ $key ], $row, array( 'open_date', 'close_date', 'allotment_date', 'allotment_date_expected', 'listing_date', 'listing_date_expected', 'issue_size', 'price_band', 'lot_size', 'subscription', 'gmp', 'gmp_updated', 'board', 'status', 'slug', 'source', 'sources_n', 'issue_price', 'listing_open', 'listing_close', 'listing_price', 'listing_gain_pct', 'exchange' ) )
 			: $row;
 	}
 	$out = array();

@@ -97,9 +97,12 @@ $f = function ( $name, $default = '' ) use ( $live, $meta ) {
 
 $status_raw   = strtolower( (string) $f( 'status' ) );
 $hub_board    = (string) $f( 'board' );
-$open_date    = (string) $f( 'open_date' );
-$close_date   = (string) $f( 'close_date' );
-$listing_date = (string) $f( 'listing_date' );
+$open_date               = (string) $f( 'open_date' );
+$close_date              = (string) $f( 'close_date' );
+$allotment_date          = (string) $f( 'allotment_date' );
+$allotment_date_expected = (string) $f( 'allotment_date_expected' );
+$listing_date            = (string) $f( 'listing_date' );
+$listing_date_expected   = (string) $f( 'listing_date_expected' );
 $price_band   = (string) $f( 'price_band' );
 $issue_price  = (string) $f( 'issue_price' );
 $listing_price= (string) $f( 'listing_price' );
@@ -682,9 +685,14 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 			<?php if ( $close_date ) : ?> (on <?php echo esc_html( $fmt( $close_date ) ); ?>)<?php endif; ?>.
 			Check your status on the <a href="<?php echo esc_url( home_url( '/check-allotment/' ) ); ?>">allotment page</a>.
 		</p>
-		<?php $allot_date = (string) $f( 'allotment_date' ); ?>
+		<?php
+		$allot_date     = (string) $f( 'allotment_date' );
+		$allot_expected = (string) $f( 'allotment_date_expected' );
+		?>
 		<?php if ( '' !== $allot_date ) : ?>
-			<p class="post-meta-date" style="margin:0;">Expected around <?php echo esc_html( $fmt( $allot_date ) ); ?></p>
+			<p class="post-meta-date" style="margin:0;">Allotment date: <?php echo esc_html( $fmt( $allot_date ) ); ?></p>
+		<?php elseif ( '' !== $allot_expected ) : ?>
+			<p class="post-meta-date" style="margin:0;">Expected around <?php echo esc_html( $fmt( $allot_expected ) ); ?> (Expected)</p>
 		<?php endif; ?>
 	</section>
 
@@ -817,10 +825,14 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		$faq[] = array( 'q' => 'When does the issue open and close?', 'a' => 'Bidding runs ' . $fmt( $open_date ) . ' to ' . $fmt( $close_date ) . '.' );
 	}
 	if ( '' !== $listing_date ) {
-		$faq[] = array( 'q' => 'When does it list?', 'a' => 'The expected listing date is ' . $fmt( $listing_date ) . '.' );
+		$faq[] = array( 'q' => 'When does it list?', 'a' => 'The listing date is ' . $fmt( $listing_date ) . '.' );
+	} elseif ( '' !== $listing_date_expected ) {
+		$faq[] = array( 'q' => 'When does it list?', 'a' => 'The expected listing date is ' . $fmt( $listing_date_expected ) . ' (Expected).' );
 	}
-	if ( '' !== (string) $f( 'allotment_date' ) ) {
-		$faq[] = array( 'q' => 'When is allotment finalised?', 'a' => 'Allotment is expected around ' . $fmt( (string) $f( 'allotment_date' ) ) . '.' );
+	if ( '' !== $allotment_date ) {
+		$faq[] = array( 'q' => 'When is allotment finalised?', 'a' => 'Allotment is finalised on ' . $fmt( $allotment_date ) . '.' );
+	} elseif ( '' !== $allotment_date_expected ) {
+		$faq[] = array( 'q' => 'When is allotment finalised?', 'a' => 'Allotment is expected around ' . $fmt( $allotment_date_expected ) . ' (Expected).' );
 	}
 	$faq[] = array( 'q' => 'How do I apply?', 'a' => 'Apply through your UPI-enabled bank app or ASBA with your broker; the application money is blocked in your account and debited only after allotment is finalised.' );
 	$faq[] = array( 'q' => 'Is the GMP official?', 'a' => 'No. The grey-market premium is quoted outside the exchanges and is not regulated; it is not a forecast of the listing price.' );
