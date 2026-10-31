@@ -164,12 +164,15 @@ def _gmp_row(row: dict) -> dict:
     if reg_hit and reg_hit.get("listed") and not list_d:
         list_d = _parse_date(reg_hit["listed"])
 
-    # T+1 / T+3 calendar logic
+    # T+1 / T+3 calendar logic: calculated dates must NEVER be sent as real dates.
+    # Store them in expected fields so templates can label them "Expected".
+    allot_expected = None
+    list_expected = None
     if close_d:
         if not allot_d:
-            allot_d = _add_business_days(close_d, 1)
+            allot_expected = _add_business_days(close_d, 1)
         if not list_d:
-            list_d = _add_business_days(close_d, 3)
+            list_expected = _add_business_days(close_d, 3)
 
     exchange = row.get("exchange") or ""
     if not exchange:
@@ -206,7 +209,9 @@ def _gmp_row(row: dict) -> dict:
         "open_date": open_d.isoformat() if open_d else (row.get("open_date") or ""),
         "close_date": close_d.isoformat() if close_d else (row.get("close_date") or ""),
         "allotment_date": allot_d.isoformat() if allot_d else (row.get("allotment_date") or ""),
+        "allotment_date_expected": allot_expected.isoformat() if allot_expected else (row.get("allotment_date_expected") or ""),
         "listing_date": list_d.isoformat() if list_d else (row.get("listing_date") or ""),
+        "listing_date_expected": list_expected.isoformat() if list_expected else (row.get("listing_date_expected") or ""),
         "issue_price": issue_price,
         "listing_open": listing_open,
         "listing_close": listing_close,
