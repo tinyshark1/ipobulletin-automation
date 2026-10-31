@@ -497,9 +497,12 @@ check("From: IPO Bulletin <news@ipobulletin.com>" in hdrs and "Reply-To: IPO Bul
       and "List-Unsubscribe-Post: List-Unsubscribe=One-Click" in hdrs, "From news@, Reply-To contact@, one-click List-Unsubscribe")
 body = mail.get("message", "")
 check("%%" not in body and "Morning Brief, every day at about 07:30 IST" in body, "same Day-0 content, all placeholders filled")
-unsub = htmllib.unescape(re.search(r'href="([^"]+/email/unsubscribe/[^"]+)"', body).group(1))
+unsub_match = re.search(r'href="([^"]+/email/unsubscribe/[^"]+)"', body)
+unsub = htmllib.unescape(unsub_match.group(1)) if unsub_match else ""
 check(unsub == links.unsubscribe_url(NEWBIE, SECRET, SITE), "unsubscribe link signed exactly like the pipeline's")
-check(htmllib.unescape(re.search(r'href="([^"]+/email/preferences/[^"]+)"', body).group(1)) == links.preferences_url(NEWBIE, SECRET, SITE)
+pref_match = re.search(r'href="([^"]+/email/preferences/[^"]+)"', body)
+pref = htmllib.unescape(pref_match.group(1)) if pref_match else ""
+check(pref == links.preferences_url(NEWBIE, SECRET, SITE)
       and links.share_url(NEWBIE, SECRET, SITE) in htmllib.unescape(body), "preferences and share links match the pipeline's")
 row = welcome_rows().get(links.email_hash(NEWBIE), {})
 check(row.get("sent") == [0] and len(row.get("first", "")) == 10, "Day 0 recorded, so the welcome workflow never sends it again")

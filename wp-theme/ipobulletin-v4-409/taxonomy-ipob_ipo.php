@@ -67,6 +67,8 @@ $listing_date_expected   = (string) $f( 'listing_date_expected' );
 $price_band   = (string) $f( 'price_band' );
 $issue_price  = (string) $f( 'issue_price' );
 $listing_price= (string) $f( 'listing_price' );
+$listing_close= $f( 'listing_close' );
+$listing_gain_pct = $f( 'listing_gain_pct' );
 $subscription = $f( 'subscription' );
 $gmp          = $f( 'gmp' );
 $gmp_updated  = (string) $f( 'gmp_updated' );
@@ -180,8 +182,15 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 			if ( '' !== $min_investment && 'To be announced' !== $min_investment ) {
 				$summary .= 'Minimum investment ' . $min_investment . '. ';
 			}
-			if ( $gmp_text !== 'No quote yet' ) {
+			if ( ! $is_listed && $gmp_text !== 'No quote yet' ) {
 				$summary .= 'GMP ' . esc_html( $gmp_text ) . '. ';
+			} elseif ( $is_listed && '' !== (string) $listing_close && null !== $listing_close ) {
+				$gain_str = '';
+				if ( null !== $listing_gain_pct && '' !== (string) $listing_gain_pct ) {
+					$f_gain = (float) $listing_gain_pct;
+					$gain_str = ' (' . ( $f_gain >= 0 ? '+' : '' ) . number_format( $f_gain, 2 ) . '%)';
+				}
+				$summary .= 'Listing close ₹' . esc_html( $listing_close . $gain_str ) . '. ';
 			}
 			$summary = rtrim( $summary );
 			if ( '' !== $summary ) : ?>
@@ -257,7 +266,7 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 	<nav class="ipob-hub-tabs" aria-label="Sections of this IPO page">
 		<a href="#dates">Dates</a>
 		<a href="#facts">Details</a>
-		<a href="#gmp">GMP</a>
+		<?php if ( $is_listed ) : ?><a href="#gmp">Listing</a><?php else : ?><a href="#gmp">GMP</a><?php endif; ?>
 		<a href="#subscription">Subscription</a>
 		<a href="#allotment">Allotment</a>
 		<a href="#about">About</a>
@@ -623,11 +632,25 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 	?>
 	<div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; margin-bottom:24px;">
 		<div class="hero-card" id="gmp" style="padding:16px;">
-			<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;"><?php echo esc_html( function_exists( 'ipob_gmp_provenance_label' ) ? ipob_gmp_provenance_label( $sources_n, $gmp_updated ) : 'Unofficial GMP' ); ?></h2>
 			<?php if ( $is_listed ) : ?>
-				<div style="font-size:16px; font-weight:600; color:var(--text-muted); margin:6px 0;">Trading closed (Listed)</div>
-				<p style="font-size:12px; margin:8px 0 0;">Grey-market quotes conclude upon listing. View debut gain on <a href="<?php echo esc_url( home_url( '/listed-ipos/' ) ); ?>">Listed IPOs</a>.</p>
+				<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">Listing Result</h2>
+				<?php if ( '' !== (string) $listing_close && null !== $listing_close ) :
+					$gain_str = '';
+					if ( null !== $listing_gain_pct && '' !== (string) $listing_gain_pct ) {
+						$f_gain = (float) $listing_gain_pct;
+						$gain_str = ' (' . ( $f_gain >= 0 ? '+' : '' ) . number_format( $f_gain, 2 ) . '%)';
+					}
+					$gain_color = ( isset( $f_gain ) && $f_gain < 0 ) ? 'var(--color-loss, #dc2626)' : 'var(--color-gain)';
+				?>
+					<div style="font-size:22px; font-weight:700; color:<?php echo esc_attr( $gain_color ); ?>;">₹<?php echo esc_html( $listing_close . $gain_str ); ?></div>
+					<div class="post-meta-date" style="margin-top:6px;">Debut Close<?php if ( $listing_date ) : ?> &middot; Listed <?php echo esc_html( $fmt( $listing_date ) ); ?><?php endif; ?></div>
+					<p style="font-size:12px; margin:8px 0 0;">Grey-market quotes conclude upon listing. View debut performance on <a href="<?php echo esc_url( home_url( '/listed-ipos/' ) ); ?>">Listed IPOs</a>.</p>
+				<?php else : ?>
+					<div style="font-size:16px; font-weight:600; color:var(--text-muted); margin:6px 0;">Trading closed (Listed)</div>
+					<p style="font-size:12px; margin:8px 0 0;">Grey-market quotes conclude upon listing. View debut gain on <a href="<?php echo esc_url( home_url( '/listed-ipos/' ) ); ?>">Listed IPOs</a>.</p>
+				<?php endif; ?>
 			<?php else : ?>
+				<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;"><?php echo esc_html( function_exists( 'ipob_gmp_provenance_label' ) ? ipob_gmp_provenance_label( $sources_n, $gmp_updated ) : 'Unofficial GMP' ); ?></h2>
 				<div style="font-size:22px; font-weight:700; color:var(--color-gain);"><?php echo esc_html( $gmp_text ); ?></div>
 				<?php if ( $gmp_time_formatted ) : ?>
 					<div class="post-meta-date" style="margin-top:6px;"><?php echo esc_html( $gmp_time_formatted ); ?></div>
@@ -725,8 +748,15 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		$about_sentences[] = 'The issue opens on ' . esc_html( $fmt( $open_date ) ) . '.';
 	}
 
-	if ( null !== $gmp && '' !== $gmp && '—' !== $gmp ) {
-		$about_sentences[] = 'As per market tracking, the unofficial GMP is ₹' . esc_html( $gmp ) . ( ! empty( $gmp_updated ) ? ' (updated ' . esc_html( $gmp_updated ) . ')' : '' ) . '.';
+	if ( ! $is_listed && null !== $gmp && '' !== $gmp && '—' !== $gmp ) {
+		$about_sentences[] = 'As per market tracking, the unofficial GMP is ₹' . esc_html( function_exists( 'ipob_gmp_text' ) ? ipob_gmp_text( $gmp ) : $gmp ) . ( ! empty( $gmp_updated ) ? ' (updated ' . esc_html( $gmp_updated ) . ')' : '' ) . '.';
+	} elseif ( $is_listed && '' !== (string) $listing_close && null !== $listing_close ) {
+		$gain_str = '';
+		if ( null !== $listing_gain_pct && '' !== (string) $listing_gain_pct ) {
+			$f_gain = (float) $listing_gain_pct;
+			$gain_str = ' (' . ( $f_gain >= 0 ? '+' : '' ) . number_format( $f_gain, 2 ) . '%)';
+		}
+		$about_sentences[] = 'The shares listed on ' . ( $listing_date ? esc_html( $fmt( $listing_date ) ) : 'debut' ) . ' at a close of ₹' . esc_html( $listing_close . $gain_str ) . '.';
 	}
 
 	$factual_summary = implode( ' ', $about_sentences );
@@ -958,7 +988,7 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		}
 	}
 	?>
-	<?php if ( $history && $has_real_quote ) : ?>
+	<?php if ( ! $is_listed && $history && $has_real_quote ) : ?>
 	<section class="hero-card" id="gmp-history" style="margin-bottom:24px;">
 		<h2 style="font-size:16px; font-weight:700; margin:0 0 10px; padding:0 16px;">GMP history (unofficial)</h2>
 		<?php echo function_exists( 'ipob_gmp_sparkline' ) ? ipob_gmp_sparkline( $history ) : ''; ?>
