@@ -19,6 +19,10 @@ on:
         description: "Sunday Roundup instead of the Morning Brief"
         type: boolean
         default: false
+      force:
+        description: "Bypass send window and idempotency checks"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -56,10 +60,14 @@ jobs:
           DIGEST_LIVE: ${{ vars.DIGEST_LIVE || secrets.DIGEST_LIVE || 'false' }}
           SEND: ${{ github.event_name == 'schedule' || inputs.send }}
           WEEKLY: ${{ github.event.schedule == '30 3 * * 0' || inputs.weekly }}
+          BRIEF_SEND_AT_IST: '07:30'
+          BRIEF_LATE_CUTOFF_IST: '10:30'
+          FORCE: ${{ inputs.force }}
         run: |
           FLAGS=""
           if [ "$SEND" = "true" ]; then FLAGS="$FLAGS --send"; fi
           if [ "$WEEKLY" = "true" ]; then FLAGS="$FLAGS --weekly"; fi
+          if [ -n "$BRIEF_SEND_AT_IST" ]; then FLAGS="$FLAGS --wait-until-ist $BRIEF_SEND_AT_IST"; fi
           python tools/morning_brief.py --out out/morning-brief $FLAGS
       - uses: actions/upload-artifact@v4
         if: always()

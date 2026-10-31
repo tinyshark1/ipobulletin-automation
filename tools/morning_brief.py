@@ -18,6 +18,9 @@ import datetime as _dt
 import json
 import os
 import sys
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -152,11 +155,141 @@ def get_sent_log(path: Path) -> dict:
     return {}
 
 
+
+def check_remote_sent(kind: str, ist_date: str) -> tuple:
+    """Check ipob-mail stats endpoint (GET /wp-json/ipob/v1/mail-stats) for prior sends today."""
+    url = f"{settings.SITE_URL}/wp-json/ipob/v1/mail-stats"
+    headers = {"Accept": "application/json", **settings.wp_auth_header()}
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        days = data.get("days") or {}
+        day_stats = days.get(ist_date, {}) if isinstance(days, dict) else {}
+        sends = day_stats.get("sends", {}) if isinstance(day_stats, dict) else {}
+        count = int(sends.get(kind, 0) or 0)
+        if count > 0:
+            return True, f"remote stats shows {count} '{kind}' sends for {ist_date}"
+        return False, f"remote stats shows 0 '{kind}' sends for {ist_date}"
+    except urllib.error.HTTPError as e:
+        return None, f"HTTP {e.code}"
+    except Exception as e:
+        return None, f"{type(e).__name__}"
+
+
+def wait_until_ist(target_time_str: str, now_provider=None, sleep_fn=time.sleep) -> bool:
+    """Sleep until target IST time (HH:MM), checking every 15 s, max 20 minutes total."""
+    if not target_time_str or not str(target_time_str).strip():
+        return False
+    target = parse_time_str(str(target_time_str))
+    if target is None:
+        print(f"[BRIEF] wait: invalid target time '{target_time_str}', skipping wait")
+        return False
+
+    if now_provider is None:
+        now_provider = lambda: _dt.datetime.now(mb.IST)
+
+    max_wait_seconds = 20 * 60
+    start_monotonic = time.monotonic()
+
+    while True:
+        cur_ist = now_provider()
+        cur_time = (cur_ist.hour, cur_ist.minute, cur_ist.second)
+        target_tuple = (target[0], target[1], 0)
+
+        if cur_time >= target_tuple:
+            print(f"[BRIEF] wait: target {target[0]:02d}:{target[1]:02d} IST reached ({cur_ist.strftime('%H:%M:%S')} IST)")
+            return True
+
+        elapsed = time.monotonic() - start_monotonic
+        if elapsed >= max_wait_seconds:
+            print(f"[BRIEF] wait: maximum wait time of 20 minutes reached ({cur_ist.strftime('%H:%M:%S')} IST), proceeding")
+            return True
+
+        remaining = (target[0] * 3600 + target[1] * 60) - (cur_time[0] * 3600 + cur_time[1] * 60 + cur_time[2])
+        step = min(15, max(1, remaining))
+        sleep_fn(step)
+
+
+def ensure_fresh_post_first(brief: dict, now_ist: _dt.datetime, fetch=None) -> None:
+    """Read the latest published post date from /wp-json/wp/v2/posts?per_page=1&orderby=date.
+    If a post from today (IST) exists, put it first in brief['stories'].
+    Fails open on any error or missing post.
+    """
+    if brief.get("weekly"):
+        return
+    url = f"{settings.SITE_URL}/wp-json/wp/v2/posts?per_page=1&orderby=date"
+    try:
+        if fetch is not None:
+            posts = fetch(url, {})
+        else:
+            req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "IPO-Bulletin-Brief/1.0"})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                posts = json.loads(resp.read().decode("utf-8"))
+        if not isinstance(posts, list) or not posts:
+            print("[BRIEF] fresh content: no posts returned from WP API")
+            return
+        p = posts[0]
+        post_date_str = p.get("date_gmt") or p.get("date") or ""
+        if not post_date_str:
+            print("[BRIEF] fresh content: latest post missing date")
+            return
+        post_dt = None
+        if p.get("date_gmt"):
+            try:
+                post_dt = _dt.datetime.fromisoformat(p["date_gmt"]).replace(tzinfo=_dt.timezone.utc).astimezone(mb.IST)
+            except Exception:
+                pass
+        if post_dt is None and p.get("date"):
+            try:
+                post_dt = _dt.datetime.fromisoformat(p["date"]).replace(tzinfo=mb.IST)
+            except Exception:
+                pass
+
+        today_ist = now_ist.date()
+        if post_dt and post_dt.date() == today_ist:
+            post_id = p.get("id")
+            stories = brief.get("stories", [])
+            existing_idx = None
+            for idx, s in enumerate(stories):
+                if s.get("id") == post_id or s.get("url") == p.get("link"):
+                    existing_idx = idx
+                    break
+            if existing_idx is not None:
+                if existing_idx > 0:
+                    moved = stories.pop(existing_idx)
+                    stories.insert(0, moved)
+                    print(f"[BRIEF] fresh content: moved today's post '{p.get('slug')}' to top")
+                else:
+                    print(f"[BRIEF] fresh content: today's post '{p.get('slug')}' is already at top")
+            else:
+                new_story = mb.story(p, brief.get("campaign", ""))
+                new_story["day"] = str(p.get("date") or "")[:10]
+                stories.insert(0, new_story)
+                print(f"[BRIEF] fresh content: prepended today's post '{p.get('slug')}' to top")
+        else:
+            p_day = post_dt.date().isoformat() if post_dt else post_date_str[:10]
+            print(f"[BRIEF] fresh content: latest post is from {p_day} (not today {today_ist.isoformat()} IST)")
+    except Exception as e:
+        print(f"[BRIEF] fresh content: check failed ({type(e).__name__}), keeping existing stories")
+
 def is_already_sent(kind: str, ist_date: str, sent_file: Path, force: bool = False) -> bool:
     if force:
         return False
+    remote_sent, remote_msg = check_remote_sent(kind, ist_date)
+    if remote_sent is True:
+        print(f"[BRIEF] guard: {remote_msg}; skipping send")
+        return True
+    elif remote_sent is False:
+        print(f"[BRIEF] guard: {remote_msg}")
+    else:
+        print(f"[BRIEF] guard: warning: remote stats unavailable ({remote_msg}); falling back to local file guard")
+
     data = get_sent_log(sent_file)
-    return ist_date in data.get(kind, [])
+    if ist_date in data.get(kind, []):
+        print(f"[BRIEF] guard: local file shows '{kind}' already sent for {ist_date} IST")
+        return True
+    return False
 
 
 def record_sent(kind: str, ist_date: str, sent_file: Path):
@@ -174,6 +307,7 @@ def main(argv=None) -> int:
     ap.add_argument("--now", help="ISO time (IST if naive), for tests and back-dated previews")
     ap.add_argument("--weekly", action="store_true", help="Sunday Roundup instead of the Morning Brief")
     ap.add_argument("--force", action="store_true", help="bypass send window and idempotency checks")
+    ap.add_argument("--wait-until-ist", help="HH:MM in IST; sleeps checking every 15s until this time before sending (max 20 min)")
     args = ap.parse_args(argv)
 
     now = None
@@ -186,6 +320,7 @@ def main(argv=None) -> int:
     now = now if now.tzinfo else now.replace(tzinfo=mb.IST)
     now = now.astimezone(mb.IST)
     brief = mb.collect(now, weekly=args.weekly)
+    ensure_fresh_post_first(brief, now)
     kind = "weekly" if args.weekly else "brief"
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -222,6 +357,10 @@ def main(argv=None) -> int:
     (out / f"{stem}.txt").write_text(text_out, encoding="utf-8")
     summary["subject"] = subj
     summary["html_bytes"] = len(html_out.encode())
+
+    target_send_ist = args.wait_until_ist or os.getenv("BRIEF_SEND_AT_IST")
+    if args.send and target_send_ist:
+        wait_until_ist(target_send_ist)
 
     if not args.send:
         return finish("rendered only (no --send)")
