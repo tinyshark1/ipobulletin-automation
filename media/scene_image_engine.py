@@ -168,10 +168,6 @@ STORY_SCENES: Dict[str, List[str]] = {
         "a government office corridor with files stacked on shelves, soft daylight",
         "a close-up of a fountain pen signing a blank document on a desk",
     ],
-    "guide": [
-        "a stack of printed offer documents and educational guides on a clean desk beside reading glasses and a tea cup",
-        "an investor studying a financial explainer chart on a tablet in a bright home office",
-    ],
     # Neutral finance / IPO scenes: used when the company's product or industry can't be identified with
     # confidence (media/product_hint.py relevance gate), instead of guessing a product.
     "neutral": [
@@ -342,10 +338,7 @@ GUARDRAILS = (
 # --------------------------------------------------------------------------------------
 def classify_story(title: str, category: str = "") -> str:
     t = f" {title.lower()} {category.lower()} "
-    if "guide" in category.lower() or "how-to" in category.lower() or "explainer" in category.lower():
-        return "guide"
     rules = [
-        ("guide", ["how to", "explained", "step-by-step", "guide", "rules", "eligibility", "quota"]),
         ("allotment", ["allotment", "basis of allotment", "allotted"]),
         ("merger", ["merger", "merges", "amalgamation", "acquisition", "acquires", "takeover", "swap ratio",
                     "demerger", "share swap"]),
@@ -454,7 +447,6 @@ STORY_CONTEXT = {
     "sme": "a subtle stock-exchange board with abstract glowing figures in the background",
     "stock_move": "a blank price-chart screen far in the background, out of focus",
     "regulation": "a stack of blank official documents at the edge of the frame, out of focus",
-    "guide": "a stack of blank educational documents on a desk, small and out of focus",
 }
 # Rise / fall stories tell the story with mood and colour.
 SENTIMENT_LOOK = {"POSITIVE": "warm, upbeat golden light", "NEGATIVE": "cool, muted blue-grey light under an overcast sky",
@@ -463,7 +455,7 @@ STORY_TOPIC = {
     "merger": "merger", "ipo_open": "IPO", "listing_day": "stock market listing", "results": "quarterly results",
     "gmp": "IPO grey market premium", "subscription": "IPO subscription", "allotment": "IPO allotment",
     "sme": "SME IPO", "stock_move": "share price move", "regulation": "regulatory development",
-    "market_wrap": "market update", "guide": "investor guide",
+    "market_wrap": "market update",
 }
 
 
@@ -484,7 +476,7 @@ STORY_NP = {
     "merger": "a merger", "ipo_open": "an IPO", "listing_day": "a stock market listing",
     "results": "quarterly results", "gmp": "IPO grey market premiums", "subscription": "IPO subscription",
     "allotment": "IPO allotment", "sme": "an SME IPO", "stock_move": "a share price move",
-    "regulation": "a regulatory development", "market_wrap": "a market update", "guide": "an investor education guide",
+    "regulation": "a regulatory development", "market_wrap": "a market update",
 }
 
 
@@ -1074,7 +1066,7 @@ def display_name(company: str) -> str:
 
 STORY_TAG = {"ipo_open": "IPO", "listing_day": "LISTING", "gmp": "GMP", "subscription": "IPO SUBSCRIPTION",
              "allotment": "IPO ALLOTMENT", "merger": "MERGER", "sme": "SME IPO", "regulation": "REGULATION",
-             "market_wrap": "MARKET OUTLOOK", "guide": "GUIDE"}
+             "market_wrap": "MARKET OUTLOOK"}
 MARKET_TOPICS = [("nifty", "NIFTY"), ("sensex", "SENSEX"), ("bank nifty", "BANK NIFTY"), ("rupee", "RUPEE"),
                  ("gold", "GOLD"), ("crude", "CRUDE OIL"), ("sebi", "SEBI"), ("rbi", "RBI")]
 
@@ -1089,8 +1081,6 @@ def story_tag(company: str, title: str, story: str, sentiment: str) -> str:
     else:
         tag = STORY_TAG.get(story, "NEWS")
     name = display_name(company).upper() if company else ""
-    if story == "guide":
-        return "INVESTOR EDUCATION · GUIDE"
     if not name:
         low = title.lower()
         name = next((t for k, t in sorted(MARKET_TOPICS, key=lambda kv: -len(kv[0])) if k in low), "MARKETS")
@@ -1132,7 +1122,7 @@ def _finish_scene(raw, model, prompt, combo, hint, tag, label, logo_bytes, logo_
 STORY_LABEL = {
     "listing_day": "IPO listing day", "gmp": "grey market premium", "subscription": "IPO subscription",
     "allotment": "IPO allotment", "ipo_open": "IPO launch", "merger": "merger or acquisition", "results": "quarterly results", "sme": "SME business",
-    "market_wrap": "market update", "regulation": "market regulation", "stock_move": "stock market move", "guide": "investor guide",
+    "market_wrap": "market update", "regulation": "market regulation", "stock_move": "stock market move",
 }
 
 
