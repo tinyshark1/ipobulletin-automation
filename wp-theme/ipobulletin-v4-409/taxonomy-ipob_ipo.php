@@ -21,12 +21,14 @@ $term        = get_queried_object();
 $hub_type    = 'term';
 $hub_id      = ( $term && isset( $term->term_id ) ) ? (int) $term->term_id : 0;
 $term_name   = $term ? $term->name : 'Company IPO Hub';
+$term_slug   = ( $term && isset( $term->slug ) ) ? $term->slug : '';
 $term_desc   = $term ? $term->description : '';
 $is_hub_post = is_singular( 'ipob_hub' );
 if ( $is_hub_post ) {
 	$hub_type  = 'post';
 	$hub_id    = (int) get_the_ID();
 	$term_name = get_the_title( $hub_id );
+	$term_slug = get_post_field( 'post_name', $hub_id );
 	$term_desc = '';
 }
 
@@ -37,13 +39,52 @@ $meta = function ( $key, $default = '' ) use ( $hub_type, $hub_id ) {
 	return $default;
 };
 
-// Live row for this issue (name matched, punctuation and Limited/Ltd removed).
+// A5: Resolve API slug using alias map, preserving canonical URL
+$meta_slug          = (string) $meta( 'slug', '' );
+$resolved_slug      = function_exists( 'ipob_resolve_api_slug' ) ? ipob_resolve_api_slug( $term_slug ) : $term_slug;
+$resolved_meta_slug = function_exists( 'ipob_resolve_api_slug' ) ? ipob_resolve_api_slug( $meta_slug ) : $meta_slug;
+$candidate_slugs    = array_unique( array_filter( array(
+	$resolved_slug,
+	$term_slug,
+	$resolved_meta_slug,
+	$meta_slug,
+	preg_replace( '/-ipo$/', '', $term_slug ),
+	preg_replace( '/-ipo$/', '', $meta_slug ),
+) ) );
+
+// Live row for this issue (matched by resolved slug, nse_symbol, or normalized name).
 $live = array();
 if ( class_exists( 'IPOB_Data' ) ) {
-	$key = function_exists( 'ipob_match_key' ) ? ipob_match_key( $term_name ) : strtolower( $term_name );
-	foreach ( (array) IPOB_Data::get_merged_snapshot() as $row ) {
-		$rk = function_exists( 'ipob_match_key' ) ? ipob_match_key( $row['name'] ?? '' ) : strtolower( (string) ( $row['name'] ?? '' ) );
-		if ( $rk === $key ) { $live = $row; break; }
+	$rows = (array) IPOB_Data::get_merged_snapshot();
+	// Pass 1: exact or resolved slug match
+	foreach ( $rows as $row ) {
+		$r_slug = $row['slug'] ?? '';
+		if ( '' !== $r_slug && in_array( $r_slug, $candidate_slugs, true ) ) {
+			$live = $row;
+			break;
+		}
+	}
+	// Pass 2: symbol / nse_symbol match (e.g. EDELALTS)
+	if ( empty( $live ) ) {
+		$term_base = strtolower( preg_replace( '/-ipo$/', '', $term_slug ) );
+		foreach ( $rows as $row ) {
+			$sym = strtolower( (string) ( $row['symbol'] ?? $row['nse_symbol'] ?? '' ) );
+			if ( '' !== $sym && ( $sym === $term_base || $sym === strtolower( $term_slug ) ) ) {
+				$live = $row;
+				break;
+			}
+		}
+	}
+	// Pass 3: normalized name match
+	if ( empty( $live ) ) {
+		$key = function_exists( 'ipob_match_key' ) ? ipob_match_key( $term_name ) : strtolower( $term_name );
+		foreach ( $rows as $row ) {
+			$rk = function_exists( 'ipob_match_key' ) ? ipob_match_key( $row['name'] ?? '' ) : strtolower( (string) ( $row['name'] ?? '' ) );
+			if ( $rk === $key ) {
+				$live = $row;
+				break;
+			}
+		}
 	}
 }
 if ( function_exists( 'ipob_estimate_dates' ) && is_array( $live ) ) {
@@ -56,9 +97,12 @@ $f = function ( $name, $default = '' ) use ( $live, $meta ) {
 
 $status_raw   = strtolower( (string) $f( 'status' ) );
 $hub_board    = (string) $f( 'board' );
-$open_date    = (string) $f( 'open_date' );
-$close_date   = (string) $f( 'close_date' );
-$listing_date = (string) $f( 'listing_date' );
+$open_date               = (string) $f( 'open_date' );
+$close_date              = (string) $f( 'close_date' );
+$allotment_date          = (string) $f( 'allotment_date' );
+$allotment_date_expected = (string) $f( 'allotment_date_expected' );
+$listing_date            = (string) $f( 'listing_date' );
+$listing_date_expected   = (string) $f( 'listing_date_expected' );
 $price_band   = (string) $f( 'price_band' );
 $issue_price  = (string) $f( 'issue_price' );
 $listing_price= (string) $f( 'listing_price' );
@@ -69,19 +113,24 @@ $sources_n    = (int) $f( 'sources_n' );
 $lot_size     = (int) $f( 'lot_size' );
 $issue_size   = (string) $f( 'issue_size' );
 
-// Single formatted issue size — same string everywhere (Part 9).
-$issue_size_formatted = '' !== $issue_size
-	? ( function_exists( 'ipob_format_issue_size' ) ? ipob_format_issue_size( $issue_size ) : $issue_size )
-	: 'To be announced';
-
 $is_listed   = 'listed' === $status_raw;
 $is_open     = in_array( $status_raw, array( 'open', 'bidding', 'live' ), true )
 	|| ( '' !== $close_date && $close_date >= gmdate( 'Y-m-d' ) && '' !== $open_date && $open_date <= gmdate( 'Y-m-d' ) );
+$is_closed   = 'closed' === $status_raw || $is_listed || ( '' !== $close_date && $close_date < gmdate( 'Y-m-d' ) );
+
+// Single formatted issue size. For closed IPOs without announced size, suppress placeholder.
+$issue_size_formatted = '';
+if ( '' !== $issue_size && null !== $issue_size ) {
+	$issue_size_formatted = function_exists( 'ipob_format_issue_size' ) ? ipob_format_issue_size( $issue_size ) : $issue_size;
+} elseif ( ! $is_closed ) {
+	$issue_size_formatted = 'To be announced';
+}
+
 $pill        = function_exists( 'ipob_status_label' )
 	? ipob_status_label( array_merge( array( 'status' => $status_raw ), $live ) )
 	: ( $is_listed ? 'Listed' : ( $is_open ? 'Open' : 'Upcoming' ) );
-$fmt         = function ( $iso, $fallback = 'To be announced' ) {
-	if ( '' === trim( (string) $iso ) ) return $fallback;
+$fmt         = function ( $iso, $fallback = '' ) use ( $is_closed ) {
+	if ( '' === trim( (string) $iso ) ) return $is_closed ? '' : ( '' !== $fallback ? $fallback : 'To be announced' );
 	return function_exists( 'ipob_short_date' ) ? ipob_short_date( $iso ) : (string) $iso;
 };
 
@@ -130,7 +179,20 @@ $get = function ( $key ) use ( $meta ) {
 	return ( JSON_ERROR_NONE === json_last_error() ) ? $decoded : $v;
 };
 
-$h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
+// A5: Preserve all-caps acronyms (e.g. Eaaa -> EAAA, Smc -> SMC, Nse -> NSE, Bse -> BSE, Sebi -> SEBI)
+$raw_name     = ! empty( $term_name ) ? $term_name : ( ! empty( $live['name'] ) ? $live['name'] : 'Company' );
+$company_name = trim( preg_replace( '/\s+IPO$/i', '', $raw_name ) );
+$acronym_fixes = array(
+	'/\bEaaa\b/i' => 'EAAA',
+	'/\bSmc\b/i'  => 'SMC',
+	'/\bNse\b/i'  => 'NSE',
+	'/\bBse\b/i'  => 'BSE',
+	'/\bSebi\b/i' => 'SEBI',
+);
+foreach ( $acronym_fixes as $pattern => $replacement ) {
+	$company_name = preg_replace( $pattern, $replacement, $company_name );
+}
+$h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 ?>
 <main class="container" style="padding-top:24px; padding-bottom:24px;">
 
@@ -167,7 +229,70 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 		endif; ?>
 	</div>
 
-	<!-- Section nav: plain anchors, works with JS off -->
+<?php
+	$documents = isset( $documents ) ? $documents : ( isset( $get ) ? $get( 'documents' ) : null );
+	$doc_list  = array();
+	if ( is_string( $documents ) && '' !== trim( $documents ) ) {
+		$dec = json_decode( $documents, true );
+		if ( is_array( $dec ) ) {
+			$doc_list = $dec;
+		}
+	} elseif ( is_array( $documents ) ) {
+		$doc_list = $documents;
+	}
+
+	// Add bridge row document URLs
+	if ( ! empty( $live['rhp_url'] ) ) {
+		$doc_list[] = array( 'name' => 'Red Herring Prospectus (RHP)', 'url' => $live['rhp_url'], 'source' => 'NSE/BSE', 'file_type' => 'PDF' );
+	}
+	if ( ! empty( $live['drhp_url'] ) ) {
+		$doc_list[] = array( 'name' => 'Draft Red Herring Prospectus (DRHP)', 'url' => $live['drhp_url'], 'source' => 'SEBI', 'file_type' => 'PDF' );
+	}
+	if ( ! empty( $live['prospectus_url'] ) ) {
+		$doc_list[] = array( 'name' => 'Prospectus', 'url' => $live['prospectus_url'], 'source' => 'SEBI', 'file_type' => 'PDF' );
+	}
+
+	// Add from n28/hub_documents.json
+	$docs_json_path = dirname( dirname( __DIR__ ) ) . '/n28/hub_documents.json';
+	if ( file_exists( $docs_json_path ) ) {
+		$hub_docs_data = json_decode( file_get_contents( $docs_json_path ), true );
+		if ( ! empty( $hub_docs_data['companies'] ) && is_array( $hub_docs_data['companies'] ) ) {
+			$clean_target = strtolower( preg_replace( '/[^a-z0-9]/', '', $term_name ) );
+			$target_slug  = strtolower( preg_replace( '/[^a-z0-9]/', '', (string) $meta( 'slug', '' ) ) );
+			foreach ( $hub_docs_data['companies'] as $comp_key => $comp_docs ) {
+				$clean_key = strtolower( preg_replace( '/[^a-z0-9]/', '', $comp_key ) );
+				if ( '' !== $clean_key && ( false !== strpos( $clean_target, $clean_key ) || false !== strpos( $target_slug, $clean_key ) || $clean_key === $clean_target ) ) {
+					if ( is_array( $comp_docs ) ) {
+						foreach ( $comp_docs as $cd ) {
+							$doc_list[] = $cd;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	$valid_docs = array();
+	$seen_urls  = array();
+	foreach ( $doc_list as $k => $item ) {
+		$u = is_array( $item ) ? ( $item['url'] ?? '' ) : ( ( is_string( $item ) && preg_match( '#^https?://#i', $item ) ) ? $item : '' );
+		if ( '' !== $u && preg_match( '#^https?://#i', $u ) && ! isset( $seen_urls[ $u ] ) ) {
+			$seen_urls[ $u ] = true;
+			if ( is_array( $item ) ) {
+				$valid_docs[] = $item;
+			} else {
+				$valid_docs[] = array(
+					'name'      => is_string( $k ) ? $k : 'Official Document',
+					'url'       => $u,
+					'source'    => 'SEBI',
+					'file_type' => 'PDF',
+				);
+			}
+		}
+	}
+	?>
+
+	<!-- Section nav: plain anchors, works with JS off (Documents tab hidden if empty, A5) -->
 	<nav class="ipob-hub-tabs" aria-label="Sections of this IPO page">
 		<a href="#dates">Dates</a>
 		<a href="#facts">Details</a>
@@ -175,7 +300,9 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 		<a href="#subscription">Subscription</a>
 		<a href="#allotment">Allotment</a>
 		<a href="#about">About</a>
-		<a href="#documents">Documents</a>
+		<?php if ( ! empty( $valid_docs ) ) : ?>
+			<a href="#documents">Documents</a>
+		<?php endif; ?>
 		<a href="#faq">FAQ</a>
 		<a href="#news">Updates</a>
 		<a href="#calculator">Calculator</a>
@@ -191,7 +318,9 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 	</div>
 
 	<!-- 3. KEY FACTS BOXES (2-col desktop, 1-col mobile <700px) -->
-	<?php if ( ! $hub_facts_empty ) : ?>
+	<?php
+	$hub_facts_empty = empty( $hub_board ) && empty( $price_band ) && empty( $lot_size ) && empty( $issue_size ) && empty( $fresh_ofs ) && empty( $face_value ) && empty( $registrar ) && empty( $lead_manager ) && empty( $market_maker );
+	if ( ! $hub_facts_empty ) : ?>
 	<style>
 	@media (max-width: 699px) { .ipob-keyfacts-grid { grid-template-columns: 1fr !important; } }
 	details.ipob-keyfacts-box summary { cursor: pointer; list-style: none; }
@@ -222,8 +351,13 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 		<?php endif; ?>
 
 		<?php
-		// Box 2: Issue details — issue size uses the single formatted variable
-		$box2 = array( array( 'Issue size', $issue_size_formatted ) );
+		// Box 2: Issue details — omit rows with absent data (A5)
+		$box2 = array();
+		if ( '' !== $issue_size_formatted && 'To be announced' !== $issue_size_formatted ) {
+			$box2[] = array( 'Issue size', $issue_size_formatted );
+		} elseif ( ! $is_closed && '' !== $issue_size_formatted ) {
+			$box2[] = array( 'Issue size', $issue_size_formatted );
+		}
 		if ( '' !== $fresh_ofs ) $box2[] = array( 'Structure', esc_html( $fresh_ofs ) );
 		if ( '' !== $face_value ) $box2[] = array( 'Face value', esc_html( $face_value ) );
 		?>
@@ -289,14 +423,14 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 	<?php if ( is_array( $company_profile ) && ! empty( $company_profile ) ) : ?>
 		<?php $about_rendered = true; ?>
 		<section class="hero-card" id="about" style="margin-bottom:24px; padding:20px;">
-			<h2 style="font-size:18px; font-weight:700; margin:0 0 14px;">About <?php echo esc_html( $company_profile['company_name'] ?? $term_name ); ?></h2>
+			<h2 style="font-size:18px; font-weight:700; margin:0 0 14px;">About <?php echo esc_html( $company_profile['company_name'] ?? $company_name ); ?></h2>
 
 			<?php
 			// 1. What it does
 			$wid = $company_profile['what_it_does'] ?? null;
 			if ( $is_verified( $wid ) && ! empty( $wid['text'] ) ) : ?>
 				<div class="ipob-profile-what" style="margin-bottom:16px;">
-					<p style="font-size:15px; line-height:1.65; margin:0 0 10px;"><?php echo esc_html( $wid['text'] ); ?></p>
+					<div class="ipob-profile-text" style="font-size:15px; line-height:1.65; margin:0 0 10px;"><?php echo function_exists( 'ipob_glossary_autolink' ) ? ipob_glossary_autolink( wpautop( esc_html( $wid['text'] ) ) ) : wpautop( esc_html( $wid['text'] ) ); ?></div>
 					<?php if ( ! empty( $wid['sector'] ) || ! empty( $wid['industry'] ) ) : ?>
 						<p style="font-size:13px; color:var(--text-muted); margin:0 0 8px;">
 							<?php if ( ! empty( $wid['sector'] ) ) : ?><strong>Sector:</strong> <?php echo esc_html( $wid['sector'] ); ?><?php endif; ?>
@@ -509,15 +643,32 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 	</div>
 	<?php endif; ?>
 
-	<!-- 6. GMP BOX + SUBSCRIPTION BOX -->
+	<!-- 6. GMP BOX + SUBSCRIPTION BOX (A5: API GMP, honest age formatting, hidden for listed rows) -->
+	<?php
+	// Determine GMP freshness (>48 hours gets 'Last updated <date>')
+	$gmp_ts = ! empty( $gmp_updated ) ? strtotime( $gmp_updated ) : 0;
+	$is_gmp_stale = ( $gmp_ts > 0 && ( time() - $gmp_ts ) > 48 * HOUR_IN_SECONDS );
+	if ( $is_gmp_stale ) {
+		$gmp_time_formatted = 'Last updated ' . ( function_exists( 'ipob_ist_format' ) ? ipob_ist_format( $gmp_updated, 'j M' ) : date( 'j M', $gmp_ts ) );
+	} elseif ( $gmp_ts > 0 ) {
+		$gmp_time_formatted = 'Updated ' . ( function_exists( 'ipob_format_gmp_time' ) ? ipob_format_gmp_time( $gmp_updated ) : $gmp_updated );
+	} else {
+		$gmp_time_formatted = '';
+	}
+	?>
 	<div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; margin-bottom:24px;">
 		<div class="hero-card" id="gmp" style="padding:16px;">
 			<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;"><?php echo esc_html( function_exists( 'ipob_gmp_provenance_label' ) ? ipob_gmp_provenance_label( $sources_n, $gmp_updated ) : 'Unofficial GMP' ); ?></h2>
-			<div style="font-size:22px; font-weight:700; color:var(--color-gain);"><?php echo esc_html( $gmp_text ); ?></div>
-			<?php if ( $gmp_updated ) : ?>
-				<div class="post-meta-date" style="margin-top:6px;">Updated <?php echo esc_html( function_exists( 'ipob_format_gmp_time' ) ? ipob_format_gmp_time( $gmp_updated ) : $gmp_updated ); ?></div>
+			<?php if ( $is_listed ) : ?>
+				<div style="font-size:16px; font-weight:600; color:var(--text-muted); margin:6px 0;">Trading closed (Listed)</div>
+				<p style="font-size:12px; margin:8px 0 0;">Grey-market quotes conclude upon listing. View debut gain on <a href="<?php echo esc_url( home_url( '/listed-ipos/' ) ); ?>">Listed IPOs</a>.</p>
+			<?php else : ?>
+				<div style="font-size:22px; font-weight:700; color:var(--color-gain);"><?php echo esc_html( $gmp_text ); ?></div>
+				<?php if ( $gmp_time_formatted ) : ?>
+					<div class="post-meta-date" style="margin-top:6px;"><?php echo esc_html( $gmp_time_formatted ); ?></div>
+				<?php endif; ?>
+				<p style="font-size:12px; margin:8px 0 0;">Grey-market premium is unofficial and not regulated; not a listing price forecast. <a href="<?php echo esc_url( home_url( '/gmp/' ) ); ?>">GMP glossary</a>.</p>
 			<?php endif; ?>
-			<p style="font-size:12px; margin:8px 0 0;">Grey-market premium is unofficial and not regulated; not a listing price forecast. <a href="<?php echo esc_url( home_url( '/gmp/' ) ); ?>">GMP glossary</a>.</p>
 		</div>
 		<div class="hero-card" id="subscription" style="padding:16px;">
 			<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">Subscription</h2>
@@ -534,9 +685,14 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 			<?php if ( $close_date ) : ?> (on <?php echo esc_html( $fmt( $close_date ) ); ?>)<?php endif; ?>.
 			Check your status on the <a href="<?php echo esc_url( home_url( '/check-allotment/' ) ); ?>">allotment page</a>.
 		</p>
-		<?php $allot_date = (string) $f( 'allotment_date' ); ?>
+		<?php
+		$allot_date     = (string) $f( 'allotment_date' );
+		$allot_expected = (string) $f( 'allotment_date_expected' );
+		?>
 		<?php if ( '' !== $allot_date ) : ?>
-			<p class="post-meta-date" style="margin:0;">Expected around <?php echo esc_html( $fmt( $allot_date ) ); ?></p>
+			<p class="post-meta-date" style="margin:0;">Allotment date: <?php echo esc_html( $fmt( $allot_date ) ); ?></p>
+		<?php elseif ( '' !== $allot_expected ) : ?>
+			<p class="post-meta-date" style="margin:0;">Expected around <?php echo esc_html( $fmt( $allot_expected ) ); ?> (Expected)</p>
 		<?php endif; ?>
 	</section>
 
@@ -606,68 +762,7 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 	</section>
 	<?php endif; ?>
 
-	<!-- 9. DOCUMENTS (N28 §11 / N33 §2) -->
-	<?php
-	$doc_list = array();
-	if ( is_string( $documents ) && '' !== trim( $documents ) ) {
-		$dec = json_decode( $documents, true );
-		if ( is_array( $dec ) ) {
-			$doc_list = $dec;
-		}
-	} elseif ( is_array( $documents ) ) {
-		$doc_list = $documents;
-	}
-
-	// Add bridge row document URLs
-	if ( ! empty( $live['rhp_url'] ) ) {
-		$doc_list[] = array( 'name' => 'Red Herring Prospectus (RHP)', 'url' => $live['rhp_url'], 'source' => 'NSE/BSE', 'file_type' => 'PDF' );
-	}
-	if ( ! empty( $live['drhp_url'] ) ) {
-		$doc_list[] = array( 'name' => 'Draft Red Herring Prospectus (DRHP)', 'url' => $live['drhp_url'], 'source' => 'SEBI', 'file_type' => 'PDF' );
-	}
-	if ( ! empty( $live['prospectus_url'] ) ) {
-		$doc_list[] = array( 'name' => 'Prospectus', 'url' => $live['prospectus_url'], 'source' => 'SEBI', 'file_type' => 'PDF' );
-	}
-
-	// Add from n28/hub_documents.json
-	$docs_json_path = dirname( dirname( __DIR__ ) ) . '/n28/hub_documents.json';
-	if ( file_exists( $docs_json_path ) ) {
-		$hub_docs_data = json_decode( file_get_contents( $docs_json_path ), true );
-		if ( ! empty( $hub_docs_data['companies'] ) && is_array( $hub_docs_data['companies'] ) ) {
-			$clean_target = strtolower( preg_replace( '/[^a-z0-9]/', '', $term_name ) );
-			$target_slug  = strtolower( preg_replace( '/[^a-z0-9]/', '', (string) $meta( 'slug', '' ) ) );
-			foreach ( $hub_docs_data['companies'] as $comp_key => $comp_docs ) {
-				$clean_key = strtolower( preg_replace( '/[^a-z0-9]/', '', $comp_key ) );
-				if ( '' !== $clean_key && ( false !== strpos( $clean_target, $clean_key ) || false !== strpos( $target_slug, $clean_key ) || $clean_key === $clean_target ) ) {
-					if ( is_array( $comp_docs ) ) {
-						foreach ( $comp_docs as $cd ) {
-							$doc_list[] = $cd;
-						}
-					}
-				}
-			}
-		}
-	}
-
-	$valid_docs = array();
-	$seen_urls  = array();
-	foreach ( $doc_list as $k => $item ) {
-		$u = is_array( $item ) ? ( $item['url'] ?? '' ) : ( ( is_string( $item ) && preg_match( '#^https?://#i', $item ) ) ? $item : '' );
-		if ( '' !== $u && preg_match( '#^https?://#i', $u ) && ! isset( $seen_urls[ $u ] ) ) {
-			$seen_urls[ $u ] = true;
-			if ( is_array( $item ) ) {
-				$valid_docs[] = $item;
-			} else {
-				$valid_docs[] = array(
-					'name'      => is_string( $k ) ? $k : 'Official Document',
-					'url'       => $u,
-					'source'    => 'SEBI',
-					'file_type' => 'PDF',
-				);
-			}
-		}
-	}
-	?>
+	<!-- 9. DOCUMENTS (section rendered conditionally) -->
 	<?php if ( ! empty( $valid_docs ) ) : ?>
 	<section class="hero-card" id="documents" style="margin-bottom:24px; padding:20px;">
 		<div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
@@ -705,7 +800,7 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 							<span class="badge-board <?php echo esc_attr( $source_cls ); ?>"><?php echo esc_html( $d_source ); ?></span>
 						</td>
 						<td style="padding:12px; text-align:right;">
-							<a href="<?php echo esc_url( $d_url ); ?>" class="btn-auth-header" target="_blank" rel="noopener" style="display:inline-block; padding:6px 14px; font-size:13px; text-decoration:none; background:var(--brand-accent); color:#ffffff; border-radius:6px; font-weight:600;">
+							<a href="<?php echo esc_url( $d_url ); ?>" class="btn-auth-header" target="_blank" rel="nofollow noopener" style="display:inline-block; padding:6px 14px; font-size:13px; text-decoration:none; background:var(--brand-accent); color:#ffffff; border-radius:6px; font-weight:600;">
 								Download PDF ↗
 							</a>
 						</td>
@@ -730,10 +825,14 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 		$faq[] = array( 'q' => 'When does the issue open and close?', 'a' => 'Bidding runs ' . $fmt( $open_date ) . ' to ' . $fmt( $close_date ) . '.' );
 	}
 	if ( '' !== $listing_date ) {
-		$faq[] = array( 'q' => 'When does it list?', 'a' => 'The expected listing date is ' . $fmt( $listing_date ) . '.' );
+		$faq[] = array( 'q' => 'When does it list?', 'a' => 'The listing date is ' . $fmt( $listing_date ) . '.' );
+	} elseif ( '' !== $listing_date_expected ) {
+		$faq[] = array( 'q' => 'When does it list?', 'a' => 'The expected listing date is ' . $fmt( $listing_date_expected ) . ' (Expected).' );
 	}
-	if ( '' !== (string) $f( 'allotment_date' ) ) {
-		$faq[] = array( 'q' => 'When is allotment finalised?', 'a' => 'Allotment is expected around ' . $fmt( (string) $f( 'allotment_date' ) ) . '.' );
+	if ( '' !== $allotment_date ) {
+		$faq[] = array( 'q' => 'When is allotment finalised?', 'a' => 'Allotment is finalised on ' . $fmt( $allotment_date ) . '.' );
+	} elseif ( '' !== $allotment_date_expected ) {
+		$faq[] = array( 'q' => 'When is allotment finalised?', 'a' => 'Allotment is expected around ' . $fmt( $allotment_date_expected ) . ' (Expected).' );
 	}
 	$faq[] = array( 'q' => 'How do I apply?', 'a' => 'Apply through your UPI-enabled bank app or ASBA with your broker; the application money is blocked in your account and debited only after allotment is finalised.' );
 	$faq[] = array( 'q' => 'Is the GMP official?', 'a' => 'No. The grey-market premium is quoted outside the exchanges and is not regulated; it is not a forecast of the listing price.' );
@@ -741,7 +840,11 @@ $h1 = trim( preg_replace( '/\s+IPO$/i', '', $term_name ) ) . ' IPO: Dates, Price
 	<div class="hero-card" id="faq" style="margin:24px 0; padding:16px;">
 		<h2 style="font-size:16px; font-weight:700; margin:0 0 10px;">Frequently asked questions</h2>
 		<?php foreach ( $faq as $q ) : ?>
-			<details><summary><strong><?php echo esc_html( $q['q'] ); ?></strong></summary><p style="margin:8px 0 0; font-size:14px; line-height:1.6;"><?php echo wp_kses_post( $q['a'] ); ?></p></details>
+			<?php
+			$a_content = wp_kses_post( $q['a'] );
+			$a_autolinked = function_exists( 'ipob_glossary_autolink' ) ? ipob_glossary_autolink( $a_content ) : $a_content;
+			?>
+			<details><summary><strong><?php echo esc_html( $q['q'] ); ?></strong></summary><div style="margin:8px 0 0; font-size:14px; line-height:1.6;"><?php echo $a_autolinked; ?></div></details>
 		<?php endforeach; ?>
 	</div>
 

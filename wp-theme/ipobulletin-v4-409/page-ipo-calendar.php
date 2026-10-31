@@ -124,8 +124,18 @@ $tiles = array(
 			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_format_subscription' ) ? ipob_format_subscription( $r['subscription'] ?? null ) : '—' ) . '</td>';
 			echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_gmp_display' ) ? ipob_gmp_display( $r['gmp'] ?? null ) : 'No quote yet' ) . '</td>';
 			if ( $show_listing ) {
-				echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_short_date' ) ? ( ipob_short_date( $r['allotment_date'] ?? '' ) ?: 'To be announced' ) : ( ! empty( $r['allotment_date'] ) ? $r['allotment_date'] : 'To be announced' ) ) . '</td>';
-				echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( function_exists( 'ipob_short_date' ) ? ( ipob_short_date( $r['listing_date'] ?? '' ) ?: 'To be announced' ) : ( ! empty( $r['listing_date'] ) ? $r['listing_date'] : 'To be announced' ) ) . '</td>';
+				$allot_val = ! empty( $r['allotment_date'] )
+					? ( function_exists( 'ipob_short_date' ) ? ipob_short_date( $r['allotment_date'] ) : $r['allotment_date'] )
+					: ( ! empty( $r['allotment_date_expected'] )
+						? ( ( function_exists( 'ipob_short_date' ) ? ipob_short_date( $r['allotment_date_expected'] ) : $r['allotment_date_expected'] ) . ' (Expected)' )
+						: 'To be announced' );
+				$list_val  = ! empty( $r['listing_date'] )
+					? ( function_exists( 'ipob_short_date' ) ? ipob_short_date( $r['listing_date'] ) : $r['listing_date'] )
+					: ( ! empty( $r['listing_date_expected'] )
+						? ( ( function_exists( 'ipob_short_date' ) ? ipob_short_date( $r['listing_date_expected'] ) : $r['listing_date_expected'] ) . ' (Expected)' )
+						: 'To be announced' );
+				echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( $allot_val ) . '</td>';
+				echo '<td style="padding:10px 12px;" class="tnum">' . esc_html( $list_val ) . '</td>';
 			}
 			echo '</tr>';
 		}

@@ -8,12 +8,40 @@ defined( 'ABSPATH' ) || exit;
 
 const IPOB_HUBS_MAX_POSTS = 500;
 
+if ( ! function_exists( 'ipob_ist_format' ) ) {
+	function ipob_ist_format( $ts_or_iso = null, $fmt = 'j M Y, H:i' ) {
+		$tz = new DateTimeZone( 'Asia/Kolkata' );
+		if ( empty( $ts_or_iso ) || 'now' === $ts_or_iso ) {
+			$dt = new DateTimeImmutable( 'now', $tz );
+		} elseif ( $ts_or_iso instanceof DateTimeInterface ) {
+			$dt = DateTimeImmutable::createFromInterface( $ts_or_iso )->setTimezone( $tz );
+		} elseif ( is_numeric( $ts_or_iso ) ) {
+			$dt = ( new DateTimeImmutable( '@' . (int) $ts_or_iso ) )->setTimezone( $tz );
+		} else {
+			try {
+				$str = trim( (string) $ts_or_iso );
+				if ( stripos( $str, 'IST' ) !== false ) {
+					$cleaned = trim( str_ireplace( 'IST', '', $str ) );
+					$dt = new DateTimeImmutable( $cleaned, $tz );
+				} elseif ( preg_match( '/(Z|[+-]\\d{2}(:?\\d{2})?)$/i', $str ) ) {
+					$dt = ( new DateTimeImmutable( $str ) )->setTimezone( $tz );
+				} else {
+					$dt = ( new DateTimeImmutable( $str, new DateTimeZone( 'UTC' ) ) )->setTimezone( $tz );
+				}
+			} catch ( Exception $e ) {
+				return '';
+			}
+		}
+		return $dt->format( $fmt );
+	}
+}
+
 function ipob_hubs_ist( $unix ) {
-	return wp_date( 'j M Y, g:i A', (int) $unix, new DateTimeZone( 'Asia/Kolkata' ) ) . ' IST';
+	return ipob_ist_format( $unix, 'j M Y, g:i A' ) . ' IST';
 }
 
 function ipob_hubs_today() {
-	return wp_date( 'Y-m-d', null, new DateTimeZone( 'Asia/Kolkata' ) );
+	return ipob_ist_format( 'now', 'Y-m-d' );
 }
 
 /** Posts tagged with $term, oldest first (the "story so far"). */

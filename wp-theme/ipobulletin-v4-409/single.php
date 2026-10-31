@@ -40,7 +40,7 @@ $comment_mode = get_theme_mod( 'ipob_comment_system', 'option_b' );
 							if ( empty( $data_as_of ) && get_post_meta( get_the_ID(), '_ipob_living_article', true ) ) {
 								$bundle = class_exists( 'IPOB_Data' ) ? IPOB_Data::get_site_bundle() : array();
 								if ( ! empty( $bundle['generated_at'] ) ) {
-									$data_as_of = wp_date( 'j M Y, H:i', strtotime( $bundle['generated_at'] ), new DateTimeZone( 'Asia/Kolkata' ) ) . ' IST';
+									$data_as_of = ( function_exists( 'ipob_ist_format' ) ? ipob_ist_format( $bundle['generated_at'], 'j M Y, H:i' ) : date( 'j M Y, H:i', strtotime( $bundle['generated_at'] ) ) ) . ' IST';
 									$data_is_bundle = true;
 								}
 							}

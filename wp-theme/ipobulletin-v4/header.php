@@ -18,7 +18,7 @@ $market = ipob_get_live_market_status();
 	<div class="ticker-inner">
 		<span class="ticker-timestamp" id="ipob-ticker-clock" title="Current Indian Standard Time (IST)">
 			<span class="pulse-dot" style="background:#10B981;"></span>
-			<span class="ticker-clock-time" data-ist-clock><?php echo esc_html( function_exists( 'ipob_get_current_ist_time' ) ? ipob_get_current_ist_time() : ( wp_date( 'j M Y, H:i', current_time( 'timestamp' ), new DateTimeZone( 'Asia/Kolkata' ) ) . ' IST' ) ); ?></span>
+			<span class="ticker-clock-time" data-ist-clock><?php echo esc_html( function_exists( 'ipob_get_current_ist_time' ) ? ipob_get_current_ist_time() : ( function_exists( 'ipob_ist_format' ) ? ( ipob_ist_format( 'now', 'j M Y, H:i' ) . ' IST' ) : date( 'j M Y, H:i' ) . ' IST' ) ); ?></span>
 		</span>
 		<script>
 		(function(){
@@ -35,57 +35,61 @@ $market = ipob_get_live_market_status();
 		<span class="ticker-source-tag" title="Market Data Attribution">
 			<span class="ticker-source-label">Market data via IPO Bulletin</span>
 		</span>
-		<div class="ticker-item" data-tooltip="NIFTY 50 as of <?php echo esc_attr( $market['nifty_asof'] ?? $market['timestamp'] ); ?>" title="NIFTY 50 as of <?php echo esc_attr( $market['nifty_asof'] ?? $market['timestamp'] ); ?>">
+		<?php
+		$mkt_closed = ( 'Closed' === ( $market['status'] ?? '' ) );
+		$tip_suffix = $mkt_closed ? ( '(' . ( $market['status_text'] ?? 'Last close' ) . ')' ) : 'as of ' . ( $market['timestamp'] ?? '' );
+		?>
+		<div class="ticker-item" data-tooltip="NIFTY 50 <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['nifty_asof'] ?? $market['timestamp'] ) ); ?>" title="NIFTY 50 <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['nifty_asof'] ?? $market['timestamp'] ) ); ?>">
 			<span class="ticker-label">NIFTY 50</span>
-			<span class="ticker-val tnum"><?php echo esc_html( $market['nifty50'] ?? '—' ); ?></span>
+			<span class="ticker-val tnum"><?php echo esc_html( ! empty( $market['nifty50'] ) && '—' !== $market['nifty50'] ? $market['nifty50'] : 'Data updating' ); ?></span>
 			<?php if ( ! empty( $market['nifty_chg'] ) ) : ?>
 				<?php $is_down = strpos( $market['nifty_chg'], '-' ) === 0; ?>
 				<span class="ticker-delta <?php echo $is_down ? 'down' : 'up'; ?>"><?php echo esc_html( $market['nifty_chg'] ); ?></span>
 			<?php endif; ?>
 		</div>
-		<div class="ticker-item" data-tooltip="BANK NIFTY as of <?php echo esc_attr( $market['banknifty_asof'] ?? $market['timestamp'] ); ?>" title="BANK NIFTY as of <?php echo esc_attr( $market['banknifty_asof'] ?? $market['timestamp'] ); ?>">
+		<div class="ticker-item" data-tooltip="BANK NIFTY <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['banknifty_asof'] ?? $market['timestamp'] ) ); ?>" title="BANK NIFTY <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['banknifty_asof'] ?? $market['timestamp'] ) ); ?>">
 			<span class="ticker-label">BANK NIFTY</span>
-			<span class="ticker-val tnum"><?php echo esc_html( $market['banknifty'] ?? '—' ); ?></span>
+			<span class="ticker-val tnum"><?php echo esc_html( ! empty( $market['banknifty'] ) && '—' !== $market['banknifty'] ? $market['banknifty'] : 'Data updating' ); ?></span>
 			<?php if ( ! empty( $market['banknifty_chg'] ) ) : ?>
 				<?php $is_down = strpos( $market['banknifty_chg'], '-' ) === 0; ?>
 				<span class="ticker-delta <?php echo $is_down ? 'down' : 'up'; ?>"><?php echo esc_html( $market['banknifty_chg'] ); ?></span>
 			<?php endif; ?>
 		</div>
-		<div class="ticker-item" data-tooltip="SENSEX as of <?php echo esc_attr( $market['sensex_asof'] ?? $market['timestamp'] ); ?>" title="SENSEX as of <?php echo esc_attr( $market['sensex_asof'] ?? $market['timestamp'] ); ?>">
+		<div class="ticker-item" data-tooltip="SENSEX <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['sensex_asof'] ?? $market['timestamp'] ) ); ?>" title="SENSEX <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['sensex_asof'] ?? $market['timestamp'] ) ); ?>">
 			<span class="ticker-label">SENSEX</span>
-			<span class="ticker-val tnum"><?php echo esc_html( $market['sensex'] ?? '—' ); ?></span>
+			<span class="ticker-val tnum"><?php echo esc_html( ! empty( $market['sensex'] ) && '—' !== $market['sensex'] ? $market['sensex'] : 'Data updating' ); ?></span>
 			<?php if ( ! empty( $market['sensex_chg'] ) ) : ?>
 				<?php $is_down = strpos( $market['sensex_chg'], '-' ) === 0; ?>
 				<span class="ticker-delta <?php echo $is_down ? 'down' : 'up'; ?>"><?php echo esc_html( $market['sensex_chg'] ); ?></span>
 			<?php endif; ?>
 		</div>
-		<div class="ticker-item" data-tooltip="INDIA VIX as of <?php echo esc_attr( $market['vix_asof'] ?? $market['timestamp'] ); ?>" title="INDIA VIX as of <?php echo esc_attr( $market['vix_asof'] ?? $market['timestamp'] ); ?>">
+		<div class="ticker-item" data-tooltip="INDIA VIX <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['vix_asof'] ?? $market['timestamp'] ) ); ?>" title="INDIA VIX <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['vix_asof'] ?? $market['timestamp'] ) ); ?>">
 			<span class="ticker-label">INDIA VIX</span>
-			<span class="ticker-val tnum"><?php echo esc_html( $market['vix'] ?? '—' ); ?></span>
+			<span class="ticker-val tnum"><?php echo esc_html( ! empty( $market['vix'] ) && '—' !== $market['vix'] ? $market['vix'] : 'Data updating' ); ?></span>
 			<?php if ( ! empty( $market['vix_chg'] ) ) : ?>
 				<?php $is_down = strpos( $market['vix_chg'], '-' ) === 0; ?>
 				<span class="ticker-delta <?php echo $is_down ? 'down' : 'up'; ?>"><?php echo esc_html( $market['vix_chg'] ); ?></span>
 			<?php endif; ?>
 		</div>
-		<div class="ticker-item" data-tooltip="Gold (COMEX futures, USD/oz) as of <?php echo esc_attr( $market['gold_asof'] ?? $market['timestamp'] ); ?>" title="Gold (COMEX futures, USD/oz) as of <?php echo esc_attr( $market['gold_asof'] ?? $market['timestamp'] ); ?>">
+		<div class="ticker-item" data-tooltip="Gold (COMEX futures, USD/oz) <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['gold_asof'] ?? $market['timestamp'] ) ); ?>" title="Gold (COMEX futures, USD/oz) <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['gold_asof'] ?? $market['timestamp'] ) ); ?>">
 			<span class="ticker-label">Gold (COMEX futures, USD/oz)</span>
-			<span class="ticker-val tnum"><?php echo ( '—' !== ( $market['gold'] ?? '—' ) ) ? ( '$' . esc_html( $market['gold'] ) ) : '—'; ?></span>
+			<span class="ticker-val tnum"><?php echo ( ! empty( $market['gold'] ) && '—' !== $market['gold'] && 'Data updating' !== $market['gold'] ) ? ( '$' . esc_html( $market['gold'] ) ) : 'Data updating'; ?></span>
 			<?php if ( ! empty( $market['gold_chg'] ) ) : ?>
 				<?php $is_down = strpos( $market['gold_chg'], '-' ) === 0; ?>
 				<span class="ticker-delta <?php echo $is_down ? 'down' : 'up'; ?>"><?php echo esc_html( $market['gold_chg'] ); ?></span>
 			<?php endif; ?>
 		</div>
-		<div class="ticker-item" data-tooltip="Brent (futures, USD/bbl) as of <?php echo esc_attr( $market['crude_asof'] ?? $market['timestamp'] ); ?>" title="Brent (futures, USD/bbl) as of <?php echo esc_attr( $market['crude_asof'] ?? $market['timestamp'] ); ?>">
+		<div class="ticker-item" data-tooltip="Brent (futures, USD/bbl) <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['crude_asof'] ?? $market['timestamp'] ) ); ?>" title="Brent (futures, USD/bbl) <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['crude_asof'] ?? $market['timestamp'] ) ); ?>">
 			<span class="ticker-label">Brent (futures, USD/bbl)</span>
-			<span class="ticker-val tnum"><?php echo ( '—' !== ( $market['crude'] ?? '—' ) ) ? ( '$' . esc_html( $market['crude'] ) ) : '—'; ?></span>
+			<span class="ticker-val tnum"><?php echo ( ! empty( $market['crude'] ) && '—' !== $market['crude'] && 'Data updating' !== $market['crude'] ) ? ( '$' . esc_html( $market['crude'] ) ) : 'Data updating'; ?></span>
 			<?php if ( ! empty( $market['crude_chg'] ) ) : ?>
 				<?php $is_down = strpos( $market['crude_chg'], '-' ) === 0; ?>
 				<span class="ticker-delta <?php echo $is_down ? 'down' : 'up'; ?>"><?php echo esc_html( $market['crude_chg'] ); ?></span>
 			<?php endif; ?>
 		</div>
-		<div class="ticker-item" data-tooltip="USD / INR rate as of <?php echo esc_attr( $market['usdinr_asof'] ?? $market['timestamp'] ); ?>" title="USD / INR rate as of <?php echo esc_attr( $market['usdinr_asof'] ?? $market['timestamp'] ); ?>">
+		<div class="ticker-item" data-tooltip="USD / INR rate <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['usdinr_asof'] ?? $market['timestamp'] ) ); ?>" title="USD / INR rate <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['usdinr_asof'] ?? $market['timestamp'] ) ); ?>">
 			<span class="ticker-label">USD / INR</span>
-			<span class="ticker-val tnum"><?php echo ( '—' !== ( $market['usdinr'] ?? '—' ) ) ? ( '₹' . esc_html( $market['usdinr'] ) ) : '—'; ?></span>
+			<span class="ticker-val tnum"><?php echo ( ! empty( $market['usdinr'] ) && '—' !== $market['usdinr'] && 'Data updating' !== $market['usdinr'] ) ? ( '₹' . esc_html( $market['usdinr'] ) ) : 'Data updating'; ?></span>
 		</div>
 	</div>
 </div>

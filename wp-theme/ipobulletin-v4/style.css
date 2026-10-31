@@ -3,8 +3,8 @@ Theme Name: IPO Bulletin v4
 Theme URI: https://ipobulletin.com/
 Author: IPO Bulletin Team
 Author URI: https://ipobulletin.com/about-us/
-Description: Modern Fintech Theme for IPO Bulletin (Theme 4.0.5: API-Only Markets Feed, Honest Attribution, Core Web Vitals)
-Version: 4.1.16
+Description: Modern Fintech Theme for IPO Bulletin (Based on 4.0.9 design)
+Version: 4.1.19
 License: GNU General Public License v2 or later
 Text Domain: ipobulletin
 */
@@ -13,7 +13,6 @@ Text Domain: ipobulletin
   --bg-page: #F8FAFC;
   --bg-surface: #FFFFFF;
   --bg-card: #FFFFFF;
-  --card: #FFFFFF;
   --bg-card-hover: #F1F5F9;
   --text-main: #0F172A;
   --text-muted: #64748B;
@@ -40,7 +39,6 @@ Text Domain: ipobulletin
   --bg-page: #0B0F19;
   --bg-surface: #111827;
   --bg-card: #1E293B;
-  --card: #1E293B;
   --bg-card-hover: #283548;
   --text-main: #F8FAFC;
   --text-muted: #94A3B8;
@@ -81,7 +79,7 @@ a { color: inherit; text-decoration: none; transition: color 0.15s ease; }
 a:hover { color: var(--brand-accent); }
 img { max-width: 100%; height: auto; display: block; }
 .tnum { font-feature-settings: "tnum" 1; font-variant-numeric: tabular-nums; }
-.container { max-width: 1120px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
 
 /* FOCUS STATES (ACCESSIBILITY) */
 :focus-visible {
@@ -348,7 +346,8 @@ header.site-header {
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 14px;
 }
 .hero-pill-row {
   display: flex;
@@ -472,8 +471,8 @@ header.site-header {
   grid-template-columns: 1fr;
   gap: 16px;
 }
-@media (min-width: 600px) { .ipo-card-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .ipo-card-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 640px) { .ipo-card-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .ipo-card-grid { grid-template-columns: repeat(3, 1fr); } }
 
 .ipo-card {
   background: var(--bg-surface);
@@ -529,49 +528,6 @@ header.site-header {
 .metric-box-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin-bottom: 2px; }
 .metric-box-val { font-size: 14px; font-weight: 700; }
 
-/* â”€â”€ Hub section tab bar (sticky pill + underline) â”€â”€ */
-.ipob-hub-tabs {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-color);
-  padding: 4px 0 0;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.ipob-hub-tabs a {
-  display: inline-block;
-  padding: 10px 16px;
-  margin-right: 4px;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-muted);
-  border-radius: var(--radius-full, 999px);
-  border: 2px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-  white-space: nowrap;
-}
-.ipob-hub-tabs a:hover {
-  background: var(--bg-page);
-  color: var(--text-primary);
-}
-.ipob-hub-tabs a:focus-visible {
-  outline: 2px solid var(--accent, #3b82f6);
-  outline-offset: 2px;
-}
-.ipob-hub-tabs a.active {
-  color: var(--accent, #3b82f6);
-  border-color: var(--accent, #3b82f6);
-  background: var(--bg-page);
-}
-@media (max-width: 768px) {
-  .ipob-hub-tabs a { padding: 8px 12px; font-size: 12px; }
-}
-/* smooth scroll for tab anchors */
-html { scroll-padding-top: 80px; }
-
 .sub-progress-wrap { margin: 12px 0 16px; }
 .sub-progress-label {
   display: flex;
@@ -620,10 +576,10 @@ table.ipob-table {
   text-align: left;
 }
 table.ipob-table th {
-  background: var(--bg-surface);
+  background: var(--bg-page);
   padding: 12px 16px;
-  font-weight: 700;
-  color: var(--text-main);
+  font-weight: 600;
+  color: var(--text-muted);
   font-size: 12px;
   text-transform: uppercase;
   border-bottom: 1px solid var(--border-color);
@@ -1843,8 +1799,8 @@ body.category-guides form.ipob-follow {
 .post-meta-date{font-size:12px;color:var(--text-muted);margin-left:6px}
 
 /* 4.0.9 - IPO card status pill, dates line and hub links */
-.ipob-status-pill{display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.02em; text-transform:uppercase; background:rgba(16,185,129,.12); color:#047857; border:1px solid rgba(16,185,129,.35);}
-.ipob-status-pill[data-status="closed"],.ipob-status-pill[data-status="listed"]{background:rgba(148,163,184,.14); color:#475569; border-color:rgba(148,163,184,.35);}
+.ipob-status-pill{display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.02em; text-transform:uppercase; background:rgba(16,185,129,.12); color:#10b981; border:1px solid rgba(16,185,129,.35);}
+.ipob-status-pill[data-status="closed"],.ipob-status-pill[data-status="listed"]{background:rgba(148,163,184,.14); color:#94a3b8; border-color:rgba(148,163,184,.35);}
 .ipob-status-pill[data-status="allotment"]{background:rgba(59,130,246,.12); color:#3b82f6;}
 .ipob-status-pill[data-status="upcoming"]{background:rgba(59,130,246,.12); color:#3b82f6; border-color:rgba(59,130,246,.35);}
 .ipo-card-dates{font-size:12px; color:var(--text-muted); margin:2px 0 6px;}
@@ -2362,4 +2318,84 @@ details.ipob-tl-day summary{cursor:pointer; color:var(--text-muted);}
 .archive-pagination-wrap .page-numbers:hover:not(.current) {
   background: var(--bg-hover, rgba(0, 0, 0, 0.04));
   border-color: var(--text-muted);
+}
+
+
+/* ── Hub section tab bar (sticky pill + underline) ── */
+.ipob-hub-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 4px 0 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ipob-hub-tabs a {
+  display: inline-block;
+  padding: 10px 16px;
+  margin-right: 4px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: var(--radius-full, 999px);
+  border: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+.ipob-hub-tabs a:hover {
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+.ipob-hub-tabs a:focus-visible {
+  outline: 2px solid var(--accent, #3b82f6);
+  outline-offset: 2px;
+}
+.ipob-hub-tabs a.active {
+  color: var(--accent, #3b82f6);
+  border-color: var(--accent, #3b82f6);
+  background: var(--bg-page);
+}
+@media (max-width: 640px) {
+  .ipob-hub-tabs a { padding: 8px 12px; font-size: 12px; }
+}
+
+/* N33: Glossary terms and hover triggers */
+.ipob-term,
+a.ipob-term {
+  text-decoration: underline dotted #0d9488;
+  text-underline-offset: 3px;
+  cursor: help;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.ipob-term:hover,
+.ipob-term:focus,
+a.ipob-term:hover,
+a.ipob-term:focus {
+  color: var(--brand-accent, #0d9488);
+  text-decoration: underline solid #0d9488;
+}
+.ipob-hub-glossary-chips {
+  margin: 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ipob-glossary-chip {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--accent-soft, rgba(13, 148, 136, 0.12));
+  color: var(--brand-accent, #0d9488);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.ipob-glossary-chip:hover {
+  background: var(--brand-accent, #0d9488);
+  color: #ffffff;
 }

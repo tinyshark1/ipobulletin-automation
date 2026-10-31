@@ -76,8 +76,20 @@ if ( ! empty( $feed_time ) ) {
 					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( ipob_short_date( $ipo['close_date'] ?? '' ) ?: 'To be announced' ); ?></td>
 					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( function_exists( 'ipob_format_subscription' ) ? ipob_format_subscription( $ipo['subscription'] ?? null ) : ( isset( $ipo['subscription'] ) ? $ipo['subscription'] . 'x' : '—' ) ); ?></td>
 					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( function_exists( 'ipob_gmp_display' ) ? ipob_gmp_display( $ipo['gmp'] ?? null ) : 'No quote yet' ); ?></td>
-					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( ipob_short_date( $ipo['allotment_date'] ?? '' ) ?: 'To be announced' ); ?></td>
-					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( ipob_short_date( $ipo['listing_date'] ?? '' ) ?: 'To be announced' ); ?></td>
+					<?php
+					$allot_disp = ! empty( $ipo['allotment_date'] )
+						? ( function_exists( 'ipob_short_date' ) ? ipob_short_date( $ipo['allotment_date'] ) : $ipo['allotment_date'] )
+						: ( ! empty( $ipo['allotment_date_expected'] )
+							? ( ( function_exists( 'ipob_short_date' ) ? ipob_short_date( $ipo['allotment_date_expected'] ) : $ipo['allotment_date_expected'] ) . ' (Expected)' )
+							: 'To be announced' );
+					$list_disp  = ! empty( $ipo['listing_date'] )
+						? ( function_exists( 'ipob_short_date' ) ? ipob_short_date( $ipo['listing_date'] ) : $ipo['listing_date'] )
+						: ( ! empty( $ipo['listing_date_expected'] )
+							? ( ( function_exists( 'ipob_short_date' ) ? ipob_short_date( $ipo['listing_date_expected'] ) : $ipo['listing_date_expected'] ) . ' (Expected)' )
+							: 'To be announced' );
+					?>
+					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( $allot_disp ); ?></td>
+					<td style="padding:10px 12px;" class="tnum"><?php echo esc_html( $list_disp ); ?></td>
 				</tr>
 			<?php endforeach; ?>
 			</tbody>

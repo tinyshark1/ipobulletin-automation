@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IPO Bulletin Data Bridge
  * Description: Receives the pipeline's IPO data (cache over REST), stores it in one non-autoloaded option, exposes a public read-only feed, and keeps one hub page per IPO up to date. No HTML is ever stored.
- * Version: 1.2.3
+ * Version: 1.2.4
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Team IPO Bulletin
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/includes/hub-routes.php';
 
 const IPOB_DATA_OPTION      = 'ipob_ipo_data';          // { updated_at, gmp: [...], ipos: [...], subscriptions: {...} }
-const IPOB_DATA_VERSION     = '1.2.3';
+const IPOB_DATA_VERSION     = '1.2.4';
 const IPOB_DATA_MAX_BYTES   = 524288;                    // 512 KB is far above a full day of IPO Guru rows
 const IPOB_DATA_HUB_CPT     = 'ipob_hub';                // only used when the ipob_ipo taxonomy is absent
 const IPOB_DATA_TAXONOMY    = 'ipob_ipo';
@@ -68,9 +68,16 @@ function ipob_data_public_row( $ipo ) {
 		'lot_size'       => (int) ( $ipo['lot_size'] ?? 0 ),
 		'open_date'      => sanitize_text_field( (string) ( $ipo['open_date'] ?? '' ) ),
 		'close_date'     => sanitize_text_field( (string) ( $ipo['close_date'] ?? '' ) ),
-		'allotment_date' => sanitize_text_field( (string) ( $ipo['allotment_date'] ?? '' ) ),
-		'listing_date'   => sanitize_text_field( (string) ( $ipo['listing_date'] ?? '' ) ),
-		'gmp'            => null === ( $ipo['gmp'] ?? null ) ? null : (float) $ipo['gmp'],
+		'allotment_date'          => sanitize_text_field( (string) ( $ipo['allotment_date'] ?? '' ) ),
+		'allotment_date_expected' => sanitize_text_field( (string) ( $ipo['allotment_date_expected'] ?? '' ) ),
+		'listing_date'            => sanitize_text_field( (string) ( $ipo['listing_date'] ?? '' ) ),
+		'listing_date_expected'   => sanitize_text_field( (string) ( $ipo['listing_date_expected'] ?? '' ) ),
+		'issue_price'      => null === ( $ipo['issue_price'] ?? null ) ? null : (float) $ipo['issue_price'],
+		'listing_open'     => null === ( $ipo['listing_open'] ?? null ) ? null : (float) $ipo['listing_open'],
+		'listing_close'    => null === ( $ipo['listing_close'] ?? ( $ipo['listing_price'] ?? null ) ) ? null : (float) ( $ipo['listing_close'] ?? $ipo['listing_price'] ),
+		'listing_gain_pct' => null === ( $ipo['listing_gain_pct'] ?? ( $ipo['gain_pct'] ?? null ) ) ? null : (float) ( $ipo['listing_gain_pct'] ?? $ipo['gain_pct'] ),
+		'exchange'         => sanitize_text_field( (string) ( $ipo['exchange'] ?? '' ) ),
+		'gmp'              => null === ( $ipo['gmp'] ?? null ) ? null : (float) $ipo['gmp'],
 		'gmp_percent'    => null === ( $ipo['gmp_percent'] ?? null ) ? null : (float) $ipo['gmp_percent'],
 		'gmp_updated'    => sanitize_text_field( (string) ( $ipo['gmp_updated'] ?? $ipo['gmp_label'] ?? '' ) ),
 		'sources_n'      => (int) ( $ipo['sources_n'] ?? 0 ),
@@ -412,7 +419,9 @@ function ipob_data_write_hub_fields( $hub, $row ) {
 		'lot_size'     => (int) ( $row['lot_size'] ?? 0 ),
 		'open_date'    => sanitize_text_field( (string) ( $row['open_date'] ?? '' ) ),
 		'close_date'   => sanitize_text_field( (string) ( $row['close_date'] ?? '' ) ),
-		'listing_date' => sanitize_text_field( (string) ( $row['listing_date'] ?? '' ) ),
+		'listing_date'            => sanitize_text_field( (string) ( $row['listing_date'] ?? '' ) ),
+		'allotment_date_expected' => sanitize_text_field( (string) ( $row['allotment_date_expected'] ?? '' ) ),
+		'listing_date_expected'   => sanitize_text_field( (string) ( $row['listing_date_expected'] ?? '' ) ),
 		'gmp'          => null === ( $row['gmp'] ?? null ) ? '' : (float) $row['gmp'],
 		'gmp_updated'  => sanitize_text_field( (string) ( $row['gmp_updated'] ?? '' ) ),
 		'sources_n'    => (int) ( $row['sources_n'] ?? 0 ),

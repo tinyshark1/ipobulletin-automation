@@ -96,16 +96,8 @@ usort( $rows, function( $a, $b ) use ( $status_order ) {
 	</header>
 
 	<?php
-	$tr = function_exists( 'ipob_data_get' ) ? ( ipob_data_get()['data']['track_record'] ?? array() ) : array();
-	$tr_measured = isset( $tr['ipos_measured'] ) ? (int) $tr['ipos_measured'] : 0;
-	$tr_within10 = isset( $tr['within_10_count'] ) ? (int) $tr['within_10_count'] : ( ( $tr_measured > 0 && isset( $tr['within_10_pct'] ) ) ? (int) round( $tr_measured * floatval( $tr['within_10_pct'] ) / 100 ) : 0 );
-	if ( $tr_measured > 0 && $tr_within10 > 0 ) :
+	// A4: Track record banner hidden until computed from stored listing prices and verified database
 	?>
-		<div class="gmp-track-record-banner" style="display:inline-flex; align-items:center; gap:8px; margin-bottom:16px; padding:8px 14px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25); border-radius:6px; font-size:13px; color:var(--text-dark, #0f172a); font-weight:500;">
-			<span>🎯</span>
-			<span>Our GMP was within 10% of listing price for <strong><?php echo esc_html( $tr_within10 ); ?></strong> of <strong><?php echo esc_html( $tr_measured ); ?></strong> IPOs</span>
-		</div>
-	<?php endif; ?>
 
 	<div class="table-controls" style="margin-bottom:14px;">
 		<input type="search" id="ipob-table-search" placeholder="Search by company name…" class="ipob-search-input" style="padding:10px 14px; border:1px solid var(--border-color); border-radius:8px; width:100%; max-width:360px; font-size:14px;">
@@ -130,33 +122,82 @@ usort( $rows, function( $a, $b ) use ( $status_order ) {
 				<?php if ( ! empty( $rows ) ) : ?>
 					<?php foreach ( $rows as $r ) : ?>
 						<?php
-						$st = strtolower( $r['status'] );
-						$st_label = 'open' === $st ? 'Open' : ( 'upcoming' === $st ? 'Upcoming' : ( 'listed' === $st ? 'Listed' : 'Awaiting Listing' ) );
-						$st_badge = 'open' === $st ? 'status-pill-open' : 'badge-board';
-						$gmp_val = $r['gmp'] ?? null;
-						$gmp_pct = $r['gmp_percent'] ?? null;
+						$st = strtolower( $r['status'] ?? '' );
+						$is_listed = ( 'listed' === $st );
+
+						// Status logic (A4 §3): closed > 14 days without listing date is "Status unconfirmed"
+						$is_unconfirmed = ( in_array( $st, array( 'closed', 'awaiting-listing' ), true )
+							&& empty( $r['listing_date'] )
+							&& ! empty( $r['close_date'] )
+							&& ( time() - strtotime( $r['close_date'] ) > 14 * DAY_IN_SECONDS ) );
+
+						if ( $is_unconfirmed ) {
+							$st_label = 'Status unconfirmed';
+							$st_badge = 'badge-board';
+						} elseif ( $is_listed ) {
+							$st_label = 'Listed';
+							$st_badge = 'badge-board';
+						} elseif ( 'open' === $st ) {
+							$st_label = 'Open';
+							$st_badge = 'status-pill-open';
+						} elseif ( 'upcoming' === $st ) {
+							$st_label = 'Upcoming';
+							$st_badge = 'badge-board';
+						} else {
+							$st_label = 'Awaiting Listing';
+							$st_badge = 'badge-board';
+						}
+
+						// Listed rows (A4 §4): hide live GMP quote; show dash
+						$gmp_val = $is_listed ? null : ( $r['gmp'] ?? null );
+						$gmp_pct = $is_listed ? null : ( $r['gmp_percent'] ?? null );
+
+						// Est. listing price (A4 §2): show ONLY when a valid positive GMP exists
 						$est_price = '—';
-						if ( $gmp_val !== null && ! empty( $r['price_band'] ) ) {
-							preg_match_all( '/\d+/', (string) $r['price_band'], $matches );
-							if ( ! empty( $matches[0] ) ) {
-								$cap = floatval( end( $matches[0] ) );
-								$est_price = '₹' . ( $cap + floatval( $gmp_val ) );
+						if ( ! $is_listed && is_numeric( $gmp_val ) && (float) $gmp_val > 0 && ! empty( $r['price_band'] ) ) {
+							if ( preg_match_all( '/[\d,]+(?:\.\d+)?/', (string) $r['price_band'], $matches ) ) {
+								$nums = array_map( function( $v ) { return (float) str_replace( ',', '', $v ); }, $matches[0] );
+								$cap = end( $nums );
+								if ( $cap > 0 ) {
+									$est_price = '₹' . number_format( $cap + (float) $gmp_val );
+								}
 							}
 						}
+
+						// Close date column (A4 §4): must show issue close date, NEVER "Listed 28 Oct"
+						if ( ! empty( $r['close_date'] ) ) {
+							$close_date_col = function_exists( 'ipob_ist_format' ) ? ipob_ist_format( $r['close_date'], 'j M Y' ) : date( 'j M Y', strtotime( $r['close_date'] ) );
+						} elseif ( $is_listed ) {
+							$close_date_col = '—';
+						} else {
+							$close_date_col = 'TBA';
+						}
+
+						// Formatting (A4 §5): segment label SME and Mainboard; normalised price band
+						$segment_label = function_exists( 'ipob_format_segment' ) ? ipob_format_segment( $r['board'] ?? 'mainboard' ) : ucfirst( $r['board'] ?? 'mainboard' );
+						$band_formatted = function_exists( 'ipob_format_price_band_display' ) ? ipob_format_price_band_display( $r['price_band'] ?? '' ) : ( $r['price_band'] ?: '—' );
 						?>
 						<tr>
 							<td><strong><?php echo ipob_hub_link_html( $r['name'] ?? '', $r['slug'] ?? '' ); ?></strong></td>
-							<td><span class="badge-board"><?php echo esc_html( ucfirst( $r['board'] ?? 'mainboard' ) ); ?></span></td>
+							<td><span class="badge-board"><?php echo esc_html( $segment_label ); ?></span></td>
 							<td><span class="<?php echo esc_attr( $st_badge ); ?>"><?php echo esc_html( $st_label ); ?></span></td>
-							<td class="tnum"><?php echo esc_html( $r['price_band'] ?: '—' ); ?></td>
+							<td class="tnum"><?php echo esc_html( $band_formatted ); ?></td>
 							<td class="tnum" style="<?php echo ( $gmp_val !== null && 0.0 !== (float) $gmp_val ) ? 'color:var(--color-gain); font-weight:700;' : ''; ?>">
-								<?php echo esc_html( function_exists( 'ipob_gmp_display' ) ? ipob_gmp_display( $gmp_val ) : ( $gmp_val !== null ? '₹' . $gmp_val : 'No quote yet' ) ); ?>
+								<?php
+								if ( $is_listed ) {
+									echo '—';
+								} elseif ( function_exists( 'ipob_gmp_display' ) ) {
+									echo esc_html( ipob_gmp_display( $gmp_val ) );
+								} else {
+									echo ( $gmp_val !== null && 0.0 !== (float) $gmp_val ) ? ( '₹' . esc_html( $gmp_val ) ) : 'No quote yet';
+								}
+								?>
 							</td>
 							<td class="tnum"><?php echo esc_html( $est_price ); ?></td>
 							<td class="tnum" style="<?php echo ( $gmp_pct !== null && $gmp_pct >= 0 ) ? 'color:var(--color-gain); font-weight:700;' : ( $gmp_pct !== null ? 'color:var(--color-loss); font-weight:700;' : '' ); ?>">
-								<?php echo $gmp_pct !== null ? ( ( $gmp_pct >= 0 ? '+' : '' ) . esc_html( $gmp_pct ) . '%' ) : '—'; ?>
+								<?php echo ( ! $is_listed && $gmp_pct !== null ) ? ( ( $gmp_pct >= 0 ? '+' : '' ) . esc_html( $gmp_pct ) . '%' ) : '—'; ?>
 							</td>
-							<td class="tnum"><?php echo esc_html( ! empty( $r['close_date'] ) ? date( 'j M Y', strtotime( $r['close_date'] ) ) : ( ! empty( $r['listing_date'] ) ? ( 'Listed ' . date( 'j M', strtotime( $r['listing_date'] ) ) ) : 'TBA' ) ); ?></td>
+							<td class="tnum"><?php echo esc_html( $close_date_col ); ?></td>
 						</tr>
 					<?php endforeach; ?>
 				<?php else : ?>
