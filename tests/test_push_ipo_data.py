@@ -197,3 +197,48 @@ def test_api_bundle_enrichment():
     assert acme["exchange"] == "NSE Emerge"
     assert acme["board"] == "SME"
 
+
+
+def test_real_api_fixtures_merge():
+    import json
+    from pathlib import Path
+    fixtures_dir = Path(__file__).parent / "fixtures"
+    ipos_fixture = json.loads((fixtures_dir / "api_ipos.json").read_text(encoding="utf-8"))
+    gmp_fixture = json.loads((fixtures_dir / "api_gmp.json").read_text(encoding="utf-8"))
+    bridge_fixture = json.loads((fixtures_dir / "bridge_55_fixture.json").read_text(encoding="utf-8"))
+
+    bundle = {
+        "generated_at": "2026-10-31T14:30:00Z",
+        "gmp": gmp_fixture.get("data") or [],
+        "upcoming": [],
+    }
+
+    payload = pid.merge_api_and_cache(
+        api_bundle=bundle,
+        cache={},
+        bridge_data=bridge_fixture,
+        all_ipos=ipos_fixture,
+        record_rejects=False,
+    )
+
+    ipo_rows = payload.get("ipos", [])
+    assert len(ipo_rows) >= 55, f"Expected >= 55 rows, got {len(ipo_rows)}"
+
+    ex_count = sum(1 for r in ipo_rows if r.get("exchange"))
+    assert ex_count >= 23, f"Expected >= 23 exchanges, got {ex_count}"
+
+    price_count = sum(1 for r in ipo_rows if r.get("issue_price") is not None)
+    assert price_count >= 52, f"Expected >= 52 issue prices, got {price_count}"
+
+    # Verify no test rows leak into payload
+    test_names = [r["name"] for r in ipo_rows if pid.TEST_NAME_PATTERNS.search(r["name"])]
+    assert test_names == [], f"Found test names in payload: {test_names}"
+
+    # Verify real companies are preserved
+    names = {r["name"] for r in ipo_rows}
+    assert "Maxwell Engineering Solutions Limited" in names
+    assert "Nityas Gems" in names
+    assert "Shah Investor's" in names
+    assert "German Green Steel" in names
+    assert "R.K.Fashion" in names
+    assert "Papadmalji Agro" in names
