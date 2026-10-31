@@ -35,6 +35,7 @@ require_once IPOB_HUBS_DIR . 'includes/constituents.php';
 require_once IPOB_HUBS_DIR . 'includes/linking.php';
 require_once IPOB_HUBS_DIR . 'includes/merges.php';
 require_once IPOB_HUBS_DIR . 'includes/retirements.php';
+require_once IPOB_HUBS_DIR . 'includes/shortcodes.php';
 
 // After an update (zip upload skips the activation hook) refresh rewrite rules once per new version, after the
 // hub rules are registered (init priority 6).

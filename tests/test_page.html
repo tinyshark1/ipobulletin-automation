@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>IPO Bulletin - Live GMP & IPO List Shortcodes</title>
+	<style>
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			background-color: #f1f5f9;
+			color: #0f172a;
+			margin: 0;
+			padding: 2rem 1rem;
+		}
+		.test-container {
+			max-width: 1100px;
+			margin: 0 auto;
+			background: #ffffff;
+			padding: 2rem;
+			border-radius: 12px;
+			box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+		}
+		h1 {
+			margin-top: 0;
+			font-size: 1.75rem;
+			color: #0f172a;
+			border-bottom: 2px solid #e2e8f0;
+			padding-bottom: 0.75rem;
+		}
+		h2 {
+			font-size: 1.25rem;
+			color: #1e293b;
+			margin-top: 2rem;
+			margin-bottom: 0.5rem;
+		}
+		.shortcode-badge {
+			display: inline-block;
+			background: #e2e8f0;
+			color: #475569;
+			font-family: monospace;
+			padding: 0.2rem 0.5rem;
+			border-radius: 4px;
+			font-size: 0.85rem;
+			margin-bottom: 0.5rem;
+		}
+		/**
+ * IPO Bulletin Shortcodes Stylesheet
+ * Responsive data tables for [ipob_gmp_table] and [ipob_ipo_list].
+ * No external dependencies.
+ */
+
+.ipob-shortcode-wrap {
+	margin: 1.5rem 0 2rem;
+	width: 100%;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	color: #1e293b;
+}
+
+/* Responsive horizontal scrolling wrapper for mobile */
+.ipob-table-responsive {
+	width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Base table layout */
+.ipob-table {
+	width: 100%;
+	min-width: 600px;
+	border-collapse: collapse;
+	border-spacing: 0;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+	text-align: left;
+}
+
+.ipob-table thead {
+	background-color: #f8fafc;
+	border-bottom: 2px solid #e2e8f0;
+}
+
+.ipob-table th {
+	padding: 0.75rem 1rem;
+	font-weight: 600;
+	color: #475569;
+	white-space: nowrap;
+	font-size: 0.8125rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.ipob-table td {
+	padding: 0.75rem 1rem;
+	border-bottom: 1px solid #f1f5f9;
+	vertical-align: middle;
+	color: #1e293b;
+}
+
+.ipob-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.ipob-table tbody tr:hover {
+	background-color: #f8fafc;
+}
+
+/* Links inside tables */
+.ipob-table a {
+	color: #0284c7;
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.ipob-table a:hover {
+	text-decoration: underline;
+	color: #0369a1;
+}
+
+/* Column alignments & widths */
+.ipob-col-name {
+	min-width: 180px;
+}
+
+.ipob-col-symbol,
+.ipob-col-isin {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+	font-size: 0.875rem;
+	color: #334155;
+	white-space: nowrap;
+}
+
+.ipob-col-gmp,
+.ipob-col-gmp-pct,
+.ipob-col-price,
+.ipob-col-size {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.ipob-col-updated {
+	white-space: nowrap;
+	color: #64748b;
+	font-size: 0.875rem;
+}
+
+/* GMP color highlights */
+.ipob-gmp-positive {
+	color: #15803d;
+	font-weight: 600;
+}
+
+.ipob-gmp-negative {
+	color: #b91c1c;
+	font-weight: 600;
+}
+
+.ipob-gmp-neutral {
+	color: #64748b;
+}
+
+/* Status Badges */
+.ipob-status-badge {
+	display: inline-block;
+	padding: 0.2rem 0.55rem;
+	border-radius: 9999px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.ipob-status-open {
+	background-color: #dcfce7;
+	color: #15803d;
+	border: 1px solid #bbf7d0;
+}
+
+.ipob-status-upcoming {
+	background-color: #e0f2fe;
+	color: #0369a1;
+	border: 1px solid #bae6fd;
+}
+
+.ipob-status-closed {
+	background-color: #f1f5f9;
+	color: #64748b;
+	border: 1px solid #e2e8f0;
+}
+
+.ipob-status-listed {
+	background-color: #fef3c7;
+	color: #b45309;
+	border: 1px solid #fde68a;
+}
+
+/* Footer meta and disclaimer */
+.ipob-table-meta {
+	margin-top: 0.625rem;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.8125rem;
+	color: #64748b;
+}
+
+.ipob-table-meta p {
+	margin: 0;
+	line-height: 1.4;
+}
+
+.ipob-disclaimer {
+	font-style: italic;
+}
+
+/* Fallback & Empty State */
+.ipob-shortcode-unavailable,
+.ipob-shortcode-empty {
+	padding: 1rem 1.25rem;
+	margin: 1.5rem 0;
+	background-color: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	color: #475569;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+	.ipob-table-responsive {
+		border-radius: 6px;
+	}
+	.ipob-table th,
+	.ipob-table td {
+		padding: 0.625rem 0.75rem;
+	}
+	.ipob-table-meta {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.25rem;
+	}
+}
+
+	</style>
+</head>
+<body>
+	<div class="test-container">
+		<h1>IPO Bulletin Live Data Shortcodes</h1>
+		
+		<section>
+			<h2>Grey Market Premium (GMP) Table</h2>
+			<div class="shortcode-badge">[ipob_gmp_table]</div>
+			<div class="ipob-shortcode-wrap ipob-gmp-table-wrap">
+	<div class="ipob-table-responsive" tabindex="0" role="region" aria-label="Latest GMP Observations Table">
+		<table class="ipob-table ipob-gmp-table">
+			<thead>
+				<tr>
+					<th scope="col">IPO Name</th>
+					<th scope="col">Symbol</th>
+					<th scope="col">GMP (Rs)</th>
+					<th scope="col">GMP (%)</th>
+					<th scope="col">Last Updated</th>
+				</tr>
+			</thead>
+			<tbody>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>BLS Polymers Limited</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							BLSPOLY						</td>
+						<td class="ipob-col-gmp ipob-gmp-positive">
+							+₹69						</td>
+						<td class="ipob-col-gmp-pct ipob-gmp-positive">
+							+46.00%						</td>
+						<td class="ipob-col-updated">
+							31 Oct 2026, 9:00 PM IST						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Maxwell Engineering Solutions Limited</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							MAXENGS						</td>
+						<td class="ipob-col-gmp ipob-gmp-positive">
+							+₹70						</td>
+						<td class="ipob-col-gmp-pct ipob-gmp-positive">
+							+44.30%						</td>
+						<td class="ipob-col-updated">
+							31 Oct 2026, 9:00 PM IST						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Maxwell Engineering Open</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-gmp ipob-gmp-positive">
+							+₹70						</td>
+						<td class="ipob-col-gmp-pct ipob-gmp-positive">
+							+44.30%						</td>
+						<td class="ipob-col-updated">
+							31 Oct 2026, 9:00 PM IST						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>HGS (India) Limited</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							HGSINDIALT						</td>
+						<td class="ipob-col-gmp ipob-gmp-positive">
+							+₹30						</td>
+						<td class="ipob-col-gmp-pct ipob-gmp-positive">
+							+25.00%						</td>
+						<td class="ipob-col-updated">
+							31 Oct 2026, 9:00 PM IST						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>HGS (India) Open</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-gmp ipob-gmp-positive">
+							+₹30						</td>
+						<td class="ipob-col-gmp-pct ipob-gmp-positive">
+							+25.00%						</td>
+						<td class="ipob-col-updated">
+							31 Oct 2026, 9:00 PM IST						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Acme India Industries</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-gmp ipob-gmp-positive">
+							+₹43						</td>
+						<td class="ipob-col-gmp-pct ipob-gmp-positive">
+							+21.94%						</td>
+						<td class="ipob-col-updated">
+							31 Oct 2026, 9:00 PM IST						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Bombay Coated and Special Steels Limited</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							BCSSL						</td>
+						<td class="ipob-col-gmp ipob-gmp-positive">
+							+₹8.50						</td>
+						<td class="ipob-col-gmp-pct ipob-gmp-positive">
+							+10.37%						</td>
+						<td class="ipob-col-updated">
+							31 Oct 2026, 9:00 PM IST						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>SFC Environmental Technologies Limited</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							SFCTECH						</td>
+						<td class="ipob-col-gmp ipob-gmp-positive">
+							+₹21.75						</td>
+						<td class="ipob-col-gmp-pct ipob-gmp-positive">
+							+6.59%						</td>
+						<td class="ipob-col-updated">
+							31 Oct 2026, 9:00 PM IST						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>M. K. Sons Fine Jewels Limited</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							MKSONS						</td>
+						<td class="ipob-col-gmp ipob-gmp-positive">
+							+₹8.75						</td>
+						<td class="ipob-col-gmp-pct ipob-gmp-positive">
+							+5.40%						</td>
+						<td class="ipob-col-updated">
+							31 Oct 2026, 9:00 PM IST						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Shellz India</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-gmp ipob-gmp-positive">
+							+₹7						</td>
+						<td class="ipob-col-gmp-pct ipob-gmp-positive">
+							+3.91%						</td>
+						<td class="ipob-col-updated">
+							31 Oct 2026, 9:00 PM IST						</td>
+					</tr>
+							</tbody>
+		</table>
+	</div>
+	<div class="ipob-table-meta">
+		<p class="ipob-data-timestamp">
+			Data as of 31 Oct 2026, 9:24 PM IST		</p>
+		<p class="ipob-disclaimer">
+			Grey market premium (GMP) is indicative and for educational purposes only.		</p>
+	</div>
+</div>
+
+		</section>
+
+		<section style="margin-top: 2.5rem;">
+			<h2>Upcoming IPOs List</h2>
+			<div class="shortcode-badge">[ipob_ipo_list status="upcoming"]</div>
+			<div class="ipob-shortcode-wrap ipob-ipo-list-wrap">
+	<div class="ipob-table-responsive" tabindex="0" role="region" aria-label="IPOs List Table">
+		<table class="ipob-table ipob-ipo-list-table">
+			<thead>
+				<tr>
+					<th scope="col">Company Name</th>
+					<th scope="col">Symbol</th>
+					<th scope="col">ISIN</th>
+					<th scope="col">Status</th>
+					<th scope="col">Price Band</th>
+					<th scope="col">Issue Size</th>
+				</tr>
+			</thead>
+			<tbody>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Paras Healthcare Limited</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹660 – ₹693						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Vedant Poly Fabs Limited</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹88 – ₹94						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>TNA Solutions</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹70						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Paramount Syntex</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹127						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Acme India Industries</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹196						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Sollfege Smart Electronics</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹55						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>SJP Ultrasonic</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹67						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Shree TNB Polymers</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹53						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Dove Soft</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹111						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Omara Ventures India</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹311						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>EverestIMS Technologies</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹85						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Black Opal Consultants</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹197						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Vans Electroengineerings</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹118						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Shivchem Agro</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹62						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Pind Hospitality</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹99						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Acme Universal Safezone 9</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹71						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Dudani Retail</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹29						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Sai Urja Indo</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹113						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Peshwa Wheat</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹101						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Roopa Screen</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹64						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>S.K.Offset</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹125						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Liqvd Digital</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹54						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Unitec Fibres</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹88						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Himalaya Nutravedics</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹106						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Anand Seamless</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹72						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Robokidz Eduventures</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹106						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>FX Multitech</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹116						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Vivekanand Cotspin</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹37						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Nityas Gems Closed</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹75						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Shah Investor&#039;s Closed</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹167						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>German Green Steel Closed</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹139						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>R.K.Fashion Open</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹82						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Omara Ventures Open</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹311						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Papadmalji Agro Closed</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹72						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>₹0</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							—						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Acme Universal Closed</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹71						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>₹1</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹1.01						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Bench Mark Infotech Closed</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹110						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>₹32</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹28.32						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Omara Ventures Closed</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹311						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>R.K.Fashion Closed</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹82						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Ravita Engineering Upcoming</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹112						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Zetwerk Manufacturing Upcoming</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							—						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Bonfigloli Transmissions</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							—						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Tonbo Imaging Upcoming</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							—						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Sahajanand Medical Upcoming</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							—						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Zetwerk Upcoming</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹151						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Sahjanand Medical Upcoming</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹344						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Shellz India</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹179						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>HD Fire Protect Open</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹271						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Ravita Engineering Open</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹112						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Bonfiglioli Transmissions Open</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹586						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Tonbo Imaging Open</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹700						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Zetwerk Open</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹151						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Sahajanand Medical Open</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹344						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Ravita Engineering Closed</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹112						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Core4 Engineers</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹93						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Tonbo Imaging Closed</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹700						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Zetwerk Closed</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹151						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Sahajanand Medical Closed</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹344						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Carver Roboweld</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							—						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Wiscon Industries</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹204						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Antala Industries</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹67						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Ajwa Projects</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹203						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Vectras Enprocon</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹105						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Johnsoncab Electricals</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹200						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>HGS (India) Upcoming</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹120						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Maxwell Engineering Upcoming</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹158						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>HGS (India) Open</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹120						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>Maxwell Engineering Open</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹158						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+									<tr>
+						<td class="ipob-col-name">
+															<strong>₹6</strong>
+													</td>
+						<td class="ipob-col-symbol">
+							—						</td>
+						<td class="ipob-col-isin">
+							—						</td>
+						<td class="ipob-col-status">
+							<span class="ipob-status-badge ipob-status-upcoming">
+								Upcoming							</span>
+						</td>
+						<td class="ipob-col-price">
+							₹3.70						</td>
+						<td class="ipob-col-size">
+							—						</td>
+					</tr>
+							</tbody>
+		</table>
+	</div>
+	<div class="ipob-table-meta">
+		<p class="ipob-data-timestamp">
+			Data as of 31 Oct 2026, 9:24 PM IST		</p>
+	</div>
+</div>
+
+		</section>
+	</div>
+</body>
+</html>
