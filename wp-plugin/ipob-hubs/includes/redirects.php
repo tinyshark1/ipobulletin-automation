@@ -86,6 +86,10 @@ add_action( 'template_redirect', function () {
 	if ( '' === $path ) {
 		return;
 	}
+	if ( 'gmp' === $path ) {
+		wp_safe_redirect( home_url( '/gmp-updates/' ), 301 );
+		exit;
+	}
 	if ( 0 === strpos( $path, 'gmp-update/' ) ) {
 		$new_path = preg_replace( '#^gmp-update/#', 'gmp-updates/', $path );
 		wp_safe_redirect( home_url( '/' . $new_path . '/' ), 301 );
