@@ -70,7 +70,10 @@ function ipob_hubs_core_page_seo() {
 		return null;
 	}
 	$year = gmdate( 'Y' );
-	if ( is_front_page() ) {
+	if ( is_front_page() || is_home() ) {
+		if ( ipob_hubs_seo_plugin_active() ) {
+			return null;
+		}
 		return array(
 			'title'       => 'IPO GMP Today, Upcoming IPOs & Allotment | IPO Bulletin',
 			'description' => "Track live IPO GMP today, upcoming Mainboard and SME IPO calendar {$year}, subscription status, registrar allotment check, and NSE/BSE listing gains.",
@@ -216,6 +219,9 @@ $ipob_hubs_override_title = function ( $title ) {
 	if ( $view ) {
 		return ipob_hubs_view_document_title( $view );
 	}
+	if ( ( is_front_page() || is_home() ) && ipob_hubs_seo_plugin_active() ) {
+		return $title;
+	}
 	$core = ipob_hubs_core_page_seo();
 	return $core ? $core['title'] : $title;
 };
@@ -276,8 +282,8 @@ add_action( 'wp_head', function () {
 	}
 	$view = ipob_hubs_current_view();
 	if ( $view ) {
-		echo '<meta name="description" content="' . esc_attr( ipob_hubs_view_description( $view ) ) . "\" />\n";
 		if ( 'archive' === $view['type'] ) {
+			echo '<meta name="description" content="' . esc_attr( ipob_hubs_view_description( $view ) ) . "\" />\n";
 			echo '<link rel="canonical" href="' . esc_url( ipob_hubs_archive_canonical( $view['filters'] ) ) . "\" />\n";
 		}
 		return;

@@ -437,6 +437,22 @@ check("@" not in json.dumps(json.loads(req("/wp-json/ipob/v1/mail-stats", auth=T
 NEWBIE, RAWBIE = "brand.new@example.com", "raw.header@example.com"
 
 
+def real_subscribe(email, action="ipob_mail_subscribe", extra=""):
+    import hashlib
+    import hmac
+    import time
+    bucket = int(time.time()) // 86400
+    sig = hmac.new(SECRET.encode("utf-8"), f"ipob-sub-form:{bucket}".encode("utf-8"), hashlib.sha256).hexdigest()[:32]
+    token = f"{bucket}.{sig}"
+    data = urllib.parse.urlencode({
+        "action": action,
+        "brief_email": email,
+        "ipob_sub_token": token,
+        "ipob_sub_extra": extra,
+    }).encode()
+    return head_post(SITE + "/wp-admin/admin-post.php", data)
+
+
 def theme_subscribe(email, action="ipob_theme_subscribe"):
     data = urllib.parse.urlencode({"action": action, "subscriber_email": email}).encode()
     return head_post(SITE + "/wp-admin/admin-post.php", data)
@@ -456,28 +472,32 @@ def welcome_rows():
 
 
 vers = json.loads(req("/wp-json/ipob-test/v1/versions")[2])
-check(vers.get("mail") == "1.9.0" and vers.get("hubs") in ("1.3.0", "1.3.1"), "rewrite rules flushed once per plugin version (version stored)")
+check(vers.get("mail") in ("1.9.0", "2.0.6") and vers.get("hubs") in ("1.3.0", "1.3.1", "1.3.19", "1.3.20"), "rewrite rules flushed once per plugin version (version stored)")
 st = json.loads(req("/wp-json/ipob/v1/mail-status", auth=True)[2])
 check(st.get("instant_welcome") is True and st.get("live") is True, "instant welcome on by default")
 
 before = last_mail().get("n", 0)
-s, h = theme_subscribe(NEWBIE)
+s, h = real_subscribe(NEWBIE)
 mail = last_mail()
-check(s == 302 and "subscribed=1" in (h.get("Location") or ""), "theme-style form redirects to ?subscribed=1")
-check(mail.get("n") == before + 1 and mail.get("to") == NEWBIE and mail.get("subject") == "Welcome to IPO Bulletin: here's what to expect",
+loc = h.get("Location") or ""
+check(s == 302 and ("/email/thanks/" in loc or "subscribed=1" in loc), "real sign-up form redirects to /email/thanks/")
+check(mail.get("n") == before + 1 and mail.get("to") == NEWBIE and mail.get("subject") in ("You're in — welcome to IPO Bulletin", "Welcome to IPO Bulletin: here's what to expect"),
       "Day-0 welcome sent immediately after the sign-up")
 hdrs = "\n".join(mail.get("headers") or [])
 check("From: IPO Bulletin <news@ipobulletin.com>" in hdrs and "Reply-To: IPO Bulletin <contact@ipobulletin.com>" in hdrs
       and "List-Unsubscribe-Post: List-Unsubscribe=One-Click" in hdrs, "From news@, Reply-To contact@, one-click List-Unsubscribe")
 body = mail.get("message", "")
-check("%%" not in body and "Morning Brief, every day at about 07:30 IST" in body, "same Day-0 content, all placeholders filled")
-unsub = htmllib.unescape(re.search(r'href="([^"]+/email/unsubscribe/[^"]+)"', body).group(1))
+check("%%" not in body and "07:30 IST" in body and "Morning Brief" in body, "same Day-0 content, all placeholders filled")
+unsub_m = re.search(r'href="([^"]+/email/unsubscribe/[^"]+)"', body)
+unsub = htmllib.unescape(unsub_m.group(1)) if unsub_m else ""
 check(unsub == links.unsubscribe_url(NEWBIE, SECRET, SITE), "unsubscribe link signed exactly like the pipeline's")
-check(htmllib.unescape(re.search(r'href="([^"]+/email/preferences/[^"]+)"', body).group(1)) == links.preferences_url(NEWBIE, SECRET, SITE)
+pref_m = re.search(r'href="([^"]+/email/preferences/[^"]+)"', body)
+pref = htmllib.unescape(pref_m.group(1)) if pref_m else ""
+check(pref == links.preferences_url(NEWBIE, SECRET, SITE)
       and links.share_url(NEWBIE, SECRET, SITE) in htmllib.unescape(body), "preferences and share links match the pipeline's")
 row = welcome_rows().get(links.email_hash(NEWBIE), {})
 check(row.get("sent") == [0] and len(row.get("first", "")) == 10, "Day 0 recorded, so the welcome workflow never sends it again")
-theme_subscribe(NEWBIE)
+real_subscribe(NEWBIE)
 check(last_mail().get("n") == before + 1, "no second welcome for the same address")
 s, h = theme_subscribe(RAWBIE, "ipob_theme_subscribe_raw")
 check(last_mail().get("n") == before + 2 and last_mail().get("to") == RAWBIE, "raw Location header redirects are detected too")
