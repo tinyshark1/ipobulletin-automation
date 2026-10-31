@@ -102,13 +102,8 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 						<span class="trust-item">📊 Market data via IPO Bulletin</span>
 					<?php endif; ?>
 					<?php
-					$hero_time = get_the_time( 'H:i', $hero_post );
-					if ( empty( $hero_time ) && ! empty( $hero_post->post_date ) ) {
-						$hero_ts = strtotime( str_replace( 'T', ' ', $hero_post->post_date ) );
-						if ( $hero_ts ) {
-							$hero_time = date( 'H:i', $hero_ts );
-						}
-					}
+					$hero_gmt_ts = get_post_time( 'U', true, $hero_post->ID );
+					$hero_time = $hero_gmt_ts ? ( function_exists( 'ipob_ist_format' ) ? ipob_ist_format( $hero_gmt_ts, 'H:i' ) : date( 'H:i', $hero_gmt_ts ) ) : get_the_time( 'H:i', $hero_post );
 					?>
 					<?php if ( ! empty( $hero_time ) ) : ?>
 						<span class="trust-item">⏱️ <?php echo esc_html( $hero_time ); ?> IST</span>
@@ -124,17 +119,17 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 					<?php if ( ! empty( $market['status'] ) && 'Open' === $market['status'] ) : ?>
 						<span class="status-pill-open"><span class="pulse-dot"></span> Trading Active</span>
 					<?php else : ?>
-						<span class="status-pill-closed" style="font-size:12px; color:var(--text-muted); font-weight:600;">Market closed</span>
+						<span class="status-pill-closed" style="font-size:12px; color:var(--text-muted); font-weight:600;">Market closed (<?php echo esc_html( $market['status_text'] ?? 'Last close' ); ?>)</span>
 					<?php endif; ?>
 				</div>
 				<div class="quick-stat-row">
 					<span class="quick-stat-label">USD / INR</span>
-					<span class="quick-stat-val tnum"><?php echo ( ! empty( $market['usdinr'] ) && '—' !== $market['usdinr'] ) ? ( '₹' . esc_html( $market['usdinr'] ) ) : '—'; ?></span>
+					<span class="quick-stat-val tnum"><?php echo ( ! empty( $market['usdinr'] ) && '—' !== $market['usdinr'] && 'Data updating' !== $market['usdinr'] ) ? ( '₹' . esc_html( $market['usdinr'] ) ) : 'Data updating'; ?></span>
 				</div>
 				<div class="quick-stat-row">
 					<span class="quick-stat-label">Nifty 50</span>
 					<span class="quick-stat-val tnum">
-						<?php echo esc_html( $market['nifty50'] ?? '—' ); ?>
+						<?php echo esc_html( ! empty( $market['nifty50'] ) && '—' !== $market['nifty50'] ? $market['nifty50'] : 'Data updating' ); ?>
 						<?php if ( ! empty( $market['nifty_chg'] ) && '—' !== $market['nifty_chg'] ) : ?>
 							<?php $is_down = strpos( $market['nifty_chg'], '-' ) === 0; ?>
 							<span style="color:var(<?php echo $is_down ? '--color-loss' : '--color-gain'; ?>); font-size:12px;"><?php echo esc_html( $market['nifty_chg'] ); ?></span>
@@ -144,7 +139,7 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 				<div class="quick-stat-row">
 					<span class="quick-stat-label">Sensex</span>
 					<span class="quick-stat-val tnum">
-						<?php echo esc_html( $market['sensex'] ?? '—' ); ?>
+						<?php echo esc_html( ! empty( $market['sensex'] ) && '—' !== $market['sensex'] ? $market['sensex'] : 'Data updating' ); ?>
 						<?php if ( ! empty( $market['sensex_chg'] ) && '—' !== $market['sensex_chg'] ) : ?>
 							<?php $is_down = strpos( $market['sensex_chg'], '-' ) === 0; ?>
 							<span style="color:var(<?php echo $is_down ? '--color-loss' : '--color-gain'; ?>); font-size:12px;"><?php echo esc_html( $market['sensex_chg'] ); ?></span>
@@ -161,7 +156,11 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 					</a>
 				</div>
 				<div style="font-size:11px; color:var(--text-muted); margin-top:8px; text-align:center; line-height:1.4;">
-					Data as of <?php echo esc_html( $market['timestamp'] ?? '—' ); ?><br>
+					<?php if ( ! empty( $market['status'] ) && 'Open' === $market['status'] ) : ?>
+						Data as of <?php echo esc_html( ! empty( $market['timestamp'] ) && '—' !== $market['timestamp'] ? $market['timestamp'] : 'Data updating' ); ?><br>
+					<?php else : ?>
+						<?php echo esc_html( $market['status_text'] ?? ( 'Last close, ' . ( $market['close_date'] ?? '30 Oct' ) ) ); ?><br>
+					<?php endif; ?>
 					<span style="font-size:10px; color:var(--text-light);">Market data via IPO Bulletin</span>
 				</div>
 			</div>

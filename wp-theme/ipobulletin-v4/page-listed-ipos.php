@@ -53,12 +53,41 @@ usort( $listed_ipos, function ( $a, $b ) {
 			<tbody>
 				<?php if ( ! empty( $listed_ipos ) ) : ?>
 					<?php foreach ( $listed_ipos as $l ) : ?>
+					<?php
+					$issue_p = ( isset( $l['issue_price'] ) && is_numeric( $l['issue_price'] ) && (float) $l['issue_price'] > 0 )
+						? (float) $l['issue_price'] : null;
+					$close_p = ( isset( $l['listing_close'] ) && is_numeric( $l['listing_close'] ) && (float) $l['listing_close'] > 0 )
+						? (float) $l['listing_close']
+						: ( ( isset( $l['listing_price'] ) && is_numeric( $l['listing_price'] ) && (float) $l['listing_price'] > 0 ) ? (float) $l['listing_price'] : null );
+
+					$gain_str = 'Listing data updating';
+					$gain_cls = '';
+					if ( $issue_p !== null && $close_p !== null && $issue_p > 0 ) {
+						$calc_pct = ( ( $close_p - $issue_p ) / $issue_p ) * 100;
+						$gain_str = sprintf( '%+.2f%%', $calc_pct );
+						$gain_cls = $calc_pct >= 0 ? 'color:var(--color-gain);' : 'color:var(--color-loss);';
+					} elseif ( isset( $l['listing_gain_pct'] ) && is_numeric( $l['listing_gain_pct'] ) ) {
+						$calc_pct = (float) $l['listing_gain_pct'];
+						$gain_str = sprintf( '%+.2f%%', $calc_pct );
+						$gain_cls = $calc_pct >= 0 ? 'color:var(--color-gain);' : 'color:var(--color-loss);';
+					}
+
+					$date_str = ! empty( $l['listing_date'] )
+						? ( function_exists( 'ipob_ist_format' ) ? ipob_ist_format( $l['listing_date'], 'j M Y' ) : date( 'j M Y', strtotime( $l['listing_date'] ) ) )
+						: 'Listing data updating';
+					?>
 					<tr>
 						<td><strong><?php echo ipob_hub_link_html( $l['name'] ?? '', $l['slug'] ?? '' ); ?></strong></td>
-						<td class="tnum"><?php echo esc_html( ! empty( $l['listing_date'] ) ? date( 'j M Y', strtotime( $l['listing_date'] ) ) : '—' ); ?></td>
-						<td class="tnum"><?php echo ! empty( $l['issue_price'] ) ? ( '₹' . esc_html( $l['issue_price'] ) ) : '—'; ?></td>
-						<td class="tnum"><?php echo ! empty( $l['listing_price'] ) ? ( '₹' . esc_html( $l['listing_price'] ) ) : '—'; ?></td>
-						<td class="tnum" style="<?php echo ( ! empty( $l['gain_pct'] ) && '—' !== $l['gain_pct'] ) ? ( strpos( (string)$l['gain_pct'], '-' ) === 0 ? 'color:var(--color-loss);' : 'color:var(--color-gain);' ) : ''; ?> font-weight:700;"><?php echo esc_html( $l['gain_pct'] ?? '—' ); ?></td>
+						<td class="tnum"><?php echo esc_html( $date_str ); ?></td>
+						<td class="tnum"><?php echo $issue_p !== null ? ( '₹' . esc_html( number_format( $issue_p, 2 ) ) ) : '<span style="color:var(--text-muted); font-size:12px;">Listing data updating</span>'; ?></td>
+						<td class="tnum"><?php echo $close_p !== null ? ( '₹' . esc_html( number_format( $close_p, 2 ) ) ) : '<span style="color:var(--text-muted); font-size:12px;">Listing data updating</span>'; ?></td>
+						<td class="tnum" style="<?php echo esc_attr( $gain_cls ); ?> font-weight:700;">
+							<?php if ( '' !== $gain_cls ) : ?>
+								<?php echo esc_html( $gain_str ); ?>
+							<?php else : ?>
+								<span style="color:var(--text-muted); font-size:12px; font-weight:normal;">Listing data updating</span>
+							<?php endif; ?>
+						</td>
 					</tr>
 					<?php endforeach; ?>
 				<?php else : ?>
@@ -71,6 +100,10 @@ usort( $listed_ipos, function ( $a, $b ) {
 			</tbody>
 		</table>
 	</div>
+
+	<p style="font-size:12px; color:var(--text-muted); margin-top:16px; line-height:1.5;">
+		Source: Official NSE &amp; BSE trading debut records. Data as of <?php echo esc_html( function_exists( 'ipob_ist_format' ) ? ipob_ist_format( 'now', 'j M Y, H:i' ) : date( 'j M Y, H:i' ) ); ?> IST.
+	</p>
 	</main>
 </div>
 

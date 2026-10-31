@@ -224,9 +224,120 @@ function ipob_format_crore( $val ) {
 	}
 }
 
+/** ---------- Helper: IST Time Formatter (Single Source of Truth, A2) ---------- */
+if ( ! function_exists( 'ipob_ist_format' ) ) {
+	function ipob_ist_format( $ts_or_iso = null, $fmt = 'j M Y, H:i' ) {
+		$tz = new DateTimeZone( 'Asia/Kolkata' );
+		if ( empty( $ts_or_iso ) || 'now' === $ts_or_iso ) {
+			$dt = new DateTimeImmutable( 'now', $tz );
+		} elseif ( $ts_or_iso instanceof DateTimeInterface ) {
+			$dt = DateTimeImmutable::createFromInterface( $ts_or_iso )->setTimezone( $tz );
+		} elseif ( is_numeric( $ts_or_iso ) ) {
+			$dt = ( new DateTimeImmutable( '@' . (int) $ts_or_iso ) )->setTimezone( $tz );
+		} else {
+			try {
+				$str = trim( (string) $ts_or_iso );
+				if ( stripos( $str, 'IST' ) !== false ) {
+					$cleaned = trim( str_ireplace( 'IST', '', $str ) );
+					$dt = new DateTimeImmutable( $cleaned, $tz );
+				} elseif ( preg_match( '/(Z|[+-]\\d{2}(:?\\d{2})?)$/i', $str ) ) {
+					$dt = ( new DateTimeImmutable( $str ) )->setTimezone( $tz );
+				} else {
+					$dt = ( new DateTimeImmutable( $str, new DateTimeZone( 'UTC' ) ) )->setTimezone( $tz );
+				}
+			} catch ( Exception $e ) {
+				return '';
+			}
+		}
+		return $dt->format( $fmt );
+	}
+}
+
 /** ---------- Helper: Live Automated Current Time (IST) ---------- */
 function ipob_get_current_ist_time() {
-	return wp_date( 'j M Y, H:i', current_time( 'timestamp' ), new DateTimeZone( 'Asia/Kolkata' ) ) . ' IST';
+	return ipob_ist_format( 'now', 'j M Y, H:i' ) . ' IST';
+}
+
+/** ---------- Helper: Slug Alias Map for Company Pages (A5) ---------- */
+if ( ! function_exists( 'ipob_get_slug_alias_map' ) ) {
+	function ipob_get_slug_alias_map() {
+		return array(
+			'edelalts-ipo'                  => 'eaaa-india-alternatives',
+			'edelalts'                      => 'eaaa-india-alternatives',
+			'eaaa-india-alternatives-ipo'   => 'eaaa-india-alternatives',
+			'tonbo-imaging-ipo'             => 'tonbo-imaging-india',
+			'tonbo-imaging'                 => 'tonbo-imaging-india',
+			'zetwerk-ipo'                   => 'zetwerk-manufacturing-businesses',
+			'zetwerk'                       => 'zetwerk-manufacturing-businesses',
+			'zetwerk-manufacturing-ipo'     => 'zetwerk-manufacturing-businesses',
+			'paras-healthcare-ipo'          => 'paras-healthcare-open',
+			'paras-healthcare'              => 'paras-healthcare-open',
+			'sahajanand-medical-ipo'        => 'sahajanand-medical-technologies',
+			'bonfiglioli-transmissions-ipo' => 'bonfiglioli-transmissions-closed',
+			'jio-platforms-ipo'             => 'jio-platform',
+			'jio-platforms'                 => 'jio-platform',
+			'reliance-jio-platforms-ipo'    => 'jio-platform',
+			'ravita-engg-ipo'               => 'ravita-engineering-services',
+			'ravita-engg-nse-sme-ipo'       => 'ravita-engineering-services',
+			'hd-fire-protect-ipo'           => 'hd-fire-protect-closed',
+			'nse-ipo'                       => 'national-stock-exchange-of-india',
+			'national-stock-exchange-ipo'   => 'national-stock-exchange-of-india',
+		);
+	}
+}
+
+if ( ! function_exists( 'ipob_resolve_api_slug' ) ) {
+	function ipob_resolve_api_slug( $slug ) {
+		$slug = trim( (string) $slug );
+		$map  = ipob_get_slug_alias_map();
+		if ( isset( $map[ $slug ] ) ) {
+			return $map[ $slug ];
+		}
+		if ( substr( $slug, -4 ) === '-ipo' ) {
+			$base = substr( $slug, 0, -4 );
+			if ( isset( $map[ $base ] ) ) {
+				return $map[ $base ];
+			}
+		}
+		return $slug;
+	}
+}
+
+/** ---------- Helper: Format Market Segment Label (A4) ---------- */
+if ( ! function_exists( 'ipob_format_segment' ) ) {
+	function ipob_format_segment( $board ) {
+		$b = strtolower( trim( (string) $board ) );
+		if ( false !== strpos( $b, 'sme' ) ) {
+			return 'SME';
+		}
+		return 'Mainboard';
+	}
+}
+
+/** ---------- Helper: Normalise Price Band Display (A4) ---------- */
+if ( ! function_exists( 'ipob_format_price_band_display' ) ) {
+	function ipob_format_price_band_display( $band ) {
+		$band = trim( (string) $band );
+		if ( '' === $band || '—' === $band || '-' === $band ) {
+			return '—';
+		}
+		if ( preg_match_all( '/[\d,]+(?:\.\d+)?/', $band, $m ) ) {
+			$nums = array_map( function( $v ) {
+				return (float) str_replace( ',', '', $v );
+			}, $m[0] );
+			if ( count( $nums ) >= 2 ) {
+				$min = $nums[0];
+				$max = $nums[1];
+				if ( $min === $max ) {
+					return '₹' . number_format( $min ) . ' (fixed)';
+				}
+				return '₹' . number_format( $min ) . ' to ₹' . number_format( $max );
+			} elseif ( count( $nums ) === 1 ) {
+				return '₹' . number_format( $nums[0] ) . ' (fixed)';
+			}
+		}
+		return $band;
+	}
 }
 
 /** ---------- Helper: Live Market Data with Timestamp ---------- */
@@ -236,67 +347,79 @@ function ipob_get_live_market_status() {
 	$source = ! empty( $indices['_source'] ) ? $indices['_source'] : 'IPO Bulletin';
 	$timestamp = ! empty( $indices['_updated_at_ist'] ) ? $indices['_updated_at_ist'] : '';
 
-	if ( empty( $timestamp ) ) {
-		if ( ! empty( $indices['NIFTY 50']['as_of'] ) ) {
-			$timestamp = $indices['NIFTY 50']['as_of'];
-		} elseif ( ! empty( $indices['NIFTY 50']['time'] ) ) {
-			$timestamp = wp_date( 'j M Y, H:i', (int) $indices['NIFTY 50']['time'], new DateTimeZone( 'Asia/Kolkata' ) ) . ' IST';
-		} elseif ( ! empty( $indices['SENSEX']['time'] ) ) {
-			$timestamp = wp_date( 'j M Y, H:i', (int) $indices['SENSEX']['time'], new DateTimeZone( 'Asia/Kolkata' ) ) . ' IST';
-		} else {
-			$timestamp = function_exists( 'ipob_get_current_ist_time' ) ? ipob_get_current_ist_time() : ( wp_date( 'j M Y, H:i', current_time( 'timestamp' ), new DateTimeZone( 'Asia/Kolkata' ) ) . ' IST' );
-		}
-	}
-
 	$is_open = function_exists( 'ipob_is_market_open' ) ? ipob_is_market_open( 'nse' ) : false;
 	$status  = $is_open ? 'Open' : 'Closed';
 
-	$nifty50_val = ( isset( $indices['NIFTY 50']['value'] ) && '—' !== $indices['NIFTY 50']['value'] && null !== $indices['NIFTY 50']['value'] )
-		? number_format( (float) $indices['NIFTY 50']['value'], 2 ) : '—';
+	$close_ts   = ! empty( $indices['NIFTY 50']['time'] ) ? $indices['NIFTY 50']['time'] : ( ! empty( $indices['_cached_at'] ) ? $indices['_cached_at'] : null );
+	$close_date = $close_ts ? ipob_ist_format( $close_ts, 'j M' ) : ( ! empty( $indices['_updated_at_ist'] ) ? ipob_ist_format( $indices['_updated_at_ist'], 'j M' ) : '30 Oct' );
+
+	if ( ! $is_open ) {
+		$status_text = 'Last close, ' . $close_date;
+		$timestamp   = 'Last close, ' . ( $close_ts ? ( ipob_ist_format( $close_ts, 'j M, H:i' ) . ' IST' ) : $close_date );
+	} else {
+		$status_text = $indices['_status_text'] ?? 'Live';
+		if ( empty( $timestamp ) ) {
+			if ( ! empty( $indices['NIFTY 50']['as_of'] ) ) {
+				$timestamp = $indices['NIFTY 50']['as_of'];
+			} elseif ( ! empty( $indices['NIFTY 50']['time'] ) ) {
+				$timestamp = ipob_ist_format( $indices['NIFTY 50']['time'], 'j M Y, H:i' ) . ' IST';
+			} elseif ( ! empty( $indices['SENSEX']['time'] ) ) {
+				$timestamp = ipob_ist_format( $indices['SENSEX']['time'], 'j M Y, H:i' ) . ' IST';
+			} else {
+				$timestamp = ipob_get_current_ist_time();
+			}
+		}
+	}
+
+	$format_val = function( $key ) use ( $indices ) {
+		if ( isset( $indices[ $key ]['value'] ) && is_numeric( $indices[ $key ]['value'] ) ) {
+			return number_format( (float) $indices[ $key ]['value'], 2 );
+		}
+		if ( isset( $indices[ $key ]['value'] ) && 'Data updating' === $indices[ $key ]['value'] ) {
+			return 'Data updating';
+		}
+		return 'Data updating';
+	};
+
+	$nifty50_val = $format_val( 'NIFTY 50' );
 	$nifty50_pct = ( isset( $indices['NIFTY 50']['change_pct'] ) && null !== $indices['NIFTY 50']['change_pct'] )
 		? sprintf( '%+.2f%%', (float) $indices['NIFTY 50']['change_pct'] ) : '';
 
-	$banknifty_val = ( isset( $indices['BANK NIFTY']['value'] ) && '—' !== $indices['BANK NIFTY']['value'] && null !== $indices['BANK NIFTY']['value'] )
-		? number_format( (float) $indices['BANK NIFTY']['value'], 2 ) : '—';
+	$banknifty_val = $format_val( 'BANK NIFTY' );
 	$banknifty_pct = ( isset( $indices['BANK NIFTY']['change_pct'] ) && null !== $indices['BANK NIFTY']['change_pct'] )
 		? sprintf( '%+.2f%%', (float) $indices['BANK NIFTY']['change_pct'] ) : '';
 
-	$sensex_val = ( isset( $indices['SENSEX']['value'] ) && '—' !== $indices['SENSEX']['value'] && null !== $indices['SENSEX']['value'] )
-		? number_format( (float) $indices['SENSEX']['value'], 2 ) : '—';
+	$sensex_val = $format_val( 'SENSEX' );
 	$sensex_pct = ( isset( $indices['SENSEX']['change_pct'] ) && null !== $indices['SENSEX']['change_pct'] )
 		? sprintf( '%+.2f%%', (float) $indices['SENSEX']['change_pct'] ) : '';
 
-	$vix_val = ( isset( $indices['INDIA VIX']['value'] ) && '—' !== $indices['INDIA VIX']['value'] && null !== $indices['INDIA VIX']['value'] )
-		? number_format( (float) $indices['INDIA VIX']['value'], 2 ) : '—';
+	$vix_val = $format_val( 'INDIA VIX' );
 	$vix_pct = ( isset( $indices['INDIA VIX']['change_pct'] ) && null !== $indices['INDIA VIX']['change_pct'] )
 		? sprintf( '%+.2f%%', (float) $indices['INDIA VIX']['change_pct'] ) : '';
 
-	$gold_val = ( isset( $indices['GOLD']['value'] ) && '—' !== $indices['GOLD']['value'] && null !== $indices['GOLD']['value'] )
-		? number_format( (float) $indices['GOLD']['value'], 2 ) : '—';
-	// FX and Commodities: When previousClose equals price (or 0.00% change), show '—' per Claude ORDERS_2026-10-22_2000_REVIEW2
+	$gold_val = $format_val( 'GOLD' );
 	$gold_pct_raw  = $indices['GOLD']['change_pct'] ?? null;
 	$gold_pct      = ( null !== $gold_pct_raw && '—' !== $gold_pct_raw && 0.0 !== (float) $gold_pct_raw )
-		? sprintf( '%+.2f%%', (float) $gold_pct_raw ) : ( ( null !== $gold_pct_raw && '—' !== $gold_pct_raw ) ? '—' : '' );
+		? sprintf( '%+.2f%%', (float) $gold_pct_raw ) : '';
 
-	$crude_val = ( isset( $indices['BRENT CRUDE']['value'] ) && '—' !== $indices['BRENT CRUDE']['value'] && null !== $indices['BRENT CRUDE']['value'] )
-		? number_format( (float) $indices['BRENT CRUDE']['value'], 2 ) : '—';
+	$crude_val = $format_val( 'BRENT CRUDE' );
 	$crude_pct_raw = $indices['BRENT CRUDE']['change_pct'] ?? null;
 	$crude_pct     = ( null !== $crude_pct_raw && '—' !== $crude_pct_raw && 0.0 !== (float) $crude_pct_raw )
-		? sprintf( '%+.2f%%', (float) $crude_pct_raw ) : ( ( null !== $crude_pct_raw && '—' !== $crude_pct_raw ) ? '—' : '' );
+		? sprintf( '%+.2f%%', (float) $crude_pct_raw ) : '';
 
-	$usdinr_val     = ( isset( $indices['USDINR']['value'] ) && '—' !== $indices['USDINR']['value'] && null !== $indices['USDINR']['value'] )
-		? number_format( (float) $indices['USDINR']['value'], 2 ) : '—';
+	$usdinr_val     = $format_val( 'USDINR' );
 	$usdinr_pct_raw = $indices['USDINR']['change_pct'] ?? null;
 	$usdinr_pct     = ( null !== $usdinr_pct_raw && '—' !== $usdinr_pct_raw && 0.0 !== (float) $usdinr_pct_raw )
-		? sprintf( '%+.2f%%', (float) $usdinr_pct_raw ) : ( ( null !== $usdinr_pct_raw && '—' !== $usdinr_pct_raw ) ? '—' : '' );
+		? sprintf( '%+.2f%%', (float) $usdinr_pct_raw ) : '';
 
 	return array(
 		'status'           => $status,
 		'source'           => $source,
 		'timestamp'        => $timestamp,
+		'close_date'       => $close_date,
 		'is_stale'         => ! empty( $indices['_is_stale'] ),
 		'stale_age'        => $indices['_stale_age'] ?? '',
-		'status_text'      => $indices['_status_text'] ?? 'Live',
+		'status_text'      => $status_text,
 		'usdinr'           => $usdinr_val,
 		'usdinr_chg'       => $usdinr_pct,
 		'usdinr_asof'      => $indices['USDINR']['as_of'] ?? $timestamp,
@@ -708,23 +831,17 @@ function ipob_short_date( $iso ) {
 	return $ts ? wp_date( 'j M Y', $ts ) : $iso;
 }
 
-/** Format a GMP-updated ISO timestamp as "24 Oct, 10:00 AM IST". */
+/** Format a GMP-updated ISO timestamp as "24 Oct, 10:00 AM IST". (A2/A5) */
 function ipob_format_gmp_time( $iso ) {
 	$iso = trim( (string) $iso );
 	if ( '' === $iso ) {
 		return '';
 	}
-	$ts = strtotime( $iso );
-	if ( ! $ts ) {
+	$formatted = ipob_ist_format( $iso, 'j M, g:i A' );
+	if ( empty( $formatted ) ) {
 		return $iso;
 	}
-	$tz = function_exists( 'wp_timezone' ) ? wp_timezone( 'Asia/Kolkata' ) : null;
-	if ( $tz ) {
-		return wp_date( 'j M, g:i A', $ts, $tz );
-	}
-	$dt = new DateTime( $iso, new DateTimeZone( 'UTC' ) );
-	$dt->setTimezone( new DateTimeZone( 'Asia/Kolkata' ) );
-	return $dt->format( 'j M, g:i A' ) . ' IST';
+	return $formatted . ' IST';
 }
 
 /** Format a raw issue-size value as "₹54.82 Cr" regardless of input shape ("55cr", "550", 5482000000). */
@@ -1112,6 +1229,33 @@ function ipob_hero_badge( $post_id = 0 ) {
 
 	if ( $cat && ! empty( $cat->slug ) && 'ipo-guides' === $cat->slug ) {
 		return ipob_primary_category_badge( $post_id, 'badge-teal', 'IPO Guides' );
+	}
+
+	// A7: Top IPO Story when category is IPO/SEBI/RHP/DRHP, Top Market Story for market-wide
+	$is_ipo_topic = false;
+	if ( $cat ) {
+		$cat_name = strtolower( (string) $cat->name );
+		$cat_slug = strtolower( (string) $cat->slug );
+		if ( preg_match( '/\b(ipo|sebi|rhp|drhp)\b/', $cat_name ) || preg_match( '/(ipo|sebi|rhp|drhp)/', $cat_slug ) ) {
+			$is_ipo_topic = true;
+		}
+	}
+	if ( ! $is_ipo_topic ) {
+		$post_cats = get_the_category( $post_id );
+		if ( is_array( $post_cats ) ) {
+			foreach ( $post_cats as $pc ) {
+				$pc_name = strtolower( (string) $pc->name );
+				$pc_slug = strtolower( (string) $pc->slug );
+				if ( preg_match( '/\b(ipo|sebi|rhp|drhp)\b/', $pc_name ) || preg_match( '/(ipo|sebi|rhp|drhp)/', $pc_slug ) ) {
+					$is_ipo_topic = true;
+					break;
+				}
+			}
+		}
+	}
+
+	if ( $is_ipo_topic ) {
+		return '<span class="badge-teal">⭐ Top IPO Story</span>';
 	}
 
 	return '<span class="badge-teal">⭐ Top Market Story</span>';
@@ -1987,7 +2131,7 @@ function ipob_all_issues() {
 		}
 		$key = function_exists( 'ipob_match_key' ) ? ipob_match_key( $row['name'] ) : strtolower( (string) $row['name'] );
 		$by_key[ $key ] = isset( $by_key[ $key ] )
-			? ipob_merge_fields( $by_key[ $key ], $row, array( 'open_date', 'close_date', 'allotment_date', 'listing_date', 'issue_size', 'price_band', 'lot_size', 'subscription', 'gmp', 'gmp_updated', 'board', 'status', 'slug', 'source', 'sources_n' ) )
+			? ipob_merge_fields( $by_key[ $key ], $row, array( 'open_date', 'close_date', 'allotment_date', 'listing_date', 'issue_size', 'price_band', 'lot_size', 'subscription', 'gmp', 'gmp_updated', 'board', 'status', 'slug', 'source', 'sources_n', 'issue_price', 'listing_open', 'listing_close', 'listing_price', 'listing_gain_pct', 'exchange' ) )
 			: $row;
 	}
 	$out = array();

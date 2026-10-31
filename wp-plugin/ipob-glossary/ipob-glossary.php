@@ -3,7 +3,7 @@
  * Plugin Name: IPO Bulletin Glossary
  * Description: A glossary custom post type at /glossary/, an A-Z index, and first-mention auto-linking with a
  *              hover/focus/tap card. Definitions are ours; every term carries a reviewed date.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -96,12 +96,14 @@ function ipob_glossary_terms() {
 		}
 		$kind = get_post_meta( $p->ID, '_ipob_kind', true );
 		$terms[ $p->post_name ] = array(
-			'id'         => (int) $p->ID,
-			'title'      => get_the_title( $p ),
-			'definition' => $definition,
-			'short'      => $short,
-			'kind'       => $kind ?: 'term',
-			'url'        => get_permalink( $p ),
+			'id'              => (int) $p->ID,
+			'title'           => get_the_title( $p ),
+			'definition'      => $definition,
+			'short'           => $short,
+			'kind'            => $kind ?: 'term',
+			'url'             => get_permalink( $p ),
+			'seo_title'       => (string) get_post_meta( $p->ID, '_ipob_seo_title', true ),
+			'seo_description' => (string) get_post_meta( $p->ID, '_ipob_seo_description', true ),
 		);
 		}
 	}
@@ -112,12 +114,14 @@ function ipob_glossary_terms() {
 				$s = $t['slug'];
 				$u = function_exists( 'home_url' ) ? home_url( '/glossary/' . $s . '/' ) : ( '/glossary/' . $s . '/' );
 				$terms[ $s ] = array(
-					'id'         => 0,
-					'title'      => $t['title'],
-					'definition' => $t['definition'] ?? '',
-					'short'      => $t['short'] ?? ( $t['definition'] ?? '' ),
-					'kind'       => $t['kind'] ?? 'term',
-					'url'        => $u,
+					'id'              => 0,
+					'title'           => $t['title'],
+					'definition'      => $t['definition'] ?? '',
+					'short'           => $t['short'] ?? ( $t['definition'] ?? '' ),
+					'kind'            => $t['kind'] ?? 'term',
+					'url'             => $u,
+					'seo_title'       => $t['seo_title'] ?? '',
+					'seo_description' => $t['seo_description'] ?? '',
 				);
 			}
 		}
@@ -373,9 +377,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( is_admin() ) {
 		return;
 	}
-	wp_register_style( 'ipob-glossary', plugins_url( 'assets/glossary.css', __FILE__ ), array(), '1.1.2' );
+	wp_register_style( 'ipob-glossary', plugins_url( 'assets/glossary.css', __FILE__ ), array(), '1.1.3' );
 	wp_enqueue_style( 'ipob-glossary' );
-	wp_register_script( 'ipob-glossary', plugins_url( 'assets/glossary.js', __FILE__ ), array(), '1.1.2', true );
+	wp_register_script( 'ipob-glossary', plugins_url( 'assets/glossary.js', __FILE__ ), array(), '1.1.3', true );
 
 	// Hydrate dictionary for hover/focus/tap previews everywhere
 	$terms = ipob_glossary_terms();
@@ -605,6 +609,12 @@ function ipob_glossary_save_meta( $post_id, array $term ) {
 	update_post_meta( $post_id, '_ipob_official_url', $term['official_url'] ?? '' );
 	update_post_meta( $post_id, '_ipob_faq',          $term['faq'] ?? array() );
 	update_post_meta( $post_id, '_ipob_related',      $term['related'] ?? array() );
+	if ( ! empty( $term['seo_title'] ) ) {
+		update_post_meta( $post_id, '_ipob_seo_title', (string) $term['seo_title'] );
+	}
+	if ( ! empty( $term['seo_description'] ) ) {
+		update_post_meta( $post_id, '_ipob_seo_description', (string) $term['seo_description'] );
+	}
 }
 
 /**
@@ -854,3 +864,48 @@ function ipob_glossary_defined_termset_ld() {
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema ) . '</script>';
 }
 add_action( 'wp_head', 'ipob_glossary_defined_termset_ld' );
+
+/**
+ * Single-term page SEO (A8): output seo_description and document title.
+ * Falls back to current output when empty.
+ */
+add_action( 'wp_head', function () {
+	if ( is_singular( IPOB_GLOSSARY_CPT ) ) {
+		$post = get_post();
+		if ( ! $post ) {
+			return;
+		}
+		$desc = (string) get_post_meta( $post->ID, '_ipob_seo_description', true );
+		if ( '' === $desc && function_exists( 'ipob_glossary_terms' ) ) {
+			$terms = ipob_glossary_terms();
+			$desc  = $terms[ $post->post_name ]['seo_description'] ?? '';
+		}
+		if ( '' === $desc ) {
+			$desc = (string) get_post_meta( $post->ID, '_ipob_short', true );
+		}
+		if ( '' !== $desc ) {
+			echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "
+";
+		}
+	}
+}, 1 );
+
+add_filter( 'document_title_parts', function ( $title_parts ) {
+	if ( is_singular( IPOB_GLOSSARY_CPT ) ) {
+		$post = get_post();
+		if ( $post ) {
+			$seo_t = (string) get_post_meta( $post->ID, '_ipob_seo_title', true );
+			if ( '' === $seo_t && function_exists( 'ipob_glossary_terms' ) ) {
+				$terms = ipob_glossary_terms();
+				$seo_t = $terms[ $post->post_name ]['seo_title'] ?? '';
+			}
+			if ( '' !== $seo_t ) {
+				$title_parts['title'] = $seo_t;
+				if ( false !== stripos( $seo_t, 'IPO Bulletin' ) ) {
+					$title_parts['site'] = '';
+				}
+			}
+		}
+	}
+	return $title_parts;
+}, 50 );
