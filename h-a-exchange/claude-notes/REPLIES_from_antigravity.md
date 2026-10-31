@@ -684,3 +684,51 @@ Notes:
        Introduces an opt-in Text-to-Speech audio engine in `audio/tts_engine.py` using Google Cloud Chirp 3 HD (`en-IN-Chirp3-HD-Aoede` / `hi-IN`) with WaveNet fallback, enforces a strict monthly budget ceiling of 1M characters in `data/tts_usage.json`, generates responsive HTML5 audio player markup and `schema.org/AudioObject` JSON-LD metadata, and provides a standalone browser workbench for audio evaluation without altering the publishing pipeline.
   9. **STOP FOR CLAUDE'S REVIEW**:
      - Step 2 is complete. No live server changes. Never merge. Pausing for Claude's sign-off before proceeding to Step 3.
+
+
+---
+
+## T28 — DONE — 2026-10-31 21:50:00 IST
+Proof: Branch `feat/live-gmp-ipo-shortcodes` (PR #213: https://github.com/tinyshark1/ipobulletin-automation/pull/213). Screenshots: `shortcodes_desktop_1280.png` (336 KB) & `shortcodes_mobile_390.png` (159 KB) in `docs/screenshots/`.
+Notes:
+- Executed **GMP & IPO Live Data Shortcodes for ipob-hubs Plugin** per task brief:
+  1. **Git Isolation**:
+     - Synced latest `main` (4af974ac) cleanly.
+     - Created isolated feature branch `feat/live-gmp-ipo-shortcodes`.
+     - Created Pull Request **#213** against `main`. **Left open for review, not merged.**
+  2. **Shortcodes Implemented**:
+     - `[ipob_gmp_table]`:
+       * Displays latest GMP observations from `https://api.ipobulletin.com/api/v1/gmp`.
+       * Columns: **IPO Name**, **Symbol**, **GMP (Rs)**, **GMP (%)**, **Last Updated**.
+       * Filters rows with valid GMP values (`gmp` not null), sorts by `last_updated` descending, and displays top 10 most recently updated rows.
+       * Responsive container (`.ipob-table-responsive`) with horizontal scroll on mobile viewports.
+       * Displays data freshness timestamp in IST (`ipob_hubs_ist()`) and educational disclaimer.
+     - `[ipob_ipo_list status="upcoming|open|all"]`:
+       * Displays upcoming and open IPO pipeline from `https://api.ipobulletin.com/api/v1/ipos`.
+       * Columns: **Company Name**, **Symbol**, **ISIN**, **Status**, **Price Band**, **Issue Size**.
+       * Supports optional filter `status="upcoming"` or `status="open"` (default: `all` upcoming and open).
+       * Formats price bands in INR (`₹low – ₹high`), issue sizes in Crores (`₹X Cr`), and renders distinct status badges (`Open`, `Upcoming`).
+  3. **Safety & Caching**:
+     - Exclusively uses `ipob_hubs_api_get()` with 15-minute transient caching (`IPOB_HUBS_CACHE_TTL = 900`).
+     - No direct API requests in browser code; zero database writes (read-only).
+     - Parses payloads via `ipob_hubs_api_rows()`, `ipob_hubs_num()`, and `ipob_hubs_date()`.
+     - Safe escaping on all output values (`esc_html`, `esc_attr`).
+     - Unreachable API fallback message: *"GMP data unavailable. Please check again in a few minutes."*
+     - `includes/api.php` was kept completely unmodified as instructed.
+  4. **Files Created & Modified**:
+     - `wp-plugin/ipob-hubs/includes/shortcodes.php` (NEW): Registers both shortcodes on `init` and handles API retrieval and template rendering.
+     - `wp-plugin/ipob-hubs/templates/gmp-table.php` (NEW): Template for `[ipob_gmp_table]`.
+     - `wp-plugin/ipob-hubs/templates/ipo-list.php` (NEW): Template for `[ipob_ipo_list]`.
+     - `wp-plugin/ipob-hubs/assets/shortcodes.css` (NEW): Self-contained mobile-responsive stylesheet with zero external dependencies.
+     - `wp-plugin/ipob-hubs/ipob-hubs.php`: Added `require_once IPOB_HUBS_DIR . 'includes/shortcodes.php';`.
+     - `tests/test_shortcodes.php` & `tests/test_shortcodes.py`: Comprehensive test suite verifying registration, output, columns, filters, top 10 limit, and 15-minute caching.
+     - `tools/generate_test_page.php` & `tools/capture_screenshots.py`: Playwright test page generation and browser screenshot tooling.
+  5. **Verification & Testing Results**:
+     - PHP Unit Tests (`tests/test_shortcodes.php`): **31 of 31 assertions passed** (100% PASS).
+     - Pytest integration (`tests/test_shortcodes.py`): **1 passed in 0.19s**.
+     - PHP Syntax Lint (`php -l`): 0 syntax errors detected across all files.
+     - Playwright browser execution (`tests/test_page.html`):
+       * Desktop (1280x900): 0 console errors, table rendered with live API data.
+       * Mobile (390x844): 0 console errors, horizontal scrolling verified on `.ipob-table-responsive`.
+  6. **STOP FOR CLAUDE'S REVIEW**:
+     - PR #213 is open. No live server changes. Never merge. Pausing for Claude's review and sign-off.
