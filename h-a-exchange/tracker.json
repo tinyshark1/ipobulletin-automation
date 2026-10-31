@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6408,
+      "title": "[LIVING UPDATE] Antala Industries IPO: SME Bidding Window, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/antala-industries-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-10-31 12:59:59 PM IST"
+    },
+    {
       "id": 7165,
       "title": "Alphabet Share Price Drops 13%: $500B Market Wipeout & AI Capex Impact",
       "link": "https://ipobulletin.com/2026/10/alphabet-share-price-drops-500b.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/vedanta-surges-suzlon-tumbles-key.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-30 12:58:48 PM IST"
-    },
-    {
-      "id": 7080,
-      "title": "Coforge Leads BSE 200 Surge: Key Drivers Behind the 20% Monthly Rally",
-      "link": "https://ipobulletin.com/2026/10/coforge-leads-bse-surge-key.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-30 11:58:58 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-10-31 11:59:17 AM IST",
+  "last_updated_at": "2026-10-31 12:59:59 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-31 11:59:17 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-10-31 12:59:59 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-10-31T18:29:59+05:30",
+      "outcome": "published",
+      "reason": "#6408",
+      "run_id": "41203361262",
+      "run_number": "1747",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          6408
+        ]
+      }
+    },
     {
       "at": "2026-10-31T17:29:17+05:30",
       "outcome": "published",
@@ -1220,25 +1239,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 170
-      }
-    },
-    {
-      "at": "2026-10-27T14:27:45+05:30",
-      "outcome": "published",
-      "reason": "#6210",
-      "run_id": "40477058388",
-      "run_number": "1671",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 172,
-        "posts": [
-          6210
-        ]
       }
     }
   ]
