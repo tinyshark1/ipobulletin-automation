@@ -3,7 +3,7 @@
  * Plugin Name: IPO Bulletin Glossary
  * Description: A glossary custom post type at /glossary/, an A-Z index, and first-mention auto-linking with a
  *              hover/focus/tap card. Definitions are ours; every term carries a reviewed date.
- * Version: 1.1.3
+ * Version: 1.1.4
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -244,6 +244,8 @@ function ipob_glossary_autolink( $html ) {
 			$link->setAttribute( 'href', esc_url_raw( $t['url'] ) );
 			$link->setAttribute( 'data-term', esc_attr( $slug ) );
 			$link->setAttribute( 'data-kind', esc_attr( $t['kind'] ) );
+			$link->setAttribute( 'aria-haspopup', 'dialog' );
+			$link->setAttribute( 'aria-expanded', 'false' );
 			$link->appendChild( $doc->createTextNode( $matched_text ) );
 			$frag->appendChild( $link );
 			if ( '' !== $after ) {
