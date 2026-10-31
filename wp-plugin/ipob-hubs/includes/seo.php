@@ -279,8 +279,11 @@ add_action( 'wp_head', function () {
 	}
 	$view = ipob_hubs_current_view();
 	if ( $view ) {
+		$desc = ipob_hubs_view_description( $view );
+		if ( '' !== $desc ) {
+			echo '<meta name="description" content="' . esc_attr( $desc ) . "\" />\n";
+		}
 		if ( 'archive' === $view['type'] ) {
-			echo '<meta name="description" content="' . esc_attr( ipob_hubs_view_description( $view ) ) . "\" />\n";
 			echo '<link rel="canonical" href="' . esc_url( ipob_hubs_archive_canonical( $view['filters'] ) ) . "\" />\n";
 		}
 		return;

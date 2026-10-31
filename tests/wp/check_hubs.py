@@ -143,7 +143,9 @@ for cookie, label in ((None, "no SEO plugin"), ("fake_aioseo=1", "AIOSEO")):
 s, _, html = get("/", cookie="fake_aioseo=1")
 check("IPO News, Updates" in head_tags(html)[0] and head_tags(html)[2] == [SITE + "/"], "AIOSEO: home page title and canonical untouched")
 s, _, html = get("/ipo/acme-smart-rings-ipo/")
-check(head_tags(html)[1] == [], "hub pages: no extra meta description from the archive code")
+desc = head_tags(html)[1]
+check(len(desc) == 1 and not any("tracked by IPO Bulletin" in d for d in desc), "hub pages: no extra meta description from the archive code")
+check(len(desc) == 1 and desc[0].startswith("Track Acme Smart Rings IPO"), "non-archive hub view keeps meta description without SEO plugin")
 s, h, _ = get("/ipo/?year=2026", follow=False)
 check(s == 200, f"/ipo/?year=2026 stays on the IPO archive (WordPress date-archive redirect avoided; got {s} {h.get('Location', '')})")
 ld = jsonld(get("/ipo/2026/")[2])
