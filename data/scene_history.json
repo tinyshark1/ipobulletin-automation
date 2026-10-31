@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-08T14:10:14",
-   "slug": "grey-market-premium-navigating-informal-ipo-market-risks",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "63634b990fa79333",
-   "story": "gmp",
-   "sector": null,
-   "scene_id": "story:neutral:3",
-   "setting": "in Indore",
-   "shot": "close-up detail shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-08T15:53:56",
    "slug": "lambda-nvidia-backed-4b-pre-ipo-raise-signals-strong-valuation-market-demand",
    "model": "gemini-2.5-flash-image",
@@ -2842,24 +2824,43 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ALPHABET SHARE PRICE \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-31T13:52:17",
+   "slug": "fdc-buyback-record-date-offer",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3b1b1a9ac96992f6",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:pharma",
+   "setting": "in Delhi NCR",
+   "shot": "low-angle shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "pharmaceutical laboratory technicians in white coats operating automated pill sorting machines",
+   "hint_source": "profile",
+   "hint_sector": "pharma",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "FDC BUYBACK \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 14.934
+  "2026-10": 15.001
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 258
+  "2026-10": 259
  },
- "provider_seq": 262,
+ "provider_seq": 263,
  "spend": {
-  "2026-10": 0.0954
+  "2026-10": 0.0964
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 120,
-   "profile": 79
+   "vision": 121,
+   "profile": 80
   }
  }
 }

@@ -107,6 +107,12 @@
   "updated": "2026-10-09",
   "what_it_does": "a group of people setting up a stage, decorations, and audio-visual equipment for a gathering"
  },
+ "fdc buyback": {
+  "confidence": "high",
+  "sector": "pharmaceuticals",
+  "updated": "2026-10-31",
+  "what_it_does": "pharmaceutical laboratory technicians in white coats operating automated pill sorting machines"
+ },
  "fusion cx": {
   "confidence": "high",
   "sector": "business_services",
