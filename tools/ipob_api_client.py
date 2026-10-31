@@ -73,6 +73,11 @@ def fetch_site_bundle() -> Optional[Dict[str, Any]]:
     return _get("/api/v1/site-bundle")
 
 
+def fetch_all_ipos() -> Optional[Dict[str, Any]]:
+    """Fetch all IPOs (/api/v1/ipos)."""
+    return _get("/api/v1/ipos")
+
+
 def fetch_upcoming() -> Optional[Dict[str, Any]]:
     """Fetch upcoming IPOs (/api/v1/ipos/upcoming)."""
     return _get("/api/v1/ipos/upcoming")

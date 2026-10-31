@@ -36,7 +36,24 @@ MAX_ROWS = 400
 STATUS_SUFFIX_RE = re.compile(r"\s+(?:Closed|Open|Upcoming)$", re.IGNORECASE)
 STOPWORDS_RE = re.compile(r"\b(?:limited|ltd|ipo|private|pvt|india|sme|the)\b", re.IGNORECASE)
 CURRENCY_SYMBOLS = set("₹$€£¥\u20b9\u0024\u20ac\u00a3\u00a5")
-TEST_NAME_PATTERNS = re.compile(r"\b(?:safezone|dummy|test\s*company)\b", re.IGNORECASE)
+TEST_NAME_PATTERNS = re.compile(
+    r"(?:\s+(?:Closed|Open|Upcoming)$|^(?:Upcoming|Closed|Open)\s+|\b(?:safezone|dummy|test\s*company|mainboard\s+(?:closed|open|upcoming)|sme\s+(?:closed|open|upcoming)|upcoming\s+(?:mainboard|sme))\b)",
+    re.IGNORECASE,
+)
+
+KNOWN_TEST_COMPANIES = {
+    "nityas gems",
+    "shah investor's",
+    "shah investors",
+    "german green steel",
+    "r.k.fashion",
+    "rk fashion",
+    "papadmalji agro",
+    "acme universal",
+    "bench mark infotech",
+    "benchmark infotech",
+    "maxwell engineering",
+}
 
 
 def load_enrichment_data(
@@ -166,6 +183,8 @@ def is_valid_company_name(name: str) -> Tuple[bool, str]:
         return False, "no letters in name"
     if TEST_NAME_PATTERNS.search(s):
         return False, "synthetic test name pattern"
+    if company_match_key(s) in {company_match_key(x) for x in KNOWN_TEST_COMPANIES}:
+        return False, "known synthetic test entity"
     return True, ""
 
 
@@ -809,6 +828,22 @@ def main(argv=None) -> int:
             logger.warning("[IPO DATA] Cache at %s invalid JSON: %s", cache_path, e)
 
     api_bundle = ipob_api_client.fetch_site_bundle()
+    all_ipos = ipob_api_client.fetch_all_ipos()
+    if api_bundle and all_ipos and isinstance(all_ipos.get("data"), list):
+        # Merge all confirmed IPO entries from /api/v1/ipos to fill exchange and date fields first
+        existing_keys = {company_match_key(r.get("name") or r.get("ipo_name") or "") for r in (api_bundle.get("upcoming") or []) if isinstance(r, dict)}
+        for item in all_ipos["data"]:
+            if isinstance(item, dict):
+                k = company_match_key(item.get("ipo_name") or item.get("name") or "")
+                if k not in existing_keys:
+                    api_bundle.setdefault("upcoming", []).append(item)
+                    existing_keys.add(k)
+                else:
+                    # Enrich matching upcoming item with exchange if present
+                    for up in (api_bundle.get("upcoming") or []):
+                        if company_match_key(up.get("name") or up.get("ipo_name") or "") == k:
+                            if not up.get("exchange") and item.get("exchange"):
+                                up["exchange"] = item["exchange"]
     accuracy = ipob_api_client.fetch_accuracy()
     current_bridge = fetch_current_bridge()
 
