@@ -70,10 +70,7 @@ function ipob_hubs_core_page_seo() {
 		return null;
 	}
 	$year = gmdate( 'Y' );
-	if ( is_front_page() || is_home() ) {
-		if ( ipob_hubs_seo_plugin_active() ) {
-			return null;
-		}
+	if ( is_front_page() ) {
 		return array(
 			'title'       => 'IPO GMP Today, Upcoming IPOs & Allotment | IPO Bulletin',
 			'description' => "Track live IPO GMP today, upcoming Mainboard and SME IPO calendar {$year}, subscription status, registrar allotment check, and NSE/BSE listing gains.",
