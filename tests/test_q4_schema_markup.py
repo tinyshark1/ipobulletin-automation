@@ -5,11 +5,15 @@ import subprocess
 import pytest
 from tools.validate_schema_10_samples import build_schema_for_post, validate_schema, extract_visible_faqs
 
-PHP_EXE = r"C:\Users\Raj K Verma\AppData\Local\Microsoft\WinGet\Packages\PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe\php.exe"
+import shutil
+
+PHP_EXE = shutil.which("php") or r"C:\Users\Raj K Verma\AppData\Local\Microsoft\WinGet\Packages\PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe\php.exe"
 
 def test_php_syntax():
     plugin_php = 'wp-plugin/ipob-schema/ipob-schema.php'
     assert os.path.exists(plugin_php), "ipob-schema.php must exist"
+    if not os.path.exists(PHP_EXE) and not shutil.which(PHP_EXE):
+        pytest.skip("PHP executable not available in environment")
     res = subprocess.run([PHP_EXE, '-l', plugin_php], capture_output=True, text=True)
     assert res.returncode == 0, f"PHP syntax error: {res.stderr}"
     assert "No syntax errors detected" in res.stdout
@@ -22,7 +26,10 @@ def test_zip_packaging():
         assert 'ipob-schema/ipob-schema.php' in names
 
 def test_10_samples_schema_validation():
-    posts = json.load(open('data/all_wp_posts_cache.json', encoding='utf-8'))
+    cache_path = 'data/all_wp_posts_cache.json'
+    if not os.path.exists(cache_path):
+        pytest.skip("data/all_wp_posts_cache.json cache file missing")
+    posts = json.load(open(cache_path, encoding='utf-8'))
     indices = [0, 10, 25, 50, 100, 200, 350, 500, 800, 1100]
     sample_posts = [posts[i] for i in indices]
 
@@ -80,6 +87,8 @@ def test_the_content_filter_2mb_body_and_null_safety():
     2. 2 MB body is preserved without being blanked/nulled.
     3. null check ($out === null ? $content : $out) prevents article blanking on PCRE limits.
     """
+    if not os.path.exists(PHP_EXE) and not shutil.which(PHP_EXE):
+        pytest.skip("PHP executable not available in environment")
     php_test_script = r"""
     define('ABSPATH', __DIR__ . '/');
     global $the_content_callback;
