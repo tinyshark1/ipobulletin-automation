@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-10-31T19:21:03.005245+05:30",
+  "last_updated": "2026-10-31T20:28:42.903928+05:30",
   "open_count": 3,
   "upcoming_count": 1,
   "pipeline_count": 35,
@@ -9,7 +9,7 @@
     "PREMIERENE.NS": 876.0,
     "OLAELEC.NS": 33.18
   },
-  "gmp_rows": 13,
+  "gmp_rows": 11,
   "subscription_rows": 5,
   "success": true
 }
