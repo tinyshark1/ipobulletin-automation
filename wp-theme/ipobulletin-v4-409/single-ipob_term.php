@@ -65,15 +65,21 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<?php
-	// Mentioned in (N33 §1.5): up to 5 recent posts mentioning this term
-	$clean_keyword = preg_replace( '/\s*\(.*?\)/', '', get_the_title( $term_id ) );
-	$recent_posts = get_posts( array(
-		'post_type'      => 'post',
-		'posts_per_page' => 5,
-		'post_status'    => 'publish',
-		's'              => $clean_keyword,
-	) );
-	if ( ! empty( $recent_posts ) ) : ?>
+	// Mentioned in (N33 §1.5): up to 5 recent posts mentioning this term (cached 12h)
+	$transient_key = 'ipob_term_coverage_' . (int) $term_id;
+	$recent_posts  = get_transient( $transient_key );
+	if ( false === $recent_posts ) {
+		$term_name    = get_the_title( $term_id );
+		$recent_posts = get_posts( array(
+			'post_type'      => 'post',
+			'posts_per_page' => 5,
+			'post_status'    => 'publish',
+			's'              => $term_name,
+		) );
+		$cache_ttl = defined( 'HOUR_IN_SECONDS' ) ? 12 * HOUR_IN_SECONDS : 43200;
+		set_transient( $transient_key, $recent_posts, $cache_ttl );
+	}
+	if ( ! empty( $recent_posts ) && is_array( $recent_posts ) ) : ?>
 		<section class="hero-card" style="margin:18px 0; padding:16px;">
 			<h2 style="font-size:16px; margin:0 0 10px; font-weight:700;">Mentioned in recent coverage</h2>
 			<ul style="padding-left:18px; margin:0; line-height:1.6;">
