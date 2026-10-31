@@ -116,7 +116,7 @@ set_mock_api( '/api/v1/ipos', array( 'data' => $ipos_fixture, 'fetched' => time(
 $gmp_out = ipob_shortcode_gmp_table( array( 'limit' => 5 ) );
 it( "Renders GMP table container", strpos( $gmp_out, 'ipob-widget-gmp' ) !== false );
 it( "Includes table header with Price Band, GMP (₹), Est. Listing", strpos( $gmp_out, 'GMP (₹)' ) !== false && strpos( $gmp_out, 'Est. Listing' ) !== false );
-it( "Includes API disclaimer", strpos( $gmp_out, 'ipob-widget-disclaimer' ) !== false && ( strpos( $gmp_out, 'Grey Market Premium' ) !== false || strpos( $gmp_out, 'Grey market premium' ) !== false ) );
+it( "Renders API's own exact disclaimer text from /api/v1/gmp", strpos( $gmp_out, 'Grey Market Premium (GMP) is unofficial, unregulated and not endorsed by SEBI or the exchanges.' ) !== false );
 it( "Enqueued widgets.css", isset( $GLOBALS['enqueued_styles']['ipob-widgets'] ) );
 
 $ipos_out = ipob_shortcode_ipo_list( array( 'status' => 'all', 'limit' => 10 ) );
@@ -160,7 +160,8 @@ $stale_payload = array(
 );
 set_mock_api( '/api/v1/gmp', array( 'data' => $stale_payload, 'fetched' => time() ) );
 $stale_out = ipob_shortcode_gmp_table( array( 'status' => 'all' ) );
-it( "Stale timestamp (>24h) has stale badge", strpos( $stale_out, 'ipob-stale-badge' ) !== false && strpos( $stale_out, 'Stale' ) !== false );
+it( "Overall 'Not live — last update <date>' badge present when newest row > 24h", strpos( $stale_out, 'ipob-badge-not-live' ) !== false && strpos( $stale_out, 'Not live — last update' ) !== false );
+it( "Row-level stale badge present in addition to overall badge", strpos( $stale_out, 'ipob-stale-badge' ) !== false && strpos( $stale_out, 'Stale' ) !== false );
 it( "Stale row has ipob-row-stale class", strpos( $stale_out, 'ipob-row-stale' ) !== false );
 
 // 4D: Null last_updated or null gmp skipped

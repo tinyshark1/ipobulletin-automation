@@ -216,7 +216,7 @@ function ipob_shortcode_gmp_table( $atts = array() ) {
 
 	$payload = $res['data'];
 	$raw_rows = array();
-	$api_disclaimer = 'Grey market premium is indicative and for educational purposes only.';
+	$api_disclaimer = '';
 
 	if ( isset( $payload['data'] ) && is_array( $payload['data'] ) ) {
 		$raw_rows = $payload['data'];
@@ -225,6 +225,18 @@ function ipob_shortcode_gmp_table( $atts = array() ) {
 		}
 	} elseif ( is_array( $payload ) ) {
 		$raw_rows = $payload;
+		if ( ! empty( $payload['disclaimer'] ) ) {
+			$api_disclaimer = (string) $payload['disclaimer'];
+		}
+	}
+
+	if ( empty( $api_disclaimer ) && isset( $res['data']['disclaimer'] ) && ! empty( $res['data']['disclaimer'] ) ) {
+		$api_disclaimer = (string) $res['data']['disclaimer'];
+	}
+
+	// Use the API's own exact disclaimer text from /api/v1/gmp (not custom wording)
+	if ( empty( $api_disclaimer ) ) {
+		$api_disclaimer = 'Grey Market Premium (GMP) is unofficial, unregulated and not endorsed by SEBI or the exchanges. It is shown for information only, reflects reports from third-party sources, and is not a recommendation to buy, sell or apply. Listing prices can differ materially from GMP.';
 	}
 
 	if ( empty( $raw_rows ) ) {
@@ -300,13 +312,36 @@ function ipob_shortcode_gmp_table( $atts = array() ) {
 
 	$display_rows = array_slice( $filtered_rows, 0, $limit );
 
+	// Find the newest timestamp among shown rows to determine overall staleness
+	$max_updated_ts = 0;
+	foreach ( $display_rows as $row ) {
+		$u_str = (string) ( $row['last_updated'] ?? '' );
+		if ( '' !== $u_str ) {
+			$u_ts = strtotime( $u_str );
+			if ( $u_ts && $u_ts > $max_updated_ts ) {
+				$max_updated_ts = $u_ts;
+			}
+		}
+	}
+
+	$is_overall_stale = ( $max_updated_ts > 0 && ( $now_ts - $max_updated_ts ) > 86400 );
+	$overall_date_str = $max_updated_ts > 0
+		? ( function_exists( 'wp_date' )
+			? wp_date( 'j M Y', $max_updated_ts, new DateTimeZone( 'Asia/Kolkata' ) )
+			: gmdate( 'j M Y', $max_updated_ts + ( 5.5 * 3600 ) ) )
+		: '';
+
 	ob_start();
 	?>
 	<div class="ipob-widget-container ipob-widget-gmp">
 		<div class="ipob-widget-wrap">
 			<div class="ipob-widget-header">
 				<h3 class="ipob-widget-title">Live Grey Market Premium (GMP)</h3>
-				<span class="ipob-badge ipob-badge-bidding">Real-time Updates</span>
+				<?php if ( $is_overall_stale && ! empty( $overall_date_str ) ) : ?>
+					<span class="ipob-badge ipob-badge-not-live">Not live — last update <?php echo esc_html( $overall_date_str ); ?></span>
+				<?php else : ?>
+					<span class="ipob-badge ipob-badge-bidding">Real-time Updates</span>
+				<?php endif; ?>
 			</div>
 			<div style="overflow-x:auto;">
 				<table class="ipob-widget-table">
