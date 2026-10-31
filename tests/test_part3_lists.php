@@ -424,7 +424,7 @@ check( 'closed >10 days with no listing date is Closed', 'Closed' === ipob_issue
 $recent_closed_row = array(
 	'name' => 'RecentCo',
 	'open_date' => '2026-10-15',
-	'close_date' => date( 'Y-m-d', strtotime( '-5 days' ) ),
+	'close_date' => date( 'Y-m-d', strtotime( $GLOBALS['FIXED_TODAY'] . ' -5 days' ) ),
 	'listing_date' => '',
 	'status' => 'closed',
 );

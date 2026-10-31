@@ -90,16 +90,18 @@ setTimeout(function () {
 if (!card.contains(document.activeElement) && (!document.activeElement || !document.activeElement.closest('.ipob-term, [data-term]'))) hideCard();
 }, 20);
 });
-document.addEventListener('click', function (e) {
+function handleTapOrClick(e) {
 var l = e.target && e.target.closest ? e.target.closest('.ipob-term, [data-term]') : null;
-if (l && isMobile) {
+if (l && (isMobile || e.type === 'touchend')) {
 var s = l.getAttribute('data-term');
 if (currentTerm !== s || card.getAttribute('aria-hidden') !== 'false') {
-e.preventDefault();
+if (e.cancelable) e.preventDefault();
 showCard(l);
 }
 } else if (!card.contains(e.target)) hideCard();
-}, true);
+}
+document.addEventListener('touchend', handleTapOrClick, { passive: false });
+document.addEventListener('click', handleTapOrClick, true);
 card.querySelector('.ipob-card-close').addEventListener('click', function (e) { e.stopPropagation(); hideCard(); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && card.getAttribute('aria-hidden') === 'false') hideCard(); });
 window.addEventListener('scroll', function () { if (isMobile && card.getAttribute('aria-hidden') === 'false') hideCard(); }, { passive: true });

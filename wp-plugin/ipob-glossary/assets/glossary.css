@@ -1,9 +1,25 @@
 .ipob-term{text-decoration:underline;}
-/* IPO Bulletin Glossary — hover/focus/tap card (v1.1.1) */
+/* IPO Bulletin Glossary — hover/focus/tap card (v1.1.2) */
+.ipob-term,
+a.ipob-term {
+	text-decoration: underline dotted #0284c7;
+	text-underline-offset: 3px;
+	color: inherit;
+	cursor: help;
+	transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.ipob-term:hover,
+.ipob-term:focus,
+a.ipob-term:hover,
+a.ipob-term:focus {
+	color: #0284c7;
+	text-decoration: underline solid #0284c7;
+}
 
 .ipob-glossary-card {
 	position: fixed;
-	z-index: 2147483000;
+	z-index: 2147483647;
 	max-width: 280px;
 	width: 260px;
 	visibility: hidden;
