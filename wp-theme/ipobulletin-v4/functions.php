@@ -360,6 +360,52 @@ if ( ! function_exists( 'ipob_get_all_api_rows' ) ) {
 	}
 }
 
+if ( ! function_exists( 'ipob_get_tracked_issues_count' ) ) {
+	/**
+	 * N36B / B4: Single source of truth for total tracked IPO issues.
+	 * Definition: Number of valid IPO rows in the bridge ('ipo-data') excluding withdrawn/cancelled.
+	 * Used by pulse block, hero, and all templates.
+	 *
+	 * @return int Total number of active/tracked issues in our database.
+	 */
+	function ipob_get_tracked_issues_count() {
+		static $cached_count = null;
+		if ( null !== $cached_count ) {
+			return $cached_count;
+		}
+		$all = function_exists( 'ipob_get_all_api_rows' ) ? ipob_get_all_api_rows() : array();
+		if ( empty( $all ) && function_exists( 'ipob_data_get' ) ) {
+			$store = ipob_data_get();
+			if ( ! empty( $store['data']['ipos'] ) && is_array( $store['data']['ipos'] ) ) {
+				$all = $store['data']['ipos'];
+			} elseif ( ! empty( $store['ipos'] ) && is_array( $store['ipos'] ) ) {
+				$all = $store['ipos'];
+			}
+		}
+		$count = 0;
+		if ( ! empty( $all ) && is_array( $all ) ) {
+			foreach ( $all as $row ) {
+				if ( ! is_array( $row ) || empty( $row['name'] ) ) {
+					continue;
+				}
+				$st = strtolower( trim( (string) ( $row['status'] ?? '' ) ) );
+				if ( in_array( $st, array( 'withdrawn', 'cancelled', 'rejected' ), true ) ) {
+					continue;
+				}
+				$count++;
+			}
+		}
+		if ( 0 === $count && function_exists( 'wp_count_terms' ) ) {
+			$t_count = wp_count_terms( array( 'taxonomy' => 'ipob_ipo', 'hide_empty' => false ) );
+			if ( ! is_wp_error( $t_count ) && (int) $t_count > 0 ) {
+				$count = (int) $t_count;
+			}
+		}
+		$cached_count = $count;
+		return $cached_count;
+	}
+}
+
 if ( ! function_exists( 'ipob_resolve_company_api_row' ) ) {
 	/**
 	 * N36-1: General company page API row resolver.

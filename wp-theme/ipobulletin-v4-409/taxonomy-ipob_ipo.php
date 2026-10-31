@@ -295,6 +295,10 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		$box1 = array();
 		if ( '' !== $hub_board ) $box1[] = array( 'Board', ( 'sme' === strtolower( $hub_board ) ) ? 'NSE Emerge / BSE SME' : 'NSE / BSE Mainboard' );
 		if ( '' !== $price_band ) $box1[] = array( 'Price band', function_exists( 'ipob_format_price_band_display' ) ? ipob_format_price_band_display( $price_band ) : esc_html( $price_band ) );
+		if ( '' !== $issue_price && (float) $issue_price > 0 ) {
+			$issue_price_label = ( $is_closed && ( $is_listed || ( $live && ! empty( $live['final_issue_price'] ) ) ) ) ? 'Issue price' : 'Price band top';
+			$box1[] = array( $issue_price_label, '₹' . number_format_i18n( (float) $issue_price ) );
+		}
 		if ( $lot_size > 0 ) $box1[] = array( 'Lot size', number_format_i18n( $lot_size ) . ' shares' );
 		if ( '' !== $min_investment && 'To be announced' !== $min_investment ) $box1[] = array( 'Minimum investment', $min_investment );
 		?>

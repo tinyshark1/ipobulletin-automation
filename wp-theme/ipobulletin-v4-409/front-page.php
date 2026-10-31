@@ -122,7 +122,7 @@ usort( $upcoming_with_dates, function( $a, $b ) {
 
 // Real pipeline count: total tracked open + upcoming issues
 $pipeline_active_count = count( $open_ipos ) + count( $upcoming_ipos );
-$total_issues_tracked = count( $all_issues );
+$total_issues_tracked = function_exists( 'ipob_get_tracked_issues_count' ) ? ipob_get_tracked_issues_count() : count( $all_issues );
 
 // Build display cards for "Current Open Public Issues"
 // Minimum 4 cards: open cards first; if < 4, fill remaining slots with soonest upcoming under "Opening soon"
@@ -227,7 +227,7 @@ $market = function_exists( 'ipob_get_live_market_status' ) ? ipob_get_live_marke
 				</div>
 				<div class="quick-stat-row">
 					<span class="quick-stat-label">Primary Pulse</span>
-					<span class="quick-stat-val tnum"><?php echo esc_html( (int) $total_issues_tracked ); ?> Issues Tracked</span>
+					<span class="quick-stat-val tnum" title="IPOs in our database: open, upcoming, closed, listed"><?php echo esc_html( (int) $total_issues_tracked ); ?> Issues Tracked</span>
 				</div>
 				<div style="margin-top:14px; text-align:center;">
 					<a href="<?php echo esc_url( home_url( '/ipo-calendar/' ) ); ?>" class="see-all-link" style="font-size:13px; font-weight:700;">

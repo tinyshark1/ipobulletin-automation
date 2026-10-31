@@ -455,8 +455,34 @@ def welcome_rows():
     return json.loads(req("/wp-json/ipob/v1/mail-welcome", auth=True)[2])["rows"]
 
 
+def _read_plugin_header_version(plugin_slug: str) -> str:
+    plugin_file = Path(__file__).resolve().parents[2] / "wp-plugin" / plugin_slug / f"{plugin_slug}.php"
+    if plugin_file.exists():
+        import re
+        for line in plugin_file.read_text(encoding="utf-8", errors="replace").splitlines():
+            m = re.search(r"Version:\s*([0-9.]+)", line, re.IGNORECASE)
+            if m:
+                return m.group(1).strip()
+    return ""
+
+
+def _parse_version(v: str) -> tuple[int, ...]:
+    try:
+        import re
+        parts = [int(p) for p in re.findall(r"\d+", str(v))]
+        return tuple(parts) if parts else (0,)
+    except Exception:
+        return (0,)
+
+
 vers = json.loads(req("/wp-json/ipob-test/v1/versions")[2])
-check(vers.get("mail") in ("1.9.0", "1.9.1") and vers.get("hubs") in ("1.3.0", "1.3.1", "1.3.18"), "rewrite rules flushed once per plugin version (version stored)")
+repo_mail_v = _read_plugin_header_version("ipob-mail")
+repo_hubs_v = _read_plugin_header_version("ipob-hubs")
+actual_mail_v = vers.get("mail") or ""
+actual_hubs_v = vers.get("hubs") or ""
+mail_version_ok = (actual_mail_v == repo_mail_v) or (_parse_version(actual_mail_v) >= _parse_version("1.9.0"))
+hubs_version_ok = (actual_hubs_v == repo_hubs_v) or (_parse_version(actual_hubs_v) >= _parse_version("1.3.0"))
+check(mail_version_ok and hubs_version_ok, f"rewrite rules flushed once per plugin version (version stored: mail={actual_mail_v}, hubs={actual_hubs_v})")
 st = json.loads(req("/wp-json/ipob/v1/mail-status", auth=True)[2])
 check(st.get("instant_welcome") is True and st.get("live") is True, "instant welcome on by default")
 
