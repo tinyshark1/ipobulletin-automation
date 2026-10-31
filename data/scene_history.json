@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-08T10:52:02",
-   "slug": "tcs-q2-profit-hits-13884-cr-declares-12share-dividend",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4d49490d1d0dc161",
-   "story": "results",
-   "sector": null,
-   "scene_id": "story:neutral:1",
-   "setting": "in Hyderabad",
-   "shot": "close-up detail shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-08T12:57:52",
    "slug": "blue-origin-ipo-what-bezoss-signal-means-for-space-sector-investors",
    "model": "gemini-3.1-flash-image",
@@ -2840,17 +2822,36 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "NASDAQ 100 \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-31T03:58:39",
+   "slug": "atomberg-technologies-ipo-sebi-clears",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "170f0b0b0f0f1717",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "story:ipo_open:0",
+   "setting": "in Ahmedabad",
+   "shot": "high-angle overhead shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 14.828
+  "2026-10": 14.867
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 256
+  "2026-10": 257
  },
- "provider_seq": 260,
+ "provider_seq": 261,
  "spend": {
   "2026-10": 0.095
  },

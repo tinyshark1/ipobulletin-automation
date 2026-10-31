@@ -131,7 +131,7 @@
    "2026-10-29"
   ],
   "name": "BLS Polymers Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BLSPOLY&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BLSPOLY&series=EQ&type=Past"
  },
  "bombaycoatedandspecialsteels": {
   "dates": [
@@ -428,15 +428,6 @@
   "name": "Manika Plastech Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MANIKA&series=EQ&type=Past"
  },
- "manipalhealthenterprises": {
-  "dates": [
-   "2026-07-29",
-   "2026-07-31",
-   "2026-08-05"
-  ],
-  "name": "Manipal Health Enterprises Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MANIPALHOS&series=EQ&type=Past"
- },
  "manipalpaymentandidentitysolutions": {
   "dates": [
    "2026-09-09",
@@ -674,7 +665,7 @@
    "2026-10-29"
   ],
   "name": "SFC Environmental Technologies Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFCTECH&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFCTECH&series=EQ&type=Past"
  },
  "shahinvestorshome": {
   "dates": [
