@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-08T09:41:31",
-   "slug": "kalyan-jewellers-q2-revenue-in-focus-26-india-business-fuels-festive-outlook",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "bd7d35af171f3106",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:jewellery",
-   "setting": "in Mumbai",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "gold necklaces and diamond rings in a softly lit showroom case",
-   "hint_source": "keyword",
-   "hint_sector": "jewellery",
-   "hint_confidence": "high",
-   "logo": false
-  },
-  {
    "date": "2026-10-08T10:52:02",
    "slug": "tcs-q2-profit-hits-13884-cr-declares-12share-dividend",
    "model": "gemini-3.1-flash-image",
@@ -2839,23 +2821,42 @@
    "hint_confidence": "medium",
    "logo": true,
    "story_tag": "WALL STREET HIGH \u00b7 IPO"
+  },
+  {
+   "date": "2026-10-31T02:59:30",
+   "slug": "nasdaq-drops-trillion-ai-capex",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "8091898909091545",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Chennai",
+   "shot": "over-the-shoulder shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "NASDAQ 100 \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
-  "2026-10": 14.761
+  "2026-10": 14.828
  },
  "calls": {
   "2026-09": 10,
-  "2026-10": 255
+  "2026-10": 256
  },
- "provider_seq": 259,
+ "provider_seq": 260,
  "spend": {
-  "2026-10": 0.0946
+  "2026-10": 0.095
  },
  "extra_calls": {
   "2026-10": {
-   "vision": 118,
+   "vision": 119,
    "profile": 79
   }
  }
