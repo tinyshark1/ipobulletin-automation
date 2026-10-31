@@ -21,8 +21,14 @@ function ipob_hubs_api_base() {
 /**
  * GET a path, JSON-decoded, cached. Returns array( 'data' => mixed|null, 'fetched' => unix time ).
  */
-function ipob_hubs_api_get( $path ) {
-	$ttl = defined( 'IPOB_HUBS_CACHE_TTL' ) ? (int) IPOB_HUBS_CACHE_TTL : 900;
+function ipob_hubs_api_get( $path, $ttl = null ) {
+	if ( null === $ttl ) {
+		if ( in_array( $path, array( '/api/v1/gmp', '/api/v1/ipos' ), true ) ) {
+			$ttl = (int) apply_filters( 'ipob_hubs_widget_ttl', 120, $path );
+		} else {
+			$ttl = defined( 'IPOB_HUBS_CACHE_TTL' ) ? (int) IPOB_HUBS_CACHE_TTL : 900;
+		}
+	}
 	$key = 'ipob_hubs_api_' . md5( ipob_hubs_api_base() . $path );
 	$hit = get_transient( $key );
 	if ( is_array( $hit ) && array_key_exists( 'data', $hit ) ) {
