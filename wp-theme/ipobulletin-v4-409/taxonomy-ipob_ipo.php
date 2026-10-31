@@ -39,59 +39,20 @@ $meta = function ( $key, $default = '' ) use ( $hub_type, $hub_id ) {
 	return $default;
 };
 
-// A5: Resolve API slug using alias map, preserving canonical URL
-$meta_slug          = (string) $meta( 'slug', '' );
-$resolved_slug      = function_exists( 'ipob_resolve_api_slug' ) ? ipob_resolve_api_slug( $term_slug ) : $term_slug;
-$resolved_meta_slug = function_exists( 'ipob_resolve_api_slug' ) ? ipob_resolve_api_slug( $meta_slug ) : $meta_slug;
-$candidate_slugs    = array_unique( array_filter( array(
-	$resolved_slug,
-	$term_slug,
-	$resolved_meta_slug,
-	$meta_slug,
-	preg_replace( '/-ipo$/', '', $term_slug ),
-	preg_replace( '/-ipo$/', '', $meta_slug ),
-) ) );
+// N36-1: Resolve live API row using 4-step general resolver and cache
+$live = function_exists( 'ipob_resolve_company_api_row' )
+	? ipob_resolve_company_api_row( $term_name, $term_slug, $hub_id, $hub_type )
+	: array();
 
-// Live row for this issue (matched by resolved slug, nse_symbol, or normalized name).
-$live = array();
-if ( class_exists( 'IPOB_Data' ) ) {
-	$rows = (array) IPOB_Data::get_merged_snapshot();
-	// Pass 1: exact or resolved slug match
-	foreach ( $rows as $row ) {
-		$r_slug = $row['slug'] ?? '';
-		if ( '' !== $r_slug && in_array( $r_slug, $candidate_slugs, true ) ) {
-			$live = $row;
-			break;
-		}
-	}
-	// Pass 2: symbol / nse_symbol match (e.g. EDELALTS)
-	if ( empty( $live ) ) {
-		$term_base = strtolower( preg_replace( '/-ipo$/', '', $term_slug ) );
-		foreach ( $rows as $row ) {
-			$sym = strtolower( (string) ( $row['symbol'] ?? $row['nse_symbol'] ?? '' ) );
-			if ( '' !== $sym && ( $sym === $term_base || $sym === strtolower( $term_slug ) ) ) {
-				$live = $row;
-				break;
-			}
-		}
-	}
-	// Pass 3: normalized name match
-	if ( empty( $live ) ) {
-		$key = function_exists( 'ipob_match_key' ) ? ipob_match_key( $term_name ) : strtolower( $term_name );
-		foreach ( $rows as $row ) {
-			$rk = function_exists( 'ipob_match_key' ) ? ipob_match_key( $row['name'] ?? '' ) : strtolower( (string) ( $row['name'] ?? '' ) );
-			if ( $rk === $key ) {
-				$live = $row;
-				break;
-			}
-		}
-	}
-}
-if ( function_exists( 'ipob_estimate_dates' ) && is_array( $live ) ) {
+if ( function_exists( 'ipob_estimate_dates' ) && is_array( $live ) && ! empty( $live ) ) {
 	$live = ipob_estimate_dates( $live );
 }
+
+// Source of truth order: API first; post/term meta only if API row is missing or empty.
 $f = function ( $name, $default = '' ) use ( $live, $meta ) {
-	if ( isset( $live[ $name ] ) && '' !== $live[ $name ] && null !== $live[ $name ] ) return $live[ $name ];
+	if ( isset( $live[ $name ] ) && '' !== $live[ $name ] && null !== $live[ $name ] ) {
+		return $live[ $name ];
+	}
 	return $meta( $name, $default );
 };
 
@@ -333,13 +294,13 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		// Box 1: Board & pricing
 		$box1 = array();
 		if ( '' !== $hub_board ) $box1[] = array( 'Board', ( 'sme' === strtolower( $hub_board ) ) ? 'NSE Emerge / BSE SME' : 'NSE / BSE Mainboard' );
-		if ( '' !== $price_band ) $box1[] = array( 'Price band', esc_html( $price_band ) . ' per share' );
+		if ( '' !== $price_band ) $box1[] = array( 'Price band', function_exists( 'ipob_format_price_band_display' ) ? ipob_format_price_band_display( $price_band ) : esc_html( $price_band ) );
 		if ( $lot_size > 0 ) $box1[] = array( 'Lot size', number_format_i18n( $lot_size ) . ' shares' );
 		if ( '' !== $min_investment && 'To be announced' !== $min_investment ) $box1[] = array( 'Minimum investment', $min_investment );
 		?>
 		<?php if ( $box1 ) : ?>
 		<details class="ipob-keyfacts-box" open>
-			<summary class="hero-card" style="padding:12px 16px; font-weight:700;">
+			<summary class="hero-card" style="padding:12px 16px; font-weight:700; display:flex; align-items:center; justify-content:space-between; min-height:56px; box-sizing:border-box; cursor:pointer;">
 				<span>Board &amp; pricing</span><span class="ipob-chevron">▼</span>
 			</summary>
 			<ul style="list-style:none; padding:12px 16px; margin:0; font-size:14px; line-height:1.6;">
@@ -363,7 +324,7 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		?>
 		<?php if ( $box2 ) : ?>
 		<details class="ipob-keyfacts-box" open>
-			<summary class="hero-card" style="padding:12px 16px; font-weight:700;">
+			<summary class="hero-card" style="padding:12px 16px; font-weight:700; display:flex; align-items:center; justify-content:space-between; min-height:56px; box-sizing:border-box; cursor:pointer;">
 				<span>Issue details</span><span class="ipob-chevron">▼</span>
 			</summary>
 			<ul style="list-style:none; padding:12px 16px; margin:0; font-size:14px; line-height:1.6;">
@@ -382,7 +343,7 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		?>
 		<?php if ( $box3 ) : ?>
 		<details class="ipob-keyfacts-box" open>
-			<summary class="hero-card" style="padding:12px 16px; font-weight:700;">
+			<summary class="hero-card" style="padding:12px 16px; font-weight:700; display:flex; align-items:center; justify-content:space-between; min-height:56px; box-sizing:border-box; cursor:pointer;">
 				<span>Intermediaries</span><span class="ipob-chevron">▼</span>
 			</summary>
 			<ul style="list-style:none; padding:12px 16px; margin:0; font-size:14px; line-height:1.6;">
@@ -397,7 +358,7 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		// Box 4: Market maker
 		if ( '' !== $market_maker ) : ?>
 		<details class="ipob-keyfacts-box" open>
-			<summary class="hero-card" style="padding:12px 16px; font-weight:700;">
+			<summary class="hero-card" style="padding:12px 16px; font-weight:700; display:flex; align-items:center; justify-content:space-between; min-height:56px; box-sizing:border-box; cursor:pointer;">
 				<span>Market maker</span><span class="ipob-chevron">▼</span>
 			</summary>
 			<ul style="list-style:none; padding:12px 16px; margin:0; font-size:14px; line-height:1.6;">
@@ -673,7 +634,13 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		<div class="hero-card" id="subscription" style="padding:16px;">
 			<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">Subscription</h2>
 			<div style="font-size:<?php echo ( 'Bidding data appears after day 1' === $subscription_text ) ? '15px; font-weight:600; color:var(--text-muted);' : '22px; font-weight:700;'; ?>"><?php echo esc_html( $subscription_text ); ?></div>
-			<p style="font-size:12px; margin:8px 0 0;">Based on final bid counts published by the exchange after the issue closes.</p>
+			<p style="font-size:12px; margin:8px 0 0;">
+				<?php if ( $is_open ) : ?>
+					Live subscription<?php if ( ! empty( $live['gmp_updated'] ) || ! empty( $live['last_updated'] ) ) : ?>, updated <?php echo esc_html( $live['gmp_updated'] ?? $live['last_updated'] ); ?><?php endif; ?>.
+				<?php else : ?>
+					Based on final bid counts published by the exchange after the issue closes.
+				<?php endif; ?>
+			</p>
 		</div>
 	</div>
 
@@ -692,7 +659,7 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		<?php if ( '' !== $allot_date ) : ?>
 			<p class="post-meta-date" style="margin:0;">Allotment date: <?php echo esc_html( $fmt( $allot_date ) ); ?></p>
 		<?php elseif ( '' !== $allot_expected ) : ?>
-			<p class="post-meta-date" style="margin:0;">Expected around <?php echo esc_html( $fmt( $allot_expected ) ); ?> (Expected)</p>
+			<p class="post-meta-date" style="margin:0;">Expected around <?php echo esc_html( $fmt( $allot_expected ) ); ?> <span class="expected-tag" style="font-size:11px; font-weight:600; color:var(--text-muted);">(Expected)</span></p>
 		<?php endif; ?>
 	</section>
 
@@ -726,16 +693,49 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		<div style="font-size:15px; line-height:1.65;"><?php echo function_exists( 'ipob_glossary_autolink' ) ? ipob_glossary_autolink( wp_kses_post( wpautop( $brief ) ) ) : wp_kses_post( wpautop( $brief ) ); ?></div>
 		<?php if ( $brief_date ) : ?><p class="post-meta-date" style="margin:8px 0 0;">Updated on <?php echo esc_html( ipob_short_date( $brief_date ) ); ?></p><?php endif; ?>
 	</section>
-	<?php elseif ( ! $about_rendered && $rhp_url ) : ?>
-	<section class="hero-card" id="about" style="margin-bottom:24px; padding:16px;">
-		<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">About <?php echo esc_html( $term_name ); ?></h2>
-		<p style="font-size:15px; line-height:1.65;">Offer document summary is being prepared. <a href="<?php echo esc_url( $rhp_url ); ?>" rel="nofollow noopener" target="_blank">Read the RHP/DRHP</a>.</p>
-	</section>
 	<?php elseif ( ! $about_rendered ) : ?>
+	<?php
+	// N36-2 Item 5: Factual summary built from known API fields
+	$about_sentences = array();
+	$board_str = 'sme' === strtolower( (string) $hub_board ) ? 'SME' : 'Mainboard';
+	$co_fmt = function_exists( 'ipob_format_company_title' ) ? ipob_format_company_title( $company_name ) : $company_name;
+
+	$s1_parts = array();
+	$s1_parts[] = esc_html( $co_fmt ) . ' is a ' . esc_html( $board_str ) . ' IPO';
+	if ( ! empty( $issue_size ) && '—' !== $issue_size ) {
+		$s1_parts[] = 'with an issue size of ₹' . esc_html( $issue_size ) . ' crore';
+	}
+	if ( ! empty( $price_band ) && '—' !== $price_band ) {
+		$s1_parts[] = 'and a price band of ' . esc_html( function_exists( 'ipob_format_price_band_display' ) ? ipob_format_price_band_display( $price_band ) : $price_band );
+		if ( $lot_size > 0 ) {
+			$s1_parts[] = '(lot size of ' . number_format( $lot_size ) . ' shares)';
+		}
+	}
+	if ( count( $s1_parts ) > 1 ) {
+		$about_sentences[] = implode( ' ', $s1_parts ) . '.';
+	}
+
+	if ( ! empty( $open_date ) && ! empty( $close_date ) ) {
+		$about_sentences[] = 'The public issue is open for bidding from ' . esc_html( $fmt( $open_date ) ) . ' to ' . esc_html( $fmt( $close_date ) ) . '.';
+	} elseif ( ! empty( $open_date ) ) {
+		$about_sentences[] = 'The issue opens on ' . esc_html( $fmt( $open_date ) ) . '.';
+	}
+
+	if ( null !== $gmp && '' !== $gmp && '—' !== $gmp ) {
+		$about_sentences[] = 'As per market tracking, the unofficial GMP is ₹' . esc_html( $gmp ) . ( ! empty( $gmp_updated ) ? ' (updated ' . esc_html( $gmp_updated ) . ')' : '' ) . '.';
+	}
+
+	$factual_summary = implode( ' ', $about_sentences );
+	?>
+	<?php if ( ! empty( $factual_summary ) ) : ?>
 	<section class="hero-card" id="about" style="margin-bottom:24px; padding:16px;">
-		<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">About <?php echo esc_html( $term_name ); ?></h2>
-		<p class="post-meta-date">Offer document summary is being prepared.</p>
+		<h2 style="font-size:16px; font-weight:700; margin:0 0 8px;">About <?php echo esc_html( $company_name ); ?></h2>
+		<p style="font-size:15px; line-height:1.65; margin:0;">
+			<?php echo function_exists( 'ipob_glossary_autolink' ) ? ipob_glossary_autolink( $factual_summary ) : esc_html( $factual_summary ); ?>
+			<?php if ( $rhp_url ) : ?> <a href="<?php echo esc_url( $rhp_url ); ?>" rel="nofollow noopener" target="_blank" style="text-decoration:underline;">Read official DRHP/RHP</a>.<?php endif; ?>
+		</p>
 	</section>
+	<?php endif; ?>
 	<?php endif; ?>
 
 	<?php if ( is_array( $financials ) && ! empty( $financials['rows'] ) ) : ?>
@@ -849,7 +849,7 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 	</div>
 
 	<?php
-	// "Terms used on this page" (N33 §1) — candidate terms: lot size, price band, GMP, ASBA, allotment, SME IPO, market maker.
+	// N36-2 Item 6: "Terms used on this page" strip: board-aware and capped at 7
 	$candidate_slugs = array(
 		'lot-size'     => 'Lot size',
 		'price-band'   => 'Price band',
@@ -859,21 +859,21 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		'sme-ipo'      => 'SME IPO',
 		'market-maker' => 'Market maker',
 	);
+	$is_sme_hub = ( 'sme' === strtolower( (string) $hub_board ) );
 	$valid_term_chips = array();
-	$known_terms = function_exists( 'ipob_glossary_terms' ) ? ipob_glossary_terms() : array();
-	foreach ( $candidate_slugs as $c_slug => $c_label ) {
-		$term_url = '';
-		if ( isset( $known_terms[ $c_slug ] ) && ! empty( $known_terms[ $c_slug ]['url'] ) ) {
-			$term_url = $known_terms[ $c_slug ]['url'];
-		} elseif ( function_exists( 'get_page_by_path' ) && get_page_by_path( $c_slug, OBJECT, 'ipob_term' ) ) {
-			$term_url = function_exists( 'home_url' ) ? home_url( '/glossary/' . $c_slug . '/' ) : ( '/glossary/' . $c_slug . '/' );
+	$terms_count = 0;
+	foreach ( $candidate_slugs as $c_slug => $c_name ) {
+		// Mainboard IPOs must not show "SME IPO" or "Market maker"
+		if ( ! $is_sme_hub && in_array( $c_slug, array( 'sme-ipo', 'market-maker' ), true ) ) {
+			continue;
 		}
-		if ( '' !== $term_url ) {
+		if ( $terms_count < 7 ) {
 			$valid_term_chips[] = array(
-				'slug'  => $c_slug,
-				'label' => $c_label,
-				'url'   => $term_url,
+				'slug' => $c_slug,
+				'name' => $c_name,
+				'url'  => home_url( '/glossary/' . $c_slug . '/' ),
 			);
+			$terms_count++;
 		}
 	}
 	if ( ! empty( $valid_term_chips ) ) : ?>
@@ -915,7 +915,7 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		<h2 style="font-size:16px; font-weight:700; margin:0 0 10px;">Lot calculator</h2>
 		<p style="font-size:14px; margin:0;">
 			One lot = <strong><?php echo esc_html( number_format_i18n( $lot_size ) ); ?> shares</strong>
-			× ₹<?php echo esc_html( $upper ); ?> = <strong>₹<?php echo esc_html( number_format_i18n( $lot_size * $upper ) ); ?></strong> at the upper band.
+			× ₹<?php echo esc_html( $upper ); ?> = <strong><?php echo esc_html( function_exists( "ipob_format_indian_currency" ) ? ipob_format_indian_currency( $lot_size * $upper ) : ( "₹" . number_format_i18n( $lot_size * $upper ) ) ); ?></strong> at the upper band.
 		</p>
 		<p class="post-meta-date" style="margin-top:8px;">Issue size: <?php echo esc_html( $issue_size_formatted ); ?></p>
 	</section>
@@ -933,11 +933,11 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 			<thead><tr><th style="text-align:left; padding:6px 8px;">Application</th><th style="text-align:left; padding:6px 8px;">Lots</th><th style="text-align:left; padding:6px 8px;">Shares</th><th style="text-align:left; padding:6px 8px;">Amount at upper band</th></tr></thead>
 			<tbody>
 			<?php foreach ( $costs as $c ) : ?>
-				<tr><td style="padding:6px 8px;"><?php echo esc_html( $c['label'] ); ?></td><td style="padding:6px 8px;" class="tnum"><?php echo esc_html( number_format_i18n( $c['lots'] ) ); ?></td><td style="padding:6px 8px;" class="tnum"><?php echo esc_html( number_format_i18n( $c['shares'] ) ); ?></td><td style="padding:6px 8px;" class="tnum">₹<?php echo esc_html( number_format_i18n( $c['amount'] ) ); ?></td></tr>
+				<tr><td style="padding:6px 8px;"><?php echo esc_html( $c['label'] ); ?></td><td style="padding:6px 8px;" class="tnum"><?php echo esc_html( number_format_i18n( $c['lots'] ) ); ?></td><td style="padding:6px 8px;" class="tnum"><?php echo esc_html( number_format_i18n( $c['shares'] ) ); ?></td><td style="padding:6px 8px;" class="tnum"><?php echo esc_html( function_exists( "ipob_format_indian_currency" ) ? ipob_format_indian_currency( $c['amount'] ) : ( "₹" . number_format_i18n( $c['amount'] ) ) ); ?></td></tr>
 			<?php endforeach; ?>
 			</tbody>
 		</table>
-		<p class="post-meta-date" style="margin:8px 0 0;">Computed from the lot size and the upper band. NII floors are the SEBI ICDR thresholds (Rs 2 lakh and Rs 10 lakh).</p>
+		<p class="post-meta-date" style="margin:8px 0 0;">Computed from the lot size and the upper band. NII floors are the SEBI ICDR thresholds (₹2 lakh and ₹10 lakh).</p>
 	</section>
 	<?php endif; ?>
 
@@ -1128,14 +1128,16 @@ $h1 = $company_name . ' IPO: Dates, Price Band, GMP, Subscription and Listing';
 		<?php endif; ?>
 	<?php endif; wp_reset_postdata(); ?>
 
-	<!-- Footer links + disclaimer -->
-	<p style="font-size:12px; color:var(--text-muted);" class="post-meta-date">
-		Find <a href="<?php echo esc_url( home_url( '/check-allotment/' ) ); ?>">allotment status</a>,
-		<a href="<?php echo esc_url( home_url( '/gmp-updates/' ) ); ?>">GMP updates</a> and
-		<a href="<?php echo esc_url( home_url( '/listed-ipos/' ) ); ?>">listed IPOs</a>.
-	</p>
-	<p style="font-size:12px; color:var(--text-muted);">Updates to this page are written and published automatically by IPO Bulletin.</p>
-	<p style="font-size:12px; color:var(--text-muted);">Information, not investment advice. IPO Bulletin is not registered with SEBI as an Investment Adviser or Research Analyst. The GMP is unofficial; it is not a forecast of the listing price.</p>
+	<!-- N36-2 Item 9: Tidy footer note block with divider -->
+	<div class="ipob-hub-footer-notes" style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border-light); font-size:12px; color:var(--text-muted); line-height:1.6;">
+		<p style="margin:0 0 6px;">
+			Find <a href="<?php echo esc_url( home_url( '/check-allotment/' ) ); ?>" style="text-decoration:underline;">allotment status</a>,
+			<a href="<?php echo esc_url( home_url( '/gmp-updates/' ) ); ?>" style="text-decoration:underline;">GMP updates</a> and
+			<a href="<?php echo esc_url( home_url( '/listed-ipos/' ) ); ?>" style="text-decoration:underline;">listed IPOs</a>.
+		</p>
+		<p style="margin:0 0 6px;">Updates to this page are written and published automatically by IPO Bulletin.</p>
+		<p style="margin:0;">Information, not investment advice. IPO Bulletin is not registered with SEBI as an Investment Adviser or Research Analyst. The GMP is unofficial; it is not a forecast of the listing price.</p>
+	</div>
 
 	<?php if ( 'term' === $hub_type ) { comments_template(); } ?>
 </main>

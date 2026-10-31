@@ -1,20 +1,25 @@
-.ipob-term{text-decoration:underline;}
-/* IPO Bulletin Glossary — hover/focus/tap card (v1.1.2) */
+/* IPO Bulletin Glossary — click-only card (v1.1.4) */
 .ipob-term,
 a.ipob-term {
-	text-decoration: underline dotted #0284c7;
+	text-decoration: underline dotted var(--brand-accent, #0d9488);
 	text-underline-offset: 3px;
+	text-decoration-thickness: 1.5px;
 	color: inherit;
-	cursor: help;
+	cursor: pointer;
 	transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 .ipob-term:hover,
-.ipob-term:focus,
-a.ipob-term:hover,
-a.ipob-term:focus {
-	color: #0284c7;
-	text-decoration: underline solid #0284c7;
+a.ipob-term:hover {
+	color: var(--brand-accent, #0d9488);
+	text-decoration: underline dotted var(--brand-accent, #0d9488);
+}
+
+.ipob-term:focus-visible,
+a.ipob-term:focus-visible {
+	outline: 2px solid var(--brand-accent, #0d9488);
+	outline-offset: 2px;
+	border-radius: 2px;
 }
 
 .ipob-glossary-card {
@@ -42,21 +47,47 @@ a.ipob-term:focus {
 	background: var(--card, #ffffff);
 	border: 1px solid var(--border, #e5e5e5);
 	border-radius: 10px;
-	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
-	padding: 12px 12px 8px;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+	padding: 12px 14px 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+	.ipob-card-inner {
+		background: #111a2e;
+		border-color: #1e293b;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+	}
+	.ipob-card-title {
+		color: #f1f5f9 !important;
+	}
+	.ipob-card-short {
+		color: #94a3b8 !important;
+	}
+	.ipob-card-close {
+		color: #94a3b8 !important;
+	}
+	.ipob-card-close:hover {
+		color: #f1f5f9 !important;
+	}
 }
 
 .ipob-card-close {
 	position: absolute;
-	top: 4px;
-	right: 4px;
+	top: 2px;
+	right: 2px;
+	min-width: 44px;
+	min-height: 44px;
 	border: none;
 	background: transparent;
-	font-size: 18px;
+	font-size: 20px;
 	line-height: 1;
 	color: var(--muted-foreground, #888);
 	cursor: pointer;
-	padding: 2px 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border-radius: 4px;
 }
 
 .ipob-card-close:hover {
@@ -67,6 +98,7 @@ a.ipob-term:focus {
 	font-size: 14px;
 	font-weight: 700;
 	margin-bottom: 4px;
+	padding-right: 32px;
 	color: var(--foreground, #333);
 }
 
@@ -79,20 +111,21 @@ a.ipob-term:focus {
 	padding: 1px 6px;
 	border-radius: 3px;
 	margin-bottom: 6px;
-	background: var(--accent, #0073aa);
+	background: var(--brand-accent, #0d9488);
 	color: #ffffff;
 }
 
 .ipob-card-short {
 	font-size: 13px;
 	color: var(--muted-foreground, #666);
-	margin-bottom: 6px;
+	margin-bottom: 8px;
 }
 
 .ipob-card-readmore {
 	display: inline-block;
 	font-size: 12px;
-	color: var(--accent, #0073aa);
+	font-weight: 600;
+	color: var(--brand-accent, #0d9488);
 	text-decoration: none;
 }
 
@@ -103,12 +136,12 @@ a.ipob-term:focus {
 /* Compact on very small screens. */
 @media (max-width: 400px) {
 	.ipob-glossary-card {
-		max-width: 260px;
-		width: 240px;
+		max-width: 280px;
+		width: calc(100vw - 32px);
 	}
 
 	.ipob-card-inner {
-		padding: 10px 10px 6px;
+		padding: 12px 12px 8px;
 	}
 
 	.ipob-card-title {
@@ -129,6 +162,6 @@ a.ipob-term:focus {
 
 .ipob-card-close:focus-visible,
 .ipob-card-readmore:focus-visible {
-	outline: 2px solid var(--accent, #0073aa);
+	outline: 2px solid var(--brand-accent, #0d9488);
 	outline-offset: 2px;
 }

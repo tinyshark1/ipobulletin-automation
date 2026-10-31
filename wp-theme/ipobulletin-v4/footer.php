@@ -4,7 +4,7 @@
 <div class="container">
 	<div class="morning-brief-banner">
 		<h3 class="morning-brief-title">The Morning Brief: Free Dalal Street Intelligence</h3>
-		<p class="morning-brief-sub">Get every day's primary market filings, grey market shifts, and allotment links delivered straight to your inbox at 8:00 AM IST.</p>
+		<p class="morning-brief-sub">Get every day's primary market filings, grey market shifts, and allotment links delivered straight to your inbox every morning.</p>
 		<form class="signup-form-inline" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get">
 			<input type="email" name="brief_email" class="signup-input" placeholder="Enter your email address" required>
 			<button type="submit" class="btn-signup">Subscribe Free</button>

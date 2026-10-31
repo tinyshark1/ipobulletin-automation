@@ -303,6 +303,264 @@ if ( ! function_exists( 'ipob_resolve_api_slug' ) ) {
 	}
 }
 
+/** ---------- N36-1: General Company Page API Resolver & Formatting Helpers ---------- */
+
+if ( ! function_exists( 'ipob_normalize_company_name' ) ) {
+	/**
+	 * N36-1: Normalise company name for resolver matching.
+	 * Lowercase, strip "limited/ltd/pvt/private/the/ipo/sme/india", collapse "and"/"&", remove punctuation.
+	 */
+	function ipob_normalize_company_name( $name ) {
+		$s = strtolower( (string) $name );
+		$s = str_replace( '&', ' and ', $s );
+		$s = preg_replace( '/\b(limited|ltd|private|pvt|the|ipo|sme|india|and|of|for|in)\b/', ' ', $s );
+		return preg_replace( '/[^a-z0-9]+/', '', $s );
+	}
+}
+
+if ( ! function_exists( 'ipob_get_all_api_rows' ) ) {
+	/**
+	 * N36-1: Return all official API rows, querying ipob_data_get() first,
+	 * merging gmp and ipo buckets per company, falling back to IPOB_Data::get_merged_snapshot().
+	 */
+	function ipob_get_all_api_rows() {
+		static $memo = null;
+		if ( null !== $memo ) {
+			return $memo;
+		}
+		$rows = array();
+		if ( function_exists( 'ipob_data_get' ) ) {
+			$store = ipob_data_get();
+			if ( ! empty( $store['data'] ) && is_array( $store['data'] ) ) {
+				$by_key = array();
+				foreach ( array( 'gmp', 'ipos' ) as $bucket ) {
+					foreach ( (array) ( $store['data'][ $bucket ] ?? array() ) as $row ) {
+						if ( ! is_array( $row ) || empty( $row['name'] ) ) {
+							continue;
+						}
+						$k = ipob_normalize_company_name( $row['name'] );
+						if ( '' === $k ) {
+							$k = sanitize_title( $row['name'] );
+						}
+						$by_key[ $k ] = array_merge(
+							$by_key[ $k ] ?? array(),
+							array_filter( $row, function ( $v ) {
+								return null !== $v && '' !== $v && 0 !== $v;
+							} )
+						);
+					}
+				}
+				$rows = array_values( $by_key );
+			}
+		}
+		if ( empty( $rows ) && class_exists( 'IPOB_Data' ) && method_exists( 'IPOB_Data', 'get_merged_snapshot' ) ) {
+			$rows = (array) IPOB_Data::get_merged_snapshot();
+		}
+		return $memo = $rows;
+	}
+}
+
+if ( ! function_exists( 'ipob_resolve_company_api_row' ) ) {
+	/**
+	 * N36-1: General company page API row resolver.
+	 * Precedence:
+	 *   0) Cached post/term meta `_ipob_api_slug`
+	 *   1) Exact slug match
+	 *   2) Alias map match
+	 *   3) Normalised company name match
+	 *   4) Stored symbol or acronym match
+	 * Caches the resolved slug in post/term meta `_ipob_api_slug`.
+	 */
+	function ipob_resolve_company_api_row( $term_name, $term_slug, $hub_id = 0, $hub_type = 'term' ) {
+		$rows = ipob_get_all_api_rows();
+		if ( empty( $rows ) ) {
+			return array();
+		}
+
+		// 0) Check cached meta
+		if ( $hub_id > 0 ) {
+			$cached_slug = 'post' === $hub_type
+				? get_post_meta( $hub_id, '_ipob_api_slug', true )
+				: get_term_meta( $hub_id, '_ipob_api_slug', true );
+			if ( ! empty( $cached_slug ) ) {
+				foreach ( $rows as $row ) {
+					if ( ( $row['slug'] ?? '' ) === $cached_slug ) {
+						return $row;
+					}
+				}
+			}
+		}
+
+		$term_slug = trim( (string) $term_slug );
+		$base_slug = preg_replace( '/-ipo$/', '', $term_slug );
+		$candidates = array_unique( array_filter( array( $term_slug, $base_slug ) ) );
+
+		// 1) Exact slug match
+		foreach ( $candidates as $cand ) {
+			foreach ( $rows as $row ) {
+				$r_slug = $row['slug'] ?? '';
+				if ( '' !== $r_slug && ( $r_slug === $cand || preg_replace( '/-ipo$/', '', $r_slug ) === $cand ) ) {
+					if ( $hub_id > 0 && ! empty( $row['slug'] ) ) {
+						'post' === $hub_type
+							? update_post_meta( $hub_id, '_ipob_api_slug', $row['slug'] )
+							: update_term_meta( $hub_id, '_ipob_api_slug', $row['slug'] );
+					}
+					return $row;
+				}
+			}
+		}
+
+		// 2) Alias map match
+		$map = ipob_get_slug_alias_map();
+		$target_slug = '';
+		foreach ( $candidates as $cand ) {
+			if ( isset( $map[ $cand ] ) ) {
+				$target_slug = $map[ $cand ];
+				break;
+			}
+		}
+		if ( $target_slug ) {
+			foreach ( $rows as $row ) {
+				if ( ( $row['slug'] ?? '' ) === $target_slug ) {
+					if ( $hub_id > 0 && ! empty( $row['slug'] ) ) {
+						'post' === $hub_type
+							? update_post_meta( $hub_id, '_ipob_api_slug', $row['slug'] )
+							: update_term_meta( $hub_id, '_ipob_api_slug', $row['slug'] );
+					}
+					return $row;
+				}
+			}
+		}
+
+		// 3) Normalised company name match
+		$norm_term = ipob_normalize_company_name( $term_name );
+		if ( '' !== $norm_term ) {
+			foreach ( $rows as $row ) {
+				$norm_row = ipob_normalize_company_name( $row['name'] ?? '' );
+				if ( '' !== $norm_row && $norm_term === $norm_row ) {
+					if ( $hub_id > 0 && ! empty( $row['slug'] ) ) {
+						'post' === $hub_type
+							? update_post_meta( $hub_id, '_ipob_api_slug', $row['slug'] )
+							: update_term_meta( $hub_id, '_ipob_api_slug', $row['slug'] );
+					}
+					return $row;
+				}
+			}
+		}
+
+		// 4) Stored symbol or acronym match
+		$stored_symbol = '';
+		if ( $hub_id > 0 ) {
+			$stored_symbol = 'post' === $hub_type
+				? ( get_post_meta( $hub_id, '_ipob_nse_symbol', true ) ?: get_post_meta( $hub_id, 'nse_symbol', true ) )
+				: ( get_term_meta( $hub_id, '_ipob_nse_symbol', true ) ?: get_term_meta( $hub_id, 'nse_symbol', true ) );
+		}
+		$slug_acronym = strtolower( $base_slug );
+
+		foreach ( $rows as $row ) {
+			$row_sym = strtolower( (string) ( $row['symbol'] ?? $row['nse_symbol'] ?? '' ) );
+			if ( '' !== $row_sym && ( ( $stored_symbol && strtolower( $stored_symbol ) === $row_sym ) || $row_sym === $slug_acronym ) ) {
+				if ( $hub_id > 0 && ! empty( $row['slug'] ) ) {
+					'post' === $hub_type
+						? update_post_meta( $hub_id, '_ipob_api_slug', $row['slug'] )
+						: update_term_meta( $hub_id, '_ipob_api_slug', $row['slug'] );
+				}
+				return $row;
+			}
+
+			// Acronym check from row name: e.g. "Bombay Coated and Special Steels Limited" -> bcssl
+			$words = preg_split( '/\s+/', trim( (string) ( $row['name'] ?? '' ) ) );
+			$acro_full = '';
+			$acro_clean = '';
+			foreach ( $words as $w ) {
+				$w_clean = preg_replace( '/[^a-z0-9]/i', '', $w );
+				if ( ! empty( $w_clean ) ) {
+					$first = strtolower( $w_clean[0] );
+					$acro_full .= $first;
+					if ( ! in_array( strtolower( $w_clean ), array( 'and', 'of', 'for', 'in', 'the', '&' ), true ) ) {
+						$acro_clean .= $first;
+					}
+				}
+			}
+			if ( $slug_acronym && ( $slug_acronym === $acro_full || $slug_acronym === $acro_clean ) ) {
+				if ( $hub_id > 0 && ! empty( $row['slug'] ) ) {
+					'post' === $hub_type
+						? update_post_meta( $hub_id, '_ipob_api_slug', $row['slug'] )
+						: update_term_meta( $hub_id, '_ipob_api_slug', $row['slug'] );
+				}
+				return $row;
+			}
+		}
+
+		return array();
+	}
+}
+
+if ( ! function_exists( 'ipob_format_company_title' ) ) {
+	/**
+	 * N36-2 Item 2: Format company title keeping lowercase "and", "of", "for" inside name,
+	 * and preserving acronyms in uppercase (EAAA, SMC, NSE, BSE, HGS, BLS).
+	 */
+	function ipob_format_company_title( $name ) {
+		$name = trim( (string) $name );
+		if ( '' === $name ) {
+			return '';
+		}
+		$words = preg_split( '/\s+/', $name );
+		$acronyms = array( 'EAAA', 'SMC', 'NSE', 'BSE', 'HGS', 'BLS', 'ASBA', 'SME', 'IPO' );
+		$lower_words = array( 'and', 'of', 'for', 'in', 'the', 'at' );
+		$total = count( $words );
+
+		foreach ( $words as $i => &$w ) {
+			$clean = strtoupper( preg_replace( '/[^A-Za-z0-9]/', '', $w ) );
+			if ( in_array( $clean, $acronyms, true ) ) {
+				$w = $clean;
+				continue;
+			}
+			$w_lower = strtolower( $w );
+			if ( $i > 0 && $i < $total - 1 && in_array( $w_lower, $lower_words, true ) ) {
+				$w = $w_lower;
+			} else {
+				$w = ucfirst( $w_lower );
+			}
+		}
+		return implode( ' ', $words );
+	}
+}
+
+if ( ! function_exists( 'ipob_format_indian_currency' ) ) {
+	/**
+	 * N36-2 Item 7: Indian digit grouping: 208936 -> ₹2,08,936; 1014832 -> ₹10,14,832.
+	 */
+	function ipob_format_indian_currency( $num, $include_symbol = true ) {
+		if ( null === $num || '' === $num ) {
+			return $include_symbol ? '₹—' : '—';
+		}
+		$val = floatval( str_replace( array( ',', '₹', '$', ' ' ), '', (string) $num ) );
+		$is_neg = $val < 0;
+		$val = abs( $val );
+		$parts = explode( '.', number_format( $val, 2, '.', '' ) );
+		$int_part = $parts[0];
+		$dec_part = $parts[1];
+
+		if ( strlen( $int_part ) > 3 ) {
+			$last3 = substr( $int_part, -3 );
+			$rest = substr( $int_part, 0, -3 );
+			$rest = preg_replace( '/\B(?=(\d{2})+(?!\d))/', ',', $rest );
+			$formatted = $rest . ',' . $last3;
+		} else {
+			$formatted = $int_part;
+		}
+		if ( intval( $dec_part ) > 0 ) {
+			$formatted .= '.' . rtrim( $dec_part, '0' );
+		}
+		$res = ( $is_neg ? '-' : '' ) . $formatted;
+		return $include_symbol ? ( '₹' . $res ) : $res;
+	}
+}
+
+
+
 /** ---------- Helper: Format Market Segment Label (A4) ---------- */
 if ( ! function_exists( 'ipob_format_segment' ) ) {
 	function ipob_format_segment( $board ) {
