@@ -7,7 +7,6 @@ name: Cloud Run image (publishing guarantee L3)
 on:
   pull_request:
     paths: ["cloud/**", "requirements.txt", ".dockerignore", ".github/workflows/cloud-image.yml"]
-    paths-ignore: ['h-a-exchange/**', '**/*.md', 'docs/**', 'skills/**', '.agent/**']
   workflow_dispatch:
 
 permissions:
