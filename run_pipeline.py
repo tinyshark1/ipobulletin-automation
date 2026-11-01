@@ -446,6 +446,7 @@ def _run():
         # Claude Orders (17 Oct): Dedicated UPDATE slots run in-place living article refreshes for active IPOs.
         if pace_mode == "update":
             print(f"[PACE] Slot type is UPDATE ({pace_why}). Checking for active IPO updates...")
+            update_done = False
             try:
                 from publisher.living_article import refresh_active_ipo_living_article
                 updated_info = refresh_active_ipo_living_article()
@@ -457,14 +458,19 @@ def _run():
                     run_outcome.note_published(wp_id, f"[LIVING UPDATE] {title}")
                     newly_published.append({"id": wp_id, "title": f"[LIVING UPDATE] {title}", "link": updated_info.get("url", "")})
                     published_count += 1
+                    update_done = True
                     print(f"[OK] Completed living update for post #{wp_id} ('{title}')")
                 else:
-                    print("[PACE] No active IPO update due this hour. Skipping publication.")
-                    run_outcome.note("pace", "no update due")
+                    print("[PACE] No active IPO update due this hour (none due, or blocked by the content-safety guard). "
+                          "N42 fix: falling back to a new post instead of ending the run empty-handed.")
+                    run_outcome.note("pace", "no update due; falling back to new post (N42)")
             except Exception as e_up:
-                print(f"[WARN] Error executing update slot: {e_up}")
-                run_outcome.note("pace", f"update slot error: {e_up}")
-            break
+                print(f"[WARN] Error executing update slot: {e_up}. N42 fix: falling back to a new post instead.")
+                run_outcome.note("pace", f"update slot error: {e_up}; falling back to new post (N42)")
+            if update_done:
+                break
+            # N42 fix: an update-slot miss (nothing due, or safety-blocked) no longer ends the run;
+            # fall through to the normal candidate-queue new-post path below.
 
         if not candidate_queue:
             shortfall = MAX_POSTS_PER_RUN - published_count
