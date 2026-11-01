@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-01 08:00:19 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-11-01T17:19:31+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'EAAA India Alternatives IPO: Price Band ₹1,585–₹1,665, Dates, GMP'; quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibited claim 'T+6'. Per SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2; quality gate: near-duplicate of recent post '",
+      "run_id": "41303353385",
+      "run_number": "1765",
+      "event": "workflow_dispatch",
+      "source": "manual",
+      "details": {
+        "skipped": 3,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 101
+      }
+    },
+    {
       "at": "2026-11-01T16:41:48+05:30",
       "outcome": "not_due",
       "reason": "no update due",
@@ -1215,25 +1231,6 @@
         "candidates": 185,
         "posts": [
           6210
-        ]
-      }
-    },
-    {
-      "at": "2026-10-28T14:27:39+05:30",
-      "outcome": "published",
-      "reason": "#6167",
-      "run_id": "40660412075",
-      "run_number": "1689",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 180,
-        "posts": [
-          6167
         ]
       }
     }
