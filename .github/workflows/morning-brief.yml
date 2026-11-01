@@ -1,13 +1,14 @@
 name: Morning Brief
 
-# Daily subscriber email at 07:30 IST (02:00 UTC), plus the opt-in Sunday Roundup at 09:00 IST (03:30 UTC Sunday).
+# Daily subscriber email at 07:30 IST — triggered at 20:20 UTC (01:50 IST) so delivery survives GitHub cron delays of up to ~8 h.
+# Opt-in Sunday Roundup at 09:00 IST (03:30 UTC Sunday).
 # Safety rollout:
 #   DIGEST_LIVE (repo variable or secret) not "true" -> only DIGEST_PREVIEW_TO (secret, comma-separated) gets it;
 #   DIGEST_PREVIEW_TO unset -> nothing is sent. The rendered HTML is always uploaded as the "morning-brief" artifact.
 # Manual runs render only unless "send" is ticked.
 on:
   schedule:
-    - cron: '0 2 * * *'
+    - cron: '20 20 * * *'
     - cron: '30 3 * * 0'
   workflow_dispatch:
     inputs:
