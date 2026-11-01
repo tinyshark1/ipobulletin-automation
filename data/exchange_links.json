@@ -338,15 +338,6 @@
   "name": "Jio Platforms Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JPL&series=EQ&type=Past"
  },
- "junipergreenenergy": {
-  "dates": [
-   "2026-07-30",
-   "2026-08-03",
-   "2026-08-06"
-  ],
-  "name": "Juniper Green Energy Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JNPR&series=EQ&type=Past"
- },
  "kanoharelectricals": {
   "dates": [
    "2026-09-08",
@@ -454,14 +445,6 @@
   "name": "Milky Mist Dairy Food Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MILKYMIST&series=EQ&type=Past"
  },
- "mksonsfinejewels": {
-  "dates": [
-   "2026-10-28",
-   "2026-10-30"
-  ],
-  "name": "M. K. Sons Fine Jewels Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MKSONS&series=EQ&type=Active"
- },
  "molbiodiagnostics": {
   "dates": [
    "2026-08-10",
@@ -479,15 +462,6 @@
   ],
   "name": "Moneyview Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MONEYVIEW&series=EQ&type=Past"
- },
- "mvelectrosystems": {
-  "dates": [
-   "2026-07-30",
-   "2026-08-03",
-   "2026-08-06"
-  ],
-  "name": "MV Electrosystems Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MVELECTRO&series=EQ&type=Past"
  },
  "nationalstockexchangeof": {
   "dates": [
