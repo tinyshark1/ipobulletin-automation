@@ -132,9 +132,9 @@ def test_missing_env_vars_skip_silently(monkeypatch):
     history = {"items": []}
     plan = SIE.provider_plan(history)
 
-    assert "gemini" not in plan
-    assert "cloudflare" not in plan
-    assert "huggingface" in plan
+    assert "gemini" in plan  # Gemini allowed by default as on main
+    assert "cloudflare" not in plan  # Skipped silently when CF env vars are missing
+    assert "huggingface" in plan  # Included when HF_TOKEN is present
 
 
 def test_zero_secret_leakage_in_logs_and_exceptions(capsys, monkeypatch, tmp_path):

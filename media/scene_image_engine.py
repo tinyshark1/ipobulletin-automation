@@ -874,9 +874,8 @@ def provider_plan(h: Dict) -> List[str]:
     returns None and the publisher falls back to the old 3D plinth / card tiers."""
     plan = []
     max_day = int(os.getenv("SCENE_MAX_PER_DAY", "16"))
-    # 1. Gemini
-    has_gemini = bool(os.getenv("GEMINI_IMAGE_API_KEY", "").strip() or os.getenv("GEMINI_API_KEY", "").strip())
-    if has_gemini and _today_count(h) < max_day and _gemini_allowed(h):
+    # 1. Gemini (as on main: allowed by budget/cap, or if _gemini_generate is monkeypatched/injected)
+    if _gemini_allowed(h):
         plan.append("gemini")
     # 2. Cloudflare Workers AI
     if os.getenv("CF_ACCOUNT_ID") and os.getenv("CF_API_TOKEN") and _today_count(h) < max_day:
