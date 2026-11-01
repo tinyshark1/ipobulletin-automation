@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7261,
+      "title": "Crude Oil Tops $118: How Rising Energy Costs Impact Nifty 50 & Q2 Earnings",
+      "link": "https://ipobulletin.com/2026/11/crude-oil-tops-rising-energy.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-01 11:58:45 AM IST"
+    },
+    {
       "id": 7233,
       "title": "Infosys, Asian Paints Lead 40+ Ex-Dates: Dividend & Bonus Action Schedule",
       "link": "https://ipobulletin.com/2026/11/infosys-asian-paints-lead-ex-dates.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/ipo-cut-off-price-vs-price.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-31 08:02:45 AM IST"
-    },
-    {
-      "id": 6288,
-      "title": "[LIVING UPDATE] Nifty 50 Outlook: 23,200 Hurdle, 23,500 Target & Key F&O Levels",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/market-wrap-eternal-apollo-hospital-shriram-finance-adani-enterprises-among-top-gainers-and-losers-on-nifty-and-sensex-on-friday/articleshow/135144888.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-31 06:58:55 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-01 08:00:19 AM IST",
+  "last_updated_at": "2026-11-01 11:58:45 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-01 08:00:19 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-01 11:58:45 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-01T17:28:45+05:30",
+      "outcome": "published",
+      "reason": "#7261",
+      "run_id": "41304118363",
+      "run_number": "1766",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 149,
+        "posts": [
+          7261
+        ]
+      }
+    },
     {
       "at": "2026-11-01T17:19:31+05:30",
       "outcome": "no_candidate",
@@ -1212,25 +1231,6 @@
         "candidates": 181,
         "posts": [
           6129
-        ]
-      }
-    },
-    {
-      "at": "2026-10-28T15:28:03+05:30",
-      "outcome": "published",
-      "reason": "#6210",
-      "run_id": "40668181206",
-      "run_number": "1690",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 185,
-        "posts": [
-          6210
         ]
       }
     }
