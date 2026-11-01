@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7281,
+      "title": "Fixed-Price vs Book-Built IPOs: Bidding Mechanics, Pricing & Allotment Rules",
+      "link": "https://ipobulletin.com/2026/11/fixed-price-vs-book-built-ipos-bidding.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-01 02:05:23 PM IST"
+    },
+    {
       "id": 7270,
       "title": "Capital Market Regulations: Assessing Valuation Impact & IPO Pipeline",
       "link": "https://ipobulletin.com/2026/11/capital-market-regulations-assessing-valuation.html",
@@ -98,21 +105,33 @@
       "link": "https://ipowatch.in/mksons-fine-jewels-ipo-gmp-today/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-31 09:57:56 AM IST"
-    },
-    {
-      "id": 6852,
-      "title": "[LIVING UPDATE] Bombay Coated & Special Steels IPO: ₹183 Cr Offer Opens Oct 29 & RHP Snapshot",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSlJHclhZeFFrVDZreXZ3V2ZYNGxjYUYzVlZUTzZlazMxczBuZjJaUXRBNGhjUnh3UlZPZHpsdzZKRExVeHJHNUF4WnU2RE5jZ0loOVljTzFpYTE1SHlvMVFxa2c5YWw0V1FjajRYRURTUFp2alJOZDlTYTAzT095c3VqaGFHdFJBUjlHbWV5QVprdjNiWDV1aA?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-31 08:57:53 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-01 01:02:20 PM IST",
+  "last_updated_at": "2026-11-01 02:05:23 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-01 01:02:20 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-01 02:05:23 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-01T19:35:23+05:30",
+      "outcome": "published",
+      "reason": "#7281",
+      "run_id": "41313676463",
+      "run_number": "1768",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 143,
+        "posts": [
+          7281
+        ]
+      }
+    },
     {
       "at": "2026-11-01T18:32:20+05:30",
       "outcome": "published",
@@ -1214,25 +1233,6 @@
         "candidates": 179,
         "posts": [
           6929
-        ]
-      }
-    },
-    {
-      "at": "2026-10-28T17:29:27+05:30",
-      "outcome": "published",
-      "reason": "#6921",
-      "run_id": "40683885214",
-      "run_number": "1692",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 182,
-        "posts": [
-          6921
         ]
       }
     }

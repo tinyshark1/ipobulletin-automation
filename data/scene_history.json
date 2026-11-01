@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-09T08:08:21",
-   "slug": "us-markets-five-charts-signal-stretched-valuations-prompting-investor-caution",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c1878507161241f3",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:3",
-   "setting": "in Jaipur",
-   "shot": "wide establishing shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-09T09:13:12",
    "slug": "blue-origin-ipo-what-bezoss-signal-means-for-space-sector-in-v2",
    "model": "gemini-3.1-flash-image",
@@ -2848,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-01T14:05:16",
+   "slug": "fixed-price-vs-book-built-ipos-bidding",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "95c597c3071f8766",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Lucknow",
+   "shot": "medium shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 0.279
+  "2026-11": 0.346
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 5
+  "2026-11": 6
  },
- "provider_seq": 268,
+ "provider_seq": 269,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0018
