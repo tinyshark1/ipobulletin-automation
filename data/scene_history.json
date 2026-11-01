@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-09T01:39:54",
-   "slug": "physical-store-comeback-indias-retail-sector-rebound-investor-implications",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "fc78b73d9e327223",
-   "story": "ipo_open",
-   "sector": "retail",
-   "scene_id": "product:retail",
-   "setting": "in Pune",
-   "shot": "medium shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "shoppers with trolleys in a bright supermarket aisle",
-   "hint_source": "keyword",
-   "hint_sector": "retail",
-   "hint_confidence": "medium",
-   "logo": false
-  },
-  {
    "date": "2026-10-09T03:09:10",
    "slug": "grey-market-premium-unofficial-ipo-price-discovery-hidden-risks-for-investors",
    "model": "gemini-3.1-flash-image",
@@ -2844,22 +2826,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BINANCE TREASURY BACKSTOP \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-01T07:03:01",
+   "slug": "weekly-ipo-calendar-debuts-follow",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1c2dc6da7969b3e7",
+   "story": "listing_day",
+   "sector": "exchanges",
+   "scene_id": "product:financial_services",
+   "setting": "in Hyderabad",
+   "shot": "low-angle shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "stock exchange trading floor terminals displaying live equity market indices and share prices",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "WEEKLY \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 0.039
+  "2026-11": 0.106
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 1
+  "2026-11": 2
  },
- "provider_seq": 264,
+ "provider_seq": 265,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0004
+  "2026-11": 0.0014
  },
  "extra_calls": {
   "2026-10": {
@@ -2867,7 +2868,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 1
+   "vision": 2,
+   "profile": 1
   }
  }
 }
