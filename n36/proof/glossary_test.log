@@ -1,0 +1,24 @@
+=== IPO BULLETIN GLOSSARY INTERACTION TEST LOG ===
+
+[TEST 1] Hover for 3s -> Verify popover remains closed
+PASS: Hovering for 3.0s did not open any popover (hover preview disabled).
+
+[TEST 2] Click term -> Verify popover opens
+PASS: Popover opened upon explicit click with correct content (title: SME IPO).
+
+[TEST 3] Scroll -> Verify popover automatically closes
+PASS: Window scroll immediately closed the popover.
+
+[TEST 4] Click term 1, then click term 2 -> Verify only one popover active at any time
+PASS: Only one popover active at a time; opening term 2 smoothly replaced term 1.
+
+[TEST 5] Press Escape -> Verify popover closes
+PASS: Pressing Escape closed the popover.
+
+[TEST 6] Click term 1, then click outside (body heading) -> Verify popover closes
+PASS: Clicking outside closed the popover.
+
+[TEST 7] Keyboard accessibility: Focus term, press Enter to open, Space to toggle
+PASS: Enter opened popover, Space toggled/closed popover.
+
+All glossary interaction test assertions completed successfully.

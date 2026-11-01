@@ -1234,6 +1234,19 @@ function ipob_gmp_text( $gmp ) {
 	if ( '' === $low || '—' === $low || 'n/a' === $low || 'tba' === $low ) {
 		return 'To be announced';
 	}
+	$cleaned = preg_replace( '/[^\d.-]/', '', $v );
+	if ( is_numeric( $cleaned ) ) {
+		$f = (float) $cleaned;
+		if ( 0.0 === $f ) {
+			return 'To be announced';
+		}
+		$rounded = round( $f, 2 );
+		if ( floor( $rounded ) == $rounded ) {
+			return (string) (int) $rounded;
+		}
+		$formatted = number_format( $rounded, 2 );
+		return rtrim( rtrim( $formatted, '0' ), '.' );
+	}
 	return $v;
 }
 
@@ -1260,28 +1273,49 @@ function ipob_gmp_provenance_label( $sources_n = 0, $updated = '' ) {
 	return implode( ', ', $parts );
 }
 
-/** Formatted GMP value: "₹250", or "No quote yet" when zero/empty/missing (never ₹0). */
+/** Formatted GMP value: "₹250", or "No quote yet" when zero/empty/missing (never ₹0, max 2 decimals). */
 function ipob_gmp_display( $gmp ) {
 	if ( null === $gmp ) {
 		return 'No quote yet';
 	}
 	$s = trim( (string) $gmp );
-	$cleaned = preg_replace( '/[^\d.]/', '', $s );
-	if ( '' === $s || '—' === $s || '0' === $s || '' === $cleaned || 0.0 === (float) $cleaned ) {
+	$cleaned = preg_replace( '/[^\d.-]/', '', $s );
+	if ( '' === $s || '—' === $s || '0' === $s || '' === $cleaned || ! is_numeric( $cleaned ) || 0.0 === (float) $cleaned ) {
 		return 'No quote yet';
 	}
-	return ( is_numeric( $s ) && strpos( $s, '₹' ) === false ) ? '₹' . $s : $s;
+	$f = (float) $cleaned;
+	$rounded = round( $f, 2 );
+	if ( floor( $rounded ) == $rounded ) {
+		return '₹' . number_format( $rounded, 0 );
+	}
+	$formatted = number_format( $rounded, 2 );
+	$formatted = rtrim( rtrim( $formatted, '0' ), '.' );
+	return '₹' . $formatted;
 }
 
 /**
- * Hub page GMP display: "₹250" when a value exists, "Not available" when null or empty.
- * Differs from ipob_gmp_text() (list/page cards) which says "To be announced".
+ * Hub page GMP display: "₹250" / "₹2.13" when a value exists, "No quote yet" when null/empty/zero.
+ * Formats GMP as integer or max 2 decimals, never with 3 decimals.
  */
 function ipob_gmp_hub_text( $gmp ) {
 	$v = trim( (string) $gmp );
 	$low = preg_replace( '/^gmp\s*/i', '', strtolower( $v ) );
 	if ( '' === $low || '0' === $low || '—' === $low || 'n/a' === $low || 'tba' === $low ) {
 		return 'No quote yet';
+	}
+	$cleaned = preg_replace( '/[^\d.-]/', '', $v );
+	if ( is_numeric( $cleaned ) ) {
+		$f = (float) $cleaned;
+		if ( 0.0 === $f ) {
+			return 'No quote yet';
+		}
+		$rounded = round( $f, 2 );
+	if ( floor( $rounded ) == $rounded ) {
+			return '₹' . number_format( $rounded, 0 );
+		}
+		$formatted = number_format( $rounded, 2 );
+		$formatted = rtrim( rtrim( $formatted, '0' ), '.' );
+		return '₹' . $formatted;
 	}
 	return '₹' . $v;
 }
