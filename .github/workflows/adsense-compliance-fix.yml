@@ -1,0 +1,38 @@
+name: AdSense Compliance Fix (one-shot)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install requests --quiet
+      - name: Run compliance fix
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+        run: python tools/adsense_compliance.py
+      - name: Commit report
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "GitHub Actions"
+          DATE=$(date +%Y-%m-%d)
+          mkdir -p reports/legal
+          printf "# AdSense Compliance Fix %s\n\n- Privacy Policy (page 3): Google AdSense/Analytics named, ad opt-out links, last-updated date, cookie consent section\n- Cookie Banner: WPCode snippet with Google Consent Mode v2\n" "$DATE" > reports/legal/${DATE}-adsense-compliance.md
+          git add reports/legal/
+          [ -f adsense-compliance-banner.html ] && git add adsense-compliance-banner.html || true
+          git diff --staged --quiet || git commit -m "chore(legal): AdSense compliance report $DATE
+
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+          git push
