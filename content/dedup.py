@@ -50,8 +50,14 @@ GENERIC_COMPANY_WORDS: Set[str] = {
     'india', 'bharat', 'limited', 'ltd', 'pvt', 'private', 'public', 'corp', 'corporation',
     'co', 'company', 'companies', 'holdings', 'holding', 'group', 'industries', 'industry',
     'enterprises', 'enterprise', 'services', 'solutions', 'systems', 'technologies', 'tech',
-    'international', 'global', 'ventures', 'capital', 'finance', 'financial', 'motors',
-    'energy', 'power', 'green', 'infra', 'infrastructure', 'logistics', 'properties', 'realty'
+    'technology', 'engineering', 'logistics', 'infra', 'infrastructure', 'international',
+    'global', 'ventures', 'capital', 'finance', 'financial', 'motors', 'motor',
+    'energy', 'power', 'green', 'properties', 'realty', 'developers', 'pharma',
+    'pharmaceuticals', 'pharmaceutical', 'chemicals', 'chemical', 'biotech', 'laboratories',
+    'labs', 'telecom', 'media', 'digital', 'metals', 'metal', 'steel', 'minerals',
+    'textiles', 'textile', 'retail', 'foods', 'food', 'consumer', 'products',
+    'consultancy', 'consulting', 'security', 'securities', 'management', 'advisory',
+    'advisors', 'associates', 'auto', 'automotive'
 }
 
 MACRO_CLUSTERS: Dict[str, Set[str]] = {

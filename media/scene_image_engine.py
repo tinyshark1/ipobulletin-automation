@@ -80,6 +80,8 @@ import os
 from config import MODELS
 import random
 import re
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -410,6 +412,8 @@ def _month_key() -> str:
 
 
 def _cost_of(model: str) -> float:
+    if any(k in str(model).lower() for k in ('cloudflare', 'huggingface', 'flux', 'plinth', 'free')):
+        return 0.0
     base = MODEL_COST_USD.get(model, MAX_COST_USD)
     if os.getenv("SCENE_IMAGE_SIZE", "1K").upper() != "1K":
         base *= 1.5  # larger outputs cost more; stay conservative
@@ -613,6 +617,163 @@ def build_scene_prompt(title: str, category: str = "", slug: str = "", attempt: 
 # --------------------------------------------------------------------------------------
 # Gemini call
 # --------------------------------------------------------------------------------------
+def _redact_secrets(text: str) -> str:
+    """Never log any key or part of a key in logs or exceptions."""
+    if not text:
+        return ""
+    s = str(text)
+    for var in (
+        "GEMINI_API_KEY", "GEMINI_IMAGE_API_KEY", "CF_API_TOKEN", "CF_ACCOUNT_ID",
+        "HF_TOKEN", "IPOB_API_KEY", "WORDPRESS_APP_PASSWORD", "NEWS_SMTP_PASSWORD",
+        "BREVO_API_KEY", "MAIL_LINK_SECRET"
+    ):
+        val = os.getenv(var, "").strip()
+        if val and len(val) >= 4:
+            s = s.replace(val, "[REDACTED]")
+    s = re.sub(r'(?i)bearer\s+[A-Za-z0-9_\-\.]+','Bearer [REDACTED]', s)
+    s = re.sub(r'\b[A-Fa-f0-9]{32,}\b', '[REDACTED]', s)
+    s = re.sub(r'\bhf_[A-Za-z0-9]{20,}\b', '[REDACTED]', s)
+    return s
+
+
+def _log_provider(prov: str) -> None:
+    norm = "gemini" if "gemini" in prov.lower() else (
+        "cloudflare" if "cloudflare" in prov.lower() else (
+            "huggingface" if "huggingface" in prov.lower() else "plinth"
+        )
+    )
+    print(f"image_provider={norm}")
+
+
+def _log_fallback(from_prov: str, to_prov: str, reason: str) -> None:
+    norm_from = "gemini" if "gemini" in from_prov.lower() else (
+        "cloudflare" if "cloudflare" in from_prov.lower() else (
+            "huggingface" if "huggingface" in from_prov.lower() else "plinth"
+        )
+    )
+    norm_to = "gemini" if "gemini" in to_prov.lower() else (
+        "cloudflare" if "cloudflare" in to_prov.lower() else (
+            "huggingface" if "huggingface" in to_prov.lower() else "plinth"
+        )
+    )
+    clean_reason = _redact_secrets(reason).strip()
+    print(f'image_fallback: {norm_from} -> {norm_to} reason="{clean_reason}"')
+
+
+def _cloudflare_generate(prompt: str) -> Tuple[Optional[bytes], str]:
+    account_id = os.getenv("CF_ACCOUNT_ID", "").strip()
+    api_token = os.getenv("CF_API_TOKEN", "").strip()
+    if not account_id or not api_token:
+        return None, "missing_env"
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    headers = {
+        "Authorization": f"Bearer {api_token}",
+        "Content-Type": "application/json",
+        "User-Agent": "IPOBulletinMediaBot/1.0"
+    }
+    payload = json.dumps({"prompt": prompt, "num_steps": 4}).encode("utf-8")
+    req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            content_type = resp.headers.get("Content-Type", "")
+            raw = resp.read()
+            if not raw:
+                return None, "empty response"
+            if "application/json" in content_type or raw.startswith(b"{"):
+                try:
+                    data = json.loads(raw.decode("utf-8", errors="replace"))
+                    if not data.get("success", True) and data.get("errors"):
+                        err = "; ".join(str(e.get("message", e)) for e in data.get("errors", []))
+                        return None, _redact_secrets(f"Cloudflare error: {err}")
+                    img_b64 = (data.get("result") or {}).get("image")
+                    if img_b64:
+                        import base64
+                        raw_bytes = base64.b64decode(img_b64)
+                        return raw_bytes, "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+                except Exception as je:
+                    return None, _redact_secrets(f"Cloudflare json parse error: {je}")
+            if raw.startswith(b"\xff\xd8") or raw.startswith(b"\x89PNG") or raw.startswith(b"RIFF"):
+                return raw, "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+            try:
+                if Image:
+                    Image.open(io.BytesIO(raw))
+                    return raw, "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+            except Exception:
+                pass
+            return None, "empty or non-image response"
+    except urllib.error.HTTPError as he:
+        return None, _redact_secrets(f"HTTP {he.code} {he.reason}")
+    except Exception as e:
+        return None, _redact_secrets(f"{type(e).__name__}: {str(e)[:100]}")
+
+
+def _huggingface_generate(prompt: str) -> Tuple[Optional[bytes], str]:
+    hf_token = os.getenv("HF_TOKEN", "").strip()
+    if not hf_token:
+        return None, "missing_env"
+    urls = [
+        "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell",
+        "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell"
+    ]
+    headers = {
+        "Authorization": f"Bearer {hf_token}",
+        "Content-Type": "application/json",
+        "User-Agent": "IPOBulletinMediaBot/1.0"
+    }
+    payload = json.dumps({"inputs": prompt}).encode("utf-8")
+    last_err = ""
+    for url in urls:
+        req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                content_type = resp.headers.get("Content-Type", "")
+                raw = resp.read()
+                if not raw:
+                    last_err = "empty response"
+                    continue
+                if "application/json" in content_type or raw.startswith(b"{"):
+                    try:
+                        err_data = json.loads(raw.decode("utf-8", errors="replace"))
+                        err_msg = err_data.get("error") or str(err_data)
+                        last_err = _redact_secrets(f"HF error: {err_msg}")
+                        continue
+                    except Exception:
+                        pass
+                if raw.startswith(b"\xff\xd8") or raw.startswith(b"\x89PNG") or raw.startswith(b"RIFF"):
+                    return raw, "huggingface:black-forest-labs/FLUX.1-schnell"
+                try:
+                    if Image:
+                        Image.open(io.BytesIO(raw))
+                        return raw, "huggingface:black-forest-labs/FLUX.1-schnell"
+                except Exception:
+                    last_err = "empty or non-image response"
+                    continue
+        except urllib.error.HTTPError as he:
+            last_err = _redact_secrets(f"HTTP {he.code} {he.reason}")
+            if he.code in (402, 429) or he.code >= 500:
+                break
+        except Exception as e:
+            last_err = _redact_secrets(f"{type(e).__name__}: {str(e)[:100]}")
+    return None, last_err or "HF inference failed"
+
+
+def _plinth_generate(title: str, company_name: str = "", sector: str = "general_retail",
+                     sentiment: str = "NEUTRAL") -> Tuple[Optional[bytes], str]:
+    try:
+        from media.ndtv_plinth_engine import generate_ndtv_plinth_composite
+        raw, desc, _ = generate_ndtv_plinth_composite(
+            company_name=company_name,
+            title=title,
+            sector=sector,
+            sentiment=sentiment,
+        )
+        if raw:
+            return raw, "plinth:ndtv_composite"
+        return None, _redact_secrets(f"plinth returned no bytes: {desc}")
+    except Exception as e:
+        return None, _redact_secrets(f"plinth error: {e}")
+
+
 def _gemini_generate(prompt: str) -> Tuple[Optional[bytes], str]:
     # A separate image key (e.g. a Vertex AI key on a project with Cloud credits) wins over the main key.
     key = os.getenv("GEMINI_IMAGE_API_KEY", "") or os.getenv("GEMINI_API_KEY", "")
@@ -707,8 +868,22 @@ def _provider_today(h: Dict, provider: str = "gemini") -> int:
 
 
 def provider_plan(h: Dict) -> List[str]:
-    """Order in which to try providers for this post (Gemini is sole provider)."""
-    return ["gemini"] if _gemini_allowed(h) else []
+    """Order in which to try providers for this post: gemini -> cloudflare -> huggingface -> plinth."""
+    plan = []
+    max_day = int(os.getenv("SCENE_MAX_PER_DAY", "16"))
+    # 1. Gemini
+    has_gemini = bool(os.getenv("GEMINI_IMAGE_API_KEY", "").strip() or os.getenv("GEMINI_API_KEY", "").strip())
+    if has_gemini and _today_count(h) < max_day:
+        plan.append("gemini")
+    # 2. Cloudflare Workers AI
+    if os.getenv("CF_ACCOUNT_ID") and os.getenv("CF_API_TOKEN") and _today_count(h) < max_day:
+        plan.append("cloudflare")
+    # 3. Hugging Face Inference
+    if os.getenv("HF_TOKEN") and _today_count(h) < max_day:
+        plan.append("huggingface")
+    # 4. Plinth fallback (always available)
+    plan.append("plinth")
+    return plan
 
 
 # --------------------------------------------------------------------------------------
@@ -901,7 +1076,13 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
         print(f"[SCENE] no image provider available today (Gemini ${month_spend(history):.2f} spent this month, "
               f"daily caps reached or keys missing), using fallback tiers")
         return None
-    fns = {"gemini": _gemini_generate, "injected": generator}
+    fns = {
+        "gemini": _gemini_generate,
+        "cloudflare": _cloudflare_generate,
+        "huggingface": _huggingface_generate,
+        "plinth": lambda p: _plinth_generate(title, company_name=company_name, sector=hint.get("sector") or "general_retail", sentiment=detect_sentiment(title)),
+        "injected": generator if generator else _gemini_generate
+    }
     label = os.getenv("SCENE_LABEL", "AI-generated illustration")
     recent_hashes = [it.get("dhash") for it in history.get("items", [])[-HISTORY_KEEP:] if it.get("dhash")]
     out_dir = out_dir or ASSETS_DIR
@@ -971,17 +1152,23 @@ def generate_scene_image(title: str, category: str = "", slug: str = "", sector_
         raw, model = None, ""
         while provider_idx < len(plan):
             prov = plan[provider_idx]
+            next_prov = plan[provider_idx + 1] if provider_idx + 1 < len(plan) else "none"
             if prov in ("gemini", "injected") and not _gemini_allowed(history):
+                reason = "Gemini budget/daily cap reached"
+                _log_fallback(prov, next_prov, reason)
                 provider_idx += 1
                 continue
             raw, model = fns[prov](prompt)
             if raw:
+                _log_provider(prov)
                 break
-            print(f"[SCENE] {prov} failed: {model}")
+            reason = model or f"{prov} failed"
+            _log_fallback(prov, next_prov, reason)
             provider_idx += 1
         if not raw:
             break
-        _add_spend(history, model)   # count every paid Gemini image, including rejected retries
+        if "gemini" in prov.lower() or prov == "injected":
+            _add_spend(history, model)   # count only paid Gemini images against monthly budget
         _save_history(history)
         if hint["phrase"] and not curated:
             verdict = vision_check(raw, phrase, STORY_CONTEXT.get(story, ""), caller=vision_caller,
@@ -1136,8 +1323,38 @@ STORY_LABEL = {
 }
 
 
-if __name__ == "__main__":  # quick manual test:  python -m media.scene_image_engine "Title here"
+def run_image_test(title: Optional[str] = None) -> int:
+    t = title or "Maxwell Engineering Solutions IPO: Price Band, GMP & Analysis"
+    print(f"[IMAGE-TEST] Running image provider chain dry-run for: '{t}'")
+    out_dir = DATA_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
+    res = generate_scene_image(t, slug="image-test", out_dir=out_dir)
+    if not res or not res.get("path"):
+        print("[IMAGE-TEST] FAILED: No image was generated by any provider in the chain.")
+        return 1
+    p = Path(res["path"])
+    size_kb = p.stat().st_size / 1024.0 if p.exists() else 0.0
+    dims = "unknown"
+    if Image and p.exists():
+        try:
+            with Image.open(p) as im:
+                dims = f"{im.size[0]}x{im.size[1]}"
+        except Exception:
+            pass
+    print("[IMAGE-TEST] SUCCESS")
+    print(f"[IMAGE-TEST] image_provider={res.get('model')}")
+    print(f"[IMAGE-TEST] File: {p}")
+    print(f"[IMAGE-TEST] Dimensions: {dims}")
+    print(f"[IMAGE-TEST] File size: {size_kb:.1f} KB")
+    return 0
+
+
+if __name__ == "__main__":  # quick manual test or dry-run
     import sys
+    if "--image-test" in sys.argv:
+        args = [a for a in sys.argv[1:] if a != "--image-test"]
+        title_arg = " ".join(args).strip() if args else None
+        sys.exit(run_image_test(title_arg))
     t = " ".join(sys.argv[1:]) or "SRIT India IPO opens: price band, GMP and subscription status"
     for i in range(3):
         p, c = build_scene_prompt(t, "", f"demo-{i}")

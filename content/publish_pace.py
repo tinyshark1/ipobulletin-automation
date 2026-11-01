@@ -243,30 +243,27 @@ def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_ba
 
 
     cap = daily_cap()
-    if total_today < cap:
-        if not is_manual:
-            max_allowed_by_hour = min(cap, max(0, now_ist.hour - start) + 1)
-            if total_today >= max_allowed_by_hour:
-                return "", f"IST {now_ist:%H:%M}: on pace for hour {now_ist.hour:02d} ({total_today}/{max_allowed_by_hour} allowed by this hour)"
-
-        # Slot type: "update" slot -> living article update only
-        if slot_type == "update":
+    # Slot type: "update" slot -> living article update only
+    if slot_type == "update":
+        if total_today < cap:
             return "update", f"IST {now_ist:%H:%M}: update slot ({slot_desc}) -> 1"
+        return "", f"IST {now_ist:%H:%M}: daily cap {cap} reached for updates"
 
-        # Slot type: "new" slot -> allowed only if under max_new_posts cap (default 8)
-        new_cap = max_new_posts()
-        if new_today < new_cap:
-            return "regular", f"IST {now_ist:%H:%M}: {new_today}/{new_cap} new posts today (slot: {slot_desc}) -> 1"
+    # Slot type: "new" slot -> living-article updates must NOT consume new-post slots
+    new_cap = max_new_posts()
+    if not is_manual:
+        # Pacing for new posts based on new-post slots elapsed
+        new_slots_allowed = min(new_cap, sum(1 for h in range(start, now_ist.hour + 1) if get_slot_info(h).get("type") == "new"))
+        if new_today >= new_slots_allowed:
+            return "", f"IST {now_ist:%H:%M}: on pace for hour {now_ist.hour:02d} ({new_today}/{new_slots_allowed} new posts allowed by this hour)"
 
-        if exempt < cap_exempt_per_day():
-            return "cap-exempt", f"IST {now_ist:%H:%M}: max new posts ({new_cap}) reached; breaking news only ({exempt}/{cap_exempt_per_day()} cap-exempt used)"
-
-        return "", f"IST {now_ist:%H:%M}: max new posts ({new_cap}) reached for the day"
+    if new_today < new_cap:
+        return "regular", f"IST {now_ist:%H:%M}: {new_today}/{new_cap} new posts today (slot: {slot_desc}) -> 1"
 
     if exempt < cap_exempt_per_day():
-        return "cap-exempt", f"IST {now_ist:%H:%M}: daily cap {cap} reached; breaking news only ({exempt}/{cap_exempt_per_day()} cap-exempt used)"
+        return "cap-exempt", f"IST {now_ist:%H:%M}: max new posts ({new_cap}) reached; breaking news only ({exempt}/{cap_exempt_per_day()} cap-exempt used)"
 
-    return "", f"IST {now_ist:%H:%M}: daily cap {cap} + {cap_exempt_per_day()} cap-exempt reached"
+    return "", f"IST {now_ist:%H:%M}: max new posts ({new_cap}) reached for the day"
 
 
 

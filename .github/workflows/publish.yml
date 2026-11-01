@@ -128,6 +128,9 @@ jobs:
           GEMINI_IMAGE_VERTEX: ${{ secrets.GEMINI_IMAGE_VERTEX }}
           SCENE_MONTHLY_BUDGET_USD: ${{ secrets.SCENE_MONTHLY_BUDGET_USD }}
           SCENE_MAX_PER_DAY: ${{ secrets.SCENE_MAX_PER_DAY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
           # Publishing guarantee: Gemini / Vertex only (no Claude at run time); recovery / backup model on request
           RECOVERY_MODE: ${{ github.event.inputs.recovery == 'true' && 'on' || '' }}
           MODEL_PREFERENCE: ${{ github.event.inputs.model || 'primary' }}
@@ -183,6 +186,8 @@ jobs:
         if: always() && steps.pace.outputs.n != '0'
         continue-on-error: true
         run: |
+          git config user.name "IPO Bulletin Automation"
+          git config user.email "bot@ipobulletin.com"
           python3 tools/sync_bot_state.py --push --message "chore: update publication tracker and exchange state [skip ci]"
 
       - name: Publisher health (open / update / close the "Publisher stalled" issue)
