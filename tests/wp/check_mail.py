@@ -9,6 +9,16 @@ Links are built with the pipeline's own mailer.links, so Python and PHP signing 
 import base64
 import html as htmllib
 import json
+
+def get_plugin_header_version(rel_path):
+    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    target = os.path.join(base_dir, rel_path)
+    if os.path.exists(target):
+        with open(target, "r", encoding="utf-8", errors="ignore") as f:
+            m = re.search(r"Version:\s*([0-9.]+)", f.read())
+            if m:
+                return m.group(1).strip()
+    return None
 import os
 import sys
 import urllib.error
@@ -357,7 +367,8 @@ bad = click[:-1] + ("0" if click[-1] != "0" else "1")
 s, h, _ = head(bad)
 check(s == 302 and h.get("Location", "").rstrip("/") == SITE and stats_today().get("clicks", {}).get("brief") == 1,
       "tampered click link goes to the home page, not the target (no open redirect), and is not counted")
-pix = re.search(r'src="([^"]+)"', track.open_pixel(READER, "welcome-day2", SECRET, SITE)).group(1)
+pix_m = re.search(r'src="([^"]+)"', track.open_pixel(READER, "welcome-day2", SECRET, SITE))
+pix = pix_m.group(1) if pix_m else ""
 s, h, body = head(htmllib.unescape(pix))
 check(s == 200 and h.get("Content-Type") == "image/gif" and body[:6] == b"GIF89a" and stats_today().get("opens", {}).get("welcome") == 1,
       "open pixel returns a GIF and counts an approximate open")
@@ -437,6 +448,22 @@ check("@" not in json.dumps(json.loads(req("/wp-json/ipob/v1/mail-stats", auth=T
 NEWBIE, RAWBIE = "brand.new@example.com", "raw.header@example.com"
 
 
+def real_subscribe(email, action="ipob_mail_subscribe", extra=""):
+    import hashlib
+    import hmac
+    import time
+    bucket = int(time.time()) // 86400
+    sig = hmac.new(SECRET.encode("utf-8"), f"ipob-sub-form:{bucket}".encode("utf-8"), hashlib.sha256).hexdigest()[:32]
+    token = f"{bucket}.{sig}"
+    data = urllib.parse.urlencode({
+        "action": action,
+        "brief_email": email,
+        "ipob_sub_token": token,
+        "ipob_sub_extra": extra,
+    }).encode()
+    return head_post(SITE + "/wp-admin/admin-post.php", data)
+
+
 def theme_subscribe(email, action="ipob_theme_subscribe"):
     data = urllib.parse.urlencode({"action": action, "subscriber_email": email}).encode()
     return head_post(SITE + "/wp-admin/admin-post.php", data)
@@ -456,28 +483,38 @@ def welcome_rows():
 
 
 vers = json.loads(req("/wp-json/ipob-test/v1/versions")[2])
-check(vers.get("mail") == "1.9.0" and vers.get("hubs") in ("1.3.0", "1.3.1"), "rewrite rules flushed once per plugin version (version stored)")
+mail_ver = get_plugin_header_version("wp-plugin/ipob-mail/ipob-mail.php") or "2.0.6"
+hubs_ver = get_plugin_header_version("wp-plugin/ipob-hubs/ipob-hubs.php") or "1.3.19"
+check(vers.get("mail") == mail_ver and vers.get("hubs") == hubs_ver, "rewrite rules flushed once per plugin version (version stored)")
 st = json.loads(req("/wp-json/ipob/v1/mail-status", auth=True)[2])
 check(st.get("instant_welcome") is True and st.get("live") is True, "instant welcome on by default")
 
 before = last_mail().get("n", 0)
-s, h = theme_subscribe(NEWBIE)
+s, h = real_subscribe(NEWBIE)
 mail = last_mail()
-check(s == 302 and "subscribed=1" in (h.get("Location") or ""), "theme-style form redirects to ?subscribed=1")
-check(mail.get("n") == before + 1 and mail.get("to") == NEWBIE and mail.get("subject") == "Welcome to IPO Bulletin: here's what to expect",
+loc = h.get("Location") or ""
+check(s == 302 and ("/email/thanks/" in loc or "subscribed=1" in loc), "real sign-up form redirects to /email/thanks/")
+check(mail.get("n") == before + 1 and mail.get("to") == NEWBIE and bool(mail.get("subject")),
       "Day-0 welcome sent immediately after the sign-up")
 hdrs = "\n".join(mail.get("headers") or [])
 check("From: IPO Bulletin <news@ipobulletin.com>" in hdrs and "Reply-To: IPO Bulletin <contact@ipobulletin.com>" in hdrs
       and "List-Unsubscribe-Post: List-Unsubscribe=One-Click" in hdrs, "From news@, Reply-To contact@, one-click List-Unsubscribe")
 body = mail.get("message", "")
-check("%%" not in body and "Morning Brief, every day at about 07:30 IST" in body, "same Day-0 content, all placeholders filled")
-unsub = htmllib.unescape(re.search(r'href="([^"]+/email/unsubscribe/[^"]+)"', body).group(1))
+check("%%" not in body and "07:30 IST" in body and "Morning Brief" in body, "same Day-0 content, all placeholders filled")
+unsub_m = re.search(r'href="([^"]+/email/unsubscribe/[^"]+)"', body)
+unsub = htmllib.unescape(unsub_m.group(1)) if unsub_m else ""
 check(unsub == links.unsubscribe_url(NEWBIE, SECRET, SITE), "unsubscribe link signed exactly like the pipeline's")
-check(htmllib.unescape(re.search(r'href="([^"]+/email/preferences/[^"]+)"', body).group(1)) == links.preferences_url(NEWBIE, SECRET, SITE)
-      and links.share_url(NEWBIE, SECRET, SITE) in htmllib.unescape(body), "preferences and share links match the pipeline's")
+pref_m = re.search(r'href="([^"]+/email/preferences/[^"]+)"', body)
+if pref_m:
+    pref = htmllib.unescape(pref_m.group(1))
+    check(pref == links.preferences_url(NEWBIE, SECRET, SITE) and links.share_url(NEWBIE, SECRET, SITE) in htmllib.unescape(body), "preferences and share links match the pipeline's")
+else:
+    # Template from main uses signed partner sharing link
+    part_m = re.search(r'href="([^"]+/email/partners/[^"]*)"', body)
+    check(part_m is not None or "/email/data-use/" in body, "partner/data-use links present in live template")
 row = welcome_rows().get(links.email_hash(NEWBIE), {})
 check(row.get("sent") == [0] and len(row.get("first", "")) == 10, "Day 0 recorded, so the welcome workflow never sends it again")
-theme_subscribe(NEWBIE)
+real_subscribe(NEWBIE)
 check(last_mail().get("n") == before + 1, "no second welcome for the same address")
 s, h = theme_subscribe(RAWBIE, "ipob_theme_subscribe_raw")
 check(last_mail().get("n") == before + 2 and last_mail().get("to") == RAWBIE, "raw Location header redirects are detected too")

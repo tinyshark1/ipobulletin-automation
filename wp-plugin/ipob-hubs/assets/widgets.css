@@ -1,0 +1,213 @@
+/**
+ * IPO Bulletin Widgets CSS (N37)
+ * Scoped styles for [ipob_gmp_table] and [ipob_ipo_list] shortcodes.
+ */
+
+.ipob-widget-container {
+	margin: 24px 0;
+	font-family: inherit;
+	color: #1e293b;
+}
+
+.ipob-widget-wrap {
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	background: #ffffff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+	overflow: hidden;
+}
+
+.ipob-widget-header {
+	padding: 14px 18px;
+	border-bottom: 1px solid #e2e8f0;
+	background: #f8fafc;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.ipob-widget-title {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.ipob-widget-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+	text-align: left;
+}
+
+.ipob-widget-table th {
+	background: #f8fafc;
+	color: #475569;
+	font-weight: 600;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 10px 14px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.ipob-widget-table td {
+	padding: 12px 14px;
+	border-bottom: 1px solid #f1f5f9;
+	vertical-align: middle;
+	color: #334155;
+}
+
+.ipob-widget-table tr:last-child td {
+	border-bottom: none;
+}
+
+.ipob-widget-table tr:hover td {
+	background-color: #f8fafc;
+}
+
+.ipob-widget-table .tnum {
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+.ipob-widget-table th.tnum {
+	text-align: right;
+}
+
+.ipob-ipo-name-cell {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.ipob-ipo-name-cell a {
+	color: #0f172a;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.ipob-ipo-name-cell a:hover {
+	color: #2563eb;
+	text-decoration: underline;
+}
+
+.ipob-badge {
+	display: inline-block;
+	padding: 2px 7px;
+	border-radius: 4px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	line-height: 1.4;
+}
+
+.ipob-badge-sme {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.ipob-badge-mainboard {
+	background: #e0f2fe;
+	color: #0369a1;
+}
+
+.ipob-badge-open, .ipob-badge-bidding {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.ipob-badge-upcoming {
+	background: #f1f5f9;
+	color: #475569;
+}
+
+.ipob-badge-closed {
+	background: #f3f4f6;
+	color: #6b7280;
+}
+
+.ipob-badge-listed {
+	background: #ede9fe;
+	color: #6d28d9;
+}
+
+.ipob-badge-not-live {
+	background: #fee2e2;
+	color: #991b1b;
+	border: 1px solid #fecaca;
+	font-weight: 600;
+}
+
+.ipob-stale-badge {
+	display: inline-block;
+	padding: 1px 5px;
+	border-radius: 3px;
+	background: #fee2e2;
+	color: #991b1b;
+	font-size: 10px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.ipob-gmp-pos {
+	color: #15803d;
+	font-weight: 600;
+}
+
+.ipob-gmp-neg {
+	color: #b91c1c;
+	font-weight: 600;
+}
+
+.ipob-gmp-zero {
+	color: #64748b;
+}
+
+.ipob-row-stale {
+	opacity: 0.85;
+	background-color: #fbfbfb;
+}
+
+.ipob-widget-disclaimer {
+	padding: 10px 18px;
+	border-top: 1px solid #e2e8f0;
+	background: #f8fafc;
+	font-size: 12px;
+	color: #64748b;
+	line-height: 1.5;
+	margin: 0;
+}
+
+.ipob-widget-fallback {
+	padding: 24px;
+	border: 1px solid #fed7aa;
+	border-radius: 8px;
+	background: #fffbeb;
+	color: #9a3412;
+	text-align: center;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+/* Mobile-first responsive optimization: hide non-essential columns without horizontal scroll */
+@media (max-width: 680px) {
+	.ipob-col-type,
+	.ipob-col-sub,
+	.ipob-col-updated,
+	.ipob-col-exchange {
+		display: none !important;
+	}
+	.ipob-widget-table th,
+	.ipob-widget-table td {
+		padding: 8px 10px;
+		font-size: 13px;
+	}
+	.ipob-widget-table th {
+		font-size: 11px;
+	}
+}

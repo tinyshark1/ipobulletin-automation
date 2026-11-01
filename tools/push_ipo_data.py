@@ -36,7 +36,10 @@ MAX_ROWS = 400
 STATUS_SUFFIX_RE = re.compile(r"\s+(?:Closed|Open|Upcoming)$", re.IGNORECASE)
 STOPWORDS_RE = re.compile(r"\b(?:limited|ltd|ipo|private|pvt|india|sme|the)\b", re.IGNORECASE)
 CURRENCY_SYMBOLS = set("₹$€£¥\u20b9\u0024\u20ac\u00a3\u00a5")
-TEST_NAME_PATTERNS = re.compile(r"\b(?:safezone|dummy|test\s*company)\b", re.IGNORECASE)
+TEST_NAME_PATTERNS = re.compile(
+    r"(?:\s+(?:Closed|Open|Upcoming)$|^(?:Upcoming|Closed|Open)\s+|\b(?:safezone|dummy|test\s*company|mainboard\s+(?:closed|open|upcoming)|sme\s+(?:closed|open|upcoming)|upcoming\s+(?:mainboard|sme))\b)",
+    re.IGNORECASE,
+)
 
 
 def load_enrichment_data(
@@ -624,6 +627,7 @@ def merge_api_and_cache(
     today_ist: Optional[str] = None,
     bridge_data: Optional[dict] = None,
     record_rejects: bool = True,
+    all_ipos: Optional[dict] = None,
 ) -> dict:
     if exclusions is None:
         exclusions = load_exclusions()
@@ -668,29 +672,88 @@ def merge_api_and_cache(
             merged["sources_n"] = 0
             ipo_by_key[key] = merged
 
-    # Bridge data fallback
+    # Bridge data fallback: preserve every valid live bridge row
     if bridge_data and isinstance(bridge_data, dict):
         for b_row in bridge_data.get("ipos", []):
             if not isinstance(b_row, dict) or not b_row.get("name"):
                 continue
-            b_key = company_match_key(b_row["name"])
+            name = b_row["name"]
+            valid, reason = is_valid_company_name(name)
+            if not valid:
+                if record_rejects:
+                    rejects_log.append({"name": name, "bucket": "bridge_ipos", "reason": reason})
+                continue
+            b_key = company_match_key(name)
             if b_key in ipo_by_key:
                 merged, _ = _merge_two_rows(ipo_by_key[b_key], b_row)
                 ipo_by_key[b_key] = merged
-            if b_key in gmp_by_key:
-                merged, _ = _merge_two_rows(gmp_by_key[b_key], b_row)
-                gmp_by_key[b_key] = merged
+            else:
+                ipo_by_key[b_key] = dict(b_row)
 
         for b_row in bridge_data.get("gmp", []):
             if not isinstance(b_row, dict) or not b_row.get("name"):
                 continue
-            b_key = company_match_key(b_row["name"])
+            name = b_row["name"]
+            valid, reason = is_valid_company_name(name)
+            if not valid:
+                if record_rejects:
+                    rejects_log.append({"name": name, "bucket": "bridge_gmp", "reason": reason})
+                continue
+            b_key = company_match_key(name)
             if b_key in gmp_by_key:
                 merged, _ = _merge_two_rows(gmp_by_key[b_key], b_row)
                 gmp_by_key[b_key] = merged
-            if b_key in ipo_by_key:
-                merged, _ = _merge_two_rows(ipo_by_key[b_key], b_row)
-                ipo_by_key[b_key] = merged
+            else:
+                gmp_by_key[b_key] = dict(b_row)
+
+    # /api/v1/ipos enrichment: enrich existing rows and add missing valid non-test rows
+    if all_ipos and isinstance(all_ipos.get("data"), list):
+        for item in all_ipos["data"]:
+            if not isinstance(item, dict):
+                continue
+            raw_name = item.get("ipo_name") or item.get("name") or ""
+            valid, reason = is_valid_company_name(raw_name)
+            if not valid or TEST_NAME_PATTERNS.search(raw_name):
+                if record_rejects and raw_name:
+                    rejects_log.append({"name": raw_name, "bucket": "all_ipos", "reason": reason or "test pattern match"})
+                continue
+            k = company_match_key(raw_name)
+            if k in ipo_by_key:
+                target = ipo_by_key[k]
+                if not target.get("exchange") and item.get("exchange"):
+                    target["exchange"] = item["exchange"]
+                if not target.get("open_date") and item.get("open_date"):
+                    target["open_date"] = item["open_date"]
+                if not target.get("close_date") and item.get("close_date"):
+                    target["close_date"] = item["close_date"]
+                if not target.get("allotment_date") and item.get("allotment_date"):
+                    target["allotment_date"] = item["allotment_date"]
+                if not target.get("listing_date") and item.get("listing_date"):
+                    target["listing_date"] = item["listing_date"]
+                if target.get("issue_price") is None:
+                    price = item.get("price_band_high") or item.get("price_band_low")
+                    if price is not None:
+                        target["issue_price"] = price
+            else:
+                status = item.get("status") or derive_status(item.get("open_date"), item.get("close_date"), item.get("listing_date"), today_ist)
+                if status in ("upcoming", "open", "bidding", "closed", "listed"):
+                    price = item.get("price_band_high") or item.get("price_band_low")
+                    new_row = {
+                        "name": raw_name,
+                        "status": "bidding" if status == "open" else status,
+                        "exchange": item.get("exchange") or "",
+                        "open_date": item.get("open_date") or "",
+                        "close_date": item.get("close_date") or "",
+                        "allotment_date": item.get("allotment_date") or "",
+                        "listing_date": item.get("listing_date") or "",
+                        "allotment_date_expected": None,
+                        "listing_date_expected": None,
+                        "issue_price": price,
+                        "lot_size": item.get("lot_size"),
+                        "issue_size_cr": item.get("issue_size_cr"),
+                        "source": "api_ipos",
+                    }
+                    ipo_by_key[k] = new_row
 
     any_cache_merged = False
 
@@ -809,12 +872,13 @@ def main(argv=None) -> int:
             logger.warning("[IPO DATA] Cache at %s invalid JSON: %s", cache_path, e)
 
     api_bundle = ipob_api_client.fetch_site_bundle()
+    all_ipos = ipob_api_client.fetch_all_ipos()
     accuracy = ipob_api_client.fetch_accuracy()
     current_bridge = fetch_current_bridge()
 
     if api_bundle is not None:
         print("[IPO DATA] API online: building payload from API with cache fallback")
-        payload = merge_api_and_cache(api_bundle, cache, accuracy=accuracy, bridge_data=current_bridge)
+        payload = merge_api_and_cache(api_bundle, cache, accuracy=accuracy, bridge_data=current_bridge, all_ipos=all_ipos)
     else:
         print("[IPO DATA] API unavailable: falling back to IPOGuru cache")
         payload = build_payload_from_cache_only(cache)

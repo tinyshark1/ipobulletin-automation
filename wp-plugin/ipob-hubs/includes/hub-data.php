@@ -159,7 +159,7 @@ function ipob_hubs_ipo_view( $term ) {
 		'posts'           => $posts,
 		'latest'          => array_slice( array_reverse( $posts ), 0, 5 ),
 		'stock_term'      => $stock_term,
-		'indexable'       => count( $posts ) >= 2 && ( $confirmed_dates || ! empty( $blocks['gmp'] ) || ! empty( $blocks['subscription'] ) || ! empty( $blocks['overview'] ) ),
+		'indexable'       => ! empty( $term->name ) && ( $confirmed_dates || ( count( $posts ) >= 2 && ( ! empty( $blocks['gmp'] ) || ! empty( $blocks['subscription'] ) || ! empty( $blocks['overview'] ) ) ) ),
 	);
 }
 
