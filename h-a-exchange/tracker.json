@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7206,
+      "title": "Binance Treasury Backstop: What 90% Asset Recovery Signals for Crypto Risk",
+      "link": "https://ipobulletin.com/2026/11/binance-treasury-backstop-what-asset.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-01 04:00:28 AM IST"
+    },
+    {
       "id": 6288,
       "title": "[LIVING UPDATE] Nifty 50 Outlook: Key Support Levels & Weekly Setup Ahead of Diwali Trade",
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/market-wrap-eternal-apollo-hospital-shriram-finance-adani-enterprises-among-top-gainers-and-losers-on-nifty-and-sensex-on-friday/articleshow/135144888.cms",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/10/atomberg-technologies-ipo-sebi-clears.html",
       "environment": "cloud (github-actions)",
       "time": "2026-10-31 03:58:44 AM IST"
-    },
-    {
-      "id": 7110,
-      "title": "Nasdaq 100 Drops 5.8%: $2 Trillion AI Capex Sell-Off & Indian Tech Impact",
-      "link": "https://ipobulletin.com/2026/10/nasdaq-drops-trillion-ai-capex.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-31 02:59:36 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-01 03:00:59 AM IST",
+  "last_updated_at": "2026-11-01 04:00:28 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-01 03:00:59 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-01 04:00:28 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-01T09:30:28+05:30",
+      "outcome": "published",
+      "reason": "#7206",
+      "run_id": "41271200932",
+      "run_number": "1755",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 165,
+        "posts": [
+          7206
+        ]
+      }
+    },
     {
       "at": "2026-11-01T08:30:59+05:30",
       "outcome": "published",
@@ -1228,25 +1247,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 179
-      }
-    },
-    {
-      "at": "2026-10-27T19:03:59+05:30",
-      "outcome": "published",
-      "reason": "#6852",
-      "run_id": "40512811474",
-      "run_number": "1676",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 121,
-        "posts": [
-          6852
-        ]
       }
     }
   ]
