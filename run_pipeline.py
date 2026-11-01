@@ -426,6 +426,8 @@ def _run():
     # 4. Generate and Publish (Guarantees strictly MAX_POSTS_PER_RUN = 3 posts per run)
     print("\n[4/5] Generating AI articles and publishing to ipobulletin.com...")
     published_count = 0
+    living_updates_count = 0
+    MAX_LIVING_UPDATES_PER_RUN = int(os.getenv("MAX_LIVING_UPDATES_PER_RUN", "2"))
     newly_published = []
     candidate_queue = list(fresh_items)
     max_attempts = int(os.getenv("MAX_GENERATION_ATTEMPTS", "10" if recovery else "6"))
@@ -706,6 +708,10 @@ def _run():
                                 facts_changed = bool(facts_list or looks_like_hard_news(item))
                                 what_changed_desc = f"Lifecycle update: {title}"
                                 new_facts_str = ", ".join(facts_list) if facts_list else (title if facts_changed else "Lifecycle progress")
+                                if living_updates_count >= MAX_LIVING_UPDATES_PER_RUN:
+                                    print(f"[LIVING UPDATE] Cap reached ({living_updates_count}/{MAX_LIVING_UPDATES_PER_RUN}) for this run. Skipping living update for #{wp_id}.")
+                                    rules.log_skip(title, f"living update cap reached ({MAX_LIVING_UPDATES_PER_RUN}/run)", target_entity, source_url=item.get("url", ""))
+                                    continue
                                 if update_living_post(
                                     wp_id,
                                     merged_content,
@@ -716,10 +722,11 @@ def _run():
                                     new_facts=new_facts_str
                                 ):
                                     print(f"[OK] Routed incremental story to living post #{wp_id} for '{target_entity}'.")
+                                    living_updates_count += 1
                                     pace.log_published(title, wp_id, "living-update", "incremental lifecycle update")
                                     run_outcome.note_published(wp_id, f"[LIVING UPDATE] {title}")
                                     newly_published.append({"id": wp_id, "title": f"[LIVING UPDATE] {title}", "link": canonical.get("url", "")})
-                                    published_count += 1
+                                    # Living-article updates must not consume new-post slots
                                     if item.get("source") == "Hermes Editorial Directive":
                                         mark_hermes_directive_completed(item.get("company") or item.get("title"), wp_id, canonical.get("url", ""))
                                     continue
@@ -742,10 +749,28 @@ def _run():
         ok_dates, dates_why = rules.check_dates_grounded(title, content_html, category, item, dossier,
                                                          entity=entity_name)
         if not ok_dates:
-            post_status = "draft"
-            hold_reasons.append(dates_why)
-            rules.log_skip(title, dates_why, entity_name, source_url=item.get("url", ""))
-            print(f"[RULES] {dates_why}")
+            # When date check fails on feed data, fall back to confirmed dates from dossier or article generator and retry once before drafting
+            print(f"[RULES] Date check failed ({dates_why}). Rebuilding article with strict grounding constraint and retrying once...")
+            retry_item = dict(item)
+            retry_item["summary"] = (item.get("summary") or "") + f"\nCRITICAL CORRECTION: Do not invent or include ungrounded date(s) ({dates_why}). Only use verified timeline dates from the dossier or explicitly state 'Pending announcement'."
+            retry_art = generate_article(retry_item, dossier)
+            if retry_art and retry_art.get("content_html"):
+                retry_html = sanitize_html_for_dark_mode(retry_art["content_html"])
+                ok_retry, retry_why = rules.check_dates_grounded(
+                    retry_art.get("title") or title, retry_html, category, item, dossier, entity=entity_name
+                )
+                if ok_retry:
+                    print("[RULES] Date gate passed after regeneration from confirmed dossier dates.")
+                    content_html = retry_html
+                    title = retry_art.get("title") or title
+                    ok_dates = True
+                else:
+                    dates_why = retry_why
+            if not ok_dates:
+                post_status = "draft"
+                hold_reasons.append(dates_why)
+                rules.log_skip(title, dates_why, entity_name, source_url=item.get("url", ""))
+                print(f"[RULES] {dates_why}")
 
         # A primary link is always added when one is known; PRIMARY_SOURCE_RULE decides what happens without one.
         rule = rules.primary_source_rule()

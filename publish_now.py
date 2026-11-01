@@ -252,5 +252,10 @@ def publish_single(target_topic: str = None):
         return False
 
 if __name__ == "__main__":
+    if "--image-test" in sys.argv:
+        from media.scene_image_engine import run_image_test
+        args = [a for a in sys.argv[1:] if a != "--image-test"]
+        title_arg = " ".join(args).strip() if args else None
+        sys.exit(run_image_test(title_arg))
     target = " ".join(sys.argv[1:]).strip() if len(sys.argv) > 1 else None
     publish_single(target)

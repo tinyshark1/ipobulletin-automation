@@ -479,6 +479,89 @@ def _merge_two_rows(base: dict, incoming: dict) -> Tuple[dict, bool]:
     return merged, filled_gap
 
 
+def dedup_near_duplicate_rows(rows: List[dict]) -> List[dict]:
+    """Merges near-duplicate rows only when confirmed details (price, dates, size) are all present
+    and agree. Never treats missing price, dates, or size as a match, and never merges on name
+    containment alone."""
+    if not rows or len(rows) < 2:
+        return rows or []
+
+    def _extract_prices(row: dict) -> List[float]:
+        p_raw = row.get("price_band") or row.get("issue_price")
+        if p_raw is None:
+            return []
+        nums = re.findall(r"(\d+(?:\.\d+)?)", str(p_raw).replace(",", ""))
+        return [float(x) for x in nums] if nums else []
+
+    def _confirmed_prices_agree(a: dict, b: dict) -> bool:
+        pa, pb = _extract_prices(a), _extract_prices(b)
+        # Must have prices on both sides; missing is NOT a match
+        if not pa or not pb:
+            return False
+        return any(abs(x - y) <= 0.01 or (max(x, y) > 0 and abs(x - y) / max(x, y) <= 0.01) for x in pa for y in pb)
+
+    def _confirmed_dates_agree(a: dict, b: dict) -> bool:
+        da_open, da_close = (a.get("open_date") or "").strip(), (a.get("close_date") or "").strip()
+        db_open, db_close = (b.get("open_date") or "").strip(), (b.get("close_date") or "").strip()
+        # Must have confirmed open and close dates on both sides; missing is NOT a match
+        if not (da_open and da_close and db_open and db_close):
+            return False
+        return da_open == db_open and da_close == db_close
+
+    def _confirmed_sizes_agree(a: dict, b: dict) -> bool:
+        sa, sb = _num(a.get("issue_size")), _num(b.get("issue_size"))
+        # Must have size on both sides; missing is NOT a match
+        if sa is None or sb is None:
+            return False
+        if sa <= 0 or sb <= 0:
+            return False
+        return abs(sa - sb) / max(sa, sb) <= 0.05
+
+    def _are_name_variants(na: str, nb: str) -> bool:
+        if not na or not nb:
+            return False
+        ka = company_match_key(na)
+        kb = company_match_key(nb)
+        if ka and kb and ka == kb:
+            return True
+        try:
+            from content.dedup import is_entity_match
+            if is_entity_match(na, nb):
+                return True
+        except Exception:
+            pass
+        # Never merge on substring containment alone
+        return False
+
+    merged_indices = set()
+    result = []
+    n = len(rows)
+
+    for i in range(n):
+        if i in merged_indices:
+            continue
+        base = dict(rows[i])
+        for j in range(i + 1, n):
+            if j in merged_indices:
+                continue
+            cand = rows[j]
+            na = base.get("name") or base.get("ipo_name") or ""
+            nb = cand.get("name") or cand.get("ipo_name") or ""
+            if _are_name_variants(na, nb):
+                # Only merge if confirmed price, dates, AND size are all present and agree
+                if _confirmed_prices_agree(base, cand) and _confirmed_dates_agree(base, cand) and _confirmed_sizes_agree(base, cand):
+                    # Pick official / longer name as target
+                    if len(nb) > len(na):
+                        merged, _ = _merge_two_rows(cand, base)
+                    else:
+                        merged, _ = _merge_two_rows(base, cand)
+                    base = merged
+                    merged_indices.add(j)
+                    logger.info(f"[DEDUP] Merged '{na}' and '{nb}' -> '{base.get('name')}'")
+        result.append(base)
+    return result
+
+
 def clean_and_dedup_api_rows(
     rows: List[dict],
     is_gmp_bucket: bool,
@@ -521,7 +604,7 @@ def clean_and_dedup_api_rows(
     for r in out:
         key = company_match_key(r["name"])
         final_out.append(seen[key])
-    return final_out
+    return dedup_near_duplicate_rows(final_out)
 
 
 def _gmp_row(row: dict, register: Optional[Dict[str, dict]] = None, links: Optional[Dict[str, dict]] = None) -> dict:
@@ -820,8 +903,8 @@ def merge_api_and_cache(
             "within_10_count": accuracy.get("within_10_count", 0),
         }
 
-    final_gmp = list(gmp_by_key.values())[:MAX_ROWS]
-    final_ipos = list(ipo_by_key.values())[:MAX_ROWS]
+    final_gmp = dedup_near_duplicate_rows(list(gmp_by_key.values()))[:MAX_ROWS]
+    final_ipos = dedup_near_duplicate_rows(list(ipo_by_key.values()))[:MAX_ROWS]
 
     payload = {
         "source_note": "merged" if any_cache_merged else "api",
