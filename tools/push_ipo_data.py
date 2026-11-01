@@ -480,8 +480,9 @@ def _merge_two_rows(base: dict, incoming: dict) -> Tuple[dict, bool]:
 
 
 def dedup_near_duplicate_rows(rows: List[dict]) -> List[dict]:
-    """Merges near-duplicate rows (e.g. 'Maxwell Engineering' and 'Maxwell Engineering Solutions Limited')
-    when two rows have the same issue price, dates, and size within 5%, merging into the official/longer name."""
+    """Merges near-duplicate rows only when confirmed details (price, dates, size) are all present
+    and agree. Never treats missing price, dates, or size as a match, and never merges on name
+    containment alone."""
     if not rows or len(rows) < 2:
         return rows or []
 
@@ -492,29 +493,28 @@ def dedup_near_duplicate_rows(rows: List[dict]) -> List[dict]:
         nums = re.findall(r"(\d+(?:\.\d+)?)", str(p_raw).replace(",", ""))
         return [float(x) for x in nums] if nums else []
 
-    def _same_or_compatible_price(a: dict, b: dict) -> bool:
+    def _confirmed_prices_agree(a: dict, b: dict) -> bool:
         pa, pb = _extract_prices(a), _extract_prices(b)
+        # Must have prices on both sides; missing is NOT a match
         if not pa or not pb:
-            return True
-        return any(abs(x - y) <= 0.01 or (max(x, y) > 0 and abs(x - y) / max(x, y) <= 0.05) for x in pa for y in pb)
-
-    def _same_or_compatible_dates(a: dict, b: dict) -> bool:
-        da = (a.get("open_date") or "", a.get("close_date") or "")
-        db = (b.get("open_date") or "", b.get("close_date") or "")
-        if (not da[0] and not da[1]) or (not db[0] and not db[1]):
-            return True
-        if da[0] and db[0] and da[0] != db[0]:
             return False
-        if da[1] and db[1] and da[1] != db[1]:
-            return False
-        return True
+        return any(abs(x - y) <= 0.01 or (max(x, y) > 0 and abs(x - y) / max(x, y) <= 0.01) for x in pa for y in pb)
 
-    def _same_or_compatible_size(a: dict, b: dict) -> bool:
+    def _confirmed_dates_agree(a: dict, b: dict) -> bool:
+        da_open, da_close = (a.get("open_date") or "").strip(), (a.get("close_date") or "").strip()
+        db_open, db_close = (b.get("open_date") or "").strip(), (b.get("close_date") or "").strip()
+        # Must have confirmed open and close dates on both sides; missing is NOT a match
+        if not (da_open and da_close and db_open and db_close):
+            return False
+        return da_open == db_open and da_close == db_close
+
+    def _confirmed_sizes_agree(a: dict, b: dict) -> bool:
         sa, sb = _num(a.get("issue_size")), _num(b.get("issue_size"))
+        # Must have size on both sides; missing is NOT a match
         if sa is None or sb is None:
-            return True
-        if max(sa, sb) == 0:
-            return True
+            return False
+        if sa <= 0 or sb <= 0:
+            return False
         return abs(sa - sb) / max(sa, sb) <= 0.05
 
     def _are_name_variants(na: str, nb: str) -> bool:
@@ -522,7 +522,7 @@ def dedup_near_duplicate_rows(rows: List[dict]) -> List[dict]:
             return False
         ka = company_match_key(na)
         kb = company_match_key(nb)
-        if ka == kb:
+        if ka and kb and ka == kb:
             return True
         try:
             from content.dedup import is_entity_match
@@ -530,7 +530,8 @@ def dedup_near_duplicate_rows(rows: List[dict]) -> List[dict]:
                 return True
         except Exception:
             pass
-        return bool(ka and kb and (ka in kb or kb in ka))
+        # Never merge on substring containment alone
+        return False
 
     merged_indices = set()
     result = []
@@ -547,7 +548,8 @@ def dedup_near_duplicate_rows(rows: List[dict]) -> List[dict]:
             na = base.get("name") or base.get("ipo_name") or ""
             nb = cand.get("name") or cand.get("ipo_name") or ""
             if _are_name_variants(na, nb):
-                if _same_or_compatible_price(base, cand) and _same_or_compatible_dates(base, cand) and _same_or_compatible_size(base, cand):
+                # Only merge if confirmed price, dates, AND size are all present and agree
+                if _confirmed_prices_agree(base, cand) and _confirmed_dates_agree(base, cand) and _confirmed_sizes_agree(base, cand):
                     # Pick official / longer name as target
                     if len(nb) > len(na):
                         merged, _ = _merge_two_rows(cand, base)

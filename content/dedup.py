@@ -46,18 +46,28 @@ STOPWORDS: Set[str] = {
     'multiple', 'multiples', 'ratio', 'ratios', 'pe', 'pb', 'listing'
 }
 
+CORPORATE_STRUCTURE_WORDS: Set[str] = {
+    'limited', 'ltd', 'pvt', 'private', 'public', 'corp', 'corporation',
+    'co', 'company', 'companies', 'holdings', 'holding', 'group', 'india', 'bharat',
+    'international', 'global', 'ventures'
+}
+
+CONGLOMERATE_GROUP_NAMES: Set[str] = {
+    'tata', 'reliance', 'adani', 'birla', 'bajaj', 'godrej', 'mahindra',
+    'jsw', 'vedanta', 'piramal', 'hinduja', 'murugappa', 'larsen', 'toubro',
+    'shree', 'kotak', 'hdfc', 'icici', 'axis', 'sbi'
+}
+
 GENERIC_COMPANY_WORDS: Set[str] = {
     'india', 'bharat', 'limited', 'ltd', 'pvt', 'private', 'public', 'corp', 'corporation',
     'co', 'company', 'companies', 'holdings', 'holding', 'group', 'industries', 'industry',
     'enterprises', 'enterprise', 'services', 'solutions', 'systems', 'technologies', 'tech',
     'technology', 'engineering', 'logistics', 'infra', 'infrastructure', 'international',
-    'global', 'ventures', 'capital', 'finance', 'financial', 'motors', 'motor',
-    'energy', 'power', 'green', 'properties', 'realty', 'developers', 'pharma',
-    'pharmaceuticals', 'pharmaceutical', 'chemicals', 'chemical', 'biotech', 'laboratories',
-    'labs', 'telecom', 'media', 'digital', 'metals', 'metal', 'steel', 'minerals',
-    'textiles', 'textile', 'retail', 'foods', 'food', 'consumer', 'products',
+    'global', 'ventures', 'capital', 'finance', 'financial', 'properties', 'realty',
+    'developers', 'laboratories', 'labs', 'telecom', 'media', 'digital', 'metals', 'metal',
+    'minerals', 'textiles', 'textile', 'foods', 'food', 'consumer', 'products',
     'consultancy', 'consulting', 'security', 'securities', 'management', 'advisory',
-    'advisors', 'associates', 'auto', 'automotive'
+    'advisors', 'associates'
 }
 
 MACRO_CLUSTERS: Dict[str, Set[str]] = {
@@ -171,7 +181,9 @@ def extract_entity_from_title(title: str) -> str:
     return res
 
 def is_entity_match(entity_a: str, entity_b: str) -> bool:
-    """Checks if two entity names refer to the same company without false positives on generic company terms."""
+    """Checks if two entity names refer to the same company without false positives on generic company terms,
+    and ensures distinct conglomerate subsidiaries (e.g. Tata Steel vs Tata Motors, Reliance Retail vs Reliance Power,
+    Adani Power vs Adani Energy) do not match."""
     if not entity_a or not entity_b:
         return False
     a = re.sub(r'[^\w\s]', '', entity_a.lower()).strip()
@@ -181,14 +193,37 @@ def is_entity_match(entity_a: str, entity_b: str) -> bool:
     if a == b:
         return True
 
-    # Extract distinct brand tokens (excluding stopwords and generic corporate suffixes)
-    distinct_a = set(w for w in a.split() if w not in STOPWORDS and w not in GENERIC_COMPANY_WORDS and len(w) >= 3)
-    distinct_b = set(w for w in b.split() if w not in STOPWORDS and w not in GENERIC_COMPANY_WORDS and len(w) >= 3)
+    # Extract distinctive brand & business tokens (excluding stopwords and corporate legal structure suffixes)
+    tokens_a = set(w for w in a.split() if w not in STOPWORDS and w not in CORPORATE_STRUCTURE_WORDS and len(w) >= 3)
+    tokens_b = set(w for w in b.split() if w not in STOPWORDS and w not in CORPORATE_STRUCTURE_WORDS and len(w) >= 3)
 
-    if distinct_a and distinct_b:
-        return bool(distinct_a.intersection(distinct_b))
+    if not tokens_a or not tokens_b:
+        return False
+    if tokens_a == tokens_b:
+        return True
 
-    return False
+    common = tokens_a.intersection(tokens_b)
+    if not common:
+        return False
+
+    # Conglomerate groups must not match on group/conglomerate prefix alone
+    if common.issubset(CONGLOMERATE_GROUP_NAMES):
+        return False
+
+    diff_a = tokens_a - tokens_b
+    diff_b = tokens_b - tokens_a
+
+    # If both sides have different distinguishing tokens (e.g. Steel vs Motors, Retail vs Power), they are distinct companies
+    if diff_a and diff_b:
+        return False
+
+    # Otherwise one is a subset of the other (e.g. 'Maxwell Engineering' vs 'Maxwell Engineering Solutions')
+    # Common tokens cannot be purely generic industry descriptors
+    generic_industry = {'engineering', 'solutions', 'technologies', 'services', 'systems', 'enterprises', 'industries', 'logistics'}
+    if common.issubset(generic_industry):
+        return False
+
+    return True
 
 def is_duplicate(url: str, title: str, entity: Optional[str] = None) -> bool:
     """Checks whether the URL, title, macro cluster, or company subject has already been published."""

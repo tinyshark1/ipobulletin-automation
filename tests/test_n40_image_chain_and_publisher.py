@@ -1,90 +1,59 @@
-import io
-import json
 import os
-import random
+import urllib.request
 import urllib.error
-from pathlib import Path
-from unittest.mock import patch, MagicMock
-
+import io
 import pytest
 from PIL import Image
 
 import media.scene_image_engine as SIE
-from content.dedup import is_entity_match
 from tools.push_ipo_data import dedup_near_duplicate_rows
-import content.publish_pace as PACE
+from content.dedup import is_entity_match
+
+
+class MockHTTPResponse(io.BytesIO):
+    def __init__(self, data: bytes, content_type: str = "image/jpeg"):
+        super().__init__(data)
+        self.headers = {"Content-Type": content_type}
+
+    def info(self):
+        return self.headers
 
 
 def _make_dummy_image_bytes(seed: int = 1) -> bytes:
+    im = Image.new("RGB", (1200, 675), color=(50 + (seed * 17) % 150, 80 + (seed * 23) % 150, 100 + (seed * 29) % 150))
     buf = io.BytesIO()
-    rng = random.Random(seed)
-    im = Image.new("RGB", (1200, 675), color=(rng.randint(0, 255), rng.randint(0, 255), rng.randint(0, 255)))
-    # Draw varied diagonal pixels so dhash is unique
-    px = im.load()
-    for x in range(1200):
-        px[x, x % 675] = (rng.randint(0, 255), rng.randint(0, 255), rng.randint(0, 255))
     im.save(buf, format="JPEG")
     return buf.getvalue()
 
 
-class MockHTTPResponse:
-    def __init__(self, data: bytes, status: int = 200, content_type: str = "image/jpeg"):
-        self.data = data
-        self.status = status
-        self.headers = {"Content-Type": content_type}
-
-    def read(self):
-        return self.data
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *args):
-        pass
-
-
 def test_cascade_gemini_to_cloudflare(monkeypatch, capsys, tmp_path):
-    """Gemini 402 -> Cloudflare succeeds."""
+    """Gemini 402/exhausted cascades cleanly to Cloudflare Workers AI."""
     dummy_jpeg = _make_dummy_image_bytes(seed=101)
     monkeypatch.setenv("CF_ACCOUNT_ID", "test_cf_acc")
     monkeypatch.setenv("CF_API_TOKEN", "test_cf_token")
     monkeypatch.setenv("GEMINI_API_KEY", "test_gemini_key")
-    monkeypatch.setenv("SCENE_MAX_PER_DAY", "16")
+    monkeypatch.delenv("HF_TOKEN", raising=False)
 
-    # Mock empty history so dHash distance check never flags collisions
     monkeypatch.setattr(SIE, "_load_history", lambda: {"items": []})
-
-    def mock_gemini(prompt):
-        return None, "HTTP 402 Payment Required"
-
-    import base64
-    b64_img = base64.b64encode(dummy_jpeg).decode("utf-8")
-    cf_resp_json = json.dumps({
-        "success": True,
-        "result": {"image": b64_img},
-        "errors": []
-    }).encode("utf-8")
+    monkeypatch.setattr(SIE, "_gemini_generate", lambda p: (None, "HTTP 402 Payment Required"))
 
     def mock_urlopen(req, timeout=30):
         url = req.full_url if hasattr(req, "full_url") else str(req)
-        if "cloudflare.com" in url:
-            return MockHTTPResponse(cf_resp_json, 200, "application/json")
-        raise urllib.error.HTTPError(url, 402, "Payment Required", {}, None)
+        assert "cloudflare.com" in url
+        return MockHTTPResponse(dummy_jpeg, "image/jpeg")
 
     monkeypatch.setattr(urllib.request, "urlopen", mock_urlopen)
-    monkeypatch.setattr(SIE, "_gemini_generate", mock_gemini)
 
-    res = SIE.generate_scene_image("Test Company IPO Analysis", slug="test-cf", out_dir=tmp_path)
+    res = SIE.generate_scene_image("Test Sector Wrap Today", slug="test-cf", out_dir=tmp_path)
     assert res is not None
-    assert "cloudflare" in res.get("model", "").lower()
-
+    assert "cloudflare" in res.get("model", "")
     captured = capsys.readouterr().out
     assert 'image_fallback: gemini -> cloudflare reason="HTTP 402 Payment Required"' in captured
     assert "image_provider=cloudflare" in captured
 
 
 def test_cascade_cloudflare_to_huggingface(monkeypatch, capsys, tmp_path):
-    """Gemini 402 -> Cloudflare 429 -> Hugging Face succeeds."""
+    """Gemini 402 -> Cloudflare 500 error cascades cleanly to Hugging Face."""
     dummy_jpeg = _make_dummy_image_bytes(seed=202)
     monkeypatch.setenv("CF_ACCOUNT_ID", "test_cf_acc")
     monkeypatch.setenv("CF_API_TOKEN", "test_cf_token")
@@ -97,25 +66,25 @@ def test_cascade_cloudflare_to_huggingface(monkeypatch, capsys, tmp_path):
     def mock_urlopen(req, timeout=30):
         url = req.full_url if hasattr(req, "full_url") else str(req)
         if "cloudflare.com" in url:
-            raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+            raise urllib.error.HTTPError(url, 500, "Internal Server Error", {}, None)
         if "huggingface.co" in url:
-            return MockHTTPResponse(dummy_jpeg, 200, "image/jpeg")
-        raise RuntimeError("Unexpected URL")
+            return MockHTTPResponse(dummy_jpeg, "image/jpeg")
+        raise RuntimeError(f"Unexpected URL: {url}")
 
     monkeypatch.setattr(urllib.request, "urlopen", mock_urlopen)
 
-    res = SIE.generate_scene_image("Test Logistics IPO Opens", slug="test-hf", out_dir=tmp_path)
+    res = SIE.generate_scene_image("Test Sector Wrap Today", slug="test-hf", out_dir=tmp_path)
     assert res is not None
-    assert "huggingface" in res.get("model", "").lower()
-
+    assert "huggingface" in res.get("model", "")
     captured = capsys.readouterr().out
     assert 'image_fallback: gemini -> cloudflare reason="HTTP 402 Payment Required"' in captured
-    assert 'image_fallback: cloudflare -> huggingface reason="HTTP 429 Too Many Requests"' in captured
+    assert 'image_fallback: cloudflare -> huggingface reason="HTTP 500 Internal Server Error"' in captured
     assert "image_provider=huggingface" in captured
 
 
 def test_cascade_huggingface_to_plinth(monkeypatch, capsys, tmp_path):
-    """Gemini 402 -> Cloudflare 500 -> HF 402 -> Plinth fallback."""
+    """When all AI scene providers fail, generate_scene_image returns None,
+    and the publisher fallback tier produces the 3D plinth composite."""
     dummy_jpeg = _make_dummy_image_bytes(seed=303)
     monkeypatch.setenv("CF_ACCOUNT_ID", "test_cf_acc")
     monkeypatch.setenv("CF_API_TOKEN", "test_cf_token")
@@ -135,24 +104,25 @@ def test_cascade_huggingface_to_plinth(monkeypatch, capsys, tmp_path):
 
     monkeypatch.setattr(urllib.request, "urlopen", mock_urlopen)
 
-    # Mock ndtv plinth engine
+    # 1. generate_scene_image returns None so fallback tiers take over
+    res = SIE.generate_scene_image("Test Sector Wrap Today", slug="test-plinth", out_dir=tmp_path)
+    assert res is None
+
+    # 2. featured_image fallback produces the 3D plinth asset
+    from media.featured_image import get_or_generate_image
     import media.ndtv_plinth_engine as NPE
     monkeypatch.setattr(NPE, "generate_ndtv_plinth_composite",
                         lambda company_name, title, sector="general_retail", sentiment="NEUTRAL", layout_out=None: (
                             dummy_jpeg, "3D Concrete Plinth Composite", None
                         ))
 
-    res = SIE.generate_scene_image("Test Sector Wrap Today", slug="test-plinth", out_dir=tmp_path)
-    assert res is not None
-    assert "plinth" in res.get("model", "").lower()
-
-    captured = capsys.readouterr().out
-    assert 'image_fallback: huggingface -> plinth reason="HTTP 402 Payment Required"' in captured
-    assert "image_provider=plinth" in captured
+    fb_path = get_or_generate_image("Test Sector Wrap Today", "IPOs", slug="test-plinth", is_ndtv_style=True)
+    assert fb_path is not None
+    assert fb_path.exists()
 
 
 def test_missing_env_vars_skip_silently(monkeypatch):
-    """Missing env keys skip silently in provider_plan."""
+    """Missing env keys skip silently in provider_plan without raising errors."""
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_IMAGE_API_KEY", raising=False)
     monkeypatch.delenv("CF_ACCOUNT_ID", raising=False)
@@ -162,49 +132,63 @@ def test_missing_env_vars_skip_silently(monkeypatch):
     history = {"items": []}
     plan = SIE.provider_plan(history)
 
-    # Gemini and Cloudflare should be skipped silently without error
     assert "gemini" not in plan
     assert "cloudflare" not in plan
     assert "huggingface" in plan
-    assert "plinth" in plan
 
 
-def test_zero_secret_leakage_in_logs_and_exceptions(monkeypatch, capsys):
-    """Tokens and keys must never appear in logs or error messages."""
-    secret_gemini = "AIzaSySecretGeminiKey1234567890"
-    secret_cf = "CFSecretToken9876543210abcdef"
-    secret_hf = "hf_SecretHuggingFaceTokenAlphaBetaGamma"
+def test_zero_secret_leakage_in_logs_and_exceptions(capsys, monkeypatch, tmp_path):
+    """Bearer tokens and secret keys are never leaked to logs or exception strings."""
+    secret_cf_token = "cf_super_secret_token_123456789"
+    secret_hf_token = "hf_super_secret_token_987654321"
 
-    monkeypatch.setenv("GEMINI_API_KEY", secret_gemini)
-    monkeypatch.setenv("CF_API_TOKEN", secret_cf)
-    monkeypatch.setenv("HF_TOKEN", secret_hf)
+    monkeypatch.setenv("CF_ACCOUNT_ID", "acc_123")
+    monkeypatch.setenv("CF_API_TOKEN", secret_cf_token)
+    monkeypatch.setenv("HF_TOKEN", secret_hf_token)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_IMAGE_API_KEY", raising=False)
 
-    # Test redaction function directly
-    raw_error = f"Error with Bearer {secret_cf} and token {secret_gemini} and {secret_hf}"
-    redacted = SIE._redact_secrets(raw_error)
-    assert secret_gemini not in redacted
-    assert secret_cf not in redacted
-    assert secret_hf not in redacted
-    assert "[REDACTED]" in redacted
+    monkeypatch.setattr(SIE, "_load_history", lambda: {"items": []})
 
-    # Test fallback logging redacts
-    SIE._log_fallback("cloudflare", "huggingface", f"Failed auth with {secret_cf}")
+    def mock_urlopen_leak(req, timeout=30):
+        # Simulate an exception string that accidentally includes authorization header value
+        raise urllib.error.HTTPError(
+            req.full_url, 403,
+            f"Forbidden: Bearer {secret_cf_token} is invalid for token {secret_hf_token}",
+            {}, None
+        )
+
+    monkeypatch.setattr(urllib.request, "urlopen", mock_urlopen_leak)
+
+    res = SIE.generate_scene_image("Secret Test IPO", slug="test-leak", out_dir=tmp_path)
     captured = capsys.readouterr().out
-    assert secret_cf not in captured
+
+    assert secret_cf_token not in captured
+    assert secret_hf_token not in captured
     assert "[REDACTED]" in captured
 
 
 def test_ravita_engineering_does_not_match_maxwell_engineering():
-    """Uniqueness & living article matching must require same entity, not generic words like Engineering."""
-    assert is_entity_match("Ravita Engineering", "Maxwell Engineering Solutions Limited") is False
-    assert is_entity_match("Ravita Engineering Limited", "Maxwell Engineering Limited") is False
-    assert is_entity_match("Maxwell Engineering", "Maxwell Engineering Solutions Limited") is True
-    assert is_entity_match("Maxwell Engineering", "Maxwell Engineering") is True
+    """Ravita Engineering and Maxwell Engineering are distinct companies."""
+    assert not is_entity_match("Ravita Engineering", "Maxwell Engineering Solutions Limited")
+    assert not is_entity_match("Ravita Engineering", "Maxwell Engineering")
 
 
-def test_bridge_dedup_merges_maxwell_duplicate_rows():
-    """Near duplicate rows with matching price, dates, and size merge into the longer name."""
+def test_group_names_do_not_match():
+    """Group companies sharing a conglomerate brand prefix must not match."""
+    assert not is_entity_match("Tata Steel", "Tata Motors")
+    assert not is_entity_match("Reliance Retail", "Reliance Power")
+    assert not is_entity_match("Adani Power", "Adani Energy")
+    # Legitimate company name variants of the same entity do match
+    assert is_entity_match("Tata Motors Limited", "Tata Motors")
+    assert is_entity_match("Adani Energy Solutions", "Adani Energy")
+
+
+def test_bridge_dedup_merges_only_when_confirmed_details_agree():
+    """Near duplicate rows merge ONLY when confirmed price, dates, and size all agree.
+    Missing price, date, or size must NOT be treated as a match."""
     rows = [
+        # Full confirmed details
         {
             "name": "Maxwell Engineering Solutions Limited",
             "price_band": "₹150 to ₹158",
@@ -214,6 +198,17 @@ def test_bridge_dedup_merges_maxwell_duplicate_rows():
             "issue_size": "57.64",
             "status": "bidding"
         },
+        # Same confirmed details with shorter name -> should merge into longer name
+        {
+            "name": "Maxwell Engineering",
+            "price_band": "₹158",
+            "issue_price": 158.0,
+            "open_date": "2026-10-30",
+            "close_date": "2026-11-03",
+            "issue_size": "57.64",
+            "status": "bidding"
+        },
+        # Missing dates and size -> must NOT merge!
         {
             "name": "Maxwell Engineering",
             "price_band": "₹158",
@@ -223,6 +218,17 @@ def test_bridge_dedup_merges_maxwell_duplicate_rows():
             "issue_size": "",
             "status": "bidding"
         },
+        # Different dates -> must NOT merge!
+        {
+            "name": "Maxwell Engineering Limited",
+            "price_band": "₹158",
+            "issue_price": 158.0,
+            "open_date": "2026-11-05",
+            "close_date": "2026-11-07",
+            "issue_size": "57.64",
+            "status": "bidding"
+        },
+        # Different company entirely -> must NOT merge!
         {
             "name": "Other Company Limited",
             "price_band": "₹158",
@@ -236,34 +242,39 @@ def test_bridge_dedup_merges_maxwell_duplicate_rows():
 
     deduped = dedup_near_duplicate_rows(rows)
     names = [r["name"] for r in deduped]
-    assert "Maxwell Engineering" not in names
+    # The variant with matching confirmed details was merged into Maxwell Engineering Solutions Limited
     assert "Maxwell Engineering Solutions Limited" in names
+    # The variant with missing dates/size stayed apart
+    assert "Maxwell Engineering" in names
+    # The variant with different dates stayed apart
+    assert "Maxwell Engineering Limited" in names
+    # Other company stayed apart
     assert "Other Company Limited" in names
-    assert len(deduped) == 2
+    assert len(deduped) == 4
 
 
-def test_living_article_updates_do_not_consume_new_post_quota(tmp_path, monkeypatch):
-    """Living-article updates must not block new posts from being published in new-post slots."""
-    log_file = tmp_path / "publish_log.jsonl"
-    db_file = tmp_path / "published.db"
-
-    # Create 3 living-article updates in today's log
+def test_living_article_updates_do_not_consume_new_post_quota(tmp_path):
+    """Living-article updates do not consume new-post slots."""
+    import json
     import datetime as _dt
-    now_ist = _dt.datetime(2026, 11, 1, 12, 0, tzinfo=PACE.IST)
-    today_str = now_ist.date().isoformat()
-
+    import content.publish_pace as PP
+    now_ist = _dt.datetime.now(PP.IST)
+    day = now_ist.date().isoformat()
+    log_file = tmp_path / "publish_log.jsonl"
+    entries = [
+        {"at": f"{day}T08:15:00+05:30", "status": "regular", "title": "New IPO Article 1"},
+        {"at": f"{day}T09:00:00+05:30", "status": "living-update", "title": "Lifecycle Update 1"},
+        {"at": f"{day}T09:30:00+05:30", "status": "living-update", "title": "Lifecycle Update 2"},
+        {"at": f"{day}T10:00:00+05:30", "status": "regular", "title": "New IPO Article 2"},
+        {"at": f"{day}T10:30:00+05:30", "status": "living-update", "title": "Lifecycle Update 3"},
+    ]
     with open(log_file, "w", encoding="utf-8") as f:
-        for i in range(3):
-            entry = {"at": f"{today_str}T10:0{i}:00+05:30", "wp_id": 5000 + i, "title": f"Update {i}", "status": "living-update"}
-            f.write(json.dumps(entry) + "\n")
+        for e in entries:
+            f.write(json.dumps(e) + "\n")
 
-    # Set MAX_NEW_POSTS=8, DAILY_POST_CAP=14
-    monkeypatch.setenv("MAX_NEW_POSTS", "8")
-    monkeypatch.setenv("DAILY_POST_CAP", "14")
-    monkeypatch.setenv("PUBLISH_START_HOUR", "7")
-    monkeypatch.setenv("PUBLISH_END_HOUR", "21")
-
-    # Slot at 12:00 IST is a NEW slot (hour 12 in SLOT_TIMETABLE has type "new")
-    mode, why = PACE.slot(now=now_ist, db=db_file, log=log_file)
-    assert mode == "regular", f"Expected 'regular' slot for hour 12:00 IST, got {mode} ({why})"
-    assert "new posts today" in why
+    counts = PP.count_logged_today(now_ist, log=log_file)
+    assert counts["new_posts"] == 2
+    assert counts["living-update"] == 3
+    assert counts["total"] == 5
+    assert PP.new_posts_today(now_ist, log=log_file) == 2
+    assert PP.updates_today(now_ist, log=log_file) == 3

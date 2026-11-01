@@ -243,11 +243,14 @@ def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_ba
 
 
     cap = daily_cap()
+    if total_today >= cap:
+        if exempt < cap_exempt_per_day():
+            return "cap-exempt", f"IST {now_ist:%H:%M}: daily cap {cap} reached; breaking news only ({exempt}/{cap_exempt_per_day()} cap-exempt used)"
+        return "", f"IST {now_ist:%H:%M}: daily cap {cap} + {cap_exempt_per_day()} cap-exempt reached"
+
     # Slot type: "update" slot -> living article update only
     if slot_type == "update":
-        if total_today < cap:
-            return "update", f"IST {now_ist:%H:%M}: update slot ({slot_desc}) -> 1"
-        return "", f"IST {now_ist:%H:%M}: daily cap {cap} reached for updates"
+        return "update", f"IST {now_ist:%H:%M}: update slot ({slot_desc}) -> 1"
 
     # Slot type: "new" slot -> living-article updates must NOT consume new-post slots
     new_cap = max_new_posts()
