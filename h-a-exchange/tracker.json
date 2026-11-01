@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7197,
+      "title": "[LIVING UPDATE] Maxwell Engineering Solutions IPO: SME Bidding, GMP Trends & Key Dates",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1KSVdYaXVkc1hNbW1kWHpwa0k5dnBpc1F2VjlUMlFxMVF3MTFCWW1ES29FV2N4a0dheDQ2TG5TNVBkUmJOWXk2YXhjeVVnOXpmZVhtaG5VcFJpaWNwbS1qYnZ3cl9oaXVIcWVOWVlYUlkxZw?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-01 04:58:05 AM IST"
+    },
+    {
       "id": 7206,
       "title": "Binance Treasury Backstop: What 90% Asset Recovery Signals for Crypto Risk",
       "link": "https://ipobulletin.com/2026/11/binance-treasury-backstop-what-asset.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNbkhtdHl2SV9neFV2aUNnYzlhSEY5YXVoeUE1X25Gem9USVA3SDVqQ3laQVZEREhiVGZUa3NrUU5UeUhGSjM3MlhoY081bjdGX0J2VHo1cnhxTHJENXViM0s3c2lQclg1ZldQM0s3NWg2UkRMYVNSWjktRU43aW1Od0FxWVJONV8yY05sWW1iS25hVWxFWEozVTZna3VnTnh1bjhRbDVTLVRzSEZKR2JCajNzX0VyRzFROEh4N294UkMtZ2IxVDkxZWRCNy12SlVfbjhj?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-10-31 04:58:09 AM IST"
-    },
-    {
-      "id": 7117,
-      "title": "Atomberg Technologies IPO: SEBI Clears ₹450 Cr Offer, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/2026/10/atomberg-technologies-ipo-sebi-clears.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-31 03:58:44 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-01 04:00:28 AM IST",
+  "last_updated_at": "2026-11-01 04:58:05 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-01 04:00:28 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-01 04:58:05 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-01T10:28:05+05:30",
+      "outcome": "published",
+      "reason": "#7197",
+      "run_id": "41275001699",
+      "run_number": "1756",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          7197
+        ]
+      }
+    },
     {
       "at": "2026-11-01T09:30:28+05:30",
       "outcome": "published",
@@ -1231,22 +1250,6 @@
         "posts": [
           6864
         ]
-      }
-    },
-    {
-      "at": "2026-10-27T20:27:50+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "40526019195",
-      "run_number": "1677",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 179
       }
     }
   ]
