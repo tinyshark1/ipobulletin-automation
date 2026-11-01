@@ -216,6 +216,9 @@ $ipob_hubs_override_title = function ( $title ) {
 	if ( $view ) {
 		return ipob_hubs_view_document_title( $view );
 	}
+	if ( ( is_front_page() || is_home() ) && ipob_hubs_seo_plugin_active() ) {
+		return $title;
+	}
 	$core = ipob_hubs_core_page_seo();
 	return $core ? $core['title'] : $title;
 };
@@ -276,7 +279,10 @@ add_action( 'wp_head', function () {
 	}
 	$view = ipob_hubs_current_view();
 	if ( $view ) {
-		echo '<meta name="description" content="' . esc_attr( ipob_hubs_view_description( $view ) ) . "\" />\n";
+		$desc = ipob_hubs_view_description( $view );
+		if ( '' !== $desc ) {
+			echo '<meta name="description" content="' . esc_attr( $desc ) . "\" />\n";
+		}
 		if ( 'archive' === $view['type'] ) {
 			echo '<link rel="canonical" href="' . esc_url( ipob_hubs_archive_canonical( $view['filters'] ) ) . "\" />\n";
 		}
