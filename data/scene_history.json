@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-09T03:09:10",
-   "slug": "grey-market-premium-unofficial-ipo-price-discovery-hidden-risks-for-investors",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c2c2c29292525218",
-   "story": "gmp",
-   "sector": null,
-   "scene_id": "story:neutral:2",
-   "setting": "in Mumbai",
-   "shot": "wide establishing shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false
-  },
-  {
    "date": "2026-10-09T05:47:12",
    "slug": "anthropic-claude-55-launch-signals-ai-ambition-ahead-of-ipo-filing",
    "model": "gemini-2.5-flash-image",
@@ -2845,22 +2827,41 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "WEEKLY \u00b7 LISTING"
+  },
+  {
+   "date": "2026-11-01T08:00:14",
+   "slug": "infosys-asian-paints-lead-ex-dates",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "78c884991bb898b0",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:paints",
+   "setting": "in Ahmedabad",
+   "shot": "eye-level candid shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "open paint cans in vivid colours with a roller on a freshly painted wall",
+   "hint_source": "keyword",
+   "hint_sector": "paints",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INFOSYS, ASIAN PAINTS LEAD 40+ \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 0.106
+  "2026-11": 0.173
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 2
+  "2026-11": 3
  },
- "provider_seq": 265,
+ "provider_seq": 266,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0014
+  "2026-11": 0.0018
  },
  "extra_calls": {
   "2026-10": {
@@ -2868,7 +2869,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 2,
+   "vision": 3,
    "profile": 1
   }
  }
