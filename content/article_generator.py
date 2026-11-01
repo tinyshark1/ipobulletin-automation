@@ -764,12 +764,19 @@ def sanitize_html_for_dark_mode(html_content: str) -> str:
     if not html_content:
         return ""
 
+    # 0. Fix malformed style attributes (e.g. background- color -> background-color, background- image -> background-image)
+    cleaned = re.sub(r'background-\s+color\s*:', 'background-color:', html_content, flags=re.IGNORECASE)
+    cleaned = re.sub(r'background-\s+image\s*:', 'background-image:', cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r'font-\s+size\s*:', 'font-size:', cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r'font-\s+weight\s*:', 'font-weight:', cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r'border-\s+radius\s*:', 'border-radius:', cleaned, flags=re.IGNORECASE)
+
     # 1. Remove hardcoded dark colors (e.g. #1e293b, #0f172a, #000, #333, etc.) from style attributes
     dark_color_pattern = re.compile(
         r"color\s*:\s*#(?:1e293b|0f172a|000000|000|111111|111|121826|333333|333|334155|475569|64748b)\s*;?",
         re.IGNORECASE
     )
-    cleaned = dark_color_pattern.sub("", html_content)
+    cleaned = dark_color_pattern.sub("", cleaned)
 
     # 2. Clean up empty style attributes left over after removing dark colors
     cleaned = re.sub(r'style="\s*"', '', cleaned)

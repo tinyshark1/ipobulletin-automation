@@ -100,6 +100,17 @@ def _text(el) -> str:
 
 def auto_fix(html: str) -> Tuple[str, List[str]]:
     fixes: List[str] = []
+    # fix malformed style attributes (e.g. background- color -> background-color)
+    malformed_bg = len(re.findall(r"background-\s+color\s*:", html, re.I))
+    if malformed_bg:
+        html = re.sub(r"background-\s+color\s*:", "background-color:", html, flags=re.I)
+        fixes.append(f"sanitized {malformed_bg} malformed background- color style attribute(s)")
+    for prop in ["image", "size", "weight", "radius"]:
+        p_count = len(re.findall(rf"(?:background|font|border)-\s+{prop}\s*:", html, re.I))
+        if p_count:
+            html = re.sub(rf"(background|font|border)-\s+{prop}\s*:", rf"\1-{prop}:", html, flags=re.I)
+            fixes.append(f"sanitized {p_count} malformed style property attribute(s)")
+
     if BeautifulSoup is None or not html:
         return html, fixes
     soup = BeautifulSoup(html, "html.parser")
@@ -614,6 +625,20 @@ def review_article(title: str, content_html: str, item: Optional[Dict[str, Any]]
     sebi_ok, sebi_reason, sebi_rule = verify_sebi_rules(title, html, category=category, metadata=item)
     if not sebi_ok:
         res.blocks.append(sebi_reason)
+
+    # Check unclosed tags and abrupt end of content
+    open_tables = html.lower().count("<table")
+    close_tables = html.lower().count("</table")
+    if open_tables != close_tables:
+        res.blocks.append(f"unclosed table tag in article content ({open_tables} open, {close_tables} close)")
+
+    clean_body = re.sub(r'<script.*?</script>', '', html, flags=re.DOTALL | re.I)
+    clean_body = re.sub(r'<style.*?</style>', '', clean_body, flags=re.DOTALL | re.I)
+    clean_body = re.sub(r'<[^>]+>', ' ', clean_body).strip()
+    if clean_body:
+        last_word = clean_body.split()[-1]
+        if not any(clean_body.endswith(p) for p in ('.', '!', '?', ':', '"', "'", '—', '…', ']', ')', '}')) and len(last_word) > 1:
+            res.blocks.append(f"abrupt end of content: article text cuts off without terminal punctuation (ends with '{last_word}')")
 
     if len(text.split()) < 250:
         res.blocks.append(f"article only {len(text.split())} words after clean-up")
