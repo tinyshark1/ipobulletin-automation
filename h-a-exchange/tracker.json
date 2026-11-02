@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7345,
+      "title": "Mold-Tek Packaging Share Price Surges 17%: Q2 Profit Jumps 35% to ₹21 Cr",
+      "link": "https://ipobulletin.com/2026/11/mold-tek-packaging-share-price-surges.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-02 10:59:31 AM IST"
+    },
+    {
       "id": 7338,
       "title": "Japan Debt Watch: 2.77% Yields and Auction Pressures Explained",
       "link": "https://ipobulletin.com/2026/11/japan-debt-watch-yields-auction.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/crude-oil-tops-rising-energy.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-01 11:58:45 AM IST"
-    },
-    {
-      "id": 7233,
-      "title": "Infosys, Asian Paints Lead 40+ Ex-Dates: Dividend & Bonus Action Schedule",
-      "link": "https://ipobulletin.com/2026/11/infosys-asian-paints-lead-ex-dates.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-01 08:00:19 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-02 09:59:35 AM IST",
+  "last_updated_at": "2026-11-02 10:59:31 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 09:59:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 10:59:31 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-02T16:29:31+05:30",
+      "outcome": "published",
+      "reason": "#7345",
+      "run_id": "41432795496",
+      "run_number": "1783",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 165,
+        "posts": [
+          7345
+        ]
+      }
+    },
     {
       "at": "2026-11-02T15:29:35+05:30",
       "outcome": "published",
@@ -1218,25 +1237,6 @@
         "candidates": 196,
         "posts": [
           6167
-        ]
-      }
-    },
-    {
-      "at": "2026-10-29T14:27:37+05:30",
-      "outcome": "published",
-      "reason": "#6536",
-      "run_id": "40845782265",
-      "run_number": "1708",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 192,
-        "posts": [
-          6536
         ]
       }
     }
