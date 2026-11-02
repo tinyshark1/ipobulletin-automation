@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-09T09:18:25",
-   "slug": "black-opal-consultants-ipo-subscribed-6871x-allotment-status-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "07f8bddcdccc689c",
-   "story": "allotment",
-   "sector": null,
-   "scene_id": "product:consulting",
-   "setting": "in Surat",
-   "shot": "medium shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "provides expert advice and solutions to businesses and organizations",
-   "hint_source": "profile",
-   "hint_sector": "consulting",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "BLACK OPAL CONSULTANTS \u00b7 IPO ALLOTMENT"
-  },
-  {
    "date": "2026-10-09T09:18:48",
    "slug": "eventions-ipo-sme-debut-awaits-listing-grey-market-signals-p-v2",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "RIL SHARE PRICE \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-02T13:00:22",
+   "slug": "marico-q2-results-profit-surges",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "8a8a919b27131313",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:fmcg",
+   "setting": "in Coimbatore",
+   "shot": "over-the-shoulder shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "factory workers operating automated bottling lines filling consumer hair oil and personal care products",
+   "hint_source": "profile",
+   "hint_sector": "fmcg",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MARICO Q2 RESULTS: PROFIT \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 0.815
+  "2026-11": 0.882
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 13
+  "2026-11": 14
  },
- "provider_seq": 274,
+ "provider_seq": 275,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0054
+  "2026-11": 0.0064
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 9,
-   "profile": 3
+   "vision": 10,
+   "profile": 4
   }
  }
 }

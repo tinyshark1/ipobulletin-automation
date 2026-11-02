@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7359,
+      "title": "Marico Q2 Results: Profit Surges 31% to ₹550 Cr as Margins Touch 18.2%",
+      "link": "https://ipobulletin.com/2026/11/marico-q2-results-profit-surges.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-02 01:00:28 PM IST"
+    },
+    {
+      "id": 6408,
+      "title": "[LIVING UPDATE] Antala Industries IPO: ₹23.33 Cr SME Issue Closes, Subscription & Price Band",
+      "link": "https://ipocentral.in/antala-industries-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-02 01:00:28 PM IST"
+    },
+    {
       "id": 7352,
       "title": "RIL Share Price Jumps 11.6%: Record Q2 Results & ₹17 Lakh Cr M-Cap",
       "link": "https://ipobulletin.com/2026/11/ril-share-price-jumps-record.html",
@@ -91,28 +105,34 @@
       "link": "https://ipowatch.in/hgs-india-ipo-gmp-today/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-01 02:57:49 PM IST"
-    },
-    {
-      "id": 7281,
-      "title": "Fixed-Price vs Book-Built IPOs: Bidding Mechanics, Pricing & Allotment Rules",
-      "link": "https://ipobulletin.com/2026/11/fixed-price-vs-book-built-ipos-bidding.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-01 02:05:23 PM IST"
-    },
-    {
-      "id": 7270,
-      "title": "Capital Market Regulations: Assessing Valuation Impact & IPO Pipeline",
-      "link": "https://ipobulletin.com/2026/11/capital-market-regulations-assessing-valuation.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-01 01:02:20 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-02 11:59:58 AM IST",
+  "last_updated_at": "2026-11-02 01:00:28 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 11:59:58 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 01:00:28 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-02T18:30:28+05:30",
+      "outcome": "published",
+      "reason": "#6408, #7359",
+      "run_id": "41448815441",
+      "run_number": "1785",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 166,
+        "posts": [
+          6408,
+          7359
+        ]
+      }
+    },
     {
       "at": "2026-11-02T17:29:58+05:30",
       "outcome": "published",
@@ -1222,22 +1242,6 @@
         "posts": [
           6994
         ]
-      }
-    },
-    {
-      "at": "2026-10-29T16:29:09+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "40861659463",
-      "run_number": "1710",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 196
       }
     }
   ]
