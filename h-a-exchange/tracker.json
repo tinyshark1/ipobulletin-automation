@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7322,
+      "title": "PB Fintech Share Price Drops 7%: Q2 PAT Rises 43% Amid Ad Spend & IRDAI Rules",
+      "link": "https://ipobulletin.com/2026/11/pb-fintech-share-price-drops.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-02 06:59:53 AM IST"
+    },
+    {
       "id": 6852,
       "title": "[LIVING UPDATE] Bombay Coated & Special Steels IPO: ₹183 Cr Offer Opens Oct 29 & RHP Snapshot",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSlJHclhZeFFrVDZreXZ3V2ZYNGxjYUYzVlZUTzZlazMxczBuZjJaUXRBNGhjUnh3UlZPZHpsdzZKRExVeHJHNUF4WnU2RE5jZ0loOVljTzFpYTE1SHlvMVFxa2c5YWw0V1FjajRYRURTUFp2alJOZDlTYTAzT095c3VqaGFHdFJBUjlHbWV5QVprdjNiWDV1aA?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/market-wrap-eternal-apollo-hospital-shriram-finance-adani-enterprises-among-top-gainers-and-losers-on-nifty-and-sensex-on-friday/articleshow/135144888.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-11-01 03:00:59 AM IST"
-    },
-    {
-      "id": 5156,
-      "title": "[LIVING UPDATE] Maxwell Engineering IPO: ₹58 Cr Issue, Price Band ₹150–₹158 & GMP Status",
-      "link": "https://ipowatch.in/ravita-engineering-services-ipo-gmp-grey-market-premium/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-01 01:58:26 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-02 05:58:00 AM IST",
+  "last_updated_at": "2026-11-02 06:59:53 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 05:58:00 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 06:59:53 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-02T12:29:53+05:30",
+      "outcome": "published",
+      "reason": "#7322",
+      "run_id": "41403151509",
+      "run_number": "1778",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 161,
+        "posts": [
+          7322
+        ]
+      }
+    },
     {
       "at": "2026-11-02T11:28:00+05:30",
       "outcome": "published",
@@ -1217,25 +1236,6 @@
         "candidates": 193,
         "posts": [
           6548
-        ]
-      }
-    },
-    {
-      "at": "2026-10-29T10:27:54+05:30",
-      "outcome": "published",
-      "reason": "#6852",
-      "run_id": "40820547685",
-      "run_number": "1703",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 195,
-        "posts": [
-          6852
         ]
       }
     }
