@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7300,
+      "title": "Zydus Lifesciences in Focus: Technical Momentum & Pharma Sector Trends",
+      "link": "https://ipobulletin.com/2026/11/zydus-lifesciences-focus-technical-momentum.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-02 02:58:43 AM IST"
+    },
+    {
       "id": 7294,
       "title": "Binance $6.3B Heist: 95% Backed as Bitcoin & Ether Withdrawals Reopen",
       "link": "https://ipobulletin.com/2026/11/binance-3b-heist-backed-as.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/antala-industries-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-10-31 12:59:59 PM IST"
-    },
-    {
-      "id": 7165,
-      "title": "Alphabet Share Price Drops 13%: $500B Market Wipeout & AI Capex Impact",
-      "link": "https://ipobulletin.com/2026/10/alphabet-share-price-drops-500b.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-10-31 11:59:17 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-02 01:58:22 AM IST",
+  "last_updated_at": "2026-11-02 02:58:43 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 01:58:22 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 02:58:43 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-02T08:28:43+05:30",
+      "outcome": "published",
+      "reason": "#7300",
+      "run_id": "41380381193",
+      "run_number": "1774",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 143,
+        "posts": [
+          7300
+        ]
+      }
+    },
     {
       "at": "2026-11-02T07:28:22+05:30",
       "outcome": "published",
@@ -1218,22 +1237,6 @@
         "posts": [
           6947
         ]
-      }
-    },
-    {
-      "at": "2026-10-28T20:28:21+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "40711015826",
-      "run_number": "1696",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 185
       }
     }
   ]

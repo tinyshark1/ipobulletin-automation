@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-09T09:13:12",
-   "slug": "blue-origin-ipo-what-bezoss-signal-means-for-space-sector-in-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "101010900c0e5c6d",
-   "story": "ipo_open",
-   "sector": "space_aerospace",
-   "scene_id": "product:space_aerospace",
-   "setting": "in Indore",
-   "shot": "low-angle shot",
-   "light": "bright midday light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a reusable rocket lifting off from a coastal launch pad at dawn, bright exhaust plume",
-   "hint_source": "keyword",
-   "hint_sector": "space_aerospace",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "BLUE ORIGIN \u00b7 IPO"
-  },
-  {
    "date": "2026-10-09T09:13:36",
    "slug": "tcs-q2-profit-hits-13884-cr-declares-12share-dividend-v2",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-02T02:58:38",
+   "slug": "zydus-lifesciences-focus-technical-momentum",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9999098181b38109",
+   "story": "ipo_open",
+   "sector": "pharma",
+   "scene_id": "product:pharma",
+   "setting": "in Delhi NCR",
+   "shot": "medium shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "medicine blister packs moving through a pharmaceutical lab line",
+   "hint_source": "keyword",
+   "hint_sector": "pharma",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ZYDUS LIFESCIENCES IN FOCUS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 0.346
+  "2026-11": 0.413
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 6
+  "2026-11": 7
  },
- "provider_seq": 269,
+ "provider_seq": 270,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0018
+  "2026-11": 0.0022
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 3,
+   "vision": 4,
    "profile": 1
   }
  }
