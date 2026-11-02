@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-11-01T20:13:43.754711+05:30",
-    "last_call_timestamp": "2026-11-01T20:13:43.754711+05:30",
-    "calls_today": 3,
-    "call_date_ist": "2026-11-01",
+    "updated_at": "2026-11-02T13:09:36.189136+05:30",
+    "last_call_timestamp": "2026-11-02T13:09:36.189136+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-11-02",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,14 +12,33 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 6,
-      "gmp": 6
+      "ipos": 7,
+      "gmp": 7
     },
-    "calendar_date_ist": "2026-11-01",
-    "calendar_updated_at": "2026-11-01T12:58:55.336661+05:30",
+    "calendar_date_ist": "2026-11-02",
+    "calendar_updated_at": "2026-11-02T13:08:34.189136+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
+    {
+      "slug": "vedant-poly-fabs-sme-ipo",
+      "name": "Vedant Poly Fabs",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "88-94",
+      "issue_price": "94",
+      "gmp": {
+        "price": "15",
+        "percentage": "15.96",
+        "kostak": null,
+        "subject_to_sauda": "13700",
+        "estimated_listing_price": 109,
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
+      }
+    },
     {
       "slug": "johnsoncab-electricals-sme-ipo",
       "name": "Johnsoncab Electricals",
@@ -30,13 +49,13 @@
       "price_band": "190-200",
       "issue_price": "200",
       "gmp": {
-        "price": "5",
-        "percentage": "2.50",
+        "price": "10",
+        "percentage": "5.00",
         "kostak": null,
-        "subject_to_sauda": "4600",
-        "estimated_listing_price": 205,
-        "updated_at": "2026-11-01T14:18:11.000000Z",
-        "updated_at_label": "01 Nov 2026, 07:48 PM IST"
+        "subject_to_sauda": "2300",
+        "estimated_listing_price": 210,
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
       }
     },
     {
@@ -54,8 +73,8 @@
         "kostak": null,
         "subject_to_sauda": "27400",
         "estimated_listing_price": 150,
-        "updated_at": "2026-11-01T14:18:10.000000Z",
-        "updated_at_label": "01 Nov 2026, 07:48 PM IST"
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
       }
     },
     {
@@ -73,8 +92,8 @@
         "kostak": null,
         "subject_to_sauda": "42600",
         "estimated_listing_price": 228,
-        "updated_at": "2026-11-01T14:18:09.000000Z",
-        "updated_at_label": "01 Nov 2026, 07:48 PM IST"
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
       }
     },
     {
@@ -92,8 +111,8 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 105,
-        "updated_at": "2026-11-01T14:18:09.000000Z",
-        "updated_at_label": "01 Nov 2026, 07:48 PM IST"
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
       }
     },
     {
@@ -111,8 +130,8 @@
         "kostak": null,
         "subject_to_sauda": "1000,,14000",
         "estimated_listing_price": 91,
-        "updated_at": "2026-11-01T14:18:05.000000Z",
-        "updated_at_label": "01 Nov 2026, 07:48 PM IST"
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
       }
     },
     {
@@ -130,12 +149,50 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 67,
-        "updated_at": "2026-11-01T14:18:08.000000Z",
-        "updated_at_label": "01 Nov 2026, 07:48 PM IST"
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
       }
     }
   ],
   "ipos": [
+    {
+      "slug": "vedant-poly-fabs-sme-ipo",
+      "name": "Vedant Poly Fabs",
+      "display_name": "Vedant Poly Fabs",
+      "type": "SME",
+      "sub_type": "NSE SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/vedant-poly-fabs-sme-ipo.webp",
+      "open_date": "2026-11-02",
+      "close_date": "2026-11-04",
+      "allotment_date": "2026-11-05",
+      "listing_date": "2026-11-09",
+      "price_band": "88-94",
+      "price_min": 88,
+      "price_max": 94,
+      "issue_price": "94",
+      "issue_size": "56.68",
+      "lot_size": 1200,
+      "min_investment": 112800,
+      "gmp": {
+        "price": "15",
+        "percentage": "15.96",
+        "kostak": null,
+        "subject_to_sauda": "13700",
+        "estimated_listing_price": 109,
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
+      },
+      "subscription_total": "0.29",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/vedant-poly-fabs-sme-ipo"
+    },
     {
       "slug": "johnsoncab-electricals-sme-ipo",
       "name": "Johnsoncab Electricals",
@@ -159,15 +216,15 @@
       "lot_size": 600,
       "min_investment": 120000,
       "gmp": {
-        "price": "5",
-        "percentage": "2.50",
+        "price": "10",
+        "percentage": "5.00",
         "kostak": null,
-        "subject_to_sauda": "4600",
-        "estimated_listing_price": 205,
-        "updated_at": "2026-11-01T07:06:03.000000Z",
-        "updated_at_label": "01 Nov 2026, 12:36 PM IST"
+        "subject_to_sauda": "2300",
+        "estimated_listing_price": 210,
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
       },
-      "subscription_total": "1.07",
+      "subscription_total": "1.52",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -202,8 +259,8 @@
         "kostak": null,
         "subject_to_sauda": "27400",
         "estimated_listing_price": 150,
-        "updated_at": "2026-11-01T07:06:03.000000Z",
-        "updated_at_label": "01 Nov 2026, 12:36 PM IST"
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
       },
       "subscription_total": "0",
       "listing_price": null,
@@ -240,10 +297,10 @@
         "kostak": null,
         "subject_to_sauda": "42600",
         "estimated_listing_price": 228,
-        "updated_at": "2026-11-01T07:06:03.000000Z",
-        "updated_at_label": "01 Nov 2026, 12:36 PM IST"
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
       },
-      "subscription_total": "4.17",
+      "subscription_total": "37.39",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -278,10 +335,10 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 105,
-        "updated_at": "2026-11-01T07:06:03.000000Z",
-        "updated_at_label": "01 Nov 2026, 12:36 PM IST"
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
       },
-      "subscription_total": "1.11",
+      "subscription_total": "1.24",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -311,15 +368,15 @@
       "lot_size": 182,
       "min_investment": 14924,
       "gmp": {
-        "price": "8",
-        "percentage": "9.76",
+        "price": "9",
+        "percentage": "10.98",
         "kostak": null,
         "subject_to_sauda": "1000,,14000",
-        "estimated_listing_price": 90,
-        "updated_at": "2026-11-01T07:06:03.000000Z",
-        "updated_at_label": "01 Nov 2026, 12:36 PM IST"
+        "estimated_listing_price": 91,
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
       },
-      "subscription_total": "3.78",
+      "subscription_total": "18.84",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -354,10 +411,10 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 67,
-        "updated_at": "2026-11-01T07:06:03.000000Z",
-        "updated_at_label": "01 Nov 2026, 12:36 PM IST"
+        "updated_at": "2026-11-02T07:06:05.000000Z",
+        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
       },
-      "subscription_total": "0.83",
+      "subscription_total": "0.97",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
