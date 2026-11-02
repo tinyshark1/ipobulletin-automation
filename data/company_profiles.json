@@ -287,6 +287,12 @@
   "updated": "2026-10-10",
   "what_it_does": "a telecom network operations room with glowing fibre-optic server racks and tower antennas outside"
  },
+ "ril share price": {
+  "confidence": "high",
+  "sector": "oil_and_gas",
+  "updated": "2026-11-02",
+  "what_it_does": "oil refinery processing towers and telecom cellular transmission antennas with workers in a control room"
+ },
  "robinhood": {
   "confidence": "high",
   "sector": "fintech",

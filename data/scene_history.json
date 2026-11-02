@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-09T09:14:59",
-   "slug": "indian-ipo-market-why-demand-remains-robust-amidst-broader-w-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "64648e7207066571",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Coimbatore",
-   "shot": "high-angle overhead shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "facilitates the buying and selling of newly issued company shares to the public",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "INDIAN \u00b7 IPO"
-  },
-  {
    "date": "2026-10-09T09:18:25",
    "slug": "black-opal-consultants-ipo-subscribed-6871x-allotment-status-v2",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-02T11:59:53",
+   "slug": "ril-share-price-jumps-record",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "eede9ecc5c9f9ffd",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:refinery",
+   "setting": "in Jaipur",
+   "shot": "eye-level candid shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "oil refinery processing towers and telecom cellular transmission antennas with workers in a control room",
+   "hint_source": "profile",
+   "hint_sector": "refinery",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "RIL SHARE PRICE \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 0.748
+  "2026-11": 0.815
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 12
+  "2026-11": 13
  },
- "provider_seq": 273,
+ "provider_seq": 274,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0044
+  "2026-11": 0.0054
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 8,
-   "profile": 2
+   "vision": 9,
+   "profile": 3
   }
  }
 }

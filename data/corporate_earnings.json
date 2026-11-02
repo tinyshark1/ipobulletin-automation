@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-02T01:57:22.598763",
+  "last_updated": "2026-11-02T11:58:22.646354",
   "scorecard": [
     {
       "company": "Premier Energies",
@@ -16,12 +16,12 @@
       "company": "Bajaj Housing Finance",
       "ticker": "BAJAJHFL",
       "board": "Newly Listed",
-      "period": "Q2 FY25",
+      "period": "Q1 FY25",
       "revenue": 2208.7,
-      "pat": 1377.0,
-      "pat_growth": 52.0,
+      "pat": 3445.0,
+      "pat_growth": 60.0,
       "margin": 24.2,
-      "driver": "Audited Q2 FY25 filings: net profit at ₹1,377.0 Cr with +52.0% YoY trajectory."
+      "driver": "Audited Q1 FY25 filings: net profit at ₹3,445.0 Cr with +60.0% YoY trajectory."
     },
     {
       "company": "Hindustan Aeronautics",
