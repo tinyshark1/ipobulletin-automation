@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6548,
+      "title": "[LIVING UPDATE] MK Sons Fine Jewels IPO: Price Band ₹153–₹162, ₹275 Cr Size & Dates",
+      "link": "https://ipowatch.in/mksons-fine-jewels-ipo-gmp-today/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-02 08:57:43 AM IST"
+    },
+    {
       "id": 7329,
       "title": "IPO Allotment Quotas: How SEBI Splits Issues Across QIB, NII and Retail",
       "link": "https://ipobulletin.com/2026/11/ipo-allotment-quotas-sebi-splits.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/ipo-book-building-cut-off-price.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-01 07:06:34 AM IST"
-    },
-    {
-      "id": 7197,
-      "title": "[LIVING UPDATE] Maxwell Engineering Solutions IPO: SME Bidding, GMP Trends & Key Dates",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1KSVdYaXVkc1hNbW1kWHpwa0k5dnBpc1F2VjlUMlFxMVF3MTFCWW1ES29FV2N4a0dheDQ2TG5TNVBkUmJOWXk2YXhjeVVnOXpmZVhtaG5VcFJpaWNwbS1qYnZ3cl9oaXVIcWVOWVlYUlkxZw?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-01 04:58:05 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-02 08:03:05 AM IST",
+  "last_updated_at": "2026-11-02 08:57:43 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 08:03:05 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 08:57:43 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-02T14:27:43+05:30",
+      "outcome": "published",
+      "reason": "#6548",
+      "run_id": "41416718927",
+      "run_number": "1781",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 165,
+        "posts": [
+          6548
+        ]
+      }
+    },
     {
       "at": "2026-11-02T13:33:05+05:30",
       "outcome": "published",
@@ -1218,25 +1237,6 @@
         "candidates": 132,
         "posts": [
           6261
-        ]
-      }
-    },
-    {
-      "at": "2026-10-29T12:28:49+05:30",
-      "outcome": "published",
-      "reason": "#6567",
-      "run_id": "40832316253",
-      "run_number": "1705",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 194,
-        "posts": [
-          6567
         ]
       }
     }
