@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-09T09:14:16",
-   "slug": "acme-india-ipo-allotment-how-to-check-status-listing-day-out-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "e4a4e59486160c1e",
-   "story": "allotment",
-   "sector": null,
-   "scene_id": "story:allotment:2",
-   "setting": "in Lucknow",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true,
-   "story_tag": "ACME INDIA \u00b7 IPO ALLOTMENT"
-  },
-  {
    "date": "2026-10-09T09:14:59",
    "slug": "indian-ipo-market-why-demand-remains-robust-amidst-broader-w-v2",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-02T09:59:29",
+   "slug": "japan-debt-watch-yields-auction",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "ab9b9393bb1b4341",
+   "story": "guide",
+   "sector": "banking",
+   "scene_id": "product:financial_services",
+   "setting": "in Coimbatore",
+   "shot": "over-the-shoulder shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "financial traders at computer terminals in a trading room analyzing bond yield charts",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 0.547
+  "2026-11": 0.748
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 9
+  "2026-11": 12
  },
- "provider_seq": 272,
+ "provider_seq": 273,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0026
+  "2026-11": 0.0044
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 5,
-   "profile": 1
+   "vision": 8,
+   "profile": 2
   }
  }
 }

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7338,
+      "title": "Japan Debt Watch: 2.77% Yields and Auction Pressures Explained",
+      "link": "https://ipobulletin.com/2026/11/japan-debt-watch-yields-auction.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-02 09:59:35 AM IST"
+    },
+    {
       "id": 6548,
       "title": "[LIVING UPDATE] MK Sons Fine Jewels IPO: Price Band ₹153–₹162, ₹275 Cr Size & Dates",
       "link": "https://ipowatch.in/mksons-fine-jewels-ipo-gmp-today/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/infosys-asian-paints-lead-ex-dates.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-01 08:00:19 AM IST"
-    },
-    {
-      "id": 7224,
-      "title": "IPO Book Building: Cut-Off Price Discovery Rules Every Investor Must Know",
-      "link": "https://ipobulletin.com/2026/11/ipo-book-building-cut-off-price.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-01 07:06:34 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-02 08:57:43 AM IST",
+  "last_updated_at": "2026-11-02 09:59:35 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 08:57:43 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 09:59:35 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-02T15:29:35+05:30",
+      "outcome": "published",
+      "reason": "#7338",
+      "run_id": "41424773024",
+      "run_number": "1782",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 167,
+        "posts": [
+          7338
+        ]
+      }
+    },
     {
       "at": "2026-11-02T14:27:43+05:30",
       "outcome": "published",
@@ -1218,25 +1237,6 @@
         "candidates": 192,
         "posts": [
           6536
-        ]
-      }
-    },
-    {
-      "at": "2026-10-29T13:10:13+05:30",
-      "outcome": "published",
-      "reason": "#6261",
-      "run_id": "40836752495",
-      "run_number": "1706",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 132,
-        "posts": [
-          6261
         ]
       }
     }

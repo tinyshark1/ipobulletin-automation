@@ -179,6 +179,12 @@
   "updated": "2026-10-18",
   "what_it_does": "journalists at computer workstations writing and editing financial articles, with charts and stock tickers on screens"
  },
+ "japan debt watch": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-11-02",
+  "what_it_does": "financial traders at computer terminals in a trading room analyzing bond yield charts"
+ },
  "jio platforms": {
   "confidence": "high",
   "sector": "telecommunications",
