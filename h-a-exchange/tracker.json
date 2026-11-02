@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7368,
+      "title": "sNII vs bNII: Bid Limits, Allocation Rules & Key Differences in Indian IPOs",
+      "link": "https://ipobulletin.com/2026/11/snii-vs-bnii-bid-limits.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-02 02:05:18 PM IST"
+    },
+    {
+      "id": 7036,
+      "title": "[LIVING UPDATE] Vectras Enprocon IPO: Price Band ₹99–₹105, Issue Size & Subscription",
+      "link": "https://ipowatch.in/vectras-enprocon-ipo-gmp-today/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-02 02:05:18 PM IST"
+    },
+    {
+      "id": 6288,
+      "title": "[LIVING UPDATE] Nifty Soars to 23,450: RIL Surge, Q2 Earnings & Dalal Street Breakout Drivers",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/market-wrap-eternal-apollo-hospital-shriram-finance-adani-enterprises-among-top-gainers-and-losers-on-nifty-and-sensex-on-friday/articleshow/135144888.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-02 02:05:18 PM IST"
+    },
+    {
       "id": 7359,
       "title": "Marico Q2 Results: Profit Surges 31% to ₹550 Cr as Margins Touch 18.2%",
       "link": "https://ipobulletin.com/2026/11/marico-q2-results-profit-surges.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/11/bank-baroda-q2-profit-up.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-02 03:59:12 AM IST"
-    },
-    {
-      "id": 7300,
-      "title": "Zydus Lifesciences in Focus: Technical Momentum & Pharma Sector Trends",
-      "link": "https://ipobulletin.com/2026/11/zydus-lifesciences-focus-technical-momentum.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-02 02:58:43 AM IST"
-    },
-    {
-      "id": 7294,
-      "title": "Binance $6.3B Heist: 95% Backed as Bitcoin & Ether Withdrawals Reopen",
-      "link": "https://ipobulletin.com/2026/11/binance-3b-heist-backed-as.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-02 01:58:22 AM IST"
-    },
-    {
-      "id": 7268,
-      "title": "[LIVING UPDATE] HGS India IPO: ₹30 GMP Peak, Issue Status & What Grey Market Signals",
-      "link": "https://ipowatch.in/hgs-india-ipo-gmp-today/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-01 02:57:49 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-02 01:00:28 PM IST",
+  "last_updated_at": "2026-11-02 02:05:18 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 01:00:28 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 02:05:18 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-02T19:35:18+05:30",
+      "outcome": "published",
+      "reason": "#6288, #7036, #7368",
+      "run_id": "41457340052",
+      "run_number": "1786",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 4,
+        "drafts": [],
+        "api_errors": 1,
+        "recovery": true,
+        "candidates": 167,
+        "posts": [
+          6288,
+          7036,
+          7368
+        ]
+      }
+    },
     {
       "at": "2026-11-02T18:30:28+05:30",
       "outcome": "published",
@@ -1222,25 +1243,6 @@
         "candidates": 188,
         "posts": [
           7001
-        ]
-      }
-    },
-    {
-      "at": "2026-10-29T17:30:07+05:30",
-      "outcome": "published",
-      "reason": "#6994",
-      "run_id": "40869298110",
-      "run_number": "1711",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 192,
-        "posts": [
-          6994
         ]
       }
     }
