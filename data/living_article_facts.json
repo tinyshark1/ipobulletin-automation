@@ -268,5 +268,17 @@
       "reason": "Active issue open for subscription (30 Oct – 03 Nov 2026)"
     },
     "updated_at": "2026-11-01T20:27:46.935573+05:30"
+  },
+  "6921": {
+    "hash": "a5c53cf051a841e016c6f0bd5f1699c64f1e59baff93c944a2b01ec567a94fdf",
+    "facts": {
+      "milestone": "opening-day",
+      "total_sub": "0.00x",
+      "registrar": "Cameo Corporate Services Limited",
+      "price_band": "{'min': 88.0, 'max': 94.0, 'currency': 'INR'}",
+      "issue_size": "{'shares': None, 'amount': None} Cr",
+      "reason": "Issue opens for bidding today (02 Nov 2026)"
+    },
+    "updated_at": "2026-11-02T10:27:46.929526+05:30"
   }
 }
