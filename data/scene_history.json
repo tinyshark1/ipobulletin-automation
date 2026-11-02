@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-09T09:13:36",
-   "slug": "tcs-q2-profit-hits-13884-cr-declares-12share-dividend-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "544c4c656727374d",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:it_services",
-   "setting": "in Delhi NCR",
-   "shot": "close-up detail shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "people working on computers, developing software and providing technology services",
-   "hint_source": "profile",
-   "hint_sector": "it_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "TCS: Q2 PROFIT HITS \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-10-09T09:13:58",
    "slug": "small-cap-investors-market-correction-triggers-losses-valuat-v2",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ZYDUS LIFESCIENCES IN FOCUS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-02T03:59:07",
+   "slug": "bank-baroda-q2-profit-up",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2d2d2d33362d0d21",
+   "story": "results",
+   "sector": "banking",
+   "scene_id": "product:bank",
+   "setting": "in Coimbatore",
+   "shot": "over-the-shoulder shot",
+   "light": "warm tungsten interior light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a modern bank branch interior with counters",
+   "hint_source": "keyword",
+   "hint_sector": "bank",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BANK OF BARODA Q2 PROFIT \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 0.413
+  "2026-11": 0.48
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 7
+  "2026-11": 8
  },
- "provider_seq": 270,
+ "provider_seq": 271,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0022
+  "2026-11": 0.0026
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 4,
+   "vision": 5,
    "profile": 1
   }
  }
