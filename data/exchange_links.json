@@ -189,7 +189,8 @@
  "eaaaalternatives": {
   "dates": [
    "2026-10-26",
-   "2026-10-28"
+   "2026-10-28",
+   "2026-11-02"
   ],
   "name": "EAAA India Alternatives Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=EDELALTS&series=EQ&type=Past"
@@ -444,6 +445,14 @@
   ],
   "name": "Milky Mist Dairy Food Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MILKYMIST&series=EQ&type=Past"
+ },
+ "mksonsfinejewels": {
+  "dates": [
+   "2026-10-28",
+   "2026-10-30"
+  ],
+  "name": "M. K. Sons Fine Jewels Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MKSONS&series=EQ&type=Past"
  },
  "molbiodiagnostics": {
   "dates": [
@@ -835,7 +844,7 @@
    "2026-11-04"
   ],
   "name": "Vedant Poly Fabs Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VPFL&series=SME&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VPFL&series=SME&type=Active"
  },
  "veegalanddevelopers": {
   "dates": [

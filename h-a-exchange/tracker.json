@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7329,
+      "title": "IPO Allotment Quotas: How SEBI Splits Issues Across QIB, NII and Retail",
+      "link": "https://ipobulletin.com/2026/11/ipo-allotment-quotas-sebi-splits.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-02 08:03:05 AM IST"
+    },
+    {
+      "id": 6707,
+      "title": "[LIVING UPDATE] Why Gold Prices Slumped 30%: Valuation Pressures & Multi-Year Outlook",
+      "link": "https://www.business-standard.com/markets/news/stocks-to-watch-october-26-infosys-tata-motors-paytm-indusind-bank-senco-gold-126102600062_1.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-02 08:03:05 AM IST"
+    },
+    {
       "id": 7322,
       "title": "PB Fintech Share Price Drops 7%: Q2 PAT Rises 43% Amid Ad Spend & IRDAI Rules",
       "link": "https://ipobulletin.com/2026/11/pb-fintech-share-price-drops.html",
@@ -91,28 +105,34 @@
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1KSVdYaXVkc1hNbW1kWHpwa0k5dnBpc1F2VjlUMlFxMVF3MTFCWW1ES29FV2N4a0dheDQ2TG5TNVBkUmJOWXk2YXhjeVVnOXpmZVhtaG5VcFJpaWNwbS1qYnZ3cl9oaXVIcWVOWVlYUlkxZw?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-01 04:58:05 AM IST"
-    },
-    {
-      "id": 7206,
-      "title": "Binance Treasury Backstop: What 90% Asset Recovery Signals for Crypto Risk",
-      "link": "https://ipobulletin.com/2026/11/binance-treasury-backstop-what-asset.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-01 04:00:28 AM IST"
-    },
-    {
-      "id": 6288,
-      "title": "[LIVING UPDATE] Nifty 50 Outlook: Key Support Levels & Weekly Setup Ahead of Diwali Trade",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/market-wrap-eternal-apollo-hospital-shriram-finance-adani-enterprises-among-top-gainers-and-losers-on-nifty-and-sensex-on-friday/articleshow/135144888.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-01 03:00:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-02 06:59:53 AM IST",
+  "last_updated_at": "2026-11-02 08:03:05 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 06:59:53 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-02 08:03:05 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-02T13:33:05+05:30",
+      "outcome": "published",
+      "reason": "#6707, #7329",
+      "run_id": "41409526830",
+      "run_number": "1779",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 5,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 165,
+        "posts": [
+          6707,
+          7329
+        ]
+      }
+    },
     {
       "at": "2026-11-02T12:29:53+05:30",
       "outcome": "published",
@@ -1217,25 +1237,6 @@
         "candidates": 194,
         "posts": [
           6567
-        ]
-      }
-    },
-    {
-      "at": "2026-10-29T11:28:08+05:30",
-      "outcome": "published",
-      "reason": "#6548",
-      "run_id": "40826282026",
-      "run_number": "1704",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 193,
-        "posts": [
-          6548
         ]
       }
     }

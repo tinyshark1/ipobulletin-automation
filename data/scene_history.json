@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-09T09:13:58",
-   "slug": "small-cap-investors-market-correction-triggers-losses-valuat-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c6cdcd46670e2a2a",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Mumbai",
-   "shot": "wide establishing shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a financial institution that provides services for buying and selling shares of companies",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "SMALL \u00b7 IPO"
-  },
-  {
    "date": "2026-10-09T09:14:16",
    "slug": "acme-india-ipo-allotment-how-to-check-status-listing-day-out-v2",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BANK OF BARODA Q2 PROFIT \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-02T08:02:59",
+   "slug": "ipo-allotment-quotas-sebi-splits",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7a38787b3b3335b5",
+   "story": "guide",
+   "sector": "retail",
+   "scene_id": "story:guide:1",
+   "setting": "in Chennai",
+   "shot": "high-angle overhead shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 0.48
+  "2026-11": 0.547
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 8
+  "2026-11": 9
  },
- "provider_seq": 271,
+ "provider_seq": 272,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0026
