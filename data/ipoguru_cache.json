@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-11-02T23:17:27.316968+05:30",
-    "last_call_timestamp": "2026-11-02T23:17:27.316968+05:30",
-    "calls_today": 3,
-    "call_date_ist": "2026-11-02",
+    "updated_at": "2026-11-03T13:24:32.246988+05:30",
+    "last_call_timestamp": "2026-11-03T13:24:32.246988+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-11-03",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,11 +12,11 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 7,
-      "gmp": 7
+      "ipos": 6,
+      "gmp": 6
     },
-    "calendar_date_ist": "2026-11-02",
-    "calendar_updated_at": "2026-11-02T13:08:34.189136+05:30",
+    "calendar_date_ist": "2026-11-03",
+    "calendar_updated_at": "2026-11-03T13:23:30.246988+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
@@ -35,8 +35,8 @@
         "kostak": null,
         "subject_to_sauda": "13700",
         "estimated_listing_price": 109,
-        "updated_at": "2026-11-02T17:18:04.000000Z",
-        "updated_at_label": "02 Nov 2026, 10:48 PM IST"
+        "updated_at": "2026-11-03T07:42:07.000000Z",
+        "updated_at_label": "03 Nov 2026, 01:12 PM IST"
       }
     },
     {
@@ -49,13 +49,13 @@
       "price_band": "190-200",
       "issue_price": "200",
       "gmp": {
-        "price": "10",
-        "percentage": "5.00",
+        "price": "8",
+        "percentage": "4.00",
         "kostak": null,
         "subject_to_sauda": "2300",
-        "estimated_listing_price": 210,
-        "updated_at": "2026-11-02T17:18:03.000000Z",
-        "updated_at_label": "02 Nov 2026, 10:48 PM IST"
+        "estimated_listing_price": 208,
+        "updated_at": "2026-11-03T07:42:07.000000Z",
+        "updated_at_label": "03 Nov 2026, 01:12 PM IST"
       }
     },
     {
@@ -68,13 +68,13 @@
       "price_band": "114-120",
       "issue_price": "120",
       "gmp": {
-        "price": "30",
-        "percentage": "25.00",
+        "price": "20",
+        "percentage": "16.67",
         "kostak": null,
         "subject_to_sauda": "27400",
-        "estimated_listing_price": 150,
-        "updated_at": "2026-11-02T17:18:03.000000Z",
-        "updated_at_label": "02 Nov 2026, 10:48 PM IST"
+        "estimated_listing_price": 140,
+        "updated_at": "2026-11-03T07:42:07.000000Z",
+        "updated_at_label": "03 Nov 2026, 01:12 PM IST"
       }
     },
     {
@@ -92,8 +92,8 @@
         "kostak": null,
         "subject_to_sauda": "48600",
         "estimated_listing_price": 238,
-        "updated_at": "2026-11-02T17:18:03.000000Z",
-        "updated_at_label": "02 Nov 2026, 10:48 PM IST"
+        "updated_at": "2026-11-03T07:42:07.000000Z",
+        "updated_at_label": "03 Nov 2026, 01:12 PM IST"
       }
     },
     {
@@ -111,27 +111,8 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 105,
-        "updated_at": "2026-11-02T17:18:03.000000Z",
-        "updated_at_label": "02 Nov 2026, 10:48 PM IST"
-      }
-    },
-    {
-      "slug": "bombay-coated-and-special-steels-ipo",
-      "name": "Bombay Coated and Special Steels",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "78-82",
-      "issue_price": "82",
-      "gmp": {
-        "price": "8",
-        "percentage": "9.76",
-        "kostak": null,
-        "subject_to_sauda": "1000,,14000",
-        "estimated_listing_price": 90,
-        "updated_at": "2026-11-02T17:18:03.000000Z",
-        "updated_at_label": "02 Nov 2026, 10:48 PM IST"
+        "updated_at": "2026-11-03T07:42:07.000000Z",
+        "updated_at_label": "03 Nov 2026, 01:12 PM IST"
       }
     },
     {
@@ -141,16 +122,16 @@
       "status": "Open",
       "stage": "live",
       "dates_tba": false,
-      "price_band": "63-67",
-      "issue_price": "67",
+      "price_band": "62-66",
+      "issue_price": "66",
       "gmp": {
         "price": "0",
         "percentage": "0.00",
         "kostak": null,
         "subject_to_sauda": "0",
-        "estimated_listing_price": 67,
-        "updated_at": "2026-11-02T17:18:03.000000Z",
-        "updated_at_label": "02 Nov 2026, 10:48 PM IST"
+        "estimated_listing_price": 66,
+        "updated_at": "2026-11-03T07:42:07.000000Z",
+        "updated_at_label": "03 Nov 2026, 01:12 PM IST"
       }
     }
   ],
@@ -183,10 +164,10 @@
         "kostak": null,
         "subject_to_sauda": "13700",
         "estimated_listing_price": 109,
-        "updated_at": "2026-11-02T07:06:05.000000Z",
-        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
+        "updated_at": "2026-11-03T07:42:07.000000Z",
+        "updated_at_label": "03 Nov 2026, 01:12 PM IST"
       },
-      "subscription_total": "0.29",
+      "subscription_total": "0.63",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -216,15 +197,15 @@
       "lot_size": 600,
       "min_investment": 120000,
       "gmp": {
-        "price": "10",
-        "percentage": "5.00",
+        "price": "8",
+        "percentage": "4.00",
         "kostak": null,
         "subject_to_sauda": "2300",
-        "estimated_listing_price": 210,
-        "updated_at": "2026-11-02T07:06:05.000000Z",
-        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
+        "estimated_listing_price": 208,
+        "updated_at": "2026-11-03T07:42:07.000000Z",
+        "updated_at_label": "03 Nov 2026, 01:12 PM IST"
       },
-      "subscription_total": "1.52",
+      "subscription_total": "4.77",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -254,13 +235,13 @@
       "lot_size": 1200,
       "min_investment": 144000,
       "gmp": {
-        "price": "30",
-        "percentage": "25.00",
+        "price": "20",
+        "percentage": "16.67",
         "kostak": null,
         "subject_to_sauda": "27400",
-        "estimated_listing_price": 150,
-        "updated_at": "2026-11-02T07:06:05.000000Z",
-        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
+        "estimated_listing_price": 140,
+        "updated_at": "2026-11-03T07:42:07.000000Z",
+        "updated_at_label": "03 Nov 2026, 01:12 PM IST"
       },
       "subscription_total": "0",
       "listing_price": null,
@@ -292,15 +273,15 @@
       "lot_size": 800,
       "min_investment": 126400,
       "gmp": {
-        "price": "70",
-        "percentage": "44.30",
+        "price": "80",
+        "percentage": "50.63",
         "kostak": null,
-        "subject_to_sauda": "42600",
-        "estimated_listing_price": 228,
-        "updated_at": "2026-11-02T07:06:05.000000Z",
-        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
+        "subject_to_sauda": "48600",
+        "estimated_listing_price": 238,
+        "updated_at": "2026-11-03T07:42:07.000000Z",
+        "updated_at_label": "03 Nov 2026, 01:12 PM IST"
       },
-      "subscription_total": "37.39",
+      "subscription_total": "254.11",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -335,53 +316,15 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 105,
-        "updated_at": "2026-11-02T07:06:05.000000Z",
-        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
+        "updated_at": "2026-11-03T07:42:07.000000Z",
+        "updated_at_label": "03 Nov 2026, 01:12 PM IST"
       },
-      "subscription_total": "1.24",
+      "subscription_total": "1.86",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
       "current_gain_percent": null,
       "web_url": "https://www.ipoguru.in/ipo/vectras-enprocon-sme-ipo"
-    },
-    {
-      "slug": "bombay-coated-and-special-steels-ipo",
-      "name": "Bombay Coated and Special Steels",
-      "display_name": "Bombay Coated and Special Steels",
-      "type": "Mainboard",
-      "sub_type": "Equity",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "is_listed": false,
-      "logo": "https://www.ipoguru.in/storage/logos/bombay-coated-and-special-steels-ipo.webp",
-      "open_date": "2026-10-29",
-      "close_date": "2026-11-02",
-      "allotment_date": "2026-11-03",
-      "listing_date": "2026-11-05",
-      "price_band": "78-82",
-      "price_min": 78,
-      "price_max": 82,
-      "issue_price": "82",
-      "issue_size": "183.06",
-      "lot_size": 182,
-      "min_investment": 14924,
-      "gmp": {
-        "price": "9",
-        "percentage": "10.98",
-        "kostak": null,
-        "subject_to_sauda": "1000,,14000",
-        "estimated_listing_price": 91,
-        "updated_at": "2026-11-02T07:06:05.000000Z",
-        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
-      },
-      "subscription_total": "18.84",
-      "listing_price": null,
-      "listing_gain_percent": null,
-      "cmp": null,
-      "current_gain_percent": null,
-      "web_url": "https://www.ipoguru.in/ipo/bombay-coated-and-special-steels-ipo"
     },
     {
       "slug": "antala-industries-sme-ipo",
@@ -395,26 +338,26 @@
       "is_listed": false,
       "logo": "https://www.ipoguru.in/storage/logos/antala-industries-sme-ipo.webp",
       "open_date": "2026-10-29",
-      "close_date": "2026-11-02",
+      "close_date": "2026-11-05",
       "allotment_date": "2026-11-03",
-      "listing_date": "2026-11-05",
-      "price_band": "63-67",
-      "price_min": 63,
-      "price_max": 67,
-      "issue_price": "67",
-      "issue_size": "23.33",
+      "listing_date": "2026-11-11",
+      "price_band": "62-66",
+      "price_min": 62,
+      "price_max": 66,
+      "issue_price": "66",
+      "issue_size": "22.98",
       "lot_size": 2000,
-      "min_investment": 134000,
+      "min_investment": 132000,
       "gmp": {
         "price": "0",
         "percentage": "0.00",
         "kostak": null,
         "subject_to_sauda": "0",
-        "estimated_listing_price": 67,
-        "updated_at": "2026-11-02T07:06:05.000000Z",
-        "updated_at_label": "02 Nov 2026, 12:36 PM IST"
+        "estimated_listing_price": 66,
+        "updated_at": "2026-11-03T07:42:07.000000Z",
+        "updated_at_label": "03 Nov 2026, 01:12 PM IST"
       },
-      "subscription_total": "0.97",
+      "subscription_total": "1.14",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
