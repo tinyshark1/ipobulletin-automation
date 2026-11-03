@@ -154,19 +154,20 @@
     "updated_at": "2026-10-28T15:27:59.747368+05:30"
   },
   "6536": {
-    "hash": "52826b12d6f6fba7a8dc99cdf0f1b1fc096ff0b945f39e16ce9c5fc9567578fc",
+    "hash": "4073b63fd1f9f530db43f2fefd4a5caa869ee9bfa9ace0060ea9b8dc12362faf",
     "facts": {
-      "milestone": "awaiting-listing",
+      "milestone": "listing-day",
       "total_sub": "241.22x",
       "qib_sub": "200.25x",
       "nii_sub": "559.20x",
       "retail_sub": "128.36x",
       "registrar": "KFin Technologies Limited",
+      "issue_price": "₹150",
       "price_band": "{'min': 142.0, 'max': 150.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
-      "reason": "Issue closed, awaiting allotment and listing"
+      "reason": "Listing debut today (03 Nov 2026)"
     },
-    "updated_at": "2026-10-31T16:27:42.781991+05:30"
+    "updated_at": "2026-11-03T15:27:38.942447+05:30"
   },
   "6167": {
     "hash": "06c18aabe50ae54a1e5c1373f3d0f80aca7f5238728325b6a6eec81a2408a768",
