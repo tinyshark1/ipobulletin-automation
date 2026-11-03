@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7406,
+      "title": "Bosch Share Price Surges 5%: Stock Split, Bonus Issue & Q2 Revenue Drivers",
+      "link": "https://ipobulletin.com/2026/11/bosch-share-price-surges-stock.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-03 06:59:19 AM IST"
+    },
+    {
       "id": 7268,
       "title": "[LIVING UPDATE] HGS India IPO: ₹30 GMP Peak, Issue Status & What Grey Market Signals",
       "link": "https://ipowatch.in/hgs-india-ipo-gmp-today/",
@@ -98,21 +105,33 @@
       "link": "https://ipowatch.in/mksons-fine-jewels-ipo-gmp-today/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-02 08:57:43 AM IST"
-    },
-    {
-      "id": 7329,
-      "title": "IPO Allotment Quotas: How SEBI Splits Issues Across QIB, NII and Retail",
-      "link": "https://ipobulletin.com/2026/11/ipo-allotment-quotas-sebi-splits.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-02 08:03:05 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-03 05:58:42 AM IST",
+  "last_updated_at": "2026-11-03 06:59:19 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-03 05:58:42 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-03 06:59:19 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-03T12:29:19+05:30",
+      "outcome": "published",
+      "reason": "#7406",
+      "run_id": "41593048996",
+      "run_number": "1796",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 166,
+        "posts": [
+          7406
+        ]
+      }
+    },
     {
       "at": "2026-11-03T11:28:42+05:30",
       "outcome": "published",
@@ -1220,25 +1239,6 @@
         "candidates": 186,
         "posts": [
           5156
-        ]
-      }
-    },
-    {
-      "at": "2026-10-30T10:27:44+05:30",
-      "outcome": "published",
-      "reason": "#4906",
-      "run_id": "41005662042",
-      "run_number": "1721",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 181,
-        "posts": [
-          4906
         ]
       }
     }

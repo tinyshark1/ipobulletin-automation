@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-09T09:19:33",
-   "slug": "acme-universal-ipo-market-debut-anticipation-investor-readin-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "67b1684c4242610a",
-   "story": "listing_day",
-   "sector": null,
-   "scene_id": "story:listing_day:4",
-   "setting": "in Hyderabad",
-   "shot": "low-angle shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "ACME UNIVERSAL \u00b7 LISTING"
-  },
-  {
    "date": "2026-10-09T09:19:54",
    "slug": "madhavaa-crafts-ipo-issue-size-business-focus-growth-strateg-v2",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-03T06:59:14",
+   "slug": "bosch-share-price-surges-stock",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "f2db4da31b546c00",
+   "story": "results",
+   "sector": "automotive",
+   "scene_id": "product:automotive",
+   "setting": "in Jaipur",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "auto mechanics assembling vehicle brake systems on an industrial assembly line in a factory",
+   "hint_source": "profile",
+   "hint_sector": "automotive",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BOSCH SHARE PRICE \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 1.016
+  "2026-11": 1.083
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 16
+  "2026-11": 17
  },
- "provider_seq": 277,
+ "provider_seq": 278,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0064
+  "2026-11": 0.0074
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 10,
-   "profile": 4
+   "vision": 11,
+   "profile": 5
   }
  }
 }
