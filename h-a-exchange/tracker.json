@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7197,
+      "title": "[LIVING UPDATE] Maxwell Engineering Solutions IPO: SME Bidding, GMP Trends & Key Dates",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1KSVdYaXVkc1hNbW1kWHpwa0k5dnBpc1F2VjlUMlFxMVF3MTFCWW1ES29FV2N4a0dheDQ2TG5TNVBkUmJOWXk2YXhjeVVnOXpmZVhtaG5VcFJpaWNwbS1qYnZ3cl9oaXVIcWVOWVlYUlkxZw?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-03 08:32:32 AM IST"
+    },
+    {
       "id": 7412,
       "title": "GRSE Share Price Surges 9%: What Navy Warship Deal Means for Order Book",
       "link": "https://ipobulletin.com/2026/11/grse-share-price-surges-what.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/mold-tek-packaging-share-price-surges.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-02 10:59:31 AM IST"
-    },
-    {
-      "id": 7338,
-      "title": "Japan Debt Watch: 2.77% Yields and Auction Pressures Explained",
-      "link": "https://ipobulletin.com/2026/11/japan-debt-watch-yields-auction.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-02 09:59:35 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-03 07:59:38 AM IST",
+  "last_updated_at": "2026-11-03 08:32:32 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-03 07:59:38 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-03 08:32:32 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-03T14:02:32+05:30",
+      "outcome": "published",
+      "reason": "#7197",
+      "run_id": "41603905005",
+      "run_number": "1798",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 120,
+        "posts": [
+          7197
+        ]
+      }
+    },
     {
       "at": "2026-11-03T13:29:38+05:30",
       "outcome": "published",
@@ -1220,25 +1239,6 @@
         "candidates": 122,
         "posts": [
           7057
-        ]
-      }
-    },
-    {
-      "at": "2026-10-30T12:29:14+05:30",
-      "outcome": "published",
-      "reason": "#6295",
-      "run_id": "41017055086",
-      "run_number": "1723",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 187,
-        "posts": [
-          6295
         ]
       }
     }
