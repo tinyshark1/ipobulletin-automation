@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-10T01:50:14",
-   "slug": "gold-why-yellow-metal-prices-are-surging-long-term-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "270b1b0b034d4f8f",
-   "story": "ipo_open",
-   "sector": "power_steel",
-   "scene_id": "sector:power_steel:1",
-   "setting": "in Hyderabad",
-   "shot": "wide establishing shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true,
-   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-10-10T02:32:54",
    "slug": "pci-infraprojects-ipo-filing-signals-market-debut-growth-amb-v2",
    "model": "gemini-2.5-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-03T13:58:47",
+   "slug": "nseix-5-hour-trading-what-gift",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0108481c1033282e",
+   "story": "market_wrap",
+   "sector": null,
+   "scene_id": "story:market_wrap:0",
+   "setting": "in Lucknow",
+   "shot": "medium shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 1.217
+  "2026-11": 1.284
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 19
+  "2026-11": 20
  },
- "provider_seq": 280,
+ "provider_seq": 281,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0078
