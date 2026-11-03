@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-09T09:19:54",
-   "slug": "madhavaa-crafts-ipo-issue-size-business-focus-growth-strateg-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c9d9dc9d99919998",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:crafts_manufacturing",
-   "setting": "in Hyderabad",
-   "shot": "over-the-shoulder shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a variety of handcrafted items, possibly decorative or utilitarian, made with traditional techniques",
-   "hint_source": "profile",
-   "hint_sector": "crafts_manufacturing",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "MADHAVAA CRAFTS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-09T10:51:51",
    "slug": "openai-revenue-gap-signals-ai-sector-volatility-ipo-outlook",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BOSCH SHARE PRICE \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-03T07:59:31",
+   "slug": "grse-share-price-surges-what",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "e5e1c1c192a60331",
+   "story": "regulation",
+   "sector": null,
+   "scene_id": "product:shipbuilding",
+   "setting": "in Jaipur",
+   "shot": "eye-level candid shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a large ship hull under construction in a dry dock",
+   "hint_source": "keyword",
+   "hint_sector": "shipbuilding",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "GRSE SHARE PRICE \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 1.083
+  "2026-11": 1.15
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 17
+  "2026-11": 18
  },
- "provider_seq": 278,
+ "provider_seq": 279,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0074
+  "2026-11": 0.0078
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 11,
+   "vision": 12,
    "profile": 5
   }
  }
