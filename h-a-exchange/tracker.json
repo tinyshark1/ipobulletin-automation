@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7385,
+      "title": "Shareholder Quota in IPOs Explained: Rules, Eligibility & Dual Bidding",
+      "link": "https://ipobulletin.com/2026/11/shareholder-quota-ipos-explained-rules.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-03 03:03:09 AM IST"
+    },
+    {
       "id": 7379,
       "title": "Nifty Tests 23,500: ITC, Marico & GAIL Earnings Drive Market Focus",
       "link": "https://ipobulletin.com/2026/11/nifty-tests-itc-marico-gail.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSlJHclhZeFFrVDZreXZ3V2ZYNGxjYUYzVlZUTzZlazMxczBuZjJaUXRBNGhjUnh3UlZPZHpsdzZKRExVeHJHNUF4WnU2RE5jZ0loOVljTzFpYTE1SHlvMVFxa2c5YWw0V1FjajRYRURTUFp2alJOZDlTYTAzT095c3VqaGFHdFJBUjlHbWV5QVprdjNiWDV1aA?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-02 05:58:00 AM IST"
-    },
-    {
-      "id": 6921,
-      "title": "[LIVING UPDATE] Vedant Poly Fabs IPO: Price Band ₹88–₹94, Dates, Lot Size & Issue Details",
-      "link": "https://ipocentral.in/vedant-poly-fabs-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-02 04:57:50 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-03 02:00:24 AM IST",
+  "last_updated_at": "2026-11-03 03:03:09 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-03 02:00:24 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-03 03:03:09 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-03T08:33:09+05:30",
+      "outcome": "published",
+      "reason": "#7385",
+      "run_id": "41569208121",
+      "run_number": "1792",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 161,
+        "posts": [
+          7385
+        ]
+      }
+    },
     {
       "at": "2026-11-03T07:30:24+05:30",
       "outcome": "published",
@@ -1223,22 +1242,6 @@
         "posts": [
           7024
         ]
-      }
-    },
-    {
-      "at": "2026-10-29T20:27:50+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "40896504719",
-      "run_number": "1714",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 192
       }
     }
   ]

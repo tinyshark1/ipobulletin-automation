@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-09T09:19:10",
-   "slug": "jio-platforms-ipo-valuation-analysis-issue-size-key-investor-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3b17d74736362c3a",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:telecom",
-   "setting": "in Lucknow",
-   "shot": "eye-level candid shot",
-   "light": "window light with gentle shadows",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "provides digital services and telecommunications to consumers and businesses",
-   "hint_source": "profile",
-   "hint_sector": "telecom",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "JIO PLATFORMS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-09T09:19:33",
    "slug": "acme-universal-ipo-market-debut-anticipation-investor-readin-v2",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-11-03T03:03:03",
+   "slug": "shareholder-quota-ipos-explained-rules",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "10819d4c1c46468c",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Hyderabad",
+   "shot": "low-angle shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 0.949
+  "2026-11": 1.016
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 15
+  "2026-11": 16
  },
- "provider_seq": 276,
+ "provider_seq": 277,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0064
