@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7437,
+      "title": "India MTF Book Drops 4.65% to ₹1.44T: What Leverage Unwinding Signals for Markets",
+      "link": "https://ipobulletin.com/2026/11/india-mtf-book-drops-44t.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-03 12:00:10 PM IST"
+    },
+    {
+      "id": 6408,
+      "title": "[LIVING UPDATE] Antala Industries IPO: GMP Trends, Issue Details & What Grey Market Signals",
+      "link": "https://ipocentral.in/antala-industries-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-03 12:00:10 PM IST"
+    },
+    {
       "id": 6167,
       "title": "[LIVING UPDATE] SFC Environmental IPO: Price Band ₹313–₹330, ₹667.5 Cr Issue Opens Oct 27",
       "link": "https://ipowatch.in/sfc-environmental-technologies-ipo-gmp-grey-market-premium/",
@@ -91,28 +105,34 @@
       "link": "https://ipowatch.in/vectras-enprocon-ipo-gmp-today/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-02 02:05:18 PM IST"
-    },
-    {
-      "id": 6288,
-      "title": "[LIVING UPDATE] Nifty Soars to 23,450: RIL Surge, Q2 Earnings & Dalal Street Breakout Drivers",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/market-wrap-eternal-apollo-hospital-shriram-finance-adani-enterprises-among-top-gainers-and-losers-on-nifty-and-sensex-on-friday/articleshow/135144888.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-02 02:05:18 PM IST"
-    },
-    {
-      "id": 7359,
-      "title": "Marico Q2 Results: Profit Surges 31% to ₹550 Cr as Margins Touch 18.2%",
-      "link": "https://ipobulletin.com/2026/11/marico-q2-results-profit-surges.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-02 01:00:28 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-03 10:58:01 AM IST",
+  "last_updated_at": "2026-11-03 12:00:10 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-03 10:58:01 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-03 12:00:10 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-03T17:30:10+05:30",
+      "outcome": "published",
+      "reason": "#6408, #7437",
+      "run_id": "41631602297",
+      "run_number": "1802",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 176,
+        "posts": [
+          6408,
+          7437
+        ]
+      }
+    },
     {
       "at": "2026-11-03T16:28:01+05:30",
       "outcome": "published",
@@ -1220,25 +1240,6 @@
         "candidates": 184,
         "posts": [
           7080
-        ]
-      }
-    },
-    {
-      "at": "2026-10-30T16:27:55+05:30",
-      "outcome": "published",
-      "reason": "#6536",
-      "run_id": "41044418680",
-      "run_number": "1727",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 187,
-        "posts": [
-          6536
         ]
       }
     }
