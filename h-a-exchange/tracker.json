@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7268,
+      "title": "[LIVING UPDATE] HGS India IPO: ₹30 GMP Peak, Issue Status & What Grey Market Signals",
+      "link": "https://ipowatch.in/hgs-india-ipo-gmp-today/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-03 05:58:42 AM IST"
+    },
+    {
       "id": 6921,
       "title": "[LIVING UPDATE] Vedant Poly Fabs IPO: Price Band ₹88–₹94, Dates, Lot Size & Issue Details",
       "link": "https://ipocentral.in/vedant-poly-fabs-ipo-gmp-price-allotment/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/ipo-allotment-quotas-sebi-splits.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-02 08:03:05 AM IST"
-    },
-    {
-      "id": 6707,
-      "title": "[LIVING UPDATE] Why Gold Prices Slumped 30%: Valuation Pressures & Multi-Year Outlook",
-      "link": "https://www.business-standard.com/markets/news/stocks-to-watch-october-26-infosys-tata-motors-paytm-indusind-bank-senco-gold-126102600062_1.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-02 08:03:05 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-03 04:57:46 AM IST",
+  "last_updated_at": "2026-11-03 05:58:42 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-03 04:57:46 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-03 05:58:42 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-03T11:28:42+05:30",
+      "outcome": "published",
+      "reason": "#7268",
+      "run_id": "41586879135",
+      "run_number": "1795",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 166,
+        "posts": [
+          7268
+        ]
+      }
+    },
     {
       "at": "2026-11-03T10:27:46+05:30",
       "outcome": "published",
@@ -1220,27 +1239,6 @@
         "candidates": 181,
         "posts": [
           4906
-        ]
-      }
-    },
-    {
-      "at": "2026-10-30T09:29:13+05:30",
-      "outcome": "published",
-      "reason": "#6295",
-      "run_id": "41000116285",
-      "run_number": "1720",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [
-          7036
-        ],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 189,
-        "posts": [
-          6295
         ]
       }
     }
