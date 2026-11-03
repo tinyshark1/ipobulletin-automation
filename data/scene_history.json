@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-09T09:18:48",
-   "slug": "eventions-ipo-sme-debut-awaits-listing-grey-market-signals-p-v2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "543039b893b8199b",
-   "story": "listing_day",
-   "sector": null,
-   "scene_id": "product:event_management",
-   "setting": "in Jaipur",
-   "shot": "close-up detail shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a group of people setting up a stage, decorations, and audio-visual equipment for a gathering",
-   "hint_source": "profile",
-   "hint_sector": "event_management",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "EVENTIONS \u00b7 LISTING"
-  },
-  {
    "date": "2026-10-09T09:19:10",
    "slug": "jio-platforms-ipo-valuation-analysis-issue-size-key-investor-v2",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MARICO Q2 RESULTS: PROFIT \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-03T02:00:18",
+   "slug": "nifty-tests-itc-marico-gail",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c0c0c797c6d05447",
+   "story": "results",
+   "sector": "exchanges",
+   "scene_id": "story:results:3",
+   "setting": "in Kolkata",
+   "shot": "eye-level candid shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 0.882
+  "2026-11": 0.949
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 14
+  "2026-11": 15
  },
- "provider_seq": 275,
+ "provider_seq": 276,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0064
