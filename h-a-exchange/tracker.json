@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7461,
+      "title": "Large-Cap Equities: Valuation Shifts & FPI Flows Trigger Leadership Reset",
+      "link": "https://ipobulletin.com/2026/11/large-cap-equities-valuation-shifts-fpi.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-04 02:00:02 AM IST"
+    },
+    {
       "id": 7450,
       "title": "NSEIX 23.5-Hour Trading: What GIFT Nifty Expansion Means for Global Capital",
       "link": "https://ipobulletin.com/2026/11/nseix-5-hour-trading-what-gift.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/shareholder-quota-ipos-explained-rules.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-03 03:03:09 AM IST"
-    },
-    {
-      "id": 7379,
-      "title": "Nifty Tests 23,500: ITC, Marico & GAIL Earnings Drive Market Focus",
-      "link": "https://ipobulletin.com/2026/11/nifty-tests-itc-marico-gail.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-03 02:00:24 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-03 01:58:52 PM IST",
+  "last_updated_at": "2026-11-04 02:00:02 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-03 01:58:52 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-04 02:00:02 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-04T07:30:02+05:30",
+      "outcome": "published",
+      "reason": "#7461",
+      "run_id": "41757496314",
+      "run_number": "1809",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 172,
+        "posts": [
+          7461
+        ]
+      }
+    },
     {
       "at": "2026-11-03T20:28:14+05:30",
       "outcome": "no_candidate",
@@ -1218,25 +1237,6 @@
         "candidates": 179,
         "posts": [
           7104
-        ]
-      }
-    },
-    {
-      "at": "2026-10-30T20:27:58+05:30",
-      "outcome": "published",
-      "reason": "#6167",
-      "run_id": "41076138162",
-      "run_number": "1731",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 185,
-        "posts": [
-          6167
         ]
       }
     }
