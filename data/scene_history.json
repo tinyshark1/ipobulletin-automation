@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-10T03:51:32",
-   "slug": "hd-fire-protect-ipo-31-ronw-debt-free-but-40x-pe-raises-valuation-questions",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "2626a6869e92a39f",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:pharma",
-   "setting": "in Kochi",
-   "shot": "high-angle overhead shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a generic, realistic visual of industrial -safety equipment and systems",
-   "hint_source": "profile",
-   "hint_sector": "pharma",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "HD FIRE PROTECT \u00b7 IPO"
-  },
-  {
    "date": "2026-10-10T04:22:19",
    "slug": "reliance-jio-platforms-ipo-valuation-signals-grey-market-premium-trends",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ELOELO GROUP SERIES C \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-04T13:58:58",
+   "slug": "muhurat-trading-top-samvat-stock",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2595943333969458",
+   "story": "stock_move",
+   "sector": "exchanges",
+   "scene_id": "product:financial_services",
+   "setting": "in Chennai",
+   "shot": "eye-level candid shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "financial analysts in an office reviewing stock market charts on computer screens",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MUHURAT TRADING 2026 \u00b7 SHARES"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 1.496
+  "2026-11": 1.563
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 24
+  "2026-11": 25
  },
- "provider_seq": 285,
+ "provider_seq": 286,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0102
+  "2026-11": 0.0112
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 15,
-   "profile": 7
+   "vision": 16,
+   "profile": 8
   }
  }
 }

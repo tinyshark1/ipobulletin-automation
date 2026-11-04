@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7525,
+      "title": "Muhurat Trading 2026: Top Samvat 2083 Stock Picks & Sector Valuation Review",
+      "link": "https://ipobulletin.com/2026/11/muhurat-trading-top-samvat-stock.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-04 01:59:03 PM IST"
+    },
+    {
       "id": 7520,
       "title": "Portfolio Diversification Strategy: Fixed Income Allocation & Risk Hedging",
       "link": "https://ipobulletin.com/2026/11/portfolio-diversification-strategy-fixed-income.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/nse-q2-earnings-net-profit.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-03 12:58:58 PM IST"
-    },
-    {
-      "id": 7437,
-      "title": "India MTF Book Drops 4.65% to ₹1.44T: What Leverage Unwinding Signals for Markets",
-      "link": "https://ipobulletin.com/2026/11/india-mtf-book-drops-44t.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-03 12:00:10 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-04 12:58:40 PM IST",
+  "last_updated_at": "2026-11-04 01:59:03 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-04 12:58:40 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-04 01:59:03 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-04T19:29:03+05:30",
+      "outcome": "published",
+      "reason": "#7525",
+      "run_id": "41842705939",
+      "run_number": "1822",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 181,
+        "posts": [
+          7525
+        ]
+      }
+    },
     {
       "at": "2026-11-04T18:28:40+05:30",
       "outcome": "published",
@@ -1218,25 +1237,6 @@
         "candidates": 110,
         "posts": [
           7180
-        ]
-      }
-    },
-    {
-      "at": "2026-10-31T18:29:59+05:30",
-      "outcome": "published",
-      "reason": "#6408",
-      "run_id": "41203361262",
-      "run_number": "1747",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170,
-        "posts": [
-          6408
         ]
       }
     }
