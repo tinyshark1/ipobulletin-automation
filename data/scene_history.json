@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-10T02:34:03",
-   "slug": "robinhood-247-weekend-trading-reshapes-us-stock-access-inves-v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "abcbcbdb97b71636",
-   "story": "stock_move",
-   "sector": null,
-   "scene_id": "product:fintech_payments",
-   "setting": "in Chennai",
-   "shot": "close-up detail shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a digital platform for buying and selling financial assets",
-   "hint_source": "profile",
-   "hint_sector": "fintech_payments",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "ROBINHOOD \u00b7 SHARES"
-  },
-  {
    "date": "2026-10-10T02:34:38",
    "slug": "shiva-cement-merger-with-jsw-cement-541-swap-ratio-signals-g-v2",
    "model": "gemini-2.5-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "NIKKEI \u00b7 SHARES DOWN"
+  },
+  {
+   "date": "2026-11-04T08:02:24",
+   "slug": "fresh-issue-vs-offer-sale",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7c7c7c3c6c9cb4ac",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:1",
+   "setting": "in Indore",
+   "shot": "medium shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 1.39
+  "2026-11": 1.457
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 22
+  "2026-11": 23
  },
- "provider_seq": 283,
+ "provider_seq": 284,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0092

@@ -140,7 +140,7 @@
    "2026-11-02"
   ],
   "name": "Bombay Coated and Special Steels Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BCSSL&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BCSSL&series=EQ&type=Past"
  },
  "bonfigliolitransmissions": {
   "dates": [
@@ -436,7 +436,7 @@
    "2026-11-03"
   ],
   "name": "Maxwell Engineering Solutions Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MAXENGS&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MAXENGS&series=SME&type=Past"
  },
  "milkymistdairyfood": {
   "dates": [
@@ -450,10 +450,11 @@
  "mksonsfinejewels": {
   "dates": [
    "2026-10-28",
-   "2026-10-30"
+   "2026-10-30",
+   "2026-11-04"
   ],
   "name": "M. K. Sons Fine Jewels Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MKSONS&series=EQ&type=Past"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MKJEWELS&series=EQ&type=Past"
  },
  "molbiodiagnostics": {
   "dates": [
