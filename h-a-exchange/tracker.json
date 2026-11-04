@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7268,
+      "title": "[LIVING UPDATE] HGS India IPO: ₹30 GMP Peak, Issue Status & What Grey Market Signals",
+      "link": "https://ipowatch.in/hgs-india-ipo-gmp-today/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-04 02:58:00 PM IST"
+    },
+    {
       "id": 7525,
       "title": "Muhurat Trading 2026: Top Samvat 2083 Stock Picks & Sector Valuation Review",
       "link": "https://ipobulletin.com/2026/11/muhurat-trading-top-samvat-stock.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/nseix-5-hour-trading-what-gift.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-03 01:58:52 PM IST"
-    },
-    {
-      "id": 7444,
-      "title": "NSE Q2 Earnings: Net Profit Rises 23% to ₹2,578 Cr Ahead of Planned IPO",
-      "link": "https://ipobulletin.com/2026/11/nse-q2-earnings-net-profit.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-03 12:58:58 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-04 01:59:03 PM IST",
+  "last_updated_at": "2026-11-04 02:58:00 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-04 01:59:03 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-04 02:58:00 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-04T20:28:00+05:30",
+      "outcome": "published",
+      "reason": "#7268",
+      "run_id": "41852622992",
+      "run_number": "1823",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 183,
+        "posts": [
+          7268
+        ]
+      }
+    },
     {
       "at": "2026-11-04T19:29:03+05:30",
       "outcome": "published",
@@ -1218,25 +1237,6 @@
         "candidates": 170,
         "posts": [
           6167
-        ]
-      }
-    },
-    {
-      "at": "2026-10-31T19:22:23+05:30",
-      "outcome": "published",
-      "reason": "#7180",
-      "run_id": "41207367659",
-      "run_number": "1748",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 110,
-        "posts": [
-          7180
         ]
       }
     }

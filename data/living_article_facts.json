@@ -258,10 +258,10 @@
     "updated_at": "2026-11-04T15:27:59.920631+05:30"
   },
   "7268": {
-    "hash": "3a4a2ac091b9e0fed654e23c71a2dda9d5bc5751fd56917c5c374165ccb7318c",
+    "hash": "0c546d27296f153e6a02cca69c876c9d2601d6471ef81c4cadd3a67f53fa8d98",
     "facts": {
       "milestone": "awaiting-listing",
-      "total_sub": "0.00x",
+      "total_sub": "231.18x",
       "qib_sub": "0.00x",
       "nii_sub": "0.00x",
       "registrar": "Kfin Technologies Limited",
@@ -269,7 +269,7 @@
       "issue_size": "{'shares': None, 'amount': None} Cr",
       "reason": "Issue closed, awaiting allotment and listing"
     },
-    "updated_at": "2026-11-04T14:27:40.562520+05:30"
+    "updated_at": "2026-11-04T20:27:57.653257+05:30"
   },
   "6921": {
     "hash": "263005abd139262cd78a3d5489420ff3660366bf8ab90f9330a120c2f4e508a7",
