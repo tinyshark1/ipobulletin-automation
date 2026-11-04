@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6852,
+      "title": "[LIVING UPDATE] Bombay Coated & Special Steels IPO: ₹183 Cr Offer Opens Oct 29 & RHP Snapshot",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSlJHclhZeFFrVDZreXZ3V2ZYNGxjYUYzVlZUTzZlazMxczBuZjJaUXRBNGhjUnh3UlZPZHpsdzZKRExVeHJHNUF4WnU2RE5jZ0loOVljTzFpYTE1SHlvMVFxa2c5YWw0V1FjajRYRURTUFp2alJOZDlTYTAzT095c3VqaGFHdFJBUjlHbWV5QVprdjNiWDV1aA?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-04 10:57:43 AM IST"
+    },
+    {
       "id": 7197,
       "title": "[LIVING UPDATE] Maxwell Engineering Solutions IPO: SME Bidding, GMP Trends & Key Dates",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1KSVdYaXVkc1hNbW1kWHpwa0k5dnBpc1F2VjlUMlFxMVF3MTFCWW1ES29FV2N4a0dheDQ2TG5TNVBkUmJOWXk2YXhjeVVnOXpmZVhtaG5VcFJpaWNwbS1qYnZ3cl9oaXVIcWVOWVlYUlkxZw?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipowatch.in/sfc-environmental-technologies-ipo-gmp-grey-market-premium/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-03 10:58:01 AM IST"
-    },
-    {
-      "id": 6536,
-      "title": "[LIVING UPDATE] BLS Polymers IPO: ₹255 Cr Issue, Issue Size, Dates & DRHP Details",
-      "link": "https://ipowatch.in/bls-polymers-ipo-gmp-grey-market-premium/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-03 09:57:42 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-04 09:58:03 AM IST",
+  "last_updated_at": "2026-11-04 10:57:43 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-04 09:58:03 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-04 10:57:43 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-04T16:27:43+05:30",
+      "outcome": "published",
+      "reason": "#6852",
+      "run_id": "41817542333",
+      "run_number": "1819",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 176,
+        "posts": [
+          6852
+        ]
+      }
+    },
     {
       "at": "2026-11-04T15:28:03+05:30",
       "outcome": "published",
@@ -1218,25 +1237,6 @@
         "candidates": 160,
         "posts": [
           6536
-        ]
-      }
-    },
-    {
-      "at": "2026-10-31T15:27:56+05:30",
-      "outcome": "published",
-      "reason": "#6548",
-      "run_id": "41190711883",
-      "run_number": "1744",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 164,
-        "posts": [
-          6548
         ]
       }
     }
