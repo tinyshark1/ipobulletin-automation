@@ -245,6 +245,12 @@
   "updated": "2026-10-20",
   "what_it_does": "traders watching multiple computer screens displaying stock charts and financial data in a trading room"
  },
+ "nse market breakout": {
+  "confidence": "medium",
+  "sector": "financial_services",
+  "updated": "2026-11-04",
+  "what_it_does": "financial traders in a stock exchange trading floor monitoring live stock charts on multiple computer screens"
+ },
  "ntpc": {
   "confidence": "high",
   "sector": "power_generation",

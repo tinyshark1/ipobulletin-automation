@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-10T02:32:54",
-   "slug": "pci-infraprojects-ipo-filing-signals-market-debut-growth-amb-v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "bdaf0fb1132971f1",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:infrastructure",
-   "setting": "in Jaipur",
-   "shot": "wide establishing shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "large-scale construction projects like roads, bridges, and buildings",
-   "hint_source": "profile",
-   "hint_sector": "infrastructure",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "PCI INFRAPROJECTS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-10T02:33:28",
    "slug": "acme-india-industries-post-ipo-trading-dynamics-valuation-be-v2",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-04T02:58:53",
+   "slug": "nse-market-breakout-equities-cross",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "5252697961666cd0",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:financial_services",
+   "setting": "in Delhi NCR",
+   "shot": "high-angle overhead shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "financial traders in a stock exchange trading floor monitoring live stock charts on multiple computer screens",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "NSE MARKET BREAKOUT \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 1.284
+  "2026-11": 1.351
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 20
+  "2026-11": 21
  },
- "provider_seq": 281,
+ "provider_seq": 282,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0078
+  "2026-11": 0.0088
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 12,
-   "profile": 5
+   "vision": 13,
+   "profile": 6
   }
  }
 }

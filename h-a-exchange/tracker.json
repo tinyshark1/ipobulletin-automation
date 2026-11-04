@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7467,
+      "title": "NSE Market Breakout: 8 Equities Cross Key 200-DMA Long-Term Trendline",
+      "link": "https://ipobulletin.com/2026/11/nse-market-breakout-equities-cross.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-04 02:58:58 AM IST"
+    },
+    {
       "id": 7461,
       "title": "Large-Cap Equities: Valuation Shifts & FPI Flows Trigger Leadership Reset",
       "link": "https://ipobulletin.com/2026/11/large-cap-equities-valuation-shifts-fpi.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/nbcc-share-price-jumps-white.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-03 03:58:55 AM IST"
-    },
-    {
-      "id": 7385,
-      "title": "Shareholder Quota in IPOs Explained: Rules, Eligibility & Dual Bidding",
-      "link": "https://ipobulletin.com/2026/11/shareholder-quota-ipos-explained-rules.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-03 03:03:09 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-04 02:00:02 AM IST",
+  "last_updated_at": "2026-11-04 02:58:58 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-04 02:00:02 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-04 02:58:58 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-04T08:28:58+05:30",
+      "outcome": "published",
+      "reason": "#7467",
+      "run_id": "41763947867",
+      "run_number": "1810",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 175,
+        "posts": [
+          7467
+        ]
+      }
+    },
     {
       "at": "2026-11-04T07:30:02+05:30",
       "outcome": "published",
@@ -1218,25 +1237,6 @@
         "candidates": 177,
         "posts": [
           7110
-        ]
-      }
-    },
-    {
-      "at": "2026-10-31T07:28:54+05:30",
-      "outcome": "published",
-      "reason": "#7104",
-      "run_id": "41157703878",
-      "run_number": "1735",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 179,
-        "posts": [
-          7104
         ]
       }
     }
