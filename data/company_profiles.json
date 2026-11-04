@@ -95,6 +95,12 @@
   "updated": "2026-10-27",
   "what_it_does": "financial analysts sitting around a conference table reviewing stock charts on laptops"
  },
+ "eloelo group series c": {
+  "confidence": "high",
+  "sector": "digital_entertainment",
+  "updated": "2026-11-04",
+  "what_it_does": "content creators recording vertical micro-drama videos using smartphones and studio lighting in a production studio"
+ },
  "employee": {
   "confidence": "high",
   "sector": "financial_services",

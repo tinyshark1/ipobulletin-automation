@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-10T02:34:38",
-   "slug": "shiva-cement-merger-with-jsw-cement-541-swap-ratio-signals-g-v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "25e367e5e7ee0f07",
-   "story": "merger",
-   "sector": "infrastructure",
-   "scene_id": "product:cement",
-   "setting": "in Coimbatore",
-   "shot": "medium shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a cement plant with a tall kiln tower and stacks of bagged cement being loaded onto trucks",
-   "hint_source": "keyword",
-   "hint_sector": "cement",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SHIVA CEMENT \u00b7 MERGER"
-  },
-  {
    "date": "2026-10-10T03:51:32",
    "slug": "hd-fire-protect-ipo-31-ronw-debt-free-but-40x-pe-raises-valuation-questions",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-04T11:59:08",
+   "slug": "eloelo-group-series-c-nbcuniversal",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "9a92929a8b0b1b1b",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:smartphone",
+   "setting": "in Delhi NCR",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "content creators recording vertical micro-drama videos using smartphones and studio lighting in a production studio",
+   "hint_source": "profile",
+   "hint_sector": "smartphone",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ELOELO GROUP SERIES C \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 1.457
+  "2026-11": 1.496
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 23
+  "2026-11": 24
  },
- "provider_seq": 284,
+ "provider_seq": 285,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0092
+  "2026-11": 0.0102
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 14,
-   "profile": 6
+   "vision": 15,
+   "profile": 7
   }
  }
 }
