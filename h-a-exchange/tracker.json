@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7570,
+      "title": "Sensex Rally: Adani Ports & TechM Hit Record Highs as Nifty Tops 24,450",
+      "link": "https://ipobulletin.com/2026/11/sensex-rally-adani-ports-techm.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-05 07:59:15 AM IST"
+    },
+    {
       "id": 7562,
       "title": "Physicswallah Share Price Jumps 10%: Q2 Net Profit Doubles to ₹144 Cr",
       "link": "https://ipobulletin.com/2026/11/physicswallah-share-price-jumps-q2.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/fresh-issue-vs-offer-sale.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-04 08:02:29 AM IST"
-    },
-    {
-      "id": 7490,
-      "title": "US Midterm Election Results: Tech & Crypto Slide as Democrats Surge",
-      "link": "https://ipobulletin.com/2026/11/us-midterm-election-results-tech.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-04 07:00:00 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-05 06:59:44 AM IST",
+  "last_updated_at": "2026-11-05 07:59:15 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-05 06:59:44 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-05 07:59:15 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-05T13:29:15+05:30",
+      "outcome": "published",
+      "reason": "#7570",
+      "run_id": "41990774102",
+      "run_number": "1833",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          7570
+        ]
+      }
+    },
     {
       "at": "2026-11-05T12:29:44+05:30",
       "outcome": "published",
@@ -1217,27 +1236,6 @@
         "candidates": 151,
         "posts": [
           7233
-        ]
-      }
-    },
-    {
-      "at": "2026-11-01T12:36:34+05:30",
-      "outcome": "published",
-      "reason": "#7224",
-      "run_id": "41282977198",
-      "run_number": "1758",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [
-          7222
-        ],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 154,
-        "posts": [
-          7224
         ]
       }
     }
