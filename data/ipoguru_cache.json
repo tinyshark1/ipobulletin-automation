@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-11-04T21:27:39.645925+05:30",
-    "last_call_timestamp": "2026-11-04T21:27:39.645925+05:30",
-    "calls_today": 3,
-    "call_date_ist": "2026-11-04",
+    "updated_at": "2026-11-05T13:24:52.908314+05:30",
+    "last_call_timestamp": "2026-11-05T13:24:52.908314+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-11-05",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,33 +12,14 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 2,
-      "gmp": 2
+      "ipos": 1,
+      "gmp": 1
     },
-    "calendar_date_ist": "2026-11-04",
-    "calendar_updated_at": "2026-11-04T12:58:15.744150+05:30",
+    "calendar_date_ist": "2026-11-05",
+    "calendar_updated_at": "2026-11-05T13:23:50.908314+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
-    {
-      "slug": "vedant-poly-fabs-sme-ipo",
-      "name": "Vedant Poly Fabs",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "88-94",
-      "issue_price": "94",
-      "gmp": {
-        "price": "1",
-        "percentage": "1.06",
-        "kostak": null,
-        "subject_to_sauda": "4600",
-        "estimated_listing_price": 95,
-        "updated_at": "2026-11-04T15:30:09.000000Z",
-        "updated_at_label": "04 Nov 2026, 09:00 PM IST"
-      }
-    },
     {
       "slug": "antala-industries-sme-ipo",
       "name": "Antala Industries",
@@ -54,50 +35,12 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 66,
-        "updated_at": "2026-11-04T15:30:06.000000Z",
-        "updated_at_label": "04 Nov 2026, 09:00 PM IST"
+        "updated_at": "2026-11-05T07:42:03.000000Z",
+        "updated_at_label": "05 Nov 2026, 01:12 PM IST"
       }
     }
   ],
   "ipos": [
-    {
-      "slug": "vedant-poly-fabs-sme-ipo",
-      "name": "Vedant Poly Fabs",
-      "display_name": "Vedant Poly Fabs",
-      "type": "SME",
-      "sub_type": "NSE SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "is_listed": false,
-      "logo": "https://www.ipoguru.in/storage/logos/vedant-poly-fabs-sme-ipo.webp",
-      "open_date": "2026-11-02",
-      "close_date": "2026-11-04",
-      "allotment_date": "2026-11-05",
-      "listing_date": "2026-11-09",
-      "price_band": "88-94",
-      "price_min": 88,
-      "price_max": 94,
-      "issue_price": "94",
-      "issue_size": "56.68",
-      "lot_size": 1200,
-      "min_investment": 112800,
-      "gmp": {
-        "price": "1",
-        "percentage": "1.06",
-        "kostak": null,
-        "subject_to_sauda": "4600",
-        "estimated_listing_price": 95,
-        "updated_at": "2026-11-04T07:06:04.000000Z",
-        "updated_at_label": "04 Nov 2026, 12:36 PM IST"
-      },
-      "subscription_total": "1.49",
-      "listing_price": null,
-      "listing_gain_percent": null,
-      "cmp": null,
-      "current_gain_percent": null,
-      "web_url": "https://www.ipoguru.in/ipo/vedant-poly-fabs-sme-ipo"
-    },
     {
       "slug": "antala-industries-sme-ipo",
       "name": "Antala Industries",
@@ -126,10 +69,10 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 66,
-        "updated_at": "2026-11-04T07:06:04.000000Z",
-        "updated_at_label": "04 Nov 2026, 12:36 PM IST"
+        "updated_at": "2026-11-05T07:42:03.000000Z",
+        "updated_at_label": "05 Nov 2026, 01:12 PM IST"
       },
-      "subscription_total": "2.28",
+      "subscription_total": "8.19",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
