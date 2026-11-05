@@ -23,6 +23,12 @@
   "updated": "2026-10-13",
   "what_it_does": "people in a busy market exchanging cash for digital credits on mobile phones, with small vendor stalls and customers holding smartphones"
  },
+ "alcohol": {
+  "confidence": "high",
+  "sector": "beverages",
+  "updated": "2026-11-05",
+  "what_it_does": "bottling plant workers inspecting glass liquor bottles on a high speed conveyor belt"
+ },
  "antala industries": {
   "confidence": "high",
   "sector": "packaging",

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-10T04:22:19",
-   "slug": "reliance-jio-platforms-ipo-valuation-signals-grey-market-premium-trends",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "9cdc1c0c4e0c0ff8",
-   "story": "gmp",
-   "sector": "it_software",
-   "scene_id": "product:telecommunications",
-   "setting": "in Ahmedabad",
-   "shot": "close-up detail shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "digital communication services and various internet-based applications",
-   "hint_source": "profile",
-   "hint_sector": "telecommunications",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "RELIANCE JIO PLATFORMS \u00b7 GMP"
-  },
-  {
    "date": "2026-10-10T05:58:40",
    "slug": "euro-why-french-debt-oil-prices-drive-fifth-weekly-drop",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MUHURAT TRADING 2026 \u00b7 SHARES"
+  },
+  {
+   "date": "2026-11-05T02:00:28",
+   "slug": "alcohol-stocks-rally-policy-catalysts",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1daf381c2d5d1614",
+   "story": "ipo_open",
+   "sector": "food",
+   "scene_id": "product:alcobev",
+   "setting": "in Coimbatore",
+   "shot": "close-up detail shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "bottling plant workers inspecting glass liquor bottles on a high speed conveyor belt",
+   "hint_source": "profile",
+   "hint_sector": "alcobev",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ALCOHOL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 1.563
+  "2026-11": 1.63
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 25
+  "2026-11": 26
  },
- "provider_seq": 286,
+ "provider_seq": 287,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0112
+  "2026-11": 0.0122
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 16,
-   "profile": 8
+   "vision": 17,
+   "profile": 9
   }
  }
 }
