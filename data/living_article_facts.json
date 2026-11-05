@@ -273,10 +273,10 @@
     "updated_at": "2026-11-05T11:28:15.733577+05:30"
   },
   "6921": {
-    "hash": "62cd1a806ff2b15b73c19f285cad957b7a97d3fb6f5197c30b5cdb56f3357e8a",
+    "hash": "9c645d5926cdf09d2210bfb7851df5504e0223bfe400a829574cc17ac95ed74e",
     "facts": {
       "milestone": "awaiting-listing",
-      "total_sub": "0.00x",
+      "total_sub": "1.85x",
       "qib_sub": "0.00x",
       "nii_sub": "0.00x",
       "registrar": "Cameo Corporate Services Limited",
@@ -284,6 +284,6 @@
       "issue_size": "{'shares': None, 'amount': None} Cr",
       "reason": "Issue closed, awaiting allotment and listing"
     },
-    "updated_at": "2026-11-05T14:29:30.202424+05:30"
+    "updated_at": "2026-11-05T16:29:57.271596+05:30"
   }
 }
