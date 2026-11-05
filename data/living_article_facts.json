@@ -272,17 +272,17 @@
     "updated_at": "2026-11-04T20:27:57.653257+05:30"
   },
   "6921": {
-    "hash": "263005abd139262cd78a3d5489420ff3660366bf8ab90f9330a120c2f4e508a7",
+    "hash": "9c645d5926cdf09d2210bfb7851df5504e0223bfe400a829574cc17ac95ed74e",
     "facts": {
-      "milestone": "closing-day",
-      "total_sub": "0.87x",
+      "milestone": "awaiting-listing",
+      "total_sub": "1.85x",
       "qib_sub": "0.00x",
       "nii_sub": "0.00x",
       "registrar": "Cameo Corporate Services Limited",
       "price_band": "{'min': 88.0, 'max': 94.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
-      "reason": "Issue closes today (04 Nov 2026) - final subscription numbers"
+      "reason": "Issue closed, awaiting allotment and listing"
     },
-    "updated_at": "2026-11-04T10:27:41.465893+05:30"
+    "updated_at": "2026-11-05T10:28:07.881940+05:30"
   }
 }
