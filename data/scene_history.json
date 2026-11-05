@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-10T09:49:56",
-   "slug": "suzlon-energy-why-shares-are-falling-29-in-2026-future-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1909dbdb9b8b4756",
-   "story": "stock_move",
-   "sector": "renewable",
-   "scene_id": "product:wind",
-   "setting": "in Hyderabad",
-   "shot": "over-the-shoulder shot",
-   "light": "bright midday light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a large wind turbine generating electricity from wind power",
-   "hint_source": "profile",
-   "hint_sector": "wind",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SUZLON ENERGY \u00b7 SHARES DOWN"
-  },
-  {
    "date": "2026-10-10T11:11:12",
    "slug": "upi-for-ipos-streamlining-applications-avoiding-common-pitfalls",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-05T14:01:48",
+   "slug": "anchor-investor-rules-tracking-30-day",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7756555b373f5f2e",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Lucknow",
+   "shot": "over-the-shoulder shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 1.898
+  "2026-11": 1.965
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 30
+  "2026-11": 31
  },
- "provider_seq": 291,
+ "provider_seq": 292,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0132
