@@ -1,4 +1,4 @@
-{"updated":"2026-11-04","sources":{"nse_main":{"ok":true,"fetched":"2026-11-04","rows":2627},"nse_sme":{"ok":true,"fetched":"2026-11-04","rows":582},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-11-05","sources":{"nse_main":{"ok":true,"fetched":"2026-11-05","rows":2630},"nse_sme":{"ok":true,"fetched":"2026-11-05","rows":582},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -277,6 +277,7 @@
 {"name":"Azad India Mobility Limited","symbol":"AZADIND","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
 {"name":"Bafna Pharmaceuticals Limited","symbol":"BAFNAPH","exchange":"NSE","board":"main","listed":"2020-02-27","source":"nse_main","first_seen":null},
 {"name":"B.A.G Films and Media Limited","symbol":"BAGFILMS","exchange":"NSE","board":"main","listed":"2003-10-17","source":"nse_main","first_seen":null},
+{"name":"Baheti Recycling Industries Limited","symbol":"BAHETI","exchange":"NSE","board":"main","listed":"2026-11-06","source":"nse_main","first_seen":null},
 {"name":"Baid Finserv Limited","symbol":"BAIDFIN","exchange":"NSE","board":"main","listed":"2023-01-20","source":"nse_main","first_seen":null},
 {"name":"Bajaj Auto Limited","symbol":"BAJAJ-AUTO","exchange":"NSE","board":"main","listed":"2008-05-26","source":"nse_main","first_seen":null},
 {"name":"Bajaj Consumer Care Limited","symbol":"BAJAJCON","exchange":"NSE","board":"main","listed":"2010-08-18","source":"nse_main","first_seen":null},
@@ -323,6 +324,7 @@
 {"name":"Bcl Industries Limited","symbol":"BCLIND","exchange":"NSE","board":"main","listed":"2021-03-04","source":"nse_main","first_seen":null},
 {"name":"Brand Concepts Limited","symbol":"BCONCEPTS","exchange":"NSE","board":"main","listed":"2022-01-11","source":"nse_main","first_seen":null},
 {"name":"BCPL Railway Infrastructure Limited","symbol":"BCPL","exchange":"NSE","board":"main","listed":"2026-03-27","source":"nse_main","first_seen":null},
+{"name":"Bombay Coated and Special Steels Limited","symbol":"BCSSL","exchange":"NSE","board":"main","listed":"2026-11-05","source":"nse_main","first_seen":null},
 {"name":"Bharat Dynamics Limited","symbol":"BDL","exchange":"NSE","board":"main","listed":"2018-03-23","source":"nse_main","first_seen":null},
 {"name":"Beardsell Limited","symbol":"BEARDSELL","exchange":"NSE","board":"main","listed":"2015-01-13","source":"nse_main","first_seen":null},
 {"name":"Mrs. Bectors Food Specialities Limited","symbol":"BECTORFOOD","exchange":"NSE","board":"main","listed":"2020-12-24","source":"nse_main","first_seen":null},
@@ -409,6 +411,7 @@
 {"name":"Brigade Enterprises Limited","symbol":"BRIGADE","exchange":"NSE","board":"main","listed":"2007-12-31","source":"nse_main","first_seen":null},
 {"name":"Brigade Hotel Ventures Limited","symbol":"BRIGHOTEL","exchange":"NSE","board":"main","listed":"2025-07-31","source":"nse_main","first_seen":null},
 {"name":"Bright Brothers Limited","symbol":"BRIGHTBR","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
+{"name":"Bright Outdoor Media Limited","symbol":"BRIGHTOUTD","exchange":"NSE","board":"main","listed":"2026-11-06","source":"nse_main","first_seen":null},
 {"name":"Britannia Industries Limited","symbol":"BRITANNIA","exchange":"NSE","board":"main","listed":"1998-11-05","source":"nse_main","first_seen":null},
 {"name":"Bharat Road Network Limited","symbol":"BRNL","exchange":"NSE","board":"main","listed":"2017-09-18","source":"nse_main","first_seen":null},
 {"name":"Brooks Laboratories Limited","symbol":"BROOKS","exchange":"NSE","board":"main","listed":"2011-09-05","source":"nse_main","first_seen":null},
