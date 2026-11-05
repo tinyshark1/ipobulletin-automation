@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7596,
+      "title": "IPO Risk Factors Guide: Decoding SEBI RHP Filings & Material Threats",
+      "link": "https://ipobulletin.com/2026/11/ipo-risk-factors-guide-decoding.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-05 01:02:26 PM IST"
+    },
+    {
       "id": 7591,
       "title": "Reading an RHP: 10 Critical Prospectus Sections Before Applying",
       "link": "https://ipobulletin.com/2026/11/reading-rhp-critical-prospectus-sections.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/portfolio-diversification-strategy-fixed-income.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-04 12:58:40 PM IST"
-    },
-    {
-      "id": 7515,
-      "title": "EloElo Group Series C: NBCUniversal Backs ₹756 Cr Round Amid $230M ARR",
-      "link": "https://ipobulletin.com/2026/11/eloelo-group-series-c-nbcuniversal.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-04 11:59:14 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-05 12:05:54 PM IST",
+  "last_updated_at": "2026-11-05 01:02:26 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-05 12:05:54 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-05 01:02:26 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-05T18:32:26+05:30",
+      "outcome": "published",
+      "reason": "#7596",
+      "run_id": "42031386914",
+      "run_number": "1839",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 185,
+        "posts": [
+          7596
+        ]
+      }
+    },
     {
       "at": "2026-11-05T17:35:54+05:30",
       "outcome": "published",
@@ -1230,22 +1249,6 @@
         "api_errors": 0,
         "recovery": false,
         "candidates": 101
-      }
-    },
-    {
-      "at": "2026-11-01T16:41:48+05:30",
-      "outcome": "not_due",
-      "reason": "no update due",
-      "run_id": "41300701969",
-      "run_number": "1764",
-      "event": "workflow_dispatch",
-      "source": "manual",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 105
       }
     }
   ]

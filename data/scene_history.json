@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-10T07:58:58",
-   "slug": "fusion-cx-ipo-price-band-275-289-gmp-signals-strong-demand",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "efb6b6bf67069e8f",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:pharma",
-   "setting": "in Mumbai",
-   "shot": "low-angle shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a generic, realistic visual of people providing outsourced business services to other companies",
-   "hint_source": "profile",
-   "hint_sector": "pharma",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "FUSION CX \u00b7 IPO"
-  },
-  {
    "date": "2026-10-10T09:49:56",
    "slug": "suzlon-energy-why-shares-are-falling-29-in-2026-future-outlook",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-05T13:02:20",
+   "slug": "ipo-risk-factors-guide-decoding",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "33336b69b31561cc",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "sector:exchanges:0",
+   "setting": "in Delhi NCR",
+   "shot": "high-angle overhead shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 1.831
+  "2026-11": 1.898
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 29
+  "2026-11": 30
  },
- "provider_seq": 290,
+ "provider_seq": 291,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0132
