@@ -26,15 +26,6 @@
   "name": "Adroit Industries (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ADROITIND&series=EQ&type=Past"
  },
- "anawilwireandengineering": {
-  "dates": [
-   "2026-08-03",
-   "2026-08-05",
-   "2026-08-10"
-  ],
-  "name": "Anawil Wire and Engineering Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ANAWIL&series=SME&type=Past"
- },
  "annuprojects": {
   "dates": [
    "2026-08-25",
@@ -137,7 +128,8 @@
  "bombaycoatedandspecialsteels": {
   "dates": [
    "2026-10-29",
-   "2026-11-02"
+   "2026-11-02",
+   "2026-11-05"
   ],
   "name": "Bombay Coated and Special Steels Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BCSSL&series=EQ&type=Past"
@@ -847,7 +839,7 @@
    "2026-11-04"
   ],
   "name": "Vedant Poly Fabs Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VPFL&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VPFL&series=SME&type=Past"
  },
  "veegalanddevelopers": {
   "dates": [

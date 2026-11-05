@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-10T05:58:40",
-   "slug": "euro-why-french-debt-oil-prices-drive-fifth-weekly-drop",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0a425b0d038b0948",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "story:ipo_open:0",
-   "setting": "in Coimbatore",
-   "shot": "close-up detail shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-10-10T06:59:48",
    "slug": "ravita-engineering-services-ipo-price-band-105112-116-cr-issue-key-details",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ALCOHOL \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-05T04:04:19",
+   "slug": "drhp-vs-rhp-filings-key",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b7b7a797ffef9762",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Surat",
+   "shot": "medium shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 1.63
+  "2026-11": 1.697
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 26
+  "2026-11": 27
  },
- "provider_seq": 287,
+ "provider_seq": 288,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0122
