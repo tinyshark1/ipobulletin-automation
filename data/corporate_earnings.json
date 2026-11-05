@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-05T07:57:28.223004",
+  "last_updated": "2026-11-05T14:57:42.327740",
   "scorecard": [
     {
       "company": "Premier Energies",
@@ -60,12 +60,12 @@
       "company": "Bharti Airtel",
       "ticker": "BHARTIARTL",
       "board": "Nifty 50",
-      "period": "Q1 FY25",
+      "period": "Q2 FY25",
       "revenue": 38506.0,
-      "pat": 4160.0,
-      "pat_growth": 158.0,
+      "pat": 8888.0,
+      "pat_growth": 31.0,
       "margin": 52.4,
-      "driver": "ARPU improvement beyond ₹211; tapering 5G capital expenditures."
+      "driver": "Audited Q2 FY25 filings: net profit at ₹8,888.0 Cr with +31.0% YoY trajectory."
     },
     {
       "company": "Coal India",

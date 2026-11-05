@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6921,
+      "title": "[LIVING UPDATE] Vedant Poly Fabs IPO: Price Band ₹88–₹94, Dates, Lot Size & Issue Details",
+      "link": "https://ipocentral.in/vedant-poly-fabs-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-05 02:58:11 PM IST"
+    },
+    {
       "id": 7603,
       "title": "Anchor Investor Rules: Tracking 30-Day and 90-Day Supply Shocks Post-Listing",
       "link": "https://ipobulletin.com/2026/11/anchor-investor-rules-tracking-30-day.html",
@@ -98,21 +105,33 @@
       "link": "https://ipowatch.in/hgs-india-ipo-gmp-today/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-04 02:58:00 PM IST"
-    },
-    {
-      "id": 7525,
-      "title": "Muhurat Trading 2026: Top Samvat 2083 Stock Picks & Sector Valuation Review",
-      "link": "https://ipobulletin.com/2026/11/muhurat-trading-top-samvat-stock.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-04 01:59:03 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-05 02:01:57 PM IST",
+  "last_updated_at": "2026-11-05 02:58:11 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-05 02:01:57 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-05 02:58:11 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-05T20:28:11+05:30",
+      "outcome": "published",
+      "reason": "#6921",
+      "run_id": "42049973536",
+      "run_number": "1841",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 185,
+        "posts": [
+          6921
+        ]
+      }
+    },
     {
       "at": "2026-11-05T19:31:57+05:30",
       "outcome": "published",
@@ -1234,25 +1253,6 @@
         "candidates": 147,
         "posts": [
           7270
-        ]
-      }
-    },
-    {
-      "at": "2026-11-01T17:28:45+05:30",
-      "outcome": "published",
-      "reason": "#7261",
-      "run_id": "41304118363",
-      "run_number": "1766",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 149,
-        "posts": [
-          7261
         ]
       }
     }
