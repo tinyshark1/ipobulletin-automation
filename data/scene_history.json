@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-11T01:49:23",
-   "slug": "sunil-bharti-mittal-africa-big-kill-strategy-telecom-sector-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "133313131391450d",
-   "story": "ipo_open",
-   "sector": "telecom",
-   "scene_id": "product:telecom",
-   "setting": "in Kolkata",
-   "shot": "eye-level candid shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a telecom tower with antennas against an evening sky",
-   "hint_source": "keyword",
-   "hint_sector": "telecom",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SUNIL BHARTI MITTAL \u00b7 IPO"
-  },
-  {
    "date": "2026-10-11T06:58:06",
    "slug": "reliance-jio-platforms-ipo-valuation-signals-grey-market-pre-v2",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INDIA GOVERNMENT BONDS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-06T09:59:35",
+   "slug": "pharma-shares-surge-up-q2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "cfbbbbb969f73979",
+   "story": "results",
+   "sector": "pharma",
+   "scene_id": "product:pharma",
+   "setting": "in Indore",
+   "shot": "low-angle shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "medicine blister packs moving through a pharmaceutical lab line",
+   "hint_source": "keyword",
+   "hint_sector": "pharma",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "PHARMA \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 2.177
+  "2026-11": 2.244
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 35
+  "2026-11": 36
  },
- "provider_seq": 296,
+ "provider_seq": 297,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0156
+  "2026-11": 0.016
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 21,
+   "vision": 22,
    "profile": 12
   }
  }
