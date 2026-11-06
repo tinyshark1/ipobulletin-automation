@@ -29,6 +29,12 @@
   "updated": "2026-11-05",
   "what_it_does": "bottling plant workers inspecting glass liquor bottles on a high speed conveyor belt"
  },
+ "angel one market": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-11-06",
+  "what_it_does": "financial traders at desks viewing multiple stock charts on computer monitors"
+ },
  "antala industries": {
   "confidence": "high",
   "sector": "packaging",

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7685,
+      "title": "Angel One Market Share Gains: Active Clients Hit 6.99M as Q2 Revenue Rises 18.7%",
+      "link": "https://ipobulletin.com/2026/11/angel-one-market-share-gains.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-06 02:59:41 PM IST"
+    },
+    {
       "id": 7680,
       "title": "Tata Sons Listing Under Scrutiny: Bombay HC Plea Pushes RBI NBFC Mandate",
       "link": "https://ipobulletin.com/2026/11/tata-sons-listing-scrutiny-bombay.html",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/its-time-to-celebrate-when-chips-are-down-nifty-it-soars-11-7-to-log-biggest-weekly-rally-since-2008/articleshow/135007166.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-11-06 03:01:03 AM IST"
-    },
-    {
-      "id": 7616,
-      "title": "South Eastern Coalfields IPO: DRHP Filed for 66.8 Cr Shares & Key Details",
-      "link": "https://ipobulletin.com/2026/11/south-eastern-coalfields-ipo-drhp.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-06 02:00:03 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-06 01:59:06 PM IST",
+  "last_updated_at": "2026-11-06 02:59:41 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 01:59:06 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 02:59:41 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-06T20:29:42+05:30",
+      "outcome": "published",
+      "reason": "#7685",
+      "run_id": "42238449898",
+      "run_number": "1859",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 179,
+        "posts": [
+          7685
+        ]
+      }
+    },
     {
       "at": "2026-11-06T19:29:06+05:30",
       "outcome": "published",
@@ -1234,25 +1253,6 @@
         "posts": [
           6408,
           7359
-        ]
-      }
-    },
-    {
-      "at": "2026-11-02T17:29:58+05:30",
-      "outcome": "published",
-      "reason": "#7352",
-      "run_id": "41440831459",
-      "run_number": "1784",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 161,
-        "posts": [
-          7352
         ]
       }
     }
