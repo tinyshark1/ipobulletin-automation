@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7664,
+      "title": "Mahanadi Coalfields IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/2026/11/mahanadi-coalfields-ipo-sebi-approval.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-06 10:59:21 AM IST"
+    },
+    {
       "id": 7659,
       "title": "Pharma Shares Surge Up to 20%: Q2 Earnings Beats & Guidance Triggers",
       "link": "https://ipobulletin.com/2026/11/pharma-shares-surge-up-q2.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/anchor-investor-rules-tracking-30-day.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-05 02:01:57 PM IST"
-    },
-    {
-      "id": 7596,
-      "title": "IPO Risk Factors Guide: Decoding SEBI RHP Filings & Material Threats",
-      "link": "https://ipobulletin.com/2026/11/ipo-risk-factors-guide-decoding.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-05 01:02:26 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-06 09:59:42 AM IST",
+  "last_updated_at": "2026-11-06 10:59:21 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 09:59:42 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 10:59:21 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-06T16:29:21+05:30",
+      "outcome": "published",
+      "reason": "#7664",
+      "run_id": "42206550716",
+      "run_number": "1855",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 180,
+        "posts": [
+          7664
+        ]
+      }
+    },
     {
       "at": "2026-11-06T15:29:42+05:30",
       "outcome": "published",
@@ -1234,26 +1253,6 @@
         "candidates": 165,
         "posts": [
           6548
-        ]
-      }
-    },
-    {
-      "at": "2026-11-02T13:33:05+05:30",
-      "outcome": "published",
-      "reason": "#6707, #7329",
-      "run_id": "41409526830",
-      "run_number": "1779",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 5,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 165,
-        "posts": [
-          6707,
-          7329
         ]
       }
     }
