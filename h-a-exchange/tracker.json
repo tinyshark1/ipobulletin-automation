@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7631,
+      "title": "Large-Cap Breakout: 8 Blue-Chips Cross 200 DMA as Trend Reverses",
+      "link": "https://ipobulletin.com/2026/11/large-cap-breakout-blue-chips-cross-dma.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-06 03:59:55 AM IST"
+    },
+    {
+      "id": 5833,
+      "title": "[LIVING UPDATE] Anthropic IPO: Valuation Pushback, AI Compute Burn & Public Listing Outlook",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQRW4tSGppV2U0ZWtvaXBsQmlyaDVVLVFCSmJNMWdmMHpod0FWd25kUXRNQzFvZXJPTmhoQUNvMlFrQzI3NjBQVG9McWFPRHdUODhMbVItOGg4S0N3ZmJ4R2psZVd1aWFZM2M0aEY4R3VaYnFZWUxhOFZiRXAxTnc5UG9hMm1ERGpKbURkX3BWYzQ5UWl3THBFTDhWUWR0SVhUSWJsekpMZjM4OUZRQl9BVmY2djVKRENDSldCSUpOWmdvbHVK?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-06 03:59:55 AM IST"
+    },
+    {
       "id": 7624,
       "title": "Why South Korea's KOSPI Plunged 8%: Tech Sell-Off & Circuit Breaker Impact",
       "link": "https://ipobulletin.com/2026/11/south-korea-s-kospi-plunged.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/physicswallah-share-price-jumps-q2.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-05 06:59:44 AM IST"
-    },
-    {
-      "id": 7268,
-      "title": "[LIVING UPDATE] HGS India IPO: ₹30 GMP Peak, Issue Status & What Grey Market Signals",
-      "link": "https://ipowatch.in/hgs-india-ipo-gmp-today/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-05 05:58:17 AM IST"
-    },
-    {
-      "id": 6921,
-      "title": "[LIVING UPDATE] Vedant Poly Fabs IPO: Price Band ₹88–₹94, Dates, Lot Size & Issue Details",
-      "link": "https://ipocentral.in/vedant-poly-fabs-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-05 04:58:11 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-06 03:01:03 AM IST",
+  "last_updated_at": "2026-11-06 03:59:55 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 03:01:03 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 03:59:55 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-06T09:29:55+05:30",
+      "outcome": "published",
+      "reason": "#5833, #7631",
+      "run_id": "42159517758",
+      "run_number": "1847",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 183,
+        "posts": [
+          5833,
+          7631
+        ]
+      }
+    },
     {
       "at": "2026-11-06T08:31:04+05:30",
       "outcome": "published",
@@ -1234,25 +1254,6 @@
         "candidates": 138,
         "posts": [
           7294
-        ]
-      }
-    },
-    {
-      "at": "2026-11-01T20:27:49+05:30",
-      "outcome": "published",
-      "reason": "#7268",
-      "run_id": "41318658945",
-      "run_number": "1769",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 141,
-        "posts": [
-          7268
         ]
       }
     }
