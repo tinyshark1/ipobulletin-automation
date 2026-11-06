@@ -161,6 +161,12 @@
   "updated": "2026-10-28",
   "what_it_does": "workers in a manufacturing plant packaging consumer goods on high speed assembly lines"
  },
+ "iag q3 net profit": {
+  "confidence": "high",
+  "sector": "airlines",
+  "updated": "2026-11-06",
+  "what_it_does": "commercial passenger jetliner parked at an airport boarding gate with ground crew nearby"
+ },
  "igi q2 results pat": {
   "confidence": "high",
   "sector": "gemology",
