@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-11T06:58:51",
-   "slug": "black-opal-consultants-ipo-subscribed-6871x-allotment-status-v2",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "170796968f0f1717",
-   "story": "allotment",
-   "sector": null,
-   "scene_id": "product:it_services",
-   "setting": "in Surat",
-   "shot": "medium shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "management consultants around a conference table reviewing business charts on laptops in a modern office",
-   "hint_source": "profile",
-   "hint_sector": "it_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "BLACK OPAL CONSULTANTS \u00b7 IPO ALLOTMENT"
-  },
-  {
    "date": "2026-10-11T03:52:15",
    "slug": "ipo-data-api-what-automated-trends-mean-for-investment-strategy",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "IAG Q3 NET PROFIT \u00b7 Q3 RESULTS"
+  },
+  {
+   "date": "2026-11-06T12:59:29",
+   "slug": "us-stock-platforms-indians-brokerage",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "212424cc8d4a1391",
+   "story": "stock_move",
+   "sector": "exchanges",
+   "scene_id": "product:amc_broking",
+   "setting": "in Chennai",
+   "shot": "over-the-shoulder shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
+   "hint_source": "keyword",
+   "hint_sector": "amc_broking",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "US STOCK PLATFORMS FOR INDIANS \u00b7 SHARES"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 2.283
+  "2026-11": 2.35
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 37
+  "2026-11": 38
  },
- "provider_seq": 298,
+ "provider_seq": 299,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.017
+  "2026-11": 0.0174
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 23,
+   "vision": 24,
    "profile": 13
   }
  }

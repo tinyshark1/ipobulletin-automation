@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7675,
+      "title": "US Stock Platforms for Indians: Brokerage Fees, LRS Tax & Custody Safety",
+      "link": "https://ipobulletin.com/2026/11/us-stock-platforms-indians-brokerage.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-06 12:59:35 PM IST"
+    },
+    {
       "id": 7670,
       "title": "IAG Q3 Net Profit Drops 12%: Fuel Spikes & Airspace Headwinds Hit BA Parent",
       "link": "https://ipobulletin.com/2026/11/iag-q3-net-profit-drops.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQRW4tSGppV2U0ZWtvaXBsQmlyaDVVLVFCSmJNMWdmMHpod0FWd25kUXRNQzFvZXJPTmhoQUNvMlFrQzI3NjBQVG9McWFPRHdUODhMbVItOGg4S0N3ZmJ4R2psZVd1aWFZM2M0aEY4R3VaYnFZWUxhOFZiRXAxTnc5UG9hMm1ERGpKbURkX3BWYzQ5UWl3THBFTDhWUWR0SVhUSWJsekpMZjM4OUZRQl9BVmY2djVKRENDSldCSUpOWmdvbHVK?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-06 02:00:03 AM IST"
-    },
-    {
-      "id": 6921,
-      "title": "[LIVING UPDATE] Vedant Poly Fabs IPO: Price Band ₹88–₹94, Dates, Lot Size & Issue Details",
-      "link": "https://ipocentral.in/vedant-poly-fabs-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-05 02:58:11 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-06 12:00:38 PM IST",
+  "last_updated_at": "2026-11-06 12:59:35 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 12:00:38 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 12:59:35 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-06T18:29:35+05:30",
+      "outcome": "published",
+      "reason": "#7675",
+      "run_id": "42221580634",
+      "run_number": "1857",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 175,
+        "posts": [
+          7675
+        ]
+      }
+    },
     {
       "at": "2026-11-06T17:30:38+05:30",
       "outcome": "published",
@@ -1234,25 +1253,6 @@
         "candidates": 165,
         "posts": [
           7345
-        ]
-      }
-    },
-    {
-      "at": "2026-11-02T15:29:35+05:30",
-      "outcome": "published",
-      "reason": "#7338",
-      "run_id": "41424773024",
-      "run_number": "1782",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 167,
-        "posts": [
-          7338
         ]
       }
     }
