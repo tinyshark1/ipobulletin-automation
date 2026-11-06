@@ -1,4 +1,4 @@
-{"updated":"2026-11-05","sources":{"nse_main":{"ok":true,"fetched":"2026-11-05","rows":2630},"nse_sme":{"ok":true,"fetched":"2026-11-05","rows":582},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-11-06","sources":{"nse_main":{"ok":true,"fetched":"2026-11-06","rows":2630},"nse_sme":{"ok":true,"fetched":"2026-11-06","rows":583},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -2696,7 +2696,6 @@
 {"name":"Axiom Gas Engineering Limited","symbol":"AXIOMGAS","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Baba Food Processing (India) Limited","symbol":"BABAFP","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"B.A.G. Convergence Limited","symbol":"BAGDIGITAL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
-{"name":"Baheti Recycling Industries Limited","symbol":"BAHETI","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Balaji Phosphates Limited","symbol":"BALAJIPHOS","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Solve Plastic Products Limited","symbol":"BALCO","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Barflex Polyfilms Limited","symbol":"BARFLEX","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
@@ -2836,6 +2835,7 @@
 {"name":"Globesecure Technologies Limited","symbol":"GSTL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Gurunanak Agriculture India Limited","symbol":"GURUNANAK","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Happy Steels Limited","symbol":"HAPPY","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
+{"name":"HGS (India) Limited","symbol":"HGSINDIALT","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Hi-Green Carbon Limited","symbol":"HIGREEN","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Himalayan Solar Limited","symbol":"HIMALAYAN","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Hoac Foods India Limited","symbol":"HOACFOODS","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
@@ -2919,6 +2919,7 @@
 {"name":"Marushika Technology Limited","symbol":"MARUSHIKA","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Mason Infratech Limited","symbol":"MASON","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Master Components Limited","symbol":"MASTER","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
+{"name":"Maxwell Engineering Solutions Limited","symbol":"MAXENGS","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Maxposure Limited","symbol":"MAXPOSURE","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Maxvolt Energy Industries Limited","symbol":"MAXVOLT","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Mayasheel Ventures Limited","symbol":"MAYASHEEL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
