@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7649,
+      "title": "Indian Rupee Surges to 94.06/USD: Midterm Fallout, Crude Drop & Macro Impact",
+      "link": "https://ipobulletin.com/2026/11/indian-rupee-surges-usd-midterm.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-06 07:58:59 AM IST"
+    },
+    {
       "id": 7644,
       "title": "Sitaram Denims IPO: SEBI DRHP Filing, Textile Sector Growth & Offer Details",
       "link": "https://ipobulletin.com/2026/11/sitaram-denims-ipo-sebi-drhp.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/vedant-poly-fabs-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-05 11:00:00 AM IST"
-    },
-    {
-      "id": 6852,
-      "title": "[LIVING UPDATE] Bombay Coated & Special Steels IPO: ₹183 Cr Offer Opens Oct 29 & RHP Snapshot",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSlJHclhZeFFrVDZreXZ3V2ZYNGxjYUYzVlZUTzZlazMxczBuZjJaUXRBNGhjUnh3UlZPZHpsdzZKRExVeHJHNUF4WnU2RE5jZ0loOVljTzFpYTE1SHlvMVFxa2c5YWw0V1FjajRYRURTUFp2alJOZDlTYTAzT095c3VqaGFHdFJBUjlHbWV5QVprdjNiWDV1aA?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-05 09:57:57 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-06 06:59:14 AM IST",
+  "last_updated_at": "2026-11-06 07:58:59 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 06:59:14 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 07:58:59 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-06T13:28:59+05:30",
+      "outcome": "published",
+      "reason": "#7649",
+      "run_id": "42184206252",
+      "run_number": "1851",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 180,
+        "posts": [
+          7649
+        ]
+      }
+    },
     {
       "at": "2026-11-06T12:29:14+05:30",
       "outcome": "published",
@@ -1235,25 +1254,6 @@
         "candidates": 152,
         "posts": [
           6852
-        ]
-      }
-    },
-    {
-      "at": "2026-11-02T10:27:50+05:30",
-      "outcome": "published",
-      "reason": "#6921",
-      "run_id": "41391188412",
-      "run_number": "1776",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 146,
-        "posts": [
-          6921
         ]
       }
     }
