@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-10T15:49:27",
-   "slug": "ai-powered-rally-us-tech-bull-market-nears-4-year-mark-indias-tech-stocks-react",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "84a5850a3a31e1a7",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Kochi",
-   "shot": "high-angle overhead shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "AI-POWERED \u00b7 IPO"
-  },
-  {
    "date": "2026-10-11T01:49:23",
    "slug": "sunil-bharti-mittal-africa-big-kill-strategy-telecom-sector-outlook",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SEBI \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-06T09:00:21",
+   "slug": "india-government-bonds-rally-benchmark",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "17271317361e9660",
+   "story": "ipo_open",
+   "sector": "banking",
+   "scene_id": "product:financial_services",
+   "setting": "in Hyderabad",
+   "shot": "wide establishing shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "financial traders in a trading floor looking at stock charts on computer screens",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INDIA GOVERNMENT BONDS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 2.138
+  "2026-11": 2.177
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 34
+  "2026-11": 35
  },
- "provider_seq": 295,
+ "provider_seq": 296,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0146
+  "2026-11": 0.0156
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 20,
-   "profile": 11
+   "vision": 21,
+   "profile": 12
   }
  }
 }
