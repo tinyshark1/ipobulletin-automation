@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7644,
+      "title": "Sitaram Denims IPO: SEBI DRHP Filing, Textile Sector Growth & Offer Details",
+      "link": "https://ipobulletin.com/2026/11/sitaram-denims-ipo-sebi-drhp.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-06 06:59:14 AM IST"
+    },
+    {
       "id": 7197,
       "title": "[LIVING UPDATE] Maxwell Engineering Solutions IPO: SME Bidding, GMP Trends & Key Dates",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1KSVdYaXVkc1hNbW1kWHpwa0k5dnBpc1F2VjlUMlFxMVF3MTFCWW1ES29FV2N4a0dheDQ2TG5TNVBkUmJOWXk2YXhjeVVnOXpmZVhtaG5VcFJpaWNwbS1qYnZ3cl9oaXVIcWVOWVlYUlkxZw?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSlJHclhZeFFrVDZreXZ3V2ZYNGxjYUYzVlZUTzZlazMxczBuZjJaUXRBNGhjUnh3UlZPZHpsdzZKRExVeHJHNUF4WnU2RE5jZ0loOVljTzFpYTE1SHlvMVFxa2c5YWw0V1FjajRYRURTUFp2alJOZDlTYTAzT095c3VqaGFHdFJBUjlHbWV5QVprdjNiWDV1aA?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-05 09:57:57 AM IST"
-    },
-    {
-      "id": 6921,
-      "title": "[LIVING UPDATE] Vedant Poly Fabs IPO: Price Band ₹88–₹94, Dates, Lot Size & Issue Details",
-      "link": "https://ipocentral.in/vedant-poly-fabs-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-05 08:59:33 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-06 05:58:12 AM IST",
+  "last_updated_at": "2026-11-06 06:59:14 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 05:58:12 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 06:59:14 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-06T12:29:14+05:30",
+      "outcome": "published",
+      "reason": "#7644",
+      "run_id": "42177679083",
+      "run_number": "1850",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 186,
+        "posts": [
+          7644
+        ]
+      }
+    },
     {
       "at": "2026-11-06T11:28:12+05:30",
       "outcome": "published",
@@ -1235,25 +1254,6 @@
         "candidates": 146,
         "posts": [
           6921
-        ]
-      }
-    },
-    {
-      "at": "2026-11-02T09:29:12+05:30",
-      "outcome": "published",
-      "reason": "#7308",
-      "run_id": "41385772009",
-      "run_number": "1775",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 148,
-        "posts": [
-          7308
         ]
       }
     }

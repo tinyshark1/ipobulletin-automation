@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-10T13:49:33",
-   "slug": "africas-largest-ipo-exposing-cross-border-investment-barriers-market-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8e236bce4c29da46",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Pune",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a large company offering its shares to the public for the first time",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "AFRICA'S LARGEST \u00b7 IPO"
-  },
-  {
    "date": "2026-10-10T15:49:27",
    "slug": "ai-powered-rally-us-tech-bull-market-nears-4-year-mark-indias-tech-stocks-react",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "LARGE \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-06T06:59:09",
+   "slug": "sitaram-denims-ipo-sebi-drhp",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1171490d25306869",
+   "story": "ipo_open",
+   "sector": "textiles",
+   "scene_id": "sector:textiles:1",
+   "setting": "in Pune",
+   "shot": "high-angle overhead shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 2.071
+  "2026-11": 2.138
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 33
+  "2026-11": 34
  },
- "provider_seq": 294,
+ "provider_seq": 295,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0146
