@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7616,
+      "title": "South Eastern Coalfields IPO: DRHP Filed for 66.8 Cr Shares & Key Details",
+      "link": "https://ipobulletin.com/2026/11/south-eastern-coalfields-ipo-drhp.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-06 02:00:03 AM IST"
+    },
+    {
+      "id": 5833,
+      "title": "[LIVING UPDATE] Anthropic IPO: $1.5 Trillion Valuation Target Sparks Pushback",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQRW4tSGppV2U0ZWtvaXBsQmlyaDVVLVFCSmJNMWdmMHpod0FWd25kUXRNQzFvZXJPTmhoQUNvMlFrQzI3NjBQVG9McWFPRHdUODhMbVItOGg4S0N3ZmJ4R2psZVd1aWFZM2M0aEY4R3VaYnFZWUxhOFZiRXAxTnc5UG9hMm1ERGpKbURkX3BWYzQ5UWl3THBFTDhWUWR0SVhUSWJsekpMZjM4OUZRQl9BVmY2djVKRENDSldCSUpOWmdvbHVK?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-06 02:00:03 AM IST"
+    },
+    {
       "id": 6921,
       "title": "[LIVING UPDATE] Vedant Poly Fabs IPO: Price Band ₹88–₹94, Dates, Lot Size & Issue Details",
       "link": "https://ipocentral.in/vedant-poly-fabs-ipo-gmp-price-allotment/",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/mofsl-lakh-deployment-strategy-phased.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-05 03:00:10 AM IST"
-    },
-    {
-      "id": 7537,
-      "title": "Alcohol Stocks Rally: Policy Catalysts, Export Tariffs & Sector Outlook",
-      "link": "https://ipobulletin.com/2026/11/alcohol-stocks-rally-policy-catalysts.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-05 02:00:33 AM IST"
-    },
-    {
-      "id": 7268,
-      "title": "[LIVING UPDATE] HGS India IPO: ₹30 GMP Peak, Issue Status & What Grey Market Signals",
-      "link": "https://ipowatch.in/hgs-india-ipo-gmp-today/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-04 02:58:00 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-05 02:58:11 PM IST",
+  "last_updated_at": "2026-11-06 02:00:03 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-05 02:58:11 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 02:00:03 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-06T07:30:03+05:30",
+      "outcome": "published",
+      "reason": "#5833, #7616",
+      "run_id": "42147101600",
+      "run_number": "1845",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 184,
+        "posts": [
+          5833,
+          7616
+        ]
+      }
+    },
     {
       "at": "2026-11-05T20:28:11+05:30",
       "outcome": "published",
@@ -1232,27 +1252,6 @@
         "candidates": 143,
         "posts": [
           7281
-        ]
-      }
-    },
-    {
-      "at": "2026-11-01T18:32:20+05:30",
-      "outcome": "published",
-      "reason": "#7270",
-      "run_id": "41309012918",
-      "run_number": "1767",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [
-          7268
-        ],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 147,
-        "posts": [
-          7270
         ]
       }
     }

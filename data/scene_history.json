@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-10T11:11:12",
-   "slug": "upi-for-ipos-streamlining-applications-avoiding-common-pitfalls",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1d54c4a64707849a",
-   "story": "ipo_open",
-   "sector": "fintech_payments",
-   "scene_id": "product:fintech_payments",
-   "setting": "in Kochi",
-   "shot": "close-up detail shot",
-   "light": "overcast monsoon light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a phone making a payment at a shop counter",
-   "hint_source": "keyword",
-   "hint_sector": "fintech_payments",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "UPI FOR IPOS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-10T12:54:37",
    "slug": "anand-rathi-wealth-q2-results-dividend-impact-on-5-share-dip",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-06T01:59:56",
+   "slug": "south-eastern-coalfields-ipo-drhp",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "0f0f1f2f2f672767",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:coal_mining",
+   "setting": "in Ahmedabad",
+   "shot": "eye-level candid shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "underground miners operating heavy extraction machinery in a dark coal mine tunnel",
+   "hint_source": "profile",
+   "hint_sector": "coal_mining",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SOUTH EASTERN COALFIELDS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 1.965
+  "2026-11": 2.004
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 31
+  "2026-11": 32
  },
- "provider_seq": 292,
+ "provider_seq": 293,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0132
+  "2026-11": 0.0142
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 18,
-   "profile": 10
+   "vision": 19,
+   "profile": 11
   }
  }
 }
