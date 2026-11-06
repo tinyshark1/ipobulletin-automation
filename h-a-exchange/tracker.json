@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7624,
+      "title": "Why South Korea's KOSPI Plunged 8%: Tech Sell-Off & Circuit Breaker Impact",
+      "link": "https://ipobulletin.com/2026/11/south-korea-s-kospi-plunged.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-06 03:01:03 AM IST"
+    },
+    {
+      "id": 5766,
+      "title": "[LIVING UPDATE] GIFT Nifty in Focus 100 Points: Global Tech Rout & Asian Market Impact",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/its-time-to-celebrate-when-chips-are-down-nifty-it-soars-11-7-to-log-biggest-weekly-rally-since-2008/articleshow/135007166.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-06 03:01:03 AM IST"
+    },
+    {
       "id": 7616,
       "title": "South Eastern Coalfields IPO: DRHP Filed for 66.8 Cr Shares & Key Details",
       "link": "https://ipobulletin.com/2026/11/south-eastern-coalfields-ipo-drhp.html",
@@ -91,28 +105,34 @@
       "link": "https://ipocentral.in/vedant-poly-fabs-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-05 04:58:11 AM IST"
-    },
-    {
-      "id": 7549,
-      "title": "DRHP vs RHP Filings: Key Differences Between Draft and Final Prospectus",
-      "link": "https://ipobulletin.com/2026/11/drhp-vs-rhp-filings-key.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-05 04:04:25 AM IST"
-    },
-    {
-      "id": 7542,
-      "title": "MOFSL ₹1 Lakh Deployment Strategy: Phased Capital & Asset Allocation for Samvat 2083",
-      "link": "https://ipobulletin.com/2026/11/mofsl-lakh-deployment-strategy-phased.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-05 03:00:10 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-06 02:00:03 AM IST",
+  "last_updated_at": "2026-11-06 03:01:03 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 02:00:03 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 03:01:03 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-06T08:31:04+05:30",
+      "outcome": "published",
+      "reason": "#5766, #7624",
+      "run_id": "42153455879",
+      "run_number": "1846",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 183,
+        "posts": [
+          5766,
+          7624
+        ]
+      }
+    },
     {
       "at": "2026-11-06T07:30:03+05:30",
       "outcome": "published",
@@ -1233,25 +1253,6 @@
         "candidates": 141,
         "posts": [
           7268
-        ]
-      }
-    },
-    {
-      "at": "2026-11-01T19:35:23+05:30",
-      "outcome": "published",
-      "reason": "#7281",
-      "run_id": "41313676463",
-      "run_number": "1768",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 143,
-        "posts": [
-          7281
         ]
       }
     }
