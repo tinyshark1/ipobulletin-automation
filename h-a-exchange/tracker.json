@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7748,
+      "title": "BSE 200 Momentum: Nine Stocks Surge 14–19% in 5-Day Sensex Rally",
+      "link": "https://ipobulletin.com/2026/11/bse-momentum-nine-stocks-surge.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-07 10:59:53 AM IST"
+    },
+    {
       "id": 7739,
       "title": "Nasdaq Index in Focus: Tech Rebound Meets 4th Weekly Fall & Fed Bets",
       "link": "https://ipobulletin.com/2026/11/nasdaq-index-focus-tech-rebound.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/india-government-bonds-rally-benchmark.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-06 09:00:28 AM IST"
-    },
-    {
-      "id": 7649,
-      "title": "Indian Rupee Surges to 94.06/USD: Midterm Fallout, Crude Drop & Macro Impact",
-      "link": "https://ipobulletin.com/2026/11/indian-rupee-surges-usd-midterm.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-06 07:58:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-07 08:59:03 AM IST",
+  "last_updated_at": "2026-11-07 10:59:53 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-07 08:59:03 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-07 10:59:53 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-07T16:29:53+05:30",
+      "outcome": "published",
+      "reason": "#7748",
+      "run_id": "42366120887",
+      "run_number": "1873",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          7748
+        ]
+      }
+    },
     {
       "at": "2026-11-07T15:41:47+05:30",
       "outcome": "failed",
@@ -1220,25 +1239,6 @@
         "candidates": 181,
         "posts": [
           6852
-        ]
-      }
-    },
-    {
-      "at": "2026-11-03T14:02:32+05:30",
-      "outcome": "published",
-      "reason": "#7197",
-      "run_id": "41603905005",
-      "run_number": "1798",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 120,
-        "posts": [
-          7197
         ]
       }
     }

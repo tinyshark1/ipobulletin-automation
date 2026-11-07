@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-11T12:55:44",
-   "slug": "bonfiglioli-transmissions-ipo-ofs-structure-business-model-market-entry",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "db9d5d592c6cf57d",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:auto_parts",
-   "setting": "in Indore",
-   "shot": "close-up detail shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "engineers assembling gear motors, gearboxes, and industrial drive systems on a factory floor",
-   "hint_source": "profile",
-   "hint_sector": "auto_parts",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "BONFIGLIOLI TRANSMISSIONS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-11T13:49:42",
    "slug": "indian-equities-10-factors-to-watch-for-mondays-trading-session",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-07T10:59:47",
+   "slug": "bse-momentum-nine-stocks-surge",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1d3d265637272717",
+   "story": "market_wrap",
+   "sector": "exchanges",
+   "scene_id": "story:market_wrap:2",
+   "setting": "in Kochi",
+   "shot": "eye-level candid shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 2.724
+  "2026-11": 2.791
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 44
+  "2026-11": 45
  },
- "provider_seq": 305,
+ "provider_seq": 306,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0198
