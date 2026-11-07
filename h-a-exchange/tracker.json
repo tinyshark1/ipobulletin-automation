@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-07 02:03:17 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-11-07T20:31:17+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'Nifty 50: Global Cues, Key Levels & October 8 Market Outlook'; 'HGS (India) Limited' is listed on NSE (listing date not in the register); listing-day stories only run in the 7 days after listing; quality gate: near-duplicate of recent post 'Gold: Why Yell",
+      "run_id": "42383938467",
+      "run_number": "1877",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 167
+      }
+    },
+    {
       "at": "2026-11-07T19:33:17+05:30",
       "outcome": "published",
       "reason": "#7768",
@@ -1218,26 +1234,6 @@
         "candidates": 176,
         "posts": [
           7444
-        ]
-      }
-    },
-    {
-      "at": "2026-11-03T17:30:10+05:30",
-      "outcome": "published",
-      "reason": "#6408, #7437",
-      "run_id": "41631602297",
-      "run_number": "1802",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 176,
-        "posts": [
-          6408,
-          7437
         ]
       }
     }
