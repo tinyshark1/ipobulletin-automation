@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-11-06T21:09:48.013012+05:30",
-    "last_call_timestamp": "2026-11-06T21:09:48.013012+05:30",
-    "calls_today": 4,
-    "call_date_ist": "2026-11-06",
+    "updated_at": "2026-11-07T12:35:08.150767+05:30",
+    "last_call_timestamp": "2026-11-07T12:35:08.150767+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-11-07",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
