@@ -114,6 +114,24 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-07 10:59:53 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-11-07T17:35:50+05:30",
+      "outcome": "held",
+      "reason": "#7755: quality gate: advice language: investors should avoid",
+      "run_id": "42370303023",
+      "run_number": "1874",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 9,
+        "drafts": [
+          7755
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170
+      }
+    },
+    {
       "at": "2026-11-07T16:29:53+05:30",
       "outcome": "published",
       "reason": "#7748",
@@ -1220,25 +1238,6 @@
         "candidates": 177,
         "posts": [
           6536
-        ]
-      }
-    },
-    {
-      "at": "2026-11-03T14:27:51+05:30",
-      "outcome": "published",
-      "reason": "#6852",
-      "run_id": "41607043307",
-      "run_number": "1799",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 181,
-        "posts": [
-          6852
         ]
       }
     }
