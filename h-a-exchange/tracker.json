@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7739,
+      "title": "Nasdaq Index in Focus: Tech Rebound Meets 4th Weekly Fall & Fed Bets",
+      "link": "https://ipobulletin.com/2026/11/nasdaq-index-focus-tech-rebound.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-07 08:59:03 AM IST"
+    },
+    {
       "id": 7724,
       "title": "Wall Street Tech Plunge: What $5.7T AI Rout Means for Dalal Street",
       "link": "https://ipobulletin.com/2026/11/wall-street-tech-plunge-what.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/indian-rupee-surges-usd-midterm.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-06 07:58:59 AM IST"
-    },
-    {
-      "id": 7644,
-      "title": "Sitaram Denims IPO: SEBI DRHP Filing, Textile Sector Growth & Offer Details",
-      "link": "https://ipobulletin.com/2026/11/sitaram-denims-ipo-sebi-drhp.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-06 06:59:14 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-07 07:00:05 AM IST",
+  "last_updated_at": "2026-11-07 08:59:03 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-07 07:00:05 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-07 08:59:03 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-07T14:29:03+05:30",
+      "outcome": "published",
+      "reason": "#7739",
+      "run_id": "42357580913",
+      "run_number": "1871",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          7739
+        ]
+      }
+    },
     {
       "at": "2026-11-07T13:38:15+05:30",
       "outcome": "held",
@@ -1230,25 +1249,6 @@
         "candidates": 173,
         "posts": [
           7412
-        ]
-      }
-    },
-    {
-      "at": "2026-11-03T12:29:19+05:30",
-      "outcome": "published",
-      "reason": "#7406",
-      "run_id": "41593048996",
-      "run_number": "1796",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166,
-        "posts": [
-          7406
         ]
       }
     }
