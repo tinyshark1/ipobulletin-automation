@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-11T06:56:33",
-   "slug": "q2-earnings-week-hdfc-bank-it-majors-lead-129-companies-reporting",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "f36e5d6f6f676777",
-   "story": "results",
-   "sector": "banking",
-   "scene_id": "product:bank",
-   "setting": "in Delhi NCR",
-   "shot": "eye-level candid shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a modern bank branch interior with counters",
-   "hint_source": "keyword",
-   "hint_sector": "bank",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "Q2 EARNINGS WEEK \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-10-11T07:49:28",
    "slug": "sebi-aiml-guidelines-soon-reshaping-indian-capital-markets",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-07T04:00:15",
+   "slug": "india-forex-reserves-fall-bn",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "76765666566a6778",
+   "story": "regulation",
+   "sector": "banking",
+   "scene_id": "story:regulation:1",
+   "setting": "in Jaipur",
+   "shot": "low-angle shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "RUPEE \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 2.484
+  "2026-11": 2.551
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 40
+  "2026-11": 41
  },
- "provider_seq": 301,
+ "provider_seq": 302,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0184
