@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-11T07:49:28",
-   "slug": "sebi-aiml-guidelines-soon-reshaping-indian-capital-markets",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9e969693db4f2f00",
-   "story": "regulation",
-   "sector": "it_software",
-   "scene_id": "sector:it_software:1",
-   "setting": "in Hyderabad",
-   "shot": "high-angle overhead shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SEBI \u00b7 REGULATION"
-  },
-  {
    "date": "2026-10-11T09:50:11",
    "slug": "inwit-take-private-financing-signals-valuation-strategic-shifts",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "RUPEE \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-11-07T04:58:30",
+   "slug": "us-dollar-index-surges-jobs",
+   "model": "gemini-2.5-flash-image",
+   "dhash": "e7b7bfed2f45edf5",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:foreign_exchange",
+   "setting": "in Kolkata",
+   "shot": "eye-level candid shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "currency traders in a financial exchange office reviewing currency rates on computer monitors",
+   "hint_source": "profile",
+   "hint_sector": "foreign_exchange",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "US DOLLAR INDEX \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 2.551
+  "2026-11": 2.59
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 41
+  "2026-11": 42
  },
- "provider_seq": 302,
+ "provider_seq": 303,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0184
+  "2026-11": 0.0194
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 25,
-   "profile": 14
+   "vision": 26,
+   "profile": 15
   }
  }
 }

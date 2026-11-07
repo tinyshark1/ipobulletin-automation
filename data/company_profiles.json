@@ -431,6 +431,12 @@
   "updated": "2026-10-16",
   "what_it_does": "musicians recording vocals in a soundproof studio, a mixing engineer at a console, and a video editor cutting footage"
  },
+ "us dollar index": {
+  "confidence": "high",
+  "sector": "foreign_exchange",
+  "updated": "2026-11-07",
+  "what_it_does": "currency traders in a financial exchange office reviewing currency rates on computer monitors"
+ },
  "us dollar weekly loss": {
   "confidence": "high",
   "sector": "financial_services",
