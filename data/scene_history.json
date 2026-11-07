@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-11T15:50:17",
-   "slug": "ntpc-equity-partnership-drive-targets-co-generation-growth-efficiency",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "330f2e2686e72f0f",
-   "story": "ipo_open",
-   "sector": "power_steel",
-   "scene_id": "product:power",
-   "setting": "in Kolkata",
-   "shot": "eye-level candid shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "engineers in hard hats and safety vests inspecting large industrial turbines and heat exchangers in a power plant",
-   "hint_source": "profile",
-   "hint_sector": "power",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "NTPC \u00b7 IPO"
-  },
-  {
    "date": "2026-10-12T01:53:53",
    "slug": "indian-it-re-evaluating-green-card-impact-us-immigration-policy",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-07T14:03:11",
+   "slug": "pre-ipo-lock-in-expiry-explained-sebi",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "757565747c466525",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "story:guide:1",
+   "setting": "in Kolkata",
+   "shot": "over-the-shoulder shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 2.83
+  "2026-11": 2.897
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 46
+  "2026-11": 47
  },
- "provider_seq": 307,
+ "provider_seq": 308,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0198
