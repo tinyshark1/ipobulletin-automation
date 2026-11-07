@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-11T09:50:11",
-   "slug": "inwit-take-private-financing-signals-valuation-strategic-shifts",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "247c68c8b97c2caf",
-   "story": "ipo_open",
-   "sector": "telecom",
-   "scene_id": "product:telecom",
-   "setting": "in Indore",
-   "shot": "medium shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "engineers on a tall lattice tower installing or maintaining cellular antennas and microwave dishes",
-   "hint_source": "profile",
-   "hint_sector": "telecom",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "INWIT \u00b7 IPO"
-  },
-  {
    "date": "2026-10-11T10:50:43",
    "slug": "october-ipo-pipeline-jio-zetwerk-lead-wave-of-over-a-dozen-new-issues",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "US DOLLAR INDEX \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-07T06:59:59",
+   "slug": "wall-street-tech-plunge-what",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "e6c3d3d3a28bd98f",
+   "story": "market_wrap",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Indore",
+   "shot": "low-angle shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WALL STREET TECH \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 2.59
+  "2026-11": 2.657
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 42
+  "2026-11": 43
  },
- "provider_seq": 303,
+ "provider_seq": 304,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0194
+  "2026-11": 0.0198
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 26,
+   "vision": 27,
    "profile": 15
   }
  }

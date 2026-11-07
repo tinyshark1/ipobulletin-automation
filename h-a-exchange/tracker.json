@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7724,
+      "title": "Wall Street Tech Plunge: What $5.7T AI Rout Means for Dalal Street",
+      "link": "https://ipobulletin.com/2026/11/wall-street-tech-plunge-what.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-07 07:00:05 AM IST"
+    },
+    {
       "id": 7719,
       "title": "Angel One Diwali Stock Picks: Key Sectors & Up to 50% Upside Targets",
       "link": "https://ipobulletin.com/2026/11/angel-one-diwali-stock-picks.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/sitaram-denims-ipo-sebi-drhp.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-06 06:59:14 AM IST"
-    },
-    {
-      "id": 7197,
-      "title": "[LIVING UPDATE] Maxwell Engineering Solutions IPO: SME Bidding, GMP Trends & Key Dates",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1KSVdYaXVkc1hNbW1kWHpwa0k5dnBpc1F2VjlUMlFxMVF3MTFCWW1ES29FV2N4a0dheDQ2TG5TNVBkUmJOWXk2YXhjeVVnOXpmZVhtaG5VcFJpaWNwbS1qYnZ3cl9oaXVIcWVOWVlYUlkxZw?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-06 05:58:12 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-07 05:59:17 AM IST",
+  "last_updated_at": "2026-11-07 07:00:05 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-07 05:59:17 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-07 07:00:05 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-07T12:30:05+05:30",
+      "outcome": "published",
+      "reason": "#7724",
+      "run_id": "42349224805",
+      "run_number": "1868",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          7724
+        ]
+      }
+    },
     {
       "at": "2026-11-07T11:29:17+05:30",
       "outcome": "published",
@@ -1234,25 +1253,6 @@
         "candidates": 163,
         "posts": [
           6921
-        ]
-      }
-    },
-    {
-      "at": "2026-11-03T09:28:55+05:30",
-      "outcome": "published",
-      "reason": "#7391",
-      "run_id": "41575183878",
-      "run_number": "1793",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 168,
-        "posts": [
-          7391
         ]
       }
     }
