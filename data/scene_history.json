@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-11T04:51:21",
-   "slug": "neogrowth-85-cr-capital-boost-what-msme-lending-means-for-future-growth",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "bccdc99e9ecd4723",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:pharma",
-   "setting": "in Hyderabad",
-   "shot": "eye-level candid shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "small business owners reviewing loan documents with a financial advisor in a modern office, a tablet displaying financial data on a desk",
-   "hint_source": "profile",
-   "hint_sector": "pharma",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "NEOGROWTH \u00b7 IPO"
-  },
-  {
    "date": "2026-10-11T06:56:33",
    "slug": "q2-earnings-week-hdfc-bank-it-majors-lead-129-companies-reporting",
    "model": "gemini-2.5-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ANGEL ONE MARKET \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-07T01:58:46",
+   "slug": "nasdaq-rebounds-chip-equities-recover",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0993773236777333",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:2",
+   "setting": "in Kolkata",
+   "shot": "medium shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 2.417
+  "2026-11": 2.484
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 39
+  "2026-11": 40
  },
- "provider_seq": 300,
+ "provider_seq": 301,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0184

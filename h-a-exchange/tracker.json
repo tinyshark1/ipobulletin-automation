@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7698,
+      "title": "Nasdaq Rebounds 1.73%: Chip Equities Recover as Nvidia Surges Over 7%",
+      "link": "https://ipobulletin.com/2026/11/nasdaq-rebounds-chip-equities-recover.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-07 01:58:52 AM IST"
+    },
+    {
       "id": 7685,
       "title": "Angel One Market Share Gains: Active Clients Hit 6.99M as Q2 Revenue Rises 18.7%",
       "link": "https://ipobulletin.com/2026/11/angel-one-market-share-gains.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/south-korea-s-kospi-plunged.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-06 03:01:03 AM IST"
-    },
-    {
-      "id": 5766,
-      "title": "[LIVING UPDATE] GIFT Nifty in Focus 100 Points: Global Tech Rout & Asian Market Impact",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/its-time-to-celebrate-when-chips-are-down-nifty-it-soars-11-7-to-log-biggest-weekly-rally-since-2008/articleshow/135007166.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-06 03:01:03 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-06 02:59:41 PM IST",
+  "last_updated_at": "2026-11-07 01:58:52 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-06 02:59:41 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-07 01:58:52 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-07T07:28:52+05:30",
+      "outcome": "published",
+      "reason": "#7698",
+      "run_id": "42326715046",
+      "run_number": "1863",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 175,
+        "posts": [
+          7698
+        ]
+      }
+    },
     {
       "at": "2026-11-06T20:29:42+05:30",
       "outcome": "published",
@@ -1233,26 +1252,6 @@
           6288,
           7036,
           7368
-        ]
-      }
-    },
-    {
-      "at": "2026-11-02T18:30:28+05:30",
-      "outcome": "published",
-      "reason": "#6408, #7359",
-      "run_id": "41448815441",
-      "run_number": "1785",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166,
-        "posts": [
-          6408,
-          7359
         ]
       }
     }
