@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-11T10:50:43",
-   "slug": "october-ipo-pipeline-jio-zetwerk-lead-wave-of-over-a-dozen-new-issues",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "212343531d07090d",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "product:finance",
-   "setting": "in Hyderabad",
-   "shot": "over-the-shoulder shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a financial newspaper with a headline about upcoming stock market listings, and a pen",
-   "hint_source": "profile",
-   "hint_sector": "finance",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "OCTOBER \u00b7 IPO"
-  },
-  {
    "date": "2026-10-11T12:55:44",
    "slug": "bonfiglioli-transmissions-ipo-ofs-structure-business-model-market-entry",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WALL STREET TECH \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-07T08:08:13",
+   "slug": "listing-day-price-bands-sebi",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0b3011198d86a364",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "sector:exchanges:0",
+   "setting": "in Delhi NCR",
+   "shot": "eye-level candid shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 2.657
+  "2026-11": 2.724
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 43
+  "2026-11": 44
  },
- "provider_seq": 304,
+ "provider_seq": 305,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0198

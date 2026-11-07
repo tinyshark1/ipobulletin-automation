@@ -44,15 +44,6 @@
   "name": "A-One Steels India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AONESTEELS&series=EQ&type=Past"
  },
- "ardee": {
-  "dates": [
-   "2026-08-05",
-   "2026-08-07",
-   "2026-08-12"
-  ],
-  "name": "Ardee Industries Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ARDEE&series=EQ&type=Past"
- },
  "armeeinfotech": {
   "dates": [
    "2026-09-23",

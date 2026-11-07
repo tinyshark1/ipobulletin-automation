@@ -114,6 +114,24 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-07 07:00:05 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-11-07T13:38:15+05:30",
+      "outcome": "held",
+      "reason": "#7734: IPO date(s) not found in the source dossier or exchange feed: 6 Nov (held as draft for review)",
+      "run_id": "42353344685",
+      "run_number": "1870",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 10,
+        "drafts": [
+          7734
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 172
+      }
+    },
+    {
       "at": "2026-11-07T13:16:46+05:30",
       "outcome": "no_candidate",
       "reason": "fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics; quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibited claim 'T+6'. Per SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2; quality gate: near-duplicate of recent post 'HGS India IPO",
@@ -1231,25 +1249,6 @@
         "candidates": 166,
         "posts": [
           7406
-        ]
-      }
-    },
-    {
-      "at": "2026-11-03T11:28:42+05:30",
-      "outcome": "published",
-      "reason": "#7268",
-      "run_id": "41586879135",
-      "run_number": "1795",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166,
-        "posts": [
-          7268
         ]
       }
     }
