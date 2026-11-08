@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7806,
+      "title": "Demystifying Retail IPO Allotments: SEBI Lot Rules & Allocation Mechanics",
+      "link": "https://ipobulletin.com/2026/11/demystifying-retail-ipo-allotments-sebi.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-08 06:02:02 AM IST"
+    },
+    {
+      "id": 5203,
+      "title": "[LIVING UPDATE] Why Tata Motors PV Shares Are Surging: Q2 Results & Sector Rally Impact",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOamJUOFBpeGRYdWYzdE5HNFd5VV9nT1lPTG9ucElaNXY1NzZGa190Vm43U3pxd0xRQk1ablFCLVE5dUozWHMtSHhxUE55X1BjZUx5MEFsUy1zN0FIQ1c4by1tSGlBVmE5cDQ0a1ZYWFo0VHFUdmRsQVp4RU1FUC02bm1aM1pGbEV5d0NuS2xncWhRR2JJd1BQWDR5bk9OeG0w?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-08 06:02:02 AM IST"
+    },
+    {
+      "id": 6822,
+      "title": "[LIVING UPDATE] Muhurat Trading 2026: Brokerage Stock Picks Across Sectors for Samvat 2083",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/diwali-stock-picks-axis-picks-eternal-hindalco-7-other-stocks-with-upside-potential-of-up-to-20-see-full-list/slideshow/135228028.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-08 06:02:02 AM IST"
+    },
+    {
       "id": 7798,
       "title": "Nifty Reclaims 25,000: Muhurat Trading Setups, Key Stocks & Market Outlook",
       "link": "https://ipobulletin.com/2026/11/nifty-reclaims-muhurat-trading-setups.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/11/india-forex-reserves-fall-bn.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-07 04:00:21 AM IST"
-    },
-    {
-      "id": 7704,
-      "title": "Himadri Speciality Chemical: Motilal Oswal Projects 37% Upside on Growth Triggers",
-      "link": "https://ipobulletin.com/2026/11/himadri-speciality-chemical-motilal-oswal.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-07 03:01:57 AM IST"
-    },
-    {
-      "id": 7698,
-      "title": "Nasdaq Rebounds 1.73%: Chip Equities Recover as Nvidia Surges Over 7%",
-      "link": "https://ipobulletin.com/2026/11/nasdaq-rebounds-chip-equities-recover.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-07 01:58:52 AM IST"
-    },
-    {
-      "id": 7685,
-      "title": "Angel One Market Share Gains: Active Clients Hit 6.99M as Q2 Revenue Rises 18.7%",
-      "link": "https://ipobulletin.com/2026/11/angel-one-market-share-gains.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-06 02:59:41 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-08 04:59:06 AM IST",
+  "last_updated_at": "2026-11-08 06:02:02 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-08 04:59:06 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-08 06:02:02 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-08T11:32:02+05:30",
+      "outcome": "published",
+      "reason": "#6822, #5203, #7806",
+      "run_id": "42452704932",
+      "run_number": "1885",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 3,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 160,
+        "posts": [
+          6822,
+          5203,
+          7806
+        ]
+      }
+    },
     {
       "at": "2026-11-08T10:29:06+05:30",
       "outcome": "published",
@@ -1218,25 +1239,6 @@
         "candidates": 175,
         "posts": [
           7475
-        ]
-      }
-    },
-    {
-      "at": "2026-11-04T08:28:58+05:30",
-      "outcome": "published",
-      "reason": "#7467",
-      "run_id": "41763947867",
-      "run_number": "1810",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          7467
         ]
       }
     }
