@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-12T01:53:53",
-   "slug": "indian-it-re-evaluating-green-card-impact-us-immigration-policy",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b777d2df8f9f9397",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:it_services",
-   "setting": "in Surat",
-   "shot": "low-angle shot",
-   "light": "bright midday light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "management consultants around a conference table reviewing charts on laptops",
-   "hint_source": "profile",
-   "hint_sector": "it_services",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "INDIAN IT \u00b7 IPO"
-  },
-  {
    "date": "2026-10-12T02:59:54",
    "slug": "hcltech-q2-results-revenue-margins-it-sector-outlook-in-focus",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-08T02:04:18",
+   "slug": "sme-ipo-market-makers-mandatory",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6f7f776b4f1f4f3b",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "story:guide:0",
+   "setting": "in Indore",
+   "shot": "close-up detail shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 2.897
+  "2026-11": 2.964
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 47
+  "2026-11": 48
  },
- "provider_seq": 308,
+ "provider_seq": 309,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0198
