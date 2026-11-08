@@ -221,6 +221,12 @@
   "updated": "2026-11-02",
   "what_it_does": "financial traders at computer terminals in a trading room analyzing bond yield charts"
  },
+ "jio financial q2 results net sales": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-11-08",
+  "what_it_does": "bank loan officers reviewing financial portfolio charts on desktop computers in an office"
+ },
  "jio platforms": {
   "confidence": "high",
   "sector": "telecommunications",

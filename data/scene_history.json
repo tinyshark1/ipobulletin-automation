@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-12T05:58:23",
-   "slug": "lenskart-solutions-block-deal-triggers-5-dip-alpha-wave-exits-growth-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4eb67a4ae67635c4",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:retail",
-   "setting": "in Delhi NCR",
-   "shot": "eye-level candid shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "opticians in a retail store helping customers try on different styles of eyeglasses and sunglasses",
-   "hint_source": "profile",
-   "hint_sector": "retail",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "LENSKART SOLUTIONS: BLOCK DEAL \u00b7 IPO"
-  },
-  {
    "date": "2026-10-12T06:31:56",
    "slug": "zetwerk-ipo-26b-valuation-target-growth-strategy-investor-outlook",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-08T07:00:02",
+   "slug": "jio-financial-q2-results-net",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "34101a3a234777ee",
+   "story": "results",
+   "sector": "nbfc",
+   "scene_id": "product:nbfc",
+   "setting": "in Ahmedabad",
+   "shot": "eye-level candid shot",
+   "light": "warm tungsten interior light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "bank loan officers reviewing financial portfolio charts on desktop computers in an office",
+   "hint_source": "profile",
+   "hint_sector": "nbfc",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "JIO FINANCIAL Q2 RESULTS: NET \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 3.098
+  "2026-11": 3.165
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 50
+  "2026-11": 51
  },
- "provider_seq": 311,
+ "provider_seq": 312,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0198
+  "2026-11": 0.0208
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 27,
-   "profile": 15
+   "vision": 28,
+   "profile": 16
   }
  }
 }
