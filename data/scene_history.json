@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-12T08:59:34",
-   "slug": "ravita-engg-ipo-price-band-105112-issue-size-key-offer-details",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "43676f45868ec6ce",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:infrastructure",
-   "setting": "in Pune",
-   "shot": "low-angle shot",
-   "light": "bright midday light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "engineers installing large metal ventilation ducts and air conditioning units in a commercial building",
-   "hint_source": "profile",
-   "hint_sector": "infrastructure",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "RAVITA ENGG \u00b7 IPO"
-  },
-  {
    "date": "2026-10-12T10:54:09",
    "slug": "swaraj-engines-q2-profit-surge-lifts-shares-15-whats-driving-growth",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ICICI BANK & DIVI'S LABS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-08T10:58:51",
+   "slug": "tata-steel-share-price-rallies",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4dc7c58ccdcdc1d9",
+   "story": "results",
+   "sector": "power_steel",
+   "scene_id": "product:steel",
+   "setting": "in Indore",
+   "shot": "close-up detail shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "molten steel pouring from a ladle in a steel plant with orange sparks",
+   "hint_source": "keyword",
+   "hint_sector": "steel",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "TATA STEEL SHARE PRICE \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 3.299
+  "2026-11": 3.366
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 53
+  "2026-11": 54
  },
- "provider_seq": 314,
+ "provider_seq": 315,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0212
+  "2026-11": 0.0216
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 29,
+   "vision": 30,
    "profile": 16
   }
  }
