@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7798,
+      "title": "Nifty Reclaims 25,000: Muhurat Trading Setups, Key Stocks & Market Outlook",
+      "link": "https://ipobulletin.com/2026/11/nifty-reclaims-muhurat-trading-setups.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-08 04:59:06 AM IST"
+    },
+    {
       "id": 7792,
       "title": "Navigating IPO Allotment: Step-by-Step Verification Guide for Investors",
       "link": "https://ipobulletin.com/2026/11/navigating-ipo-allotment-step-by-step-verification.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/angel-one-market-share-gains.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-06 02:59:41 PM IST"
-    },
-    {
-      "id": 7680,
-      "title": "Tata Sons Listing Under Scrutiny: Bombay HC Plea Pushes RBI NBFC Mandate",
-      "link": "https://ipobulletin.com/2026/11/tata-sons-listing-scrutiny-bombay.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-06 01:59:06 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-08 04:03:04 AM IST",
+  "last_updated_at": "2026-11-08 04:59:06 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-08 04:03:04 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-08 04:59:06 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-08T10:29:06+05:30",
+      "outcome": "published",
+      "reason": "#7798",
+      "run_id": "42448798160",
+      "run_number": "1884",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 151,
+        "posts": [
+          7798
+        ]
+      }
+    },
     {
       "at": "2026-11-08T09:33:05+05:30",
       "outcome": "published",
@@ -1218,25 +1237,6 @@
         "candidates": 175,
         "posts": [
           7467
-        ]
-      }
-    },
-    {
-      "at": "2026-11-04T07:30:02+05:30",
-      "outcome": "published",
-      "reason": "#7461",
-      "run_id": "41757496314",
-      "run_number": "1809",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 172,
-        "posts": [
-          7461
         ]
       }
     }

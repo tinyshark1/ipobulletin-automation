@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-12T03:56:22",
-   "slug": "moonshot-shareholder-dispute-settlement-talks-ipo-valuation-impact",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "13330f1f06071244",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:3",
-   "setting": "in Chennai",
-   "shot": "over-the-shoulder shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-10-12T05:58:23",
    "slug": "lenskart-solutions-block-deal-triggers-5-dip-alpha-wave-exits-growth-outlook",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-08T04:59:00",
+   "slug": "nifty-reclaims-muhurat-trading-setups",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7f37960e76d3031f",
+   "story": "market_wrap",
+   "sector": "exchanges",
+   "scene_id": "story:market_wrap:1",
+   "setting": "in Lucknow",
+   "shot": "eye-level candid shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 3.031
+  "2026-11": 3.098
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 49
+  "2026-11": 50
  },
- "provider_seq": 310,
+ "provider_seq": 311,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0198
