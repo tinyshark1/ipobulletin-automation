@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7855,
+      "title": "Coca-Cola India Bottler IPO: ₹9,500 Cr DRHP Filed, OFS Details & FY26 Metrics",
+      "link": "https://ipobulletin.com/2026/11/coca-cola-india-bottler-ipo-drhp.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-08 03:00:42 PM IST"
+    },
+    {
+      "id": 6822,
+      "title": "[LIVING UPDATE] Muhurat Trading 2026: Top Broker Picks for Samvat 2083 & Sector Analysis",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/diwali-stock-picks-axis-picks-eternal-hindalco-7-other-stocks-with-upside-potential-of-up-to-20-see-full-list/slideshow/135228028.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-08 03:00:42 PM IST"
+    },
+    {
       "id": 7849,
       "title": "Lending IPO Valuations: Why Price-to-Book Outweighs P/E for Banks & NBFCs",
       "link": "https://ipobulletin.com/2026/11/lending-ipo-valuations-price-to-book-outweighs.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/navigating-ipo-allotment-step-by-step-verification.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-08 04:03:04 AM IST"
-    },
-    {
-      "id": 7785,
-      "title": "Global AI Rout: Capital Rotates to India as Nifty Holds 25,000 Mark",
-      "link": "https://ipobulletin.com/2026/11/global-ai-rout-capital-rotates.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-08 02:58:41 AM IST"
-    },
-    {
-      "id": 7779,
-      "title": "SME IPO Market Makers: Mandatory Liquidity Rules, SEBI Norms & Cost Impact",
-      "link": "https://ipobulletin.com/2026/11/sme-ipo-market-makers-mandatory.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-08 02:04:25 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-08 02:03:30 PM IST",
+  "last_updated_at": "2026-11-08 03:00:42 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-08 02:03:30 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-08 03:00:42 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-08T20:30:42+05:30",
+      "outcome": "published",
+      "reason": "#6822, #7855",
+      "run_id": "42492271098",
+      "run_number": "1894",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 133,
+        "posts": [
+          6822,
+          7855
+        ]
+      }
+    },
     {
       "at": "2026-11-08T19:33:30+05:30",
       "outcome": "published",
@@ -1220,25 +1240,6 @@
         "candidates": 181,
         "posts": [
           7520
-        ]
-      }
-    },
-    {
-      "at": "2026-11-04T17:29:14+05:30",
-      "outcome": "published",
-      "reason": "#7515",
-      "run_id": "41825071338",
-      "run_number": "1820",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          7515
         ]
       }
     }
