@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7817,
+      "title": "Pradeepit Global Consulting IPO: DRHP Filed with SEBI & Market Review",
+      "link": "https://ipobulletin.com/2026/11/pradeepit-global-consulting-ipo-drhp.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-08 07:56:31 AM IST"
+    },
+    {
       "id": 7812,
       "title": "Jio Financial Q2 Results: Net Sales Jump 73% to ₹1,699 Cr, Share Price Analysis",
       "link": "https://ipobulletin.com/2026/11/jio-financial-q2-results-net.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/angel-one-diwali-stock-picks.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-07 05:59:17 AM IST"
-    },
-    {
-      "id": 7714,
-      "title": "US Dollar Index Surges: 165,000 Jobs Print Lifts Fed Rate Hike Odds",
-      "link": "https://ipobulletin.com/2026/11/us-dollar-index-surges-jobs.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-07 04:58:34 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-08 07:00:08 AM IST",
+  "last_updated_at": "2026-11-08 07:56:31 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-08 07:00:08 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-08 07:56:31 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-08T13:26:31+05:30",
+      "outcome": "published",
+      "reason": "#7817",
+      "run_id": "42460679208",
+      "run_number": "1887",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 108,
+        "posts": [
+          7817
+        ]
+      }
+    },
     {
       "at": "2026-11-08T12:30:08+05:30",
       "outcome": "published",
@@ -1220,25 +1239,6 @@
         "candidates": 168,
         "posts": [
           7268
-        ]
-      }
-    },
-    {
-      "at": "2026-11-04T10:27:45+05:30",
-      "outcome": "published",
-      "reason": "#6921",
-      "run_id": "41776189749",
-      "run_number": "1812",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 179,
-        "posts": [
-          6921
         ]
       }
     }

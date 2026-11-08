@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-12T06:31:56",
-   "slug": "zetwerk-ipo-26b-valuation-target-growth-strategy-investor-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b0b0124626a6aead",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:manufacturing",
-   "setting": "in Delhi NCR",
-   "shot": "high-angle overhead shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a factory floor with workers operating machinery, alongside a computer screen displaying a digital marketplace connecting manufacturers",
-   "hint_source": "profile",
-   "hint_sector": "manufacturing",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ZETWERK \u00b7 IPO"
-  },
-  {
    "date": "2026-10-12T08:55:47",
    "slug": "why-63-moons-tech-surged-12-subsidiarys-fy27-guidance-boost",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "JIO FINANCIAL Q2 RESULTS: NET \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-08T07:56:25",
+   "slug": "pradeepit-global-consulting-ipo-drhp",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "d30f1f4b891f6688",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "story:ipo_open:0",
+   "setting": "in Hyderabad",
+   "shot": "close-up detail shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 3.165
+  "2026-11": 3.232
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 51
+  "2026-11": 52
  },
- "provider_seq": 312,
+ "provider_seq": 313,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0208
