@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-12T11:55:24",
-   "slug": "equity-mutual-funds-38306-cr-inflow-signals-investor-confidence",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1f2d3b0bcfcf2f93",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:amc_broking",
-   "setting": "in Kolkata",
-   "shot": "eye-level candid shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "an investor checking a -fund app on a tablet at home",
-   "hint_source": "keyword",
-   "hint_sector": "amc_broking",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "EQUITY MUTUAL FUNDS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-12T13:58:52",
    "slug": "icici-prudential-amc-q2-profit-up-6-30-dividend-declared",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "FPI INFLOWS \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-11-08T14:03:25",
+   "slug": "lending-ipo-valuations-price-to-book-outweighs",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "db5b6fc78c393d9c",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Indore",
+   "shot": "high-angle overhead shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 3.433
+  "2026-11": 3.5
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 55
+  "2026-11": 56
  },
- "provider_seq": 316,
+ "provider_seq": 317,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.022
