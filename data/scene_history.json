@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-12T10:54:09",
-   "slug": "swaraj-engines-q2-profit-surge-lifts-shares-15-whats-driving-growth",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "07675bca92c5c9c2",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:auto_parts",
-   "setting": "in Mumbai",
-   "shot": "over-the-shoulder shot",
-   "light": "bright midday light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "engine blocks on an assembly line with robotic arms and technicians in protective gear",
-   "hint_source": "profile",
-   "hint_sector": "auto_parts",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SWARAJ ENGINES: Q2 PROFIT \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-10-12T11:55:24",
    "slug": "equity-mutual-funds-38306-cr-inflow-signals-investor-confidence",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "TATA STEEL SHARE PRICE \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-08T12:58:45",
+   "slug": "fpi-inflows-surge-injected-as",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "64349f99a64e1c39",
+   "story": "stock_move",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Hyderabad",
+   "shot": "high-angle overhead shot",
+   "light": "bright midday light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "FPI INFLOWS \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 3.366
+  "2026-11": 3.433
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 54
+  "2026-11": 55
  },
- "provider_seq": 315,
+ "provider_seq": 316,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0216
+  "2026-11": 0.022
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 30,
+   "vision": 31,
    "profile": 16
   }
  }
