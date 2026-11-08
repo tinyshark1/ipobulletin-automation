@@ -1,4 +1,4 @@
-{"updated":"2026-11-07","sources":{"nse_main":{"ok":true,"fetched":"2026-11-07","rows":2630},"nse_sme":{"ok":true,"fetched":"2026-11-07","rows":583},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-11-08","sources":{"nse_main":{"ok":true,"fetched":"2026-11-08","rows":2632},"nse_sme":{"ok":true,"fetched":"2026-11-08","rows":584},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -1688,6 +1688,7 @@
 {"name":"Oriental Rail Infrastructure Limited","symbol":"ORIRAIL","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
 {"name":"The Orissa Minerals Development Company Limited","symbol":"ORISSAMINE","exchange":"NSE","board":"main","listed":"2010-09-29","source":"nse_main","first_seen":null},
 {"name":"Orkla India Limited","symbol":"ORKLAINDIA","exchange":"NSE","board":"main","listed":"2025-11-06","source":"nse_main","first_seen":null},
+{"name":"Ortel Communications Limited","symbol":"ORTEL","exchange":"NSE","board":"main","listed":"2015-03-19","source":"nse_main","first_seen":null},
 {"name":"ORTIN GLOBAL LIMITED","symbol":"ORTINGLOBE","exchange":"NSE","board":"main","listed":"2021-03-30","source":"nse_main","first_seen":null},
 {"name":"Osia Hyper Retail Limited","symbol":"OSIAHYPER","exchange":"NSE","board":"main","listed":"2022-12-01","source":"nse_main","first_seen":null},
 {"name":"Oswal Agro Mills Limited","symbol":"OSWALAGRO","exchange":"NSE","board":"main","listed":"1995-03-29","source":"nse_main","first_seen":null},
@@ -2492,6 +2493,7 @@
 {"name":"Vedanta Limited","symbol":"VEDL","exchange":"NSE","board":"main","listed":"1998-05-13","source":"nse_main","first_seen":null},
 {"name":"Vedanta Power Limited","symbol":"VEDPOWER","exchange":"NSE","board":"main","listed":"2026-06-15","source":"nse_main","first_seen":null},
 {"name":"Veedol Corporation Limited","symbol":"VEEDOL","exchange":"NSE","board":"main","listed":"2007-01-16","source":"nse_main","first_seen":null},
+{"name":"Veefin Solutions Limited","symbol":"VEEFIN","exchange":"NSE","board":"main","listed":"2026-11-11","source":"nse_main","first_seen":null},
 {"name":"Veegaland Developers Limited","symbol":"VEEGALAND","exchange":"NSE","board":"main","listed":"2026-09-18","source":"nse_main","first_seen":null},
 {"name":"Veljan Denison Limited","symbol":"VELJAN","exchange":"NSE","board":"main","listed":"2026-04-20","source":"nse_main","first_seen":null},
 {"name":"Venky's (India) Limited","symbol":"VENKEYS","exchange":"NSE","board":"main","listed":"2003-07-28","source":"nse_main","first_seen":null},
@@ -3196,6 +3198,7 @@
 {"name":"V Marc India Limited","symbol":"VMARCIND","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Vinit Mobile Limited","symbol":"VMOBILE","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Voler Car Limited","symbol":"VOLERCAR","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
+{"name":"Vedant Poly Fabs Limited","symbol":"VPFL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"V R Infraspace Limited","symbol":"VR","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Vadivarhe Speciality Chemicals Limited","symbol":"VSCL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Walpar Nutritions Limited","symbol":"WALPAR","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
