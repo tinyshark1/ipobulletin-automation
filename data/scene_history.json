@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-13T05:54:30",
-   "slug": "hd-fire-protect-ipo-15-subscribed-32-gmp-valuation-insights",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8e96d6b5d9cbda06",
-   "story": "gmp",
-   "sector": null,
-   "scene_id": "product:plastics_pipes",
-   "setting": "in Kolkata",
-   "shot": "eye-level candid shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "engineers inspecting red industrial fire sprinkler valves and suppression pipes in a testing workshop",
-   "hint_source": "profile",
-   "hint_sector": "plastics_pipes",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "HD FIRE PROTECT \u00b7 GMP"
-  },
-  {
    "date": "2026-10-13T06:59:12",
    "slug": "warren-buffett-share-price-news-millionaire-at-32-his-youth-wealth-building-advice",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WHY DATA PATTERNS \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-09T12:02:27",
+   "slug": "promoter-lock-in-rules-sebi-s",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "964437974d0b9b87",
+   "story": "guide",
+   "sector": "retail",
+   "scene_id": "sector:retail:0",
+   "setting": "in Kolkata",
+   "shot": "over-the-shoulder shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 3.902
+  "2026-11": 3.969
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 62
+  "2026-11": 63
  },
- "provider_seq": 323,
+ "provider_seq": 324,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0254

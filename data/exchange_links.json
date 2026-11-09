@@ -368,15 +368,6 @@
   "name": "LCC Projects Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LCCPROJECT&series=EQ&type=Past"
  },
- "leap": {
-  "dates": [
-   "2026-08-07",
-   "2026-08-11",
-   "2026-08-14"
-  ],
-  "name": "Leap India Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LEAP&series=EQ&type=Past"
- },
  "lumino": {
   "dates": [
    "2026-08-27",
@@ -474,15 +465,6 @@
   ],
   "name": "Nityas Gems and Jewellery Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NITYAS&series=EQ&type=Past"
- },
- "optimystixentertainment": {
-  "dates": [
-   "2026-08-07",
-   "2026-08-11",
-   "2026-08-14"
-  ],
-  "name": "Optimystix Entertainment India Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=OPTIMYSTIX&series=SME&type=Past"
  },
  "orientcables": {
   "dates": [
@@ -780,15 +762,6 @@
   "name": "Symbiotec Pharmalab Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SYMBIOTEC&series=EQ&type=Past"
  },
- "technocraftventures": {
-  "dates": [
-   "2026-08-07",
-   "2026-08-11",
-   "2026-08-14"
-  ],
-  "name": "Technocraft Ventures Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TECHNOCRAF&series=EQ&type=Past"
- },
  "tempsensinstruments": {
   "dates": [
    "2026-08-20",
@@ -828,7 +801,8 @@
  "vedantpolyfabs": {
   "dates": [
    "2026-11-02",
-   "2026-11-04"
+   "2026-11-04",
+   "2026-11-09"
   ],
   "name": "Vedant Poly Fabs Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VPFL&series=SME&type=Past"
