@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-13T01:58:51",
-   "slug": "airtel-money-london-debut-at-1842p-5b-valuation-market-challenges",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0d0d99d3c68d998b",
-   "story": "listing_day",
-   "sector": "exchanges",
-   "scene_id": "product:fintech_payments",
-   "setting": "in Ahmedabad",
-   "shot": "eye-level candid shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "people in a busy market exchanging cash for digital credits on mobile phones, with small vendor stalls and customers holding smartphones",
-   "hint_source": "profile",
-   "hint_sector": "fintech_payments",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "AIRTEL MONEY \u00b7 LISTING"
-  },
-  {
    "date": "2026-10-13T03:55:57",
    "slug": "mofsls-telecom-outlook-share-price-news-what-jios-offering-means-for-ril-airtel",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "VOLTAS \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-09T06:58:33",
+   "slug": "nuvama-wealth-shares-focus-q2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9b8bcb576729b189",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:wealth_management",
+   "setting": "in Jaipur",
+   "shot": "over-the-shoulder shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "financial advisors in a modern conference room reviewing investment portfolios on dual computer screens",
+   "hint_source": "profile",
+   "hint_sector": "wealth_management",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WHY NUVAMA WEALTH \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 3.701
+  "2026-11": 3.768
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 59
+  "2026-11": 60
  },
- "provider_seq": 320,
+ "provider_seq": 321,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0234
+  "2026-11": 0.0244
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 33,
-   "profile": 17
+   "vision": 34,
+   "profile": 18
   }
  }
 }

@@ -497,6 +497,12 @@
   "updated": "2026-10-12",
   "what_it_does": "people in an office building looking at computer screens with financial charts"
  },
+ "why nuvama wealth": {
+  "confidence": "high",
+  "sector": "wealth_management",
+  "updated": "2026-11-09",
+  "what_it_does": "financial advisors in a modern conference room reviewing investment portfolios on dual computer screens"
+ },
  "zetwerk": {
   "confidence": "high",
   "sector": "manufacturing",
