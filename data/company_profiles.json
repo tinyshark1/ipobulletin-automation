@@ -497,6 +497,12 @@
   "updated": "2026-10-12",
   "what_it_does": "people in an office building looking at computer screens with financial charts"
  },
+ "why data patterns": {
+  "confidence": "high",
+  "sector": "defense_electronics",
+  "updated": "2026-11-09",
+  "what_it_does": "defense electronics engineers assembling radar circuit boards and testing military communication hardware"
+ },
  "why nuvama wealth": {
   "confidence": "high",
   "sector": "wealth_management",
