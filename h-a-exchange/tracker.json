@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7864,
+      "title": "Asian Equities Rebound: MSCI Asia Gains 0.5% as US Chip Rally Lifts Sentiment",
+      "link": "https://ipobulletin.com/2026/11/asian-equities-rebound-msci-asia.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-09 02:02:13 AM IST"
+    },
+    {
       "id": 7855,
       "title": "Coca-Cola India Bottler IPO: ₹9,500 Cr DRHP Filed, OFS Details & FY26 Metrics",
       "link": "https://ipobulletin.com/2026/11/coca-cola-india-bottler-ipo-drhp.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/nifty-reclaims-muhurat-trading-setups.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-08 04:59:06 AM IST"
-    },
-    {
-      "id": 7792,
-      "title": "Navigating IPO Allotment: Step-by-Step Verification Guide for Investors",
-      "link": "https://ipobulletin.com/2026/11/navigating-ipo-allotment-step-by-step-verification.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-08 04:03:04 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-08 03:00:42 PM IST",
+  "last_updated_at": "2026-11-09 02:02:13 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-08 03:00:42 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-09 02:02:13 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-09T07:32:13+05:30",
+      "outcome": "published",
+      "reason": "#7864",
+      "run_id": "42548480799",
+      "run_number": "1898",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 129,
+        "posts": [
+          7864
+        ]
+      }
+    },
     {
       "at": "2026-11-08T20:30:42+05:30",
       "outcome": "published",
@@ -1221,25 +1240,6 @@
         "candidates": 181,
         "posts": [
           7525
-        ]
-      }
-    },
-    {
-      "at": "2026-11-04T18:28:40+05:30",
-      "outcome": "published",
-      "reason": "#7520",
-      "run_id": "41833638577",
-      "run_number": "1821",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 181,
-        "posts": [
-          7520
         ]
       }
     }

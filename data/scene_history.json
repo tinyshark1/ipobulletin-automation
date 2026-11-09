@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-12T13:58:52",
-   "slug": "icici-prudential-amc-q2-profit-up-6-30-dividend-declared",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "52cac1c6a69099c9",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:amc_broking",
-   "setting": "in Chennai",
-   "shot": "high-angle overhead shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
-   "hint_source": "keyword",
-   "hint_sector": "amc_broking",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ICICI PRUDENTIAL AMC Q2 \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-10-12T14:57:47",
    "slug": "vaibhav-vyapaar-ipo-price-band-5154-issue-dates-key-details",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-09T02:02:08",
+   "slug": "asian-equities-rebound-msci-asia",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "d2432d3109693511",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:semiconductor",
+   "setting": "in Coimbatore",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a silicon wafer under clean-room lights with technicians in white suits",
+   "hint_source": "keyword",
+   "hint_sector": "semiconductor",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ASIAN EQUITIES REBOUND: MSCI A \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 3.5
+  "2026-11": 3.567
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 56
+  "2026-11": 57
  },
- "provider_seq": 317,
+ "provider_seq": 318,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.022
+  "2026-11": 0.0224
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 31,
+   "vision": 32,
    "profile": 16
   }
  }
