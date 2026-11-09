@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7870,
+      "title": "Nifty 500 Technical Breakout: 6 Stocks Cross 200 DMA With 4% Gains",
+      "link": "https://ipobulletin.com/2026/11/nifty-technical-breakout-stocks-cross.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-09 03:02:05 AM IST"
+    },
+    {
       "id": 7864,
       "title": "Asian Equities Rebound: MSCI Asia Gains 0.5% as US Chip Rally Lifts Sentiment",
       "link": "https://ipobulletin.com/2026/11/asian-equities-rebound-msci-asia.html",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/diwali-stock-picks-axis-picks-eternal-hindalco-7-other-stocks-with-upside-potential-of-up-to-20-see-full-list/slideshow/135228028.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-11-08 06:02:02 AM IST"
-    },
-    {
-      "id": 7798,
-      "title": "Nifty Reclaims 25,000: Muhurat Trading Setups, Key Stocks & Market Outlook",
-      "link": "https://ipobulletin.com/2026/11/nifty-reclaims-muhurat-trading-setups.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-08 04:59:06 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-09 02:02:13 AM IST",
+  "last_updated_at": "2026-11-09 03:02:05 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-09 02:02:13 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-09 03:02:05 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-09T08:32:06+05:30",
+      "outcome": "published",
+      "reason": "#7870",
+      "run_id": "42553935104",
+      "run_number": "1899",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 132,
+        "posts": [
+          7870
+        ]
+      }
+    },
     {
       "at": "2026-11-09T07:32:13+05:30",
       "outcome": "published",
@@ -1221,25 +1240,6 @@
         "candidates": 183,
         "posts": [
           7268
-        ]
-      }
-    },
-    {
-      "at": "2026-11-04T19:29:03+05:30",
-      "outcome": "published",
-      "reason": "#7525",
-      "run_id": "41842705939",
-      "run_number": "1822",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 181,
-        "posts": [
-          7525
         ]
       }
     }

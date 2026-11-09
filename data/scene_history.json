@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-12T14:57:47",
-   "slug": "vaibhav-vyapaar-ipo-price-band-5154-issue-dates-key-details",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7757756549e1611d",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:smartphone",
-   "setting": "in Coimbatore",
-   "shot": "wide establishing shot",
-   "light": "bright midday light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "people using laptops and smartphones in a modern office, with financial charts on screens",
-   "hint_source": "profile",
-   "hint_sector": "smartphone",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "VAIBHAV VYAPAAR \u00b7 IPO"
-  },
-  {
    "date": "2026-10-12T15:54:36",
    "slug": "west-coast-paper-pvr-inox-what-drives-52-week-highs-amidst-market-dip",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ASIAN EQUITIES REBOUND: MSCI A \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-09T03:02:00",
+   "slug": "nifty-technical-breakout-stocks-cross",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2b1e050f4f2fafbb",
+   "story": "market_wrap",
+   "sector": "exchanges",
+   "scene_id": "story:market_wrap:3",
+   "setting": "in Coimbatore",
+   "shot": "wide establishing shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 3.567
+  "2026-11": 3.634
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 57
+  "2026-11": 58
  },
- "provider_seq": 318,
+ "provider_seq": 319,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0224
