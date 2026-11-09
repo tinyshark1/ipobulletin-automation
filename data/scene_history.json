@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-13T03:55:57",
-   "slug": "mofsls-telecom-outlook-share-price-news-what-jios-offering-means-for-ril-airtel",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3ebfea7a786c0c2c",
-   "story": "ipo_open",
-   "sector": "telecom",
-   "scene_id": "product:telecom",
-   "setting": "in Coimbatore",
-   "shot": "close-up detail shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a telecom tower with antennas against an evening sky",
-   "hint_source": "keyword",
-   "hint_sector": "telecom",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "MOFSL \u00b7 IPO"
-  },
-  {
    "date": "2026-10-13T04:58:39",
    "slug": "pc-jeweller-shares-5-drop-after-16-rally-debt-free-status-q2-growth",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WHY NUVAMA WEALTH \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-09T08:39:58",
+   "slug": "gift-nifty-up-points-asian",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "002f290508010989",
+   "story": "market_wrap",
+   "sector": "exchanges",
+   "scene_id": "story:market_wrap:0",
+   "setting": "in Pune",
+   "shot": "medium shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 3.768
+  "2026-11": 3.835
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 60
+  "2026-11": 61
  },
- "provider_seq": 321,
+ "provider_seq": 322,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0244

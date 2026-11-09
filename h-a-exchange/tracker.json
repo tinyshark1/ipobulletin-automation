@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7904,
+      "title": "GIFT Nifty Up Over 100 Points: Asian Market Recovery & Nifty 50 Setup",
+      "link": "https://ipobulletin.com/2026/11/gift-nifty-up-points-asian.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-09 08:40:04 AM IST"
+    },
+    {
       "id": 7898,
       "title": "McKinsey AI Warning: Why Hyper-Analysis Risks Slowing Corporate Decision-Making",
       "link": "https://ipobulletin.com/2026/11/mckinsey-ai-warning-hyper-analysis-risks.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/icici-bank-divi-s-labs.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-08 09:58:48 AM IST"
-    },
-    {
-      "id": 7822,
-      "title": "HCCH IPO: Coca-Cola Arm Files DRHP for 100% OFS Public Issue",
-      "link": "https://ipobulletin.com/2026/11/hcch-ipo-coca-cola-arm-files.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-08 08:58:33 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-09 07:59:39 AM IST",
+  "last_updated_at": "2026-11-09 08:40:04 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-09 07:59:39 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-09 08:40:04 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-09T14:10:04+05:30",
+      "outcome": "published",
+      "reason": "#7904",
+      "run_id": "42587321742",
+      "run_number": "1905",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 94,
+        "posts": [
+          7904
+        ]
+      }
+    },
     {
       "at": "2026-11-09T13:29:39+05:30",
       "outcome": "published",
@@ -1221,25 +1240,6 @@
         "candidates": 174,
         "posts": [
           7562
-        ]
-      }
-    },
-    {
-      "at": "2026-11-05T11:28:18+05:30",
-      "outcome": "published",
-      "reason": "#7268",
-      "run_id": "41977208329",
-      "run_number": "1831",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 181,
-        "posts": [
-          7268
         ]
       }
     }
