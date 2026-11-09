@@ -275,17 +275,18 @@
     "updated_at": "2026-11-06T10:27:33.498752+05:30"
   },
   "6921": {
-    "hash": "62cd1a806ff2b15b73c19f285cad957b7a97d3fb6f5197c30b5cdb56f3357e8a",
+    "hash": "7f9ec9b9d56d19e13c471a5c9a724f53d2adb18d5320f86c437f8d2eb363eebc",
     "facts": {
-      "milestone": "awaiting-listing",
+      "milestone": "listing-day",
       "total_sub": "0.00x",
       "qib_sub": "0.00x",
       "nii_sub": "0.00x",
       "registrar": "Cameo Corporate Services Limited",
+      "issue_price": "₹94",
       "price_band": "{'min': 88.0, 'max': 94.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
-      "reason": "Issue closed, awaiting allotment and listing"
+      "reason": "Listing debut today (09 Nov 2026)"
     },
-    "updated_at": "2026-11-05T20:28:07.329722+05:30"
+    "updated_at": "2026-11-09T10:30:54.142374+05:30"
   }
 }

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 6921,
+      "title": "[LIVING UPDATE] Vedant Poly Fabs IPO: Price Band ₹88–₹94, Dates, Lot Size & Issue Details",
+      "link": "https://ipocentral.in/vedant-poly-fabs-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-09 05:00:57 AM IST"
+    },
+    {
       "id": 7878,
       "title": "Vedanta Aluminium Shares in Focus: Technical RSI Shift & Broker Targets",
       "link": "https://ipobulletin.com/2026/11/vedanta-aluminium-shares-focus-technical.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/demystifying-retail-ipo-allotments-sebi.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-08 06:02:02 AM IST"
-    },
-    {
-      "id": 5203,
-      "title": "[LIVING UPDATE] Why Tata Motors PV Shares Are Surging: Q2 Results & Sector Rally Impact",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOamJUOFBpeGRYdWYzdE5HNFd5VV9nT1lPTG9ucElaNXY1NzZGa190Vm43U3pxd0xRQk1ablFCLVE5dUozWHMtSHhxUE55X1BjZUx5MEFsUy1zN0FIQ1c4by1tSGlBVmE5cDQ0a1ZYWFo0VHFUdmRsQVp4RU1FUC02bm1aM1pGbEV5d0NuS2xncWhRR2JJd1BQWDR5bk9OeG0w?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-08 06:02:02 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-09 03:58:26 AM IST",
+  "last_updated_at": "2026-11-09 05:00:57 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-09 03:58:26 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-09 05:00:57 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-09T10:30:57+05:30",
+      "outcome": "published",
+      "reason": "#6921",
+      "run_id": "42564733584",
+      "run_number": "1901",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 138,
+        "posts": [
+          6921
+        ]
+      }
+    },
     {
       "at": "2026-11-09T09:28:26+05:30",
       "outcome": "published",
@@ -1221,25 +1240,6 @@
         "candidates": 181,
         "posts": [
           7542
-        ]
-      }
-    },
-    {
-      "at": "2026-11-05T07:30:33+05:30",
-      "outcome": "published",
-      "reason": "#7537",
-      "run_id": "41951925100",
-      "run_number": "1827",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 181,
-        "posts": [
-          7537
         ]
       }
     }
