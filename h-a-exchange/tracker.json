@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7937,
+      "title": "Wall Street Rebound: Dow Surges 500 Pts, Nasdaq Gains 2% on Tech Recovery",
+      "link": "https://ipobulletin.com/2026/11/wall-street-rebound-dow-surges.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-09 02:59:02 PM IST"
+    },
+    {
       "id": 7932,
       "title": "Upcoming IPOs 2026: SEBI Approvals, DRHP Filings & Primary Market Pipeline",
       "link": "https://ipobulletin.com/2026/11/upcoming-ipos-sebi-approvals-drhp.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/coca-cola-india-bottler-ipo-drhp.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-08 03:00:42 PM IST"
-    },
-    {
-      "id": 6822,
-      "title": "[LIVING UPDATE] Muhurat Trading 2026: Top Broker Picks for Samvat 2083 & Sector Analysis",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/diwali-stock-picks-axis-picks-eternal-hindalco-7-other-stocks-with-upside-potential-of-up-to-20-see-full-list/slideshow/135228028.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-08 03:00:42 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-09 01:58:39 PM IST",
+  "last_updated_at": "2026-11-09 02:59:02 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-09 01:58:39 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-09 02:59:02 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-09T20:29:02+05:30",
+      "outcome": "published",
+      "reason": "#7937",
+      "run_id": "42639642818",
+      "run_number": "1911",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 160,
+        "posts": [
+          7937
+        ]
+      }
+    },
     {
       "at": "2026-11-09T19:28:39+05:30",
       "outcome": "published",
@@ -1221,25 +1240,6 @@
         "candidates": 185,
         "posts": [
           7596
-        ]
-      }
-    },
-    {
-      "at": "2026-11-05T17:35:54+05:30",
-      "outcome": "published",
-      "reason": "#7591",
-      "run_id": "42022997390",
-      "run_number": "1838",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 181,
-        "posts": [
-          7591
         ]
       }
     }

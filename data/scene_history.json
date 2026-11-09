@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-13T07:59:37",
-   "slug": "boes-greene-uk-rates-insufficient-inflation-risk-amid-imf-growth-forecast",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "470a43e7c99c84d7",
-   "story": "ipo_open",
-   "sector": "banking",
-   "scene_id": "product:financial_services",
-   "setting": "in Pune",
-   "shot": "eye-level candid shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "economists in a meeting room discussing charts and data projections on screens and whiteboards",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "BOE'S GREENE \u00b7 IPO"
-  },
-  {
    "date": "2026-10-13T09:01:00",
    "slug": "fintech-stocks-upi-mdr-fee-delay-impacts-paytm-pine-labs-mobikwik",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "CRUDE OIL \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-09T14:58:56",
+   "slug": "wall-street-rebound-dow-surges",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "47872d2c25231f9a",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:financial_markets",
+   "setting": "in Ahmedabad",
+   "shot": "wide establishing shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "financial traders at computer terminals in a stock exchange monitoring surging equity market charts",
+   "hint_source": "profile",
+   "hint_sector": "financial_markets",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WALL STREET REBOUND: DOW \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.036
+  "2026-11": 4.103
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 64
+  "2026-11": 65
  },
- "provider_seq": 325,
+ "provider_seq": 326,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0254
+  "2026-11": 0.0264
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 35,
-   "profile": 19
+   "vision": 36,
+   "profile": 20
   }
  }
 }
