@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7887,
+      "title": "Why Voltas Shares Fell 8% Post Q2: Margin Pressures vs Emkay ₹1,500 Target",
+      "link": "https://ipobulletin.com/2026/11/voltas-shares-fell-post-q2.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-09 05:59:44 AM IST"
+    },
+    {
       "id": 6921,
       "title": "[LIVING UPDATE] Vedant Poly Fabs IPO: Price Band ₹88–₹94, Dates, Lot Size & Issue Details",
       "link": "https://ipocentral.in/vedant-poly-fabs-ipo-gmp-price-allotment/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/jio-financial-q2-results-net.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-08 07:00:08 AM IST"
-    },
-    {
-      "id": 7806,
-      "title": "Demystifying Retail IPO Allotments: SEBI Lot Rules & Allocation Mechanics",
-      "link": "https://ipobulletin.com/2026/11/demystifying-retail-ipo-allotments-sebi.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-08 06:02:02 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-09 05:00:57 AM IST",
+  "last_updated_at": "2026-11-09 05:59:44 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-09 05:00:57 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-09 05:59:44 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-09T11:29:44+05:30",
+      "outcome": "published",
+      "reason": "#7887",
+      "run_id": "42570177900",
+      "run_number": "1902",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 140,
+        "posts": [
+          7887
+        ]
+      }
+    },
     {
       "at": "2026-11-09T10:30:57+05:30",
       "outcome": "published",
@@ -1221,25 +1240,6 @@
         "candidates": 182,
         "posts": [
           7549
-        ]
-      }
-    },
-    {
-      "at": "2026-11-05T08:30:10+05:30",
-      "outcome": "published",
-      "reason": "#7542",
-      "run_id": "41958518261",
-      "run_number": "1828",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 181,
-        "posts": [
-          7542
         ]
       }
     }

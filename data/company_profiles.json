@@ -479,6 +479,12 @@
   "updated": "2026-10-30",
   "what_it_does": "construction workers in hard hats pouring concrete at a large building site"
  },
+ "voltas": {
+  "confidence": "high",
+  "sector": "consumer_durables",
+  "updated": "2026-11-09",
+  "what_it_does": "factory workers assembling room air conditioner units on a production assembly line"
+ },
  "weekly": {
   "confidence": "high",
   "sector": "financial_services",
