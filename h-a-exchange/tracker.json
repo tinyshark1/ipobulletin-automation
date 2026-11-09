@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7878,
+      "title": "Vedanta Aluminium Shares in Focus: Technical RSI Shift & Broker Targets",
+      "link": "https://ipobulletin.com/2026/11/vedanta-aluminium-shares-focus-technical.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-09 03:58:26 AM IST"
+    },
+    {
       "id": 7870,
       "title": "Nifty 500 Technical Breakout: 6 Stocks Cross 200 DMA With 4% Gains",
       "link": "https://ipobulletin.com/2026/11/nifty-technical-breakout-stocks-cross.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOamJUOFBpeGRYdWYzdE5HNFd5VV9nT1lPTG9ucElaNXY1NzZGa190Vm43U3pxd0xRQk1ablFCLVE5dUozWHMtSHhxUE55X1BjZUx5MEFsUy1zN0FIQ1c4by1tSGlBVmE5cDQ0a1ZYWFo0VHFUdmRsQVp4RU1FUC02bm1aM1pGbEV5d0NuS2xncWhRR2JJd1BQWDR5bk9OeG0w?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-08 06:02:02 AM IST"
-    },
-    {
-      "id": 6822,
-      "title": "[LIVING UPDATE] Muhurat Trading 2026: Brokerage Stock Picks Across Sectors for Samvat 2083",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/diwali-stock-picks-axis-picks-eternal-hindalco-7-other-stocks-with-upside-potential-of-up-to-20-see-full-list/slideshow/135228028.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-08 06:02:02 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-09 03:02:05 AM IST",
+  "last_updated_at": "2026-11-09 03:58:26 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-09 03:02:05 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-09 03:58:26 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-09T09:28:26+05:30",
+      "outcome": "published",
+      "reason": "#7878",
+      "run_id": "42559064586",
+      "run_number": "1900",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 134,
+        "posts": [
+          7878
+        ]
+      }
+    },
     {
       "at": "2026-11-09T08:32:06+05:30",
       "outcome": "published",
@@ -1221,25 +1240,6 @@
         "candidates": 181,
         "posts": [
           7537
-        ]
-      }
-    },
-    {
-      "at": "2026-11-04T20:28:00+05:30",
-      "outcome": "published",
-      "reason": "#7268",
-      "run_id": "41852622992",
-      "run_number": "1823",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 183,
-        "posts": [
-          7268
         ]
       }
     }
