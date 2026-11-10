@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-15T03:58:37",
-   "slug": "rainbow-childrens-medicare-shares-surge-on-vwap-crossover-analyst-targets",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9506d6d3d3c6cf00",
-   "story": "stock_move",
-   "sector": "healthcare",
-   "scene_id": "product:healthcare",
-   "setting": "in Lucknow",
-   "shot": "high-angle overhead shot",
-   "light": "warm tungsten interior light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "doctors and nurses caring for young patients in hospital beds, with medical equipment nearby",
-   "hint_source": "profile",
-   "hint_sector": "healthcare",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "RAINBOW CHILDREN'S MEDICARE \u00b7 SHARES UP"
-  },
-  {
    "date": "2026-10-15T05:50:15",
    "slug": "fii-outflows-share-price-news-5-lakh-crore-exit-since-2024-tax-hike-dalal-street-impact",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-10T12:58:29",
+   "slug": "anthropic-ipo-trillion-valuation-issue",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "5018d00a2d8cc645",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:it_services",
+   "setting": "in Mumbai",
+   "shot": "high-angle overhead shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "software engineers in a modern tech office reviewing neural network architectures on multi-monitor workstations",
+   "hint_source": "profile",
+   "hint_sector": "it_services",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "ANTHROPIC \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.639
+  "2026-11": 4.706
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 73
+  "2026-11": 74
  },
- "provider_seq": 334,
+ "provider_seq": 335,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0308
+  "2026-11": 0.0312
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 41,
+   "vision": 42,
    "profile": 24
   }
  }
