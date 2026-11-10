@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-10 01:59:17 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-11-10T20:32:55+05:30",
+      "outcome": "no_candidate",
+      "reason": "duplicate of a post published in the last hours (title / company) (x2); fact validation failed: Article content appears truncated mid-sentence (ends with 'd'); quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibited claim 'T+6'. Per SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2",
+      "run_id": "42839249477",
+      "run_number": "1928",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 4,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 164
+      }
+    },
+    {
       "at": "2026-11-10T19:29:17+05:30",
       "outcome": "published",
       "reason": "#8012",
@@ -1218,25 +1234,6 @@
         "candidates": 175,
         "posts": [
           7675
-        ]
-      }
-    },
-    {
-      "at": "2026-11-06T17:30:38+05:30",
-      "outcome": "published",
-      "reason": "#7670",
-      "run_id": "42214123066",
-      "run_number": "1856",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 171,
-        "posts": [
-          7670
         ]
       }
     }
