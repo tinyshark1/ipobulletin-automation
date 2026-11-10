@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-13T15:58:49",
-   "slug": "indian-stock-market-nifty-rallies-15-global-cues-q2-earnings-drive-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "644cdc62674e6ef6",
-   "story": "results",
-   "sector": null,
-   "scene_id": "story:results:0",
-   "setting": "in Indore",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-10-14T18:06:22",
    "slug": "jio-platforms-ipo-price-band-10651119-30213-cr-issue-size",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SEBI \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-11-10T09:59:45",
+   "slug": "meta-muse-ai-agent-india",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3e98b83c37b73a7a",
+   "story": "listing_day",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Kochi",
+   "shot": "eye-level candid shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "META MUSE AI AGENT INDIA DEBUT \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.438
+  "2026-11": 4.505
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 70
+  "2026-11": 71
  },
- "provider_seq": 331,
+ "provider_seq": 332,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0294
+  "2026-11": 0.0298
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 39,
+   "vision": 40,
    "profile": 23
   }
  }
