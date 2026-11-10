@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-13T09:01:00",
-   "slug": "fintech-stocks-upi-mdr-fee-delay-impacts-paytm-pine-labs-mobikwik",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "d39a9989cdcb1981",
-   "story": "ipo_open",
-   "sector": "fintech_payments",
-   "scene_id": "product:fintech_payments",
-   "setting": "in Indore",
-   "shot": "eye-level candid shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a phone making a UPI payment at a shop counter",
-   "hint_source": "keyword",
-   "hint_sector": "fintech_payments",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "FINTECH STOCKS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-13T09:54:35",
    "slug": "asian-markets-ai-jitters-drive-stocks-to-2-month-low-bonds-gain-favor",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WALL STREET REBOUND: DOW \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-10T01:58:58",
+   "slug": "wall-street-perp-futures-trump",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "275159666ee8c66e",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:financial_services",
+   "setting": "in Lucknow",
+   "shot": "close-up detail shot",
+   "light": "warm tungsten interior light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "financial traders in a stock exchange trading floor monitoring market data on multiple computer screens",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WALL STREET PERP FUTURES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.103
+  "2026-11": 4.17
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 65
+  "2026-11": 66
  },
- "provider_seq": 326,
+ "provider_seq": 327,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0264
+  "2026-11": 0.0274
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 36,
-   "profile": 20
+   "vision": 37,
+   "profile": 21
   }
  }
 }
