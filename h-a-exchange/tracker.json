@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7972,
+      "title": "HSBC Upgrades India to Overweight: Valuation Drivers & Allocation Shift",
+      "link": "https://ipobulletin.com/2026/11/hsbc-upgrades-india-overweight-valuation.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-10 07:01:09 AM IST"
+    },
+    {
       "id": 7967,
       "title": "The Trade Desk Stock Rallies 15%: Q3 Beat, Netflix Tie-Up & Q4 Outlook",
       "link": "https://ipobulletin.com/2026/11/trade-desk-stock-rallies-q3.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/nuvama-wealth-shares-focus-q2.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-09 06:58:39 AM IST"
-    },
-    {
-      "id": 7887,
-      "title": "Why Voltas Shares Fell 8% Post Q2: Margin Pressures vs Emkay ₹1,500 Target",
-      "link": "https://ipobulletin.com/2026/11/voltas-shares-fell-post-q2.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-09 05:59:44 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-10 05:58:30 AM IST",
+  "last_updated_at": "2026-11-10 07:01:09 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-10 05:58:30 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-10 07:01:09 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-10T12:31:09+05:30",
+      "outcome": "published",
+      "reason": "#7972",
+      "run_id": "42771943655",
+      "run_number": "1920",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 162,
+        "posts": [
+          7972
+        ]
+      }
+    },
     {
       "at": "2026-11-10T11:28:30+05:30",
       "outcome": "published",
@@ -1216,26 +1235,6 @@
         "candidates": 192,
         "posts": [
           7268
-        ]
-      }
-    },
-    {
-      "at": "2026-11-06T09:29:55+05:30",
-      "outcome": "published",
-      "reason": "#5833, #7631",
-      "run_id": "42159517758",
-      "run_number": "1847",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 183,
-        "posts": [
-          5833,
-          7631
         ]
       }
     }

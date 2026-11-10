@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-13T12:59:46",
-   "slug": "citigroup-q3-results-profit-jumps-40-on-ib-wealth-trading-dips",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4eccee86868e9ddd",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:banking_finance",
-   "setting": "in Delhi NCR",
-   "shot": "medium shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "bankers in suits and ties around a large conference table, reviewing financial charts and reports on laptops",
-   "hint_source": "profile",
-   "hint_sector": "banking_finance",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "CITIGROUP Q3 RESULTS: PROFIT \u00b7 Q3 RESULTS"
-  },
-  {
    "date": "2026-10-13T13:58:30",
    "slug": "us-stocks-sp-500-nasdaq-dip-on-chip-weakness-mixed-earnings",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "ANTHROPIC \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-10T07:01:03",
+   "slug": "hsbc-upgrades-india-overweight-valuation",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "ae2ec7cbcbcfcbcb",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:banking",
+   "setting": "in Surat",
+   "shot": "eye-level candid shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "financial analysts in a trading room reviewing market charts and currency exchange data on multiple monitors",
+   "hint_source": "profile",
+   "hint_sector": "banking",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "HSBC UPGRADES INDIA TO OVERWEI \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.304
+  "2026-11": 4.371
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 68
+  "2026-11": 69
  },
- "provider_seq": 329,
+ "provider_seq": 330,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0284
+  "2026-11": 0.0294
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 38,
-   "profile": 22
+   "vision": 39,
+   "profile": 23
   }
  }
 }
