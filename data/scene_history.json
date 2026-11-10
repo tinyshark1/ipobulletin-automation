@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-14T18:06:22",
-   "slug": "jio-platforms-ipo-price-band-10651119-30213-cr-issue-size",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "f83c3c3c2c6c6c8c",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:telecom",
-   "setting": "in Mumbai",
-   "shot": "wide establishing shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a telecom network operations room with glowing fibre-optic server racks and tower antennas outside",
-   "hint_source": "profile",
-   "hint_sector": "telecom",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "JIO PLATFORMS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-15T02:59:15",
    "slug": "paras-healthcare-ipo-1-issue-size-dates-drhp-details",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "META MUSE AI AGENT INDIA DEBUT \u00b7 LISTING"
+  },
+  {
+   "date": "2026-11-10T10:58:30",
+   "slug": "eurozone-bond-yields-drop-german",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "333633b3f37a7276",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:oil_gas_upstream",
+   "setting": "in Bengaluru",
+   "shot": "close-up detail shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "an offshore drilling rig on a calm sea at sunrise",
+   "hint_source": "keyword",
+   "hint_sector": "oil_gas_upstream",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "EUROZONE BOND YIELDS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.505
+  "2026-11": 4.572
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 71
+  "2026-11": 72
  },
- "provider_seq": 332,
+ "provider_seq": 333,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0298
+  "2026-11": 0.0308
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 40,
-   "profile": 23
+   "vision": 41,
+   "profile": 24
   }
  }
 }

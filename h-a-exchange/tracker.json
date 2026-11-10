@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7993,
+      "title": "Eurozone Bond Yields Drop: German Bund at 3.25% & Global Impact",
+      "link": "https://ipobulletin.com/2026/11/eurozone-bond-yields-drop-german.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-10 10:58:35 AM IST"
+    },
+    {
       "id": 7988,
       "title": "Meta Muse AI Agent India Debut: $95B AI Capex & Why Funds Slashed Stakes",
       "link": "https://ipobulletin.com/2026/11/meta-muse-ai-agent-india.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/small-cap-stock-rallies-valuation-risk.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-09 10:58:23 AM IST"
-    },
-    {
-      "id": 7910,
-      "title": "Why Data Patterns Shares Surged 9%: Q2 PAT Dips 55% But FY27 Target Stands",
-      "link": "https://ipobulletin.com/2026/11/data-patterns-shares-surged-q2.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-09 09:59:40 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-10 09:59:51 AM IST",
+  "last_updated_at": "2026-11-10 10:58:35 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-10 09:59:51 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-10 10:58:35 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-10T16:28:35+05:30",
+      "outcome": "published",
+      "reason": "#7993",
+      "run_id": "42803342691",
+      "run_number": "1924",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 162,
+        "posts": [
+          7993
+        ]
+      }
+    },
     {
       "at": "2026-11-10T15:29:51+05:30",
       "outcome": "published",
@@ -1216,25 +1235,6 @@
         "candidates": 185,
         "posts": [
           7654
-        ]
-      }
-    },
-    {
-      "at": "2026-11-06T13:28:59+05:30",
-      "outcome": "published",
-      "reason": "#7649",
-      "run_id": "42184206252",
-      "run_number": "1851",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 180,
-        "posts": [
-          7649
         ]
       }
     }
