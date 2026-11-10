@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-13T09:54:35",
-   "slug": "asian-markets-ai-jitters-drive-stocks-to-2-month-low-bonds-gain-favor",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "162757970e4c6727",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "story:ipo_open:2",
-   "setting": "in Kochi",
-   "shot": "high-angle overhead shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-10-13T10:55:18",
    "slug": "sbi-research-share-price-news-ltcg-tax-removal-proposed-to-attract-foreign-equity",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WALL STREET PERP FUTURES \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-10T04:01:49",
+   "slug": "ipo-refund-timeline-upi-mandates",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3b3b23af6d470f3d",
+   "story": "guide",
+   "sector": "fintech_payments",
+   "scene_id": "sector:fintech_payments:1",
+   "setting": "in Bengaluru",
+   "shot": "low-angle shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.17
+  "2026-11": 4.237
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 66
+  "2026-11": 67
  },
- "provider_seq": 327,
+ "provider_seq": 328,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0274

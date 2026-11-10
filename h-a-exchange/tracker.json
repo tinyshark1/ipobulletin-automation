@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7955,
+      "title": "IPO Refund Timeline: How UPI Mandates Unblock Under SEBI T+3 Rules",
+      "link": "https://ipobulletin.com/2026/11/ipo-refund-timeline-upi-mandates.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-10 04:01:55 AM IST"
+    },
+    {
       "id": 7950,
       "title": "RoNW vs RoE in IPO Filings: How to Audit Return Ratios Before Bidding",
       "link": "https://ipobulletin.com/2026/11/ronw-vs-roe-ipo-filings.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/vedanta-aluminium-shares-focus-technical.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-09 03:58:26 AM IST"
-    },
-    {
-      "id": 7870,
-      "title": "Nifty 500 Technical Breakout: 6 Stocks Cross 200 DMA With 4% Gains",
-      "link": "https://ipobulletin.com/2026/11/nifty-technical-breakout-stocks-cross.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-09 03:02:05 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-10 03:03:48 AM IST",
+  "last_updated_at": "2026-11-10 04:01:55 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-10 03:03:48 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-10 04:01:55 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-10T09:31:55+05:30",
+      "outcome": "published",
+      "reason": "#7955",
+      "run_id": "42752668058",
+      "run_number": "1917",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 5,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 162,
+        "posts": [
+          7955
+        ]
+      }
+    },
     {
       "at": "2026-11-10T08:33:48+05:30",
       "outcome": "published",
@@ -1219,25 +1238,6 @@
         "posts": [
           5833,
           7616
-        ]
-      }
-    },
-    {
-      "at": "2026-11-05T20:28:11+05:30",
-      "outcome": "published",
-      "reason": "#6921",
-      "run_id": "42049973536",
-      "run_number": "1841",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 185,
-        "posts": [
-          6921
         ]
       }
     }
