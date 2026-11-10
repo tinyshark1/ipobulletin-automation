@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-13T10:55:18",
-   "slug": "sbi-research-share-price-news-ltcg-tax-removal-proposed-to-attract-foreign-equity",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "bc78eace998f2fbd",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Pune",
-   "shot": "low-angle shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "economists at desks with computers, charts, and financial newspapers, discussing market data",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SBI RESEARCH SHARE PRICE & NEW \u00b7 IPO"
-  },
-  {
    "date": "2026-10-13T12:59:46",
    "slug": "citigroup-q3-results-profit-jumps-40-on-ib-wealth-trading-dips",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-10T04:58:51",
+   "slug": "anthropic-ipo-3b-filing-update",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b1b9989c9c98993e",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:it_services",
+   "setting": "in Pune",
+   "shot": "over-the-shoulder shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "software engineers in a modern tech office reviewing neural network architectures on multi-monitor workstations",
+   "hint_source": "profile",
+   "hint_sector": "it_services",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "ANTHROPIC \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.237
+  "2026-11": 4.304
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 67
+  "2026-11": 68
  },
- "provider_seq": 328,
+ "provider_seq": 329,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0274
+  "2026-11": 0.0284
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 37,
-   "profile": 21
+   "vision": 38,
+   "profile": 22
   }
  }
 }

@@ -41,6 +41,12 @@
   "updated": "2026-10-24",
   "what_it_does": "factory workers operating heavy industrial packaging machinery and sealing corrugated cardboard boxes"
  },
+ "anthropic": {
+  "confidence": "high",
+  "sector": "artificial_intelligence",
+  "updated": "2026-11-10",
+  "what_it_does": "software engineers in a modern tech office reviewing neural network architectures on multi-monitor workstations"
+ },
  "black opal consultants": {
   "confidence": "high",
   "sector": "consulting",
