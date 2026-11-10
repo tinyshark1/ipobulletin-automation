@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-13T13:58:30",
-   "slug": "us-stocks-sp-500-nasdaq-dip-on-chip-weakness-mixed-earnings",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7072ce27374f2226",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:semiconductor",
-   "setting": "in Pune",
-   "shot": "medium shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a silicon wafer under clean-room lights with technicians in white suits",
-   "hint_source": "keyword",
-   "hint_sector": "semiconductor",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "US STOCKS: S&P 500, NASDAQ \u00b7 RESULTS"
-  },
-  {
    "date": "2026-10-13T15:58:49",
    "slug": "indian-stock-market-nifty-rallies-15-global-cues-q2-earnings-drive-outlook",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "HSBC UPGRADES INDIA TO OVERWEI \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-10T07:59:54",
+   "slug": "makemytrip-india-ipo-sebi-approval",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2890d137929118d8",
+   "story": "regulation",
+   "sector": "exchanges",
+   "scene_id": "story:regulation:2",
+   "setting": "in Kolkata",
+   "shot": "over-the-shoulder shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.371
+  "2026-11": 4.438
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 69
+  "2026-11": 70
  },
- "provider_seq": 330,
+ "provider_seq": 331,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0294
