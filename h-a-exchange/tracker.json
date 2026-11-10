@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8000,
+      "title": "Restated Financials in RHP: How SEBI Rules Reshape Historical Profits",
+      "link": "https://ipobulletin.com/2026/11/restated-financials-rhp-sebi-rules.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-10 12:01:54 PM IST"
+    },
+    {
       "id": 7993,
       "title": "Eurozone Bond Yields Drop: German Bund at 3.25% & Global Impact",
       "link": "https://ipobulletin.com/2026/11/eurozone-bond-yields-drop-german.html",
@@ -98,21 +105,35 @@
       "link": "https://ipobulletin.com/2026/11/promoter-lock-in-rules-sebi-s.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-09 12:02:34 PM IST"
-    },
-    {
-      "id": 7915,
-      "title": "Small-Cap Stock Rallies From ₹13 to ₹82: Valuation & Risk Analysis",
-      "link": "https://ipobulletin.com/2026/11/small-cap-stock-rallies-valuation-risk.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-09 10:58:23 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-10 10:58:35 AM IST",
+  "last_updated_at": "2026-11-10 12:01:54 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-10 10:58:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-10 12:01:54 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-10T17:31:54+05:30",
+      "outcome": "published",
+      "reason": "#8000",
+      "run_id": "42811561149",
+      "run_number": "1925",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 4,
+        "drafts": [
+          7998
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 162,
+        "posts": [
+          8000
+        ]
+      }
+    },
     {
       "at": "2026-11-10T16:28:35+05:30",
       "outcome": "published",
@@ -1216,25 +1237,6 @@
         "candidates": 185,
         "posts": [
           7659
-        ]
-      }
-    },
-    {
-      "at": "2026-11-06T14:30:28+05:30",
-      "outcome": "published",
-      "reason": "#7654",
-      "run_id": "42191357912",
-      "run_number": "1853",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 185,
-        "posts": [
-          7654
         ]
       }
     }

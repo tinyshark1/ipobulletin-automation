@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-15T02:59:15",
-   "slug": "paras-healthcare-ipo-1-issue-size-dates-drhp-details",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "006d1db526270000",
-   "story": "ipo_open",
-   "sector": "healthcare",
-   "scene_id": "product:healthcare",
-   "setting": "in Pune",
-   "shot": "wide establishing shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "doctors and nurses attending to patients in hospital beds, medical equipment in operating rooms",
-   "hint_source": "profile",
-   "hint_sector": "healthcare",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "PARAS HEALTHCARE \u00b7 IPO"
-  },
-  {
    "date": "2026-10-15T03:58:37",
    "slug": "rainbow-childrens-medicare-shares-surge-on-vwap-crossover-analyst-targets",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "EUROZONE BOND YIELDS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-10T12:01:49",
+   "slug": "restated-financials-rhp-sebi-rules",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0d1c52909464231f",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "story:guide:1",
+   "setting": "in Kochi",
+   "shot": "high-angle overhead shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.572
+  "2026-11": 4.639
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 72
+  "2026-11": 73
  },
- "provider_seq": 333,
+ "provider_seq": 334,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0308
