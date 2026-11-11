@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8107,
+      "title": "US Fed Hawkish Turn: Why Strong Dollar Puts Pressure on Dalal Street",
+      "link": "https://ipobulletin.com/2026/11/us-fed-hawkish-turn-strong.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-11 02:59:15 PM IST"
+    },
+    {
       "id": 8102,
       "title": "Asian Equities in Turmoil: Why Regional Sell-Off Is Trapping Traders",
       "link": "https://ipobulletin.com/2026/11/asian-equities-turmoil-regional-sell-off.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/gold-prices-drop-us-cpi.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-11 01:58:45 AM IST"
-    },
-    {
-      "id": 8012,
-      "title": "Alibaba T-Head Files Hong Kong IPO: Semiconductor Carve-Out & Market Scope",
-      "link": "https://ipobulletin.com/2026/11/alibaba-t-head-files-hong-kong.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-10 01:59:17 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-11 01:58:55 PM IST",
+  "last_updated_at": "2026-11-11 02:59:15 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-11 01:58:55 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-11 02:59:15 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-11T20:29:15+05:30",
+      "outcome": "published",
+      "reason": "#8107",
+      "run_id": "43043352903",
+      "run_number": "1948",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 159,
+        "posts": [
+          8107
+        ]
+      }
+    },
     {
       "at": "2026-11-11T19:28:55+05:30",
       "outcome": "published",
@@ -1231,24 +1250,6 @@
         "posts": [
           7761
         ]
-      }
-    },
-    {
-      "at": "2026-11-07T17:35:50+05:30",
-      "outcome": "held",
-      "reason": "#7755: quality gate: advice language: investors should avoid",
-      "run_id": "42370303023",
-      "run_number": "1874",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 9,
-        "drafts": [
-          7755
-        ],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170
       }
     }
   ]
