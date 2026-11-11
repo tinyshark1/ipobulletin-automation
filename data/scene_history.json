@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-15T06:58:54",
-   "slug": "sahajanand-medical-ipo-475-cr-issue-price-band-327344-gmp-signals",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "553333312f1a1337",
-   "story": "ipo_open",
-   "sector": "healthcare",
-   "scene_id": "product:medical_devices",
-   "setting": "in Surat",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a cleanroom with technicians in protective suits assembling small, intricate devices on workbenches",
-   "hint_source": "profile",
-   "hint_sector": "medical_devices",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SAHAJANAND MEDICAL \u00b7 IPO"
-  },
-  {
    "date": "2026-10-15T07:00:52",
    "slug": "grey-market-premium-understanding-kostak-issue-size-dates-drhp-details",
    "model": "gemini-2.5-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "KALYAN JEWELLERS SHARE PRICE: \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-11T04:04:45",
+   "slug": "related-party-transactions-ipos-what",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "df633370793156dc",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Kolkata",
+   "shot": "medium shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.84
+  "2026-11": 4.907
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 76
+  "2026-11": 77
  },
- "provider_seq": 337,
+ "provider_seq": 338,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0316
