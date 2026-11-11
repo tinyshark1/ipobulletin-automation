@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-15T05:51:42",
-   "slug": "anchor-investor-lock-in-sebis-3090-day-rule-post-listing-volatility-impact",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "1d3f1715bbed13c6",
-   "story": "listing_day",
-   "sector": "exchanges",
-   "scene_id": "story:listing_day:1",
-   "setting": "in Ahmedabad",
-   "shot": "over-the-shoulder shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SEBI \u00b7 LISTING"
-  },
-  {
    "date": "2026-10-15T06:58:54",
    "slug": "sahajanand-medical-ipo-475-cr-issue-price-band-327344-gmp-signals",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-11T02:59:25",
+   "slug": "kalyan-jewellers-share-price-rally",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6f8694c5c6998ca2",
+   "story": "ipo_open",
+   "sector": "retail",
+   "scene_id": "product:jewellery",
+   "setting": "in Pune",
+   "shot": "wide establishing shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "gold necklaces and diamond rings in a softly lit showroom case",
+   "hint_source": "keyword",
+   "hint_sector": "jewellery",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "KALYAN JEWELLERS SHARE PRICE: \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.773
+  "2026-11": 4.84
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 75
+  "2026-11": 76
  },
- "provider_seq": 336,
+ "provider_seq": 337,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0312
+  "2026-11": 0.0316
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 42,
+   "vision": 43,
    "profile": 24
   }
  }
