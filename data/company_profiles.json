@@ -155,6 +155,12 @@
   "updated": "2026-10-15",
   "what_it_does": "people exchanging cash and slips of paper in a bustling, informal outdoor setting"
  },
+ "hcch": {
+  "confidence": "high",
+  "sector": "beverages",
+  "updated": "2026-11-11",
+  "what_it_does": "automated bottling plant conveyor belts moving glass beverage bottles through high speed filling and capping machines"
+ },
  "hcltech q2 results": {
   "confidence": "high",
   "sector": "information_technology",
