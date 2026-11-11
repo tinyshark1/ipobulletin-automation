@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-15T05:50:15",
-   "slug": "fii-outflows-share-price-news-5-lakh-crore-exit-since-2024-tax-hike-dalal-street-impact",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "1717564d4f0f2d0f",
-   "story": "market_wrap",
-   "sector": null,
-   "scene_id": "story:market_wrap:3",
-   "setting": "in Surat",
-   "shot": "wide establishing shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-10-15T05:51:42",
    "slug": "anchor-investor-lock-in-sebis-3090-day-rule-post-listing-volatility-impact",
    "model": "gemini-2.5-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "ANTHROPIC \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-11T01:58:39",
+   "slug": "gold-prices-drop-us-cpi",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "a92d6b436b6f6363",
+   "story": "ipo_open",
+   "sector": "jewellery",
+   "scene_id": "sector:jewellery:0",
+   "setting": "in Mumbai",
+   "shot": "medium shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.706
+  "2026-11": 4.773
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 74
+  "2026-11": 75
  },
- "provider_seq": 335,
+ "provider_seq": 336,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0312

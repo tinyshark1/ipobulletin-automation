@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8026,
+      "title": "Gold Prices Drop to $4,039: US CPI Spike Sparks 100% Fed Rate Hike Odds",
+      "link": "https://ipobulletin.com/2026/11/gold-prices-drop-us-cpi.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-11 01:58:45 AM IST"
+    },
+    {
       "id": 8012,
       "title": "Alibaba T-Head Files Hong Kong IPO: Semiconductor Carve-Out & Market Scope",
       "link": "https://ipobulletin.com/2026/11/alibaba-t-head-files-hong-kong.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/wall-street-rebound-dow-surges.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-09 02:59:02 PM IST"
-    },
-    {
-      "id": 7932,
-      "title": "Upcoming IPOs 2026: SEBI Approvals, DRHP Filings & Primary Market Pipeline",
-      "link": "https://ipobulletin.com/2026/11/upcoming-ipos-sebi-approvals-drhp.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-09 01:58:39 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-10 01:59:17 PM IST",
+  "last_updated_at": "2026-11-11 01:58:45 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-10 01:59:17 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-11 01:58:45 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-11T07:28:45+05:30",
+      "outcome": "published",
+      "reason": "#8026",
+      "run_id": "42942517792",
+      "run_number": "1934",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 162,
+        "posts": [
+          8026
+        ]
+      }
+    },
     {
       "at": "2026-11-10T22:19:40+05:30",
       "outcome": "no_candidate",
@@ -1212,25 +1231,6 @@
         "candidates": 179,
         "posts": [
           7685
-        ]
-      }
-    },
-    {
-      "at": "2026-11-06T19:29:06+05:30",
-      "outcome": "published",
-      "reason": "#7680",
-      "run_id": "42229590680",
-      "run_number": "1858",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 178,
-        "posts": [
-          7680
         ]
       }
     }
