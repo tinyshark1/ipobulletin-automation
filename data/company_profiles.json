@@ -53,6 +53,12 @@
   "updated": "2026-11-11",
   "what_it_does": "engineers in a defense electronics laboratory testing circuit boards and military hardware components"
  },
+ "asian equities in turmoil": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-11-11",
+  "what_it_does": "financial traders in a stock exchange trading floor monitoring live market charts"
+ },
  "black opal consultants": {
   "confidence": "high",
   "sector": "consulting",

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-15T15:59:11",
-   "slug": "adani-power-bajaj-holdings-share-price-news-technical-momentum-drives-analyst-focus",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "362636d2d2201713",
-   "story": "ipo_open",
-   "sector": "power_steel",
-   "scene_id": "product:finance",
-   "setting": "in Ahmedabad",
-   "shot": "wide establishing shot",
-   "light": "bright midday light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "stock market traders watching multiple computer screens displaying real-time financial charts and data",
-   "hint_source": "profile",
-   "hint_sector": "finance",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ADANI POWER & BAJAJ HOLDINGS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-16T02:58:12",
    "slug": "8-stocks-cross-200-dma-technical-breakout-signals-market-impact",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "REAL ESTATE LAND BUYS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-11T13:58:49",
+   "slug": "asian-equities-turmoil-regional-sell-off",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "060e766c684c1d83",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Bengaluru",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "financial traders in a stock exchange trading floor monitoring live market charts",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ASIAN EQUITIES IN TURMOIL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 5.309
+  "2026-11": 5.376
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 83
+  "2026-11": 84
  },
- "provider_seq": 344,
+ "provider_seq": 345,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0358
+  "2026-11": 0.0368
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 49,
-   "profile": 27
+   "vision": 50,
+   "profile": 28
   }
  }
 }
