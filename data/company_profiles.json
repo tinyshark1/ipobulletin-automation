@@ -371,6 +371,12 @@
   "updated": "2026-10-10",
   "what_it_does": "a telecom network operations room with glowing fibre-optic server racks and tower antennas outside"
  },
+ "rentomojo": {
+  "confidence": "high",
+  "sector": "consumer_rentals",
+  "updated": "2026-11-11",
+  "what_it_does": "delivery personnel loading wooden dining tables and refrigerators into rental vans"
+ },
  "ril share price": {
   "confidence": "high",
   "sector": "oil_and_gas",

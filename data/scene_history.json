@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-15T11:58:50",
-   "slug": "paramotor-digital-ipo-sebi-approval-issue-size-dates-drhp-details",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "0f0f0f878d8d8581",
-   "story": "ipo_open",
-   "sector": "fintech_payments",
-   "scene_id": "sector:fintech_payments:0",
-   "setting": "in Coimbatore",
-   "shot": "low-angle shot",
-   "light": "bright midday light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SEBI \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-10-15T12:59:25",
    "slug": "ai-infrastructure-debt-why-credit-default-swaps-reveal-growing-tech-stress",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "CRYSTAL CROP PROTECTION \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-11T09:59:02",
+   "slug": "rentomojo-share-price-up-q2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "e1c0a42462f2c0e0",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:consumer_durables",
+   "setting": "in Hyderabad",
+   "shot": "wide establishing shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "delivery personnel loading wooden dining tables and refrigerators into rental vans",
+   "hint_source": "profile",
+   "hint_sector": "consumer_durables",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "RENTOMOJO \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 5.108
+  "2026-11": 5.175
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 80
+  "2026-11": 81
  },
- "provider_seq": 341,
+ "provider_seq": 342,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0334
+  "2026-11": 0.0344
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 46,
-   "profile": 25
+   "vision": 47,
+   "profile": 26
   }
  }
 }

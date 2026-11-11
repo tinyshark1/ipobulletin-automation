@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8078,
+      "title": "Rentomojo Share Price Up 10%: Q2 PAT, 125% QoQ Profit Surge & Valuations",
+      "link": "https://ipobulletin.com/2026/11/rentomojo-share-price-up-q2.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-11 09:59:09 AM IST"
+    },
+    {
       "id": 8073,
       "title": "BHEL Share Price Up 3.5%: Power Grid Award, Q2 Sales & Order Book Review",
       "link": "https://ipobulletin.com/2026/11/bhel-share-price-up-power.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/meta-muse-ai-agent-india.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-10 09:59:51 AM IST"
-    },
-    {
-      "id": 7983,
-      "title": "PSU Dividend Yields: Coal India, IOCL, BPCL & Vedanta Payout Analysis",
-      "link": "https://ipobulletin.com/2026/11/psu-dividend-yields-coal-india.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-10 08:50:17 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-11 08:58:33 AM IST",
+  "last_updated_at": "2026-11-11 09:59:09 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-11 08:58:33 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-11 09:59:09 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-11T15:29:09+05:30",
+      "outcome": "published",
+      "reason": "#8078",
+      "run_id": "42999445693",
+      "run_number": "1943",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 154,
+        "posts": [
+          8078
+        ]
+      }
+    },
     {
       "at": "2026-11-11T14:28:33+05:30",
       "outcome": "published",
@@ -1219,22 +1238,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 172
-      }
-    },
-    {
-      "at": "2026-11-07T13:16:46+05:30",
-      "outcome": "no_candidate",
-      "reason": "fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics; quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibited claim 'T+6'. Per SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2; quality gate: near-duplicate of recent post 'HGS India IPO",
-      "run_id": "42352469530",
-      "run_number": "1869",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 117
       }
     }
   ]
