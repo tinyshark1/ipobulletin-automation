@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8054,
+      "title": "Indian Rupee: Currency Touches 93.70/USD on ₹46,000 Cr Inflows",
+      "link": "https://ipobulletin.com/2026/11/indian-rupee-currency-touches-usd.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-11 05:58:39 AM IST"
+    },
+    {
       "id": 8049,
       "title": "Cochin Shipyard Shares Fall 8%: Q2 Profit Halves to ₹53.77 Cr & ₹3 Dividend",
       "link": "https://ipobulletin.com/2026/11/cochin-shipyard-shares-fall-q2.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/trade-desk-stock-rallies-q3.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-10 05:58:30 AM IST"
-    },
-    {
-      "id": 7961,
-      "title": "Anthropic IPO: $69.3B Filing Update, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/2026/11/anthropic-ipo-3b-filing-update.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-10 04:58:57 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-11 04:59:18 AM IST",
+  "last_updated_at": "2026-11-11 05:58:39 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-11 04:59:18 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-11 05:58:39 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-11T11:28:39+05:30",
+      "outcome": "published",
+      "reason": "#8054",
+      "run_id": "42969003104",
+      "run_number": "1938",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 160,
+        "posts": [
+          8054
+        ]
+      }
+    },
     {
       "at": "2026-11-11T10:29:18+05:30",
       "outcome": "published",
@@ -1215,25 +1234,6 @@
         "candidates": 174,
         "posts": [
           7714
-        ]
-      }
-    },
-    {
-      "at": "2026-11-07T09:30:21+05:30",
-      "outcome": "published",
-      "reason": "#7709",
-      "run_id": "42336328037",
-      "run_number": "1865",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          7709
         ]
       }
     }
