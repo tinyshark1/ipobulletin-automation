@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8090,
+      "title": "Travomint IPO: 12.75 Cr Share OFS in UDRHP Filing & Key Offer Details",
+      "link": "https://ipobulletin.com/2026/11/travomint-ipo-share-ofs-udrhp.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-11 11:58:48 AM IST"
+    },
+    {
       "id": 8085,
       "title": "Apollo Micro Systems Jumps 10%: Q2 Momentum & 5-Year Rally Analyzed",
       "link": "https://ipobulletin.com/2026/11/apollo-micro-systems-jumps-q2.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/restated-financials-rhp-sebi-rules.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-10 12:01:54 PM IST"
-    },
-    {
-      "id": 7993,
-      "title": "Eurozone Bond Yields Drop: German Bund at 3.25% & Global Impact",
-      "link": "https://ipobulletin.com/2026/11/eurozone-bond-yields-drop-german.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-10 10:58:35 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-11 10:58:58 AM IST",
+  "last_updated_at": "2026-11-11 11:58:48 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-11 10:58:58 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-11 11:58:48 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-11T17:28:48+05:30",
+      "outcome": "published",
+      "reason": "#8090",
+      "run_id": "43016126105",
+      "run_number": "1945",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 156,
+        "posts": [
+          8090
+        ]
+      }
+    },
     {
       "at": "2026-11-11T16:28:58+05:30",
       "outcome": "published",
@@ -1221,25 +1240,6 @@
       "run_number": "1872",
       "event": "workflow_dispatch",
       "source": "wp-observer"
-    },
-    {
-      "at": "2026-11-07T14:29:03+05:30",
-      "outcome": "published",
-      "reason": "#7739",
-      "run_id": "42357580913",
-      "run_number": "1871",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170,
-        "posts": [
-          7739
-        ]
-      }
     }
   ]
 }
