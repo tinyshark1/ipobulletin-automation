@@ -47,6 +47,12 @@
   "updated": "2026-11-10",
   "what_it_does": "software engineers in a modern tech office reviewing neural network architectures on multi-monitor workstations"
  },
+ "apollo micro systems": {
+  "confidence": "high",
+  "sector": "defense_electronics",
+  "updated": "2026-11-11",
+  "what_it_does": "engineers in a defense electronics laboratory testing circuit boards and military hardware components"
+ },
  "black opal consultants": {
   "confidence": "high",
   "sector": "consulting",
