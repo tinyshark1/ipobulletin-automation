@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8097,
+      "title": "Real Estate Land Buys Drop 56% to 1,445 Acres: Developer Strategy Shift",
+      "link": "https://ipobulletin.com/2026/11/real-estate-land-buys-drop.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-11 12:58:59 PM IST"
+    },
+    {
       "id": 8090,
       "title": "Travomint IPO: 12.75 Cr Share OFS in UDRHP Filing & Key Offer Details",
       "link": "https://ipobulletin.com/2026/11/travomint-ipo-share-ofs-udrhp.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/anthropic-ipo-trillion-valuation-issue.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-10 12:58:34 PM IST"
-    },
-    {
-      "id": 8000,
-      "title": "Restated Financials in RHP: How SEBI Rules Reshape Historical Profits",
-      "link": "https://ipobulletin.com/2026/11/restated-financials-rhp-sebi-rules.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-10 12:01:54 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-11 11:58:48 AM IST",
+  "last_updated_at": "2026-11-11 12:58:59 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-11 11:58:48 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-11 12:58:59 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-11T18:28:59+05:30",
+      "outcome": "published",
+      "reason": "#8097",
+      "run_id": "43024701557",
+      "run_number": "1946",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 156,
+        "posts": [
+          8097
+        ]
+      }
+    },
     {
       "at": "2026-11-11T17:28:48+05:30",
       "outcome": "published",
@@ -1231,15 +1250,6 @@
           7748
         ]
       }
-    },
-    {
-      "at": "2026-11-07T15:41:47+05:30",
-      "outcome": "failed",
-      "reason": "run ended (cancelled) without recording an outcome; see the run log",
-      "run_id": "42361817815",
-      "run_number": "1872",
-      "event": "workflow_dispatch",
-      "source": "wp-observer"
     }
   ]
 }
