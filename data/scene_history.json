@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-15T09:58:54",
-   "slug": "bse-groww-shares-surge-sebi-vwap-method-backing-fo-impact",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7abd358ac3d52f1b",
-   "story": "regulation",
-   "sector": "exchanges",
-   "scene_id": "sector:exchanges:0",
-   "setting": "in Coimbatore",
-   "shot": "close-up detail shot",
-   "light": "bright midday light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SEBI \u00b7 REGULATION"
-  },
-  {
    "date": "2026-10-15T11:58:50",
    "slug": "paramotor-digital-ipo-sebi-approval-issue-size-dates-drhp-details",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "HCCH \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-11T07:58:32",
+   "slug": "crystal-crop-protection-ipo-fresh",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1d1f1b1e2c2d3783",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:agri_inputs",
+   "setting": "in Ahmedabad",
+   "shot": "wide establishing shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a farmer's hands holding fertiliser granules over a green field",
+   "hint_source": "keyword",
+   "hint_sector": "agri_inputs",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "CRYSTAL CROP PROTECTION \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 5.041
+  "2026-11": 5.108
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 79
+  "2026-11": 80
  },
- "provider_seq": 340,
+ "provider_seq": 341,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.033
+  "2026-11": 0.0334
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 45,
+   "vision": 46,
    "profile": 25
   }
  }
