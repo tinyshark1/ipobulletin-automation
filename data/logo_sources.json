@@ -232,6 +232,14 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Anthropic_Logo_2.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "CC0",
       "recorded": "2026-11-10"
+    },
+    "cochin-shipyard": {
+      "name": "Cochin Shipyard",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hooghly_Cochin_Shipyard_Ltd_Logo.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Hooghly_Cochin_Shipyard_Ltd_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY-SA 4.0",
+      "recorded": "2026-11-11"
     }
   }
 }

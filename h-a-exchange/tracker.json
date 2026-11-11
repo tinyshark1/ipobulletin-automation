@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8049,
+      "title": "Cochin Shipyard Shares Fall 8%: Q2 Profit Halves to ₹53.77 Cr & ₹3 Dividend",
+      "link": "https://ipobulletin.com/2026/11/cochin-shipyard-shares-fall-q2.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-11 04:59:18 AM IST"
+    },
+    {
       "id": 8043,
       "title": "Related Party Transactions in IPOs: What Red Herring Prospectuses Reveal",
       "link": "https://ipobulletin.com/2026/11/related-party-transactions-ipos-what.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/anthropic-ipo-3b-filing-update.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-10 04:58:57 AM IST"
-    },
-    {
-      "id": 7955,
-      "title": "IPO Refund Timeline: How UPI Mandates Unblock Under SEBI T+3 Rules",
-      "link": "https://ipobulletin.com/2026/11/ipo-refund-timeline-upi-mandates.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-10 04:01:55 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-11 04:04:51 AM IST",
+  "last_updated_at": "2026-11-11 04:59:18 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-11 04:04:51 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-11 04:59:18 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-11T10:29:18+05:30",
+      "outcome": "published",
+      "reason": "#8049",
+      "run_id": "42962501668",
+      "run_number": "1937",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 161,
+        "posts": [
+          8049
+        ]
+      }
+    },
     {
       "at": "2026-11-11T09:34:51+05:30",
       "outcome": "published",
@@ -1215,25 +1234,6 @@
         "candidates": 175,
         "posts": [
           7709
-        ]
-      }
-    },
-    {
-      "at": "2026-11-07T08:31:57+05:30",
-      "outcome": "published",
-      "reason": "#7704",
-      "run_id": "42331832072",
-      "run_number": "1864",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          7704
         ]
       }
     }

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-15T07:00:52",
-   "slug": "grey-market-premium-understanding-kostak-issue-size-dates-drhp-details",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "1b39ed898c8c4e4f",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:paper",
-   "setting": "in Surat",
-   "shot": "high-angle overhead shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "people exchanging cash and slips of paper in a bustling, informal outdoor setting",
-   "hint_source": "profile",
-   "hint_sector": "paper",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "GREY MARKET PREMIUM \u00b7 IPO"
-  },
-  {
    "date": "2026-10-15T09:02:34",
    "slug": "asba-process-how-banks-block-ipo-funds-issue-size-dates-drhp-details",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-11T04:59:12",
+   "slug": "cochin-shipyard-shares-fall-q2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3b785c796974311b",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:shipbuilding",
+   "setting": "in Ahmedabad",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a large ship hull under construction in a dry dock",
+   "hint_source": "keyword",
+   "hint_sector": "shipbuilding",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "COCHIN SHIPYARD \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 4.907
+  "2026-11": 4.974
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 77
+  "2026-11": 78
  },
- "provider_seq": 338,
+ "provider_seq": 339,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0316
+  "2026-11": 0.032
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 43,
+   "vision": 44,
    "profile": 24
   }
  }
