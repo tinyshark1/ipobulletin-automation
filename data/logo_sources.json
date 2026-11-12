@@ -248,6 +248,14 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Rentomojo-logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "Public domain",
       "recorded": "2026-11-11"
+    },
+    "state-bank-of-india": {
+      "name": "State Bank of India",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SBM_State_Bank_of_Mauritius_Logo.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/SBM_State_Bank_of_Mauritius_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC0",
+      "recorded": "2026-11-12"
     }
   }
 }

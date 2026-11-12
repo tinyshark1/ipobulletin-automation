@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8140,
+      "title": "HDFC Life & ICICI Life Rally: October NBP Jumps 26.2% on Strong Demand",
+      "link": "https://ipobulletin.com/2026/11/hdfc-life-icici-life-rally.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-12 06:58:35 AM IST"
+    },
+    {
       "id": 8134,
       "title": "Tata Motors CV Shares Rise 4%: 4-Day Rally, Fleet Sales & Earnings Focus",
       "link": "https://ipobulletin.com/2026/11/tata-motors-cv-shares-rise.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/hcch-ipo-drhp-filed-issue.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-11 06:59:11 AM IST"
-    },
-    {
-      "id": 8054,
-      "title": "Indian Rupee: Currency Touches 93.70/USD on ₹46,000 Cr Inflows",
-      "link": "https://ipobulletin.com/2026/11/indian-rupee-currency-touches-usd.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-11 05:58:39 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-12 05:58:45 AM IST",
+  "last_updated_at": "2026-11-12 06:58:35 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-12 05:58:45 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-12 06:58:35 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-12T12:28:35+05:30",
+      "outcome": "published",
+      "reason": "#8140",
+      "run_id": "43171641613",
+      "run_number": "1958",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 166,
+        "posts": [
+          8140
+        ]
+      }
+    },
     {
       "at": "2026-11-12T11:28:45+05:30",
       "outcome": "published",
@@ -1233,25 +1252,6 @@
         "candidates": 151,
         "posts": [
           7798
-        ]
-      }
-    },
-    {
-      "at": "2026-11-08T09:33:05+05:30",
-      "outcome": "published",
-      "reason": "#7792",
-      "run_id": "42444764074",
-      "run_number": "1883",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 5,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 135,
-        "posts": [
-          7792
         ]
       }
     }
