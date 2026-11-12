@@ -161,15 +161,6 @@
   "name": "Deepa Jewellers Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=DEEPA&series=EQ&type=Past"
  },
- "dhoottransmission": {
-  "dates": [
-   "2026-08-10",
-   "2026-08-12",
-   "2026-08-17"
-  ],
-  "name": "Dhoot Transmission Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=DHOOTTRANS&series=EQ&type=Past"
- },
  "eaaaalternatives": {
   "dates": [
    "2026-10-26",
@@ -430,15 +421,6 @@
   ],
   "name": "M. K. Sons Fine Jewels Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MKJEWELS&series=EQ&type=Past"
- },
- "molbiodiagnostics": {
-  "dates": [
-   "2026-08-10",
-   "2026-08-12",
-   "2026-08-17"
-  ],
-  "name": "Molbio Diagnostics Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MOLBIO&series=EQ&type=Past"
  },
  "moneyview": {
   "dates": [
