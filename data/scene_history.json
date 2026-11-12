@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-17T01:59:10",
-   "slug": "coreweave-ceo-s-1b-stock",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "07174d4d4d4d4507",
-   "story": "stock_move",
-   "sector": "data_centre",
-   "scene_id": "product:ai_tech",
-   "setting": "in Chennai",
-   "shot": "eye-level candid shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "COREWEAVE CEO'S B STOCK SALE \u00b7 SHARES"
-  },
-  {
    "date": "2026-10-17T03:58:33",
    "slug": "gold-fofs-fresh-investment-halt",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WHY PAGE INDUSTRIES \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-12T11:58:33",
+   "slug": "zee-entertainment-buyback-tender-premium",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3333b3584d079246",
+   "story": "ipo_open",
+   "sector": "media",
+   "scene_id": "product:entertainment",
+   "setting": "in Mumbai",
+   "shot": "close-up detail shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a cinema hall with plush red seats and a glowing screen",
+   "hint_source": "keyword",
+   "hint_sector": "entertainment",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ZEE ENTERTAINMENT BUYBACK \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 5.845
+  "2026-11": 5.912
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 91
+  "2026-11": 92
  },
- "provider_seq": 352,
+ "provider_seq": 353,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0406
+  "2026-11": 0.041
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 55,
+   "vision": 56,
    "profile": 31
   }
  }
