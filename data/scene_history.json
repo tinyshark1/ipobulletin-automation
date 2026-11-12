@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-16T02:58:12",
-   "slug": "8-stocks-cross-200-dma-technical-breakout-signals-market-impact",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "5e67695c1c4bcbf3",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Lucknow",
-   "shot": "medium shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "financial analysts in a trading room watching multiple screens displaying stock charts and data",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "8 STOCKS CROSS 200 DMA \u00b7 IPO"
-  },
-  {
    "date": "2026-10-16T03:59:49",
    "slug": "zen-technologies-vwap-cross-signals-intraday-strength-defence-sector-focus",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ASIAN EQUITIES IN TURMOIL \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-12T01:58:27",
+   "slug": "us-dollar-index-climbs-impact",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "174696564e469636",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "story:ipo_open:1",
+   "setting": "in Hyderabad",
+   "shot": "wide establishing shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 5.376
+  "2026-11": 5.443
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 84
+  "2026-11": 85
  },
- "provider_seq": 345,
+ "provider_seq": 346,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0368
