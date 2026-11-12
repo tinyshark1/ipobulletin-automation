@@ -125,6 +125,12 @@
   "updated": "2026-10-13",
   "what_it_does": "bankers in suits and ties around a large conference table, reviewing financial charts and reports on laptops"
  },
+ "clean max share price": {
+  "confidence": "high",
+  "sector": "renewable_energy",
+  "updated": "2026-11-12",
+  "what_it_does": "engineers installing large solar panels and wind turbine blades at a massive renewable energy farm"
+ },
  "diwali muhurat picks": {
   "confidence": "high",
   "sector": "financial_services",

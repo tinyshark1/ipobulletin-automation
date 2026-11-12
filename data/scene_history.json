@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-17T03:58:33",
-   "slug": "gold-fofs-fresh-investment-halt",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "186125a795c7e7e8",
-   "story": "ipo_open",
-   "sector": "jewellery",
-   "scene_id": "story:ipo_open:0",
-   "setting": "in Coimbatore",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true,
-   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-10-17T04:59:42",
    "slug": "gary-marcus-s-ai-bubble",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ZEE ENTERTAINMENT BUYBACK \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-12T13:59:29",
+   "slug": "clean-max-share-price-jumps",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "171d1b1a152bcbdb",
+   "story": "ipo_open",
+   "sector": "renewable",
+   "scene_id": "product:solar",
+   "setting": "in Chennai",
+   "shot": "high-angle overhead shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "engineers installing large solar panels and wind turbine blades at a massive renewable energy farm",
+   "hint_source": "profile",
+   "hint_sector": "solar",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "CLEAN MAX SHARE PRICE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 5.912
+  "2026-11": 5.979
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 92
+  "2026-11": 93
  },
- "provider_seq": 353,
+ "provider_seq": 354,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.041
+  "2026-11": 0.042
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 56,
-   "profile": 31
+   "vision": 57,
+   "profile": 32
   }
  }
 }
