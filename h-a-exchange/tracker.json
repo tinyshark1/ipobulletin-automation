@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8124,
+      "title": "Tata Power Q2 Profit Jumps 33%: Revenue, Capex & Brokerage Targets",
+      "link": "https://ipobulletin.com/2026/11/tata-power-q2-profit-jumps.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-12 03:59:25 AM IST"
+    },
+    {
       "id": 8118,
       "title": "Bajaj Finance Share Price: ₹11,700 Cr QIP Plan, Q2 Growth & Outlook",
       "link": "https://ipobulletin.com/2026/11/bajaj-finance-share-price-qip.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/related-party-transactions-ipos-what.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-11 04:04:51 AM IST"
-    },
-    {
-      "id": 7714,
-      "title": "[LIVING UPDATE] US Dollar Surges on Fed Inflation Warning: Key Impacts on Sensex & Nifty 50",
-      "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-jumps-after-strong-us-payrolls-report/articleshow/135626197.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-11 04:04:51 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-12 02:58:41 AM IST",
+  "last_updated_at": "2026-11-12 03:59:25 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-12 02:58:41 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-12 03:59:25 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-12T09:29:25+05:30",
+      "outcome": "published",
+      "reason": "#8124",
+      "run_id": "43151513932",
+      "run_number": "1955",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 160,
+        "posts": [
+          8124
+        ]
+      }
+    },
     {
       "at": "2026-11-12T08:28:41+05:30",
       "outcome": "published",
@@ -1234,22 +1253,6 @@
         "posts": [
           7779
         ]
-      }
-    },
-    {
-      "at": "2026-11-07T20:31:17+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: near-duplicate of recent post 'Nifty 50: Global Cues, Key Levels & October 8 Market Outlook'; 'HGS (India) Limited' is listed on NSE (listing date not in the register); listing-day stories only run in the 7 days after listing; quality gate: near-duplicate of recent post 'Gold: Why Yell",
-      "run_id": "42383938467",
-      "run_number": "1877",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 167
       }
     }
   ]
