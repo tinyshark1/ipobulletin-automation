@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-16T10:00:46",
-   "slug": "china-s-central-bank-global",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "17ab9b9baeaeae31",
-   "story": "ipo_open",
-   "sector": "banking",
-   "scene_id": "product:bank",
-   "setting": "in Delhi NCR",
-   "shot": "medium shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a modern bank branch interior with counters",
-   "hint_source": "keyword",
-   "hint_sector": "bank",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "CHINA'S CENTRAL BANK \u00b7 IPO"
-  },
-  {
    "date": "2026-10-16T11:59:30",
    "slug": "rupee-focus-rbi-intervention-crude",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-12T05:58:39",
+   "slug": "tata-motors-cv-shares-rise",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "191b9c2c66f1818f",
+   "story": "results",
+   "sector": "automotive",
+   "scene_id": "product:commercial_vehicles",
+   "setting": "in Pune",
+   "shot": "wide establishing shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a line of new trucks parked at a plant yard",
+   "hint_source": "keyword",
+   "hint_sector": "commercial_vehicles",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "TATA MOTORS CV \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 5.577
+  "2026-11": 5.644
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 87
+  "2026-11": 88
  },
- "provider_seq": 348,
+ "provider_seq": 349,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0378
+  "2026-11": 0.0382
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 51,
+   "vision": 52,
    "profile": 29
   }
  }
