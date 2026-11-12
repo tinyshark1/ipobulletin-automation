@@ -35,7 +35,11 @@ concurrency:
 jobs:
   brief:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # Was 60: GitHub's own `schedule` trigger for this workflow has been observed starting 3-6.5h
+    # late, and tools/morning_brief.py now waits (instead of giving up) for the target send time
+    # when it starts early. 240 min gives headroom for the wait (default cap 3h, BRIEF_MAX_WAIT_SECONDS)
+    # plus render/fetch/send time.
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,8 +65,11 @@ jobs:
           DIGEST_LIVE: ${{ vars.DIGEST_LIVE || secrets.DIGEST_LIVE || 'false' }}
           SEND: ${{ github.event_name == 'schedule' || inputs.send }}
           WEEKLY: ${{ github.event.schedule == '30 3 * * 0' || inputs.weekly }}
-          BRIEF_SEND_AT_IST: '07:30'
-          BRIEF_LATE_CUTOFF_IST: '10:30'
+          # Weekly (Sunday Roundup) targets 09:00 IST to land inside its own 08:55-10:00 window;
+          # the daily Morning Brief targets 07:30 IST. Previously this was hardcoded to 07:30 for
+          # both, so a weekly run would wait for a time outside its own window.
+          BRIEF_SEND_AT_IST: ${{ (github.event.schedule == '30 3 * * 0' || inputs.weekly) && '09:00' || '07:30' }}
+          BRIEF_LATE_CUTOFF_IST: ${{ (github.event.schedule == '30 3 * * 0' || inputs.weekly) && '11:30' || '10:30' }}
           FORCE: ${{ inputs.force }}
         run: |
           FLAGS=""
