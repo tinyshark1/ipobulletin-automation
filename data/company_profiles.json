@@ -569,6 +569,12 @@
   "updated": "2026-11-09",
   "what_it_does": "financial advisors in a modern conference room reviewing investment portfolios on dual computer screens"
  },
+ "why page industries": {
+  "confidence": "high",
+  "sector": "apparel",
+  "updated": "2026-11-12",
+  "what_it_does": "textile workers operating sewing machines in a garment manufacturing and apparel assembly factory"
+ },
  "zetwerk": {
   "confidence": "high",
   "sector": "manufacturing",

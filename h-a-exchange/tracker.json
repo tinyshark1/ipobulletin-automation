@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8164,
+      "title": "Why Page Industries Shares Crashed 12%: Q2 Margin Crunch & Dividend Review",
+      "link": "https://ipobulletin.com/2026/11/page-industries-shares-crashed-q2.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-12 10:59:30 AM IST"
+    },
+    {
       "id": 8159,
       "title": "Exclusive MF Stock Holdings: 9 Sole-Scheme Bets Surge Up to 144% YTD",
       "link": "https://ipobulletin.com/2026/11/exclusive-mf-stock-holdings-sole-scheme.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/apollo-micro-systems-jumps-q2.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-11 10:58:58 AM IST"
-    },
-    {
-      "id": 8078,
-      "title": "Rentomojo Share Price Up 10%: Q2 PAT, 125% QoQ Profit Surge & Valuations",
-      "link": "https://ipobulletin.com/2026/11/rentomojo-share-price-up-q2.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-11 09:59:09 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-12 09:58:47 AM IST",
+  "last_updated_at": "2026-11-12 10:59:30 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-12 09:58:47 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-12 10:59:30 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-12T16:29:31+05:30",
+      "outcome": "published",
+      "reason": "#8164",
+      "run_id": "43204782675",
+      "run_number": "1963",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 166,
+        "posts": [
+          8164
+        ]
+      }
+    },
     {
       "at": "2026-11-12T15:28:47+05:30",
       "outcome": "published",
@@ -1228,25 +1247,6 @@
         "candidates": 162,
         "posts": [
           7828
-        ]
-      }
-    },
-    {
-      "at": "2026-11-08T14:28:33+05:30",
-      "outcome": "published",
-      "reason": "#7822",
-      "run_id": "42465039831",
-      "run_number": "1888",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 158,
-        "posts": [
-          7822
         ]
       }
     }

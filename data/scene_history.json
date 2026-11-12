@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-16T15:59:02",
-   "slug": "small-cap-ai-stock-surges-key",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c6b69b1bb6e464be",
-   "story": "stock_move",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Kolkata",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SMALL-CAP AI \u00b7 SHARES UP"
-  },
-  {
    "date": "2026-10-17T01:59:10",
    "slug": "coreweave-ceo-s-1b-stock",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "HDFC BANK SHARE PRICE IN FOCUS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-12T10:59:25",
+   "slug": "page-industries-shares-crashed-q2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "d69d99cbc9c9a763",
+   "story": "results",
+   "sector": "retail",
+   "scene_id": "product:apparel",
+   "setting": "in Ahmedabad",
+   "shot": "eye-level candid shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "textile workers operating sewing machines in a garment manufacturing and apparel assembly factory",
+   "hint_source": "profile",
+   "hint_sector": "apparel",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WHY PAGE INDUSTRIES \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 5.778
+  "2026-11": 5.845
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 90
+  "2026-11": 91
  },
- "provider_seq": 351,
+ "provider_seq": 352,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0396
+  "2026-11": 0.0406
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 54,
-   "profile": 30
+   "vision": 55,
+   "profile": 31
   }
  }
 }
