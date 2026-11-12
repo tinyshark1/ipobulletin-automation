@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8159,
+      "title": "Exclusive MF Stock Holdings: 9 Sole-Scheme Bets Surge Up to 144% YTD",
+      "link": "https://ipobulletin.com/2026/11/exclusive-mf-stock-holdings-sole-scheme.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-12 09:58:47 AM IST"
+    },
+    {
       "id": 8154,
       "title": "HDFC Bank Share Price in Focus: 22% Rebound from Lows & Valuation",
       "link": "https://ipobulletin.com/2026/11/hdfc-bank-share-price-focus.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/rentomojo-share-price-up-q2.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-11 09:59:09 AM IST"
-    },
-    {
-      "id": 8073,
-      "title": "BHEL Share Price Up 3.5%: Power Grid Award, Q2 Sales & Order Book Review",
-      "link": "https://ipobulletin.com/2026/11/bhel-share-price-up-power.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-11 08:58:33 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-12 08:59:07 AM IST",
+  "last_updated_at": "2026-11-12 09:58:47 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-12 08:59:07 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-12 09:58:47 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-12T15:28:47+05:30",
+      "outcome": "published",
+      "reason": "#8159",
+      "run_id": "43195931989",
+      "run_number": "1962",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 169,
+        "posts": [
+          8159
+        ]
+      }
+    },
     {
       "at": "2026-11-12T14:29:07+05:30",
       "outcome": "published",
@@ -1228,25 +1247,6 @@
         "candidates": 158,
         "posts": [
           7822
-        ]
-      }
-    },
-    {
-      "at": "2026-11-08T13:26:31+05:30",
-      "outcome": "published",
-      "reason": "#7817",
-      "run_id": "42460679208",
-      "run_number": "1887",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 108,
-        "posts": [
-          7817
         ]
       }
     }
