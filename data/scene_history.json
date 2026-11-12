@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-16T03:59:49",
-   "slug": "zen-technologies-vwap-cross-signals-intraday-strength-defence-sector-focus",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0f0a2a62f3392550",
-   "story": "ipo_open",
-   "sector": "defence",
-   "scene_id": "product:defence",
-   "setting": "in Coimbatore",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a military transport aircraft on a runway beside an aerospace hangar",
-   "hint_source": "keyword",
-   "hint_sector": "defence",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ZEN TECHNOLOGIES \u00b7 IPO"
-  },
-  {
    "date": "2026-10-16T09:59:40",
    "slug": "tips-music-share-price-q2",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-12T02:58:35",
+   "slug": "bajaj-finance-share-price-qip",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "122425242605875f",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:nbfc",
+   "setting": "in Pune",
+   "shot": "close-up detail shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "financial analysts reviewing stock market charts and loan data on multiple office computer screens",
+   "hint_source": "profile",
+   "hint_sector": "nbfc",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BAJAJ FINANCE SHARE PRICE \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 5.443
+  "2026-11": 5.51
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 85
+  "2026-11": 86
  },
- "provider_seq": 346,
+ "provider_seq": 347,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0368
+  "2026-11": 0.0378
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 50,
-   "profile": 28
+   "vision": 51,
+   "profile": 29
   }
  }
 }
