@@ -1,4 +1,4 @@
-{"updated":"2026-11-11","sources":{"nse_main":{"ok":true,"fetched":"2026-11-11","rows":2633},"nse_sme":{"ok":true,"fetched":"2026-11-11","rows":584},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-11-12","sources":{"nse_main":{"ok":true,"fetched":"2026-11-12","rows":2635},"nse_sme":{"ok":true,"fetched":"2026-11-12","rows":584},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -718,6 +718,7 @@
 {"name":"ESAF Small Finance Bank Limited","symbol":"ESAFSFB","exchange":"NSE","board":"main","listed":"2023-11-10","source":"nse_main","first_seen":null},
 {"name":"Escorts Kubota Limited","symbol":"ESCORTS","exchange":"NSE","board":"main","listed":"1995-03-01","source":"nse_main","first_seen":null},
 {"name":"ESDS Software Solution Limited","symbol":"ESDS","exchange":"NSE","board":"main","listed":"2026-09-04","source":"nse_main","first_seen":null},
+{"name":"Essen Speciality Films Limited","symbol":"ESFL","exchange":"NSE","board":"main","listed":"2026-11-13","source":"nse_main","first_seen":null},
 {"name":"Essar Shipping Limited","symbol":"ESSARSHPNG","exchange":"NSE","board":"main","listed":"2011-11-15","source":"nse_main","first_seen":null},
 {"name":"Integra Essentia Limited","symbol":"ESSENTIA","exchange":"NSE","board":"main","listed":"2013-08-20","source":"nse_main","first_seen":null},
 {"name":"Ester Industries Limited","symbol":"ESTER","exchange":"NSE","board":"main","listed":"2011-06-20","source":"nse_main","first_seen":null},
@@ -2272,6 +2273,7 @@
 {"name":"Suryoday Small Finance Bank Limited","symbol":"SURYODAY","exchange":"NSE","board":"main","listed":"2021-03-26","source":"nse_main","first_seen":null},
 {"name":"Sutlej Textiles and Industries Limited","symbol":"SUTLEJTEX","exchange":"NSE","board":"main","listed":"2006-12-14","source":"nse_main","first_seen":null},
 {"name":"Suven Life Sciences Limited","symbol":"SUVEN","exchange":"NSE","board":"main","listed":"2003-10-23","source":"nse_main","first_seen":null},
+{"name":"Suvidhaa Infoserve Limited-RE","symbol":"SUVID-RE","exchange":"NSE","board":"main","listed":"2026-11-13","source":"nse_main","first_seen":null},
 {"name":"Suvidhaa Infoserve Limited","symbol":"SUVIDHAA","exchange":"NSE","board":"main","listed":"2021-03-31","source":"nse_main","first_seen":null},
 {"name":"Suyog Telematics Limited","symbol":"SUYOG","exchange":"NSE","board":"main","listed":"2024-08-20","source":"nse_main","first_seen":null},
 {"name":"Suzlon Energy Limited","symbol":"SUZLON","exchange":"NSE","board":"main","listed":"2005-10-19","source":"nse_main","first_seen":null},
