@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8184,
+      "title": "Why Nasdaq Slumped 350 Points: Nvidia Volatility, AI Sell-Off & Impact",
+      "link": "https://ipobulletin.com/2026/11/nasdaq-slumped-points-nvidia-volatility.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-12 02:58:43 PM IST"
+    },
+    {
       "id": 8179,
       "title": "Clean Max Share Price Jumps 7%: ₹50,000 Cr Andhra Mega Deal & 3GW Project",
       "link": "https://ipobulletin.com/2026/11/clean-max-share-price-jumps.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/us-fed-hawkish-turn-strong.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-11 02:59:15 PM IST"
-    },
-    {
-      "id": 8102,
-      "title": "Asian Equities in Turmoil: Why Regional Sell-Off Is Trapping Traders",
-      "link": "https://ipobulletin.com/2026/11/asian-equities-turmoil-regional-sell-off.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-11 01:58:55 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-12 01:59:34 PM IST",
+  "last_updated_at": "2026-11-12 02:58:43 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-12 01:59:34 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-12 02:58:43 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-12T20:28:43+05:30",
+      "outcome": "published",
+      "reason": "#8184",
+      "run_id": "43242431659",
+      "run_number": "1967",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 174,
+        "posts": [
+          8184
+        ]
+      }
+    },
     {
       "at": "2026-11-12T19:29:34+05:30",
       "outcome": "published",
@@ -1228,25 +1247,6 @@
         "candidates": 136,
         "posts": [
           7849
-        ]
-      }
-    },
-    {
-      "at": "2026-11-08T18:28:50+05:30",
-      "outcome": "published",
-      "reason": "#7844",
-      "run_id": "42482572439",
-      "run_number": "1892",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 145,
-        "posts": [
-          7844
         ]
       }
     }

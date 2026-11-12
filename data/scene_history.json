@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-17T04:59:42",
-   "slug": "gary-marcus-s-ai-bubble",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "f3ec6c6c64861818",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Jaipur",
-   "shot": "medium shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "GARY MARCUS'S AI BUBBLE WARNIN \u00b7 IPO"
-  },
-  {
    "date": "2026-10-17T05:59:38",
    "slug": "us-dollar-weekly-loss-fed",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "CLEAN MAX SHARE PRICE \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-12T14:58:37",
+   "slug": "nasdaq-slumped-points-nvidia-volatility",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "276262a21b12245b",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Ahmedabad",
+   "shot": "eye-level candid shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WHY NASDAQ SLUMPED 350 POINTS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 5.979
+  "2026-11": 6.046
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 93
+  "2026-11": 94
  },
- "provider_seq": 354,
+ "provider_seq": 355,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.042
+  "2026-11": 0.0424
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 57,
+   "vision": 58,
    "profile": 32
   }
  }
