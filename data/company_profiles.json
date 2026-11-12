@@ -341,6 +341,12 @@
   "updated": "2026-10-11",
   "what_it_does": "a financial newspaper with a headline about upcoming stock market listings, and a pen"
  },
+ "onemi tech share price": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-11-12",
+  "what_it_does": "financial analysts in an office reviewing credit metrics and loan dashboards on computer screens"
+ },
  "paras healthcare": {
   "confidence": "high",
   "sector": "healthcare",

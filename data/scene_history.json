@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-16T11:59:30",
-   "slug": "rupee-focus-rbi-intervention-crude",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "552a2b2b2b0f0f0f",
-   "story": "regulation",
-   "sector": null,
-   "scene_id": "story:regulation:0",
-   "setting": "in Jaipur",
-   "shot": "low-angle shot",
-   "light": "window light with gentle shadows",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true,
-   "story_tag": "RUPEE \u00b7 REGULATION"
-  },
-  {
    "date": "2026-10-16T12:58:33",
    "slug": "zetwerk-ipo-subscription-booked-day",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "TATA MOTORS CV \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-11-12T07:59:05",
+   "slug": "onemi-tech-share-price-preferential",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b7b5c6c646530f2f",
+   "story": "ipo_open",
+   "sector": "fintech_payments",
+   "scene_id": "product:nbfc",
+   "setting": "in Ahmedabad",
+   "shot": "low-angle shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "financial analysts in an office reviewing credit metrics and loan dashboards on computer screens",
+   "hint_source": "profile",
+   "hint_sector": "nbfc",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ONEMI TECH SHARE PRICE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 5.644
+  "2026-11": 5.711
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 88
+  "2026-11": 89
  },
- "provider_seq": 349,
+ "provider_seq": 350,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0382
+  "2026-11": 0.0392
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 52,
-   "profile": 29
+   "vision": 53,
+   "profile": 30
   }
  }
 }

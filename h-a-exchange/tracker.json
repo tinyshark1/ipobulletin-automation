@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8145,
+      "title": "OnEMI Tech Share Price: ₹832 Cr Preferential Issue & Institutional Backing",
+      "link": "https://ipobulletin.com/2026/11/onemi-tech-share-price-preferential.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-12 07:59:12 AM IST"
+    },
+    {
       "id": 8140,
       "title": "HDFC Life & ICICI Life Rally: October NBP Jumps 26.2% on Strong Demand",
       "link": "https://ipobulletin.com/2026/11/hdfc-life-icici-life-rally.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/crystal-crop-protection-ipo-fresh.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-11 07:58:36 AM IST"
-    },
-    {
-      "id": 8060,
-      "title": "HCCH IPO: DRHP Filed for ₹9,500 Crore Issue, Stake Sale & Market Share",
-      "link": "https://ipobulletin.com/2026/11/hcch-ipo-drhp-filed-issue.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-11 06:59:11 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-12 06:58:35 AM IST",
+  "last_updated_at": "2026-11-12 07:59:12 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-12 06:58:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-12 07:59:12 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-12T13:29:12+05:30",
+      "outcome": "published",
+      "reason": "#8145",
+      "run_id": "43179001697",
+      "run_number": "1959",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 166,
+        "posts": [
+          8145
+        ]
+      }
+    },
     {
       "at": "2026-11-12T12:28:35+05:30",
       "outcome": "published",
@@ -1233,25 +1252,6 @@
           6822,
           5203,
           7806
-        ]
-      }
-    },
-    {
-      "at": "2026-11-08T10:29:06+05:30",
-      "outcome": "published",
-      "reason": "#7798",
-      "run_id": "42448798160",
-      "run_number": "1884",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 151,
-        "posts": [
-          7798
         ]
       }
     }
