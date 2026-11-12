@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-16T12:58:33",
-   "slug": "zetwerk-ipo-subscription-booked-day",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4b4bcbe36763670f",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:manufacturing",
-   "setting": "in Hyderabad",
-   "shot": "over-the-shoulder shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a factory floor with workers operating machinery, alongside a computer screen displaying a digital marketplace connecting manufacturers",
-   "hint_source": "profile",
-   "hint_sector": "manufacturing",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ZETWERK \u00b7 IPO"
-  },
-  {
    "date": "2026-10-16T15:59:02",
    "slug": "small-cap-ai-stock-surges-key",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ONEMI TECH SHARE PRICE \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-12T08:59:01",
+   "slug": "hdfc-bank-share-price-focus",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7377752d4d9d273a",
+   "story": "ipo_open",
+   "sector": "banking",
+   "scene_id": "product:bank",
+   "setting": "in Surat",
+   "shot": "close-up detail shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a modern bank branch interior with counters",
+   "hint_source": "keyword",
+   "hint_sector": "bank",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "HDFC BANK SHARE PRICE IN FOCUS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 5.711
+  "2026-11": 5.778
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 89
+  "2026-11": 90
  },
- "provider_seq": 350,
+ "provider_seq": 351,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0392
+  "2026-11": 0.0396
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 53,
+   "vision": 54,
    "profile": 30
   }
  }
