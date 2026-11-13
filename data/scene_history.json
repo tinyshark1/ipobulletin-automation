@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-18T08:01:04",
-   "slug": "sanjay-doshi-manufacturing-healthcare-financialisation",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "0303c36343c7c3ed",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Indore",
-   "shot": "wide establishing shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a person in a suit speaking into a microphone at a financial conference, with charts on a screen",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SANJAY DOSHI \u00b7 IPO"
-  },
-  {
    "date": "2026-10-18T12:01:23",
    "slug": "employee-ipo-quota-eligibility-discounts",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MCX SHARE PRICE CROSSES \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-13T09:58:25",
+   "slug": "auto-ancillary-stocks-rally-automotive",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "236362622b27cbc3",
+   "story": "stock_move",
+   "sector": "automotive",
+   "scene_id": "product:auto_parts",
+   "setting": "in Pune",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "precision-machined auto parts and gears on a factory workbench",
+   "hint_source": "keyword",
+   "hint_sector": "auto_parts",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "AUTO ANCILLARY \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 6.314
+  "2026-11": 6.381
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 98
+  "2026-11": 99
  },
- "provider_seq": 360,
+ "provider_seq": 361,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0462
+  "2026-11": 0.0466
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 63,
+   "vision": 64,
    "profile": 35
   }
  }

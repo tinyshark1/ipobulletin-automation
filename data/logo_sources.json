@@ -256,6 +256,14 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/SBM_State_Bank_of_Mauritius_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "CC0",
       "recorded": "2026-11-12"
+    },
+    "dividend-market-india": {
+      "name": "dividend stock share market india",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Exhilway_Private_Capital_Market_logo.PNG",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Exhilway_Private_Capital_Market_logo.PNG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY-SA 3.0",
+      "recorded": "2026-11-13"
     }
   }
 }

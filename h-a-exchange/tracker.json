@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8245,
+      "title": "Multibagger Dividend Stocks: ₹20 Payout Declared, Record Dates & Yield",
+      "link": "https://ipobulletin.com/2026/11/multibagger-dividend-stocks-payout-declared.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-13 09:59:05 AM IST"
+    },
+    {
       "id": 8238,
       "title": "MCX Share Price Crosses ₹3,720: Market Cap Hits ₹94,485 Cr Milestone",
       "link": "https://ipobulletin.com/2026/11/mcx-share-price-crosses-market.html",
@@ -98,21 +105,35 @@
       "link": "https://ipobulletin.com/2026/11/zee-entertainment-buyback-tender-premium.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-12 11:58:39 AM IST"
-    },
-    {
-      "id": 8164,
-      "title": "Why Page Industries Shares Crashed 12%: Q2 Margin Crunch & Dividend Review",
-      "link": "https://ipobulletin.com/2026/11/page-industries-shares-crashed-q2.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-12 10:59:30 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-13 08:59:59 AM IST",
+  "last_updated_at": "2026-11-13 09:59:05 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-13 08:59:59 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-13 09:59:05 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-13T15:29:05+05:30",
+      "outcome": "published",
+      "reason": "#8245",
+      "run_id": "43405291589",
+      "run_number": "1980",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [
+          8243
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 178,
+        "posts": [
+          8245
+        ]
+      }
+    },
     {
       "at": "2026-11-13T14:29:59+05:30",
       "outcome": "published",
@@ -1229,25 +1250,6 @@
         "candidates": 153,
         "posts": [
           7910
-        ]
-      }
-    },
-    {
-      "at": "2026-11-09T14:10:04+05:30",
-      "outcome": "published",
-      "reason": "#7904",
-      "run_id": "42587321742",
-      "run_number": "1905",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 94,
-        "posts": [
-          7904
         ]
       }
     }
