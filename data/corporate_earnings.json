@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-12T08:57:36.964864",
+  "last_updated": "2026-11-13T01:57:27.933926",
   "scorecard": [
     {
       "company": "Premier Energies",
@@ -62,10 +62,10 @@
       "board": "Nifty 50",
       "period": "Q2 FY25",
       "revenue": 38506.0,
-      "pat": 8888.0,
-      "pat_growth": 31.0,
+      "pat": 22.3,
+      "pat_growth": 124.3,
       "margin": 52.4,
-      "driver": "Audited Q2 FY25 filings: net profit at ₹8,888.0 Cr with +31.0% YoY trajectory."
+      "driver": "Audited Q2 FY25 filings: net profit at ₹22.3 Cr with +124.3% YoY trajectory."
     },
     {
       "company": "Coal India",
@@ -82,12 +82,12 @@
       "company": "Reliance Industries",
       "ticker": "RELIANCE",
       "board": "Nifty 50",
-      "period": "Q1 FY25",
+      "period": "Q2FY27",
       "revenue": 236217.0,
-      "pat": 15138.0,
-      "pat_growth": -5.5,
+      "pat": 65.0,
+      "pat_growth": 6.0,
       "margin": 16.4,
-      "driver": "O2C margin compression offset by Retail & Jio telecom subscribers."
+      "driver": "Audited Q2FY27 filings: net profit at ₹65.0 Cr with +6.0% YoY trajectory."
     },
     {
       "company": "Larsen & Toubro",

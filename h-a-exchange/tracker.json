@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8193,
+      "title": "HEG Advanced Material Signs EV MoU: What It Means for Stock Valuation",
+      "link": "https://ipobulletin.com/2026/11/heg-advanced-material-signs-ev.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-13 01:59:51 AM IST"
+    },
+    {
+      "id": 7904,
+      "title": "[LIVING UPDATE] GIFT Nifty Signals Flat Open: Brent Crude at $95 Weighs on Nifty 50",
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOb0FVWkNaMnhIUl94TEZLOTI3a05sak5JdWxMeWg4SkV5SlF0N0R5NHctd1VqMXRlcU0xT2RuNzlzWXpmUW5LOEtadllldDhkX0hPTGdRMXJFTGM0eTVfdnk1UXJSLWdOa013Q3F5TWdocGQzc1RkdjJiY1J6Q1d0UlRnZ0lVd2xSTklCR3kyS2VSb0llU19yUjl6WktxRGZ6eHg2UXZtRmdtSlJrTFotaXdleWdxRmp4eEZNSTU0M0U0aWlDNVRyTXZtMmJpZ2VtVnFKVEo5MGRmdWVaQXJSemtaSHN2ZGxHNzV4YXVFTkbSAfYBQVVfeXFMUDI0NTZSbVpwa2YzLTlkTW5OVWlhdkFYNGhvakhhSmZtZHptbWdiU3pBWk9vOEtlY2wyTjZqUVpEWVFPWHpEaXVUZVkyME9Da21PeFBNQ0RnYm5TS3RvaUpMZnF5OUZzMXFNeWJpOTM0Y3kzOFNDM1h4T1p4WGVockhrTUM0bm90S01tZjJrUHBMSVZlaGhzZ2RwLU56OU1ONU85LV9hSVRyeW9YOElHT0FFOXBzQzNoWGZfX1NYNjJyT01FWW9uS0tTWXFVZElIYmVqMjZDTEtHY3hDYi14aERFdkdISlR6Mk83NFpjRVpjVG5nN2dR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-13 01:59:51 AM IST"
+    },
+    {
       "id": 8184,
       "title": "Why Nasdaq Slumped 350 Points: Nvidia Volatility, AI Sell-Off & Impact",
       "link": "https://ipobulletin.com/2026/11/nasdaq-slumped-points-nvidia-volatility.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/bajaj-finance-share-price-qip.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-12 02:58:41 AM IST"
-    },
-    {
-      "id": 8112,
-      "title": "US Dollar Index Climbs to 102.85: Impact on FII Outflows & Emerging Markets",
-      "link": "https://ipobulletin.com/2026/11/us-dollar-index-climbs-impact.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-12 01:58:33 AM IST"
-    },
-    {
-      "id": 8107,
-      "title": "US Fed Hawkish Turn: Why Strong Dollar Puts Pressure on Dalal Street",
-      "link": "https://ipobulletin.com/2026/11/us-fed-hawkish-turn-strong.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-11 02:59:15 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-12 02:58:43 PM IST",
+  "last_updated_at": "2026-11-13 01:59:51 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-12 02:58:43 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-13 01:59:51 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-13T07:29:51+05:30",
+      "outcome": "published",
+      "reason": "#7904, #8193",
+      "run_id": "43348560303",
+      "run_number": "1971",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 176,
+        "posts": [
+          7904,
+          8193
+        ]
+      }
+    },
     {
       "at": "2026-11-12T20:28:43+05:30",
       "outcome": "published",
@@ -1228,25 +1248,6 @@
         "posts": [
           6822,
           7855
-        ]
-      }
-    },
-    {
-      "at": "2026-11-08T19:33:30+05:30",
-      "outcome": "published",
-      "reason": "#7849",
-      "run_id": "42487347504",
-      "run_number": "1893",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 7,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 136,
-        "posts": [
-          7849
         ]
       }
     }
