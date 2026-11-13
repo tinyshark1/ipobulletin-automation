@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8211,
+      "title": "Nifty Bank & Auto Skid 1%: How 6% Inflation Tests Nifty at 25,500",
+      "link": "https://ipobulletin.com/2026/11/nifty-bank-auto-skid-inflation.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-13 04:59:29 AM IST"
+    },
+    {
+      "id": 7570,
+      "title": "[LIVING UPDATE] Why Sensex Fell 460 Pts to 81,441: Crude Spike & Global Market Cues",
+      "link": "https://www.business-standard.com/markets/news/sensex-stocks-adani-ports-techm-at-new-highs-eternal-icici-bank-near-peaks-126110500798_1.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-13 04:59:29 AM IST"
+    },
+    {
       "id": 8203,
       "title": "AI Ecosystem Shakeup: Why Tech Rivals Trade Alliances as Nvidia Falls 14%",
       "link": "https://ipobulletin.com/2026/11/ai-ecosystem-shakeup-tech-rivals.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/hdfc-life-icici-life-rally.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-12 06:58:35 AM IST"
-    },
-    {
-      "id": 8134,
-      "title": "Tata Motors CV Shares Rise 4%: 4-Day Rally, Fleet Sales & Earnings Focus",
-      "link": "https://ipobulletin.com/2026/11/tata-motors-cv-shares-rise.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-12 05:58:45 AM IST"
-    },
-    {
-      "id": 8129,
-      "title": "WACA in IPO Filings: What Pre-IPO Acquisition Costs Signal for Investors",
-      "link": "https://ipobulletin.com/2026/11/waca-ipo-filings-what-pre-ipo.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-12 05:04:27 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-13 03:59:08 AM IST",
+  "last_updated_at": "2026-11-13 04:59:29 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-13 03:59:08 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-13 04:59:29 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-13T10:29:29+05:30",
+      "outcome": "published",
+      "reason": "#7570, #8211",
+      "run_id": "43368728956",
+      "run_number": "1974",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 188,
+        "posts": [
+          7570,
+          8211
+        ]
+      }
+    },
     {
       "at": "2026-11-13T09:29:08+05:30",
       "outcome": "published",
@@ -1228,25 +1248,6 @@
         "candidates": 134,
         "posts": [
           7878
-        ]
-      }
-    },
-    {
-      "at": "2026-11-09T08:32:06+05:30",
-      "outcome": "published",
-      "reason": "#7870",
-      "run_id": "42553935104",
-      "run_number": "1899",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 132,
-        "posts": [
-          7870
         ]
       }
     }
