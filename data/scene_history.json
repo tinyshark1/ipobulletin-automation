@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-17T06:00:58",
-   "slug": "european-equities-strong-earnings-offset",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "2323250725071b09",
-   "story": "results",
-   "sector": "it_software",
-   "scene_id": "product:financial_services",
-   "setting": "in Jaipur",
-   "shot": "over-the-shoulder shot",
-   "light": "overcast monsoon light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "financial traders watching multiple screens with stock charts and data, some on phones",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "EUROPEAN EQUITIES \u00b7 RESULTS"
-  },
-  {
    "date": "2026-10-17T07:59:17",
    "slug": "nicholas-sleep-s-investment-principles",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INDIAN EXCHANGES IN FOCUS: HOW \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-11-13T03:59:02",
+   "slug": "ai-ecosystem-shakeup-tech-rivals",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7676b6b613965629",
+   "story": "stock_move",
+   "sector": "data_centre",
+   "scene_id": "product:ai_tech",
+   "setting": "in Surat",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "AI ECOSYSTEM SHAKEUP \u00b7 SHARES DOWN"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 6.113
+  "2026-11": 6.18
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 95
+  "2026-11": 96
  },
- "provider_seq": 356,
+ "provider_seq": 357,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0428
+  "2026-11": 0.0432
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 59,
+   "vision": 60,
    "profile": 32
   }
  }
