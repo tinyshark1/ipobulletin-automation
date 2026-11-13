@@ -197,15 +197,6 @@
   "name": "Eventions Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=EVENTIONS&series=SME&type=Past"
  },
- "fascinatetextiles": {
-  "dates": [
-   "2026-08-11",
-   "2026-08-19",
-   "2026-08-24"
-  ],
-  "name": "Fascinate Textiles Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FASCINATE&series=SME&type=Past"
- },
  "fusioncx": {
   "dates": [
    "2026-10-14",
@@ -403,15 +394,6 @@
   ],
   "name": "Maxwell Engineering Solutions Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MAXENGS&series=SME&type=Past"
- },
- "milkymistdairyfood": {
-  "dates": [
-   "2026-08-11",
-   "2026-08-13",
-   "2026-08-18"
-  ],
-  "name": "Milky Mist Dairy Food Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MILKYMIST&series=EQ&type=Past"
  },
  "mksonsfinejewels": {
   "dates": [

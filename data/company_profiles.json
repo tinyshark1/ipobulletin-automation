@@ -557,6 +557,12 @@
   "updated": "2026-11-09",
   "what_it_does": "financial traders at computer terminals in a stock exchange monitoring surging equity market charts"
  },
+ "watrana rentals": {
+  "confidence": "high",
+  "sector": "industrial_equipment",
+  "updated": "2026-11-13",
+  "what_it_does": "warehouse workers operating heavy material handling equipment and aerial work platforms in a logistics hub"
+ },
  "weekly": {
   "confidence": "high",
   "sector": "financial_services",
