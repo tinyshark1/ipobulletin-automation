@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8257,
+      "title": "Turtlemint Fintech Share Price Surges 5%: Q2 Loss Narrows 67% to ₹25.8 Cr",
+      "link": "https://ipobulletin.com/2026/11/turtlemint-fintech-share-price-surges.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-13 11:59:11 AM IST"
+    },
+    {
+      "id": 7664,
+      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: SEBI Clears 10% Divestment, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-13 11:59:11 AM IST"
+    },
+    {
       "id": 8250,
       "title": "Carlsberg India IPO: $600M Issue Size, $4B Valuation & UDRHP Details",
       "link": "https://ipobulletin.com/2026/11/carlsberg-india-ipo-600m-issue.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/nasdaq-slumped-points-nvidia-volatility.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-12 02:58:43 PM IST"
-    },
-    {
-      "id": 8179,
-      "title": "Clean Max Share Price Jumps 7%: ₹50,000 Cr Andhra Mega Deal & 3GW Project",
-      "link": "https://ipobulletin.com/2026/11/clean-max-share-price-jumps.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-12 01:59:34 PM IST"
-    },
-    {
-      "id": 8174,
-      "title": "Health Insurance Claims Rise 4.3x: Rising Pollution & Insurer Costs",
-      "link": "https://ipobulletin.com/2026/11/health-insurance-claims-rise-3x.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-12 12:58:33 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-13 10:58:42 AM IST",
+  "last_updated_at": "2026-11-13 11:59:11 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-13 10:58:42 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-13 11:59:11 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-13T17:29:11+05:30",
+      "outcome": "published",
+      "reason": "#7664, #8257",
+      "run_id": "43421040241",
+      "run_number": "1982",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 180,
+        "posts": [
+          7664,
+          8257
+        ]
+      }
+    },
     {
       "at": "2026-11-13T16:28:42+05:30",
       "outcome": "published",
@@ -1231,25 +1251,6 @@
         "candidates": 153,
         "posts": [
           7922
-        ]
-      }
-    },
-    {
-      "at": "2026-11-09T16:28:23+05:30",
-      "outcome": "published",
-      "reason": "#7915",
-      "run_id": "42604972149",
-      "run_number": "1907",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 154,
-        "posts": [
-          7915
         ]
       }
     }

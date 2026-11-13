@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-18T12:58:22",
-   "slug": "ipo-bulletin-non-financial-topic-article",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7838b6262527073e",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_media",
-   "setting": "in Jaipur",
-   "shot": "eye-level candid shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "journalists at computer workstations writing and editing financial articles, with charts and stock tickers on screens",
-   "hint_source": "profile",
-   "hint_sector": "financial_media",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "IPO BULLETIN \u00b7 IPO"
-  },
-  {
    "date": "2026-10-19T03:58:39",
    "slug": "rbi-trillion-liquidity-infusion-signals",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "CARLSBERG INDIA \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-13T11:59:06",
+   "slug": "turtlemint-fintech-share-price-surges",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9f77262e3d3d0d1f",
+   "story": "results",
+   "sector": "fintech_payments",
+   "scene_id": "product:fintech_payments",
+   "setting": "in Jaipur",
+   "shot": "medium shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a phone making a UPI payment at a shop counter",
+   "hint_source": "keyword",
+   "hint_sector": "fintech_payments",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "TURTLEMINT FINTECH SHARE PRICE \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 6.448
+  "2026-11": 6.515
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 100
+  "2026-11": 101
  },
- "provider_seq": 362,
+ "provider_seq": 363,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0476
+  "2026-11": 0.048
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 65,
+   "vision": 66,
    "profile": 36
   }
  }
