@@ -311,6 +311,12 @@
   "updated": "2026-10-27",
   "what_it_does": "naval shipbuilders welding massive steel hulls inside a large industrial shipyard dry"
  },
+ "mcx share price crosses": {
+  "confidence": "high",
+  "sector": "financial_exchange",
+  "updated": "2026-11-13",
+  "what_it_does": "financial traders in a stock exchange room monitoring live market indices on computer screens"
+ },
  "muhurat trading 2026": {
   "confidence": "high",
   "sector": "financial_services",

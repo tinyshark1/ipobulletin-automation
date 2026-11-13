@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-18T02:58:57",
-   "slug": "sensex-fell-pts-oil-spike",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0126acd8d0103030",
-   "story": "market_wrap",
-   "sector": null,
-   "scene_id": "story:market_wrap:0",
-   "setting": "in Bengaluru",
-   "shot": "wide establishing shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-10-18T08:01:04",
    "slug": "sanjay-doshi-manufacturing-healthcare-financialisation",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WATRANA RENTALS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-13T08:59:54",
+   "slug": "mcx-share-price-crosses-market",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "5392c2ad4c07ad34",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_exchange",
+   "setting": "in Coimbatore",
+   "shot": "high-angle overhead shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "financial traders in a stock exchange room monitoring live market indices on computer screens",
+   "hint_source": "profile",
+   "hint_sector": "financial_exchange",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MCX SHARE PRICE CROSSES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 6.247
+  "2026-11": 6.314
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 97
+  "2026-11": 98
  },
- "provider_seq": 359,
+ "provider_seq": 360,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0452
+  "2026-11": 0.0462
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 62,
-   "profile": 34
+   "vision": 63,
+   "profile": 35
   }
  }
 }
