@@ -1,4 +1,4 @@
-{"updated":"2026-11-12","sources":{"nse_main":{"ok":true,"fetched":"2026-11-12","rows":2635},"nse_sme":{"ok":true,"fetched":"2026-11-12","rows":584},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-11-13","sources":{"nse_main":{"ok":true,"fetched":"2026-11-13","rows":2635},"nse_sme":{"ok":true,"fetched":"2026-11-13","rows":583},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -2796,7 +2796,6 @@
 {"name":"Envirotech Systems Limited","symbol":"ENVIRO","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"EPW India Limited","symbol":"EPWINDIA","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Esconet Technologies Limited","symbol":"ESCONET","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
-{"name":"Essen Speciality Films Limited","symbol":"ESFL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Esprit Stones Limited","symbol":"ESPRIT","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Emkay Tools Limited","symbol":"ETL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Emerald Tyre Manufacturers Limited","symbol":"ETML","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
