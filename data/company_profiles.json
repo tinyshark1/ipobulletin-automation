@@ -197,6 +197,12 @@
   "updated": "2026-10-10",
   "what_it_does": "engineers inspecting red industrial fire sprinkler valves and suppression pipes in a testing workshop"
  },
+ "hitachi energy": {
+  "confidence": "high",
+  "sector": "power_equipment",
+  "updated": "2026-11-13",
+  "what_it_does": "electrical engineers testing high-voltage power transformers and grid equipment in a manufacturing facility"
+ },
  "hsbc upgrades india to overweight": {
   "confidence": "high",
   "sector": "banking",

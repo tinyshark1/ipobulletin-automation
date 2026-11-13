@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-17T07:59:17",
-   "slug": "nicholas-sleep-s-investment-principles",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "77d7d7f32536abfe",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Lucknow",
-   "shot": "close-up detail shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "people in an office reviewing financial charts on computer screens and printed reports",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "NICHOLAS SLEEP'S INVESTMENT PR \u00b7 IPO"
-  },
-  {
    "date": "2026-10-17T11:58:58",
    "slug": "sathya-agencies-karnataka-expansion-fuels",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "AI ECOSYSTEM SHAKEUP \u00b7 SHARES DOWN"
+  },
+  {
+   "date": "2026-11-13T05:58:46",
+   "slug": "hitachi-energy-jumps-q2-orders",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "969486416894d5d1",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:power_equipment",
+   "setting": "in Kolkata",
+   "shot": "over-the-shoulder shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "electrical engineers testing high-voltage power transformers and grid equipment in a manufacturing facility",
+   "hint_source": "profile",
+   "hint_sector": "power_equipment",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "HITACHI ENERGY \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 6.18
+  "2026-11": 6.247
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 96
+  "2026-11": 97
  },
- "provider_seq": 357,
+ "provider_seq": 358,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0432
+  "2026-11": 0.0442
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 60,
-   "profile": 32
+   "vision": 61,
+   "profile": 33
   }
  }
 }
