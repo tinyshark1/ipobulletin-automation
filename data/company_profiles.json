@@ -101,6 +101,12 @@
   "updated": "2026-10-24",
   "what_it_does": "stockbrokers and traders analyzing red charts on multi screen desktop terminals"
  },
+ "carlsberg india": {
+  "confidence": "high",
+  "sector": "beverages",
+  "updated": "2026-11-13",
+  "what_it_does": "brewery workers inspecting stainless steel fermentation tanks and bottling lines in a modern facility"
+ },
  "carver roboweld": {
   "confidence": "high",
   "sector": "industrial_automation",

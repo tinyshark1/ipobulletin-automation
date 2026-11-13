@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-18T12:01:23",
-   "slug": "employee-ipo-quota-eligibility-discounts",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "246f574be9494302",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Delhi NCR",
-   "shot": "over-the-shoulder shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "office workers at desks on computers, some looking at stock charts, others filling out forms",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "EMPLOYEE \u00b7 IPO"
-  },
-  {
    "date": "2026-10-18T12:58:22",
    "slug": "ipo-bulletin-non-financial-topic-article",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "AUTO ANCILLARY \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-11-13T10:58:36",
+   "slug": "carlsberg-india-ipo-600m-issue",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b377689c97337150",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:alcobev",
+   "setting": "in Surat",
+   "shot": "high-angle overhead shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "brewery workers inspecting stainless steel fermentation tanks and bottling lines in a modern facility",
+   "hint_source": "profile",
+   "hint_sector": "alcobev",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "CARLSBERG INDIA \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 6.381
+  "2026-11": 6.448
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 99
+  "2026-11": 100
  },
- "provider_seq": 361,
+ "provider_seq": 362,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0466
+  "2026-11": 0.0476
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 64,
-   "profile": 35
+   "vision": 65,
+   "profile": 36
   }
  }
 }
