@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8198,
+      "title": "Indian Exchanges in Focus: How Equity Surge Drives Brokerage Earnings",
+      "link": "https://ipobulletin.com/2026/11/indian-exchanges-focus-equity-surge.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-13 03:00:07 AM IST"
+    },
+    {
       "id": 8193,
       "title": "HEG Advanced Material Signs EV MoU: What It Means for Stock Valuation",
       "link": "https://ipobulletin.com/2026/11/heg-advanced-material-signs-ev.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/tata-power-q2-profit-jumps.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-12 03:59:25 AM IST"
-    },
-    {
-      "id": 8118,
-      "title": "Bajaj Finance Share Price: ₹11,700 Cr QIP Plan, Q2 Growth & Outlook",
-      "link": "https://ipobulletin.com/2026/11/bajaj-finance-share-price-qip.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-12 02:58:41 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-13 01:59:51 AM IST",
+  "last_updated_at": "2026-11-13 03:00:07 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-13 01:59:51 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-13 03:00:07 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-13T08:30:07+05:30",
+      "outcome": "published",
+      "reason": "#8198",
+      "run_id": "43355735205",
+      "run_number": "1972",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 176,
+        "posts": [
+          8198
+        ]
+      }
+    },
     {
       "at": "2026-11-13T07:29:51+05:30",
       "outcome": "published",
@@ -1228,26 +1247,6 @@
         "candidates": 129,
         "posts": [
           7864
-        ]
-      }
-    },
-    {
-      "at": "2026-11-08T20:30:42+05:30",
-      "outcome": "published",
-      "reason": "#6822, #7855",
-      "run_id": "42492271098",
-      "run_number": "1894",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 133,
-        "posts": [
-          6822,
-          7855
         ]
       }
     }

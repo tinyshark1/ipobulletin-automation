@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-17T05:59:38",
-   "slug": "us-dollar-weekly-loss-fed",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "24240c8d0d496901",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Surat",
-   "shot": "high-angle overhead shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "traders in a busy financial exchange, watching multiple screens with charts and data, talking on phones",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "US DOLLAR WEEKLY LOSS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-17T06:00:58",
    "slug": "european-equities-strong-earnings-offset",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WHY NASDAQ SLUMPED 350 POINTS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-13T02:59:59",
+   "slug": "indian-exchanges-focus-equity-surge",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "191b1b4d2d2e181c",
+   "story": "results",
+   "sector": "exchanges",
+   "scene_id": "product:amc_broking",
+   "setting": "in Kolkata",
+   "shot": "eye-level candid shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
+   "hint_source": "keyword",
+   "hint_sector": "amc_broking",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INDIAN EXCHANGES IN FOCUS: HOW \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 6.046
+  "2026-11": 6.113
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 94
+  "2026-11": 95
  },
- "provider_seq": 355,
+ "provider_seq": 356,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0424
+  "2026-11": 0.0428
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 58,
+   "vision": 59,
    "profile": 32
   }
  }
