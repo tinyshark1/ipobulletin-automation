@@ -396,3 +396,81 @@ Today's count went 1 → 2 as a direct result. Second call in the same hour corr
 - **Dual slots (N27) are now guaranteed to be *triggered* at 20:07**, which was the actual risk. The
   behaviour itself remains proven by unit tests and the day simulation; the first live dual run is at
   20:07 tonight and has not been observed yet.
+
+---
+
+# ADDENDUM — N29: the real cause of the evening gap (15 Nov 2026, 16:20 IST)
+
+Asked "can you fix this gap and how would you do so", I stopped guessing and read the live
+`ipob-publisher` outcome table over the authenticated REST API (dry-run observer, no side effects):
+
+```
+2026-11-15T09: L1=no_candidate(AI generation returned no article (x3))  L2=failed(slot held by L1 for 32 more s)
+2026-11-15T10: L1=no_candidate(... x3)                                  L2=failed(slot held by L1 for 79 more s)
+2026-11-15T11: ...   12: ...   13: ...   14: ...  (same pattern)
+2026-11-15T15: L1=published([tokens=31279] #7664, #8365)
+2026-11-15T16: L1=published([tokens=31209] #8370)
+```
+
+## The mechanism
+
+**L1 takes the slot lock, fails to generate, and never gives the lock back.** L2 — the WordPress
+observer whose entire purpose is to catch exactly this — is refused with "held by L1", records
+`failed`, and stops. The slot ends with no post. Every L1 failure (budget, model error, empty
+generation) therefore destroys the hour even though two fallback layers are standing by.
+
+A second, independent defect: the observer window was hard-coded `07:00–20:30`, so L2 could never
+cover hours 21, 22, 23 — precisely the N27 dual slots. Two bugs, same symptom.
+
+## Fix (PR #240, merged `497d4d53`, plugin 1.4.3)
+
+| Change | Effect |
+|---|---|
+| A lock holder that reported anything other than `published`/`redispatched` no longer holds the slot | the next layer takes over immediately instead of waiting out the 15-min TTL |
+| Observer window `07:00–20:30` → `07:00–23:40` | L2 now covers the 21/22/23 dual slots |
+| Daily-cap defaults `14`/`10` → `21` (8 sites) | matches `DAILY_POST_CAP=21` |
+| Version 1.4.2 → 1.4.3 | header + `IPOB_PUBLISHER_VERSION` |
+
+The takeover rule is deliberately narrow — it fires only when the holder has **explicitly reported a
+non-publishing outcome**, which L1 does at the end of its run. A layer still working has reported
+nothing and keeps its lock, so two layers cannot publish the same slot.
+
+The third cause — GitHub dropping ~88% of cron triggers — is covered separately by the Hermes
+gap-filler (N28 addendum).
+
+## Verification
+
+```
+php -l guarantee.php       -> No syntax errors detected
+php -l ipob-publisher.php  -> No syntax errors detected
+```
+
+Zip rebuilt from the full plugin tree and inspected:
+
+```
+entries: 4   (the plugin genuinely has 4 files)
+version in zip : 1.4.3     constant : 1.4.3
+takeover in zip: True      window: True      cap 21 sites: 8
+sha256: b50da9edb99a27d123535a81b27067c4015e26efde0331c9575477ec2b2b3e09
+size:   28,478 bytes
+```
+
+## Deployment — needs Raj (one action)
+
+This is a **plugin** change, so it is inert until uploaded. Copy is at
+`~/Desktop/ipob-publisher-1.4.3.zip`. WordPress admin → Plugins → Add New → Upload Plugin →
+choose the zip → "Replace current with uploaded".
+
+Until that upload, the site keeps the old behaviour and the lock-release fix is not live.
+
+## What this closes, and what it does not
+
+Once uploaded, the publishing guarantee becomes genuinely three-layer:
+- L1 fails → L2 can now take the slot instead of being locked out, and can self-publish an evergreen
+  guide with the Gemini key held in the plugin.
+- This works **without this PC and without GitHub** — the plugin runs on the web server.
+
+Residual: WP-Cron is traffic-driven, so on a totally idle site the 5-minute observer still only runs
+when someone visits. A real server-side cron hitting `/wp-cron.php` (or `wp cron event run
+ipob_publisher_observer_cron`) every 5 minutes would remove that last dependency; that is a hosting
+setting, not repo code.
