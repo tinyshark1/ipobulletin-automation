@@ -36,6 +36,9 @@ def pace_env(monkeypatch, tmp_path):
     for k in ("DAILY_POST_CAP", "CAP_EXEMPT_PER_DAY", "MIN_GAP_MINUTES", "PUBLISH_START_HOUR", "PUBLISH_END_HOUR",
               "PUBLISH_STALE_HOURS", "GITHUB_EVENT_NAME", "FORCE_PUBLISH"):
         monkeypatch.delenv(k, raising=False)
+    # This file pins the original single-post timetable (14 slots, nothing after 20:30). Dual slots
+    # (20,21,22,23 -> update + new post) are covered by tests/test_dual_slot.py.
+    monkeypatch.setenv("DUAL_SLOT_HOURS", "off")
     monkeypatch.setattr(pace, "PUBLISH_LOG", tmp_path / "publish_log.jsonl")
 
 
