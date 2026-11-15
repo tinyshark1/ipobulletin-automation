@@ -427,7 +427,7 @@ def generate_article_gemini(topic_info: Dict[str, Any], dossier: Optional[Dict[s
         print("[ERROR] GEMINI_API_KEY is not set.")
         return None
 
-    # Monthly text budget cap (GEMINI_TEXT_MONTHLY_BUDGET_USD, default 60 in text_spend_guard). When
+    # Monthly text budget cap (GEMINI_TEXT_MONTHLY_BUDGET_USD, default 20 in text_spend_guard). When
     # reached, skip all Gemini text paths so generate_article() can fall back to Claude — but only if
     # ALLOW_CLAUDE_FALLBACK=on AND ANTHROPIC_API_KEY reaches the job; otherwise the run publishes nothing.
     try:
