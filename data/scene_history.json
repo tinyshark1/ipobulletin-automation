@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-20T01:59:12",
-   "slug": "indian-steelmakers-q2-earnings-outlook",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "57549c86a767c7cf",
-   "story": "results",
-   "sector": "power_steel",
-   "scene_id": "product:aluminium_copper",
-   "setting": "in Hyderabad",
-   "shot": "high-angle overhead shot",
-   "light": "cool fluorescent office light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "stacked aluminium ingots gleaming in a smelter warehouse",
-   "hint_source": "keyword",
-   "hint_sector": "aluminium_copper",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "INDIAN STEELMAKERS \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-10-20T03:58:47",
    "slug": "nikkei-japan-s-index-fell",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "UPI ECOSYSTEM & CASHLESS NATIO \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-15T14:39:39",
+   "slug": "scotch-whisky-dispute-nears-resolution",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "cebabdbd69b73747",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:alcobev",
+   "setting": "in Lucknow",
+   "shot": "wide establishing shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "rows of amber glass bottles on a bottling line",
+   "hint_source": "keyword",
+   "hint_sector": "alcobev",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SCOTCH WHISKY DISPUTE NEARS RE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 6.716
+  "2026-11": 6.783
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 104
+  "2026-11": 105
  },
- "provider_seq": 366,
+ "provider_seq": 367,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0492
+  "2026-11": 0.0496
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 69,
+   "vision": 70,
    "profile": 36
   }
  }
