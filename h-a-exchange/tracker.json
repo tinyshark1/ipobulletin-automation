@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8365,
+      "title": "SEBI AI Guardrails: Human-in-the-Loop Norms for Brokers & Asset Managers",
+      "link": "https://ipobulletin.com/2026/11/sebi-ai-guardrails-human-in-the-loop-norms.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 09:52:15 AM IST"
+    },
+    {
+      "id": 7664,
+      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: $1B Issue Opens Nov 19, Latest GMP & RHP Details",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 09:52:15 AM IST"
+    },
+    {
       "id": 8257,
       "title": "Turtlemint Fintech Share Price Surges 5%: Q2 Loss Narrows 67% to ₹25.8 Cr",
       "link": "https://ipobulletin.com/2026/11/turtlemint-fintech-share-price-surges.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/heg-advanced-material-signs-ev.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-13 01:59:51 AM IST"
-    },
-    {
-      "id": 7904,
-      "title": "[LIVING UPDATE] GIFT Nifty Signals Flat Open: Brent Crude at $95 Weighs on Nifty 50",
-      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOb0FVWkNaMnhIUl94TEZLOTI3a05sak5JdWxMeWg4SkV5SlF0N0R5NHctd1VqMXRlcU0xT2RuNzlzWXpmUW5LOEtadllldDhkX0hPTGdRMXJFTGM0eTVfdnk1UXJSLWdOa013Q3F5TWdocGQzc1RkdjJiY1J6Q1d0UlRnZ0lVd2xSTklCR3kyS2VSb0llU19yUjl6WktxRGZ6eHg2UXZtRmdtSlJrTFotaXdleWdxRmp4eEZNSTU0M0U0aWlDNVRyTXZtMmJpZ2VtVnFKVEo5MGRmdWVaQXJSemtaSHN2ZGxHNzV4YXVFTkbSAfYBQVVfeXFMUDI0NTZSbVpwa2YzLTlkTW5OVWlhdkFYNGhvakhhSmZtZHptbWdiU3pBWk9vOEtlY2wyTjZqUVpEWVFPWHpEaXVUZVkyME9Da21PeFBNQ0RnYm5TS3RvaUpMZnF5OUZzMXFNeWJpOTM0Y3kzOFNDM1h4T1p4WGVockhrTUM0bm90S01tZjJrUHBMSVZlaGhzZ2RwLU56OU1ONU85LV9hSVRyeW9YOElHT0FFOXBzQzNoWGZfX1NYNjJyT01FWW9uS0tTWXFVZElIYmVqMjZDTEtHY3hDYi14aERFdkdISlR6Mk83NFpjRVpjVG5nN2dR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-13 01:59:51 AM IST"
-    },
-    {
-      "id": 8184,
-      "title": "Why Nasdaq Slumped 350 Points: Nvidia Volatility, AI Sell-Off & Impact",
-      "link": "https://ipobulletin.com/2026/11/nasdaq-slumped-points-nvidia-volatility.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-12 02:58:43 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-13 11:59:11 AM IST",
+  "last_updated_at": "2026-11-15 09:52:15 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-13 11:59:11 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 09:52:15 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-15T15:22:15+05:30",
+      "outcome": "published",
+      "reason": "#7664, #8365",
+      "run_id": "43701100880",
+      "run_number": "2018",
+      "event": "workflow_dispatch",
+      "source": "hermes-n26-recovery",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 100,
+        "posts": [
+          7664,
+          8365
+        ]
+      }
+    },
     {
       "at": "2026-11-15T14:27:40+05:30",
       "outcome": "no_candidate",
@@ -1134,25 +1154,6 @@
         "candidates": 156,
         "posts": [
           8118
-        ]
-      }
-    },
-    {
-      "at": "2026-11-12T07:28:33+05:30",
-      "outcome": "published",
-      "reason": "#8112",
-      "run_id": "43137924639",
-      "run_number": "1953",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 158,
-        "posts": [
-          8112
         ]
       }
     }
