@@ -80,6 +80,28 @@ def min_gap_minutes() -> int:
     return max(0, _int_env("MIN_GAP_MINUTES", 55))
 
 
+DEFAULT_DUAL_HOURS = "20,21,22,23"
+
+
+def dual_hours() -> set:
+    """IST hours that publish BOTH a living update and a new post in the same run.
+
+    Defaults to the evening block 20,21,22,23 (owner instruction: "20.07 and update too, 21.07 post
+    and update, 22.07 post and update, 23.07 must also be a publish and update"). Set the
+    DUAL_SLOT_HOURS env var to change it, or to "off"/"none"/"-" to disable dual slots entirely.
+    """
+    raw = os.getenv("DUAL_SLOT_HOURS")
+    if raw is None:
+        raw = DEFAULT_DUAL_HOURS
+    if raw.strip().lower() in ("off", "none", "-"):
+        return set()
+    hours = set()
+    for part in raw.replace(" ", "").split(","):
+        if part.isdigit() and 0 <= int(part) <= 23:
+            hours.add(int(part))
+    return hours
+
+
 def window() -> tuple:
     return _int_env("PUBLISH_START_HOUR", 7), _int_env("PUBLISH_END_HOUR", 21)
 
@@ -248,6 +270,18 @@ def slot(now: _dt.datetime = None, db: Path = None, log: Path = None, current_ba
             return "cap-exempt", f"IST {now_ist:%H:%M}: daily cap {cap} reached; breaking news only ({exempt}/{cap_exempt_per_day()} cap-exempt used)"
         return "", f"IST {now_ist:%H:%M}: daily cap {cap} + {cap_exempt_per_day()} cap-exempt reached"
 
+    # Evening "post + update" hours (DUAL_SLOT_HOURS): the first call of a run returns "dual" so the
+    # pipeline does one living update and then one new post; the follow-up call (current_batch_count >= 1)
+    # returns the new-post half explicitly, because hours like 20 are timetable-typed "update".
+    if now_ist.hour in dual_hours():
+        if current_batch_count == 0:
+            if new_today < max_new_posts():
+                return "dual", f"IST {now_ist:%H:%M}: dual slot ({slot_desc}) -> update + 1 new post"
+            return "update", f"IST {now_ist:%H:%M}: dual slot, update half only (new cap {max_new_posts()} reached)"
+        if new_today < max_new_posts():
+            return "regular", f"IST {now_ist:%H:%M}: dual slot new-post half ({slot_desc}) -> 1"
+        return "", f"IST {now_ist:%H:%M}: dual slot new-post half skipped (new cap {max_new_posts()} reached)"
+
     # Slot type: "update" slot -> living article update only
     if slot_type == "update":
         return "update", f"IST {now_ist:%H:%M}: update slot ({slot_desc}) -> 1"
@@ -280,6 +314,9 @@ def posts_for_run(now: _dt.datetime = None, db: Path = None, log: Path = None) -
     if mode == "update":
         # Update slots never run catch-up batching
         return 1, why + f" [{mode}]"
+    if mode == "dual":
+        # Dual slot: one living update followed by one new post in the same run
+        return 2, why + f" [{mode}]"
     if catchup_enabled():
         cap = daily_cap()
         counts = count_logged_today(now_ist, log or PUBLISH_LOG)
