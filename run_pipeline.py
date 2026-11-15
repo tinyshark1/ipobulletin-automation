@@ -443,9 +443,9 @@ def _run():
             run_outcome.note("pace", pace_why)
             break
 
-        # Claude Orders (17 Oct): Dedicated UPDATE slots run in-place living article refreshes for active IPOs.
-        if pace_mode == "update":
-            print(f"[PACE] Slot type is UPDATE ({pace_why}). Checking for active IPO updates...")
+        # Dedicated UPDATE slots (and the update half of a "dual" slot) run in-place living refreshes.
+        if pace_mode in ("update", "dual"):
+            print(f"[PACE] Slot type is {pace_mode.upper()} ({pace_why}). Checking for active IPO updates...")
             update_done = False
             try:
                 from publisher.living_article import refresh_active_ipo_living_article
@@ -467,8 +467,10 @@ def _run():
             except Exception as e_up:
                 print(f"[WARN] Error executing update slot: {e_up}. N42 fix: falling back to a new post instead.")
                 run_outcome.note("pace", f"update slot error: {e_up}; falling back to new post (N42)")
-            if update_done:
+            if update_done and pace_mode == "update":
                 break
+            if update_done:
+                print("[PACE] Dual slot: update half done; continuing to publish one new post in this run.")
             # N42 fix: an update-slot miss (nothing due, or safety-blocked) no longer ends the run;
             # fall through to the normal candidate-queue new-post path below.
 
