@@ -46,11 +46,12 @@ def save_text_spend(data: Dict[str, Any]) -> None:
         print(f"[TEXT GUARD] Could not save text spend: {e}")
 
 def get_monthly_text_budget() -> float:
-    # Default 20 (owner, 15 Nov 2026): a deliberate guardrail below the Google free-credit ceiling.
+    # Default 30 (owner, 15 Nov 2026; raised from 20 the same day): $10.19 was spent by the 15th, so a
+    # $20 cap projected to ~$21 for the month and would have tripped near month end. 30 clears it.
     # At the observed ~$0.023/call this funds roughly 870 generations a month. A $10 default silently
     # stopped the publisher on 14 Nov 2026: the guard returned False, Gemini text returned None, and
     # with no working fallback every topic ended as "AI generation returned empty result".
-    return float(os.getenv("GEMINI_TEXT_MONTHLY_BUDGET_USD", "20.0"))
+    return float(os.getenv("GEMINI_TEXT_MONTHLY_BUDGET_USD", "30.0"))
 
 def get_current_text_spend(data: Dict[str, Any] = None) -> float:
     if data is None:
