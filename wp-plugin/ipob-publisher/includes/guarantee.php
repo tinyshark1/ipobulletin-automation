@@ -83,6 +83,14 @@ function ipob_publisher_slot_lock( $slot, $layer, $ttl = 900 ) {
 		update_option( $name, $want, 'no' );
 		return array( true, $layer, sprintf( 'slot %s locked by %s', $slot, $layer ) );
 	}
+	// A holder that reported a non-publishing outcome has given the slot up: the next layer may take
+	// over at once instead of waiting for the TTL. Without this, L1 grabbing the lock and then failing
+	// to generate blocked L2 for the whole hour (observed 14-15 Nov 2026: L2 = "held by L1", slot empty).
+	$holder_outcome = ipob_publisher_outcomes( $slot )[ $cur['layer'] ]['outcome'] ?? '';
+	if ( '' !== $holder_outcome && ! in_array( $holder_outcome, array( 'published', 'redispatched' ), true ) ) {
+		update_option( $name, $want, 'no' );
+		return array( true, $layer, sprintf( 'slot %s taken over from %s (%s)', $slot, $cur['layer'], $holder_outcome ) );
+	}
 	return array( false, $cur['layer'], sprintf( 'slot %s held by %s for %d more s', $slot, $cur['layer'], (int) $cur['expires'] - time() ) );
 }
 
@@ -161,11 +169,11 @@ function ipob_publisher_observe( $dry = false, $now = null ) {
 		$out['detail'] = 'observer disabled in settings';
 		return $out;
 	}
-	if ( $hour < 7 || $hour > 20 || ( 20 === $hour && $minute > 30 ) ) {
-		$out['detail'] = 'outside 07:00-20:30 IST';
+	if ( $hour < 7 || $hour > 23 || ( 23 === $hour && $minute > 40 ) ) {
+		$out['detail'] = 'outside 07:00-23:40 IST';
 		return $out;
 	}
-	$cap = (int) get_option( 'ipob_publisher_daily_cap', 14 );
+	$cap = (int) get_option( 'ipob_publisher_daily_cap', 21 );
 	if ( ipob_publisher_get_today_count() >= $cap ) {
 		$out['detail'] = 'daily cap reached';
 		return $out;
@@ -380,7 +388,7 @@ function ipob_publisher_publish_evergreen( $dry_run = false, $slot = '' ) {
 		}
 		return new WP_Error( 'evergreen', $why );
 	};
-	if ( ipob_publisher_get_today_count() >= (int) get_option( 'ipob_publisher_daily_cap', 10 ) ) {
+	if ( ipob_publisher_get_today_count() >= (int) get_option( 'ipob_publisher_daily_cap', 21 ) ) {
 		return $fail( 'daily cap reached' );
 	}
 	if ( ! $dry_run ) {
@@ -459,7 +467,7 @@ function ipob_publisher_alert_missed_slots( $now ) {
 		return false;
 	}
 	$slot = ipob_publisher_slot_id( $prev );
-	if ( ipob_publisher_slot_post( $slot ) || ipob_publisher_get_today_count() >= (int) get_option( 'ipob_publisher_daily_cap', 10 ) ) {
+	if ( ipob_publisher_slot_post( $slot ) || ipob_publisher_get_today_count() >= (int) get_option( 'ipob_publisher_daily_cap', 21 ) ) {
 		return false;
 	}
 	$latest = ipob_publisher_get_latest_post();
