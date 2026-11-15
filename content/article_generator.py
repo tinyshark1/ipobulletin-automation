@@ -1113,8 +1113,16 @@ def validate_article_facts(article_data: Dict[str, Any], dossier: Optional[Dict[
     # IPO-specific section checks (only for IPO articles)
     title_lower = title.lower()
     is_ipo = any(k in title_lower for k in ["ipo opens", "ipo listing", "ipo subscription", "mainboard", "sme ipo", "ipo allotment", "gmp"])
-    if (source_item or {}).get("evergreen"):
-        is_ipo = False      # evergreen explainer (research/evergreen_bank.py): no single issue, so no lot / GMP figures to cite
+    # An explainer is not a single-issue IPO article, so the lot-size / retail / HNI economics rule does
+    # not apply. Both signals are needed: the topic flag is sometimes dropped between the fallback queue
+    # and this validator, and an explainer whose title happens to contain "ipo listing" or "gmp" was
+    # then rejected for missing IPO economics (15 Nov 2026: two evergreen explainers killed the 17:07
+    # slot -- "SEBI T+3 IPO Listing Cycle Explained" and "How Grey Market Premium (GMP) Works").
+    explainer_re = re.compile(
+        r"\b(explained|explainer|guide|basics|primer|handbook|understanding|versus|vs)\b"
+        r"|\bhow\b|\bwhat (is|are)\b|all you need to know")
+    if (source_item or {}).get("evergreen") or explainer_re.search(title_lower):
+        is_ipo = False
     if is_ipo:
         # GMP section or explicit "not available" notice required
         has_gmp = any(k in content.lower() for k in ["grey market premium", "gmp", "grey market"])
