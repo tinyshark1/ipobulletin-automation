@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8411,
+      "title": "Capital Restructuring: 144% Return Stock Turns 1 Share Into 18",
+      "link": "https://ipobulletin.com/2026/11/capital-restructuring-return-stock-turns.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 03:40:38 PM IST"
+    },
+    {
+      "id": 7664,
+      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: $1B Issue Opens Nov 19, RHP & GMP Details",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 03:40:38 PM IST"
+    },
+    {
       "id": 8405,
       "title": "Scotch Whisky Dispute Nears Resolution: Margin Outlook for Liquor Stocks",
       "link": "https://ipobulletin.com/2026/11/scotch-whisky-dispute-nears-resolution.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/multibagger-dividend-stocks-payout-declared.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-13 09:59:05 AM IST"
-    },
-    {
-      "id": 8238,
-      "title": "MCX Share Price Crosses ₹3,720: Market Cap Hits ₹94,485 Cr Milestone",
-      "link": "https://ipobulletin.com/2026/11/mcx-share-price-crosses-market.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-13 08:59:59 AM IST"
-    },
-    {
-      "id": 8229,
-      "title": "Bharat Dynamics: Q2 Profit Drops 15% to ₹183 Cr as Execution Costs Squeeze Margins",
-      "link": "https://ipobulletin.com/2026/11/bharat-dynamics-q2-profit-drops.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-13 07:59:22 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-15 02:40:49 PM IST",
+  "last_updated_at": "2026-11-15 03:40:38 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 02:40:49 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 03:40:38 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-15T21:10:38+05:30",
+      "outcome": "published",
+      "reason": "#7664, #8411",
+      "run_id": "43730884052",
+      "run_number": "2031",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 72,
+        "posts": [
+          7664,
+          8411
+        ]
+      }
+    },
     {
       "at": "2026-11-15T20:10:49+05:30",
       "outcome": "published",
@@ -1125,25 +1145,6 @@
         "candidates": 171,
         "posts": [
           8174
-        ]
-      }
-    },
-    {
-      "at": "2026-11-12T17:28:39+05:30",
-      "outcome": "published",
-      "reason": "#8169",
-      "run_id": "43213474147",
-      "run_number": "1964",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170,
-        "posts": [
-          8169
         ]
       }
     }
