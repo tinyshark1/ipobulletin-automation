@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8370,
+      "title": "IL Jin Electronics ₹2,500 Cr IPO: What DRHP Filing Signals for Amber Arm",
+      "link": "https://ipobulletin.com/2026/11/il-jin-electronics-ipo-what.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 10:40:00 AM IST"
+    },
+    {
       "id": 8365,
       "title": "SEBI AI Guardrails: Human-in-the-Loop Norms for Brokers & Asset Managers",
       "link": "https://ipobulletin.com/2026/11/sebi-ai-guardrails-human-in-the-loop-norms.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/indian-exchanges-focus-equity-surge.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-13 03:00:07 AM IST"
-    },
-    {
-      "id": 8193,
-      "title": "HEG Advanced Material Signs EV MoU: What It Means for Stock Valuation",
-      "link": "https://ipobulletin.com/2026/11/heg-advanced-material-signs-ev.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-13 01:59:51 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-15 09:52:15 AM IST",
+  "last_updated_at": "2026-11-15 10:40:00 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 09:52:15 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 10:40:00 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-15T16:10:00+05:30",
+      "outcome": "published",
+      "reason": "#8370",
+      "run_id": "43704966622",
+      "run_number": "2021",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 81,
+        "posts": [
+          8370
+        ]
+      }
+    },
     {
       "at": "2026-11-15T15:59:10+05:30",
       "outcome": "not_due",
@@ -1129,25 +1148,6 @@
         "candidates": 164,
         "posts": [
           8134
-        ]
-      }
-    },
-    {
-      "at": "2026-11-12T10:34:27+05:30",
-      "outcome": "published",
-      "reason": "#8129",
-      "run_id": "43158036604",
-      "run_number": "1956",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 165,
-        "posts": [
-          8129
         ]
       }
     }
