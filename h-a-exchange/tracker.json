@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 11:59:22 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-11-15T18:10:27+05:30",
+      "outcome": "no_candidate",
+      "reason": "fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics; quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibited claim 'T+6'. Per SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2; quality gate: near-duplicate of recent post 'HGS India IPO",
+      "run_id": "43714784439",
+      "run_number": "2026",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 3,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 74
+      }
+    },
+    {
       "at": "2026-11-15T17:29:22+05:30",
       "outcome": "published",
       "reason": "#8381",
@@ -1127,25 +1143,6 @@
         "api_errors": 0,
         "recovery": false,
         "candidates": 112
-      }
-    },
-    {
-      "at": "2026-11-12T13:29:12+05:30",
-      "outcome": "published",
-      "reason": "#8145",
-      "run_id": "43179001697",
-      "run_number": "1959",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166,
-        "posts": [
-          8145
-        ]
       }
     }
   ]
