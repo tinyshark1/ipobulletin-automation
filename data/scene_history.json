@@ -1,44 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-20T03:58:47",
-   "slug": "nikkei-japan-s-index-fell",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "cfbeec5b5b4d6333",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Kolkata",
-   "shot": "eye-level candid shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "traders watching multiple computer screens displaying stock charts and financial data in a trading room",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "NIKKEI 225 \u00b7 IPO"
-  },
-  {
-   "date": "2026-10-20T11:58:43",
-   "slug": "meta-platforms-q3-results-ai",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "2720108830293193",
-   "story": "results",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Kolkata",
-   "shot": "medium shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "META PLATFORMS Q3 RESULTS \u00b7 Q3 RESULTS"
-  },
-  {
    "date": "2026-10-21T01:58:51",
    "slug": "ai-sector-debut-flop-ignites",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2811,60 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SCOTCH WHISKY DISPUTE NEARS RE \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-15T16:58:54",
+   "slug": "mijia-enters-india-xiaomi-appliance",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "dac6cf494a49494f",
+   "story": "ipo_open",
+   "sector": "consumer_durables",
+   "scene_id": "product:consumer_durables",
+   "setting": "in Jaipur",
+   "shot": "low-angle shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "modern home appliances in a bright showroom",
+   "hint_source": "keyword",
+   "hint_sector": "consumer_durables",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MIJIA ENTERS INDIA AT \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-15T16:59:45",
+   "slug": "it-mutual-funds-focus-managing",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "f8b6a6e686888900",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Lucknow",
+   "shot": "wide establishing shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "IT MUTUAL FUNDS IN FOCUS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 6.783
+  "2026-11": 6.917
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 105
+  "2026-11": 107
  },
- "provider_seq": 367,
+ "provider_seq": 369,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0496
+  "2026-11": 0.0504
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 70,
+   "vision": 72,
    "profile": 36
   }
  }

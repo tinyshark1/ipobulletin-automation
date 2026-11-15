@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8423,
+      "title": "IT Mutual Funds in Focus: Managing SIP Allocations Amid AI Disruption",
+      "link": "https://ipobulletin.com/2026/11/it-mutual-funds-focus-managing.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 04:59:51 PM IST"
+    },
+    {
+      "id": 8421,
+      "title": "Mijia Enters India at ₹19,999: Xiaomi Appliance Strategy & Market Impact",
+      "link": "https://ipobulletin.com/2026/11/mijia-enters-india-xiaomi-appliance.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 04:59:51 PM IST"
+    },
+    {
+      "id": 7664,
+      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: Nov 19 Launch, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 04:59:51 PM IST"
+    },
+    {
       "id": 8411,
       "title": "Capital Restructuring: 144% Return Stock Turns 1 Share Into 18",
       "link": "https://ipobulletin.com/2026/11/capital-restructuring-return-stock-turns.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/11/turtlemint-fintech-share-price-surges.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-13 11:59:11 AM IST"
-    },
-    {
-      "id": 7664,
-      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: SEBI Clears 10% Divestment, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-13 11:59:11 AM IST"
-    },
-    {
-      "id": 8250,
-      "title": "Carlsberg India IPO: $600M Issue Size, $4B Valuation & UDRHP Details",
-      "link": "https://ipobulletin.com/2026/11/carlsberg-india-ipo-600m-issue.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-13 10:58:42 AM IST"
-    },
-    {
-      "id": 8245,
-      "title": "Multibagger Dividend Stocks: ₹20 Payout Declared, Record Dates & Yield",
-      "link": "https://ipobulletin.com/2026/11/multibagger-dividend-stocks-payout-declared.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-13 09:59:05 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-15 03:40:38 PM IST",
+  "last_updated_at": "2026-11-15 04:59:51 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 03:40:38 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 04:59:51 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-15T22:29:51+05:30",
+      "outcome": "published",
+      "reason": "#7664, #8421, #8423",
+      "run_id": "43738275096",
+      "run_number": "2034",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 72,
+        "posts": [
+          7664,
+          8421,
+          8423
+        ]
+      }
+    },
     {
       "at": "2026-11-15T22:11:21+05:30",
       "outcome": "published",
@@ -1126,25 +1147,6 @@
         "candidates": 174,
         "posts": [
           8184
-        ]
-      }
-    },
-    {
-      "at": "2026-11-12T19:29:34+05:30",
-      "outcome": "published",
-      "reason": "#8179",
-      "run_id": "43232188891",
-      "run_number": "1966",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 171,
-        "posts": [
-          8179
         ]
       }
     }
