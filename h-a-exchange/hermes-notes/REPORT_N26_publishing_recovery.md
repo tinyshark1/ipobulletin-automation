@@ -474,3 +474,79 @@ Residual: WP-Cron is traffic-driven, so on a totally idle site the 5-minute obse
 when someone visits. A real server-side cron hitting `/wp-cron.php` (or `wp cron event run
 ipob_publisher_observer_cron`) every 5 minutes would remove that last dependency; that is a hosting
 setting, not repo code.
+
+---
+
+# ADDENDUM — N31: API audit, explainer gate, budget $30 (15 Nov 2026, 17:50 IST)
+
+## Gemini/credit audit (asked to check the console; browser unavailable, gcloud used instead)
+
+Brave/Chrome could not be driven: no CDP port on the running instance, and a copied profile cannot
+decrypt Google's cookies, so every session landed on the sign-in page. `gcloud` was already
+authenticated as `stockfinanceanalysis@gmail.com`, which answered the question without a browser.
+
+| Project | Billing | Keys | State |
+|---|---|---|---|
+| `gen-lang-client-0215186092` "Default Gemini Project" | **none → free tier** | "Default Gemini Key" (10 Nov) | **WORKS** |
+| `gen-lang-client-0436763975` "IPOB" | billing/prepay | "Gemini API Key", "Gemini API Key 01" | **402 prepay depleted** |
+
+Free-tier key tested directly:
+
+```
+gemini-3.5-flash          HTTP 200  WORKS (1.2s)
+gemini-3.5-flash-lite     HTTP 200  WORKS (1.0s)
+gemini-flash-lite-latest  HTTP 200  WORKS (1.1s)
+gemini-3.8-flash          HTTP 503  "high demand" (transient)
+gemini-2.5-flash          HTTP 404  retired for new users
+```
+
+**Correction to the earlier alarm:** the 402 that looked like a production outage is the key in the
+local `.env` (IPOB project). Production uses a different key and is healthy — the 17:07 run generated
+four times with no 402. No billing is required today.
+
+## The real blocker at 17:07
+
+The run generated successfully but published nothing; the **quality gate** rejected both candidates:
+
+```
+[SKIPPED] SEBI T+3 IPO Listing Cycle Explained  - IPO article missing mandatory lot-size / retail / HNI investment economics
+[SKIPPED] How Grey Market Premium (GMP) Works   - 14+ word run copied near-verbatim from the source input
+```
+
+`validate_article_facts()` decides "is this an IPO article?" from the **title**, so explainers whose
+titles contain `ipo listing` / `gmp` were held to single-issue IPO economics. `fallback_topics.py`
+does set `evergreen: True`, but that flag never reaches the validator.
+
+## Changes (PR #242, merged `48c90808`)
+
+| File | Change |
+|---|---|
+| `content/article_generator.py` | `explainer_re` (explained/explainer/guide/basics/primer/handbook/understanding/versus/vs, `how`, `what is/are`, "all you need to know") also clears `is_ipo` |
+| `content/text_spend_guard.py` | default 20 → **30** — $10.19 spent by the 15th projected to ~$21/month, so $20 would trip near month end |
+| `tests/test_evergreen_gate.py` | new, 3 tests |
+| `tests/test_text_budget_guard.py` | retargeted to 30 |
+
+Verified: **6 passed.** The genuine IPO headline still returns the lot-size rejection; all three
+observed explainer titles now return `Article validated successfully`.
+
+## Production verification — the N29 lock-release fix works
+
+Slot 17 was empty after the 17:07 run failed the gate. WP-Cron's observer then took the slot and
+re-dispatched L1, which published:
+
+```
+2026-11-15T17:  L1: published     [tokens=30625] #8381  ("Bitcoin Slips Toward $62,000...")
+               L2: redispatched  L1 re-dispatched (recovery=true)
+```
+
+Published 17:29. Before N29, L2 would have logged `failed  slot held by L1` and the slot would have
+died — the exact failure mode from 14 Nov. The three-layer chain closed the loop on its own.
+
+Today: **3 posts** (#8365 15:22, #8370 16:09, #8381 17:29).
+
+## Still outstanding
+
+1. Plugin **Daily Target Posts = 21** (currently 15) — WordPress → IPO Publisher.
+2. Local `.env` GEMINI_API_KEY is the depleted IPOB key; swap to the free-tier key for offline tools.
+3. The 20:07 dual slot remains unobserved.
+4. `workflow` token scope still blocks redundant cron lines and the Claude backstop.
