@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 04:59:51 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-11-15T23:11:47+05:30",
+      "outcome": "no_candidate",
+      "reason": "fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics; quality gate: near-duplicate of recent post 'Mahanadi Coalfields IPO: SEBI Approval, Issue Size, Dates & DRHP Detai'; quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibit",
+      "run_id": "43742171656",
+      "run_number": "2035",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 4,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 70
+      }
+    },
+    {
       "at": "2026-11-15T22:29:51+05:30",
       "outcome": "published",
       "reason": "#7664, #8421, #8423",
@@ -1128,25 +1144,6 @@
         "posts": [
           7904,
           8193
-        ]
-      }
-    },
-    {
-      "at": "2026-11-12T20:28:43+05:30",
-      "outcome": "published",
-      "reason": "#8184",
-      "run_id": "43242431659",
-      "run_number": "1967",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 174,
-        "posts": [
-          8184
         ]
       }
     }
