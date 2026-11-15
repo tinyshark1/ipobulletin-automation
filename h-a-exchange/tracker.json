@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8391,
+      "title": "MCX, BSE & Bharti Airtel in Focus: Brokerage Targets & Valuation Metrics",
+      "link": "https://ipobulletin.com/2026/11/mcx-bse-bharti-airtel-focus.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 12:59:21 PM IST"
+    },
+    {
+      "id": 7664,
+      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: $1B Issue, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 12:59:21 PM IST"
+    },
+    {
       "id": 8381,
       "title": "Bitcoin Slips Toward $62,000: What Crypto Selloff Signals for Risk Assets",
       "link": "https://ipobulletin.com/2026/11/bitcoin-slips-toward-what-crypto.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/nifty-bank-auto-skid-inflation.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-13 04:59:29 AM IST"
-    },
-    {
-      "id": 7570,
-      "title": "[LIVING UPDATE] Why Sensex Fell 460 Pts to 81,441: Crude Spike & Global Market Cues",
-      "link": "https://www.business-standard.com/markets/news/sensex-stocks-adani-ports-techm-at-new-highs-eternal-icici-bank-near-peaks-126110500798_1.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-13 04:59:29 AM IST"
-    },
-    {
-      "id": 8203,
-      "title": "AI Ecosystem Shakeup: Why Tech Rivals Trade Alliances as Nvidia Falls 14%",
-      "link": "https://ipobulletin.com/2026/11/ai-ecosystem-shakeup-tech-rivals.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-13 03:59:08 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-15 11:59:22 AM IST",
+  "last_updated_at": "2026-11-15 12:59:21 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 11:59:22 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 12:59:21 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-15T18:29:21+05:30",
+      "outcome": "published",
+      "reason": "#7664, #8391",
+      "run_id": "43716392273",
+      "run_number": "2027",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 80,
+        "posts": [
+          7664,
+          8391
+        ]
+      }
+    },
     {
       "at": "2026-11-15T18:10:27+05:30",
       "outcome": "no_candidate",
@@ -1127,22 +1147,6 @@
         "posts": [
           8154
         ]
-      }
-    },
-    {
-      "at": "2026-11-12T14:20:06+05:30",
-      "outcome": "no_candidate",
-      "reason": "fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics; quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibited claim 'T+6'. Per SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2; quality gate: near-duplicate of recent post 'HGS India IPO",
-      "run_id": "43185764121",
-      "run_number": "1960",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 112
       }
     }
   ]
