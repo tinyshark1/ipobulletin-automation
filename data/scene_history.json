@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-21T01:58:51",
-   "slug": "ai-sector-debut-flop-ignites",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "338c1c1c9d11216c",
-   "story": "listing_day",
-   "sector": "data_centre",
-   "scene_id": "product:ai_tech",
-   "setting": "in Indore",
-   "shot": "close-up detail shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "AI SECTOR \u00b7 LISTING"
-  },
-  {
    "date": "2026-10-21T03:59:41",
    "slug": "sfc-environmental-ipo-price-band",
    "model": "gemini-2.5-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "IT MUTUAL FUNDS IN FOCUS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-15T18:03:48",
+   "slug": "basis-issue-price-sebi-rhp",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "59789cb796e4e626",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "sector:exchanges:0",
+   "setting": "in Indore",
+   "shot": "wide establishing shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 6.917
+  "2026-11": 6.984
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 107
+  "2026-11": 108
  },
- "provider_seq": 369,
+ "provider_seq": 370,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0504

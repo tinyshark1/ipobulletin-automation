@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8434,
+      "title": "Basis for Issue Price: How SEBI RHP Filings Justify IPO Valuations",
+      "link": "https://ipobulletin.com/2026/11/basis-issue-price-sebi-rhp.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 06:03:55 PM IST"
+    },
+    {
+      "id": 8432,
+      "title": "SEBI IPO KPI Rules: How Non-GAAP Financial Metrics Are Disclosed & Audited",
+      "link": "https://ipobulletin.com/2026/11/sebi-ipo-kpi-rules-non-gaap.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 06:03:55 PM IST"
+    },
+    {
       "id": 8423,
       "title": "IT Mutual Funds in Focus: Managing SIP Allocations Amid AI Disruption",
       "link": "https://ipobulletin.com/2026/11/it-mutual-funds-focus-managing.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/sebi-ai-guardrails-human-in-the-loop-norms.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-15 09:52:15 AM IST"
-    },
-    {
-      "id": 7664,
-      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: $1B Issue Opens Nov 19, Latest GMP & RHP Details",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-15 09:52:15 AM IST"
-    },
-    {
-      "id": 8257,
-      "title": "Turtlemint Fintech Share Price Surges 5%: Q2 Loss Narrows 67% to ₹25.8 Cr",
-      "link": "https://ipobulletin.com/2026/11/turtlemint-fintech-share-price-surges.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-13 11:59:11 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-15 04:59:51 PM IST",
+  "last_updated_at": "2026-11-15 06:03:55 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 04:59:51 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 06:03:55 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-15T23:33:55+05:30",
+      "outcome": "published",
+      "reason": "#8432, #8434",
+      "run_id": "43743975745",
+      "run_number": "2036",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 5,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 70,
+        "posts": [
+          8432,
+          8434
+        ]
+      }
+    },
     {
       "at": "2026-11-15T23:11:47+05:30",
       "outcome": "no_candidate",
@@ -1124,26 +1144,6 @@
         "candidates": 176,
         "posts": [
           8198
-        ]
-      }
-    },
-    {
-      "at": "2026-11-13T07:29:51+05:30",
-      "outcome": "published",
-      "reason": "#7904, #8193",
-      "run_id": "43348560303",
-      "run_number": "1971",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 176,
-        "posts": [
-          7904,
-          8193
         ]
       }
     }
