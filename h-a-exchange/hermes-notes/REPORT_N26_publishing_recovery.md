@@ -206,3 +206,56 @@ is itself the problem.
 4. Decide on §6a: whether the Claude backstop should be enabled permanently or the 9 Oct
    "Gemini / Vertex only" rule stands.
 5. Decide on §6b: whether `PUBLISH_END_HOUR=23` should be reverted to `21` to restore the 20:30 cutoff.
+
+---
+
+# ADDENDUM — N26b: universal 07:00–23:00 IST window (15 Nov 2026, 15:40 IST)
+
+Owner instruction: "set universal from 7 am in the morning till 11pm in the evening, posts must get
+posted, not just end at [an earlier slot]; rest of the updates and slots remain the same."
+
+## What the window already was
+
+`cron: '37 1-17 * * *'` → IST 07:07 … 23:07. `content/publish_pace.py::in_window()` with
+`PUBLISH_START_HOUR=7`, `PUBLISH_END_HOUR=23` accepts hours 7–22, so the live window was already
+**07:07–22:07**. The **23:07 run is outside the window** and exits at the pace step having done
+nothing (verified: `in_window(IST 23:07) == False`). It is wasted runner time, not a gap.
+
+## The actual defect
+
+16 in-window slots against `DAILY_POST_CAP=15` meant the final slot (22:07) could only run as
+`cap-exempt` — breaking-news-only. On a quiet day the site silently ended at 21:07. Verified against
+the live DB log: the 16:07 simulation with cap 15 returned `cap-exempt`, with cap 16 returned
+`regular`.
+
+## Change made
+
+| Setting | From | To | Where |
+|---|---|---|---|
+| `DAILY_POST_CAP` | 15 | **16** | repo variable (no code change) |
+
+Everything else unchanged: cron, `PUBLISH_END_HOUR=23`, `MAX_NEW_POSTS=10`, `MIN_GAP_MINUTES=25`,
+`SLOT_TIMETABLE`, every gate.
+
+## Resulting schedule — constant every day, 365/366
+
+07:07, 08:07, 09:07, 10:07, 11:07, 12:07, 13:07, 14:07, 15:07, 16:07, 17:07, 18:07, 19:07, 20:07,
+21:07, 22:07 = **16 slots: 10 new articles + 6 living updates**, all publishing.
+
+## Cost note
+
+16/day vs 15/day is ~+7% text spend (~$25/month at the observed $0.023/call rate), still far inside
+the $60 `GEMINI_TEXT_MONTHLY_BUDGET_USD` ceiling.
+
+## Still needs the `workflow` token scope (unchanged from §6a/6b)
+
+1. Claude backstop (`ANTHROPIC_API_KEY` + `ALLOW_CLAUDE_FALLBACK` in the publish job env).
+2. Optional: change the cron to `37 1-16 * * *` to drop the dead 23:07 run (~40 s of runner time/day).
+3. The stale "14 slots/day 07:07–20:07 IST" header comment in `publish.yml`.
+
+## Open decision resolved
+
+§6b is now settled in favour of keeping `PUBLISH_END_HOUR=23`: the 20:30 cutoff stays bypassed on
+purpose, because the owner wants posts through 22:07. The slot-timetable label at 20:07 still reads
+"Last refresh; nothing after 20:30 IST" — that description is now wrong and should be reworded to
+"Last refresh before the 23:00 close" when someone next touches `SLOT_TIMETABLE`.
