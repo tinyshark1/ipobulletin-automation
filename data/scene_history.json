@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-19T13:59:28",
-   "slug": "shellz-india-ipo-subscription-final",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "cdcc540f0f0e57b5",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:food_manufacturing",
-   "setting": "in Bengaluru",
-   "shot": "low-angle shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "chocolatiers in aprons decorating chocolates on a conveyor belt in a factory",
-   "hint_source": "profile",
-   "hint_sector": "food_manufacturing",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SHELLZ INDIA \u00b7 IPO"
-  },
-  {
    "date": "2026-10-20T01:59:12",
    "slug": "indian-steelmakers-q2-earnings-outlook",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "BITCOIN \u00b7 SHARES DOWN"
+  },
+  {
+   "date": "2026-11-15T13:59:08",
+   "slug": "upi-ecosystem-cashless-nation-digital",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "57554c54666c6612",
+   "story": "ipo_open",
+   "sector": "fintech_payments",
+   "scene_id": "product:fintech_payments",
+   "setting": "in Kochi",
+   "shot": "wide establishing shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a phone making a payment at a shop counter",
+   "hint_source": "keyword",
+   "hint_sector": "fintech_payments",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "UPI ECOSYSTEM & CASHLESS NATIO \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 6.649
+  "2026-11": 6.716
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 103
+  "2026-11": 104
  },
- "provider_seq": 365,
+ "provider_seq": 366,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0488
+  "2026-11": 0.0492
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 68,
+   "vision": 69,
    "profile": 36
   }
  }

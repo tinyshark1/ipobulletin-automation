@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8400,
+      "title": "UPI Ecosystem & Cashless Nation: Digital Architecture & Market Economics",
+      "link": "https://ipobulletin.com/2026/11/upi-ecosystem-cashless-nation-digital.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 01:59:13 PM IST"
+    },
+    {
+      "id": 7664,
+      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: $1B Issue Opens Nov 19, Latest GMP & RHP Review",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-15 01:59:13 PM IST"
+    },
+    {
       "id": 8391,
       "title": "MCX, BSE & Bharti Airtel in Focus: Brokerage Targets & Valuation Metrics",
       "link": "https://ipobulletin.com/2026/11/mcx-bse-bharti-airtel-focus.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/watrana-rentals-ipo-price-band.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-13 07:07:01 AM IST"
-    },
-    {
-      "id": 8218,
-      "title": "Hitachi Energy Jumps 12%: Q2 Orders Surge 86% to ₹4,121 Cr as Backlog Sets Record",
-      "link": "https://ipobulletin.com/2026/11/hitachi-energy-jumps-q2-orders.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-13 05:58:52 AM IST"
-    },
-    {
-      "id": 8211,
-      "title": "Nifty Bank & Auto Skid 1%: How 6% Inflation Tests Nifty at 25,500",
-      "link": "https://ipobulletin.com/2026/11/nifty-bank-auto-skid-inflation.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-13 04:59:29 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-15 12:59:21 PM IST",
+  "last_updated_at": "2026-11-15 01:59:13 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 12:59:21 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 01:59:13 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-15T19:29:13+05:30",
+      "outcome": "published",
+      "reason": "#7664, #8400",
+      "run_id": "43721630502",
+      "run_number": "2029",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 79,
+        "posts": [
+          7664,
+          8400
+        ]
+      }
+    },
     {
       "at": "2026-11-15T19:10:15+05:30",
       "outcome": "no_candidate",
@@ -1124,25 +1144,6 @@
         "candidates": 166,
         "posts": [
           8164
-        ]
-      }
-    },
-    {
-      "at": "2026-11-12T15:28:47+05:30",
-      "outcome": "published",
-      "reason": "#8159",
-      "run_id": "43195931989",
-      "run_number": "1962",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 169,
-        "posts": [
-          8159
         ]
       }
     }
