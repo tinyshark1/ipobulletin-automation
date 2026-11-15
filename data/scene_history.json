@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-19T08:00:19",
-   "slug": "tech-mahindra-q2-results-trigger",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "0f0e1e1f0f2f3719",
-   "story": "results",
-   "sector": "it_software",
-   "scene_id": "product:it_services",
-   "setting": "in Lucknow",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "software engineers coding at computer workstations, project managers reviewing flowcharts on whiteboards, and data centers with server racks",
-   "hint_source": "profile",
-   "hint_sector": "it_services",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "TECH MAHINDRA: Q2 RESULTS TRIG \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-10-19T13:59:28",
    "slug": "shellz-india-ipo-subscription-final",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "IL JIN ELECTRONICS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-15T11:59:16",
+   "slug": "bitcoin-slips-toward-what-crypto",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "ccccdc67271e498e",
+   "story": "stock_move",
+   "sector": "crypto_prediction",
+   "scene_id": "product:crypto_prediction",
+   "setting": "in Bengaluru",
+   "shot": "over-the-shoulder shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "an abstract glowing network of digital coin symbols and price nodes on a dark trading screen",
+   "hint_source": "keyword",
+   "hint_sector": "crypto_prediction",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "BITCOIN \u00b7 SHARES DOWN"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 6.582
+  "2026-11": 6.649
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 102
+  "2026-11": 103
  },
- "provider_seq": 364,
+ "provider_seq": 365,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0484
+  "2026-11": 0.0488
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 67,
+   "vision": 68,
    "profile": 36
   }
  }
