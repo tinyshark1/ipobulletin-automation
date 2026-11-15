@@ -336,3 +336,63 @@ claimed as verified.
    `DEFAULT_DUAL_HOURS` in `content/publish_pace.py`, or plumb the var through once the scope exists.
 2. The Claude fallback (`ANTHROPIC_API_KEY` + `ALLOW_CLAUDE_FALLBACK`) is still not wired.
 3. The dead 23:07 cron run is now **in** the window (end=24), so that criticism is resolved.
+
+---
+
+# ADDENDUM — N28: schedule reliability (15 Nov 2026, 16:15 IST)
+
+## The problem measured
+
+`publish.yml` carries `cron: '37 1-17 * * *'` = 17 runs/day. Over the 7 days to 15 Nov:
+
+| | Expected | Actual |
+|---|---|---|
+| Scheduled runs | 119 | **14** |
+
+GitHub is dropping ~88% of the scheduled triggers. The schedule was actually being driven by
+`workflow_dispatch` (86 runs in the same week) from an external watchdog, which has a daily hole
+between roughly **14:26 and 21:26 IST** — exactly where the 20:07 dual slot requested in N27 sits.
+So the 20:07 and 23:07 slots had no realistic trigger.
+
+## The fix
+
+A Hermes cron job, owned here rather than by GitHub's scheduler:
+
+| | |
+|---|---|
+| Job id | `23879f9f0f31` |
+| Name | IPO Bulletin publish gap-filler |
+| Schedule | `7 7-23 * * *` Asia/Kolkata → **every hour at :07, 07:00–23:00 IST** |
+| Mode | `no_agent` — runs a script, no LLM, silent unless it fails |
+| Script | `~/AppData/Local/hermes/scripts/ipob_publish_dispatch.py` |
+
+**Rule: at most one dispatch attempt per IST hour.** If any publish run has already started in the
+current IST hour, the script stays silent. A plain time-gap rule was rejected after testing: a run at
+15:58 that returned `not due` would have suppressed the 16:07 attempt for the next hour. One attempt
+per hour is also correct for dual hours, because a dual run does its update *and* its new post inside
+a single run.
+
+Belt-and-braces: this does not replace GitHub's cron or the external watchdog — it fills the hours
+they miss. Duplicates are harmless; the WordPress per-hour slot lock refuses a second publish in the
+same hour.
+
+## Verified
+
+```
+16:07:19 IST  cron job fired, last_status=ok, next_run 17:07
+10:37Z        run 43704966622 dispatched, completed success
+16:09 IST     post #8370 "IL Jin Electronics ₹2,500 Cr IPO: What DRHP Filing Signals" published
+```
+
+Today's count went 1 → 2 as a direct result. Second call in the same hour correctly stayed silent.
+
+## Still open
+
+- **Redundant cron lines in `publish.yml`** (e.g. a second `- cron: '7 1-17 * * *'`) would give each
+  hour a second chance when this PC is off. Blocked by the `workflow` token scope; `gh auth refresh
+  -s workflow` unblocks it together with the Claude backstop from N26 §6a.
+- **Residual risk:** with this machine off, coverage falls back to GitHub cron (~12%) plus the
+  external watchdog (holes). That is the one scenario still not guaranteed.
+- **Dual slots (N27) are now guaranteed to be *triggered* at 20:07**, which was the actual risk. The
+  behaviour itself remains proven by unit tests and the day simulation; the first live dual run is at
+  20:07 tonight and has not been observed yet.
