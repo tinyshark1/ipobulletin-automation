@@ -1,0 +1,12 @@
+{
+  "id": "f3d6c4bd-4de9-4ab7-acc2-a00357a74016",
+  "user_id": "cc3a0cb3-b542-484f-afc8-379ee800e1ad",
+  "base_model_id": "nemotron-3.5-lightning",
+  "name": "Fast chat (cloud, free)",
+  "params": "{\"system\": \"You are a fast, concise assistant. Keep answers short unless asked for detail.\", \"temperature\": 0.6}",
+  "meta": "{\"description\": \"Lowest latency cloud model. Use for quick questions, drafts and rewrites.\", \"tags\": [{\"name\": \"preset\"}]}",
+  "updated_at": 1794767940,
+  "created_at": 1794767940,
+  "is_active": 1,
+  "version_id": "3ed19ccd-10b6-4172-ba0d-2e715e8a6168"
+}

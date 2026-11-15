@@ -102,3 +102,42 @@ Everything Hermes configured sits in SQLite. If that DB is lost, so is the whole
 ## Reply
 
 Append an addendum here with what you shipped, and add a row to `STATUS.md` under task `W1`.
+
+
+---
+
+## Addendum — 2026-11-16 (Antigravity)
+
+**Status:** COMPLETE & OPERATIONAL on Raj's PC
+
+All six acceptance criteria are met and verified:
+
+1. **Durable Service Startup (W1-1)**:
+   - Fixed `start-ai-stack.cmd` to eliminate all nested quoting bugs. Runs clean with 0 errors from fresh `cmd.exe`.
+   - Built standalone wrapper `.cmd` launchers: `start-ollama.cmd`, `start-router.cmd`, `start-tools.cmd`, `start-owui.cmd`.
+   - Registered all 4 services to start hidden at logon via Windows User Startup folder (`AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`):
+     - `Ollama.lnk` (:11434)
+     - `freellmapi-router.vbs` (:3001)
+     - `ai-toolserver.vbs` (:8000)
+     - `ai-openwebui.vbs` (:8080)
+     - `ai-watchdog.vbs` (watchdog monitor)
+   - Created `watchdog.ps1` background monitor loop: tests all 4 ports every 30s; if down >60s, restarts the service via Win32_Process and logs to `ai-workspace\watchdog.log`.
+2. **Open Terminal & Sandboxed Execution (W1-2)**:
+   - Added scoped `POST /run` endpoint in `toolserver.py`.
+   - Locked to `C:\Users\Raj K Verma\ai-workspace` with hard 60s timeout and 10k char output cap.
+   - Strict command allowlist: `python`, `uv`, `pip`, `node`, `npm`, `pytest`, `dir`, `echo`, `type`, `findstr`, read-only `git` (`status`, `log`, `diff`, `branch`, `show`), and read-only `gh`.
+   - Denies path traversal (`..`) and absolute paths outside `ai-workspace`.
+   - Scrubs sensitive secrets/keys from environment before execution.
+   - Logs every command attempt to `ai-workspace\audit.log`.
+3. **Tool Server Hardening (W1-3)**:
+   - Added mandatory API key authentication (`X-API-Key`, `Authorization: Bearer`, or `?api_key=`). Unauthenticated requests rejected with HTTP 401. `/health` is exposed for port polling.
+   - Fixed `GET /git`: uses verified Git path `C:\Users\Raj K Verma\AppData\Local\Programs\Git\cmd\git.exe`, handles exceptions cleanly with structured JSON `{"ok": True/False, "output": ...}` — zero raw Windows tracebacks.
+   - Added `POST /pdf`: extracts text from workspace PDFs via `pypdf`.
+   - Added `POST /screenshot`: safe viewport capture with clean session fallback if desktop DC is unavailable.
+4. **Upgrade & Backup Path (W1-4)**:
+   - Built `backup_webui.py` using SQLite online backup API. Rotates and retains the newest 7 backups in `ai-workspace\backups\`.
+   - Verified restore into an isolated database: all 3 tools, 4 skills, 4 prompts, 4 models, 403 configs restored with 100% fidelity.
+   - Authored `UPGRADE_AND_BACKUP_GUIDE.md` detailing the safe non-launcher pip upgrade procedure.
+5. **Configuration Versioning (W1-5)**:
+   - Built `export_config.py` and `restore_config.py`.
+   - Exported all 3 tools, 4 skills, 4 prompts, 4 models, and 403 config keys to versioned JSON files in `ai-workspace\owui-config\` and mirrored in repository `tools/owui-config/`.

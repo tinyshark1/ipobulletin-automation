@@ -1,0 +1,13 @@
+{
+  "id": "c6770bee-3ed6-459f-8712-560d0c798bc4",
+  "user_id": "cc3a0cb3-b542-484f-afc8-379ee800e1ad",
+  "name": "Python Runner",
+  "content": "\"\"\"\ntitle: Python Runner\nauthor: local\nversion: 1.0.0\nrequired_open_webui_version: 0.5.0\n\"\"\"\nimport subprocess\nimport tempfile\nimport os\n\nPY = r\"C:\\Users\\Raj K Verma\\toolhost-env\\Scripts\\python.exe\"\nWORKDIR = os.path.expanduser(\"~\")\n\n\nclass Tools:\n    def __init__(self):\n        pass\n\n    async def run_python(self, code: str) -> str:\n        \"\"\"\n        Execute Python code on the local machine and return stdout/stderr.\n        Use this for calculations, data processing, file inspection and anything\n        that needs real computation rather than guessing.\n        :param code: Python source code to execute\n        :return: the program output\n        \"\"\"\n        path = os.path.join(tempfile.gettempdir(), \"owui_run.py\")\n        with open(path, \"w\", encoding=\"utf-8\") as f:\n            f.write(code)\n        try:\n            r = subprocess.run([PY, path], capture_output=True, text=True, timeout=90, cwd=WORKDIR)\n            out = (r.stdout or \"\") + ((\"\\n[stderr]\\n\" + r.stderr) if r.stderr.strip() else \"\")\n            return out.strip()[:6000] or \"(no output)\"\n        except subprocess.TimeoutExpired:\n            return \"Timed out after 90 seconds.\"\n        except Exception as e:\n            return f\"Error: {e}\"\n",
+  "specs": "[{\"name\": \"run_python\", \"description\": \"Execute Python code on the local machine and return stdout/stderr.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"Python source code to execute\"}}, \"required\": [\"code\"]}}]",
+  "meta": "{\"description\": \"Execute Python locally and return output.\"}",
+  "valves": "{}",
+  "updated_at": 1794767920,
+  "created_at": 1794767920,
+  "version_id": "0e793dda-0768-4946-a6b0-b00c8603d1c6",
+  "is_active": 1
+}

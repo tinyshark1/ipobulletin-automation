@@ -1,0 +1,12 @@
+{
+  "id": "c456744d-826c-48df-8852-9af87cb837ab",
+  "user_id": "cc3a0cb3-b542-484f-afc8-379ee800e1ad",
+  "base_model_id": "qwen2.5:3b",
+  "name": "Local & private (no internet)",
+  "params": "{\"system\": \"You are a helpful local assistant. Be concise and concrete.\", \"temperature\": 0.7}",
+  "meta": "{\"description\": \"Runs on your own GPU. Nothing leaves this machine. Fast, but limited knowledge.\", \"tags\": [{\"name\": \"preset\"}]}",
+  "updated_at": 1794767940,
+  "created_at": 1794767940,
+  "is_active": 1,
+  "version_id": "ede93725-3fff-434c-abb1-cb2d0eaa7916"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "81fa54e9-4374-42f4-a791-cab83b3baeb1",
+  "user_id": "cc3a0cb3-b542-484f-afc8-379ee800e1ad",
+  "name": "Image Generator",
+  "content": "\"\"\"\ntitle: Image Generator\nauthor: local\nversion: 1.0.0\nrequired_open_webui_version: 0.5.0\n\"\"\"\nimport urllib.parse\nfrom pydantic import BaseModel, Field\n\n\nclass Tools:\n    class Valves(BaseModel):\n        width: int = Field(default=1024, description=\"Image width in pixels\")\n        height: int = Field(default=1024, description=\"Image height in pixels\")\n\n    def __init__(self):\n        self.valves = self.Valves()\n\n    async def generate_image(self, prompt: str) -> str:\n        \"\"\"\n        Generate an image from a text description using a free AI image model.\n        :param prompt: Detailed description of the image to create\n        :return: markdown image the user can see\n        \"\"\"\n        q = urllib.parse.quote(prompt)\n        url = (\n            f\"https://image.pollinations.ai/prompt/{q}\"\n            f\"?width={self.valves.width}&height={self.valves.height}&nologo=true\"\n        )\n        return f\"![{prompt}]({url})\"\n",
+  "specs": "[{\"name\": \"generate_image\", \"description\": \"Generate an image from a text description using a free AI image model.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"prompt\": {\"type\": \"string\", \"description\": \"Detailed description of the image to create\"}}, \"required\": [\"prompt\"]}}]",
+  "meta": "{\"description\": \"Generate images from text, free.\"}",
+  "valves": "{}",
+  "updated_at": 1794767920,
+  "created_at": 1794767920,
+  "version_id": "61cfe3cc-9b66-4d1a-bf1e-eb866052d929",
+  "is_active": 1
+}

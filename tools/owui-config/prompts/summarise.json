@@ -1,0 +1,14 @@
+{
+  "id": "13686aa9-8891-4245-ac5c-f00f51b4371c",
+  "command": "summarise",
+  "user_id": "cc3a0cb3-b542-484f-afc8-379ee800e1ad",
+  "name": "Summarise a page or document",
+  "content": "Summarise the following concisely:\n\n- 3 bullet points of the key facts\n- one paragraph of context\n- anything stated as uncertain\n\nSource:\n{{CONTENT}}",
+  "data": "{}",
+  "meta": "{}",
+  "is_active": 1,
+  "version_id": "4c2b4924-8263-44b5-9aa2-a36080c73ea9",
+  "tags": "[]",
+  "created_at": 1794767931,
+  "updated_at": 1794767931
+}

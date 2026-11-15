@@ -1,0 +1,14 @@
+{
+  "id": "98a49d49-fe2c-435b-91fb-a5c1b1a00bfa",
+  "command": "compare",
+  "user_id": "cc3a0cb3-b542-484f-afc8-379ee800e1ad",
+  "name": "Compare two options",
+  "content": "Compare A and B below on: cost, effort, risk, and fit for a solo operator running news websites. End with a one-line recommendation. If one option is clearly better, say so rather than hedging.\n\n{{CONTENT}}",
+  "data": "{}",
+  "meta": "{}",
+  "is_active": 1,
+  "version_id": "288d64c3-a5db-4220-967c-bc4daf1c858a",
+  "tags": "[]",
+  "created_at": 1794767931,
+  "updated_at": 1794767931
+}

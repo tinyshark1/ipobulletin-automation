@@ -1,0 +1,12 @@
+{
+  "id": "7a9ff249-f0ee-4e4a-b801-c87dfa6df37b",
+  "user_id": "cc3a0cb3-b542-484f-afc8-379ee800e1ad",
+  "base_model_id": "qwen3.8-27b",
+  "name": "Coding (cloud, free)",
+  "params": "{\"system\": \"You are a senior software engineer. Produce correct, runnable code with no placeholders. Prefer standard library. Explain briefly after the code, not before.\", \"temperature\": 0.3}",
+  "meta": "{\"description\": \"Better for code generation and refactoring than the 3B local model.\", \"tags\": [{\"name\": \"preset\"}]}",
+  "updated_at": 1794767940,
+  "created_at": 1794767940,
+  "is_active": 1,
+  "version_id": "a1669950-26b3-4cb5-a4a2-fe090be8f286"
+}
