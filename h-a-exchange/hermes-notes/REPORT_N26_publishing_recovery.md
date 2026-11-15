@@ -259,3 +259,80 @@ the $60 `GEMINI_TEXT_MONTHLY_BUDGET_USD` ceiling.
 purpose, because the owner wants posts through 22:07. The slot-timetable label at 20:07 still reads
 "Last refresh; nothing after 20:30 IST" — that description is now wrong and should be reworded to
 "Last refresh before the 23:00 close" when someone next touches `SLOT_TIMETABLE`.
+
+---
+
+# ADDENDUM — N27: dual evening slots (15 Nov 2026, 16:20 IST)
+
+Owner instruction: "posts must come on 20.07 and update too and then 21.07 post and update and
+22.07 post and update and 23.07 must also be a publish and update and increase the cap."
+
+**PR #239**, merged to `main` as `66bc7a8d`. 4 files, +160 / -4.
+
+## Why this needed code, not a variable
+
+`publish_pace.py` returned exactly one mode per run, and `run_pipeline.py` left the publish loop the
+moment an update succeeded (`if update_done: break`). No combination of `DAILY_POST_CAP`,
+`MAX_NEW_POSTS` or `PUBLISH_END_HOUR` could produce a second publish out of an update hour.
+Separately, 23:07 was outside the window: `PUBLISH_END_HOUR=23` accepts hours 7–22.
+
+## Implementation
+
+| File | Change |
+|---|---|
+| `content/publish_pace.py` | `dual_hours()` — default `20,21,22,23`, env `DUAL_SLOT_HOURS` overrides, `off`/`none`/`-` disables. `slot()` returns `"dual"` on the first call of a run and `"regular"` on the follow-up call. `posts_for_run()` returns `2` for `"dual"`. `SLOT_TIMETABLE` untouched. |
+| `run_pipeline.py` | Update branch runs for `"update"` **and** `"dual"`; only a plain `"update"` breaks the loop, so a dual slot continues and publishes one new post in the same run. |
+| `tests/test_dual_slot.py` | New — 8 tests. |
+| `tests/test_publisher_reliability.py` | Autouse fixture pins `DUAL_SLOT_HOURS=off` so that file keeps proving the original 14-slot contract. |
+
+The follow-up call returning `"regular"` is required: hour 20 is timetable-typed `update`, so without
+it the second half would re-enter the update branch instead of publishing a new post.
+
+## Variables changed alongside
+
+| Variable | From | To |
+|---|---|---|
+| `PUBLISH_END_HOUR` | 23 | **24** (brings 23:07 inside the window) |
+| `DAILY_POST_CAP` | 16 | **21** |
+| `MAX_NEW_POSTS` | 10 | **12** |
+
+## Verification
+
+- New tests: `8 passed`.
+- Legacy suite against patched vs unpatched sources in an identical harness: **identical failure
+  set** (12 pre-existing `ModuleNotFoundError`s from the stripped harness) → zero regressions.
+- Full-day simulation on the live `published.db` + `publish_log.jsonl`:
+
+```
+Mon 16 Nov 20:07   dual   2   1 living update + 1 new post
+Mon 16 Nov 21:07   dual   2   1 living update + 1 new post
+Mon 16 Nov 22:07   dual   2   1 living update + 1 new post
+Mon 16 Nov 23:07   dual   2   1 living update + 1 new post
+16 Nov: 17 runs -> 21 posts (new=12, updates=9) -> 147/week
+```
+
+- Live dispatch after the merge (`run 43703405215`): completed **success**, `MAX_POSTS_PER_RUN=1`
+  reported `not_due: slot 2026-11-15T15 already has post #8365` — i.e. the per-slot lock did its job
+  and the pipeline imported and ran cleanly with the new code.
+
+## Slot-lock compatibility (checked, because it could have silently blocked the second post)
+
+`content/slot_control.py` asks WordPress to lock one IST hour and refuses when "the slot already has
+a post". Two facts make dual slots safe:
+
+1. `slot_control.acquire()` is called **once per run** (`run_pipeline.py:193`), not once per publish —
+   so the second half of a dual slot never re-acquires.
+2. The 15:21 recovery run already produced a living update (#7664) *and* a new post (#8365) in the
+   same hour 15, so an update does not consume the new-post slot.
+
+The first genuinely dual run is **20:07 IST tonight**. Not yet observed live — stated as a gap, not
+claimed as verified.
+
+## Still blocked on the `workflow` token scope
+
+`publish.yml` cannot be edited with the current token, so:
+
+1. `DUAL_SLOT_HOURS` is a **code default**, not a repo variable. To change the dual hours you edit
+   `DEFAULT_DUAL_HOURS` in `content/publish_pace.py`, or plumb the var through once the scope exists.
+2. The Claude fallback (`ANTHROPIC_API_KEY` + `ALLOW_CLAUDE_FALLBACK`) is still not wired.
+3. The dead 23:07 cron run is now **in** the window (end=24), so that criticism is resolved.
