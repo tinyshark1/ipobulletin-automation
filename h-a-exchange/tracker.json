@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8450,
+      "title": "Indian Equities: Jefferies & HSBC Assess Iran Risks and Crude Impact",
+      "link": "https://ipobulletin.com/2026/11/indian-equities-jefferies-hsbc-assess.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-16 02:59:14 AM IST"
+    },
+    {
+      "id": 7904,
+      "title": "[LIVING UPDATE] GIFT Nifty Signals 100-Pt Gap-Up: Sensex, Crude at $95 & Asia Cues",
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOb0FVWkNaMnhIUl94TEZLOTI3a05sak5JdWxMeWg4SkV5SlF0N0R5NHctd1VqMXRlcU0xT2RuNzlzWXpmUW5LOEtadllldDhkX0hPTGdRMXJFTGM0eTVfdnk1UXJSLWdOa013Q3F5TWdocGQzc1RkdjJiY1J6Q1d0UlRnZ0lVd2xSTklCR3kyS2VSb0llU19yUjl6WktxRGZ6eHg2UXZtRmdtSlJrTFotaXdleWdxRmp4eEZNSTU0M0U0aWlDNVRyTXZtMmJpZ2VtVnFKVEo5MGRmdWVaQXJSemtaSHN2ZGxHNzV4YXVFTkbSAfYBQVVfeXFMUDI0NTZSbVpwa2YzLTlkTW5OVWlhdkFYNGhvakhhSmZtZHptbWdiU3pBWk9vOEtlY2wyTjZqUVpEWVFPWHpEaXVUZVkyME9Da21PeFBNQ0RnYm5TS3RvaUpMZnF5OUZzMXFNeWJpOTM0Y3kzOFNDM1h4T1p4WGVockhrTUM0bm90S01tZjJrUHBMSVZlaGhzZ2RwLU56OU1ONU85LV9hSVRyeW9YOElHT0FFOXBzQzNoWGZfX1NYNjJyT01FWW9uS0tTWXFVZElIYmVqMjZDTEtHY3hDYi14aERFdkdISlR6Mk83NFpjRVpjVG5nN2dR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-16 02:59:14 AM IST"
+    },
+    {
       "id": 8443,
       "title": "LICO Materials Eyes ₹500 Cr Revenue: Inside India's EV Battery Bet",
       "link": "https://ipobulletin.com/2026/11/lico-materials-eyes-revenue-inside.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/mcx-bse-bharti-airtel-focus.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-15 12:59:21 PM IST"
-    },
-    {
-      "id": 7664,
-      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: $1B Issue, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-15 12:59:21 PM IST"
-    },
-    {
-      "id": 8381,
-      "title": "Bitcoin Slips Toward $62,000: What Crypto Selloff Signals for Risk Assets",
-      "link": "https://ipobulletin.com/2026/11/bitcoin-slips-toward-what-crypto.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-15 11:59:22 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-16 01:59:52 AM IST",
+  "last_updated_at": "2026-11-16 02:59:14 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-16 01:59:52 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-16 02:59:14 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-16T08:29:14+05:30",
+      "outcome": "published",
+      "reason": "#7904, #8450",
+      "run_id": "43795161371",
+      "run_number": "2040",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 77,
+        "posts": [
+          7904,
+          8450
+        ]
+      }
+    },
     {
       "at": "2026-11-16T07:29:52+05:30",
       "outcome": "published",
@@ -1122,26 +1142,6 @@
         "candidates": 181,
         "posts": [
           8218
-        ]
-      }
-    },
-    {
-      "at": "2026-11-13T10:29:29+05:30",
-      "outcome": "published",
-      "reason": "#7570, #8211",
-      "run_id": "43368728956",
-      "run_number": "1974",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 188,
-        "posts": [
-          7570,
-          8211
         ]
       }
     }
