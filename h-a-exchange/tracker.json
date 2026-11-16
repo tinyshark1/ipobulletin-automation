@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8526,
+      "title": "MSCI India Dollar EPS Breakout: CLSA Outlines Triggers for FPI Inflows",
+      "link": "https://ipobulletin.com/2026/11/msci-india-dollar-eps-breakout.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-16 03:00:06 PM IST"
+    },
+    {
+      "id": 8524,
+      "title": "Dalal Street Rally: 1-Month Outperformance, Macro Test & Key Triggers",
+      "link": "https://ipobulletin.com/2026/11/dalal-street-rally-1-month-outperformance.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-16 03:00:06 PM IST"
+    },
+    {
       "id": 8517,
       "title": "Wall Street in Focus: S&P 500 Futures Edge Up as Mega Tech IPO Pipeline Looms",
       "link": "https://ipobulletin.com/2026/11/wall-street-focus-s-p.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/va-tech-wabag-shares-slid.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-16 04:59:25 AM IST"
-    },
-    {
-      "id": 8456,
-      "title": "Waaree Energies Share Price: Stock Slips Below VWAP as Momentum Softens",
-      "link": "https://ipobulletin.com/2026/11/waaree-energies-share-price-stock.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-16 03:59:17 AM IST"
-    },
-    {
-      "id": 8450,
-      "title": "Indian Equities: Jefferies & HSBC Assess Iran Risks and Crude Impact",
-      "link": "https://ipobulletin.com/2026/11/indian-equities-jefferies-hsbc-assess.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-16 02:59:14 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-16 01:59:35 PM IST",
+  "last_updated_at": "2026-11-16 03:00:06 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-16 01:59:35 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-16 03:00:06 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-16T20:30:07+05:30",
+      "outcome": "published",
+      "reason": "#8524, #8526",
+      "run_id": "43891205616",
+      "run_number": "2052",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 162,
+        "posts": [
+          8524,
+          8526
+        ]
+      }
+    },
     {
       "at": "2026-11-16T19:29:36+05:30",
       "outcome": "published",
@@ -1128,22 +1148,6 @@
       "reason": "AI generation returned no article (x3)",
       "run_id": "43467761010",
       "run_number": "1987",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 178
-      }
-    },
-    {
-      "at": "2026-11-13T21:27:44+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43457639651",
-      "run_number": "1986",
       "event": "workflow_dispatch",
       "source": "wp-observer",
       "details": {

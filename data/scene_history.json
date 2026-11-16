@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-24T06:58:39",
-   "slug": "bse-market-sell-off-equities-slump",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b73734e5c353cfcd",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "product:financial_services",
-   "setting": "in Bengaluru",
-   "shot": "close-up detail shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "stockbrokers and traders analyzing red charts on multi screen desktop terminals",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "BSE 500 MARKET SELL-OFF: 13 EQ \u00b7 IPO"
-  },
-  {
    "date": "2026-10-24T12:02:44",
    "slug": "ipo-subscription-reading-qib-nii",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "WALL STREET \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-16T15:00:01",
+   "slug": "msci-india-dollar-eps-breakout",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0f1b34c589180919",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "story:ipo_open:2",
+   "setting": "in Coimbatore",
+   "shot": "eye-level candid shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MSCI INDIA DOLLAR EPS BREAKOUT \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 7.721
+  "2026-11": 7.788
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 119
+  "2026-11": 120
  },
- "provider_seq": 379,
+ "provider_seq": 380,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0564
+  "2026-11": 0.057
  },
  "extra_calls": {
   "2026-10": {
@@ -2873,7 +2873,7 @@
   },
   "2026-11": {
    "vision": 81,
-   "profile": 40
+   "profile": 41
   }
  }
 }
