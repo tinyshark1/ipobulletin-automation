@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-23T13:58:51",
-   "slug": "carver-roboweld-ipo-key-offer",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "645251110a4d190b",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:steel",
-   "setting": "in Lucknow",
-   "shot": "wide establishing shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "robotic welding arms assembling heavy metal structures on an industrial factory floor",
-   "hint_source": "profile",
-   "hint_sector": "steel",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "CARVER ROBOWELD \u00b7 IPO"
-  },
-  {
    "date": "2026-10-24T01:58:30",
    "slug": "apple-iphone-duo-display-cracks",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-16T10:59:36",
+   "slug": "sensex-outlook-morgan-stanley-projects",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "8fcb4a664b49494b",
+   "story": "market_wrap",
+   "sector": "exchanges",
+   "scene_id": "story:market_wrap:2",
+   "setting": "in Pune",
+   "shot": "over-the-shoulder shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 7.52
+  "2026-11": 7.587
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 116
+  "2026-11": 117
  },
- "provider_seq": 376,
+ "provider_seq": 377,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.055
