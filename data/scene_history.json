@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-21T03:59:41",
-   "slug": "sfc-environmental-ipo-price-band",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "531b1747462bb296",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:plastics_pipes",
-   "setting": "in Delhi NCR",
-   "shot": "over-the-shoulder shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "engineers in hard hats and safety vests inspecting water treatment plant machinery with pipes and tanks",
-   "hint_source": "profile",
-   "hint_sector": "plastics_pipes",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "SFC ENVIRONMENTAL \u00b7 IPO"
-  },
-  {
    "date": "2026-10-21T07:58:46",
    "slug": "transrail-lighting-orders-nopl-stake",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-16T01:59:47",
+   "slug": "lico-materials-eyes-revenue-inside",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "13b159242434babc",
+   "story": "results",
+   "sector": "battery",
+   "scene_id": "product:ev",
+   "setting": "in Kolkata",
+   "shot": "eye-level candid shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "an electric car charging at a modern charging bay",
+   "hint_source": "keyword",
+   "hint_sector": "ev",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "LICO MATERIALS \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 6.984
+  "2026-11": 7.051
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 108
+  "2026-11": 109
  },
- "provider_seq": 370,
+ "provider_seq": 371,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0504
+  "2026-11": 0.0508
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 72,
+   "vision": 73,
    "profile": 36
   }
  }
