@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-21T11:58:20",
-   "slug": "eaaa-india-alternatives-ipo-price",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "ac2d33538e8c878e",
-   "story": "ipo_open",
-   "sector": "nbfc",
-   "scene_id": "story:ipo_open:3",
-   "setting": "in Delhi NCR",
-   "shot": "wide establishing shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "EAAA INDIA ALTERNATIVES \u00b7 IPO"
-  },
-  {
    "date": "2026-10-21T13:58:57",
    "slug": "igi-q2-results-pat-jumps",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WAAREE ENERGIES SHARE PRICE \u00b7 SHARES DOWN"
+  },
+  {
+   "date": "2026-11-16T04:59:20",
+   "slug": "va-tech-wabag-shares-slid",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "181c98c888390b1f",
+   "story": "stock_move",
+   "sector": "it_software",
+   "scene_id": "product:plastics_pipes",
+   "setting": "in Jaipur",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "industrial water treatment plant with massive filtration tanks and reverse osmosis pipes",
+   "hint_source": "profile",
+   "hint_sector": "plastics_pipes",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "VA TECH WABAG \u00b7 SHARES"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 7.252
+  "2026-11": 7.319
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 112
+  "2026-11": 113
  },
- "provider_seq": 372,
+ "provider_seq": 373,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0526
+  "2026-11": 0.0536
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 76,
-   "profile": 37
+   "vision": 77,
+   "profile": 38
   }
  }
 }
