@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8512,
+      "title": "India's US Treasury Holdings: What $38.4 Bn Surge Signals for Forex",
+      "link": "https://ipobulletin.com/2026/11/india-s-us-treasury-holdings.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-16 12:58:38 PM IST"
+    },
+    {
       "id": 8506,
       "title": "Belrise Industries Share Price Surges 13%: Q2 PAT Up 25% to ₹166 Cr",
       "link": "https://ipobulletin.com/2026/11/belrise-industries-share-price-surges.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOb0FVWkNaMnhIUl94TEZLOTI3a05sak5JdWxMeWg4SkV5SlF0N0R5NHctd1VqMXRlcU0xT2RuNzlzWXpmUW5LOEtadllldDhkX0hPTGdRMXJFTGM0eTVfdnk1UXJSLWdOa013Q3F5TWdocGQzc1RkdjJiY1J6Q1d0UlRnZ0lVd2xSTklCR3kyS2VSb0llU19yUjl6WktxRGZ6eHg2UXZtRmdtSlJrTFotaXdleWdxRmp4eEZNSTU0M0U0aWlDNVRyTXZtMmJpZ2VtVnFKVEo5MGRmdWVaQXJSemtaSHN2ZGxHNzV4YXVFTkbSAfYBQVVfeXFMUDI0NTZSbVpwa2YzLTlkTW5OVWlhdkFYNGhvakhhSmZtZHptbWdiU3pBWk9vOEtlY2wyTjZqUVpEWVFPWHpEaXVUZVkyME9Da21PeFBNQ0RnYm5TS3RvaUpMZnF5OUZzMXFNeWJpOTM0Y3kzOFNDM1h4T1p4WGVockhrTUM0bm90S01tZjJrUHBMSVZlaGhzZ2RwLU56OU1ONU85LV9hSVRyeW9YOElHT0FFOXBzQzNoWGZfX1NYNjJyT01FWW9uS0tTWXFVZElIYmVqMjZDTEtHY3hDYi14aERFdkdISlR6Mk83NFpjRVpjVG5nN2dR?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-16 02:59:14 AM IST"
-    },
-    {
-      "id": 8443,
-      "title": "LICO Materials Eyes ₹500 Cr Revenue: Inside India's EV Battery Bet",
-      "link": "https://ipobulletin.com/2026/11/lico-materials-eyes-revenue-inside.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-16 01:59:52 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-16 11:59:04 AM IST",
+  "last_updated_at": "2026-11-16 12:58:38 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-16 11:59:04 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-16 12:58:38 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-16T18:28:38+05:30",
+      "outcome": "published",
+      "reason": "#8512",
+      "run_id": "43871109993",
+      "run_number": "2050",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 161,
+        "posts": [
+          8512
+        ]
+      }
+    },
     {
       "at": "2026-11-16T17:29:04+05:30",
       "outcome": "published",
@@ -1130,22 +1149,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 178
-      }
-    },
-    {
-      "at": "2026-11-13T19:27:49+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43438141311",
-      "run_number": "1984",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 180
       }
     }
   ]

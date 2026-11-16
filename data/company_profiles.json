@@ -239,6 +239,12 @@
   "updated": "2026-11-06",
   "what_it_does": "financial traders in a trading floor looking at stock charts on computer screens"
  },
+ "india s us treasury holdings what": {
+  "confidence": "high",
+  "sector": "banking_finance",
+  "updated": "2026-11-16",
+  "what_it_does": "bankers reviewing currency trading screens and financial data on computer monitors"
+ },
  "indian equities": {
   "confidence": "high",
   "sector": "financial_services",
