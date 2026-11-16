@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8456,
+      "title": "Waaree Energies Share Price: Stock Slips Below VWAP as Momentum Softens",
+      "link": "https://ipobulletin.com/2026/11/waaree-energies-share-price-stock.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-16 03:59:17 AM IST"
+    },
+    {
       "id": 8450,
       "title": "Indian Equities: Jefferies & HSBC Assess Iran Risks and Crude Impact",
       "link": "https://ipobulletin.com/2026/11/indian-equities-jefferies-hsbc-assess.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-15 01:59:13 PM IST"
-    },
-    {
-      "id": 8391,
-      "title": "MCX, BSE & Bharti Airtel in Focus: Brokerage Targets & Valuation Metrics",
-      "link": "https://ipobulletin.com/2026/11/mcx-bse-bharti-airtel-focus.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-15 12:59:21 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-16 02:59:14 AM IST",
+  "last_updated_at": "2026-11-16 03:59:17 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-16 02:59:14 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-16 03:59:17 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-16T09:29:17+05:30",
+      "outcome": "published",
+      "reason": "#8456",
+      "run_id": "43801097480",
+      "run_number": "2041",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 75,
+        "posts": [
+          8456
+        ]
+      }
+    },
     {
       "at": "2026-11-16T08:29:14+05:30",
       "outcome": "published",
@@ -1123,25 +1142,6 @@
         "candidates": 179,
         "posts": [
           8223
-        ]
-      }
-    },
-    {
-      "at": "2026-11-13T11:28:52+05:30",
-      "outcome": "published",
-      "reason": "#8218",
-      "run_id": "43375280535",
-      "run_number": "1975",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 181,
-        "posts": [
-          8218
         ]
       }
     }

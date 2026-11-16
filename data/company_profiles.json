@@ -557,6 +557,12 @@
   "updated": "2026-11-09",
   "what_it_does": "factory workers assembling room air conditioner units on a production assembly line"
  },
+ "waaree energies share price": {
+  "confidence": "high",
+  "sector": "solar_energy",
+  "updated": "2026-11-16",
+  "what_it_does": "factory workers assembling blue photovoltaic solar panels on automated manufacturing assembly lines"
+ },
  "wall street perp futures": {
   "confidence": "high",
   "sector": "financial_services",

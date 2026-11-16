@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-21T07:58:46",
-   "slug": "transrail-lighting-orders-nopl-stake",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3525256b4bce9600",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:1",
-   "setting": "in Lucknow",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "TRANSRAIL LIGHTING \u00b7 IPO"
-  },
-  {
    "date": "2026-10-21T11:58:20",
    "slug": "eaaa-india-alternatives-ipo-price",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "LICO MATERIALS \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-11-16T03:59:11",
+   "slug": "waaree-energies-share-price-stock",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "59594e19cac7d781",
+   "story": "stock_move",
+   "sector": "renewable",
+   "scene_id": "product:solar",
+   "setting": "in Surat",
+   "shot": "over-the-shoulder shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "factory workers assembling blue photovoltaic solar panels on automated manufacturing assembly lines",
+   "hint_source": "profile",
+   "hint_sector": "solar",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WAAREE ENERGIES SHARE PRICE \u00b7 SHARES DOWN"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 7.051
+  "2026-11": 7.252
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 109
+  "2026-11": 112
  },
- "provider_seq": 371,
+ "provider_seq": 372,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0508
+  "2026-11": 0.0526
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 73,
-   "profile": 36
+   "vision": 76,
+   "profile": 37
   }
  }
 }
