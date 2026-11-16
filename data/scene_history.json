@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-23T07:59:11",
-   "slug": "smallcap-midcap-indices-slump-valuation",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "63090d07070d0c72",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:2",
-   "setting": "in Jaipur",
-   "shot": "wide establishing shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SMALLCAP & MIDCAP INDICES \u00b7 IPO"
-  },
-  {
    "date": "2026-10-23T12:00:39",
    "slug": "infosys-declares-dividend-record-date",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WHY KPI GREEN ENERGY SLIPPED 5 \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-16T08:03:58",
+   "slug": "mahindra-logistics-shares-fell-ceo",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1b090b8b9d75d6d6",
+   "story": "stock_move",
+   "sector": "logistics",
+   "scene_id": "product:logistics",
+   "setting": "in Delhi NCR",
+   "shot": "high-angle overhead shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a busy warehouse with forklifts and parcels on conveyor belts",
+   "hint_source": "keyword",
+   "hint_sector": "logistics",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WHY MAHINDRA LOGISTICS SHARES \u00b7 SHARES"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 7.386
+  "2026-11": 7.453
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 114
+  "2026-11": 115
  },
- "provider_seq": 374,
+ "provider_seq": 375,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0546
+  "2026-11": 0.055
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 78,
+   "vision": 79,
    "profile": 39
   }
  }
