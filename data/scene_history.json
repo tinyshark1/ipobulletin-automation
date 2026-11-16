@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-21T13:58:57",
-   "slug": "igi-q2-results-pat-jumps",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "10194d2d63cd3d74",
-   "story": "results",
-   "sector": "jewellery",
-   "scene_id": "product:jewellery",
-   "setting": "in Mumbai",
-   "shot": "wide establishing shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "gemologists examining diamonds under microscopes, using specialized tools, and operating certification equipment in a laboratory",
-   "hint_source": "profile",
-   "hint_sector": "jewellery",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "IGI Q2 RESULTS: PAT \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-10-23T07:59:11",
    "slug": "smallcap-midcap-indices-slump-valuation",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "VA TECH WABAG \u00b7 SHARES"
+  },
+  {
+   "date": "2026-11-16T06:59:28",
+   "slug": "kpi-green-energy-slipped-q2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "17091a5b32193931",
+   "story": "results",
+   "sector": "renewable",
+   "scene_id": "product:solar",
+   "setting": "in Hyderabad",
+   "shot": "close-up detail shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "engineers inspecting rows of photovoltaic solar panels at a large outdoor renewable power plant",
+   "hint_source": "profile",
+   "hint_sector": "solar",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WHY KPI GREEN ENERGY SLIPPED 5 \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 7.319
+  "2026-11": 7.386
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 113
+  "2026-11": 114
  },
- "provider_seq": 373,
+ "provider_seq": 374,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0536
+  "2026-11": 0.0546
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 77,
-   "profile": 38
+   "vision": 78,
+   "profile": 39
   }
  }
 }
