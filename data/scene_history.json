@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-23T12:00:39",
-   "slug": "infosys-declares-dividend-record-date",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "240dade90be5c6c7",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:it_services",
-   "setting": "in Jaipur",
-   "shot": "medium shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "software engineers working at desks with dual monitors in a modern technology office",
-   "hint_source": "profile",
-   "hint_sector": "it_services",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "INFOSYS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-23T13:58:51",
    "slug": "carver-roboweld-ipo-key-offer",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WHY MAHINDRA LOGISTICS SHARES \u00b7 SHARES"
+  },
+  {
+   "date": "2026-11-16T09:58:42",
+   "slug": "pharma-shares-falling-nifty-pharma",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1e63c90b2d6b1bb3",
+   "story": "market_wrap",
+   "sector": "pharma",
+   "scene_id": "story:market_wrap:3",
+   "setting": "in Pune",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 7.453
+  "2026-11": 7.52
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 115
+  "2026-11": 116
  },
- "provider_seq": 375,
+ "provider_seq": 376,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.055
