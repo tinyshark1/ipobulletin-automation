@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-24T03:58:52",
-   "slug": "global-tech-stocks-focus-fed",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "736f2f97323232b3",
-   "story": "results",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Lucknow",
-   "shot": "wide establishing shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "GLOBAL TECH \u00b7 RESULTS"
-  },
-  {
    "date": "2026-10-24T06:58:39",
    "slug": "bse-market-sell-off-equities-slump",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INDIA'S US TREASURY HOLDINGS: \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-11-16T13:59:29",
+   "slug": "wall-street-focus-s-p",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9797dd9d5167677c",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:textiles",
+   "setting": "in Surat",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "colourful yarn spools running on looms in a textile mill",
+   "hint_source": "keyword",
+   "hint_sector": "textiles",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "WALL STREET \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 7.654
+  "2026-11": 7.721
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 118
+  "2026-11": 119
  },
- "provider_seq": 378,
+ "provider_seq": 379,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.056
+  "2026-11": 0.0564
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 80,
+   "vision": 81,
    "profile": 40
   }
  }

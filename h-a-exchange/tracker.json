@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8517,
+      "title": "Wall Street in Focus: S&P 500 Futures Edge Up as Mega Tech IPO Pipeline Looms",
+      "link": "https://ipobulletin.com/2026/11/wall-street-focus-s-p.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-16 01:59:35 PM IST"
+    },
+    {
       "id": 8512,
       "title": "India's US Treasury Holdings: What $38.4 Bn Surge Signals for Forex",
       "link": "https://ipobulletin.com/2026/11/india-s-us-treasury-holdings.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/indian-equities-jefferies-hsbc-assess.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-16 02:59:14 AM IST"
-    },
-    {
-      "id": 7904,
-      "title": "[LIVING UPDATE] GIFT Nifty Signals 100-Pt Gap-Up: Sensex, Crude at $95 & Asia Cues",
-      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOb0FVWkNaMnhIUl94TEZLOTI3a05sak5JdWxMeWg4SkV5SlF0N0R5NHctd1VqMXRlcU0xT2RuNzlzWXpmUW5LOEtadllldDhkX0hPTGdRMXJFTGM0eTVfdnk1UXJSLWdOa013Q3F5TWdocGQzc1RkdjJiY1J6Q1d0UlRnZ0lVd2xSTklCR3kyS2VSb0llU19yUjl6WktxRGZ6eHg2UXZtRmdtSlJrTFotaXdleWdxRmp4eEZNSTU0M0U0aWlDNVRyTXZtMmJpZ2VtVnFKVEo5MGRmdWVaQXJSemtaSHN2ZGxHNzV4YXVFTkbSAfYBQVVfeXFMUDI0NTZSbVpwa2YzLTlkTW5OVWlhdkFYNGhvakhhSmZtZHptbWdiU3pBWk9vOEtlY2wyTjZqUVpEWVFPWHpEaXVUZVkyME9Da21PeFBNQ0RnYm5TS3RvaUpMZnF5OUZzMXFNeWJpOTM0Y3kzOFNDM1h4T1p4WGVockhrTUM0bm90S01tZjJrUHBMSVZlaGhzZ2RwLU56OU1ONU85LV9hSVRyeW9YOElHT0FFOXBzQzNoWGZfX1NYNjJyT01FWW9uS0tTWXFVZElIYmVqMjZDTEtHY3hDYi14aERFdkdISlR6Mk83NFpjRVpjVG5nN2dR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-16 02:59:14 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-16 12:58:38 PM IST",
+  "last_updated_at": "2026-11-16 01:59:35 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-16 12:58:38 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-16 01:59:35 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-16T19:29:36+05:30",
+      "outcome": "published",
+      "reason": "#8517",
+      "run_id": "43880710269",
+      "run_number": "2051",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 161,
+        "posts": [
+          8517
+        ]
+      }
+    },
     {
       "at": "2026-11-16T18:28:38+05:30",
       "outcome": "published",
@@ -1125,22 +1144,6 @@
       "reason": "AI generation returned no article (x3)",
       "run_id": "43457639651",
       "run_number": "1986",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 178
-      }
-    },
-    {
-      "at": "2026-11-13T20:27:33+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43447563153",
-      "run_number": "1985",
       "event": "workflow_dispatch",
       "source": "wp-observer",
       "details": {
