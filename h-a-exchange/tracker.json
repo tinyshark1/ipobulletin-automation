@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-15 06:03:55 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-11-16T07:09:58+05:30",
+      "outcome": "no_candidate",
+      "reason": "fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics (x2); quality gate: near-duplicate of recent post 'HGS India IPO: ₹30 GMP Peak, Issue Status & What Grey Market Signals'",
+      "run_id": "43787327982",
+      "run_number": "2038",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 3,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 69
+      }
+    },
+    {
       "at": "2026-11-15T23:33:55+05:30",
       "outcome": "published",
       "reason": "#8432, #8434",
@@ -1125,25 +1141,6 @@
         "candidates": 178,
         "posts": [
           8203
-        ]
-      }
-    },
-    {
-      "at": "2026-11-13T08:30:07+05:30",
-      "outcome": "published",
-      "reason": "#8198",
-      "run_id": "43355735205",
-      "run_number": "1972",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 176,
-        "posts": [
-          8198
         ]
       }
     }
