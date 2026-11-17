@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-24T12:59:47",
-   "slug": "antala-industries-ipo-issue-size",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "60169d1165654dc9",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:packaging",
-   "setting": "in Kolkata",
-   "shot": "over-the-shoulder shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "factory workers operating heavy industrial packaging machinery and sealing corrugated cardboard boxes",
-   "hint_source": "profile",
-   "hint_sector": "packaging",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ANTALA INDUSTRIES \u00b7 IPO"
-  },
-  {
    "date": "2026-10-25T01:59:57",
    "slug": "bls-polymers-ipo-issue-issue",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-17T03:59:57",
+   "slug": "itc-shares-jumped-5-month-highs",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "cccc9bbbcb1b7bc6",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "product:fmcg",
+   "setting": "in Surat",
+   "shot": "over-the-shoulder shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "factory workers operating cigarette manufacturing machines on a packaging floor with tobacco processing equipment",
+   "hint_source": "profile",
+   "hint_sector": "fmcg",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "WHY ITC \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 7.855
+  "2026-11": 7.922
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 121
+  "2026-11": 122
  },
- "provider_seq": 381,
+ "provider_seq": 382,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.057
+  "2026-11": 0.058
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 81,
-   "profile": 41
+   "vision": 82,
+   "profile": 42
   }
  }
 }

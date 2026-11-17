@@ -611,6 +611,12 @@
   "updated": "2026-11-09",
   "what_it_does": "defense electronics engineers assembling radar circuit boards and testing military communication hardware"
  },
+ "why itc": {
+  "confidence": "medium",
+  "sector": "fmcg",
+  "updated": "2026-11-17",
+  "what_it_does": "factory workers operating cigarette manufacturing machines on a packaging floor with tobacco processing equipment"
+ },
  "why kpi green energy slipped 5": {
   "confidence": "high",
   "sector": "renewable_energy",

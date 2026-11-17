@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8546,
+      "title": "Why ITC Shares Jumped 4% to 5-Month Highs: Marubozu Pattern & Price Hikes",
+      "link": "https://ipobulletin.com/2026/11/itc-shares-jumped-5-month-highs.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-17 04:00:02 AM IST"
+    },
+    {
       "id": 8539,
       "title": "Urban Company ₹2,500 Cr QIP: Institutional Fundraise & Share Price Impact",
       "link": "https://ipobulletin.com/2026/11/urban-company-qip-institutional-fundraise.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-16 08:04:04 AM IST"
-    },
-    {
-      "id": 8472,
-      "title": "Why KPI Green Energy Slipped 5%: Q2 Results & Valuation Review",
-      "link": "https://ipobulletin.com/2026/11/kpi-green-energy-slipped-q2.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-16 06:59:35 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-17 02:58:35 AM IST",
+  "last_updated_at": "2026-11-17 04:00:02 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-17 02:58:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-17 04:00:02 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-17T09:30:02+05:30",
+      "outcome": "published",
+      "reason": "#8546",
+      "run_id": "44013804637",
+      "run_number": "2056",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 161,
+        "posts": [
+          8546
+        ]
+      }
+    },
     {
       "at": "2026-11-17T08:28:36+05:30",
       "outcome": "published",
@@ -1138,22 +1157,6 @@
       "reason": "AI generation returned no article (x3)",
       "run_id": "43549017970",
       "run_number": "1991",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175
-      }
-    },
-    {
-      "at": "2026-11-14T07:27:52+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43543503897",
-      "run_number": "1990",
       "event": "workflow_dispatch",
       "source": "wp-observer",
       "details": {
