@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-26T03:59:24",
-   "slug": "indusind-bank-q2-results-net",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "93838733bbaf8787",
-   "story": "results",
-   "sector": "banking",
-   "scene_id": "product:bank",
-   "setting": "in Coimbatore",
-   "shot": "eye-level candid shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a modern bank branch interior with counters",
-   "hint_source": "keyword",
-   "hint_sector": "bank",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "INDUSIND BANK Q2 RESULTS \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-10-26T07:58:30",
    "slug": "fii-equity-inflows-institutional-accumulation",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "STT & LTCG TAX RELIEF \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-17T13:58:51",
+   "slug": "centricity-wealthtech-nri-push-targeting",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0585cb0f0e0c8c8f",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:wealthtech",
+   "setting": "in Pune",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "financial advisors in a modern glass office reviewing cross-border investment portfolios on computer screens",
+   "hint_source": "profile",
+   "hint_sector": "wealthtech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "CENTRICITY WEALTHTECH NRI PUSH \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 8.324
+  "2026-11": 8.391
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 128
+  "2026-11": 129
  },
- "provider_seq": 388,
+ "provider_seq": 389,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0612
+  "2026-11": 0.0622
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 87,
-   "profile": 44
+   "vision": 88,
+   "profile": 45
   }
  }
 }
