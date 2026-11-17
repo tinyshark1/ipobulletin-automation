@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8587,
+      "title": "Eicher Motors Shares Rally 3%: Royal Enfield Premiumisation & Nifty Auto Gains",
+      "link": "https://ipobulletin.com/2026/11/eicher-motors-shares-rally-royal.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-17 09:58:50 AM IST"
+    },
+    {
       "id": 8577,
       "title": "RSB Group Pre-IPO Funding: WhiteOak, Issue Size, Dates & DRHP Details",
       "link": "https://ipobulletin.com/2026/11/rsb-group-pre-ipo-funding-whiteoak.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/sensex-outlook-morgan-stanley-projects.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-16 10:59:43 AM IST"
-    },
-    {
-      "id": 8054,
-      "title": "[LIVING UPDATE] Indian Rupee at 93.92/$: What $10B Inflows Signal for Markets",
-      "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-7-paise-to-93-70-against-us-dollar-in-early-trade/articleshow/135726644.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-16 10:59:43 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-17 08:59:49 AM IST",
+  "last_updated_at": "2026-11-17 09:58:50 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-17 08:59:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-17 09:58:50 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-17T15:28:50+05:30",
+      "outcome": "published",
+      "reason": "#8587",
+      "run_id": "44060202875",
+      "run_number": "2063",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          8587
+        ]
+      }
+    },
     {
       "at": "2026-11-17T15:14:19+05:30",
       "outcome": "no_candidate",
@@ -1158,22 +1177,6 @@
       "run_number": "1998",
       "event": "workflow_dispatch",
       "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 169
-      }
-    },
-    {
-      "at": "2026-11-14T13:28:53+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43573489092",
-      "run_number": "1997",
-      "event": "schedule",
-      "source": "schedule",
       "details": {
         "skipped": 3,
         "drafts": [],

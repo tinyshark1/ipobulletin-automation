@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-25T12:46:02",
-   "slug": "indian-ipo-pipeline-focus-valuation",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "afafbdde3f73d48c",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "sector:exchanges:0",
-   "setting": "in Pune",
-   "shot": "high-angle overhead shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INDIAN \u00b7 IPO"
-  },
-  {
    "date": "2026-10-25T13:59:32",
    "slug": "sensex-plunges-points-top-stocks",
    "model": "gemini-2.5-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WHY KAYNES TECH \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-17T09:58:44",
+   "slug": "eicher-motors-shares-rally-royal",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "430b072bf617375b",
+   "story": "market_wrap",
+   "sector": "automotive",
+   "scene_id": "story:market_wrap:1",
+   "setting": "in Jaipur",
+   "shot": "low-angle shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 8.123
+  "2026-11": 8.19
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 125
+  "2026-11": 126
  },
- "provider_seq": 385,
+ "provider_seq": 386,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0598
