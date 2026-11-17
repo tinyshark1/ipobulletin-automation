@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-25T13:59:32",
-   "slug": "sensex-plunges-points-top-stocks",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "4f4d164eb64b6da5",
-   "story": "market_wrap",
-   "sector": "exchanges",
-   "scene_id": "story:market_wrap:3",
-   "setting": "in Kolkata",
-   "shot": "wide establishing shot",
-   "light": "bright midday light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-10-26T02:58:35",
    "slug": "paytm-tata-consumer-focus-q2",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-17T10:59:31",
+   "slug": "millions-platform-zero-brokerage-us-stocks",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "26061c1d4d2d2d13",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:amc_broking",
+   "setting": "in Ahmedabad",
+   "shot": "low-angle shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
+   "hint_source": "keyword",
+   "hint_sector": "amc_broking",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MILLIONS PLATFORM \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 8.19
+  "2026-11": 8.257
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 126
+  "2026-11": 127
  },
- "provider_seq": 386,
+ "provider_seq": 387,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0598
+  "2026-11": 0.0602
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 85,
+   "vision": 86,
    "profile": 43
   }
  }
