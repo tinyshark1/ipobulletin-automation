@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8559,
+      "title": "Australia 2057 Bond Sale: A$6B Sovereign Issue Draws A$25.2B Bids",
+      "link": "https://ipobulletin.com/2026/11/australia-bond-sale-a6b-sovereign.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-17 05:59:37 AM IST"
+    },
+    {
       "id": 8553,
       "title": "Hindustan Zinc Share Price: Why ₹80,000 Cr Capex Faces Valuation Headwinds",
       "link": "https://ipobulletin.com/2026/11/hindustan-zinc-share-price-capex.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/crystal-crop-protection-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-16 08:34:55 AM IST"
-    },
-    {
-      "id": 8479,
-      "title": "Why Mahindra Logistics Shares Fell 14%: CEO Exit & Financial Impact",
-      "link": "https://ipobulletin.com/2026/11/mahindra-logistics-shares-fell-ceo.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-16 08:04:04 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-17 04:59:16 AM IST",
+  "last_updated_at": "2026-11-17 05:59:37 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-17 04:59:16 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-17 05:59:37 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-17T11:29:37+05:30",
+      "outcome": "published",
+      "reason": "#8559",
+      "run_id": "44027583008",
+      "run_number": "2058",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 150,
+        "posts": [
+          8559
+        ]
+      }
+    },
     {
       "at": "2026-11-17T10:29:16+05:30",
       "outcome": "published",
@@ -1152,22 +1171,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 170
-      }
-    },
-    {
-      "at": "2026-11-14T09:27:45+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43554152489",
-      "run_number": "1992",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 174
       }
     }
   ]
