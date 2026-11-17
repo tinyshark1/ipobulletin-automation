@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-25T01:59:57",
-   "slug": "bls-polymers-ipo-issue-issue",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1f18717637765263",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:plastics_pipes",
-   "setting": "in Pune",
-   "shot": "close-up detail shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "stacks of new plastic pipes in a factory yard",
-   "hint_source": "keyword",
-   "hint_sector": "plastics_pipes",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "BLS POLYMERS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-25T07:01:11",
    "slug": "primary-market-liquidity-offerings-seek",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "WHY ITC \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-11-17T04:59:11",
+   "slug": "hindustan-zinc-share-price-capex",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4f63696f5d7fe3d2",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:aluminium_copper",
+   "setting": "in Kolkata",
+   "shot": "wide establishing shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "stacked aluminium ingots gleaming in a smelter warehouse",
+   "hint_source": "keyword",
+   "hint_sector": "aluminium_copper",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "HINDUSTAN ZINC SHARE PRICE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 7.922
+  "2026-11": 7.989
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 122
+  "2026-11": 123
  },
- "provider_seq": 382,
+ "provider_seq": 383,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.058
+  "2026-11": 0.0584
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 82,
+   "vision": 83,
    "profile": 42
   }
  }
