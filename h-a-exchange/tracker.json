@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8565,
+      "title": "Trump Media Share Price Falls: $1B Debt Repayment Threat & Valuation Review",
+      "link": "https://ipobulletin.com/2026/11/trump-media-share-price-falls.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-17 07:03:26 AM IST"
+    },
+    {
       "id": 8559,
       "title": "Australia 2057 Bond Sale: A$6B Sovereign Issue Draws A$25.2B Bids",
       "link": "https://ipobulletin.com/2026/11/australia-bond-sale-a6b-sovereign.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/inside-ipo-grey-markets-kostak.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-16 08:34:55 AM IST"
-    },
-    {
-      "id": 8066,
-      "title": "[LIVING UPDATE] Crystal Crop Protection IPO: Price Band ₹259–₹272, Issue Dates & Valuation",
-      "link": "https://ipocentral.in/crystal-crop-protection-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-16 08:34:55 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-17 05:59:37 AM IST",
+  "last_updated_at": "2026-11-17 07:03:26 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-17 05:59:37 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-17 07:03:26 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-17T12:33:26+05:30",
+      "outcome": "published",
+      "reason": "#8565",
+      "run_id": "44034993249",
+      "run_number": "2059",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 149,
+        "posts": [
+          8565
+        ]
+      }
+    },
     {
       "at": "2026-11-17T11:29:37+05:30",
       "outcome": "published",
@@ -1155,22 +1174,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 168
-      }
-    },
-    {
-      "at": "2026-11-14T10:27:46+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43559083751",
-      "run_number": "1993",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170
       }
     }
   ]
