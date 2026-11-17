@@ -617,6 +617,12 @@
   "updated": "2026-11-17",
   "what_it_does": "factory workers operating cigarette manufacturing machines on a packaging floor with tobacco processing equipment"
  },
+ "why kaynes tech": {
+  "confidence": "high",
+  "sector": "electronics_manufacturing",
+  "updated": "2026-11-17",
+  "what_it_does": "electronics assembly technicians operating surface mount technology machines on a circuit board manufacturing floor"
+ },
  "why kpi green energy slipped 5": {
   "confidence": "high",
   "sector": "renewable_energy",

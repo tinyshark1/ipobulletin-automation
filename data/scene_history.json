@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-25T07:58:49",
-   "slug": "fpis-offload-equities-crude-surge",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8686842c4d8f4f4f",
-   "story": "stock_move",
-   "sector": null,
-   "scene_id": "story:stock_move:2",
-   "setting": "in Chennai",
-   "shot": "close-up detail shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "CRUDE OIL \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-10-25T12:46:02",
    "slug": "indian-ipo-pipeline-focus-valuation",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "TRUMP MEDIA SHARE PRICE \u00b7 SHARES DOWN"
+  },
+  {
+   "date": "2026-11-17T07:59:05",
+   "slug": "kaynes-tech-shares-slumped-q2",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "eded9dd58d8f4db5",
+   "story": "results",
+   "sector": "it_software",
+   "scene_id": "product:electronics_mfg",
+   "setting": "in Pune",
+   "shot": "low-angle shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "electronics assembly technicians operating surface mount technology machines on a circuit board manufacturing floor",
+   "hint_source": "profile",
+   "hint_sector": "electronics_mfg",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WHY KAYNES TECH \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 8.056
+  "2026-11": 8.123
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 124
+  "2026-11": 125
  },
- "provider_seq": 384,
+ "provider_seq": 385,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0588
+  "2026-11": 0.0598
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 84,
-   "profile": 42
+   "vision": 85,
+   "profile": 43
   }
  }
 }
