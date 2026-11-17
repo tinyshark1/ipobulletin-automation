@@ -134,6 +134,14 @@
   "name": "Coreintegra Consulting Services Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=COREIN&series=SME&type=Past"
  },
+ "crystalcropprotection": {
+  "dates": [
+   "2026-11-18",
+   "2026-11-20"
+  ],
+  "name": "Crystal Crop Protection Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CRYSTALCP&series=EQ&type=Upcoming"
+ },
  "deepajewellers": {
   "dates": [
    "2026-09-01",
@@ -752,6 +760,14 @@
   ],
   "name": "Vishal Nirmiti Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VNL&series=EQ&type=Past"
+ },
+ "watranarentals": {
+  "dates": [
+   "2026-11-19",
+   "2026-11-23"
+  ],
+  "name": "Watrana Rentals Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=WATRANA&series=SME&type=Upcoming"
  },
  "zetwerkmanufacturingbusinesses": {
   "dates": [

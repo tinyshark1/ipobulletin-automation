@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8577,
+      "title": "RSB Group Pre-IPO Funding: WhiteOak, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/2026/11/rsb-group-pre-ipo-funding-whiteoak.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-17 08:59:49 AM IST"
+    },
+    {
       "id": 8571,
       "title": "Why Kaynes Tech Shares Slumped 16%: Q2 Profit Slides 65% & Margin Scrutiny",
       "link": "https://ipobulletin.com/2026/11/kaynes-tech-shares-slumped-q2.html",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-7-paise-to-93-70-against-us-dollar-in-early-trade/articleshow/135726644.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-11-16 10:59:43 AM IST"
-    },
-    {
-      "id": 8491,
-      "title": "Why Pharma Shares Are Falling: Nifty Pharma Drops 1.8% vs Benchmark",
-      "link": "https://ipobulletin.com/2026/11/pharma-shares-falling-nifty-pharma.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-16 09:58:47 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-17 07:59:11 AM IST",
+  "last_updated_at": "2026-11-17 08:59:49 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-17 07:59:11 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-17 08:59:49 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-17T14:29:49+05:30",
+      "outcome": "published",
+      "reason": "#8577",
+      "run_id": "44051130855",
+      "run_number": "2061",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 169,
+        "posts": [
+          8577
+        ]
+      }
+    },
     {
       "at": "2026-11-17T13:29:11+05:30",
       "outcome": "published",
@@ -1161,22 +1180,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 169
-      }
-    },
-    {
-      "at": "2026-11-14T12:40:13+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43568730602",
-      "run_number": "1995",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 129
       }
     }
   ]
