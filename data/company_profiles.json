@@ -497,6 +497,12 @@
   "updated": "2026-11-06",
   "what_it_does": "underground miners operating heavy extraction machinery in a dark coal mine tunnel"
  },
+ "spicejet share price": {
+  "confidence": "high",
+  "sector": "aviation",
+  "updated": "2026-11-18",
+  "what_it_does": "commercial airliner on a tarmac during boarding with ground staff loading cargo"
+ },
  "srit india limited": {
   "confidence": "medium",
   "sector": "software",

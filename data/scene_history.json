@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-27T11:58:39",
-   "slug": "mazagon-dock-share-price-drops",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0b139199b9b14181",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:steel",
-   "setting": "in Delhi NCR",
-   "shot": "wide establishing shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "naval shipbuilders welding massive steel hulls inside a large industrial shipyard dry",
-   "hint_source": "profile",
-   "hint_sector": "steel",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "MAZAGON DOCK SHARE PRICE \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-10-27T13:33:54",
    "slug": "bombay-coated-special-steels-ipo",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "CRYSTAL CROP \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-18T06:58:52",
+   "slug": "spicejet-share-price-surges-fundraise",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1f1bfb6d4feff707",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:aviation",
+   "setting": "in Kolkata",
+   "shot": "over-the-shoulder shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "commercial airliner on a tarmac during boarding with ground staff loading cargo",
+   "hint_source": "profile",
+   "hint_sector": "aviation",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SPICEJET SHARE PRICE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 8.726
+  "2026-11": 8.793
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 134
+  "2026-11": 135
  },
- "provider_seq": 394,
+ "provider_seq": 395,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0644
+  "2026-11": 0.0654
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 92,
-   "profile": 46
+   "vision": 93,
+   "profile": 47
   }
  }
 }
