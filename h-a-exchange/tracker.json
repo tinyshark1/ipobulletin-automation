@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8734,
+      "title": "Kalind Rights Issue: Board Clears ₹500 Crore Capital Raise Plan",
+      "link": "https://ipobulletin.com/2026/11/kalind-rights-issue-board-clears.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 04:00:13 PM IST"
+    },
+    {
+      "id": 8732,
+      "title": "Target Q3 Sales Rise 7.1% to $27.07B: Consumer Demand & Margin Review",
+      "link": "https://ipobulletin.com/2026/11/target-q3-sales-rise-07b.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 04:00:13 PM IST"
+    },
+    {
       "id": 8726,
       "title": "SEBI Anchor Lock-In Rules: How 30-Day and 90-Day Windows Drive Price Swings",
       "link": "https://ipobulletin.com/2026/11/sebi-anchor-lock-in-rules-30-day.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/spicejet-share-price-surges-fundraise.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-18 06:58:58 AM IST"
-    },
-    {
-      "id": 8659,
-      "title": "Crystal Crop IPO: Anchor Book Raises ₹136 Cr at ₹272 Upper Band",
-      "link": "https://ipobulletin.com/2026/11/crystal-crop-ipo-anchor-book.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-18 05:58:58 AM IST"
-    },
-    {
-      "id": 8653,
-      "title": "MCX Gold Hits 1-Year Low Near ₹1,31,800: Dollar Surge & Fed Minutes Impact",
-      "link": "https://ipobulletin.com/2026/11/mcx-gold-hits-1-year-low.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-18 04:58:48 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-18 03:01:27 PM IST",
+  "last_updated_at": "2026-11-18 04:00:13 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 03:01:27 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 04:00:13 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-18T21:30:13+05:30",
+      "outcome": "published",
+      "reason": "#8732, #8734",
+      "run_id": "44341400404",
+      "run_number": "2085",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          8732,
+          8734
+        ]
+      }
+    },
     {
       "at": "2026-11-18T20:31:27+05:30",
       "outcome": "published",
@@ -1229,22 +1249,6 @@
       "run_number": "2020",
       "event": "workflow_dispatch",
       "source": "hermes-gapfill",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 0
-      }
-    },
-    {
-      "at": "2026-11-15T15:48:57+05:30",
-      "outcome": "not_due",
-      "reason": "not due: slot 2026-11-15T15 already has post #8365",
-      "run_id": "43703405215",
-      "run_number": "2019",
-      "event": "workflow_dispatch",
-      "source": "hermes-n27",
       "details": {
         "skipped": 0,
         "drafts": [],
