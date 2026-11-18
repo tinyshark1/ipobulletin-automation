@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-26T12:58:58",
-   "slug": "meta-equity-raise-what-95b",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "bfbdbf7b5b333536",
-   "story": "stock_move",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Kochi",
-   "shot": "over-the-shoulder shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "META EQUITY RAISE \u00b7 SHARES"
-  },
-  {
    "date": "2026-10-27T02:59:24",
    "slug": "ajwa-projects-ipo-issue-structure",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BLACKROCK \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-18T01:59:24",
+   "slug": "anthropic-ipo-amazon-google-hold",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6b5e536e4ac6c6ce",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:it_services",
+   "setting": "in Indore",
+   "shot": "low-angle shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "software engineers in a modern tech office reviewing neural network architectures on multi-monitor workstations",
+   "hint_source": "profile",
+   "hint_sector": "it_services",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "ANTHROPIC \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 8.458
+  "2026-11": 8.525
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 130
+  "2026-11": 131
  },
- "provider_seq": 390,
+ "provider_seq": 391,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0626
+  "2026-11": 0.063
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 89,
+   "vision": 90,
    "profile": 45
   }
  }

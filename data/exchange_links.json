@@ -140,7 +140,7 @@
    "2026-11-20"
   ],
   "name": "Crystal Crop Protection Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CRYSTALCP&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CRYSTALCP&series=EQ&type=Active"
  },
  "deepajewellers": {
   "dates": [
@@ -357,6 +357,14 @@
   ],
   "name": "Madhur Knit Crafts Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MADHURKNIT&series=SME&type=Past"
+ },
+ "mahanadicoalfields": {
+  "dates": [
+   "2026-11-19",
+   "2026-11-23"
+  ],
+  "name": "Mahanadi Coalfields Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MAHACOAL&series=EQ&type=Upcoming"
  },
  "manikaplastech": {
   "dates": [

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8631,
+      "title": "Global Markets in Focus: Nasdaq Futures Rise 1.3% on Nvidia Results",
+      "link": "https://ipobulletin.com/2026/11/global-markets-focus-nasdaq-futures.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 02:00:59 AM IST"
+    },
+    {
       "id": 8623,
       "title": "BlackRock Crosses 5% Stake in Axis Bank: Regulatory Filing & Q2 Review",
       "link": "https://ipobulletin.com/2026/11/blackrock-crosses-stake-axis-bank.html",
@@ -98,21 +105,35 @@
       "link": "https://ipobulletin.com/2026/11/hindustan-zinc-share-price-capex.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-17 04:59:16 AM IST"
-    },
-    {
-      "id": 8546,
-      "title": "Why ITC Shares Jumped 4% to 5-Month Highs: Marubozu Pattern & Price Hikes",
-      "link": "https://ipobulletin.com/2026/11/itc-shares-jumped-5-month-highs.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-17 04:00:02 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-17 03:00:10 PM IST",
+  "last_updated_at": "2026-11-18 02:00:59 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-17 03:00:10 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 02:00:59 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-18T07:30:59+05:30",
+      "outcome": "published",
+      "reason": "#8631",
+      "run_id": "44219571244",
+      "run_number": "2070",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [
+          8629
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          8631
+        ]
+      }
+    },
     {
       "at": "2026-11-17T20:30:10+05:30",
       "outcome": "published",
@@ -1185,22 +1206,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 157
-      }
-    },
-    {
-      "at": "2026-11-14T19:27:53+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43602286361",
-      "run_number": "2003",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 159
       }
     }
   ]
