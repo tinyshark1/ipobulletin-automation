@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8726,
+      "title": "SEBI Anchor Lock-In Rules: How 30-Day and 90-Day Windows Drive Price Swings",
+      "link": "https://ipobulletin.com/2026/11/sebi-anchor-lock-in-rules-30-day.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 03:01:27 PM IST"
+    },
+    {
+      "id": 8724,
+      "title": "S&P 500 & Nasdaq Rebound: What Nvidia Outlook Signals for Tech Valuations",
+      "link": "https://ipobulletin.com/2026/11/s-p-nasdaq-rebound-what.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 03:01:27 PM IST"
+    },
+    {
       "id": 8717,
       "title": "IndoSpace ₹350 Cr Park Launch: Expansion Signals Ahead of $1B IPO Pipeline",
       "link": "https://ipobulletin.com/2026/11/indospace-park-launch-expansion-signals.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/mcx-gold-hits-1-year-low.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-18 04:58:48 AM IST"
-    },
-    {
-      "id": 8646,
-      "title": "Asia Markets Rebound: MSCI Index Up 0.9% as Tech & India Drive Gains",
-      "link": "https://ipobulletin.com/2026/11/asia-markets-rebound-msci-index.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-18 04:00:07 AM IST"
-    },
-    {
-      "id": 7664,
-      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: ₹8,981 Cr Issue at ₹129–₹136 Band, Dates & Details",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-18 04:00:07 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-18 02:05:34 PM IST",
+  "last_updated_at": "2026-11-18 03:01:27 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 02:05:34 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 03:01:27 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-18T20:31:27+05:30",
+      "outcome": "published",
+      "reason": "#8724, #8726",
+      "run_id": "44329853683",
+      "run_number": "2084",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 3,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 175,
+        "posts": [
+          8724,
+          8726
+        ]
+      }
+    },
     {
       "at": "2026-11-18T19:35:34+05:30",
       "outcome": "published",
@@ -1231,26 +1251,6 @@
         "api_errors": 0,
         "recovery": false,
         "candidates": 0
-      }
-    },
-    {
-      "at": "2026-11-15T15:22:15+05:30",
-      "outcome": "published",
-      "reason": "#7664, #8365",
-      "run_id": "43701100880",
-      "run_number": "2018",
-      "event": "workflow_dispatch",
-      "source": "hermes-n26-recovery",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 100,
-        "posts": [
-          7664,
-          8365
-        ]
       }
     }
   ]
