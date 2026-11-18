@@ -1,4 +1,4 @@
-{"updated":"2026-11-17","sources":{"nse_main":{"ok":true,"fetched":"2026-11-17","rows":2633},"nse_sme":{"ok":true,"fetched":"2026-11-17","rows":583},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-11-18","sources":{"nse_main":{"ok":true,"fetched":"2026-11-18","rows":2632},"nse_sme":{"ok":true,"fetched":"2026-11-18","rows":583},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -637,7 +637,6 @@
 {"name":"D. P. Abhushan Limited","symbol":"DPABHUSHAN","exchange":"NSE","board":"main","listed":"2020-11-03","source":"nse_main","first_seen":null},
 {"name":"DPSC Limited","symbol":"DPSCLTD","exchange":"NSE","board":"main","listed":"2008-04-21","source":"nse_main","first_seen":null},
 {"name":"D P Wires Limited","symbol":"DPWIRES","exchange":"NSE","board":"main","listed":"2020-01-17","source":"nse_main","first_seen":null},
-{"name":"Dr Agarwals Eye Hospital Limited","symbol":"DRAGARWQ","exchange":"NSE","board":"main","listed":"2026-04-20","source":"nse_main","first_seen":null},
 {"name":"DRC Systems India Limited","symbol":"DRCSYSTEMS","exchange":"NSE","board":"main","listed":"2021-03-10","source":"nse_main","first_seen":null},
 {"name":"Dreamfolks Services Limited","symbol":"DREAMFOLKS","exchange":"NSE","board":"main","listed":"2022-09-06","source":"nse_main","first_seen":null},
 {"name":"Dredging Corporation of India Limited","symbol":"DREDGECORP","exchange":"NSE","board":"main","listed":"2004-01-15","source":"nse_main","first_seen":null},
@@ -685,7 +684,6 @@
 {"name":"Elin Electronics Limited","symbol":"ELIN","exchange":"NSE","board":"main","listed":"2022-12-30","source":"nse_main","first_seen":null},
 {"name":"Elitecon International Limited","symbol":"ELITECON","exchange":"NSE","board":"main","listed":"2026-04-20","source":"nse_main","first_seen":null},
 {"name":"Ellenbarrie Industrial Gases Limited","symbol":"ELLEN","exchange":"NSE","board":"main","listed":"2025-07-01","source":"nse_main","first_seen":null},
-{"name":"Elpro International Limited","symbol":"ELPROINTL","exchange":"NSE","board":"main","listed":"2026-04-20","source":"nse_main","first_seen":null},
 {"name":"Emami Limited","symbol":"EMAMILTD","exchange":"NSE","board":"main","listed":"2006-08-03","source":"nse_main","first_seen":null},
 {"name":"Emami Paper Mills Limited","symbol":"EMAMIPAP","exchange":"NSE","board":"main","listed":"2019-05-30","source":"nse_main","first_seen":null},
 {"name":"Emami Realty Limited","symbol":"EMAMIREAL","exchange":"NSE","board":"main","listed":"2010-07-28","source":"nse_main","first_seen":null},
@@ -1162,6 +1160,7 @@
 {"name":"Jinkushal Industries Limited","symbol":"JKIPL","exchange":"NSE","board":"main","listed":"2025-10-03","source":"nse_main","first_seen":null},
 {"name":"JK Lakshmi Cement Limited","symbol":"JKLAKSHMI","exchange":"NSE","board":"main","listed":"2006-06-19","source":"nse_main","first_seen":null},
 {"name":"JK Paper Limited","symbol":"JKPAPER","exchange":"NSE","board":"main","listed":"2005-06-16","source":"nse_main","first_seen":null},
+{"name":"J.K.Shah Commerce Education Limited","symbol":"JKSHAH","exchange":"NSE","board":"main","listed":"2026-11-18","source":"nse_main","first_seen":null},
 {"name":"JK Tyre & Industries Limited","symbol":"JKTYRE","exchange":"NSE","board":"main","listed":"2007-03-19","source":"nse_main","first_seen":null},
 {"name":"Jupiter Life Line Hospitals Limited","symbol":"JLHL","exchange":"NSE","board":"main","listed":"2023-09-18","source":"nse_main","first_seen":null},
 {"name":"Jullundur Motor Agency (Delhi) Limited","symbol":"JMA","exchange":"NSE","board":"main","listed":"2015-03-16","source":"nse_main","first_seen":null},
