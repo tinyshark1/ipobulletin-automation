@@ -1,9 +1,9 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-11-18T14:01:14.592794+05:30",
-    "last_call_timestamp": "2026-11-18T14:01:14.592794+05:30",
-    "calls_today": 2,
+    "updated_at": "2026-11-18T22:26:10.455437+05:30",
+    "last_call_timestamp": "2026-11-18T22:26:10.455437+05:30",
+    "calls_today": 3,
     "call_date_ist": "2026-11-18",
     "daily_limit": 8,
     "min_gap_seconds": 60,
@@ -35,8 +35,8 @@
         "kostak": null,
         "subject_to_sauda": "800,,11200",
         "estimated_listing_price": 290,
-        "updated_at": "2026-11-18T08:18:05.000000Z",
-        "updated_at_label": "18 Nov 2026, 01:48 PM IST"
+        "updated_at": "2026-11-18T16:42:04.000000Z",
+        "updated_at_label": "18 Nov 2026, 10:12 PM IST"
       }
     }
   ],
