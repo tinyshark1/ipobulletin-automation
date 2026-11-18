@@ -269,6 +269,12 @@
   "updated": "2026-10-12",
   "what_it_does": "management consultants around a conference table reviewing charts on laptops"
  },
+ "indospace": {
+  "confidence": "high",
+  "sector": "industrial_real_estate",
+  "updated": "2026-11-18",
+  "what_it_does": "forklift operators loading pallets onto delivery trucks inside a large modern industrial warehouse"
+ },
  "infosys": {
   "confidence": "high",
   "sector": "information_technology",
