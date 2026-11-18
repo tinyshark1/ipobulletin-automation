@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8638,
+      "title": "IIFL Finance Shares in Focus: Fairfax ₹3,454 Cr Exit & Blackstone Deal",
+      "link": "https://ipobulletin.com/2026/11/iifl-finance-shares-focus-fairfax.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 02:59:36 AM IST"
+    },
+    {
+      "id": 8066,
+      "title": "[LIVING UPDATE] Crystal Crop Protection IPO: ₹455 Cr Issue Opens, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/crystal-crop-protection-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 02:59:36 AM IST"
+    },
+    {
       "id": 8631,
       "title": "Global Markets in Focus: Nasdaq Futures Rise 1.3% on Nvidia Results",
       "link": "https://ipobulletin.com/2026/11/global-markets-focus-nasdaq-futures.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/trump-media-share-price-falls.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-17 07:03:26 AM IST"
-    },
-    {
-      "id": 8559,
-      "title": "Australia 2057 Bond Sale: A$6B Sovereign Issue Draws A$25.2B Bids",
-      "link": "https://ipobulletin.com/2026/11/australia-bond-sale-a6b-sovereign.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-17 05:59:37 AM IST"
-    },
-    {
-      "id": 8553,
-      "title": "Hindustan Zinc Share Price: Why ₹80,000 Cr Capex Faces Valuation Headwinds",
-      "link": "https://ipobulletin.com/2026/11/hindustan-zinc-share-price-capex.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-17 04:59:16 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-18 02:00:59 AM IST",
+  "last_updated_at": "2026-11-18 02:59:36 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 02:00:59 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 02:59:36 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-18T08:29:36+05:30",
+      "outcome": "published",
+      "reason": "#8066, #8638",
+      "run_id": "44226861701",
+      "run_number": "2071",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          8066,
+          8638
+        ]
+      }
+    },
     {
       "at": "2026-11-18T07:30:59+05:30",
       "outcome": "published",
@@ -1184,22 +1204,6 @@
       "run_number": "2005",
       "event": "schedule",
       "source": "schedule",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 157
-      }
-    },
-    {
-      "at": "2026-11-14T20:28:47+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43607541173",
-      "run_number": "2004",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
       "details": {
         "skipped": 3,
         "drafts": [],

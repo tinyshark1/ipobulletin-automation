@@ -239,6 +239,12 @@
   "updated": "2026-10-21",
   "what_it_does": "gemologists examining diamonds under microscopes, using specialized tools, and operating certification equipment in a laboratory"
  },
+ "iifl finance": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-11-18",
+  "what_it_does": "bank loan officers reviewing financial documents and mortgage applications at a desk in a branch office"
+ },
  "india government bonds": {
   "confidence": "high",
   "sector": "financial_services",

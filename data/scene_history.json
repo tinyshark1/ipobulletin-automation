@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-27T02:59:24",
-   "slug": "ajwa-projects-ipo-issue-structure",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "90106829271ca491",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "sector:exchanges:0",
-   "setting": "in Chennai",
-   "shot": "close-up detail shot",
-   "light": "window light with gentle shadows",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "AJWA PROJECTS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-27T03:59:30",
    "slug": "jpmorgan-asset-management-us-treasuries",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "ANTHROPIC \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-18T02:59:31",
+   "slug": "iifl-finance-shares-focus-fairfax",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "97979666a686cf61",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "product:nbfc",
+   "setting": "in Lucknow",
+   "shot": "medium shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "bank loan officers reviewing financial documents and mortgage applications at a desk in a branch office",
+   "hint_source": "profile",
+   "hint_sector": "nbfc",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "IIFL FINANCE \u00b7 SHARES"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 8.525
+  "2026-11": 8.592
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 131
+  "2026-11": 132
  },
- "provider_seq": 391,
+ "provider_seq": 392,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.063
+  "2026-11": 0.064
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 90,
-   "profile": 45
+   "vision": 91,
+   "profile": 46
   }
  }
 }
