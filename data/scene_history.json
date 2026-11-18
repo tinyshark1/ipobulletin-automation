@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-28T03:59:34",
-   "slug": "data-patterns-focus-marubozu-breakout",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "6363e5c447258098",
-   "story": "ipo_open",
-   "sector": "defence",
-   "scene_id": "product:amc_broking",
-   "setting": "in Lucknow",
-   "shot": "wide establishing shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
-   "hint_source": "keyword",
-   "hint_sector": "amc_broking",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "DATA PATTERNS IN FOCUS 7 \u00b7 IPO"
-  },
-  {
    "date": "2026-10-28T06:58:27",
    "slug": "hul-share-price-q2-results",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MAINBOARD IPOS 2026 \u00b7 LISTING"
+  },
+  {
+   "date": "2026-11-18T13:00:12",
+   "slug": "india-10-year-bond-yield-rises",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4266642025c5c5c1",
+   "story": "regulation",
+   "sector": "banking",
+   "scene_id": "sector:banking:0",
+   "setting": "in Kolkata",
+   "shot": "eye-level candid shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "RBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 8.927
+  "2026-11": 8.994
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 137
+  "2026-11": 138
  },
- "provider_seq": 397,
+ "provider_seq": 398,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.066

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8711,
+      "title": "India 10-Year Bond Yield Rises to 7.28%: Inflation & RBI Rate Hike Risks",
+      "link": "https://ipobulletin.com/2026/11/india-10-year-bond-yield-rises.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 01:00:17 PM IST"
+    },
+    {
       "id": 8705,
       "title": "SEBI MTF Review: Why Brokerage Stocks Slipped 3% on Leveraged Trading Curbs",
       "link": "https://ipobulletin.com/2026/11/sebi-mtf-review-brokerage-stocks.html",
@@ -98,21 +105,33 @@
       "link": "https://www.business-standard.com/markets/news/tata-motors-cv-share-price-gains-4-up-for-4th-straight-day-here-s-why-126111200273_1.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-18 04:00:07 AM IST"
-    },
-    {
-      "id": 8638,
-      "title": "IIFL Finance Shares in Focus: Fairfax ₹3,454 Cr Exit & Blackstone Deal",
-      "link": "https://ipobulletin.com/2026/11/iifl-finance-shares-focus-fairfax.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-18 02:59:36 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-18 12:00:01 PM IST",
+  "last_updated_at": "2026-11-18 01:00:17 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 12:00:01 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 01:00:17 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-18T18:30:17+05:30",
+      "outcome": "published",
+      "reason": "#8711",
+      "run_id": "44308727252",
+      "run_number": "2082",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 175,
+        "posts": [
+          8711
+        ]
+      }
+    },
     {
       "at": "2026-11-18T17:30:01+05:30",
       "outcome": "published",
@@ -1223,22 +1242,6 @@
       "run_number": "2017",
       "event": "workflow_dispatch",
       "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 102
-      }
-    },
-    {
-      "at": "2026-11-15T13:54:41+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43694281021",
-      "run_number": "2016",
-      "event": "schedule",
-      "source": "schedule",
       "details": {
         "skipped": 3,
         "drafts": [],
