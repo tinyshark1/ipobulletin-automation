@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8697,
+      "title": "Mainboard IPOs 2026: ₹10,000 Cr Pipeline, Upcoming Issues & Listing Calendar",
+      "link": "https://ipobulletin.com/2026/11/mainboard-ipos-pipeline-upcoming-issues.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 11:00:05 AM IST"
+    },
+    {
+      "id": 8223,
+      "title": "[LIVING UPDATE] Watrana Rentals IPO: Price Band ₹232–₹245, ₹120 Cr Size & Dates",
+      "link": "https://ipocentral.in/watrana-rentals-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 11:00:05 AM IST"
+    },
+    {
       "id": 8690,
       "title": "IPO Legal Disclosures: How Outstanding Court Claims Impact Valuations",
       "link": "https://ipobulletin.com/2026/11/ipo-legal-disclosures-outstanding-court.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/global-markets-focus-nasdaq-futures.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-18 02:00:59 AM IST"
-    },
-    {
-      "id": 8623,
-      "title": "BlackRock Crosses 5% Stake in Axis Bank: Regulatory Filing & Q2 Review",
-      "link": "https://ipobulletin.com/2026/11/blackrock-crosses-stake-axis-bank.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-17 03:00:10 PM IST"
-    },
-    {
-      "id": 8620,
-      "title": "K Raheja Corp: ₹956 Cr Panvel Land Deal Expands MMR Township Footprint",
-      "link": "https://ipobulletin.com/2026/11/k-raheja-corp-panvel-land.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-17 03:00:10 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-18 10:02:58 AM IST",
+  "last_updated_at": "2026-11-18 11:00:05 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 10:02:58 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 11:00:05 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-18T16:30:05+05:30",
+      "outcome": "published",
+      "reason": "#8223, #8697",
+      "run_id": "44290071817",
+      "run_number": "2080",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          8223,
+          8697
+        ]
+      }
+    },
     {
       "at": "2026-11-18T15:32:58+05:30",
       "outcome": "published",
@@ -1221,22 +1241,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 109
-      }
-    },
-    {
-      "at": "2026-11-15T12:27:50+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43687716729",
-      "run_number": "2014",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 113
       }
     }
   ]
