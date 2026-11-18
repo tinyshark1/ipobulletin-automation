@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8690,
+      "title": "IPO Legal Disclosures: How Outstanding Court Claims Impact Valuations",
+      "link": "https://ipobulletin.com/2026/11/ipo-legal-disclosures-outstanding-court.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 10:02:58 AM IST"
+    },
+    {
+      "id": 7922,
+      "title": "[LIVING UPDATE] Anchor Investor Lock-In: How 30-Day & 90-Day Expiries Impact Share Prices",
+      "link": "https://ipobulletin.com/research-desk/promoter-lock-in-rules-20261109",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 10:02:58 AM IST"
+    },
+    {
       "id": 8659,
       "title": "[LIVING UPDATE] Crystal Crop IPO: Anchor Book Raises ₹136 Cr at ₹272 Upper Band",
       "link": "https://ipocentral.in/crystal-crop-ipo-anchor-book-analysis/",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/k-raheja-corp-panvel-land.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-17 03:00:10 PM IST"
-    },
-    {
-      "id": 8066,
-      "title": "[LIVING UPDATE] Crystal Crop Protection IPO: Price Band ₹259–₹272, Dates & Valuation",
-      "link": "https://ipocentral.in/crystal-crop-protection-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-17 03:00:10 PM IST"
-    },
-    {
-      "id": 8613,
-      "title": "Centricity WealthTech NRI Push: Targeting ₹400 Cr Revenue in 4 Years",
-      "link": "https://ipobulletin.com/2026/11/centricity-wealthtech-nri-push-targeting.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-17 01:58:57 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-18 08:57:52 AM IST",
+  "last_updated_at": "2026-11-18 10:02:58 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 08:57:52 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 10:02:58 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-18T15:32:58+05:30",
+      "outcome": "published",
+      "reason": "#7922, #8690",
+      "run_id": "44280621411",
+      "run_number": "2079",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 5,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 171,
+        "posts": [
+          7922,
+          8690
+        ]
+      }
+    },
     {
       "at": "2026-11-18T14:35:13+05:30",
       "outcome": "published",
@@ -1217,22 +1237,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 113
-      }
-    },
-    {
-      "at": "2026-11-15T11:27:54+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43683210508",
-      "run_number": "2013",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 112
       }
     }
   ]
