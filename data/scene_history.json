@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-27T08:00:11",
-   "slug": "diwali-muhurat-picks-axis-research",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "2e1ed4a4a6a62dbb",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "product:financial_services",
-   "setting": "in Delhi NCR",
-   "shot": "medium shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "financial analysts sitting around a conference table reviewing stock charts on laptops",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "DIWALI MUHURAT PICKS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-27T11:58:39",
    "slug": "mazagon-dock-share-price-drops",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-18T05:58:53",
+   "slug": "crystal-crop-ipo-anchor-book",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "27763131b1f83405",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:agri",
+   "setting": "in Pune",
+   "shot": "medium shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "golden wheat fields at harvest with a combine harvester",
+   "hint_source": "keyword",
+   "hint_sector": "agri",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "CRYSTAL CROP \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 8.659
+  "2026-11": 8.726
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 133
+  "2026-11": 134
  },
- "provider_seq": 393,
+ "provider_seq": 394,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.064
+  "2026-11": 0.0644
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 91,
+   "vision": 92,
    "profile": 46
   }
  }

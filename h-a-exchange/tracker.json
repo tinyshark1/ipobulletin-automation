@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8659,
+      "title": "Crystal Crop IPO: Anchor Book Raises ₹136 Cr at ₹272 Upper Band",
+      "link": "https://ipobulletin.com/2026/11/crystal-crop-ipo-anchor-book.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 05:58:58 AM IST"
+    },
+    {
       "id": 8653,
       "title": "MCX Gold Hits 1-Year Low Near ₹1,31,800: Dollar Surge & Fed Minutes Impact",
       "link": "https://ipobulletin.com/2026/11/mcx-gold-hits-1-year-low.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/crystal-crop-protection-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-17 12:00:02 PM IST"
-    },
-    {
-      "id": 8594,
-      "title": "Millions Platform: Zero-Brokerage US Stocks & ETFs via GIFT City Route",
-      "link": "https://ipobulletin.com/2026/11/millions-platform-zero-brokerage-us-stocks.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-17 10:59:37 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-18 04:58:48 AM IST",
+  "last_updated_at": "2026-11-18 05:58:58 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 04:58:48 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 05:58:58 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-18T11:28:58+05:30",
+      "outcome": "published",
+      "reason": "#8659",
+      "run_id": "44247712358",
+      "run_number": "2074",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          8659
+        ]
+      }
+    },
     {
       "at": "2026-11-18T10:28:48+05:30",
       "outcome": "published",
@@ -1202,22 +1221,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 156
-      }
-    },
-    {
-      "at": "2026-11-14T22:27:53+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43618360023",
-      "run_number": "2007",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 157
       }
     }
   ]
