@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8646,
+      "title": "Asia Markets Rebound: MSCI Index Up 0.9% as Tech & India Drive Gains",
+      "link": "https://ipobulletin.com/2026/11/asia-markets-rebound-msci-index.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 04:00:07 AM IST"
+    },
+    {
+      "id": 7664,
+      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: ₹8,981 Cr Issue at ₹129–₹136 Band, Dates & Details",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 04:00:07 AM IST"
+    },
+    {
+      "id": 8134,
+      "title": "[LIVING UPDATE] Tata Motors Shares Reclaim 200-DMA: Q2 JLR Margin Pressures & Trend Check",
+      "link": "https://www.business-standard.com/markets/news/tata-motors-cv-share-price-gains-4-up-for-4th-straight-day-here-s-why-126111200273_1.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-18 04:00:07 AM IST"
+    },
+    {
       "id": 8638,
       "title": "IIFL Finance Shares in Focus: Fairfax ₹3,454 Cr Exit & Blackstone Deal",
       "link": "https://ipobulletin.com/2026/11/iifl-finance-shares-focus-fairfax.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/11/eicher-motors-shares-rally-royal.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-17 09:58:50 AM IST"
-    },
-    {
-      "id": 8577,
-      "title": "RSB Group Pre-IPO Funding: WhiteOak, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/2026/11/rsb-group-pre-ipo-funding-whiteoak.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-17 08:59:49 AM IST"
-    },
-    {
-      "id": 8571,
-      "title": "Why Kaynes Tech Shares Slumped 16%: Q2 Profit Slides 65% & Margin Scrutiny",
-      "link": "https://ipobulletin.com/2026/11/kaynes-tech-shares-slumped-q2.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-17 07:59:11 AM IST"
-    },
-    {
-      "id": 8565,
-      "title": "Trump Media Share Price Falls: $1B Debt Repayment Threat & Valuation Review",
-      "link": "https://ipobulletin.com/2026/11/trump-media-share-price-falls.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-17 07:03:26 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-18 02:59:36 AM IST",
+  "last_updated_at": "2026-11-18 04:00:07 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 02:59:36 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-18 04:00:07 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-18T09:30:07+05:30",
+      "outcome": "published",
+      "reason": "#8134, #7664, #8646",
+      "run_id": "44233877600",
+      "run_number": "2072",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 171,
+        "posts": [
+          8134,
+          7664,
+          8646
+        ]
+      }
+    },
     {
       "at": "2026-11-18T08:29:36+05:30",
       "outcome": "published",
@@ -1188,22 +1209,6 @@
       "run_number": "2006",
       "event": "workflow_dispatch",
       "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 157
-      }
-    },
-    {
-      "at": "2026-11-14T20:49:31+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "43609449982",
-      "run_number": "2005",
-      "event": "schedule",
-      "source": "schedule",
       "details": {
         "skipped": 3,
         "drafts": [],

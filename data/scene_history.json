@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-27T03:59:30",
-   "slug": "jpmorgan-asset-management-us-treasuries",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "343666e6c70e6f27",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:amc_broking",
-   "setting": "in Coimbatore",
-   "shot": "over-the-shoulder shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
-   "hint_source": "keyword",
-   "hint_sector": "amc_broking",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "JPMORGAN ASSET MANAGEMENT \u00b7 IPO"
-  },
-  {
    "date": "2026-10-27T08:00:11",
    "slug": "diwali-muhurat-picks-axis-research",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "IIFL FINANCE \u00b7 SHARES"
+  },
+  {
+   "date": "2026-11-18T04:00:01",
+   "slug": "asia-markets-rebound-msci-index",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "49181919da4c1830",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "sector:it_software:1",
+   "setting": "in Ahmedabad",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 8.592
+  "2026-11": 8.659
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 132
+  "2026-11": 133
  },
- "provider_seq": 392,
+ "provider_seq": 393,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.064
