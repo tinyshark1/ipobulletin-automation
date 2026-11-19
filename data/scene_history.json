@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-29T14:00:26",
-   "slug": "johnsoncab-electricals-ipo-issue-size",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "19d3ca6c25254e59",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:aluminium_copper",
-   "setting": "in Hyderabad",
-   "shot": "medium shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "factory workers operating heavy machinery spooling copper wires and cables on industrial spools",
-   "hint_source": "profile",
-   "hint_sector": "aluminium_copper",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "JOHNSONCAB ELECTRICALS \u00b7 IPO"
-  },
-  {
    "date": "2026-10-30T03:58:31",
    "slug": "vectras-enprocon-ipo-bse-sme",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-19T07:58:40",
+   "slug": "nlc-india-renewables-ipo-fresh",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0f07250523524607",
+   "story": "ipo_open",
+   "sector": "renewable",
+   "scene_id": "product:solar",
+   "setting": "in Lucknow",
+   "shot": "low-angle shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "engineers inspecting large solar panel arrays across a vast desert power plant",
+   "hint_source": "profile",
+   "hint_sector": "solar",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "NLC INDIA RENEWABLES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 9.396
+  "2026-11": 9.463
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 144
+  "2026-11": 145
  },
- "provider_seq": 404,
+ "provider_seq": 405,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0694
+  "2026-11": 0.0704
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 97,
-   "profile": 51
+   "vision": 98,
+   "profile": 52
   }
  }
 }

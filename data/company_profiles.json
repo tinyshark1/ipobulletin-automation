@@ -377,6 +377,12 @@
   "updated": "2026-10-20",
   "what_it_does": "traders watching multiple computer screens displaying stock charts and financial data in a trading room"
  },
+ "nlc india renewables": {
+  "confidence": "high",
+  "sector": "renewable_energy",
+  "updated": "2026-11-19",
+  "what_it_does": "engineers inspecting large solar panel arrays across a vast desert power plant"
+ },
  "nse market breakout": {
   "confidence": "medium",
   "sector": "financial_services",
