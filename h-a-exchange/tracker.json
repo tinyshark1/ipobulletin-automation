@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8847,
+      "title": "IPO Share Taxation: How Capital Gains Tax Changes When Holding Past Listing",
+      "link": "https://ipobulletin.com/2026/11/ipo-share-taxation-capital-gains.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-19 05:03:29 PM IST"
+    },
+    {
+      "id": 8845,
+      "title": "Signature Global Share Price: 10-Acre Gurugram Land Deal & Growth Strategy",
+      "link": "https://ipobulletin.com/2026/11/signature-global-share-price-10-acre.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-19 05:03:29 PM IST"
+    },
+    {
       "id": 8833,
       "title": "Applying for IPOs via Family Accounts: Rules, Limits & SEBI Guidelines",
       "link": "https://ipobulletin.com/2026/11/applying-ipos-family-accounts-rules.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/rhp-contingent-liabilities-spot-off-balance.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-19 06:01:06 AM IST"
-    },
-    {
-      "id": 8054,
-      "title": "[LIVING UPDATE] Indian Rupee Dips to 93.49 vs Dollar: Oil at $91 and RBI Forward Book Impact",
-      "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-7-paise-to-93-70-against-us-dollar-in-early-trade/articleshow/135726644.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-19 06:01:06 AM IST"
-    },
-    {
-      "id": 8753,
-      "title": "Dalmia Bharat: Board to Consider Share Buyback on Nov 23 After Q2 Slump",
-      "link": "https://ipobulletin.com/2026/11/dalmia-bharat-board-consider-share.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-19 02:59:13 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-19 03:03:25 PM IST",
+  "last_updated_at": "2026-11-19 05:03:29 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-19 03:03:25 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-19 05:03:29 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-19T22:33:29+05:30",
+      "outcome": "published",
+      "reason": "#8845, #8847",
+      "run_id": "44571711979",
+      "run_number": "2103",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 4,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 172,
+        "posts": [
+          8845,
+          8847
+        ]
+      }
+    },
     {
       "at": "2026-11-19T21:41:59+05:30",
       "outcome": "failed",
@@ -1220,26 +1240,6 @@
         "candidates": 75,
         "posts": [
           8456
-        ]
-      }
-    },
-    {
-      "at": "2026-11-16T08:29:14+05:30",
-      "outcome": "published",
-      "reason": "#7904, #8450",
-      "run_id": "43795161371",
-      "run_number": "2040",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 77,
-        "posts": [
-          7904,
-          8450
         ]
       }
     }

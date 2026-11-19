@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-31T11:59:12",
-   "slug": "alphabet-share-price-drops-500b",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c2ee4e468ecec121",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Coimbatore",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ALPHABET SHARE PRICE \u00b7 IPO"
-  },
-  {
    "date": "2026-10-31T13:52:17",
    "slug": "fdc-buyback-record-date-offer",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-19T17:03:24",
+   "slug": "ipo-share-taxation-capital-gains",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "394e591b0d2e6e68",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Mumbai",
+   "shot": "low-angle shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 9.865
+  "2026-11": 9.932
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 151
+  "2026-11": 152
  },
- "provider_seq": 411,
+ "provider_seq": 412,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.071
