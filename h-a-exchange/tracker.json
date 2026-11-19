@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8753,
+      "title": "Dalmia Bharat: Board to Consider Share Buyback on Nov 23 After Q2 Slump",
+      "link": "https://ipobulletin.com/2026/11/dalmia-bharat-board-consider-share.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-19 02:59:13 AM IST"
+    },
+    {
       "id": 8747,
       "title": "Anthropic IPO: $83 Issue Price Analysis, Issue Size, Dates & DRHP Details",
       "link": "https://ipobulletin.com/2026/11/anthropic-ipo-issue-price-analysis.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/promoter-lock-in-rules-20261109",
       "environment": "cloud (github-actions)",
       "time": "2026-11-18 10:02:58 AM IST"
-    },
-    {
-      "id": 8659,
-      "title": "[LIVING UPDATE] Crystal Crop IPO: Anchor Book Raises ₹136 Cr at ₹272 Upper Band",
-      "link": "https://ipocentral.in/crystal-crop-ipo-anchor-book-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-18 08:57:52 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-19 02:00:43 AM IST",
+  "last_updated_at": "2026-11-19 02:59:13 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-19 02:00:43 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-19 02:59:13 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-19T08:29:13+05:30",
+      "outcome": "published",
+      "reason": "#8753",
+      "run_id": "44447945778",
+      "run_number": "2088",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 167,
+        "posts": [
+          8753
+        ]
+      }
+    },
     {
       "at": "2026-11-19T07:30:43+05:30",
       "outcome": "published",
@@ -1243,22 +1262,6 @@
         "posts": [
           8381
         ]
-      }
-    },
-    {
-      "at": "2026-11-15T17:11:19+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: near-duplicate of recent post 'Mahanadi Coalfields IPO: SEBI Approval, Issue Size, Dates & DRHP Detai'; fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics; fact validation failed: Article contains a 14+ word run copied near-verbatim from ",
-      "run_id": "43709808948",
-      "run_number": "2022",
-      "event": "workflow_dispatch",
-      "source": "hermes-gapfill",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 79
       }
     }
   ]

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-29T12:00:00",
-   "slug": "interglobe-aviation-q2-review-topline",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "0d1f0b2f0f0f2e16",
-   "story": "results",
-   "sector": "aviation",
-   "scene_id": "product:aviation",
-   "setting": "in Pune",
-   "shot": "over-the-shoulder shot",
-   "light": "warm tungsten interior light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a passenger jet taking off at sunset",
-   "hint_source": "keyword",
-   "hint_sector": "aviation",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "INTERGLOBE AVIATION Q2 : 26% T \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-10-29T13:58:59",
    "slug": "pharma-healthcare-deals-hit-3b",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "ANTHROPIC \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-19T02:59:07",
+   "slug": "dalmia-bharat-board-consider-share",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4fdb5bdb8d8b93ae",
+   "story": "results",
+   "sector": "infrastructure",
+   "scene_id": "product:cement",
+   "setting": "in Mumbai",
+   "shot": "over-the-shoulder shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "industrial cement manufacturing plant with rotating rotary kilns and towering conveyor belts",
+   "hint_source": "profile",
+   "hint_sector": "cement",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "DALMIA BHARAT \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 9.262
+  "2026-11": 9.329
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 142
+  "2026-11": 143
  },
- "provider_seq": 402,
+ "provider_seq": 403,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0684
+  "2026-11": 0.0694
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 96,
-   "profile": 50
+   "vision": 97,
+   "profile": 51
   }
  }
 }
