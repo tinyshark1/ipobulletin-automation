@@ -259,15 +259,6 @@
   "name": "Himalayan Solar Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HIMALAYAN&series=SME&type=Past"
  },
- "horizonindustrialparks": {
-  "dates": [
-   "2026-08-17",
-   "2026-08-19",
-   "2026-08-24"
-  ],
-  "name": "Horizon Industrial Parks Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HORIZONIND&series=EQ&type=Past"
- },
  "hytechengineers": {
   "dates": [
    "2026-08-24",
@@ -322,15 +313,6 @@
   "name": "Kheria Autocomp Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=KHERIAAUTO&series=SME&type=Past"
  },
- "lalithaajewellerymart": {
-  "dates": [
-   "2026-08-17",
-   "2026-08-19",
-   "2026-08-24"
-  ],
-  "name": "Lalithaa Jewellery Mart Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LALITHAA&series=EQ&type=Past"
- },
  "lccprojects": {
   "dates": [
    "2026-09-09",
@@ -357,6 +339,14 @@
   ],
   "name": "Madhur Knit Crafts Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MADHURKNIT&series=SME&type=Past"
+ },
+ "mahanadicoalfields": {
+  "dates": [
+   "2026-11-19",
+   "2026-11-23"
+  ],
+  "name": "Mahanadi Coalfields Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MAHACOAL&series=EQ&type=Active"
  },
  "manikaplastech": {
   "dates": [
@@ -767,7 +757,7 @@
    "2026-11-23"
   ],
   "name": "Watrana Rentals Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=WATRANA&series=SME&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=WATRANA&series=SME&type=Active"
  },
  "zetwerkmanufacturingbusinesses": {
   "dates": [
