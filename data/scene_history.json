@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-30T03:58:31",
-   "slug": "vectras-enprocon-ipo-bse-sme",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "99999019030e0d63",
-   "story": "ipo_open",
-   "sector": "infrastructure",
-   "scene_id": "product:infrastructure",
-   "setting": "in Mumbai",
-   "shot": "close-up detail shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "civil engineers examining architectural blueprints on a construction site with heavy machinery",
-   "hint_source": "profile",
-   "hint_sector": "infrastructure",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "VECTRAS ENPROCON \u00b7 IPO"
-  },
-  {
    "date": "2026-10-30T07:43:38",
    "slug": "veer-global-rights-issue-valuation",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "NLC INDIA RENEWABLES \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-19T10:01:44",
+   "slug": "sebi-minimum-public-shareholding-what",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "8fce552b9111131f",
+   "story": "guide",
+   "sector": "retail",
+   "scene_id": "sector:retail:0",
+   "setting": "in Indore",
+   "shot": "low-angle shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 9.463
+  "2026-11": 9.53
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 145
+  "2026-11": 146
  },
- "provider_seq": 405,
+ "provider_seq": 406,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0704
