@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-30T12:58:43",
-   "slug": "vedanta-surges-suzlon-tumbles-key",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1b5717173bab6d6f",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:coal_mining",
-   "setting": "in Coimbatore",
-   "shot": "low-angle shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "industrial miners operating heavy machinery in a large open pit metal mine",
-   "hint_source": "profile",
-   "hint_sector": "coal_mining",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "VEDANTA \u00b7 RESULTS"
-  },
-  {
    "date": "2026-10-30T14:00:29",
    "slug": "wall-street-high-yield-stocks-dividend",
    "model": "gemini-2.5-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-19T13:01:30",
+   "slug": "ipo-bid-revisions-rules-cut-off",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "868d6531434b2560",
+   "story": "guide",
+   "sector": "fintech_payments",
+   "scene_id": "sector:fintech_payments:0",
+   "setting": "in Jaipur",
+   "shot": "over-the-shoulder shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 9.597
+  "2026-11": 9.664
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 147
+  "2026-11": 148
  },
- "provider_seq": 407,
+ "provider_seq": 408,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0704
