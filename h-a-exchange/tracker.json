@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8824,
+      "title": "LTCG Tax Debate: Dalal Street Demands Relief as Economists Warn on Fiscal Math",
+      "link": "https://ipobulletin.com/2026/11/ltcg-tax-debate-dalal-street.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-19 01:59:26 PM IST"
+    },
+    {
       "id": 8818,
       "title": "IPO Bid Revisions: Rules, Cut-Off Timings & UPI Mandate Steps Explained",
       "link": "https://ipobulletin.com/2026/11/ipo-bid-revisions-rules-cut-off.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/kalind-rights-issue-board-clears.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-18 04:00:13 PM IST"
-    },
-    {
-      "id": 8732,
-      "title": "Target Q3 Sales Rise 7.1% to $27.07B: Consumer Demand & Margin Review",
-      "link": "https://ipobulletin.com/2026/11/target-q3-sales-rise-07b.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-18 04:00:13 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-19 01:01:36 PM IST",
+  "last_updated_at": "2026-11-19 01:59:26 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-19 01:01:36 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-19 01:59:26 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-19T19:29:26+05:30",
+      "outcome": "published",
+      "reason": "#8824",
+      "run_id": "44538479104",
+      "run_number": "2100",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          8824
+        ]
+      }
+    },
     {
       "at": "2026-11-19T18:31:36+05:30",
       "outcome": "published",
@@ -1228,26 +1247,6 @@
         "api_errors": 0,
         "recovery": false,
         "candidates": 69
-      }
-    },
-    {
-      "at": "2026-11-15T23:33:55+05:30",
-      "outcome": "published",
-      "reason": "#8432, #8434",
-      "run_id": "43743975745",
-      "run_number": "2036",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 5,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 70,
-        "posts": [
-          8432,
-          8434
-        ]
       }
     }
   ]

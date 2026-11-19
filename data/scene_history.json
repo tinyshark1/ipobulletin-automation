@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-30T14:00:29",
-   "slug": "wall-street-high-yield-stocks-dividend",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "90b5b5f0a6b7b657",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "product:real_estate",
-   "setting": "in Chennai",
-   "shot": "medium shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a hand holding new house keys in front of a modern residential apartment building",
-   "hint_source": "keyword",
-   "hint_sector": "real_estate",
-   "hint_confidence": "medium",
-   "logo": true,
-   "story_tag": "WALL STREET HIGH \u00b7 IPO"
-  },
-  {
    "date": "2026-10-31T02:59:30",
    "slug": "nasdaq-drops-trillion-ai-capex",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-19T13:59:20",
+   "slug": "ltcg-tax-debate-dalal-street",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "8d2d256b0606c68e",
+   "story": "market_wrap",
+   "sector": null,
+   "scene_id": "story:market_wrap:2",
+   "setting": "in Coimbatore",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "LTCG TAX DEBATE \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 9.664
+  "2026-11": 9.731
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 148
+  "2026-11": 149
  },
- "provider_seq": 408,
+ "provider_seq": 409,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0704
+  "2026-11": 0.071
  },
  "extra_calls": {
   "2026-10": {
@@ -2873,7 +2873,7 @@
   },
   "2026-11": {
    "vision": 98,
-   "profile": 52
+   "profile": 53
   }
  }
 }
