@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8778,
+      "title": "Nifty PSU Bank Index: SBI, PNB Lead 18.5% November Rally Near Record Peak",
+      "link": "https://ipobulletin.com/2026/11/nifty-psu-bank-index-sbi.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-19 06:58:55 AM IST"
+    },
+    {
       "id": 8771,
       "title": "RHP Contingent Liabilities: How to Spot Off-Balance Sheet IPO Risks",
       "link": "https://ipobulletin.com/2026/11/rhp-contingent-liabilities-spot-off-balance.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/mainboard-ipos-pipeline-upcoming-issues.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-18 11:00:05 AM IST"
-    },
-    {
-      "id": 8223,
-      "title": "[LIVING UPDATE] Watrana Rentals IPO: Price Band ₹232–₹245, ₹120 Cr Size & Dates",
-      "link": "https://ipocentral.in/watrana-rentals-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-18 11:00:05 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-19 06:01:06 AM IST",
+  "last_updated_at": "2026-11-19 06:58:55 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-19 06:01:06 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-19 06:58:55 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-19T12:28:55+05:30",
+      "outcome": "published",
+      "reason": "#8778",
+      "run_id": "44475858066",
+      "run_number": "2092",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 175,
+        "posts": [
+          8778
+        ]
+      }
+    },
     {
       "at": "2026-11-19T11:31:06+05:30",
       "outcome": "published",
@@ -1229,22 +1248,6 @@
           7664,
           8400
         ]
-      }
-    },
-    {
-      "at": "2026-11-15T19:10:15+05:30",
-      "outcome": "no_candidate",
-      "reason": "fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics; quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibited claim 'T+6'. Per SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2; quality gate: near-duplicate of recent post 'HGS India IPO",
-      "run_id": "43719936033",
-      "run_number": "2028",
-      "event": "workflow_dispatch",
-      "source": "hermes-gapfill",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 73
       }
     }
   ]

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-29T13:58:59",
-   "slug": "pharma-healthcare-deals-hit-3b",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "228773331c0c4653",
-   "story": "stock_move",
-   "sector": "pharma",
-   "scene_id": "product:pharma",
-   "setting": "in Coimbatore",
-   "shot": "high-angle overhead shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "medicine blister packs moving through a pharmaceutical lab line",
-   "hint_source": "keyword",
-   "hint_sector": "pharma",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "PHARMA & HEALTHCARE DEALS HIT \u00b7 SHARES UP"
-  },
-  {
    "date": "2026-10-29T14:00:26",
    "slug": "johnsoncab-electricals-ipo-issue-size",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "DALMIA BHARAT \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-19T06:58:49",
+   "slug": "nifty-psu-bank-index-sbi",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9f9e9b99d9c989b1",
+   "story": "market_wrap",
+   "sector": "banking",
+   "scene_id": "sector:banking:1",
+   "setting": "in Coimbatore",
+   "shot": "over-the-shoulder shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 9.329
+  "2026-11": 9.396
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 143
+  "2026-11": 144
  },
- "provider_seq": 403,
+ "provider_seq": 404,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0694
