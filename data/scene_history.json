@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-30T07:43:38",
-   "slug": "veer-global-rights-issue-valuation",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "5b333b331b1b1bcc",
-   "story": "ipo_open",
-   "sector": "infrastructure",
-   "scene_id": "product:infrastructure",
-   "setting": "in Delhi NCR",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "construction workers in hard hats pouring concrete at a large building site",
-   "hint_source": "profile",
-   "hint_sector": "infrastructure",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "VEER GLOBAL RIGHTS ISSUE \u00b7 IPO"
-  },
-  {
    "date": "2026-10-30T12:58:43",
    "slug": "vedanta-surges-suzlon-tumbles-key",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-19T11:01:59",
+   "slug": "demat-account-ipo-bidding-sebi",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "93b3978f1b2ba634",
+   "story": "guide",
+   "sector": "fintech_payments",
+   "scene_id": "sector:fintech_payments:1",
+   "setting": "in Chennai",
+   "shot": "high-angle overhead shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 9.53
+  "2026-11": 9.597
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 146
+  "2026-11": 147
  },
- "provider_seq": 406,
+ "provider_seq": 407,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0704
