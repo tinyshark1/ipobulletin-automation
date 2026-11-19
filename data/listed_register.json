@@ -1,4 +1,4 @@
-{"updated":"2026-11-18","sources":{"nse_main":{"ok":true,"fetched":"2026-11-18","rows":2632},"nse_sme":{"ok":true,"fetched":"2026-11-18","rows":583},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-11-19","sources":{"nse_main":{"ok":true,"fetched":"2026-11-19","rows":2632},"nse_sme":{"ok":true,"fetched":"2026-11-19","rows":583},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -408,6 +408,7 @@
 {"name":"BPL Limited","symbol":"BPL","exchange":"NSE","board":"main","listed":"1995-06-14","source":"nse_main","first_seen":null},
 {"name":"Bharat Parenterals Limited","symbol":"BPLPHARMA","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
 {"name":"Brahmaputra Infrastructure Limited","symbol":"BRAHMINFRA","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
+{"name":"BRAHM VIRAT INDUSTRIES CORPORATION LIMITED","symbol":"BRAHMVIRAT","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
 {"name":"Brigade Enterprises Limited","symbol":"BRIGADE","exchange":"NSE","board":"main","listed":"2007-12-31","source":"nse_main","first_seen":null},
 {"name":"Brigade Hotel Ventures Limited","symbol":"BRIGHOTEL","exchange":"NSE","board":"main","listed":"2025-07-31","source":"nse_main","first_seen":null},
 {"name":"Bright Brothers Limited","symbol":"BRIGHTBR","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
@@ -2528,7 +2529,6 @@
 {"name":"VIP Clothing Limited","symbol":"VIPCLOTHNG","exchange":"NSE","board":"main","listed":"2007-08-06","source":"nse_main","first_seen":null},
 {"name":"VIP Industries Limited","symbol":"VIPIND","exchange":"NSE","board":"main","listed":"2005-03-02","source":"nse_main","first_seen":null},
 {"name":"Vipul Limited","symbol":"VIPULLTD","exchange":"NSE","board":"main","listed":"2015-04-23","source":"nse_main","first_seen":null},
-{"name":"Virat Industries Limited","symbol":"VIRAT","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
 {"name":"Virinchi Limited","symbol":"VIRINCHI","exchange":"NSE","board":"main","listed":"2023-05-03","source":"nse_main","first_seen":null},
 {"name":"Virtual Global Education Limited","symbol":"VIRTUALG","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
 {"name":"VISA Chrome Limited","symbol":"VISACHROME","exchange":"NSE","board":"main","listed":"2006-03-17","source":"nse_main","first_seen":null},
