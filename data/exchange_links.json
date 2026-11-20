@@ -563,15 +563,6 @@
   "name": "Shah Investor's Home Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHAHINVEST&series=EQ&type=Past"
  },
- "shankeshjewellers": {
-  "dates": [
-   "2026-08-18",
-   "2026-08-20",
-   "2026-08-25"
-  ],
-  "name": "Shankesh Jewellers Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHANKESH&series=EQ&type=Past"
- },
  "shantiinorganics": {
   "dates": [
    "2026-08-31",
@@ -651,15 +642,6 @@
   ],
   "name": "Sumax Engineering Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SUMAX&series=SME&type=Past"
- },
- "sunshinepictures": {
-  "dates": [
-   "2026-08-18",
-   "2026-08-20",
-   "2026-08-25"
-  ],
-  "name": "Sunshine Pictures Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SUNSHINE&series=EQ&type=Past"
  },
  "swastikainfra": {
   "dates": [

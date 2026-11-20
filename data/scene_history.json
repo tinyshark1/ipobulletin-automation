@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-01T07:03:01",
-   "slug": "weekly-ipo-calendar-debuts-follow",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1c2dc6da7969b3e7",
-   "story": "listing_day",
-   "sector": "exchanges",
-   "scene_id": "product:financial_services",
-   "setting": "in Hyderabad",
-   "shot": "low-angle shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "stock exchange trading floor terminals displaying live equity market indices and share prices",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "WEEKLY \u00b7 LISTING"
-  },
-  {
    "date": "2026-11-01T08:00:14",
    "slug": "infosys-asian-paints-lead-ex-dates",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "TATA TECHNOLOGIES SHARE PRICE \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-20T04:59:09",
+   "slug": "foodlink-f-b-holdings-ipo",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b69631651599cb64",
+   "story": "ipo_open",
+   "sector": "food",
+   "scene_id": "product:hospitality",
+   "setting": "in Mumbai",
+   "shot": "eye-level candid shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "chefs plating gourmet dishes in a commercial kitchen with stainless steel prep counters",
+   "hint_source": "profile",
+   "hint_sector": "hospitality",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "FOODLINK F&B HOLDINGS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 10.066
+  "2026-11": 10.133
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 154
+  "2026-11": 155
  },
- "provider_seq": 414,
+ "provider_seq": 415,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0716
+  "2026-11": 0.0726
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 98,
-   "profile": 54
+   "vision": 99,
+   "profile": 55
   }
  }
 }
