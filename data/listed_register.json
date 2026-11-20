@@ -1,4 +1,4 @@
-{"updated":"2026-11-19","sources":{"nse_main":{"ok":true,"fetched":"2026-11-19","rows":2632},"nse_sme":{"ok":true,"fetched":"2026-11-19","rows":583},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-11-20","sources":{"nse_main":{"ok":true,"fetched":"2026-11-20","rows":2631},"nse_sme":{"ok":true,"fetched":"2026-11-20","rows":583},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -507,7 +507,6 @@
 {"name":"Colgate Palmolive (India) Limited","symbol":"COLPAL","exchange":"NSE","board":"main","listed":"2007-12-17","source":"nse_main","first_seen":null},
 {"name":"Comfort Intech Limited","symbol":"COMFINTE","exchange":"NSE","board":"main","listed":"2026-04-20","source":"nse_main","first_seen":null},
 {"name":"Competent Automobiles Company Limited","symbol":"COMPEAU","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
-{"name":"Compuage Infocom Limited","symbol":"COMPINFO","exchange":"NSE","board":"main","listed":"2016-07-07","source":"nse_main","first_seen":null},
 {"name":"Compucom Software Limited","symbol":"COMPUSOFT","exchange":"NSE","board":"main","listed":"2012-03-02","source":"nse_main","first_seen":null},
 {"name":"Commercial Syn Bags Limited","symbol":"COMSYN","exchange":"NSE","board":"main","listed":"2024-01-23","source":"nse_main","first_seen":null},
 {"name":"Container Corporation of India Limited","symbol":"CONCOR","exchange":"NSE","board":"main","listed":"1997-05-07","source":"nse_main","first_seen":null},
@@ -2113,7 +2112,7 @@
 {"name":"Shriram Finance Limited","symbol":"SHRIRAMFIN","exchange":"NSE","board":"main","listed":"1996-12-11","source":"nse_main","first_seen":null},
 {"name":"Shriram Properties Limited","symbol":"SHRIRAMPPS","exchange":"NSE","board":"main","listed":"2021-12-20","source":"nse_main","first_seen":null},
 {"name":"Shri Jagdamba Polymers Limited","symbol":"SHRJAGP","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
-{"name":"Shukra Pharmaceuticals Limited","symbol":"SHUKRAPHAR","exchange":"NSE","board":"main","listed":"2026-08-14","source":"nse_main","first_seen":null},
+{"name":"Shukra Medtech Limited","symbol":"SHUKRAMED","exchange":"NSE","board":"main","listed":"2026-08-14","source":"nse_main","first_seen":null},
 {"name":"Shyam Century Ferrous Limited","symbol":"SHYAMCENT","exchange":"NSE","board":"main","listed":"2015-07-28","source":"nse_main","first_seen":null},
 {"name":"Shyam Metalics and Energy Limited","symbol":"SHYAMMETL","exchange":"NSE","board":"main","listed":"2021-06-24","source":"nse_main","first_seen":null},
 {"name":"Shyam Telecom Limited","symbol":"SHYAMTEL","exchange":"NSE","board":"main","listed":"2006-11-06","source":"nse_main","first_seen":null},
