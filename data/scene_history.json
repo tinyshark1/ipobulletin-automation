@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-02T02:58:38",
-   "slug": "zydus-lifesciences-focus-technical-momentum",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9999098181b38109",
-   "story": "ipo_open",
-   "sector": "pharma",
-   "scene_id": "product:pharma",
-   "setting": "in Delhi NCR",
-   "shot": "medium shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "medicine blister packs moving through a pharmaceutical lab line",
-   "hint_source": "keyword",
-   "hint_sector": "pharma",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ZYDUS LIFESCIENCES IN FOCUS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-02T03:59:07",
    "slug": "bank-baroda-q2-profit-up",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ELDORADO AGRITECH \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-20T13:00:13",
+   "slug": "indusind-bank-shares-surged-heavy",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4d7d2969cbc50e3a",
+   "story": "results",
+   "sector": "banking",
+   "scene_id": "product:bank",
+   "setting": "in Mumbai",
+   "shot": "wide establishing shot",
+   "light": "warm tungsten interior light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a modern bank branch interior with counters",
+   "hint_source": "keyword",
+   "hint_sector": "bank",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WHY INDUSIND BANK \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 10.401
+  "2026-11": 10.468
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 159
+  "2026-11": 160
  },
- "provider_seq": 419,
+ "provider_seq": 420,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0744
+  "2026-11": 0.0748
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 102,
+   "vision": 103,
    "profile": 56
   }
  }
