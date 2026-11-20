@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-01T11:58:40",
-   "slug": "crude-oil-tops-rising-energy",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "142b2b0717170f0e",
-   "story": "results",
-   "sector": null,
-   "scene_id": "story:results:1",
-   "setting": "in Chennai",
-   "shot": "eye-level candid shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-01T13:02:15",
    "slug": "capital-market-regulations-assessing-valuation",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "NSE SHARE PRICE HITS RECORD \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-20T07:59:09",
+   "slug": "gift-city-dual-listing-model",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2e0c368cadc78b4d",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:1",
+   "setting": "in Kochi",
+   "shot": "eye-level candid shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 10.2
+  "2026-11": 10.267
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 156
+  "2026-11": 157
  },
- "provider_seq": 416,
+ "provider_seq": 417,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0736
