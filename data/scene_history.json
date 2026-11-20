@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-02T08:02:59",
-   "slug": "ipo-allotment-quotas-sebi-splits",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7a38787b3b3335b5",
-   "story": "guide",
-   "sector": "retail",
-   "scene_id": "story:guide:1",
-   "setting": "in Chennai",
-   "shot": "high-angle overhead shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-02T09:59:29",
    "slug": "japan-debt-watch-yields-auction",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-20T15:01:55",
+   "slug": "ofs-mechanism-explained-stock-exchange",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c2c3c6d2cfc180a9",
+   "story": "guide",
+   "sector": "retail",
+   "scene_id": "story:guide:1",
+   "setting": "in Surat",
+   "shot": "close-up detail shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 10.535
+  "2026-11": 10.602
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 161
+  "2026-11": 162
  },
- "provider_seq": 421,
+ "provider_seq": 422,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0748

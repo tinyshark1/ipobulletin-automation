@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8944,
+      "title": "OFS Mechanism Explained: How Stock Exchange Window Works for Retail Bidders",
+      "link": "https://ipobulletin.com/2026/11/ofs-mechanism-explained-stock-exchange.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-20 03:02:01 PM IST"
+    },
+    {
+      "id": 8941,
+      "title": "Nifty 50 Tops 25,800: FPI Inflows & Cooling Crude Trigger 2.6% Weekly Rally",
+      "link": "https://ipobulletin.com/2026/11/nifty-tops-fpi-inflows-cooling.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-20 03:02:01 PM IST"
+    },
+    {
       "id": 8934,
       "title": "Gold Adulteration Alert: GJC Flags Rhenium Alloys as Jewellery Stocks Slip 5%",
       "link": "https://ipobulletin.com/2026/11/gold-adulteration-alert-gjc-flags.html",
@@ -91,28 +105,34 @@
       "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-7-paise-to-93-70-against-us-dollar-in-early-trade/articleshow/135726644.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-11-20 04:59:15 AM IST"
-    },
-    {
-      "id": 8867,
-      "title": "Tata Technologies Share Price: $1.3B Target, RSI Rebound & FY30 Roadmap",
-      "link": "https://ipobulletin.com/2026/11/tata-technologies-share-price-3b.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-20 04:00:04 AM IST"
-    },
-    {
-      "id": 8860,
-      "title": "India Equity Rally vs Bond Yields: Valuation Squeeze & P/E Risks Analyzed",
-      "link": "https://ipobulletin.com/2026/11/india-equity-rally-vs-bond.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-20 02:59:00 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-20 01:59:44 PM IST",
+  "last_updated_at": "2026-11-20 03:02:01 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-20 01:59:44 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-20 03:02:01 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-20T20:32:01+05:30",
+      "outcome": "published",
+      "reason": "#8941, #8944",
+      "run_id": "44758337740",
+      "run_number": "2119",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 3,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 179,
+        "posts": [
+          8941,
+          8944
+        ]
+      }
+    },
     {
       "at": "2026-11-20T19:29:44+05:30",
       "outcome": "published",
@@ -1220,25 +1240,6 @@
         "candidates": 161,
         "posts": [
           8546
-        ]
-      }
-    },
-    {
-      "at": "2026-11-17T08:28:36+05:30",
-      "outcome": "published",
-      "reason": "#8539",
-      "run_id": "44006620873",
-      "run_number": "2055",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 158,
-        "posts": [
-          8539
         ]
       }
     }
