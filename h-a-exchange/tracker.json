@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8860,
+      "title": "India Equity Rally vs Bond Yields: Valuation Squeeze & P/E Risks Analyzed",
+      "link": "https://ipobulletin.com/2026/11/india-equity-rally-vs-bond.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-20 02:59:00 AM IST"
+    },
+    {
       "id": 8854,
       "title": "Nifty Momentum Signals: 200 DMA Breakouts & Long-Term Trend Shift",
       "link": "https://ipobulletin.com/2026/11/nifty-momentum-signals-dma-breakouts.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/nlc-india-renewables-ipo-fresh.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-19 07:58:45 AM IST"
-    },
-    {
-      "id": 8778,
-      "title": "Nifty PSU Bank Index: SBI, PNB Lead 18.5% November Rally Near Record Peak",
-      "link": "https://ipobulletin.com/2026/11/nifty-psu-bank-index-sbi.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-19 06:58:55 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-20 01:58:35 AM IST",
+  "last_updated_at": "2026-11-20 02:59:00 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-20 01:58:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-20 02:59:00 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-20T08:29:00+05:30",
+      "outcome": "published",
+      "reason": "#8860",
+      "run_id": "44664307913",
+      "run_number": "2106",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 174,
+        "posts": [
+          8860
+        ]
+      }
+    },
     {
       "at": "2026-11-20T07:28:35+05:30",
       "outcome": "published",
@@ -1221,25 +1240,6 @@
         "candidates": 79,
         "posts": [
           8467
-        ]
-      }
-    },
-    {
-      "at": "2026-11-16T10:29:25+05:30",
-      "outcome": "published",
-      "reason": "#8462",
-      "run_id": "43807106083",
-      "run_number": "2042",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 80,
-        "posts": [
-          8462
         ]
       }
     }
