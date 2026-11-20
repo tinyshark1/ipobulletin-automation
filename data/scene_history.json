@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-10-31T13:52:17",
-   "slug": "fdc-buyback-record-date-offer",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3b1b1a9ac96992f6",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:pharma",
-   "setting": "in Delhi NCR",
-   "shot": "low-angle shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "pharmaceutical laboratory technicians in white coats operating automated pill sorting machines",
-   "hint_source": "profile",
-   "hint_sector": "pharma",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "FDC BUYBACK \u00b7 IPO"
-  },
-  {
    "date": "2026-11-01T04:00:23",
    "slug": "binance-treasury-backstop-what-asset",
    "model": "gemini-2.5-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-20T01:58:28",
+   "slug": "nifty-momentum-signals-dma-breakouts",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "8ca581e4844b53a7",
+   "story": "market_wrap",
+   "sector": null,
+   "scene_id": "story:market_wrap:1",
+   "setting": "in Mumbai",
+   "shot": "high-angle overhead shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 9.932
+  "2026-11": 9.999
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 152
+  "2026-11": 153
  },
- "provider_seq": 412,
+ "provider_seq": 413,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.071
