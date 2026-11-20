@@ -395,6 +395,12 @@
   "updated": "2026-11-04",
   "what_it_does": "financial traders in a stock exchange trading floor monitoring live stock charts on multiple computer screens"
  },
+ "nse share price hits record": {
+  "confidence": "high",
+  "sector": "financial_exchange",
+  "updated": "2026-11-20",
+  "what_it_does": "financial traders in a stock exchange trading floor monitoring live market data screens"
+ },
  "ntpc": {
   "confidence": "high",
   "sector": "power_generation",
