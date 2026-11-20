@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8867,
+      "title": "Tata Technologies Share Price: $1.3B Target, RSI Rebound & FY30 Roadmap",
+      "link": "https://ipobulletin.com/2026/11/tata-technologies-share-price-3b.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-20 04:00:04 AM IST"
+    },
+    {
       "id": 8860,
       "title": "India Equity Rally vs Bond Yields: Valuation Squeeze & P/E Risks Analyzed",
       "link": "https://ipobulletin.com/2026/11/india-equity-rally-vs-bond.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/promoter-holding-post-ipo-sebi-lock-in.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-19 09:01:09 AM IST"
-    },
-    {
-      "id": 8785,
-      "title": "NLC India Renewables IPO: ₹3,300 Cr Fresh Issue & DRHP Filing Details",
-      "link": "https://ipobulletin.com/2026/11/nlc-india-renewables-ipo-fresh.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-19 07:58:45 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-20 02:59:00 AM IST",
+  "last_updated_at": "2026-11-20 04:00:04 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-20 02:59:00 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-20 04:00:04 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-20T09:30:04+05:30",
+      "outcome": "published",
+      "reason": "#8867",
+      "run_id": "44671070270",
+      "run_number": "2107",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 178,
+        "posts": [
+          8867
+        ]
+      }
+    },
     {
       "at": "2026-11-20T08:29:00+05:30",
       "outcome": "published",
@@ -1221,25 +1240,6 @@
         "candidates": 100,
         "posts": [
           8472
-        ]
-      }
-    },
-    {
-      "at": "2026-11-16T11:28:42+05:30",
-      "outcome": "published",
-      "reason": "#8467",
-      "run_id": "43813480976",
-      "run_number": "2043",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 79,
-        "posts": [
-          8467
         ]
       }
     }
