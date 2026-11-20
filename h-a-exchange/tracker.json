@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8909,
+      "title": "Textile Stocks Rally Up to 8%: Indo Count, Welspun & ₹16,000 Cr Outlay",
+      "link": "https://ipobulletin.com/2026/11/textile-stocks-rally-up-indo.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-20 09:58:58 AM IST"
+    },
+    {
       "id": 8902,
       "title": "Sagar Defence IPO: ₹3,412 Cr Issue Details, UDRHP Filing & Defense Tech Play",
       "link": "https://ipobulletin.com/2026/11/sagar-defence-ipo-issue-details.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/watrana-rentals-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-19 03:03:25 PM IST"
-    },
-    {
-      "id": 8830,
-      "title": "DeepTech Venture Inflow: What ₹1,050 Cr VC Commitments Signal for Markets",
-      "link": "https://ipobulletin.com/2026/11/deeptech-venture-inflow-what-vc.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-19 03:03:25 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-20 08:59:18 AM IST",
+  "last_updated_at": "2026-11-20 09:58:58 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-20 08:59:18 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-20 09:58:58 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-20T15:28:58+05:30",
+      "outcome": "published",
+      "reason": "#8909",
+      "run_id": "44714944631",
+      "run_number": "2114",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 175,
+        "posts": [
+          8909
+        ]
+      }
+    },
     {
       "at": "2026-11-20T14:29:18+05:30",
       "outcome": "published",
@@ -1220,25 +1239,6 @@
         "candidates": 161,
         "posts": [
           8512
-        ]
-      }
-    },
-    {
-      "at": "2026-11-16T17:29:04+05:30",
-      "outcome": "published",
-      "reason": "#8506",
-      "run_id": "43862122872",
-      "run_number": "2049",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 160,
-        "posts": [
-          8506
         ]
       }
     }

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-01T13:02:15",
-   "slug": "capital-market-regulations-assessing-valuation",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0537372705040091",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:3",
-   "setting": "in Lucknow",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-01T14:05:16",
    "slug": "fixed-price-vs-book-built-ipos-bidding",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-20T09:58:52",
+   "slug": "textile-stocks-rally-up-indo",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "723232b5bbcde7cb",
+   "story": "ipo_open",
+   "sector": "textiles",
+   "scene_id": "product:textiles",
+   "setting": "in Lucknow",
+   "shot": "close-up detail shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "colourful yarn spools running on looms in a mill",
+   "hint_source": "keyword",
+   "hint_sector": "textiles",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "TEXTILE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 10.267
+  "2026-11": 10.334
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 157
+  "2026-11": 158
  },
- "provider_seq": 417,
+ "provider_seq": 418,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0736
+  "2026-11": 0.074
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 100,
+   "vision": 101,
    "profile": 56
   }
  }
