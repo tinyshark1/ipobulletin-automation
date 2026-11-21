@@ -296,6 +296,14 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/HSBC-Life-Logo-EN-RGB.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "CC BY 4.0",
       "recorded": "2026-11-21"
+    },
+    "red": {
+      "name": "Red",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nippontv-logo-red-background.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Nippontv-logo-red-background.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "recorded": "2026-11-21"
     }
   }
 }

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9020,
+      "title": "Red-Chip Overseas IPOs: Beijing Listing Curbs & Global Market Impact",
+      "link": "https://ipobulletin.com/2026/11/red-chip-overseas-ipos-beijing-listing.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-21 11:59:04 AM IST"
+    },
+    {
       "id": 9014,
       "title": "US Dollar Index Dips to 103.86: How Falling Yields Impact Global Assets",
       "link": "https://ipobulletin.com/2026/11/us-dollar-index-dips-falling.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/gold-adulteration-alert-gjc-flags.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-20 01:59:44 PM IST"
-    },
-    {
-      "id": 8928,
-      "title": "Why IndusInd Bank Shares Surged 8%: Heavy Volume & Q2 Balance Sheet Review",
-      "link": "https://ipobulletin.com/2026/11/indusind-bank-shares-surged-heavy.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-20 01:00:19 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-21 10:58:37 AM IST",
+  "last_updated_at": "2026-11-21 11:59:04 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-21 10:58:37 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-21 11:59:04 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-21T17:29:04+05:30",
+      "outcome": "published",
+      "reason": "#9020",
+      "run_id": "44901478901",
+      "run_number": "2132",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 164,
+        "posts": [
+          9020
+        ]
+      }
+    },
     {
       "at": "2026-11-21T16:28:37+05:30",
       "outcome": "published",
@@ -1218,27 +1237,6 @@
         "candidates": 170,
         "posts": [
           8631
-        ]
-      }
-    },
-    {
-      "at": "2026-11-17T20:30:10+05:30",
-      "outcome": "published",
-      "reason": "#8066, #8620, #8623",
-      "run_id": "44108655884",
-      "run_number": "2068",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 174,
-        "posts": [
-          8066,
-          8620,
-          8623
         ]
       }
     }

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-03T12:58:53",
-   "slug": "nse-q2-earnings-net-profit",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8c8e0e56561e3eee",
-   "story": "results",
-   "sector": "exchanges",
-   "scene_id": "story:results:0",
-   "setting": "in Coimbatore",
-   "shot": "over-the-shoulder shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "MARKETS \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-03T13:58:47",
    "slug": "nseix-5-hour-trading-what-gift",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-21T11:58:57",
+   "slug": "red-chip-overseas-ipos-beijing-listing",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c6d6b6b535173131",
+   "story": "listing_day",
+   "sector": "exchanges",
+   "scene_id": "product:semiconductor",
+   "setting": "in Chennai",
+   "shot": "wide establishing shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a silicon wafer under clean-room lights with technicians in white suits",
+   "hint_source": "keyword",
+   "hint_sector": "semiconductor",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "RED \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 11.071
+  "2026-11": 11.138
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 169
+  "2026-11": 170
  },
- "provider_seq": 429,
+ "provider_seq": 430,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0772
+  "2026-11": 0.0776
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 106,
+   "vision": 107,
    "profile": 58
   }
  }
