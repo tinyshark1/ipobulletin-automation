@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8956,
+      "title": "Sensex SIP Timing Analysis: What 30 Years of Market Cycles Reveal",
+      "link": "https://ipobulletin.com/2026/11/sensex-sip-timing-analysis-what.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-21 01:59:08 AM IST"
+    },
+    {
       "id": 8944,
       "title": "OFS Mechanism Explained: How Stock Exchange Window Works for Retail Bidders",
       "link": "https://ipobulletin.com/2026/11/ofs-mechanism-explained-stock-exchange.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/foodlink-f-b-holdings-ipo.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-20 04:59:15 AM IST"
-    },
-    {
-      "id": 8054,
-      "title": "[LIVING UPDATE] Indian Rupee Gains 17 Paise to 93.15/USD: Forex Drivers & RBI Impact",
-      "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-7-paise-to-93-70-against-us-dollar-in-early-trade/articleshow/135726644.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-20 04:59:15 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-20 03:02:01 PM IST",
+  "last_updated_at": "2026-11-21 01:59:08 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-20 03:02:01 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-21 01:59:08 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-21T07:29:08+05:30",
+      "outcome": "published",
+      "reason": "#8956",
+      "run_id": "44853090474",
+      "run_number": "2121",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 175,
+        "posts": [
+          8956
+        ]
+      }
+    },
     {
       "at": "2026-11-20T23:31:24+05:30",
       "outcome": "no_candidate",
@@ -1218,25 +1237,6 @@
         "candidates": 150,
         "posts": [
           8559
-        ]
-      }
-    },
-    {
-      "at": "2026-11-17T10:29:16+05:30",
-      "outcome": "published",
-      "reason": "#8553",
-      "run_id": "44020634180",
-      "run_number": "2057",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 162,
-        "posts": [
-          8553
         ]
       }
     }

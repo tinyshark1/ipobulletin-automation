@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-02T09:59:29",
-   "slug": "japan-debt-watch-yields-auction",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "ab9b9393bb1b4341",
-   "story": "guide",
-   "sector": "banking",
-   "scene_id": "product:financial_services",
-   "setting": "in Coimbatore",
-   "shot": "over-the-shoulder shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "financial traders at computer terminals in a trading room analyzing bond yield charts",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-02T11:59:53",
    "slug": "ril-share-price-jumps-record",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-21T01:59:03",
+   "slug": "sensex-sip-timing-analysis-what",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1b16722b292c0e6d",
+   "story": "market_wrap",
+   "sector": "exchanges",
+   "scene_id": "story:market_wrap:3",
+   "setting": "in Coimbatore",
+   "shot": "over-the-shoulder shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 10.602
+  "2026-11": 10.669
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 162
+  "2026-11": 163
  },
- "provider_seq": 422,
+ "provider_seq": 423,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0748
