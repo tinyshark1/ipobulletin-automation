@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-03T07:59:31",
-   "slug": "grse-share-price-surges-what",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "e5e1c1c192a60331",
-   "story": "regulation",
-   "sector": null,
-   "scene_id": "product:shipbuilding",
-   "setting": "in Jaipur",
-   "shot": "eye-level candid shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a large ship hull under construction in a dry dock",
-   "hint_source": "keyword",
-   "hint_sector": "shipbuilding",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "GRSE SHARE PRICE \u00b7 REGULATION"
-  },
-  {
    "date": "2026-11-03T12:58:53",
    "slug": "nse-q2-earnings-net-profit",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "medium",
    "logo": true,
    "story_tag": "HSBC \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-11-21T10:02:59",
+   "slug": "sebi-observation-letter-what-drhp",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3daca40c0c2c6dc0",
+   "story": "guide",
+   "sector": "retail",
+   "scene_id": "story:guide:1",
+   "setting": "in Jaipur",
+   "shot": "over-the-shoulder shot",
+   "light": "warm tungsten interior light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 11.004
+  "2026-11": 11.071
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 168
+  "2026-11": 169
  },
- "provider_seq": 428,
+ "provider_seq": 429,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0772
