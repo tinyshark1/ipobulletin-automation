@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-11-20T22:11:11.645016+05:30",
-    "last_call_timestamp": "2026-11-20T22:11:11.645016+05:30",
-    "calls_today": 3,
-    "call_date_ist": "2026-11-20",
+    "updated_at": "2026-11-21T13:45:48.215781+05:30",
+    "last_call_timestamp": "2026-11-21T13:45:48.215781+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-11-21",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,11 +12,11 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 3,
-      "gmp": 3
+      "ipos": 2,
+      "gmp": 2
     },
-    "calendar_date_ist": "2026-11-20",
-    "calendar_updated_at": "2026-11-20T13:59:14.009840+05:30",
+    "calendar_date_ist": "2026-11-21",
+    "calendar_updated_at": "2026-11-21T13:44:46.215781+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
@@ -30,13 +30,13 @@
       "price_band": "129-136",
       "issue_price": "136",
       "gmp": {
-        "price": "0.75",
-        "percentage": "0.55",
+        "price": "0.7",
+        "percentage": "0.51",
         "kostak": null,
         "subject_to_sauda": "300,,4200",
-        "estimated_listing_price": 136.75,
-        "updated_at": "2026-11-20T16:30:26.000000Z",
-        "updated_at_label": "20 Nov 2026, 10:00 PM IST"
+        "estimated_listing_price": 136.7,
+        "updated_at": "2026-11-21T07:42:04.000000Z",
+        "updated_at_label": "21 Nov 2026, 01:12 PM IST"
       }
     },
     {
@@ -54,27 +54,8 @@
         "kostak": null,
         "subject_to_sauda": "28300",
         "estimated_listing_price": 312,
-        "updated_at": "2026-11-20T16:30:27.000000Z",
-        "updated_at_label": "20 Nov 2026, 10:00 PM IST"
-      }
-    },
-    {
-      "slug": "crystal-crop-protection-ipo",
-      "name": "Crystal Crop Protection",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "259-272",
-      "issue_price": "272",
-      "gmp": {
-        "price": "14.5",
-        "percentage": "5.33",
-        "kostak": null,
-        "subject_to_sauda": "600,,8400",
-        "estimated_listing_price": 286.5,
-        "updated_at": "2026-11-20T16:30:26.000000Z",
-        "updated_at_label": "20 Nov 2026, 10:00 PM IST"
+        "updated_at": "2026-11-21T07:42:04.000000Z",
+        "updated_at_label": "21 Nov 2026, 01:12 PM IST"
       }
     }
   ],
@@ -102,15 +83,15 @@
       "lot_size": 110,
       "min_investment": 14960,
       "gmp": {
-        "price": "1.5",
-        "percentage": "1.10",
+        "price": "0.7",
+        "percentage": "0.51",
         "kostak": null,
         "subject_to_sauda": "300,,4200",
-        "estimated_listing_price": 137.5,
-        "updated_at": "2026-11-20T08:18:05.000000Z",
-        "updated_at_label": "20 Nov 2026, 01:48 PM IST"
+        "estimated_listing_price": 136.7,
+        "updated_at": "2026-11-21T07:42:04.000000Z",
+        "updated_at_label": "21 Nov 2026, 01:12 PM IST"
       },
-      "subscription_total": "0.46",
+      "subscription_total": "0.48",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -145,53 +126,15 @@
         "kostak": null,
         "subject_to_sauda": "28300",
         "estimated_listing_price": 312,
-        "updated_at": "2026-11-20T08:18:05.000000Z",
-        "updated_at_label": "20 Nov 2026, 01:48 PM IST"
+        "updated_at": "2026-11-21T07:42:04.000000Z",
+        "updated_at_label": "21 Nov 2026, 01:12 PM IST"
       },
-      "subscription_total": "8.62",
+      "subscription_total": "11.96",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
       "current_gain_percent": null,
       "web_url": "https://www.ipoguru.in/ipo/watrana-rentals-sme-ipo"
-    },
-    {
-      "slug": "crystal-crop-protection-ipo",
-      "name": "Crystal Crop Protection",
-      "display_name": "Crystal Crop Protection",
-      "type": "Mainboard",
-      "sub_type": "Equity",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "is_listed": false,
-      "logo": "https://www.ipoguru.in/storage/logos/crystal-crop-protection-ipo.webp",
-      "open_date": "2026-11-18",
-      "close_date": "2026-11-20",
-      "allotment_date": "2026-11-23",
-      "listing_date": "2026-11-26",
-      "price_band": "259-272",
-      "price_min": 259,
-      "price_max": 272,
-      "issue_price": "272",
-      "issue_size": "455.49",
-      "lot_size": 55,
-      "min_investment": 14960,
-      "gmp": {
-        "price": "15",
-        "percentage": "5.51",
-        "kostak": null,
-        "subject_to_sauda": "800,,11200",
-        "estimated_listing_price": 287,
-        "updated_at": "2026-11-20T08:18:05.000000Z",
-        "updated_at_label": "20 Nov 2026, 01:48 PM IST"
-      },
-      "subscription_total": "7.32",
-      "listing_price": null,
-      "listing_gain_percent": null,
-      "cmp": null,
-      "current_gain_percent": null,
-      "web_url": "https://www.ipoguru.in/ipo/crystal-crop-protection-ipo"
     }
   ],
   "subscriptions": {}
