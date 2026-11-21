@@ -134,14 +134,6 @@
   "name": "Coreintegra Consulting Services Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=COREIN&series=SME&type=Past"
  },
- "crystalcropprotection": {
-  "dates": [
-   "2026-11-18",
-   "2026-11-20"
-  ],
-  "name": "Crystal Crop Protection Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CRYSTALCP&series=EQ&type=Active"
- },
  "deepajewellers": {
   "dates": [
    "2026-09-01",
@@ -195,15 +187,6 @@
   ],
   "name": "Fusion CX Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FUSIONCX&series=EQ&type=Past"
- },
- "gajaalternativeassetmanagement": {
-  "dates": [
-   "2026-08-19",
-   "2026-08-21",
-   "2026-08-26"
-  ],
-  "name": "Gaja Alternative Asset Management Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GAJA&series=EQ&type=Past"
  },
  "germangreensteelandpower": {
   "dates": [
@@ -571,6 +554,14 @@
   ],
   "name": "Shanti Inorganics Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHANTIINOR&series=SME&type=Past"
+ },
+ "shreesiddhivinayakgreentech": {
+  "dates": [
+   "2026-11-25",
+   "2026-11-27"
+  ],
+  "name": "Shree Siddhivinayak Greentech Industries Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHREESIDHI&series=SME&type=Upcoming"
  },
  "skywaysairservices": {
   "dates": [

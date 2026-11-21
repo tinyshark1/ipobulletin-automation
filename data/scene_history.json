@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-02T11:59:53",
-   "slug": "ril-share-price-jumps-record",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "eede9ecc5c9f9ffd",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:refinery",
-   "setting": "in Jaipur",
-   "shot": "eye-level candid shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "oil refinery processing towers and telecom cellular transmission antennas with workers in a control room",
-   "hint_source": "profile",
-   "hint_sector": "refinery",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "RIL SHARE PRICE \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-02T13:00:22",
    "slug": "marico-q2-results-profit-surges",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-21T04:01:19",
+   "slug": "reit-invit-ipos-valuation-multiples",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0d0d0c1ecfcf738f",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Coimbatore",
+   "shot": "close-up detail shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 10.669
+  "2026-11": 10.736
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 163
+  "2026-11": 164
  },
- "provider_seq": 423,
+ "provider_seq": 424,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0748
