@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8991,
+      "title": "Max Healthcare, Deepak Fertilisers Rally Up to 14%: Drivers & Valuation Impact",
+      "link": "https://ipobulletin.com/2026/11/max-healthcare-deepak-fertilisers-rally.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-21 07:59:21 AM IST"
+    },
+    {
+      "id": 7972,
+      "title": "[LIVING UPDATE] HSBC Upgrades 19 Indian Equities: FY27 Earnings Outlook & Key Catalysts",
+      "link": "https://www.business-standard.com/markets/news/hsbc-upgrades-indian-equities-to-overweight-cuts-china-to-neutral-126110901244_1.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-21 07:59:21 AM IST"
+    },
+    {
       "id": 8984,
       "title": "AI Investment Outlook 2027: Why Barclays Warns on Debt Costs & Tech Selloff",
       "link": "https://ipobulletin.com/2026/11/ai-investment-outlook-barclays-warns.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/eldorado-agritech-ipo-issue-trimmed.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-20 10:59:16 AM IST"
-    },
-    {
-      "id": 8909,
-      "title": "Textile Stocks Rally Up to 8%: Indo Count, Welspun & ₹16,000 Cr Outlay",
-      "link": "https://ipobulletin.com/2026/11/textile-stocks-rally-up-indo.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-20 09:58:58 AM IST"
-    },
-    {
-      "id": 8902,
-      "title": "Sagar Defence IPO: ₹3,412 Cr Issue Details, UDRHP Filing & Defense Tech Play",
-      "link": "https://ipobulletin.com/2026/11/sagar-defence-ipo-issue-details.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-20 08:59:18 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-21 06:58:35 AM IST",
+  "last_updated_at": "2026-11-21 07:59:21 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-21 06:58:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-21 07:59:21 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-21T13:29:21+05:30",
+      "outcome": "published",
+      "reason": "#7972, #8991",
+      "run_id": "44882536710",
+      "run_number": "2127",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 169,
+        "posts": [
+          7972,
+          8991
+        ]
+      }
+    },
     {
       "at": "2026-11-21T12:28:35+05:30",
       "outcome": "published",
@@ -1221,25 +1241,6 @@
         "candidates": 172,
         "posts": [
           8594
-        ]
-      }
-    },
-    {
-      "at": "2026-11-17T15:28:50+05:30",
-      "outcome": "published",
-      "reason": "#8587",
-      "run_id": "44060202875",
-      "run_number": "2063",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170,
-        "posts": [
-          8587
         ]
       }
     }
