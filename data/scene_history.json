@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-03T06:59:14",
-   "slug": "bosch-share-price-surges-stock",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "f2db4da31b546c00",
-   "story": "results",
-   "sector": "automotive",
-   "scene_id": "product:automotive",
-   "setting": "in Jaipur",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "auto mechanics assembling vehicle brake systems on an industrial assembly line in a factory",
-   "hint_source": "profile",
-   "hint_sector": "automotive",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "BOSCH SHARE PRICE \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-03T07:59:31",
    "slug": "grse-share-price-surges-what",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MAX HEALTHCARE, DEEPAK FERTILI \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-21T08:58:40",
+   "slug": "hsbc-upgrades-fy27-earnings-indian",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0b4ed62f0d352a96",
+   "story": "results",
+   "sector": "exchanges",
+   "scene_id": "product:banking",
+   "setting": "in Delhi NCR",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "bankers around a conference table reviewing financial spreadsheets on laptops in an office",
+   "hint_source": "profile",
+   "hint_sector": "banking",
+   "hint_confidence": "medium",
+   "logo": true,
+   "story_tag": "HSBC \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 10.937
+  "2026-11": 11.004
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 167
+  "2026-11": 168
  },
- "provider_seq": 427,
+ "provider_seq": 428,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0762
+  "2026-11": 0.0772
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 105,
-   "profile": 57
+   "vision": 106,
+   "profile": 58
   }
  }
 }

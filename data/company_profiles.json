@@ -227,6 +227,12 @@
   "updated": "2026-11-13",
   "what_it_does": "electrical engineers testing high-voltage power transformers and grid equipment in a manufacturing facility"
  },
+ "hsbc": {
+  "confidence": "medium",
+  "sector": "banking",
+  "updated": "2026-11-21",
+  "what_it_does": "bankers around a conference table reviewing financial spreadsheets on laptops in an office"
+ },
  "hsbc upgrades india to overweight": {
   "confidence": "high",
   "sector": "banking",
