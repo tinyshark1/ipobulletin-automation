@@ -114,6 +114,24 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-21 07:59:21 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-11-21T14:15:03+05:30",
+      "outcome": "held",
+      "reason": "#8997: quality gate: open date 2026-11-20 in article but database has 2026-11-25 for Shree Siddhivinayak Greentech Industries Limited; close date 2026-11-20 in article but database ",
+      "run_id": "44886157258",
+      "run_number": "2128",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [
+          8997
+        ],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 113
+      }
+    },
+    {
       "at": "2026-11-21T13:29:21+05:30",
       "outcome": "published",
       "reason": "#7972, #8991",
@@ -1222,25 +1240,6 @@
         "posts": [
           8066,
           8601
-        ]
-      }
-    },
-    {
-      "at": "2026-11-17T16:29:37+05:30",
-      "outcome": "published",
-      "reason": "#8594",
-      "run_id": "44069497271",
-      "run_number": "2064",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 172,
-        "posts": [
-          8594
         ]
       }
     }
