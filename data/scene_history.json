@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-03T02:00:18",
-   "slug": "nifty-tests-itc-marico-gail",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c0c0c797c6d05447",
-   "story": "results",
-   "sector": "exchanges",
-   "scene_id": "story:results:3",
-   "setting": "in Kolkata",
-   "shot": "eye-level candid shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 RESULTS"
-  },
-  {
    "date": "2026-11-03T03:03:03",
    "slug": "shareholder-quota-ipos-explained-rules",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "WALL STREET OUTLOOK \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-21T06:58:28",
+   "slug": "ai-investment-outlook-barclays-warns",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b1d99999d3274f5a",
+   "story": "ipo_open",
+   "sector": "data_centre",
+   "scene_id": "product:ai_tech",
+   "setting": "in Surat",
+   "shot": "over-the-shoulder shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "AI INVESTMENT OUTLOOK 2027 \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 10.803
+  "2026-11": 10.87
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 165
+  "2026-11": 166
  },
- "provider_seq": 425,
+ "provider_seq": 426,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0754
+  "2026-11": 0.0758
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 103,
+   "vision": 104,
    "profile": 57
   }
  }
