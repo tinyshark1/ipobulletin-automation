@@ -1,44 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-04T02:58:53",
-   "slug": "nse-market-breakout-equities-cross",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "5252697961666cd0",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "product:financial_services",
-   "setting": "in Delhi NCR",
-   "shot": "high-angle overhead shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "financial traders in a stock exchange trading floor monitoring live stock charts on multiple computer screens",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "NSE MARKET BREAKOUT \u00b7 IPO"
-  },
-  {
-   "date": "2026-11-04T03:59:19",
-   "slug": "nikkei-slips-3-month-low-advantest",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "33695d6d65171717",
-   "story": "stock_move",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Jaipur",
-   "shot": "eye-level candid shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "NIKKEI \u00b7 SHARES DOWN"
-  },
-  {
    "date": "2026-11-04T08:02:24",
    "slug": "fresh-issue-vs-offer-sale",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2811,60 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-21T14:59:46",
+   "slug": "nasdaq-slides-anthropic-pullback-sparked",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "36336b2729ba725b",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:financial_exchange",
+   "setting": "in Kolkata",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "financial traders at computer terminals inside a bustling stock exchange trading floor",
+   "hint_source": "profile",
+   "hint_sector": "financial_exchange",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "NASDAQ \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-21T15:02:08",
+   "slug": "sebi-ipo-approval-validity-12-month",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0f0f0e070d393300",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "story:guide:0",
+   "setting": "in Surat",
+   "shot": "low-angle shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 11.205
+  "2026-11": 11.339
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 171
+  "2026-11": 173
  },
- "provider_seq": 431,
+ "provider_seq": 433,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0776
+  "2026-11": 0.0786
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 107,
-   "profile": 58
+   "vision": 108,
+   "profile": 59
   }
  }
 }

@@ -371,6 +371,12 @@
   "updated": "2026-11-04",
   "what_it_does": "financial analysts in an office reviewing stock market charts on computer screens"
  },
+ "nasdaq": {
+  "confidence": "high",
+  "sector": "financial_exchange",
+  "updated": "2026-11-21",
+  "what_it_does": "financial traders at computer terminals inside a bustling stock exchange trading floor"
+ },
  "neogrowth": {
   "confidence": "high",
   "sector": "financial_services",
