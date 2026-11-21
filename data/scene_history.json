@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-02T13:00:22",
-   "slug": "marico-q2-results-profit-surges",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8a8a919b27131313",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:fmcg",
-   "setting": "in Coimbatore",
-   "shot": "over-the-shoulder shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "factory workers operating automated bottling lines filling consumer hair oil and personal care products",
-   "hint_source": "profile",
-   "hint_sector": "fmcg",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "MARICO Q2 RESULTS: PROFIT \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-03T02:00:18",
    "slug": "nifty-tests-itc-marico-gail",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-21T04:58:07",
+   "slug": "wall-street-outlook-retail-trends",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "ddd7d2cf67c6cedb",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "sector:it_software:0",
+   "setting": "in Kolkata",
+   "shot": "close-up detail shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "WALL STREET OUTLOOK \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 10.736
+  "2026-11": 10.803
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 164
+  "2026-11": 165
  },
- "provider_seq": 424,
+ "provider_seq": 425,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0748
+  "2026-11": 0.0754
  },
  "extra_calls": {
   "2026-10": {
@@ -2873,7 +2873,7 @@
   },
   "2026-11": {
    "vision": 103,
-   "profile": 56
+   "profile": 57
   }
  }
 }
