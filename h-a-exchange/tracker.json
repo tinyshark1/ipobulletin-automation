@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9083,
+      "title": "Reliance Brands FY26 Results: Loss Narrows to ₹137 Cr on ₹3,391 Cr Revenue",
+      "link": "https://ipobulletin.com/2026/11/reliance-brands-fy26-results-loss.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-22 05:59:37 AM IST"
+    },
+    {
       "id": 9076,
       "title": "Confidential IPO Pre-Filing: How SEBI Regulations Protect Issuer Data",
       "link": "https://ipobulletin.com/2026/11/confidential-ipo-pre-filing-sebi-regulations.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/us-dollar-index-dips-falling.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-21 10:58:37 AM IST"
-    },
-    {
-      "id": 9008,
-      "title": "SEBI Observation Letter: What DRHP Clearance Means for Retail IPO Bidders",
-      "link": "https://ipobulletin.com/2026/11/sebi-observation-letter-what-drhp.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-21 10:03:06 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-22 05:00:23 AM IST",
+  "last_updated_at": "2026-11-22 05:59:37 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-22 05:00:23 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-22 05:59:37 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-22T11:29:37+05:30",
+      "outcome": "published",
+      "reason": "#9083",
+      "run_id": "44991577853",
+      "run_number": "2142",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 104,
+        "posts": [
+          9083
+        ]
+      }
+    },
     {
       "at": "2026-11-22T10:30:23+05:30",
       "outcome": "published",
@@ -1217,25 +1236,6 @@
         "posts": [
           7922,
           8690
-        ]
-      }
-    },
-    {
-      "at": "2026-11-18T14:35:13+05:30",
-      "outcome": "published",
-      "reason": "#7922",
-      "run_id": "44272092035",
-      "run_number": "2078",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 115,
-        "posts": [
-          7922
         ]
       }
     }
