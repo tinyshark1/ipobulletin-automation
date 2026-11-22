@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9130,
+      "title": "Why South Korea Shares Are Falling: Stabilization Funds & Market Impact",
+      "link": "https://ipobulletin.com/2026/11/south-korea-shares-falling-stabilization.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-22 12:59:08 PM IST"
+    },
+    {
       "id": 9123,
       "title": "Mahindra Last Mile Mobility IPO: ₹10,822 Cr Electric Unicorn Eyes Listing",
       "link": "https://ipobulletin.com/2026/11/mahindra-last-mile-mobility-ipo.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-21 04:58:14 PM IST"
-    },
-    {
-      "id": 9048,
-      "title": "Anthropic IPO Debut: Stock Swings, Employee Wealth Creation & AI Trade Risks",
-      "link": "https://ipobulletin.com/2026/11/anthropic-ipo-debut-stock-swings.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-21 04:58:14 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-22 11:59:03 AM IST",
+  "last_updated_at": "2026-11-22 12:59:08 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-22 11:59:03 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-22 12:59:08 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-22T18:29:08+05:30",
+      "outcome": "published",
+      "reason": "#9130",
+      "run_id": "45024885238",
+      "run_number": "2150",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 75,
+        "posts": [
+          9130
+        ]
+      }
+    },
     {
       "at": "2026-11-22T17:29:03+05:30",
       "outcome": "published",
@@ -1213,25 +1232,6 @@
         "posts": [
           8223,
           8747
-        ]
-      }
-    },
-    {
-      "at": "2026-11-18T23:54:36+05:30",
-      "outcome": "published",
-      "reason": "#8724",
-      "run_id": "44368666508",
-      "run_number": "2086",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 113,
-        "posts": [
-          8724
         ]
       }
     }

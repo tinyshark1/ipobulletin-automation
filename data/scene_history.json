@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-05T13:02:20",
-   "slug": "ipo-risk-factors-guide-decoding",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "33336b69b31561cc",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "sector:exchanges:0",
-   "setting": "in Delhi NCR",
-   "shot": "high-angle overhead shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-05T14:01:48",
    "slug": "anchor-investor-rules-tracking-30-day",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MAHINDRA LAST MILE MOBILITY \u00b7 LISTING"
+  },
+  {
+   "date": "2026-11-22T12:59:01",
+   "slug": "south-korea-shares-falling-stabilization",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "59595d1436075312",
+   "story": "stock_move",
+   "sector": "exchanges",
+   "scene_id": "product:semiconductor",
+   "setting": "in Surat",
+   "shot": "eye-level candid shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a silicon wafer under clean-room lights with technicians in white suits",
+   "hint_source": "keyword",
+   "hint_sector": "semiconductor",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "WHY SOUTH KOREA SHARES ARE FAL \u00b7 SHARES DOWN"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 11.808
+  "2026-11": 11.875
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 180
+  "2026-11": 181
  },
- "provider_seq": 440,
+ "provider_seq": 441,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.082
+  "2026-11": 0.083
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 112,
-   "profile": 62
+   "vision": 113,
+   "profile": 63
   }
  }
 }
