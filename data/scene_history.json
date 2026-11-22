@@ -1,44 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-05T14:01:48",
-   "slug": "anchor-investor-rules-tracking-30-day",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7756555b373f5f2e",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:0",
-   "setting": "in Lucknow",
-   "shot": "over-the-shoulder shot",
-   "light": "window light with gentle shadows",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
-   "date": "2026-11-06T01:59:56",
-   "slug": "south-eastern-coalfields-ipo-drhp",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "0f0f1f2f2f672767",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:coal_mining",
-   "setting": "in Ahmedabad",
-   "shot": "eye-level candid shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "underground miners operating heavy extraction machinery in a dark coal mine tunnel",
-   "hint_source": "profile",
-   "hint_sector": "coal_mining",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SOUTH EASTERN COALFIELDS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-06T03:59:48",
    "slug": "large-cap-breakout-blue-chips-cross-dma",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2811,60 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "WHY SOUTH KOREA SHARES ARE FAL \u00b7 SHARES DOWN"
+  },
+  {
+   "date": "2026-11-22T14:59:00",
+   "slug": "cii-vision-inside-reforms-india",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1193535b0f0d2333",
+   "story": "ipo_open",
+   "sector": "banking",
+   "scene_id": "product:it_services",
+   "setting": "in Bengaluru",
+   "shot": "close-up detail shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "policymakers and economists around a conference table reviewing financial reform blueprints",
+   "hint_source": "profile",
+   "hint_sector": "it_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "CII VISION 2047 \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-22T14:59:47",
+   "slug": "penny-stocks-crashed-financial-risks",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c953574fa48c4862",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:2",
+   "setting": "in Hyderabad",
+   "shot": "eye-level candid shot",
+   "light": "bright midday light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "WHY THESE 5 PENNY \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 11.875
+  "2026-11": 12.009
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 181
+  "2026-11": 183
  },
- "provider_seq": 441,
+ "provider_seq": 443,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.083
+  "2026-11": 0.0846
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 113,
-   "profile": 63
+   "vision": 114,
+   "profile": 65
   }
  }
 }

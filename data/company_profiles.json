@@ -125,6 +125,12 @@
   "updated": "2026-11-17",
   "what_it_does": "financial advisors in a modern glass office reviewing cross-border investment portfolios on computer screens"
  },
+ "cii vision 2047": {
+  "confidence": "high",
+  "sector": "policy_consulting",
+  "updated": "2026-11-22",
+  "what_it_does": "policymakers and economists around a conference table reviewing financial reform blueprints"
+ },
  "cipla share price": {
   "confidence": "high",
   "sector": "pharmaceuticals",
