@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-04T08:02:24",
-   "slug": "fresh-issue-vs-offer-sale",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7c7c7c3c6c9cb4ac",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:1",
-   "setting": "in Indore",
-   "shot": "medium shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-04T11:59:08",
    "slug": "eloelo-group-series-c-nbcuniversal",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-22T01:59:15",
+   "slug": "j-packaging-ipo-drhp-filing",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "ec5d4d4eccccdccc",
+   "story": "ipo_open",
+   "sector": "power_steel",
+   "scene_id": "product:steel",
+   "setting": "in Ahmedabad",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "molten steel pouring from a ladle in a steel plant with orange sparks",
+   "hint_source": "keyword",
+   "hint_sector": "steel",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "A J PACKAGING \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 11.339
+  "2026-11": 11.406
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 173
+  "2026-11": 174
  },
- "provider_seq": 433,
+ "provider_seq": 434,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0786
+  "2026-11": 0.079
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 108,
+   "vision": 109,
    "profile": 59
   }
  }
