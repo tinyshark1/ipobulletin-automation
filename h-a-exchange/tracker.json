@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7664,
+      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-22 10:57:49 AM IST"
+    },
+    {
       "id": 9112,
       "title": "IPO Extension & Withdrawal Rules: What SEBI Mandates for Retail Bids",
       "link": "https://ipobulletin.com/2026/11/ipo-extension-withdrawal-rules-what.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/sebi-ipo-approval-validity-12-month.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-21 03:02:13 PM IST"
-    },
-    {
-      "id": 9040,
-      "title": "Nasdaq Slides 2%: Why Anthropic Pullback Sparked a 5.6% Weekly Tech Rout",
-      "link": "https://ipobulletin.com/2026/11/nasdaq-slides-anthropic-pullback-sparked.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-21 03:02:13 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-22 10:02:35 AM IST",
+  "last_updated_at": "2026-11-22 10:57:49 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-22 10:02:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-22 10:57:49 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-22T16:27:49+05:30",
+      "outcome": "published",
+      "reason": "#7664",
+      "run_id": "45014844149",
+      "run_number": "2148",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 75,
+        "posts": [
+          7664
+        ]
+      }
+    },
     {
       "at": "2026-11-22T15:32:35+05:30",
       "outcome": "published",
@@ -1214,26 +1233,6 @@
         "posts": [
           8732,
           8734
-        ]
-      }
-    },
-    {
-      "at": "2026-11-18T20:31:27+05:30",
-      "outcome": "published",
-      "reason": "#8724, #8726",
-      "run_id": "44329853683",
-      "run_number": "2084",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          8724,
-          8726
         ]
       }
     }
