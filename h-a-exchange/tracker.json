@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9090,
+      "title": "US Treasury Yields Fall Below 5%: Tech Selloff & FII Flow Impact",
+      "link": "https://ipobulletin.com/2026/11/us-treasury-yields-fall-below.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-22 06:59:52 AM IST"
+    },
+    {
+      "id": 7664,
+      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: 48% Day 2 Bids, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-22 06:59:52 AM IST"
+    },
+    {
       "id": 9083,
       "title": "Reliance Brands FY26 Results: Loss Narrows to ₹137 Cr on ₹3,391 Cr Revenue",
       "link": "https://ipobulletin.com/2026/11/reliance-brands-fy26-results-loss.html",
@@ -91,28 +105,34 @@
       "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-7-paise-to-93-70-against-us-dollar-in-early-trade/articleshow/135726644.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-11-21 01:01:40 PM IST"
-    },
-    {
-      "id": 9020,
-      "title": "Red-Chip Overseas IPOs: Beijing Listing Curbs & Global Market Impact",
-      "link": "https://ipobulletin.com/2026/11/red-chip-overseas-ipos-beijing-listing.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-21 11:59:04 AM IST"
-    },
-    {
-      "id": 9014,
-      "title": "US Dollar Index Dips to 103.86: How Falling Yields Impact Global Assets",
-      "link": "https://ipobulletin.com/2026/11/us-dollar-index-dips-falling.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-21 10:58:37 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-22 05:59:37 AM IST",
+  "last_updated_at": "2026-11-22 06:59:52 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-22 05:59:37 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-22 06:59:52 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-22T12:29:52+05:30",
+      "outcome": "published",
+      "reason": "#7664, #9090",
+      "run_id": "44995979042",
+      "run_number": "2143",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 94,
+        "posts": [
+          7664,
+          9090
+        ]
+      }
+    },
     {
       "at": "2026-11-22T11:29:37+05:30",
       "outcome": "published",
@@ -1216,26 +1236,6 @@
         "posts": [
           8223,
           8697
-        ]
-      }
-    },
-    {
-      "at": "2026-11-18T15:32:58+05:30",
-      "outcome": "published",
-      "reason": "#7922, #8690",
-      "run_id": "44280621411",
-      "run_number": "2079",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 5,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 171,
-        "posts": [
-          7922,
-          8690
         ]
       }
     }
