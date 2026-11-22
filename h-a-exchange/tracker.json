@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9076,
+      "title": "Confidential IPO Pre-Filing: How SEBI Regulations Protect Issuer Data",
+      "link": "https://ipobulletin.com/2026/11/confidential-ipo-pre-filing-sebi-regulations.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-22 05:00:23 AM IST"
+    },
+    {
+      "id": 7664,
+      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: 48% Takeup, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-22 05:00:23 AM IST"
+    },
+    {
       "id": 9069,
       "title": "India Capital Markets: CEA Flags 130% Market Cap vs 16% Bond Disparity",
       "link": "https://ipobulletin.com/2026/11/india-capital-markets-cea-flags.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/sebi-observation-letter-what-drhp.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-21 10:03:06 AM IST"
-    },
-    {
-      "id": 9002,
-      "title": "HSBC Upgrades FY27 Earnings for 19 Indian Stocks: Key Drivers & Valuation Outlook",
-      "link": "https://ipobulletin.com/2026/11/hsbc-upgrades-fy27-earnings-indian.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-21 08:58:46 AM IST"
-    },
-    {
-      "id": 8991,
-      "title": "Max Healthcare, Deepak Fertilisers Rally Up to 14%: Drivers & Valuation Impact",
-      "link": "https://ipobulletin.com/2026/11/max-healthcare-deepak-fertilisers-rally.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-21 07:59:21 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-22 03:59:39 AM IST",
+  "last_updated_at": "2026-11-22 05:00:23 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-22 03:59:39 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-22 05:00:23 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-22T10:30:23+05:30",
+      "outcome": "published",
+      "reason": "#7664, #9076",
+      "run_id": "44987230142",
+      "run_number": "2141",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 107,
+        "posts": [
+          7664,
+          9076
+        ]
+      }
+    },
     {
       "at": "2026-11-22T09:29:39+05:30",
       "outcome": "published",
@@ -1216,25 +1236,6 @@
         "candidates": 115,
         "posts": [
           7922
-        ]
-      }
-    },
-    {
-      "at": "2026-11-18T14:27:52+05:30",
-      "outcome": "published",
-      "reason": "#8659",
-      "run_id": "44271323301",
-      "run_number": "2077",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 171,
-        "posts": [
-          8659
         ]
       }
     }
