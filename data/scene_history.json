@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-05T12:05:49",
-   "slug": "reading-rhp-critical-prospectus-sections",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "070f0b2b9b17277f",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:0",
-   "setting": "in Kochi",
-   "shot": "over-the-shoulder shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-05T13:02:20",
    "slug": "ipo-risk-factors-guide-decoding",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-22T11:58:57",
+   "slug": "mahindra-last-mile-mobility-ipo",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3535d4cccdc5d151",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "product:automobile",
+   "setting": "in Delhi NCR",
+   "shot": "close-up detail shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "electric three wheeler cargo and passenger vehicles being assembled on an automated factory floor",
+   "hint_source": "profile",
+   "hint_sector": "automobile",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MAHINDRA LAST MILE MOBILITY \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 11.741
+  "2026-11": 11.808
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 179
+  "2026-11": 180
  },
- "provider_seq": 439,
+ "provider_seq": 440,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.081
+  "2026-11": 0.082
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 111,
-   "profile": 61
+   "vision": 112,
+   "profile": 62
   }
  }
 }
