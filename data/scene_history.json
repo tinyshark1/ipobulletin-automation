@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-04T11:59:08",
-   "slug": "eloelo-group-series-c-nbcuniversal",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "9a92929a8b0b1b1b",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:smartphone",
-   "setting": "in Delhi NCR",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "content creators recording vertical micro-drama videos using smartphones and studio lighting in a production studio",
-   "hint_source": "profile",
-   "hint_sector": "smartphone",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ELOELO GROUP SERIES C \u00b7 IPO"
-  },
-  {
    "date": "2026-11-04T13:58:58",
    "slug": "muhurat-trading-top-samvat-stock",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "A J PACKAGING \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-22T02:58:52",
+   "slug": "nvidia-shares-focus-sec-inquiry",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b6b59753c3434bc9",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "product:semiconductor",
+   "setting": "in Lucknow",
+   "shot": "close-up detail shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "cleanroom technicians in bunny suits inspecting silicon wafer microchips under high magnification microscopes",
+   "hint_source": "profile",
+   "hint_sector": "semiconductor",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "NVIDIA \u00b7 SHARES"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 11.406
+  "2026-11": 11.473
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 174
+  "2026-11": 175
  },
- "provider_seq": 434,
+ "provider_seq": 435,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.079
+  "2026-11": 0.08
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 109,
-   "profile": 59
+   "vision": 110,
+   "profile": 60
   }
  }
 }

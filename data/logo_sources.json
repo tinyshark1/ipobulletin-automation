@@ -304,6 +304,14 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Nippontv-logo-red-background.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "Public domain",
       "recorded": "2026-11-21"
+    },
+    "nvidia": {
+      "name": "Nvidia",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NVIDIA_ASCII_logo.webp",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/NVIDIA_ASCII_logo.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "recorded": "2026-11-22"
     }
   }
 }
