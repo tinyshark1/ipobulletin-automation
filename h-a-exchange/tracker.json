@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9207,
+      "title": "India Auto Retail Surges to 55.25L Units: EV Sales Jump 53% on Festive Demand",
+      "link": "https://ipobulletin.com/2026/11/india-auto-retail-surges-25l.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 07:58:57 AM IST"
+    },
+    {
       "id": 9201,
       "title": "APL Apollo Slumps 15% as Tata Steel Weighs ₹15,511 Cr Stake Acquisition",
       "link": "https://ipobulletin.com/2026/11/apl-apollo-slumps-as-tata.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/mahindra-last-mile-mobility-ipo.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-22 11:59:03 AM IST"
-    },
-    {
-      "id": 7664,
-      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-22 10:57:49 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-23 06:58:31 AM IST",
+  "last_updated_at": "2026-11-23 07:58:57 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 06:58:31 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 07:58:57 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-23T13:28:58+05:30",
+      "outcome": "published",
+      "reason": "#9207",
+      "run_id": "45134746768",
+      "run_number": "2162",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 106,
+        "posts": [
+          9207
+        ]
+      }
+    },
     {
       "at": "2026-11-23T12:28:31+05:30",
       "outcome": "published",
@@ -1234,25 +1253,6 @@
         "posts": [
           8223,
           8818
-        ]
-      }
-    },
-    {
-      "at": "2026-11-19T17:30:54+05:30",
-      "outcome": "published",
-      "reason": "#8811",
-      "run_id": "44519278595",
-      "run_number": "2098",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 168,
-        "posts": [
-          8811
         ]
       }
     }
