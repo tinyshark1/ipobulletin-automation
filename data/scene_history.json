@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-07T04:58:30",
-   "slug": "us-dollar-index-surges-jobs",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "e7b7bfed2f45edf5",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:foreign_exchange",
-   "setting": "in Kolkata",
-   "shot": "eye-level candid shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "currency traders in a financial exchange office reviewing currency rates on computer monitors",
-   "hint_source": "profile",
-   "hint_sector": "foreign_exchange",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "US DOLLAR INDEX \u00b7 IPO"
-  },
-  {
    "date": "2026-11-07T06:59:59",
    "slug": "wall-street-tech-plunge-what",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SG MART \u00b7 SHARES DOWN"
+  },
+  {
+   "date": "2026-11-23T14:59:43",
+   "slug": "take-two-gaming-sector-gta-drives",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "361e165050404f47",
+   "story": "ipo_open",
+   "sector": "gaming",
+   "scene_id": "product:gaming",
+   "setting": "in Coimbatore",
+   "shot": "over-the-shoulder shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a gaming setup with a glowing keyboard and headset",
+   "hint_source": "keyword",
+   "hint_sector": "gaming",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "TAKE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 12.746
+  "2026-11": 12.813
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 194
+  "2026-11": 195
  },
- "provider_seq": 452,
+ "provider_seq": 453,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0886
+  "2026-11": 0.089
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 121,
+   "vision": 122,
    "profile": 67
   }
  }

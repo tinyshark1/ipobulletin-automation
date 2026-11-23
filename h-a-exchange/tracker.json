@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9262,
+      "title": "IPO Demand Trends: Crystal Crop, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/2026/11/ipo-demand-trends-crystal-crop.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 03:01:05 PM IST"
+    },
+    {
+      "id": 9260,
+      "title": "Take-Two & Gaming Sector: GTA 6 Drives $8B Bookings & Console Cafe Rush",
+      "link": "https://ipobulletin.com/2026/11/take-two-gaming-sector-gta-drives.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 03:01:05 PM IST"
+    },
+    {
       "id": 9254,
       "title": "SG Mart Shares Drop 5% Post All-Time High: Board to Mull Funds Nov 26",
       "link": "https://ipobulletin.com/2026/11/sg-mart-shares-drop-post.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/apl-apollo-tubes-plunges-inside.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-23 03:58:43 AM IST"
-    },
-    {
-      "id": 9172,
-      "title": "Persistent Systems Share Price Rises 4%: RSI Momentum & Institutional Shift",
-      "link": "https://ipobulletin.com/2026/11/persistent-systems-share-price-rises.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-23 02:58:33 AM IST"
-    },
-    {
-      "id": 9166,
-      "title": "Global Markets: AI Tech Selloff Tests Asian Equities as Gold Hits $3,575",
-      "link": "https://ipobulletin.com/2026/11/global-markets-ai-tech-selloff.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-23 01:58:47 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-23 01:59:01 PM IST",
+  "last_updated_at": "2026-11-23 03:01:05 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 01:59:01 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 03:01:05 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-23T20:31:05+05:30",
+      "outcome": "published",
+      "reason": "#9260, #9262",
+      "run_id": "45199827426",
+      "run_number": "2170",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 177,
+        "posts": [
+          9260,
+          9262
+        ]
+      }
+    },
     {
       "at": "2026-11-23T19:29:01+05:30",
       "outcome": "published",
@@ -1242,25 +1262,6 @@
         "posts": [
           8054,
           8875
-        ]
-      }
-    },
-    {
-      "at": "2026-11-20T09:30:04+05:30",
-      "outcome": "published",
-      "reason": "#8867",
-      "run_id": "44671070270",
-      "run_number": "2107",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 178,
-        "posts": [
-          8867
         ]
       }
     }
