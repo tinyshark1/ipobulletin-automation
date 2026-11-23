@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-06T09:59:35",
-   "slug": "pharma-shares-surge-up-q2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "cfbbbbb969f73979",
-   "story": "results",
-   "sector": "pharma",
-   "scene_id": "product:pharma",
-   "setting": "in Indore",
-   "shot": "low-angle shot",
-   "light": "window light with gentle shadows",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "medicine blister packs moving through a pharmaceutical lab line",
-   "hint_source": "keyword",
-   "hint_sector": "pharma",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "PHARMA \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-06T12:00:31",
    "slug": "iag-q3-net-profit-drops",
    "model": "gemini-2.5-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "APL APOLLO TUBES \u00b7 MERGER"
+  },
+  {
+   "date": "2026-11-23T05:59:59",
+   "slug": "maruti-suzuki-share-price-rallies",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1224149938b59199",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "product:automotive",
+   "setting": "in Bengaluru",
+   "shot": "over-the-shoulder shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "auto assembly line workers on a factory floor assembling cars with robotic arms",
+   "hint_source": "profile",
+   "hint_sector": "automotive",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MARUTI SUZUKI SHARE PRICE \u00b7 SHARES"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 12.21
+  "2026-11": 12.277
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 186
+  "2026-11": 187
  },
- "provider_seq": 446,
+ "provider_seq": 447,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.085
+  "2026-11": 0.086
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 115,
-   "profile": 65
+   "vision": 116,
+   "profile": 66
   }
  }
 }

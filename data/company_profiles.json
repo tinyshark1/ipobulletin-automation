@@ -365,6 +365,12 @@
   "updated": "2026-11-02",
   "what_it_does": "factory workers operating automated bottling lines filling consumer hair oil and personal care products"
  },
+ "maruti suzuki share price": {
+  "confidence": "high",
+  "sector": "automotive",
+  "updated": "2026-11-23",
+  "what_it_does": "auto assembly line workers on a factory floor assembling cars with robotic arms"
+ },
  "mazagon dock share price": {
   "confidence": "high",
   "sector": "defense_shipbuilding",
