@@ -71,15 +71,6 @@
   "name": "Asset Reconstruction Company (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ARCIL&series=EQ&type=Past"
  },
- "augmontenterprises": {
-  "dates": [
-   "2026-08-21",
-   "2026-08-25",
-   "2026-08-31"
-  ],
-  "name": "Augmont Enterprises Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AUGMONT&series=EQ&type=Past"
- },
  "axiomgasengineering": {
   "dates": [
    "2026-09-18",
@@ -133,6 +124,14 @@
   ],
   "name": "Coreintegra Consulting Services Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=COREIN&series=SME&type=Past"
+ },
+ "crystalcropprotection": {
+  "dates": [
+   "2026-11-18",
+   "2026-11-20"
+  ],
+  "name": "Crystal Crop Protection Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CRYSTALCP&series=EQ&type=Past"
  },
  "deepajewellers": {
   "dates": [

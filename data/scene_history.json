@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-07T01:58:46",
-   "slug": "nasdaq-rebounds-chip-equities-recover",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0993773236777333",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:2",
-   "setting": "in Kolkata",
-   "shot": "medium shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-07T04:00:15",
    "slug": "india-forex-reserves-fall-bn",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-23T12:01:11",
+   "slug": "ipo-lot-size-explained-sebi",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "696929ccbc24b2ab",
+   "story": "guide",
+   "sector": "retail",
+   "scene_id": "sector:retail:0",
+   "setting": "in Lucknow",
+   "shot": "high-angle overhead shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 12.612
+  "2026-11": 12.679
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 192
+  "2026-11": 193
  },
- "provider_seq": 450,
+ "provider_seq": 451,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0876

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9240,
+      "title": "IPO Lot Size Explained: How SEBI Sets Retail Bid Limits & Lot Math",
+      "link": "https://ipobulletin.com/2026/11/ipo-lot-size-explained-sebi.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 12:01:17 PM IST"
+    },
+    {
       "id": 9233,
       "title": "Nifty 50 Dips Below 25,350: Why Sensex Lost 1,484 Points Today",
       "link": "https://ipobulletin.com/2026/11/nifty-dips-below-sensex-lost.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/ipo-application-upi-asba-mandate.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-22 04:04:25 PM IST"
-    },
-    {
-      "id": 8875,
-      "title": "[LIVING UPDATE] Foodlink F&B Holdings IPO: ₹192 Cr Fresh Issue, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/foodlink-f-b-holdings-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-22 04:04:25 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-23 10:59:25 AM IST",
+  "last_updated_at": "2026-11-23 12:01:17 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 10:59:25 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 12:01:17 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-23T17:31:17+05:30",
+      "outcome": "published",
+      "reason": "#9240",
+      "run_id": "45169667624",
+      "run_number": "2167",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 4,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 133,
+        "posts": [
+          9240
+        ]
+      }
+    },
     {
       "at": "2026-11-23T16:29:25+05:30",
       "outcome": "published",
@@ -1242,26 +1261,6 @@
         "candidates": 174,
         "posts": [
           8854
-        ]
-      }
-    },
-    {
-      "at": "2026-11-19T22:33:29+05:30",
-      "outcome": "published",
-      "reason": "#8845, #8847",
-      "run_id": "44571711979",
-      "run_number": "2103",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 172,
-        "posts": [
-          8845,
-          8847
         ]
       }
     }
