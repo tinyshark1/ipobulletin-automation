@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9214,
+      "title": "PTC Industries Shares Rebound to ₹25,540: 400-Tonne Defence Order Inflow",
+      "link": "https://ipobulletin.com/2026/11/ptc-industries-shares-rebound-400-tonne.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 08:59:29 AM IST"
+    },
+    {
+      "id": 8875,
+      "title": "[LIVING UPDATE] Foodlink F&B Holdings IPO: Price Band ₹181–₹191 & ₹361 Cr Issue Details",
+      "link": "https://ipocentral.in/foodlink-f-b-holdings-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 08:59:29 AM IST"
+    },
+    {
       "id": 9207,
       "title": "India Auto Retail Surges to 55.25L Units: EV Sales Jump 53% on Festive Demand",
       "link": "https://ipobulletin.com/2026/11/india-auto-retail-surges-25l.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/monomark-engineering-ipo-sebi-approval.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-22 01:58:27 PM IST"
-    },
-    {
-      "id": 9130,
-      "title": "Why South Korea Shares Are Falling: Stabilization Funds & Market Impact",
-      "link": "https://ipobulletin.com/2026/11/south-korea-shares-falling-stabilization.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-22 12:59:08 PM IST"
-    },
-    {
-      "id": 9123,
-      "title": "Mahindra Last Mile Mobility IPO: ₹10,822 Cr Electric Unicorn Eyes Listing",
-      "link": "https://ipobulletin.com/2026/11/mahindra-last-mile-mobility-ipo.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-22 11:59:03 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-23 07:58:57 AM IST",
+  "last_updated_at": "2026-11-23 08:59:29 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 07:58:57 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 08:59:29 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-23T14:29:29+05:30",
+      "outcome": "published",
+      "reason": "#8875, #9214",
+      "run_id": "45142669707",
+      "run_number": "2163",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 111,
+        "posts": [
+          8875,
+          9214
+        ]
+      }
+    },
     {
       "at": "2026-11-23T13:28:58+05:30",
       "outcome": "published",
@@ -1233,26 +1253,6 @@
         "candidates": 173,
         "posts": [
           8824
-        ]
-      }
-    },
-    {
-      "at": "2026-11-19T18:31:36+05:30",
-      "outcome": "published",
-      "reason": "#8223, #8818",
-      "run_id": "44528619801",
-      "run_number": "2099",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 174,
-        "posts": [
-          8223,
-          8818
         ]
       }
     }

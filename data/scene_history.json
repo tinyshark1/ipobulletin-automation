@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-06T12:59:29",
-   "slug": "us-stock-platforms-indians-brokerage",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "212424cc8d4a1391",
-   "story": "stock_move",
-   "sector": "exchanges",
-   "scene_id": "product:amc_broking",
-   "setting": "in Chennai",
-   "shot": "over-the-shoulder shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
-   "hint_source": "keyword",
-   "hint_sector": "amc_broking",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "US STOCK PLATFORMS FOR INDIANS \u00b7 SHARES"
-  },
-  {
    "date": "2026-11-06T14:59:37",
    "slug": "angel-one-market-share-gains",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INDIA AUTO RETAIL \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-11-23T08:59:23",
+   "slug": "ptc-industries-shares-rebound-400-tonne",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "66a6c4b579cc24cb",
+   "story": "regulation",
+   "sector": "defence",
+   "scene_id": "product:defence",
+   "setting": "in Pune",
+   "shot": "high-angle overhead shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a military transport aircraft on a runway beside an aerospace hangar",
+   "hint_source": "keyword",
+   "hint_sector": "defence",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "PTC INDUSTRIES SHARES REBOUND \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 12.478
+  "2026-11": 12.545
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 190
+  "2026-11": 191
  },
- "provider_seq": 448,
+ "provider_seq": 449,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0872
+  "2026-11": 0.0876
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 119,
+   "vision": 120,
    "profile": 66
   }
  }

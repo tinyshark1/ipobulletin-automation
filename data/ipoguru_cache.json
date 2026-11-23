@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-11-23T14:28:53.248551+05:30",
-    "last_call_timestamp": "2026-11-23T14:28:53.248551+05:30",
+    "updated_at": "2026-11-22T21:25:40.249096+05:30",
+    "last_call_timestamp": "2026-11-22T21:25:40.249096+05:30",
     "calls_today": 2,
-    "call_date_ist": "2026-11-23",
+    "call_date_ist": "2026-11-22",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -15,8 +15,8 @@
       "ipos": 2,
       "gmp": 2
     },
-    "calendar_date_ist": "2026-11-23",
-    "calendar_updated_at": "2026-11-23T14:27:51.248551+05:30",
+    "calendar_date_ist": "2026-11-22",
+    "calendar_updated_at": "2026-11-22T21:24:38.249096+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
@@ -30,13 +30,13 @@
       "price_band": "129-136",
       "issue_price": "136",
       "gmp": {
-        "price": "0.4",
-        "percentage": "0.29",
+        "price": "0.7",
+        "percentage": "0.51",
         "kostak": null,
         "subject_to_sauda": "300,,4200",
-        "estimated_listing_price": 136.4,
-        "updated_at": "2026-11-23T08:54:07.000000Z",
-        "updated_at_label": "23 Nov 2026, 02:24 PM IST"
+        "estimated_listing_price": 136.7,
+        "updated_at": "2026-11-22T15:30:06.000000Z",
+        "updated_at_label": "22 Nov 2026, 09:00 PM IST"
       }
     },
     {
@@ -49,13 +49,13 @@
       "price_band": "232-245",
       "issue_price": "245",
       "gmp": {
-        "price": "40",
-        "percentage": "16.33",
+        "price": "55",
+        "percentage": "22.45",
         "kostak": null,
-        "subject_to_sauda": "24600",
-        "estimated_listing_price": 285,
-        "updated_at": "2026-11-23T08:54:09.000000Z",
-        "updated_at_label": "23 Nov 2026, 02:24 PM IST"
+        "subject_to_sauda": "29600",
+        "estimated_listing_price": 300,
+        "updated_at": "2026-11-22T15:30:07.000000Z",
+        "updated_at_label": "22 Nov 2026, 09:00 PM IST"
       }
     }
   ],
@@ -83,15 +83,15 @@
       "lot_size": 110,
       "min_investment": 14960,
       "gmp": {
-        "price": "0.4",
-        "percentage": "0.29",
+        "price": "0.7",
+        "percentage": "0.51",
         "kostak": null,
         "subject_to_sauda": "300,,4200",
-        "estimated_listing_price": 136.4,
-        "updated_at": "2026-11-23T08:54:07.000000Z",
-        "updated_at_label": "23 Nov 2026, 02:24 PM IST"
+        "estimated_listing_price": 136.7,
+        "updated_at": "2026-11-22T15:30:06.000000Z",
+        "updated_at_label": "22 Nov 2026, 09:00 PM IST"
       },
-      "subscription_total": "0.90",
+      "subscription_total": "0.48",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -121,15 +121,15 @@
       "lot_size": 600,
       "min_investment": 147000,
       "gmp": {
-        "price": "40",
-        "percentage": "16.33",
+        "price": "55",
+        "percentage": "22.45",
         "kostak": null,
-        "subject_to_sauda": "24600",
-        "estimated_listing_price": 285,
-        "updated_at": "2026-11-23T08:54:09.000000Z",
-        "updated_at_label": "23 Nov 2026, 02:24 PM IST"
+        "subject_to_sauda": "29600",
+        "estimated_listing_price": 300,
+        "updated_at": "2026-11-22T15:30:07.000000Z",
+        "updated_at_label": "22 Nov 2026, 09:00 PM IST"
       },
-      "subscription_total": "80.14",
+      "subscription_total": "11.96",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
