@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9172,
+      "title": "Persistent Systems Share Price Rises 4%: RSI Momentum & Institutional Shift",
+      "link": "https://ipobulletin.com/2026/11/persistent-systems-share-price-rises.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 02:58:33 AM IST"
+    },
+    {
       "id": 9166,
       "title": "Global Markets: AI Tech Selloff Tests Asian Equities as Gold Hits $3,575",
       "link": "https://ipobulletin.com/2026/11/global-markets-ai-tech-selloff.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/us-treasury-yields-fall-below.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-22 06:59:52 AM IST"
-    },
-    {
-      "id": 7664,
-      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: 48% Day 2 Bids, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-22 06:59:52 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-23 01:58:47 AM IST",
+  "last_updated_at": "2026-11-23 02:58:33 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 01:58:47 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 02:58:33 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-23T08:28:33+05:30",
+      "outcome": "published",
+      "reason": "#9172",
+      "run_id": "45103033753",
+      "run_number": "2157",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 81,
+        "posts": [
+          9172
+        ]
+      }
+    },
     {
       "at": "2026-11-23T07:28:47+05:30",
       "outcome": "published",
@@ -1234,25 +1253,6 @@
         "candidates": 174,
         "posts": [
           8785
-        ]
-      }
-    },
-    {
-      "at": "2026-11-19T12:28:55+05:30",
-      "outcome": "published",
-      "reason": "#8778",
-      "run_id": "44475858066",
-      "run_number": "2092",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          8778
         ]
       }
     }
