@@ -557,6 +557,12 @@
   "updated": "2026-10-21",
   "what_it_does": "engineers in hard hats and safety vests inspecting water treatment plant machinery with pipes and tanks"
  },
+ "sg mart": {
+  "confidence": "high",
+  "sector": "building_materials",
+  "updated": "2026-11-23",
+  "what_it_does": "forklift operators loading heavy steel beams and building materials inside a massive wholesale warehouse"
+ },
  "shellz india": {
   "confidence": "high",
   "sector": "food_manufacturing",

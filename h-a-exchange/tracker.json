@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9254,
+      "title": "SG Mart Shares Drop 5% Post All-Time High: Board to Mull Funds Nov 26",
+      "link": "https://ipobulletin.com/2026/11/sg-mart-shares-drop-post.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 01:59:01 PM IST"
+    },
+    {
       "id": 9246,
       "title": "France Fiscal Reform: Macron Constitutional Budget Cap & Market Impact",
       "link": "https://ipobulletin.com/2026/11/france-fiscal-reform-macron-constitutional.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/global-markets-ai-tech-selloff.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-23 01:58:47 AM IST"
-    },
-    {
-      "id": 9154,
-      "title": "ASBA in IPO Bidding: How Bank Lien, UPI Mandate & Funds Blocking Work",
-      "link": "https://ipobulletin.com/2026/11/asba-ipo-bidding-bank-lien.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-22 04:04:25 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-23 01:00:29 PM IST",
+  "last_updated_at": "2026-11-23 01:59:01 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 01:00:29 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 01:59:01 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-23T19:29:01+05:30",
+      "outcome": "published",
+      "reason": "#9254",
+      "run_id": "45188934421",
+      "run_number": "2169",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          9254
+        ]
+      }
+    },
     {
       "at": "2026-11-23T18:30:29+05:30",
       "outcome": "published",
@@ -1242,25 +1261,6 @@
         "candidates": 178,
         "posts": [
           8867
-        ]
-      }
-    },
-    {
-      "at": "2026-11-20T08:29:00+05:30",
-      "outcome": "published",
-      "reason": "#8860",
-      "run_id": "44664307913",
-      "run_number": "2106",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 174,
-        "posts": [
-          8860
         ]
       }
     }
