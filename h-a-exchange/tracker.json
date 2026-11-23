@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9201,
+      "title": "APL Apollo Slumps 15% as Tata Steel Weighs ₹15,511 Cr Stake Acquisition",
+      "link": "https://ipobulletin.com/2026/11/apl-apollo-slumps-as-tata.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 06:58:31 AM IST"
+    },
+    {
       "id": 9194,
       "title": "Maruti Suzuki Share Price Rallies 14%: Price Hike Impact & Margin Outlook",
       "link": "https://ipobulletin.com/2026/11/maruti-suzuki-share-price-rallies.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-22 10:57:49 AM IST"
-    },
-    {
-      "id": 9112,
-      "title": "IPO Extension & Withdrawal Rules: What SEBI Mandates for Retail Bids",
-      "link": "https://ipobulletin.com/2026/11/ipo-extension-withdrawal-rules-what.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-22 10:02:35 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-23 06:00:04 AM IST",
+  "last_updated_at": "2026-11-23 06:58:31 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 06:00:04 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 06:58:31 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-23T12:28:31+05:30",
+      "outcome": "published",
+      "reason": "#9201",
+      "run_id": "45127554123",
+      "run_number": "2161",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 102,
+        "posts": [
+          9201
+        ]
+      }
+    },
     {
       "at": "2026-11-23T11:30:04+05:30",
       "outcome": "published",
@@ -1234,25 +1253,6 @@
         "candidates": 168,
         "posts": [
           8811
-        ]
-      }
-    },
-    {
-      "at": "2026-11-19T16:32:05+05:30",
-      "outcome": "published",
-      "reason": "#8805",
-      "run_id": "44510272368",
-      "run_number": "2097",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170,
-        "posts": [
-          8805
         ]
       }
     }
