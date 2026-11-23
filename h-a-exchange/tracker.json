@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9166,
+      "title": "Global Markets: AI Tech Selloff Tests Asian Equities as Gold Hits $3,575",
+      "link": "https://ipobulletin.com/2026/11/global-markets-ai-tech-selloff.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 01:58:47 AM IST"
+    },
+    {
       "id": 9154,
       "title": "ASBA in IPO Bidding: How Bank Lien, UPI Mandate & Funds Blocking Work",
       "link": "https://ipobulletin.com/2026/11/asba-ipo-bidding-bank-lien.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-22 06:59:52 AM IST"
-    },
-    {
-      "id": 9083,
-      "title": "Reliance Brands FY26 Results: Loss Narrows to ₹137 Cr on ₹3,391 Cr Revenue",
-      "link": "https://ipobulletin.com/2026/11/reliance-brands-fy26-results-loss.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-22 05:59:37 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-22 04:04:25 PM IST",
+  "last_updated_at": "2026-11-23 01:58:47 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-22 04:04:25 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 01:58:47 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-23T07:28:47+05:30",
+      "outcome": "published",
+      "reason": "#9166",
+      "run_id": "45097357527",
+      "run_number": "2156",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 68,
+        "posts": [
+          9166
+        ]
+      }
+    },
     {
       "at": "2026-11-22T22:53:20+05:30",
       "outcome": "published",
@@ -1234,26 +1253,6 @@
         "candidates": 175,
         "posts": [
           8778
-        ]
-      }
-    },
-    {
-      "at": "2026-11-19T11:31:06+05:30",
-      "outcome": "published",
-      "reason": "#8054, #8771",
-      "run_id": "44468594376",
-      "run_number": "2091",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          8054,
-          8771
         ]
       }
     }
