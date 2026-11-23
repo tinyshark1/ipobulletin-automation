@@ -1,44 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-07T06:59:59",
-   "slug": "wall-street-tech-plunge-what",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "e6c3d3d3a28bd98f",
-   "story": "market_wrap",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Indore",
-   "shot": "low-angle shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WALL STREET TECH \u00b7 MARKET OUTLOOK"
-  },
-  {
-   "date": "2026-11-07T08:08:13",
-   "slug": "listing-day-price-bands-sebi",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0b3011198d86a364",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "sector:exchanges:0",
-   "setting": "in Delhi NCR",
-   "shot": "eye-level candid shot",
-   "light": "cool fluorescent office light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-07T10:59:47",
    "slug": "bse-momentum-nine-stocks-surge",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2811,60 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "TAKE \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-23T16:00:06",
+   "slug": "bisleri-fssai-scanner-packaged-water",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "dcd88d8dade3fb69",
+   "story": "ipo_open",
+   "sector": "fmcg",
+   "scene_id": "product:fmcg",
+   "setting": "in Bengaluru",
+   "shot": "high-angle overhead shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "neat rows of unbranded shampoo, soap and detergent packs on a supermarket shelf",
+   "hint_source": "keyword",
+   "hint_sector": "fmcg",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BISLERI UNDER FSSAI SCANNER \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-23T16:02:51",
+   "slug": "ipo-grading-india-sebi-scale",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "747c7c7a67666c6d",
+   "story": "guide",
+   "sector": "retail",
+   "scene_id": "story:guide:1",
+   "setting": "in Chennai",
+   "shot": "close-up detail shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 12.813
+  "2026-11": 12.947
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 195
+  "2026-11": 197
  },
- "provider_seq": 453,
+ "provider_seq": 455,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.089
+  "2026-11": 0.0894
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 122,
+   "vision": 123,
    "profile": 67
   }
  }

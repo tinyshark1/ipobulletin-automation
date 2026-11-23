@@ -2,6 +2,34 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9273,
+      "title": "IPO Grading in India: How SEBI Scale Works, History & Retail Impact",
+      "link": "https://ipobulletin.com/2026/11/ipo-grading-india-sebi-scale.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 04:02:58 PM IST"
+    },
+    {
+      "id": 9271,
+      "title": "Bisleri Under FSSAI Scanner: Packaged Water Row & FMCG Sector Impact",
+      "link": "https://ipobulletin.com/2026/11/bisleri-fssai-scanner-packaged-water.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 04:02:58 PM IST"
+    },
+    {
+      "id": 8054,
+      "title": "[LIVING UPDATE] Indian Rupee Slips 0.3%: State Debt Supply & $92 Crude Pressure Bonds",
+      "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-7-paise-to-93-70-against-us-dollar-in-early-trade/articleshow/135726644.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 04:02:58 PM IST"
+    },
+    {
+      "id": 8875,
+      "title": "[LIVING UPDATE] Foodlink F&B Holdings IPO: ₹361 Cr Issue, Price Band ₹181–₹191 & GMP",
+      "link": "https://ipocentral.in/foodlink-f-b-holdings-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 04:02:58 PM IST"
+    },
+    {
       "id": 9262,
       "title": "IPO Demand Trends: Crystal Crop, Issue Size, Dates & DRHP Details",
       "link": "https://ipobulletin.com/2026/11/ipo-demand-trends-crystal-crop.html",
@@ -77,42 +105,36 @@
       "link": "https://ipobulletin.com/2026/11/india-auto-retail-surges-25l.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-23 07:58:57 AM IST"
-    },
-    {
-      "id": 9201,
-      "title": "APL Apollo Slumps 15% as Tata Steel Weighs ₹15,511 Cr Stake Acquisition",
-      "link": "https://ipobulletin.com/2026/11/apl-apollo-slumps-as-tata.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-23 06:58:31 AM IST"
-    },
-    {
-      "id": 9194,
-      "title": "Maruti Suzuki Share Price Rallies 14%: Price Hike Impact & Margin Outlook",
-      "link": "https://ipobulletin.com/2026/11/maruti-suzuki-share-price-rallies.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-23 06:00:04 AM IST"
-    },
-    {
-      "id": 7664,
-      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-23 04:57:46 AM IST"
-    },
-    {
-      "id": 9180,
-      "title": "APL Apollo Tubes Plunges 10%: Inside Tata Steel's ₹15,511 Cr Acquisition",
-      "link": "https://ipobulletin.com/2026/11/apl-apollo-tubes-plunges-inside.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-23 03:58:43 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-23 03:01:05 PM IST",
+  "last_updated_at": "2026-11-23 04:02:58 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 03:01:05 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 04:02:58 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-23T21:32:58+05:30",
+      "outcome": "published",
+      "reason": "#8875, #8054, #9271, #9273",
+      "run_id": "45210852959",
+      "run_number": "2171",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 172,
+        "posts": [
+          8875,
+          8054,
+          9271,
+          9273
+        ]
+      }
+    },
     {
       "at": "2026-11-23T20:31:05+05:30",
       "outcome": "published",
@@ -1242,26 +1264,6 @@
         "posts": [
           8223,
           8883
-        ]
-      }
-    },
-    {
-      "at": "2026-11-20T10:29:15+05:30",
-      "outcome": "published",
-      "reason": "#8054, #8875",
-      "run_id": "44677709124",
-      "run_number": "2108",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          8054,
-          8875
         ]
       }
     }
