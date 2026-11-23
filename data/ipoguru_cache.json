@@ -1,23 +1,23 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-11-22T21:25:40.249096+05:30",
-    "last_call_timestamp": "2026-11-22T21:25:40.249096+05:30",
+    "updated_at": "2026-11-24T01:19:57.354429+05:30",
+    "last_call_timestamp": "2026-11-24T01:19:57.354429+05:30",
     "calls_today": 2,
-    "call_date_ist": "2026-11-22",
+    "call_date_ist": "2026-11-24",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
     "attribution_url": "https://www.ipoguru.in/",
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
-    "ipos_stale_since": null,
+    "ipos_stale_since": "2026-11-24T01:18:55.354429+05:30",
     "last_good_counts": {
       "ipos": 2,
       "gmp": 2
     },
     "calendar_date_ist": "2026-11-22",
     "calendar_updated_at": "2026-11-22T21:24:38.249096+05:30",
-    "gmp_stale_since": null
+    "gmp_stale_since": "2026-11-24T01:19:57.354429+05:30"
   },
   "gmp": [
     {
