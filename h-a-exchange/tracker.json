@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9233,
+      "title": "Nifty 50 Dips Below 25,350: Why Sensex Lost 1,484 Points Today",
+      "link": "https://ipobulletin.com/2026/11/nifty-dips-below-sensex-lost.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 10:59:25 AM IST"
+    },
+    {
+      "id": 8997,
+      "title": "[LIVING UPDATE] Shree Siddhivinayak Greentech IPO: Pipeline Review, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQjdKdzM1dGR4N3lXOE5aY19WVWdhMFJaeElkeVdaLXcyOThOaHVycVJXS011V3VMWXE3YlphZmhEWlVHRl9yRmkzTWNqTmRaMHluZG1NWEF1NXAxb0d1OG1fZnV5UHhZamJDSkFUVDZiMXlnMHJSMWFCd1Y3UVBmMnZQRjlvUUNoY0VXSW1nVXVSQWdaTlRrbUZOZw?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-23 10:59:25 AM IST"
+    },
+    {
       "id": 9225,
       "title": "APL Apollo, Tata Power Hit 52-Week Lows: BSE Selloff & Valuation Analysis",
       "link": "https://ipobulletin.com/2026/11/apl-apollo-tata-power-hit.html",
@@ -91,28 +105,34 @@
       "link": "https://ipocentral.in/foodlink-f-b-holdings-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-22 04:04:25 PM IST"
-    },
-    {
-      "id": 9145,
-      "title": "Why These 5 Penny Stocks Crashed 68%: Financial Risks & What Investors Must Do",
-      "link": "https://ipobulletin.com/2026/11/penny-stocks-crashed-financial-risks.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-22 02:59:52 PM IST"
-    },
-    {
-      "id": 9143,
-      "title": "CII Vision 2047: Inside the 15 Reforms for India's $26.5T Goal",
-      "link": "https://ipobulletin.com/2026/11/cii-vision-inside-reforms-india.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-22 02:59:52 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-23 09:59:03 AM IST",
+  "last_updated_at": "2026-11-23 10:59:25 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 09:59:03 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-23 10:59:25 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-23T16:29:25+05:30",
+      "outcome": "published",
+      "reason": "#8997, #9233",
+      "run_id": "45160617549",
+      "run_number": "2166",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 124,
+        "posts": [
+          8997,
+          9233
+        ]
+      }
+    },
     {
       "at": "2026-11-23T15:29:03+05:30",
       "outcome": "published",
@@ -1244,15 +1264,6 @@
           8847
         ]
       }
-    },
-    {
-      "at": "2026-11-19T21:41:59+05:30",
-      "outcome": "failed",
-      "reason": "run ended (cancelled) without recording an outcome; see the run log",
-      "run_id": "44560492649",
-      "run_number": "2102",
-      "event": "workflow_dispatch",
-      "source": "wp-observer"
     }
   ]
 }
