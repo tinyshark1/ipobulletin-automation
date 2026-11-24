@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9290,
+      "title": "Asian Markets Surge 8%: What Nvidia's $1 Trillion Rebound Signals",
+      "link": "https://ipobulletin.com/2026/11/asian-markets-surge-what-nvidia.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-24 02:58:54 AM IST"
+    },
+    {
       "id": 9283,
       "title": "SEBI 90% IPO Rule Explained: Failed Issues, ASBA Unblocking & Timelines",
       "link": "https://ipobulletin.com/2026/11/sebi-ipo-rule-explained-failed.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQjdKdzM1dGR4N3lXOE5aY19WVWdhMFJaeElkeVdaLXcyOThOaHVycVJXS011V3VMWXE3YlphZmhEWlVHRl9yRmkzTWNqTmRaMHluZG1NWEF1NXAxb0d1OG1fZnV5UHhZamJDSkFUVDZiMXlnMHJSMWFCd1Y3UVBmMnZQRjlvUUNoY0VXSW1nVXVSQWdaTlRrbUZOZw?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-23 10:59:25 AM IST"
-    },
-    {
-      "id": 9225,
-      "title": "APL Apollo, Tata Power Hit 52-Week Lows: BSE Selloff & Valuation Analysis",
-      "link": "https://ipobulletin.com/2026/11/apl-apollo-tata-power-hit.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-23 09:59:03 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-24 02:03:16 AM IST",
+  "last_updated_at": "2026-11-24 02:58:54 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-24 02:03:16 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-24 02:58:54 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-24T08:28:54+05:30",
+      "outcome": "published",
+      "reason": "#9290",
+      "run_id": "45315983962",
+      "run_number": "2174",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          9290
+        ]
+      }
+    },
     {
       "at": "2026-11-24T07:33:16+05:30",
       "outcome": "published",
@@ -1246,25 +1265,6 @@
         "candidates": 175,
         "posts": [
           8896
-        ]
-      }
-    },
-    {
-      "at": "2026-11-20T12:29:53+05:30",
-      "outcome": "published",
-      "reason": "#8889",
-      "run_id": "44691339570",
-      "run_number": "2110",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          8889
         ]
       }
     }

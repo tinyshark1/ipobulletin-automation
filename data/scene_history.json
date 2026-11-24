@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-07T10:59:47",
-   "slug": "bse-momentum-nine-stocks-surge",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1d3d265637272717",
-   "story": "market_wrap",
-   "sector": "exchanges",
-   "scene_id": "story:market_wrap:2",
-   "setting": "in Kochi",
-   "shot": "eye-level candid shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-07T12:05:06",
    "slug": "ipo-refund-mechanics-understanding-upi",
    "model": "gemini-2.5-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-24T02:58:47",
+   "slug": "asian-markets-surge-what-nvidia",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "131b59550b733131",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "story:stock_move:1",
+   "setting": "in Hyderabad",
+   "shot": "close-up detail shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 12.947
+  "2026-11": 13.014
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 197
+  "2026-11": 198
  },
- "provider_seq": 455,
+ "provider_seq": 456,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0894
