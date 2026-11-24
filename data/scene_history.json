@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-08T02:04:18",
-   "slug": "sme-ipo-market-makers-mandatory",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "6f7f776b4f1f4f3b",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "story:guide:0",
-   "setting": "in Indore",
-   "shot": "close-up detail shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-08T04:02:58",
    "slug": "navigating-ipo-allotment-step-by-step-verification",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "US DOLLAR INDEX NEAR 20 \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-24T09:01:30",
+   "slug": "ipo-application-checklist-asba-limits",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "717978397b6b46d6",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Coimbatore",
+   "shot": "eye-level candid shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 13.148
+  "2026-11": 13.215
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 200
+  "2026-11": 201
  },
- "provider_seq": 458,
+ "provider_seq": 459,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.09

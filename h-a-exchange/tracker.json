@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9330,
+      "title": "IPO Application Checklist: ASBA Limits, Lot Math & T+3 Timelines",
+      "link": "https://ipobulletin.com/2026/11/ipo-application-checklist-asba-limits.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-24 09:01:35 AM IST"
+    },
+    {
       "id": 9324,
       "title": "US Dollar Index Near 20-Month High: What Fed Rate Bets Mean for Equities",
       "link": "https://ipobulletin.com/2026/11/us-dollar-index-near-20-month.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/ipo-grading-india-sebi-scale.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-23 04:02:58 PM IST"
-    },
-    {
-      "id": 9271,
-      "title": "Bisleri Under FSSAI Scanner: Packaged Water Row & FMCG Sector Impact",
-      "link": "https://ipobulletin.com/2026/11/bisleri-fssai-scanner-packaged-water.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-23 04:02:58 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-24 08:00:07 AM IST",
+  "last_updated_at": "2026-11-24 09:01:35 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-24 08:00:07 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-24 09:01:35 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-24T14:31:35+05:30",
+      "outcome": "published",
+      "reason": "#9330",
+      "run_id": "45360533831",
+      "run_number": "2180",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 4,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          9330
+        ]
+      }
+    },
     {
       "at": "2026-11-24T13:30:07+05:30",
       "outcome": "published",
@@ -1240,25 +1259,6 @@
         "candidates": 175,
         "posts": [
           8934
-        ]
-      }
-    },
-    {
-      "at": "2026-11-20T18:30:19+05:30",
-      "outcome": "published",
-      "reason": "#8928",
-      "run_id": "44740015817",
-      "run_number": "2117",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 169,
-        "posts": [
-          8928
         ]
       }
     }

@@ -178,6 +178,14 @@
   "name": "Eventions Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=EVENTIONS&series=SME&type=Past"
  },
+ "foodlinkfandbholdings": {
+  "dates": [
+   "2026-11-26",
+   "2026-11-30"
+  ],
+  "name": "Foodlink F&B Holdings (India) Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FOODLINK&series=EQ&type=Upcoming"
+ },
  "fusioncx": {
   "dates": [
    "2026-10-14",
@@ -328,7 +336,7 @@
    "2026-11-23"
   ],
   "name": "Mahanadi Coalfields Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MAHACOAL&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MAHACOAL&series=EQ&type=Past"
  },
  "manikaplastech": {
   "dates": [
@@ -720,7 +728,7 @@
    "2026-11-23"
   ],
   "name": "Watrana Rentals Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=WATRANA&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=WATRANA&series=SME&type=Past"
  },
  "zetwerkmanufacturingbusinesses": {
   "dates": [
