@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-08T07:00:02",
-   "slug": "jio-financial-q2-results-net",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "34101a3a234777ee",
-   "story": "results",
-   "sector": "nbfc",
-   "scene_id": "product:nbfc",
-   "setting": "in Ahmedabad",
-   "shot": "eye-level candid shot",
-   "light": "warm tungsten interior light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "bank loan officers reviewing financial portfolio charts on desktop computers in an office",
-   "hint_source": "profile",
-   "hint_sector": "nbfc",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "JIO FINANCIAL Q2 RESULTS: NET \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-08T07:56:25",
    "slug": "pradeepit-global-consulting-ipo-drhp",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INDIA LABOUR SURVEY OVERHAUL \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-24T13:58:41",
+   "slug": "indian-pe-vc-deals-hit",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3d7c5e1e1edcf93d",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:3",
+   "setting": "in Bengaluru",
+   "shot": "medium shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INDIAN PE/VC DEALS HIT \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 13.349
+  "2026-11": 13.416
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 203
+  "2026-11": 204
  },
- "provider_seq": 461,
+ "provider_seq": 462,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0916
+  "2026-11": 0.0922
  },
  "extra_calls": {
   "2026-10": {
@@ -2873,7 +2873,7 @@
   },
   "2026-11": {
    "vision": 124,
-   "profile": 70
+   "profile": 71
   }
  }
 }

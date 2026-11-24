@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9366,
+      "title": "Indian PE/VC Deals Hit $8.7 Billion: What 5-Year Peak Signals for Markets",
+      "link": "https://ipobulletin.com/2026/11/indian-pe-vc-deals-hit.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-24 01:58:47 PM IST"
+    },
+    {
       "id": 9360,
       "title": "Fed Inflation Warning vs Global AI Boom: Asian Tech Stocks Jump 9%",
       "link": "https://ipobulletin.com/2026/11/fed-inflation-warning-vs-global.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQjdKdzM1dGR4N3lXOE5aY19WVWdhMFJaeElkeVdaLXcyOThOaHVycVJXS011V3VMWXE3YlphZmhEWlVHRl9yRmkzTWNqTmRaMHluZG1NWEF1NXAxb0d1OG1fZnV5UHhZamJDSkFUVDZiMXlnMHJSMWFCd1Y3UVBmMnZQRjlvUUNoY0VXSW1nVXVSQWdaTlRrbUZOZw?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-24 05:59:15 AM IST"
-    },
-    {
-      "id": 7664,
-      "title": "[LIVING UPDATE] Mahanadi Coalfields IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yX2JUTl9ZVUlGT0tVVjdkWFpoNW1SOUpTUW5fRzB1UnBOdER4akYwendmc1RLNXBScjZtYWM5MTdkRFFpbDVqaktrVDhqYUt3MnNDVUFtLUkyeEJEMFdTdVNuRHM5dWlXWW9KM1dR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-24 04:57:48 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-24 12:59:42 PM IST",
+  "last_updated_at": "2026-11-24 01:58:47 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-24 12:59:42 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-24 01:58:47 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-24T19:28:47+05:30",
+      "outcome": "published",
+      "reason": "#9366",
+      "run_id": "45408670932",
+      "run_number": "2186",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 174,
+        "posts": [
+          9366
+        ]
+      }
+    },
     {
       "at": "2026-11-24T18:29:42+05:30",
       "outcome": "published",
@@ -1240,25 +1259,6 @@
         "candidates": 175,
         "posts": [
           8974
-        ]
-      }
-    },
-    {
-      "at": "2026-11-21T09:31:25+05:30",
-      "outcome": "published",
-      "reason": "#8968",
-      "run_id": "44863633586",
-      "run_number": "2123",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          8968
         ]
       }
     }
