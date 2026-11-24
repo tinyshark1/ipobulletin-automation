@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-07T14:03:11",
-   "slug": "pre-ipo-lock-in-expiry-explained-sebi",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "757565747c466525",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "story:guide:1",
-   "setting": "in Kolkata",
-   "shot": "over-the-shoulder shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-08T02:04:18",
    "slug": "sme-ipo-market-makers-mandatory",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "CRUDE OIL \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-24T08:00:02",
+   "slug": "us-dollar-index-near-20-month",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "ac2822506e363331",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "story:ipo_open:1",
+   "setting": "in Kochi",
+   "shot": "over-the-shoulder shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "US DOLLAR INDEX NEAR 20 \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 13.081
+  "2026-11": 13.148
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 199
+  "2026-11": 200
  },
- "provider_seq": 457,
+ "provider_seq": 458,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0894
+  "2026-11": 0.09
  },
  "extra_calls": {
   "2026-10": {
@@ -2873,7 +2873,7 @@
   },
   "2026-11": {
    "vision": 123,
-   "profile": 67
+   "profile": 68
   }
  }
 }
