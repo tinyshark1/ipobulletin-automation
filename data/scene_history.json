@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-08T04:59:00",
-   "slug": "nifty-reclaims-muhurat-trading-setups",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7f37960e76d3031f",
-   "story": "market_wrap",
-   "sector": "exchanges",
-   "scene_id": "story:market_wrap:1",
-   "setting": "in Lucknow",
-   "shot": "eye-level candid shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-08T07:00:02",
    "slug": "jio-financial-q2-results-net",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SMALL-CAP STOCKS UNDER : 32% M \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-24T11:58:27",
+   "slug": "india-labour-survey-overhaul-plfs",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "de1edc8dc5945161",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:government_administration",
+   "setting": "in Delhi NCR",
+   "shot": "eye-level candid shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "government statisticians reviewing national employment data and labor charts on computer screens",
+   "hint_source": "profile",
+   "hint_sector": "government_administration",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INDIA LABOUR SURVEY OVERHAUL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 13.282
+  "2026-11": 13.349
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 202
+  "2026-11": 203
  },
- "provider_seq": 460,
+ "provider_seq": 461,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0906
+  "2026-11": 0.0916
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 123,
-   "profile": 69
+   "vision": 124,
+   "profile": 70
   }
  }
 }

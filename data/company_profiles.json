@@ -275,6 +275,12 @@
   "updated": "2026-11-06",
   "what_it_does": "financial traders in a trading floor looking at stock charts on computer screens"
  },
+ "india labour survey overhaul": {
+  "confidence": "high",
+  "sector": "government_administration",
+  "updated": "2026-11-24",
+  "what_it_does": "government statisticians reviewing national employment data and labor charts on computer screens"
+ },
  "india s us treasury holdings what": {
   "confidence": "high",
   "sector": "banking_finance",
