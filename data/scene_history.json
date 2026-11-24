@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-07T12:05:06",
-   "slug": "ipo-refund-mechanics-understanding-upi",
-   "model": "gemini-2.5-flash-image",
-   "dhash": "79595d066b697171",
-   "story": "guide",
-   "sector": "fintech_payments",
-   "scene_id": "sector:fintech_payments:0",
-   "setting": "in Ahmedabad",
-   "shot": "wide establishing shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-07T14:03:11",
    "slug": "pre-ipo-lock-in-expiry-explained-sebi",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-24T05:59:09",
+   "slug": "crude-oil-near-3-month-low",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "aaaa8ca40c0d8c84",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:0",
+   "setting": "in Kochi",
+   "shot": "close-up detail shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "CRUDE OIL \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 13.014
+  "2026-11": 13.081
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 198
+  "2026-11": 199
  },
- "provider_seq": 456,
+ "provider_seq": 457,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0894
