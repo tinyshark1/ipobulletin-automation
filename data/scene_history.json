@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-08T04:02:58",
-   "slug": "navigating-ipo-allotment-step-by-step-verification",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "f3e16163ebe3e372",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:1",
-   "setting": "in Ahmedabad",
-   "shot": "low-angle shot",
-   "light": "cool fluorescent office light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-08T04:59:00",
    "slug": "nifty-reclaims-muhurat-trading-setups",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-24T10:47:48",
+   "slug": "small-cap-stocks-monthly-gain-circuit",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6b6252464fcbce00",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "story:ipo_open:3",
+   "setting": "in Lucknow",
+   "shot": "wide establishing shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SMALL-CAP STOCKS UNDER : 32% M \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 13.215
+  "2026-11": 13.282
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 201
+  "2026-11": 202
  },
- "provider_seq": 459,
+ "provider_seq": 460,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.09
+  "2026-11": 0.0906
  },
  "extra_calls": {
   "2026-10": {
@@ -2873,7 +2873,7 @@
   },
   "2026-11": {
    "vision": 123,
-   "profile": 68
+   "profile": 69
   }
  }
 }
