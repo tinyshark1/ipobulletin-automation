@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9386,
+      "title": "IPO Price Band Revision: SEBI Rules, Working Day Extension & Impact",
+      "link": "https://ipobulletin.com/2026/11/ipo-price-band-revision-sebi.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-24 04:04:39 PM IST"
+    },
+    {
+      "id": 9381,
+      "title": "Airpro Technology IPO: Networking Brand Files Draft Papers, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/2026/11/airpro-technology-ipo-networking-brand.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-24 04:04:39 PM IST"
+    },
+    {
       "id": 9375,
       "title": "Nasdaq Tech Slump: Why Anthropic Dropped 8% & AI Valuations Face Pressure",
       "link": "https://ipobulletin.com/2026/11/nasdaq-tech-slump-anthropic-dropped.html",
@@ -91,28 +105,36 @@
       "link": "https://ipobulletin.com/2026/11/take-share-price-rallies-q2.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-24 07:00:56 AM IST"
-    },
-    {
-      "id": 8997,
-      "title": "[LIVING UPDATE] Shree Siddhivinayak Greentech IPO: Key Details, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQjdKdzM1dGR4N3lXOE5aY19WVWdhMFJaeElkeVdaLXcyOThOaHVycVJXS011V3VMWXE3YlphZmhEWlVHRl9yRmkzTWNqTmRaMHluZG1NWEF1NXAxb0d1OG1fZnV5UHhZamJDSkFUVDZiMXlnMHJSMWFCd1Y3UVBmMnZQRjlvUUNoY0VXSW1nVXVSQWdaTlRrbUZOZw?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-24 07:00:56 AM IST"
-    },
-    {
-      "id": 8875,
-      "title": "[LIVING UPDATE] Foodlink F&B Holdings IPO: ₹361 Cr Issue, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/foodlink-f-b-holdings-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-24 07:00:56 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-24 02:59:32 PM IST",
+  "last_updated_at": "2026-11-24 04:04:39 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-24 02:59:32 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-24 04:04:39 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-24T21:34:39+05:30",
+      "outcome": "published",
+      "reason": "#9381, #9386",
+      "run_id": "45431320592",
+      "run_number": "2188",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 3,
+        "drafts": [
+          9384
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 171,
+        "posts": [
+          9381,
+          9386
+        ]
+      }
+    },
     {
       "at": "2026-11-24T20:29:32+05:30",
       "outcome": "published",
@@ -1241,25 +1263,6 @@
         "candidates": 169,
         "posts": [
           8984
-        ]
-      }
-    },
-    {
-      "at": "2026-11-21T11:29:40+05:30",
-      "outcome": "published",
-      "reason": "#8979",
-      "run_id": "44873181341",
-      "run_number": "2125",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166,
-        "posts": [
-          8979
         ]
       }
     }

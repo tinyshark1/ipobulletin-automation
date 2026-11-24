@@ -17,6 +17,12 @@
   "updated": "2026-10-15",
   "what_it_does": "stock market traders watching multiple computer screens displaying real-time financial charts and data"
  },
+ "airpro technology": {
+  "confidence": "high",
+  "sector": "hardware",
+  "updated": "2026-11-24",
+  "what_it_does": "technicians assembling ethernet switches and wireless access points at a networking hardware assembly workbench"
+ },
  "airtel money": {
   "confidence": "high",
   "sector": "mobile_payments",
