@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-08T07:56:25",
-   "slug": "pradeepit-global-consulting-ipo-drhp",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "d30f1f4b891f6688",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "story:ipo_open:0",
-   "setting": "in Hyderabad",
-   "shot": "close-up detail shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SEBI \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-08T09:58:43",
    "slug": "icici-bank-divi-s-labs",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INDIAN PE/VC DEALS HIT \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-24T14:58:41",
+   "slug": "south-indian-bank-rbi-nod",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "10191435a5e8c986",
+   "story": "regulation",
+   "sector": "banking",
+   "scene_id": "sector:banking:0",
+   "setting": "in Bengaluru",
+   "shot": "eye-level candid shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "RBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 13.416
+  "2026-11": 13.483
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 204
+  "2026-11": 205
  },
- "provider_seq": 462,
+ "provider_seq": 463,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0922
