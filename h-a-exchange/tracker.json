@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9466,
+      "title": "SEBI Client KYC Overhaul: Centralised KRA Data & December 24 Implementation",
+      "link": "https://ipobulletin.com/2026/11/sebi-client-kyc-overhaul-centralised.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-25 12:58:37 PM IST"
+    },
+    {
       "id": 9461,
       "title": "PhonePe IPO: ₹14,000 Cr Issue Size, $15 Billion Valuation & Timeline",
       "link": "https://ipobulletin.com/2026/11/phonepe-ipo-issue-size-billion.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/airpro-technology-ipo-networking-brand.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-24 04:04:39 PM IST"
-    },
-    {
-      "id": 9375,
-      "title": "Nasdaq Tech Slump: Why Anthropic Dropped 8% & AI Valuations Face Pressure",
-      "link": "https://ipobulletin.com/2026/11/nasdaq-tech-slump-anthropic-dropped.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-24 02:59:32 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-25 11:59:44 AM IST",
+  "last_updated_at": "2026-11-25 12:58:37 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-25 11:59:44 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-25 12:58:37 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-25T18:28:37+05:30",
+      "outcome": "published",
+      "reason": "#9466",
+      "run_id": "45618594916",
+      "run_number": "2203",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 164,
+        "posts": [
+          9466
+        ]
+      }
+    },
     {
       "at": "2026-11-25T17:29:44+05:30",
       "outcome": "published",
@@ -1242,25 +1261,6 @@
         "candidates": 159,
         "posts": [
           9062
-        ]
-      }
-    },
-    {
-      "at": "2026-11-22T07:29:22+05:30",
-      "outcome": "published",
-      "reason": "#9056",
-      "run_id": "44973759905",
-      "run_number": "2138",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 162,
-        "posts": [
-          9056
         ]
       }
     }
