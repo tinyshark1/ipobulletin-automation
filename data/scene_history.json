@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-09T02:02:08",
-   "slug": "asian-equities-rebound-msci-asia",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "d2432d3109693511",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "product:semiconductor",
-   "setting": "in Coimbatore",
-   "shot": "high-angle overhead shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a silicon wafer under clean-room lights with technicians in white suits",
-   "hint_source": "keyword",
-   "hint_sector": "semiconductor",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ASIAN EQUITIES REBOUND: MSCI A \u00b7 IPO"
-  },
-  {
    "date": "2026-11-09T03:02:00",
    "slug": "nifty-technical-breakout-stocks-cross",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "EUROPEAN EQUITIES \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-25T04:59:04",
+   "slug": "brokerage-stocks-focus-sebi-mtf",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4b33b793120444d7",
+   "story": "results",
+   "sector": "exchanges",
+   "scene_id": "story:results:0",
+   "setting": "in Ahmedabad",
+   "shot": "high-angle overhead shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 13.751
+  "2026-11": 13.818
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 209
+  "2026-11": 210
  },
- "provider_seq": 467,
+ "provider_seq": 468,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.094
