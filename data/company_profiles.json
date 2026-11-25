@@ -575,6 +575,12 @@
   "updated": "2026-10-13",
   "what_it_does": "economists at desks with computers, charts, and financial newspapers, discussing market data"
  },
+ "schaeffler india share price in focus": {
+  "confidence": "medium",
+  "sector": "industrial_manufacturing",
+  "updated": "2026-11-25",
+  "what_it_does": "machinist operating a cnc lathe machine in an automotive bearings manufacturing plant"
+ },
  "sfc environmental": {
   "confidence": "medium",
   "sector": "environmental_technology",

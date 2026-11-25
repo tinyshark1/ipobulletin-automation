@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9478,
+      "title": "IPO Grey Market Demystified: How Unofficial Trading Works & Risks Explained",
+      "link": "https://ipobulletin.com/2026/11/ipo-grey-market-demystified-unofficial.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-25 03:02:26 PM IST"
+    },
+    {
+      "id": 9476,
+      "title": "Schaeffler India Share Price in Focus: ₹3,188 Cr Block Deal at ₹3,400",
+      "link": "https://ipobulletin.com/2026/11/schaeffler-india-share-price-focus.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-25 03:02:26 PM IST"
+    },
+    {
       "id": 9471,
       "title": "LG Electronics India Stake Sale: ₹2,320 Cr OFS Plan & Holding Impact",
       "link": "https://ipobulletin.com/2026/11/lg-electronics-india-stake-sale.html",
@@ -91,28 +105,34 @@
       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQjdKdzM1dGR4N3lXOE5aY19WVWdhMFJaeElkeVdaLXcyOThOaHVycVJXS011V3VMWXE3YlphZmhEWlVHRl9yRmkzTWNqTmRaMHluZG1NWEF1NXAxb0d1OG1fZnV5UHhZamJDSkFUVDZiMXlnMHJSMWFCd1Y3UVBmMnZQRjlvUUNoY0VXSW1nVXVSQWdaTlRrbUZOZw?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-11-25 02:59:26 AM IST"
-    },
-    {
-      "id": 9394,
-      "title": "Lenskart Block Deal: Goldman Sachs & SocGen Buy ₹920 Cr Stake at ₹725",
-      "link": "https://ipobulletin.com/2026/11/lenskart-block-deal-goldman-sachs.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-25 01:58:56 AM IST"
-    },
-    {
-      "id": 9386,
-      "title": "IPO Price Band Revision: SEBI Rules, Working Day Extension & Impact",
-      "link": "https://ipobulletin.com/2026/11/ipo-price-band-revision-sebi.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-24 04:04:39 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-25 01:59:05 PM IST",
+  "last_updated_at": "2026-11-25 03:02:26 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-25 01:59:05 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-25 03:02:26 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-25T20:32:26+05:30",
+      "outcome": "published",
+      "reason": "#9476, #9478",
+      "run_id": "45639626548",
+      "run_number": "2205",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 3,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 165,
+        "posts": [
+          9476,
+          9478
+        ]
+      }
+    },
     {
       "at": "2026-11-25T19:29:05+05:30",
       "outcome": "published",
@@ -1242,25 +1262,6 @@
         "posts": [
           7664,
           9076
-        ]
-      }
-    },
-    {
-      "at": "2026-11-22T09:29:39+05:30",
-      "outcome": "published",
-      "reason": "#9069",
-      "run_id": "44982842006",
-      "run_number": "2140",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 155,
-        "posts": [
-          9069
         ]
       }
     }
