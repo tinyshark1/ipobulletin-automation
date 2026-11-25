@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-08T14:03:25",
-   "slug": "lending-ipo-valuations-price-to-book-outweighs",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "db5b6fc78c393d9c",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:0",
-   "setting": "in Indore",
-   "shot": "high-angle overhead shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-09T02:02:08",
    "slug": "asian-equities-rebound-msci-asia",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-25T02:59:21",
+   "slug": "european-equities-tech-selloff-deepens",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "05051dbdcb91857d",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:financial_services",
+   "setting": "in Delhi NCR",
+   "shot": "close-up detail shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "financial traders watching multiple screens with stock charts and data, some on phones",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "EUROPEAN EQUITIES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 13.684
+  "2026-11": 13.751
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 208
+  "2026-11": 209
  },
- "provider_seq": 466,
+ "provider_seq": 467,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0936
+  "2026-11": 0.094
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 126,
+   "vision": 127,
    "profile": 72
   }
  }
