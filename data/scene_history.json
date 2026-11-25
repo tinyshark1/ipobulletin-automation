@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-09T12:02:27",
-   "slug": "promoter-lock-in-rules-sebi-s",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "964437974d0b9b87",
-   "story": "guide",
-   "sector": "retail",
-   "scene_id": "sector:retail:0",
-   "setting": "in Kolkata",
-   "shot": "over-the-shoulder shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-09T12:59:14",
    "slug": "india-10-year-bond-yield-drops",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "PHONEPE \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-25T13:58:59",
+   "slug": "lg-electronics-india-stake-sale",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "339594561636b5d1",
+   "story": "ipo_open",
+   "sector": "consumer_durables",
+   "scene_id": "product:electronics_mfg",
+   "setting": "in Mumbai",
+   "shot": "close-up detail shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a circuit-board assembly line with robotic pick-and-place arms",
+   "hint_source": "keyword",
+   "hint_sector": "electronics_mfg",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "LG ELECTRONICS INDIA STAKE SAL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.153
+  "2026-11": 14.22
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 215
+  "2026-11": 216
  },
- "provider_seq": 473,
+ "provider_seq": 474,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0968
+  "2026-11": 0.0972
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 131,
+   "vision": 132,
    "profile": 74
   }
  }
