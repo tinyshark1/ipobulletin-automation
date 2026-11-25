@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-09T03:02:00",
-   "slug": "nifty-technical-breakout-stocks-cross",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "2b1e050f4f2fafbb",
-   "story": "market_wrap",
-   "sector": "exchanges",
-   "scene_id": "story:market_wrap:3",
-   "setting": "in Coimbatore",
-   "shot": "wide establishing shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-09T05:59:37",
    "slug": "voltas-shares-fell-post-q2",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SEBI \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-11-25T05:58:33",
+   "slug": "icici-bank-hit-life-high",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7175b56db5b39b98",
+   "story": "ipo_open",
+   "sector": "banking",
+   "scene_id": "product:bank",
+   "setting": "in Pune",
+   "shot": "medium shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a modern bank branch interior with counters",
+   "hint_source": "keyword",
+   "hint_sector": "bank",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WHY ICICI BANK HIT LIFE HIGH \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 13.818
+  "2026-11": 13.885
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 210
+  "2026-11": 211
  },
- "provider_seq": 468,
+ "provider_seq": 469,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.094
+  "2026-11": 0.0944
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 127,
+   "vision": 128,
    "profile": 72
   }
  }
