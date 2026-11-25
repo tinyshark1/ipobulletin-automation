@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9449,
+      "title": "Thomas Cook Shares Surge 14%: Key Drivers of the 62% Monthly Outperformance",
+      "link": "https://ipobulletin.com/2026/11/thomas-cook-shares-surge-key.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-25 09:59:58 AM IST"
+    },
+    {
       "id": 9442,
       "title": "Haldyn Glass Surges 10%: Heinz Glas Buyout & Balance Sheet Impact",
       "link": "https://ipobulletin.com/2026/11/haldyn-glass-surges-heinz-glas.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/indian-pe-vc-deals-hit.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-24 01:58:47 PM IST"
-    },
-    {
-      "id": 9360,
-      "title": "Fed Inflation Warning vs Global AI Boom: Asian Tech Stocks Jump 9%",
-      "link": "https://ipobulletin.com/2026/11/fed-inflation-warning-vs-global.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-24 12:59:42 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-25 08:59:37 AM IST",
+  "last_updated_at": "2026-11-25 09:59:58 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-25 08:59:37 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-25 09:59:58 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-25T15:29:58+05:30",
+      "outcome": "published",
+      "reason": "#9449",
+      "run_id": "45590180532",
+      "run_number": "2199",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 137,
+        "posts": [
+          9449
+        ]
+      }
+    },
     {
       "at": "2026-11-25T14:29:37+05:30",
       "outcome": "published",
@@ -1244,25 +1263,6 @@
         "posts": [
           9040,
           9042
-        ]
-      }
-    },
-    {
-      "at": "2026-11-21T19:32:19+05:30",
-      "outcome": "published",
-      "reason": "#9034",
-      "run_id": "44911368264",
-      "run_number": "2134",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 161,
-        "posts": [
-          9034
         ]
       }
     }
