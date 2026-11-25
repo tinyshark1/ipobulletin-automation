@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-09T09:59:34",
-   "slug": "data-patterns-shares-surged-q2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "2c2477c7a9311999",
-   "story": "results",
-   "sector": "defence",
-   "scene_id": "product:electronics_mfg",
-   "setting": "in Delhi NCR",
-   "shot": "close-up detail shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "defense electronics engineers assembling radar circuit boards and testing military communication hardware",
-   "hint_source": "profile",
-   "hint_sector": "electronics_mfg",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WHY DATA PATTERNS \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-09T12:02:27",
    "slug": "promoter-lock-in-rules-sebi-s",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-25T11:59:38",
+   "slug": "phonepe-ipo-issue-size-billion",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "95bdcccdc5c7c3db",
+   "story": "ipo_open",
+   "sector": "fintech_payments",
+   "scene_id": "product:fintech_payments",
+   "setting": "in Jaipur",
+   "shot": "over-the-shoulder shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "smartphone users scanning qr codes at retail store checkout counters to complete digital payments",
+   "hint_source": "profile",
+   "hint_sector": "fintech_payments",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "PHONEPE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.086
+  "2026-11": 14.153
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 214
+  "2026-11": 215
  },
- "provider_seq": 472,
+ "provider_seq": 473,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0958
+  "2026-11": 0.0968
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 130,
-   "profile": 73
+   "vision": 131,
+   "profile": 74
   }
  }
 }
