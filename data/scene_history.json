@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-09T08:39:58",
-   "slug": "gift-nifty-up-points-asian",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "002f290508010989",
-   "story": "market_wrap",
-   "sector": "exchanges",
-   "scene_id": "story:market_wrap:0",
-   "setting": "in Pune",
-   "shot": "medium shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-09T09:59:34",
    "slug": "data-patterns-shares-surged-q2",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "HALDYN GLASS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-25T11:09:07",
+   "slug": "anchor-investors-ipos-sebi-allocation",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "ef6f696be9bd2a48",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "sector:exchanges:0",
+   "setting": "in Indore",
+   "shot": "medium shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.019
+  "2026-11": 14.086
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 213
+  "2026-11": 214
  },
- "provider_seq": 471,
+ "provider_seq": 472,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0958
