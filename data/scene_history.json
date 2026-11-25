@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-09T06:58:33",
-   "slug": "nuvama-wealth-shares-focus-q2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9b8bcb576729b189",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:wealth_management",
-   "setting": "in Jaipur",
-   "shot": "over-the-shoulder shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "financial advisors in a modern conference room reviewing investment portfolios on dual computer screens",
-   "hint_source": "profile",
-   "hint_sector": "wealth_management",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WHY NUVAMA WEALTH \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-09T08:39:58",
    "slug": "gift-nifty-up-points-asian",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "L&T SHARE PRICE UP 2 \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-11-25T08:59:32",
+   "slug": "haldyn-glass-surges-heinz-glas",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "37948c2e8e9afaa6",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:manufacturing",
+   "setting": "in Ahmedabad",
+   "shot": "medium shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "factory workers inspecting molten bottles on a high speed conveyor belt",
+   "hint_source": "profile",
+   "hint_sector": "manufacturing",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "HALDYN GLASS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 13.952
+  "2026-11": 14.019
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 212
+  "2026-11": 213
  },
- "provider_seq": 470,
+ "provider_seq": 471,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0948
+  "2026-11": 0.0958
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 129,
-   "profile": 72
+   "vision": 130,
+   "profile": 73
   }
  }
 }

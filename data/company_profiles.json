@@ -215,6 +215,12 @@
   "updated": "2026-10-15",
   "what_it_does": "people exchanging cash and slips of paper in a bustling, informal outdoor setting"
  },
+ "haldyn glass": {
+  "confidence": "high",
+  "sector": "manufacturing",
+  "updated": "2026-11-25",
+  "what_it_does": "factory workers inspecting molten bottles on a high speed conveyor belt"
+ },
  "hcch": {
   "confidence": "high",
   "sector": "beverages",
