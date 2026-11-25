@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-08T12:58:45",
-   "slug": "fpi-inflows-surge-injected-as",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "64349f99a64e1c39",
-   "story": "stock_move",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Hyderabad",
-   "shot": "high-angle overhead shot",
-   "light": "bright midday light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "FPI INFLOWS \u00b7 SHARES UP"
-  },
-  {
    "date": "2026-11-08T14:03:25",
    "slug": "lending-ipo-valuations-price-to-book-outweighs",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "IIFCL \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-25T01:58:50",
+   "slug": "lenskart-block-deal-goldman-sachs",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "939c9c9949cd4a35",
+   "story": "ipo_open",
+   "sector": "retail",
+   "scene_id": "story:ipo_open:1",
+   "setting": "in Kolkata",
+   "shot": "over-the-shoulder shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 13.617
+  "2026-11": 13.684
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 207
+  "2026-11": 208
  },
- "provider_seq": 465,
+ "provider_seq": 466,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0936
