@@ -1,13 +1,4 @@
 {
- "abhhealthcare": {
-  "dates": [
-   "2026-08-24",
-   "2026-08-27",
-   "2026-09-01"
-  ],
-  "name": "ABH Healthcare Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ABH&series=SME&type=Past"
- },
  "acevector": {
   "dates": [
    "2026-09-25",
@@ -25,6 +16,22 @@
   ],
   "name": "Adroit Industries (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ADROITIND&series=EQ&type=Past"
+ },
+ "airprotechnology": {
+  "dates": [
+   "2026-11-27",
+   "2026-12-01"
+  ],
+  "name": "Airpro Technology India Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AIRPRO&series=SME&type=Upcoming"
+ },
+ "ajpackaging": {
+  "dates": [
+   "2026-12-01",
+   "2026-12-03"
+  ],
+  "name": "A J Packaging Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AJPACK&series=SME&type=Upcoming"
  },
  "annuprojects": {
   "dates": [
@@ -128,7 +135,8 @@
  "crystalcropprotection": {
   "dates": [
    "2026-11-18",
-   "2026-11-20"
+   "2026-11-20",
+   "2026-11-26"
   ],
   "name": "Crystal Crop Protection Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CRYSTALCP&series=EQ&type=Past"
@@ -184,7 +192,7 @@
    "2026-11-30"
   ],
   "name": "Foodlink F&B Holdings (India) Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FOODLINK&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FOODLINK&series=EQ&type=Active"
  },
  "fusioncx": {
   "dates": [
@@ -249,15 +257,6 @@
   "name": "Himalayan Solar Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HIMALAYAN&series=SME&type=Past"
  },
- "hytechengineers": {
-  "dates": [
-   "2026-08-24",
-   "2026-08-27",
-   "2026-09-01"
-  ],
-  "name": "Hy-Tech Engineers Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HTEL&series=EQ&type=Past"
- },
  "jindalsupreme": {
   "dates": [
    "2026-09-16",
@@ -321,15 +320,6 @@
   "name": "Lumino Industries Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LUMINO&series=EQ&type=Past"
  },
- "madhurknitcrafts": {
-  "dates": [
-   "2026-08-24",
-   "2026-08-27",
-   "2026-09-01"
-  ],
-  "name": "Madhur Knit Crafts Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MADHURKNIT&series=SME&type=Past"
- },
  "mahanadicoalfields": {
   "dates": [
    "2026-11-19",
@@ -382,6 +372,14 @@
   ],
   "name": "Moneyview Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MONEYVIEW&series=EQ&type=Past"
+ },
+ "monomarkengineering": {
+  "dates": [
+   "2026-12-02",
+   "2026-12-04"
+  ],
+  "name": "Monomark Engineering (India) Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MONOMARK&series=EQ&type=Upcoming"
  },
  "nationalstockexchangeof": {
   "dates": [
@@ -570,15 +568,6 @@
   "name": "Shree Siddhivinayak Greentech Industries Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHREESIDHI&series=SME&type=Active"
  },
- "skywaysairservices": {
-  "dates": [
-   "2026-08-24",
-   "2026-08-27",
-   "2026-09-01"
-  ],
-  "name": "Skyways Air Services Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SKYWAYS&series=EQ&type=Past"
- },
  "smcglobalsecurities": {
   "dates": [
    "2026-10-05",
@@ -649,15 +638,6 @@
   ],
   "name": "Swastika Infra Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SWASTIKAIN&series=EQ&type=Past"
- },
- "symbiotecpharmalab": {
-  "dates": [
-   "2026-08-24",
-   "2026-08-27",
-   "2026-09-01"
-  ],
-  "name": "Symbiotec Pharmalab Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SYMBIOTEC&series=EQ&type=Past"
  },
  "tonboimaging": {
   "dates": [

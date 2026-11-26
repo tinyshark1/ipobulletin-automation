@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-10T04:58:51",
-   "slug": "anthropic-ipo-3b-filing-update",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b1b9989c9c98993e",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:it_services",
-   "setting": "in Pune",
-   "shot": "over-the-shoulder shot",
-   "light": "overcast monsoon light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "software engineers in a modern tech office reviewing neural network architectures on multi-monitor workstations",
-   "hint_source": "profile",
-   "hint_sector": "it_services",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "ANTHROPIC \u00b7 IPO"
-  },
-  {
    "date": "2026-11-10T07:01:03",
    "slug": "hsbc-upgrades-india-overweight-valuation",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "JUPITER WAGONS \u00b7 SHARES"
+  },
+  {
+   "date": "2026-11-26T06:03:04",
+   "slug": "ipo-listing-day-pre-open-session",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "61656d6c47e7e1e5",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:1",
+   "setting": "in Pune",
+   "shot": "over-the-shoulder shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.488
+  "2026-11": 14.555
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 220
+  "2026-11": 221
  },
- "provider_seq": 478,
+ "provider_seq": 479,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0992

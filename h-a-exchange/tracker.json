@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9514,
+      "title": "IPO Listing Day Pre-Open Session: How Call Auctions Set Opening Price",
+      "link": "https://ipobulletin.com/2026/11/ipo-listing-day-pre-open-session.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-26 06:03:10 AM IST"
+    },
+    {
+      "id": 8659,
+      "title": "[LIVING UPDATE] Crystal Crop Protection Debuts at 3% Premium: Listing Day Lessons & Valuation Multiple",
+      "link": "https://ipocentral.in/crystal-crop-ipo-anchor-book-analysis/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-26 06:03:10 AM IST"
+    },
+    {
       "id": 9506,
       "title": "Jupiter Wagons Rallies 30% in 2 Days: South Korea JV & Rail Growth Outlook",
       "link": "https://ipobulletin.com/2026/11/jupiter-wagons-rallies-days-south.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/l-t-share-price-up.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-25 07:58:35 AM IST"
-    },
-    {
-      "id": 9428,
-      "title": "HFCL & Sterlite Tech in Focus: 5% Lower Circuits & 2026 Rally Metrics",
-      "link": "https://ipobulletin.com/2026/11/hfcl-sterlite-tech-focus-lower.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-25 06:58:36 AM IST"
-    },
-    {
-      "id": 9422,
-      "title": "Why ICICI Bank Hit ₹1,647 Life High: Market Cap Near ₹12 Trillion",
-      "link": "https://ipobulletin.com/2026/11/icici-bank-hit-life-high.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-25 05:58:39 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-26 04:59:15 AM IST",
+  "last_updated_at": "2026-11-26 06:03:10 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-26 04:59:15 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-26 06:03:10 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-26T11:33:10+05:30",
+      "outcome": "published",
+      "reason": "#8659, #9514",
+      "run_id": "45764838929",
+      "run_number": "2211",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 5,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 165,
+        "posts": [
+          8659,
+          9514
+        ]
+      }
+    },
     {
       "at": "2026-11-26T10:29:15+05:30",
       "outcome": "published",
@@ -1241,25 +1261,6 @@
         "candidates": 87,
         "posts": [
           9106
-        ]
-      }
-    },
-    {
-      "at": "2026-11-22T14:15:18+05:30",
-      "outcome": "published",
-      "reason": "#7664",
-      "run_id": "45004092841",
-      "run_number": "2145",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 81,
-        "posts": [
-          7664
         ]
       }
     }
