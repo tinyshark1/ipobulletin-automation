@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9499,
+      "title": "Avenue Supermarts Share Price Rallies 5%: RSI Breakout & Technicals",
+      "link": "https://ipobulletin.com/2026/11/avenue-supermarts-share-price-rallies.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-26 03:58:48 AM IST"
+    },
+    {
       "id": 9492,
       "title": "GIFT Nifty Hints at Firm Open: Asian Tech Rebound & Nifty50 Levels",
       "link": "https://ipobulletin.com/2026/11/gift-nifty-hints-firm-open.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/brokerage-stocks-focus-sebi-mtf.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-25 04:59:10 AM IST"
-    },
-    {
-      "id": 9407,
-      "title": "BSE Sensex Surges 10.7%: Record ₹1.27 Lakh Cr FII Inflows Expand M-Cap",
-      "link": "https://ipobulletin.com/2026/11/bse-sensex-surges-record-lakh.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-25 03:59:24 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-26 02:58:42 AM IST",
+  "last_updated_at": "2026-11-26 03:58:48 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-26 02:58:42 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-26 03:58:48 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-26T09:28:48+05:30",
+      "outcome": "published",
+      "reason": "#9499",
+      "run_id": "45752065468",
+      "run_number": "2209",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 165,
+        "posts": [
+          9499
+        ]
+      }
+    },
     {
       "at": "2026-11-26T08:28:42+05:30",
       "outcome": "published",
@@ -1241,26 +1260,6 @@
         "candidates": 92,
         "posts": [
           9096
-        ]
-      }
-    },
-    {
-      "at": "2026-11-22T12:29:52+05:30",
-      "outcome": "published",
-      "reason": "#7664, #9090",
-      "run_id": "44995979042",
-      "run_number": "2143",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 94,
-        "posts": [
-          7664,
-          9090
         ]
       }
     }
