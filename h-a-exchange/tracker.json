@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9532,
+      "title": "Mutual Fund SIP Exits Rise: Why Direct Plan Investors Sell Faster",
+      "link": "https://ipobulletin.com/2026/11/mutual-fund-sip-exits-rise.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-26 08:58:29 AM IST"
+    },
+    {
       "id": 9526,
       "title": "SpaceX Share Distribution: Inside Musk's Plan to Grant US Children Equity",
       "link": "https://ipobulletin.com/2026/11/spacex-share-distribution-inside-musk.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/anchor-investors-ipos-sebi-allocation.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-25 11:09:15 AM IST"
-    },
-    {
-      "id": 9449,
-      "title": "Thomas Cook Shares Surge 14%: Key Drivers of the 62% Monthly Outperformance",
-      "link": "https://ipobulletin.com/2026/11/thomas-cook-shares-surge-key.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-25 09:59:58 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-26 07:58:49 AM IST",
+  "last_updated_at": "2026-11-26 08:58:29 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-26 07:58:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-26 08:58:29 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-26T14:28:29+05:30",
+      "outcome": "published",
+      "reason": "#9532",
+      "run_id": "45787436013",
+      "run_number": "2214",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 171,
+        "posts": [
+          9532
+        ]
+      }
+    },
     {
       "at": "2026-11-26T13:28:49+05:30",
       "outcome": "published",
@@ -1242,25 +1261,6 @@
         "candidates": 75,
         "posts": [
           9123
-        ]
-      }
-    },
-    {
-      "at": "2026-11-22T16:27:49+05:30",
-      "outcome": "published",
-      "reason": "#7664",
-      "run_id": "45014844149",
-      "run_number": "2148",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 75,
-        "posts": [
-          7664
         ]
       }
     }

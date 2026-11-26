@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-10T07:59:54",
-   "slug": "makemytrip-india-ipo-sebi-approval",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "2890d137929118d8",
-   "story": "regulation",
-   "sector": "exchanges",
-   "scene_id": "story:regulation:2",
-   "setting": "in Kolkata",
-   "shot": "over-the-shoulder shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SEBI \u00b7 REGULATION"
-  },
-  {
    "date": "2026-11-10T09:59:45",
    "slug": "meta-muse-ai-agent-india",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SPACEX SHARE DISTRIBUTION \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-26T08:58:24",
+   "slug": "mutual-fund-sip-exits-rise",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "5a18999b1b5b6f39",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:amc_broking",
+   "setting": "in Lucknow",
+   "shot": "low-angle shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "an investor checking a - app on a tablet at home",
+   "hint_source": "keyword",
+   "hint_sector": "amc_broking",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MUTUAL FUND SIP EXITS RISE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.622
+  "2026-11": 14.689
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 222
+  "2026-11": 223
  },
- "provider_seq": 480,
+ "provider_seq": 481,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0996
+  "2026-11": 0.1
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 135,
+   "vision": 136,
    "profile": 76
   }
  }
