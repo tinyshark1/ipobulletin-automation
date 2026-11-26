@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9574,
+      "title": "IPO Valuation with P/E Ratio: How to Compare Issue Prices to Listed Peers",
+      "link": "https://ipobulletin.com/2026/11/ipo-valuation-p-e-ratio.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-26 03:03:31 PM IST"
+    },
+    {
+      "id": 9572,
+      "title": "IPO Allotment Math: How Retail Oversubscription Rules Impact Your Odds",
+      "link": "https://ipobulletin.com/2026/11/ipo-allotment-math-retail-oversubscription.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-26 03:03:31 PM IST"
+    },
+    {
+      "id": 8054,
+      "title": "[LIVING UPDATE] Indian Rupee Settles at 92.44: Why $95 Crude Pressured INR Despite FII Inflows",
+      "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-7-paise-to-93-70-against-us-dollar-in-early-trade/articleshow/135726644.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-26 03:03:31 PM IST"
+    },
+    {
       "id": 9565,
       "title": "Global AI Exposure Tops $4 Trillion: Central Bank Warnings & Market Impact",
       "link": "https://ipobulletin.com/2026/11/global-ai-exposure-tops-trillion.html",
@@ -84,35 +105,35 @@
       "link": "https://ipocentral.in/crystal-crop-ipo-anchor-book-analysis/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-26 06:03:10 AM IST"
-    },
-    {
-      "id": 9506,
-      "title": "Jupiter Wagons Rallies 30% in 2 Days: South Korea JV & Rail Growth Outlook",
-      "link": "https://ipobulletin.com/2026/11/jupiter-wagons-rallies-days-south.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-26 04:59:15 AM IST"
-    },
-    {
-      "id": 9499,
-      "title": "Avenue Supermarts Share Price Rallies 5%: RSI Breakout & Technicals",
-      "link": "https://ipobulletin.com/2026/11/avenue-supermarts-share-price-rallies.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-26 03:58:48 AM IST"
-    },
-    {
-      "id": 9492,
-      "title": "GIFT Nifty Hints at Firm Open: Asian Tech Rebound & Nifty50 Levels",
-      "link": "https://ipobulletin.com/2026/11/gift-nifty-hints-firm-open.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-26 02:58:42 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-26 01:59:47 PM IST",
+  "last_updated_at": "2026-11-26 03:03:31 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-26 01:59:47 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-26 03:03:31 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-26T20:33:31+05:30",
+      "outcome": "published",
+      "reason": "#8054, #9572, #9574",
+      "run_id": "45844082267",
+      "run_number": "2221",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 4,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 177,
+        "posts": [
+          8054,
+          9572,
+          9574
+        ]
+      }
+    },
     {
       "at": "2026-11-26T19:29:47+05:30",
       "outcome": "published",
@@ -1241,25 +1262,6 @@
         "candidates": 68,
         "posts": [
           9166
-        ]
-      }
-    },
-    {
-      "at": "2026-11-22T22:53:20+05:30",
-      "outcome": "published",
-      "reason": "#7664",
-      "run_id": "45048869102",
-      "run_number": "2154",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 56,
-        "posts": [
-          7664
         ]
       }
     }

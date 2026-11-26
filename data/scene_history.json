@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-10T12:58:29",
-   "slug": "anthropic-ipo-trillion-valuation-issue",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "5018d00a2d8cc645",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:it_services",
-   "setting": "in Mumbai",
-   "shot": "high-angle overhead shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "software engineers in a modern tech office reviewing neural network architectures on multi-monitor workstations",
-   "hint_source": "profile",
-   "hint_sector": "it_services",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "ANTHROPIC \u00b7 IPO"
-  },
-  {
    "date": "2026-11-11T01:58:39",
    "slug": "gold-prices-drop-us-cpi",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "GLOBAL AI EXPOSURE TOPS TRILLI \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-26T15:02:48",
+   "slug": "ipo-allotment-math-retail-oversubscription",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c64d29174c0e1dbd",
+   "story": "guide",
+   "sector": "retail",
+   "scene_id": "sector:retail:0",
+   "setting": "in Jaipur",
+   "shot": "over-the-shoulder shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.89
+  "2026-11": 14.957
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 226
+  "2026-11": 227
  },
- "provider_seq": 484,
+ "provider_seq": 485,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1008
