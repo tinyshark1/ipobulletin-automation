@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-10T04:01:49",
-   "slug": "ipo-refund-timeline-upi-mandates",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3b3b23af6d470f3d",
-   "story": "guide",
-   "sector": "fintech_payments",
-   "scene_id": "sector:fintech_payments:1",
-   "setting": "in Bengaluru",
-   "shot": "low-angle shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-10T04:58:51",
    "slug": "anthropic-ipo-3b-filing-update",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-26T04:59:08",
+   "slug": "jupiter-wagons-rallies-days-south",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b7b3198395214183",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "product:railways",
+   "setting": "in Surat",
+   "shot": "low-angle shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a new train coach on factory rails",
+   "hint_source": "keyword",
+   "hint_sector": "railways",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "JUPITER WAGONS \u00b7 SHARES"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.421
+  "2026-11": 14.488
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 219
+  "2026-11": 220
  },
- "provider_seq": 477,
+ "provider_seq": 478,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0988
+  "2026-11": 0.0992
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 133,
+   "vision": 134,
    "profile": 76
   }
  }
