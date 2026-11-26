@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-10T07:01:03",
-   "slug": "hsbc-upgrades-india-overweight-valuation",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "ae2ec7cbcbcfcbcb",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:banking",
-   "setting": "in Surat",
-   "shot": "eye-level candid shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "financial analysts in a trading room reviewing market charts and currency exchange data on multiple monitors",
-   "hint_source": "profile",
-   "hint_sector": "banking",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "HSBC UPGRADES INDIA TO OVERWEI \u00b7 IPO"
-  },
-  {
    "date": "2026-11-10T07:59:54",
    "slug": "makemytrip-india-ipo-sebi-approval",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-26T07:58:42",
+   "slug": "spacex-share-distribution-inside-musk",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "ef6f6f9f931b1b59",
+   "story": "ipo_open",
+   "sector": "space_aerospace",
+   "scene_id": "product:space_aerospace",
+   "setting": "in Chennai",
+   "shot": "wide establishing shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a reusable rocket lifting off from a coastal launch pad at dawn, bright exhaust plume",
+   "hint_source": "keyword",
+   "hint_sector": "space_aerospace",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SPACEX SHARE DISTRIBUTION \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.555
+  "2026-11": 14.622
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 221
+  "2026-11": 222
  },
- "provider_seq": 479,
+ "provider_seq": 480,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0992
+  "2026-11": 0.0996
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 134,
+   "vision": 135,
    "profile": 76
   }
  }
