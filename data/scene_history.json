@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-10T10:58:30",
-   "slug": "eurozone-bond-yields-drop-german",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "333633b3f37a7276",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:oil_gas_upstream",
-   "setting": "in Bengaluru",
-   "shot": "close-up detail shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "an offshore drilling rig on a calm sea at sunrise",
-   "hint_source": "keyword",
-   "hint_sector": "oil_gas_upstream",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "EUROZONE BOND YIELDS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-10T12:01:49",
    "slug": "restated-financials-rhp-sebi-rules",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "NSE & BSE MARKET WRAP \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-26T12:03:31",
+   "slug": "ipo-subscription-guide-category-demand",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "484958d99c4e4c08",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Hyderabad",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.756
+  "2026-11": 14.823
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 224
+  "2026-11": 225
  },
- "provider_seq": 482,
+ "provider_seq": 483,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1004

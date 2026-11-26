@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9552,
+      "title": "IPO Subscription Guide: How Category Demand Signals Institutional Backing",
+      "link": "https://ipobulletin.com/2026/11/ipo-subscription-guide-category-demand.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-26 12:03:38 PM IST"
+    },
+    {
+      "id": 9136,
+      "title": "[LIVING UPDATE] Monomark Engineering IPO: Price Band ₹60–₹65, Issue Dates, Lot Size & RHP Details",
+      "link": "https://ipocentral.in/monomark-engineering-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-26 12:03:38 PM IST"
+    },
+    {
       "id": 9545,
       "title": "NSE & BSE Market Wrap: Adani Ports, ONGC & Grasim Lead Losers",
       "link": "https://ipobulletin.com/2026/11/nse-bse-market-wrap-adani.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/schaeffler-india-share-price-focus.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-25 03:02:26 PM IST"
-    },
-    {
-      "id": 9471,
-      "title": "LG Electronics India Stake Sale: ₹2,320 Cr OFS Plan & Holding Impact",
-      "link": "https://ipobulletin.com/2026/11/lg-electronics-india-stake-sale.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-25 01:59:05 PM IST"
-    },
-    {
-      "id": 9466,
-      "title": "SEBI Client KYC Overhaul: Centralised KRA Data & December 24 Implementation",
-      "link": "https://ipobulletin.com/2026/11/sebi-client-kyc-overhaul-centralised.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-25 12:58:37 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-26 10:59:21 AM IST",
+  "last_updated_at": "2026-11-26 12:03:38 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-26 10:59:21 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-26 12:03:38 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-26T17:33:38+05:30",
+      "outcome": "published",
+      "reason": "#9136, #9552",
+      "run_id": "45815057763",
+      "run_number": "2218",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 5,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 172,
+        "posts": [
+          9136,
+          9552
+        ]
+      }
+    },
     {
       "at": "2026-11-26T16:29:21+05:30",
       "outcome": "published",
@@ -1242,25 +1262,6 @@
         "posts": [
           9143,
           9145
-        ]
-      }
-    },
-    {
-      "at": "2026-11-22T19:28:27+05:30",
-      "outcome": "published",
-      "reason": "#9136",
-      "run_id": "45030109838",
-      "run_number": "2151",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 71,
-        "posts": [
-          9136
         ]
       }
     }
