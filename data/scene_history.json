@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-09T14:58:56",
-   "slug": "wall-street-rebound-dow-surges",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "47872d2c25231f9a",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:financial_markets",
-   "setting": "in Ahmedabad",
-   "shot": "wide establishing shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "financial traders at computer terminals in a stock exchange monitoring surging equity market charts",
-   "hint_source": "profile",
-   "hint_sector": "financial_markets",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WALL STREET REBOUND: DOW \u00b7 IPO"
-  },
-  {
    "date": "2026-11-10T01:58:58",
    "slug": "wall-street-perp-futures-trump",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "SCHAEFFLER INDIA SHARE PRICE I \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-26T01:58:34",
+   "slug": "global-equities-focus-us-proposes",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c23725e2e6672737",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:2",
+   "setting": "in Jaipur",
+   "shot": "low-angle shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "GLOBAL EQUITIES IN FOCUS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.287
+  "2026-11": 14.354
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 217
+  "2026-11": 218
  },
- "provider_seq": 475,
+ "provider_seq": 476,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.0982
+  "2026-11": 0.0988
  },
  "extra_calls": {
   "2026-10": {
@@ -2873,7 +2873,7 @@
   },
   "2026-11": {
    "vision": 133,
-   "profile": 75
+   "profile": 76
   }
  }
 }
