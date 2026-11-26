@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-10T09:59:45",
-   "slug": "meta-muse-ai-agent-india",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3e98b83c37b73a7a",
-   "story": "listing_day",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Kochi",
-   "shot": "eye-level candid shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "META MUSE AI AGENT INDIA DEBUT \u00b7 LISTING"
-  },
-  {
    "date": "2026-11-10T10:58:30",
    "slug": "eurozone-bond-yields-drop-german",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MUTUAL FUND SIP EXITS RISE \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-26T10:59:15",
+   "slug": "nse-bse-market-wrap-adani",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "06a6626674707070",
+   "story": "market_wrap",
+   "sector": "exchanges",
+   "scene_id": "product:ports_shipping",
+   "setting": "in Chennai",
+   "shot": "medium shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a container port with gantry cranes and stacked containers",
+   "hint_source": "keyword",
+   "hint_sector": "ports_shipping",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "NSE & BSE MARKET WRAP \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.689
+  "2026-11": 14.756
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 223
+  "2026-11": 224
  },
- "provider_seq": 481,
+ "provider_seq": 482,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1
+  "2026-11": 0.1004
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 136,
+   "vision": 137,
    "profile": 76
   }
  }
