@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-10T12:01:49",
-   "slug": "restated-financials-rhp-sebi-rules",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0d1c52909464231f",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "story:guide:1",
-   "setting": "in Kochi",
-   "shot": "high-angle overhead shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-10T12:58:29",
    "slug": "anthropic-ipo-trillion-valuation-issue",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-26T13:59:41",
+   "slug": "global-ai-exposure-tops-trillion",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "dd6a67664cc76767",
+   "story": "ipo_open",
+   "sector": "data_centre",
+   "scene_id": "product:ai_tech",
+   "setting": "in Chennai",
+   "shot": "over-the-shoulder shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "GLOBAL AI EXPOSURE TOPS TRILLI \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.823
+  "2026-11": 14.89
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 225
+  "2026-11": 226
  },
- "provider_seq": 483,
+ "provider_seq": 484,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1004
+  "2026-11": 0.1008
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 137,
+   "vision": 138,
    "profile": 76
   }
  }
