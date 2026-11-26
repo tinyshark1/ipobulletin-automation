@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-11-25T23:55:11.098327+05:30",
-    "last_call_timestamp": "2026-11-25T23:55:11.098327+05:30",
-    "calls_today": 4,
-    "call_date_ist": "2026-11-25",
+    "updated_at": "2026-11-26T14:59:22.520221+05:30",
+    "last_call_timestamp": "2026-11-26T14:59:22.520221+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-11-26",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,14 +12,33 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 1,
-      "gmp": 1
+      "ipos": 2,
+      "gmp": 2
     },
-    "calendar_date_ist": "2026-11-25",
-    "calendar_updated_at": "2026-11-25T00:49:16.537264+05:30",
+    "calendar_date_ist": "2026-11-26",
+    "calendar_updated_at": "2026-11-26T14:58:20.520221+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
+    {
+      "slug": "foodlink-fb-holdings-india-ipo",
+      "name": "Foodlink F&B Holdings (India)",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "181-191",
+      "issue_price": "191",
+      "gmp": {
+        "price": "14",
+        "percentage": "7.33",
+        "kostak": null,
+        "subject_to_sauda": "1100,,15400",
+        "estimated_listing_price": 205,
+        "updated_at": "2026-11-26T08:54:06.000000Z",
+        "updated_at_label": "26 Nov 2026, 02:24 PM IST"
+      }
+    },
     {
       "slug": "shree-siddhivinayak-greentech-industries-sme-ipo",
       "name": "Shree Siddhivinayak Greentech Industries",
@@ -30,23 +49,65 @@
       "price_band": "130-142",
       "issue_price": "142",
       "gmp": {
-        "price": "25",
-        "percentage": "17.61",
+        "price": "18",
+        "percentage": "12.68",
         "kostak": null,
         "subject_to_sauda": "15200",
-        "estimated_listing_price": 167,
-        "updated_at": "2026-11-25T17:54:06.000000Z",
-        "updated_at_label": "25 Nov 2026, 11:24 PM IST"
+        "estimated_listing_price": 160,
+        "updated_at": "2026-11-26T08:54:09.000000Z",
+        "updated_at_label": "26 Nov 2026, 02:24 PM IST"
       }
     }
   ],
   "ipos": [
+    {
+      "slug": "foodlink-fb-holdings-india-ipo",
+      "name": "Foodlink F&B Holdings (India)",
+      "display_name": "Foodlink F&B Holdings (India)",
+      "type": "Mainboard",
+      "sub_type": "Equity",
+      "sector": "Consumer Services",
+      "industry": "Restaurants",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/foodlink-fb-holdings-india-ipo.webp",
+      "open_date": "2026-11-26",
+      "close_date": "2026-11-30",
+      "allotment_date": "2026-12-01",
+      "listing_date": "2026-12-03",
+      "price_band": "181-191",
+      "price_min": 181,
+      "price_max": 191,
+      "issue_price": "191",
+      "issue_size": "360.76",
+      "lot_size": 78,
+      "min_investment": 14898,
+      "gmp": {
+        "price": "14",
+        "percentage": "7.33",
+        "kostak": null,
+        "subject_to_sauda": "1100,,15400",
+        "estimated_listing_price": 205,
+        "updated_at": "2026-11-26T08:54:06.000000Z",
+        "updated_at_label": "26 Nov 2026, 02:24 PM IST"
+      },
+      "subscription_total": "0.45",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/foodlink-fb-holdings-india-ipo"
+    },
     {
       "slug": "shree-siddhivinayak-greentech-industries-sme-ipo",
       "name": "Shree Siddhivinayak Greentech Industries",
       "display_name": "Shree Siddhivinayak Greentech Industries",
       "type": "SME",
       "sub_type": "NSE SME",
+      "sector": "Fast Moving Consumer Goods",
+      "industry": "Sugar",
       "status": "Open",
       "stage": "live",
       "dates_tba": false,
@@ -64,15 +125,15 @@
       "lot_size": 1000,
       "min_investment": 142000,
       "gmp": {
-        "price": "20",
-        "percentage": "14.08",
+        "price": "18",
+        "percentage": "12.68",
         "kostak": null,
-        "subject_to_sauda": "7600",
-        "estimated_listing_price": 162,
-        "updated_at": "2026-11-24T19:06:05.000000Z",
-        "updated_at_label": "25 Nov 2026, 12:36 AM IST"
+        "subject_to_sauda": "15200",
+        "estimated_listing_price": 160,
+        "updated_at": "2026-11-26T08:54:09.000000Z",
+        "updated_at_label": "26 Nov 2026, 02:24 PM IST"
       },
-      "subscription_total": null,
+      "subscription_total": "1.11",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
