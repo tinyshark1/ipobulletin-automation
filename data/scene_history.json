@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-10T01:58:58",
-   "slug": "wall-street-perp-futures-trump",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "275159666ee8c66e",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "product:financial_services",
-   "setting": "in Lucknow",
-   "shot": "close-up detail shot",
-   "light": "warm tungsten interior light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "financial traders in a stock exchange trading floor monitoring market data on multiple computer screens",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WALL STREET PERP FUTURES \u00b7 IPO"
-  },
-  {
    "date": "2026-11-10T04:01:49",
    "slug": "ipo-refund-timeline-upi-mandates",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "GLOBAL EQUITIES IN FOCUS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-26T02:58:37",
+   "slug": "gift-nifty-hints-firm-open",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "99092394446d2c94",
+   "story": "market_wrap",
+   "sector": "it_software",
+   "scene_id": "story:market_wrap:1",
+   "setting": "in Ahmedabad",
+   "shot": "medium shot",
+   "light": "bright midday light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.354
+  "2026-11": 14.421
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 218
+  "2026-11": 219
  },
- "provider_seq": 476,
+ "provider_seq": 477,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.0988
