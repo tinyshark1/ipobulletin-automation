@@ -755,6 +755,12 @@
   "updated": "2026-10-12",
   "what_it_does": "people in an office building looking at computer screens with financial charts"
  },
+ "why angel one": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-11-27",
+  "what_it_does": "financial traders at modern desks analyzing stock market charts on multiple computer monitors"
+ },
  "why data patterns": {
   "confidence": "high",
   "sector": "defense_electronics",

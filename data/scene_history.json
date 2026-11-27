@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-11T06:59:04",
-   "slug": "hcch-ipo-drhp-filed-issue",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "a386bb2b1d999199",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:soft_drinks",
-   "setting": "in Delhi NCR",
-   "shot": "over-the-shoulder shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "automated bottling plant conveyor belts moving glass beverage bottles through high speed filling and capping machines",
-   "hint_source": "profile",
-   "hint_sector": "soft_drinks",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "HCCH \u00b7 IPO"
-  },
-  {
    "date": "2026-11-11T07:58:32",
    "slug": "crystal-crop-protection-ipo-fresh",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-27T09:58:38",
+   "slug": "angel-one-shares-surged-volume",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9d1569e99d6dc919",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Jaipur",
+   "shot": "high-angle overhead shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "financial traders at modern desks analyzing stock market charts on multiple computer monitors",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WHY ANGEL ONE \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 15.225
+  "2026-11": 15.292
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 231
+  "2026-11": 232
  },
- "provider_seq": 489,
+ "provider_seq": 490,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1028
+  "2026-11": 0.1038
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 140,
-   "profile": 78
+   "vision": 141,
+   "profile": 79
   }
  }
 }
