@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9660,
+      "title": "HEG Lists at 25% Premium Share Price & News: ₹650 Cr Capex Plan & Post-Demerger Trade",
+      "link": "https://ipobulletin.com/2026/11/heg-lists-premium-share-price.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-27 01:58:52 PM IST"
+    },
+    {
       "id": 9654,
       "title": "Ion Exchange Shares Hit 52-Week Low: 20% Monthly Drop & Valuation Impact",
       "link": "https://ipobulletin.com/2026/11/ion-exchange-shares-hit-52-week.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/ashiana-housing-inside-chennai-senior.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-27 02:00:13 AM IST"
-    },
-    {
-      "id": 9492,
-      "title": "[LIVING UPDATE] Asian Markets Rise 0.6%: How Crude Oil Volatility Impacts Indian Equities",
-      "link": "https://www.business-standard.com/markets/news/stock-market-live-november-26-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-ipo-today-126112600049_1.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 02:00:13 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-27 12:59:18 PM IST",
+  "last_updated_at": "2026-11-27 01:58:52 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 12:59:18 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 01:58:52 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-27T19:28:52+05:30",
+      "outcome": "published",
+      "reason": "#9660",
+      "run_id": "46011452200",
+      "run_number": "2236",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 175,
+        "posts": [
+          9660
+        ]
+      }
+    },
     {
       "at": "2026-11-27T18:29:18+05:30",
       "outcome": "published",
@@ -1244,25 +1263,6 @@
         "candidates": 170,
         "posts": [
           9254
-        ]
-      }
-    },
-    {
-      "at": "2026-11-23T18:30:29+05:30",
-      "outcome": "published",
-      "reason": "#9246",
-      "run_id": "45179046063",
-      "run_number": "2168",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 167,
-        "posts": [
-          9246
         ]
       }
     }

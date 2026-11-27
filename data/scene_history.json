@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-11T10:58:53",
-   "slug": "apollo-micro-systems-jumps-q2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4c0c34767327344d",
-   "story": "results",
-   "sector": "defence",
-   "scene_id": "product:electronics_mfg",
-   "setting": "in Indore",
-   "shot": "over-the-shoulder shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "engineers in a defense electronics laboratory testing circuit boards and military hardware components",
-   "hint_source": "profile",
-   "hint_sector": "electronics_mfg",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "APOLLO MICRO SYSTEMS \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-11T12:58:53",
    "slug": "real-estate-land-buys-drop",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ION EXCHANGE \u00b7 SHARES DOWN"
+  },
+  {
+   "date": "2026-11-27T13:58:46",
+   "slug": "heg-lists-premium-share-price",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "5033cb6b63391e0f",
+   "story": "merger",
+   "sector": null,
+   "scene_id": "product:manufacturing",
+   "setting": "in Indore",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "industrial workers in a factory operating heavy machinery to manufacture large graphite electrodes",
+   "hint_source": "profile",
+   "hint_sector": "manufacturing",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "HEG \u00b7 MERGER"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 15.426
+  "2026-11": 15.493
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 234
+  "2026-11": 235
  },
- "provider_seq": 492,
+ "provider_seq": 493,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1052
+  "2026-11": 0.1062
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 143,
-   "profile": 80
+   "vision": 144,
+   "profile": 81
   }
  }
 }

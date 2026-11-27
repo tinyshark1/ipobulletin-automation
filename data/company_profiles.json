@@ -251,6 +251,12 @@
   "updated": "2026-10-10",
   "what_it_does": "engineers inspecting red industrial fire sprinkler valves and suppression pipes in a testing workshop"
  },
+ "heg": {
+  "confidence": "high",
+  "sector": "manufacturing",
+  "updated": "2026-11-27",
+  "what_it_does": "industrial workers in a factory operating heavy machinery to manufacture large graphite electrodes"
+ },
  "hitachi energy": {
   "confidence": "high",
   "sector": "power_equipment",
