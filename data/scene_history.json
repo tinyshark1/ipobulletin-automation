@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-11T09:59:02",
-   "slug": "rentomojo-share-price-up-q2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "e1c0a42462f2c0e0",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:consumer_durables",
-   "setting": "in Hyderabad",
-   "shot": "wide establishing shot",
-   "light": "bright midday light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "delivery personnel loading wooden dining tables and refrigerators into rental vans",
-   "hint_source": "profile",
-   "hint_sector": "consumer_durables",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "RENTOMOJO \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-11T10:58:53",
    "slug": "apollo-micro-systems-jumps-q2",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BOSCH SHARE PRICE \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-27T12:59:11",
+   "slug": "ion-exchange-shares-hit-52-week",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6149490a08692819",
+   "story": "stock_move",
+   "sector": "exchanges",
+   "scene_id": "product:steel",
+   "setting": "in Bengaluru",
+   "shot": "eye-level candid shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "industrial water treatment plant technicians inspecting large filtration tanks and steel piping systems",
+   "hint_source": "profile",
+   "hint_sector": "steel",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ION EXCHANGE \u00b7 SHARES DOWN"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 15.359
+  "2026-11": 15.426
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 233
+  "2026-11": 234
  },
- "provider_seq": 491,
+ "provider_seq": 492,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1042
+  "2026-11": 0.1052
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 142,
-   "profile": 79
+   "vision": 143,
+   "profile": 80
   }
  }
 }

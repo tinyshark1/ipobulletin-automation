@@ -341,6 +341,12 @@
   "updated": "2026-10-11",
   "what_it_does": "engineers on a tall lattice tower installing or maintaining cellular antennas and microwave dishes"
  },
+ "ion exchange": {
+  "confidence": "high",
+  "sector": "water_management",
+  "updated": "2026-11-27",
+  "what_it_does": "industrial water treatment plant technicians inspecting large filtration tanks and steel piping systems"
+ },
  "ipo bulletin": {
   "confidence": "high",
   "sector": "financial_media",
