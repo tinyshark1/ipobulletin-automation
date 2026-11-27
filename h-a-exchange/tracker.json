@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9381,
+      "title": "[LIVING UPDATE] Airpro Technology IPO: Networking Brand Files Draft Papers, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-27 04:57:44 AM IST"
+    },
+    {
       "id": 9594,
       "title": "Sun TV Share Price in Focus: VWAP Breakout, Nifty Media Reversal & Key Levels",
       "link": "https://ipobulletin.com/2026/11/sun-tv-share-price-focus.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/indigo-shares-surge-anand-rathi.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-26 09:58:38 AM IST"
-    },
-    {
-      "id": 9532,
-      "title": "Mutual Fund SIP Exits Rise: Why Direct Plan Investors Sell Faster",
-      "link": "https://ipobulletin.com/2026/11/mutual-fund-sip-exits-rise.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-26 08:58:29 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-27 03:58:24 AM IST",
+  "last_updated_at": "2026-11-27 04:57:44 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 03:58:24 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 04:57:44 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-27T10:27:44+05:30",
+      "outcome": "published",
+      "reason": "#9381",
+      "run_id": "45942824099",
+      "run_number": "2226",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 181,
+        "posts": [
+          9381
+        ]
+      }
+    },
     {
       "at": "2026-11-27T09:28:24+05:30",
       "outcome": "published",
@@ -1244,25 +1263,6 @@
         "candidates": 96,
         "posts": [
           9194
-        ]
-      }
-    },
-    {
-      "at": "2026-11-23T10:27:46+05:30",
-      "outcome": "published",
-      "reason": "#7664",
-      "run_id": "45114771441",
-      "run_number": "2159",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 104,
-        "posts": [
-          7664
         ]
       }
     }
