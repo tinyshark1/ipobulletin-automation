@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9639,
+      "title": "Bosch Share Price: December 23 Record Date Set for 1:20 Split & Bonus",
+      "link": "https://ipobulletin.com/2026/11/bosch-share-price-december-record.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-27 11:00:14 AM IST"
+    },
+    {
       "id": 9633,
       "title": "Why Angel One Shares Surged 7%: Volume Spike & 32% Monthly Gain Analysis",
       "link": "https://ipobulletin.com/2026/11/angel-one-shares-surged-volume.html",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-7-paise-to-93-70-against-us-dollar-in-early-trade/articleshow/135726644.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-11-26 03:03:31 PM IST"
-    },
-    {
-      "id": 9565,
-      "title": "Global AI Exposure Tops $4 Trillion: Central Bank Warnings & Market Impact",
-      "link": "https://ipobulletin.com/2026/11/global-ai-exposure-tops-trillion.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-26 01:59:47 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-27 09:58:43 AM IST",
+  "last_updated_at": "2026-11-27 11:00:14 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 09:58:43 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 11:00:14 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-27T16:30:14+05:30",
+      "outcome": "published",
+      "reason": "#9639",
+      "run_id": "45986305479",
+      "run_number": "2233",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 179,
+        "posts": [
+          9639
+        ]
+      }
+    },
     {
       "at": "2026-11-27T15:28:43+05:30",
       "outcome": "published",
@@ -1244,25 +1263,6 @@
         "posts": [
           8997,
           9233
-        ]
-      }
-    },
-    {
-      "at": "2026-11-23T15:29:03+05:30",
-      "outcome": "published",
-      "reason": "#9225",
-      "run_id": "45151525698",
-      "run_number": "2165",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 116,
-        "posts": [
-          9225
         ]
       }
     }
