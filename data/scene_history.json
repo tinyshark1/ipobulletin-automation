@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-11T12:58:53",
-   "slug": "real-estate-land-buys-drop",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "87874712188c0e16",
-   "story": "ipo_open",
-   "sector": "infrastructure",
-   "scene_id": "product:real_estate",
-   "setting": "in Bengaluru",
-   "shot": "eye-level candid shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a hand holding new house keys in front of a modern residential apartment building",
-   "hint_source": "keyword",
-   "hint_sector": "real_estate",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "REAL ESTATE LAND BUYS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-11T13:58:49",
    "slug": "asian-equities-turmoil-regional-sell-off",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "HEG \u00b7 MERGER"
+  },
+  {
+   "date": "2026-11-27T15:04:33",
+   "slug": "fixed-price-vs-book-built-ipos-sebi",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c1c9922b5473f0ec",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "sector:exchanges:0",
+   "setting": "in Lucknow",
+   "shot": "medium shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 15.493
+  "2026-11": 15.56
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 235
+  "2026-11": 236
  },
- "provider_seq": 493,
+ "provider_seq": 494,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1062
