@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-11-26T23:37:11.094391+05:30",
-    "last_call_timestamp": "2026-11-26T23:37:11.094391+05:30",
-    "calls_today": 3,
-    "call_date_ist": "2026-11-26",
+    "updated_at": "2026-11-27T15:09:45.372326+05:30",
+    "last_call_timestamp": "2026-11-27T15:09:45.372326+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-11-27",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,14 +12,52 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 2,
-      "gmp": 2
+      "ipos": 4,
+      "gmp": 4
     },
-    "calendar_date_ist": "2026-11-26",
-    "calendar_updated_at": "2026-11-26T14:58:20.520221+05:30",
+    "calendar_date_ist": "2026-11-27",
+    "calendar_updated_at": "2026-11-27T15:08:43.372326+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
+    {
+      "slug": "integris-medtech-ipo",
+      "name": "Integris Medtech",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": null,
+      "issue_price": null,
+      "gmp": {
+        "price": null,
+        "percentage": null,
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": null,
+        "updated_at": null,
+        "updated_at_label": null
+      }
+    },
+    {
+      "slug": "airpro-technology-india-sme-ipo",
+      "name": "Airpro Technology India",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "99",
+      "issue_price": "99",
+      "gmp": {
+        "price": "3",
+        "percentage": "3.03",
+        "kostak": null,
+        "subject_to_sauda": "3600",
+        "estimated_listing_price": 102,
+        "updated_at": "2026-11-27T09:30:10.000000Z",
+        "updated_at_label": "27 Nov 2026, 03:00 PM IST"
+      }
+    },
     {
       "slug": "foodlink-fb-holdings-india-ipo",
       "name": "Foodlink F&B Holdings (India)",
@@ -30,13 +68,13 @@
       "price_band": "181-191",
       "issue_price": "191",
       "gmp": {
-        "price": "7",
-        "percentage": "3.66",
+        "price": "4",
+        "percentage": "2.09",
         "kostak": null,
-        "subject_to_sauda": "1100,,15400",
-        "estimated_listing_price": 198,
-        "updated_at": "2026-11-26T17:54:05.000000Z",
-        "updated_at_label": "26 Nov 2026, 11:24 PM IST"
+        "subject_to_sauda": "400,,5600",
+        "estimated_listing_price": 195,
+        "updated_at": "2026-11-27T09:30:10.000000Z",
+        "updated_at_label": "27 Nov 2026, 03:00 PM IST"
       }
     },
     {
@@ -49,17 +87,97 @@
       "price_band": "130-142",
       "issue_price": "142",
       "gmp": {
-        "price": "2",
-        "percentage": "1.41",
+        "price": "1",
+        "percentage": "0.70",
         "kostak": null,
         "subject_to_sauda": "15200",
-        "estimated_listing_price": 144,
-        "updated_at": "2026-11-26T17:54:05.000000Z",
-        "updated_at_label": "26 Nov 2026, 11:24 PM IST"
+        "estimated_listing_price": 143,
+        "updated_at": "2026-11-27T09:30:10.000000Z",
+        "updated_at_label": "27 Nov 2026, 03:00 PM IST"
       }
     }
   ],
   "ipos": [
+    {
+      "slug": "integris-medtech-ipo",
+      "name": "Integris Medtech",
+      "display_name": "Integris Medtech",
+      "type": "Mainboard",
+      "sub_type": "Equity",
+      "sector": "Healthcare",
+      "industry": "Medical Equipment & Supplies",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/integris-medtech-ipo.webp",
+      "open_date": "2026-11-27",
+      "close_date": "2026-12-01",
+      "allotment_date": "2026-12-02",
+      "listing_date": "2026-12-04",
+      "price_band": null,
+      "price_min": null,
+      "price_max": null,
+      "issue_price": null,
+      "issue_size": null,
+      "lot_size": null,
+      "min_investment": null,
+      "gmp": {
+        "price": null,
+        "percentage": null,
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": null,
+        "updated_at": null,
+        "updated_at_label": null
+      },
+      "subscription_total": null,
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/integris-medtech-ipo"
+    },
+    {
+      "slug": "airpro-technology-india-sme-ipo",
+      "name": "Airpro Technology India",
+      "display_name": "Airpro Technology India",
+      "type": "SME",
+      "sub_type": "NSE SME",
+      "sector": "Telecommunication",
+      "industry": "Telecom - Equipment & Accessories",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/airpro-technology-india-sme-ipo.webp",
+      "open_date": "2026-11-27",
+      "close_date": "2026-12-01",
+      "allotment_date": "2026-12-02",
+      "listing_date": "2026-12-04",
+      "price_band": "99",
+      "price_min": 99,
+      "price_max": 99,
+      "issue_price": "99",
+      "issue_size": "35.64",
+      "lot_size": 1200,
+      "min_investment": 118800,
+      "gmp": {
+        "price": "3",
+        "percentage": "3.03",
+        "kostak": null,
+        "subject_to_sauda": "3600",
+        "estimated_listing_price": 102,
+        "updated_at": "2026-11-27T09:30:10.000000Z",
+        "updated_at_label": "27 Nov 2026, 03:00 PM IST"
+      },
+      "subscription_total": "0.62",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/airpro-technology-india-sme-ipo"
+    },
     {
       "slug": "foodlink-fb-holdings-india-ipo",
       "name": "Foodlink F&B Holdings (India)",
@@ -85,15 +203,15 @@
       "lot_size": 78,
       "min_investment": 14898,
       "gmp": {
-        "price": "14",
-        "percentage": "7.33",
+        "price": "4",
+        "percentage": "2.09",
         "kostak": null,
-        "subject_to_sauda": "1100,,15400",
-        "estimated_listing_price": 205,
-        "updated_at": "2026-11-26T08:54:06.000000Z",
-        "updated_at_label": "26 Nov 2026, 02:24 PM IST"
+        "subject_to_sauda": "400,,5600",
+        "estimated_listing_price": 195,
+        "updated_at": "2026-11-27T09:30:10.000000Z",
+        "updated_at_label": "27 Nov 2026, 03:00 PM IST"
       },
-      "subscription_total": "0.45",
+      "subscription_total": "1.41",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -125,15 +243,15 @@
       "lot_size": 1000,
       "min_investment": 142000,
       "gmp": {
-        "price": "18",
-        "percentage": "12.68",
+        "price": "1",
+        "percentage": "0.70",
         "kostak": null,
         "subject_to_sauda": "15200",
-        "estimated_listing_price": 160,
-        "updated_at": "2026-11-26T08:54:09.000000Z",
-        "updated_at_label": "26 Nov 2026, 02:24 PM IST"
+        "estimated_listing_price": 143,
+        "updated_at": "2026-11-27T09:30:10.000000Z",
+        "updated_at_label": "27 Nov 2026, 03:00 PM IST"
       },
-      "subscription_total": "1.11",
+      "subscription_total": "1.7",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
