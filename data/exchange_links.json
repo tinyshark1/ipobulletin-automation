@@ -23,7 +23,7 @@
    "2026-12-01"
   ],
   "name": "Airpro Technology India Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AIRPRO&series=SME&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AIRPRO&series=SME&type=Active"
  },
  "ajpackaging": {
   "dates": [
@@ -32,15 +32,6 @@
   ],
   "name": "A J Packaging Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AJPACK&series=SME&type=Upcoming"
- },
- "annuprojects": {
-  "dates": [
-   "2026-08-25",
-   "2026-08-28",
-   "2026-09-02"
-  ],
-  "name": "Annu Projects Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ANNU&series=EQ&type=Past"
  },
  "aonesteels": {
   "dates": [
@@ -323,7 +314,8 @@
  "mahanadicoalfields": {
   "dates": [
    "2026-11-19",
-   "2026-11-23"
+   "2026-11-23",
+   "2026-11-27"
   ],
   "name": "Mahanadi Coalfields Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MAHACOAL&series=EQ&type=Past"
@@ -345,6 +337,14 @@
   ],
   "name": "Manipal Payment and Identity Solutions Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MPIMANIPAL&series=EQ&type=Past"
+ },
+ "matangirubber": {
+  "dates": [
+   "2026-12-01",
+   "2026-12-03"
+  ],
+  "name": "Matangi Rubber Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MATANGI&series=EQ&type=Upcoming"
  },
  "maxwellengineeringsolutions": {
   "dates": [
@@ -621,15 +621,6 @@
   "name": "Steamhouse India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=STEAMHOUSE&series=EQ&type=Past"
  },
- "sumaxengineering": {
-  "dates": [
-   "2026-08-25",
-   "2026-08-28",
-   "2026-09-02"
-  ],
-  "name": "Sumax Engineering Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SUMAX&series=SME&type=Past"
- },
  "swastikainfra": {
   "dates": [
    "2026-09-23",
@@ -705,7 +696,8 @@
  "watranarentals": {
   "dates": [
    "2026-11-19",
-   "2026-11-23"
+   "2026-11-23",
+   "2026-11-27"
   ],
   "name": "Watrana Rentals Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=WATRANA&series=SME&type=Past"

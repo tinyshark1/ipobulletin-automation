@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9621,
+      "title": "Swara Baby Products IPO: Price Band ₹105–₹111, ₹800 Cr Size & Dates",
+      "link": "https://ipobulletin.com/2026/11/swara-baby-products-ipo-price.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-27 07:59:27 AM IST"
+    },
+    {
+      "id": 8875,
+      "title": "[LIVING UPDATE] Foodlink F&B Holdings IPO: ₹361 Cr Offer, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/foodlink-f-b-holdings-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-27 07:59:27 AM IST"
+    },
+    {
       "id": 9614,
       "title": "Why Titan & Gold Financiers Rose Up to 4%: Bullion Rebound Impact",
       "link": "https://ipobulletin.com/2026/11/titan-gold-financiers-rose-up.html",
@@ -91,28 +105,34 @@
       "link": "https://ipocentral.in/monomark-engineering-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-26 01:02:15 PM IST"
-    },
-    {
-      "id": 9552,
-      "title": "IPO Subscription Guide: How Category Demand Signals Institutional Backing",
-      "link": "https://ipobulletin.com/2026/11/ipo-subscription-guide-category-demand.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-26 12:03:38 PM IST"
-    },
-    {
-      "id": 9136,
-      "title": "[LIVING UPDATE] Monomark Engineering IPO: Price Band ₹60–₹65, Issue Dates, Lot Size & RHP Details",
-      "link": "https://ipocentral.in/monomark-engineering-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-26 12:03:38 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-27 06:59:26 AM IST",
+  "last_updated_at": "2026-11-27 07:59:27 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 06:59:26 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 07:59:27 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-27T13:29:27+05:30",
+      "outcome": "published",
+      "reason": "#8875, #9621",
+      "run_id": "45961937448",
+      "run_number": "2229",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 177,
+        "posts": [
+          8875,
+          9621
+        ]
+      }
+    },
     {
       "at": "2026-11-27T12:29:26+05:30",
       "outcome": "published",
@@ -1244,25 +1264,6 @@
         "posts": [
           8875,
           9214
-        ]
-      }
-    },
-    {
-      "at": "2026-11-23T13:28:58+05:30",
-      "outcome": "published",
-      "reason": "#9207",
-      "run_id": "45134746768",
-      "run_number": "2162",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 106,
-        "posts": [
-          9207
         ]
       }
     }
