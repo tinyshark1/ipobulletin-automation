@@ -2,6 +2,34 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9682,
+      "title": "sNII vs bNII Quotas: How SEBI Allocation Math Works for HNI Investors",
+      "link": "https://ipobulletin.com/2026/11/snii-vs-bnii-quotas-sebi.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-27 04:05:43 PM IST"
+    },
+    {
+      "id": 7224,
+      "title": "[LIVING UPDATE] Book Building in IPOs: Price Discovery Mechanism & Cut-Off Rules Explained",
+      "link": "https://ipobulletin.com/research-desk/book-building-process-20261101",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-27 04:05:43 PM IST"
+    },
+    {
+      "id": 7143,
+      "title": "[LIVING UPDATE] IPO Cut-Off Price Rule: How Selecting Cut-Off Protects Retail Bidders",
+      "link": "https://ipobulletin.com/research-desk/price-band-and-cut-off-price-20261031",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-27 04:05:43 PM IST"
+    },
+    {
+      "id": 9677,
+      "title": "Sensex Drops 989 Points to 83,339: Why IT Majors Led Market Retreat",
+      "link": "https://ipobulletin.com/2026/11/sensex-drops-points-it-majors.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-27 04:05:43 PM IST"
+    },
+    {
       "id": 9670,
       "title": "Fixed-Price vs Book-Built IPOs: SEBI Rules, Pricing & Allocation Mechanics",
       "link": "https://ipobulletin.com/2026/11/fixed-price-vs-book-built-ipos-sebi.html",
@@ -77,42 +105,36 @@
       "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-27 08:57:29 AM IST"
-    },
-    {
-      "id": 9621,
-      "title": "Swara Baby Products IPO: Price Band ₹105–₹111, ₹800 Cr Size & Dates",
-      "link": "https://ipobulletin.com/2026/11/swara-baby-products-ipo-price.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 07:59:27 AM IST"
-    },
-    {
-      "id": 8875,
-      "title": "[LIVING UPDATE] Foodlink F&B Holdings IPO: ₹361 Cr Offer, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/foodlink-f-b-holdings-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 07:59:27 AM IST"
-    },
-    {
-      "id": 9614,
-      "title": "Why Titan & Gold Financiers Rose Up to 4%: Bullion Rebound Impact",
-      "link": "https://ipobulletin.com/2026/11/titan-gold-financiers-rose-up.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 06:59:26 AM IST"
-    },
-    {
-      "id": 9607,
-      "title": "Dalal Street Turnaround: 4 Stocks Rebound 30% to Erase YTD Deficits",
-      "link": "https://ipobulletin.com/2026/11/dalal-street-turnaround-stocks-rebound.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 05:58:31 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-27 03:04:38 PM IST",
+  "last_updated_at": "2026-11-27 04:05:43 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 03:04:38 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 04:05:43 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-27T21:35:43+05:30",
+      "outcome": "published",
+      "reason": "#9677, #7143, #7224, #9682",
+      "run_id": "46029324414",
+      "run_number": "2238",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 5,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 174,
+        "posts": [
+          9677,
+          7143,
+          7224,
+          9682
+        ]
+      }
+    },
     {
       "at": "2026-11-27T20:34:38+05:30",
       "outcome": "published",
@@ -1246,26 +1268,6 @@
           8054,
           9271,
           9273
-        ]
-      }
-    },
-    {
-      "at": "2026-11-23T20:31:05+05:30",
-      "outcome": "published",
-      "reason": "#9260, #9262",
-      "run_id": "45199827426",
-      "run_number": "2170",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          9260,
-          9262
         ]
       }
     }
