@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9614,
+      "title": "Why Titan & Gold Financiers Rose Up to 4%: Bullion Rebound Impact",
+      "link": "https://ipobulletin.com/2026/11/titan-gold-financiers-rose-up.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-27 06:59:26 AM IST"
+    },
+    {
       "id": 9607,
       "title": "Dalal Street Turnaround: 4 Stocks Rebound 30% to Erase YTD Deficits",
       "link": "https://ipobulletin.com/2026/11/dalal-street-turnaround-stocks-rebound.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/monomark-engineering-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-26 12:03:38 PM IST"
-    },
-    {
-      "id": 9545,
-      "title": "NSE & BSE Market Wrap: Adani Ports, ONGC & Grasim Lead Losers",
-      "link": "https://ipobulletin.com/2026/11/nse-bse-market-wrap-adani.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-26 10:59:21 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-27 05:58:31 AM IST",
+  "last_updated_at": "2026-11-27 06:59:26 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 05:58:31 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 06:59:26 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-27T12:29:26+05:30",
+      "outcome": "published",
+      "reason": "#9614",
+      "run_id": "45955112919",
+      "run_number": "2228",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          9614
+        ]
+      }
+    },
     {
       "at": "2026-11-27T11:28:31+05:30",
       "outcome": "published",
@@ -1244,25 +1263,6 @@
         "candidates": 106,
         "posts": [
           9207
-        ]
-      }
-    },
-    {
-      "at": "2026-11-23T12:28:31+05:30",
-      "outcome": "published",
-      "reason": "#9201",
-      "run_id": "45127554123",
-      "run_number": "2161",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 102,
-        "posts": [
-          9201
         ]
       }
     }

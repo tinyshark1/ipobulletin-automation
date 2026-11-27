@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-11T04:59:12",
-   "slug": "cochin-shipyard-shares-fall-q2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3b785c796974311b",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:shipbuilding",
-   "setting": "in Ahmedabad",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a large ship hull under construction in a dry dock",
-   "hint_source": "keyword",
-   "hint_sector": "shipbuilding",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "COCHIN SHIPYARD \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-11T06:59:04",
    "slug": "hcch-ipo-drhp-filed-issue",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "DALAL STREET TURNAROUND \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-27T06:59:19",
+   "slug": "titan-gold-financiers-rose-up",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4b1b294fcfcfcada",
+   "story": "ipo_open",
+   "sector": "jewellery",
+   "scene_id": "sector:jewellery:0",
+   "setting": "in Indore",
+   "shot": "low-angle shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 15.158
+  "2026-11": 15.225
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 230
+  "2026-11": 231
  },
- "provider_seq": 488,
+ "provider_seq": 489,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1028
