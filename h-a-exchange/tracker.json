@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9588,
+      "title": "RBI State Debt Switch: How First Auction Alters Yields & Banking Liquidity",
+      "link": "https://ipobulletin.com/2026/11/rbi-state-debt-switch-first.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-27 02:58:59 AM IST"
+    },
+    {
       "id": 9583,
       "title": "Ashiana Housing: Inside ₹1,100 Cr Chennai Senior Living Expansion",
       "link": "https://ipobulletin.com/2026/11/ashiana-housing-inside-chennai-senior.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/spacex-share-distribution-inside-musk.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-26 07:58:49 AM IST"
-    },
-    {
-      "id": 9520,
-      "title": "Pitti Engineering: 13% Surge Snaps 5-Day Slump as Trading Volumes Rebound",
-      "link": "https://ipobulletin.com/2026/11/pitti-engineering-surge-snaps-5-day.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-26 06:58:13 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-27 02:00:13 AM IST",
+  "last_updated_at": "2026-11-27 02:58:59 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 02:00:13 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 02:58:59 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-27T08:28:59+05:30",
+      "outcome": "published",
+      "reason": "#9588",
+      "run_id": "45931289597",
+      "run_number": "2224",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 169,
+        "posts": [
+          9588
+        ]
+      }
+    },
     {
       "at": "2026-11-27T07:30:13+05:30",
       "outcome": "published",
@@ -1244,25 +1263,6 @@
         "candidates": 93,
         "posts": [
           9180
-        ]
-      }
-    },
-    {
-      "at": "2026-11-23T08:28:33+05:30",
-      "outcome": "published",
-      "reason": "#9172",
-      "run_id": "45103033753",
-      "run_number": "2157",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 81,
-        "posts": [
-          9172
         ]
       }
     }

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-11T02:59:25",
-   "slug": "kalyan-jewellers-share-price-rally",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "6f8694c5c6998ca2",
-   "story": "ipo_open",
-   "sector": "retail",
-   "scene_id": "product:jewellery",
-   "setting": "in Pune",
-   "shot": "wide establishing shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "gold necklaces and diamond rings in a softly lit showroom case",
-   "hint_source": "keyword",
-   "hint_sector": "jewellery",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "KALYAN JEWELLERS SHARE PRICE: \u00b7 IPO"
-  },
-  {
    "date": "2026-11-11T04:04:45",
    "slug": "related-party-transactions-ipos-what",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ASHIANA HOUSING \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-27T02:58:53",
+   "slug": "rbi-state-debt-switch-first",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6e4c4d59322d55d6",
+   "story": "regulation",
+   "sector": "banking",
+   "scene_id": "story:regulation:2",
+   "setting": "in Surat",
+   "shot": "eye-level candid shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "RBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 15.024
+  "2026-11": 15.091
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 228
+  "2026-11": 229
  },
- "provider_seq": 486,
+ "provider_seq": 487,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1018
