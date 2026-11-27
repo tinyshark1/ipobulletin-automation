@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9583,
+      "title": "Ashiana Housing: Inside ₹1,100 Cr Chennai Senior Living Expansion",
+      "link": "https://ipobulletin.com/2026/11/ashiana-housing-inside-chennai-senior.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-27 02:00:13 AM IST"
+    },
+    {
+      "id": 9492,
+      "title": "[LIVING UPDATE] Asian Markets Rise 0.6%: How Crude Oil Volatility Impacts Indian Equities",
+      "link": "https://www.business-standard.com/markets/news/stock-market-live-november-26-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-ipo-today-126112600049_1.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-27 02:00:13 AM IST"
+    },
+    {
       "id": 9574,
       "title": "IPO Valuation with P/E Ratio: How to Compare Issue Prices to Listed Peers",
       "link": "https://ipobulletin.com/2026/11/ipo-valuation-p-e-ratio.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/pitti-engineering-surge-snaps-5-day.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-26 06:58:13 AM IST"
-    },
-    {
-      "id": 9514,
-      "title": "IPO Listing Day Pre-Open Session: How Call Auctions Set Opening Price",
-      "link": "https://ipobulletin.com/2026/11/ipo-listing-day-pre-open-session.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-26 06:03:10 AM IST"
-    },
-    {
-      "id": 8659,
-      "title": "[LIVING UPDATE] Crystal Crop Protection Debuts at 3% Premium: Listing Day Lessons & Valuation Multiple",
-      "link": "https://ipocentral.in/crystal-crop-ipo-anchor-book-analysis/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-26 06:03:10 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-26 03:03:31 PM IST",
+  "last_updated_at": "2026-11-27 02:00:13 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-26 03:03:31 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 02:00:13 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-27T07:30:13+05:30",
+      "outcome": "published",
+      "reason": "#9492, #9583",
+      "run_id": "45925420769",
+      "run_number": "2223",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 168,
+        "posts": [
+          9492,
+          9583
+        ]
+      }
+    },
     {
       "at": "2026-11-26T20:33:31+05:30",
       "outcome": "published",
@@ -1243,25 +1263,6 @@
         "candidates": 81,
         "posts": [
           9172
-        ]
-      }
-    },
-    {
-      "at": "2026-11-23T07:28:47+05:30",
-      "outcome": "published",
-      "reason": "#9166",
-      "run_id": "45097357527",
-      "run_number": "2156",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 68,
-        "posts": [
-          9166
         ]
       }
     }

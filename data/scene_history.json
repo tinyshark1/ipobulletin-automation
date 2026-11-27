@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-11T01:58:39",
-   "slug": "gold-prices-drop-us-cpi",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "a92d6b436b6f6363",
-   "story": "ipo_open",
-   "sector": "jewellery",
-   "scene_id": "sector:jewellery:0",
-   "setting": "in Mumbai",
-   "shot": "medium shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true,
-   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-11T02:59:25",
    "slug": "kalyan-jewellers-share-price-rally",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-27T02:00:07",
+   "slug": "ashiana-housing-inside-chennai-senior",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4d4d6b4f8f393925",
+   "story": "ipo_open",
+   "sector": "real_estate",
+   "scene_id": "product:real_estate",
+   "setting": "in Surat",
+   "shot": "high-angle overhead shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "elderly residents walking in landscaped gardens outside modern senior living apartment buildings",
+   "hint_source": "profile",
+   "hint_sector": "real_estate",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ASHIANA HOUSING \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 14.957
+  "2026-11": 15.024
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 227
+  "2026-11": 228
  },
- "provider_seq": 485,
+ "provider_seq": 486,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1008
+  "2026-11": 0.1018
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 138,
-   "profile": 76
+   "vision": 139,
+   "profile": 77
   }
  }
 }
