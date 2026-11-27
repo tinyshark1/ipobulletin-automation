@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-11T04:04:45",
-   "slug": "related-party-transactions-ipos-what",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "df633370793156dc",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:0",
-   "setting": "in Kolkata",
-   "shot": "medium shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-11T04:59:12",
    "slug": "cochin-shipyard-shares-fall-q2",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "RBI \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-11-27T05:58:26",
+   "slug": "dalal-street-turnaround-stocks-rebound",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "60191c198391356f",
+   "story": "market_wrap",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Ahmedabad",
+   "shot": "close-up detail shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "financial traders at computer workstations monitoring stock market charts on multiple screens",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "DALAL STREET TURNAROUND \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 15.091
+  "2026-11": 15.158
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 229
+  "2026-11": 230
  },
- "provider_seq": 487,
+ "provider_seq": 488,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1018
+  "2026-11": 0.1028
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 139,
-   "profile": 77
+   "vision": 140,
+   "profile": 78
   }
  }
 }

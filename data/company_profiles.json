@@ -161,6 +161,12 @@
   "updated": "2026-11-12",
   "what_it_does": "engineers installing large solar panels and wind turbine blades at a massive renewable energy farm"
  },
+ "dalal street turnaround": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-11-27",
+  "what_it_does": "financial traders at computer workstations monitoring stock market charts on multiple screens"
+ },
  "dalmia bharat": {
   "confidence": "medium",
   "sector": "cement",
