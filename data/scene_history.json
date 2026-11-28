@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-12T05:58:39",
-   "slug": "tata-motors-cv-shares-rise",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "191b9c2c66f1818f",
-   "story": "results",
-   "sector": "automotive",
-   "scene_id": "product:commercial_vehicles",
-   "setting": "in Pune",
-   "shot": "wide establishing shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a line of new trucks parked at a plant yard",
-   "hint_source": "keyword",
-   "hint_sector": "commercial_vehicles",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "TATA MOTORS CV \u00b7 RESULTS"
-  },
-  {
    "date": "2026-11-12T07:59:05",
    "slug": "onemi-tech-share-price-preferential",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "DEFENCE EQUITIES \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-11-28T06:02:17",
+   "slug": "cut-off-price-ipos-what-ticking",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4f0fcf8f2b3b45c5",
+   "story": "guide",
+   "sector": "retail",
+   "scene_id": "sector:retail:0",
+   "setting": "in Ahmedabad",
+   "shot": "wide establishing shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 15.828
+  "2026-11": 15.895
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 240
+  "2026-11": 241
  },
- "provider_seq": 498,
+ "provider_seq": 499,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1072
