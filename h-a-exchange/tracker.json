@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9745,
+      "title": "Tata Sons Listing Row: Bombay HC Ruling & Tata Group Stocks Impact",
+      "link": "https://ipobulletin.com/2026/11/tata-sons-listing-row-bombay.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 09:59:06 AM IST"
+    },
+    {
+      "id": 9381,
+      "title": "[LIVING UPDATE] Airpro Technology IPO: SME Issue Opens, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 09:59:06 AM IST"
+    },
+    {
       "id": 9737,
       "title": "Swaraj Green Power IPO: ₹1,100 Cr Issue, UDRHP Filing & Debt Strategy",
       "link": "https://ipobulletin.com/2026/11/swaraj-green-power-ipo-issue.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/research-desk/price-band-and-cut-off-price-20261031",
       "environment": "cloud (github-actions)",
       "time": "2026-11-28 03:04:17 AM IST"
-    },
-    {
-      "id": 9381,
-      "title": "[LIVING UPDATE] Airpro Technology IPO: Bidding Underway, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 03:04:17 AM IST"
-    },
-    {
-      "id": 9690,
-      "title": "IGI Stake Sale: Blackstone Offloads 1.55% for ₹280 Cr to Meet SEBI Norms",
-      "link": "https://ipobulletin.com/2026/11/igi-stake-sale-blackstone-offloads.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 02:00:01 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-28 08:59:20 AM IST",
+  "last_updated_at": "2026-11-28 09:59:06 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 08:59:20 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 09:59:06 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-28T15:29:06+05:30",
+      "outcome": "published",
+      "reason": "#9381, #9745",
+      "run_id": "46132806183",
+      "run_number": "2249",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 164,
+        "posts": [
+          9381,
+          9745
+        ]
+      }
+    },
     {
       "at": "2026-11-28T14:29:20+05:30",
       "outcome": "published",
@@ -1257,25 +1277,6 @@
         "posts": [
           8875,
           9337
-        ]
-      }
-    },
-    {
-      "at": "2026-11-24T14:31:35+05:30",
-      "outcome": "published",
-      "reason": "#9330",
-      "run_id": "45360533831",
-      "run_number": "2180",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 173,
-        "posts": [
-          9330
         ]
       }
     }
