@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9724,
+      "title": "Colab Platforms Surges 2350% in 2026: Upper Circuit Run & Risk Analysis",
+      "link": "https://ipobulletin.com/2026/11/colab-platforms-surges-upper-circuit.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 06:58:47 AM IST"
+    },
+    {
       "id": 9718,
       "title": "Cut-off Price in IPOs: What Ticking the Box Means for Retail Bidders",
       "link": "https://ipobulletin.com/2026/11/cut-off-price-ipos-what-ticking.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/book-building-process-20261101",
       "environment": "cloud (github-actions)",
       "time": "2026-11-27 04:05:43 PM IST"
-    },
-    {
-      "id": 7143,
-      "title": "[LIVING UPDATE] IPO Cut-Off Price Rule: How Selecting Cut-Off Protects Retail Bidders",
-      "link": "https://ipobulletin.com/research-desk/price-band-and-cut-off-price-20261031",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 04:05:43 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-28 06:02:22 AM IST",
+  "last_updated_at": "2026-11-28 06:58:47 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 06:02:22 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 06:58:47 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-28T12:28:47+05:30",
+      "outcome": "published",
+      "reason": "#9724",
+      "run_id": "46118905753",
+      "run_number": "2245",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 164,
+        "posts": [
+          9724
+        ]
+      }
+    },
     {
       "at": "2026-11-28T11:32:22+05:30",
       "outcome": "published",
@@ -1260,26 +1279,6 @@
           8875,
           8997,
           9315
-        ]
-      }
-    },
-    {
-      "at": "2026-11-24T11:29:15+05:30",
-      "outcome": "published",
-      "reason": "#8997, #9307",
-      "run_id": "45336801954",
-      "run_number": "2177",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166,
-        "posts": [
-          8997,
-          9307
         ]
       }
     }
