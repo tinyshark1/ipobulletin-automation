@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9789,
+      "title": "SEBI Anchor Lock-In Rules: How 30-Day & 90-Day Tranches Drive Volatility",
+      "link": "https://ipobulletin.com/2026/11/sebi-anchor-lock-in-rules-30-day-2.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 05:49:45 PM IST"
+    },
+    {
+      "id": 9381,
+      "title": "[LIVING UPDATE] Airpro Technology IPO: Day 1 Subscribed 0.80x, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 05:49:45 PM IST"
+    },
+    {
+      "id": 9785,
+      "title": "Vishwas Refoils IPO: ₹25.78 Cr Issue Size, Dates & Business Model",
+      "link": "https://ipobulletin.com/2026/11/vishwas-refoils-ipo-issue-size.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 05:49:45 PM IST"
+    },
+    {
       "id": 9778,
       "title": "Nifty 50 Outlook: Crucial 26,000–26,300 Hurdle & Sector Trend Analysis",
       "link": "https://ipobulletin.com/2026/11/nifty-outlook-crucial-hurdle-sector.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/11/colab-platforms-surges-upper-circuit.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-28 06:58:47 AM IST"
-    },
-    {
-      "id": 9718,
-      "title": "Cut-off Price in IPOs: What Ticking the Box Means for Retail Bidders",
-      "link": "https://ipobulletin.com/2026/11/cut-off-price-ipos-what-ticking.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 06:02:22 AM IST"
-    },
-    {
-      "id": 9381,
-      "title": "[LIVING UPDATE] Airpro Technology IPO: SME Issue Opens, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 06:02:22 AM IST"
-    },
-    {
-      "id": 7680,
-      "title": "[LIVING UPDATE] Tata Sons Listing Row: Caveats Filed as RBI Mandate Nears Nov 30 Board",
-      "link": "https://www.business-standard.com/companies/news/bombay-hc-plea-seeks-rbi-direction-for-tata-sons-stock-market-listing-126110601724_1.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 06:02:22 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-28 03:00:03 PM IST",
+  "last_updated_at": "2026-11-28 05:49:45 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 03:00:03 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 05:49:45 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-28T23:19:45+05:30",
+      "outcome": "published",
+      "reason": "#9785, #9381, #9789",
+      "run_id": "46172118854",
+      "run_number": "2255",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 103,
+        "posts": [
+          9785,
+          9381,
+          9789
+        ]
+      }
+    },
     {
       "at": "2026-11-28T20:30:03+05:30",
       "outcome": "published",
@@ -1261,25 +1282,6 @@
         "posts": [
           9373,
           9375
-        ]
-      }
-    },
-    {
-      "at": "2026-11-24T19:28:47+05:30",
-      "outcome": "published",
-      "reason": "#9366",
-      "run_id": "45408670932",
-      "run_number": "2186",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 174,
-        "posts": [
-          9366
         ]
       }
     }

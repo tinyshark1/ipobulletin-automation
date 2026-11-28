@@ -1,44 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-13T02:59:59",
-   "slug": "indian-exchanges-focus-equity-surge",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "191b1b4d2d2e181c",
-   "story": "results",
-   "sector": "exchanges",
-   "scene_id": "product:amc_broking",
-   "setting": "in Kolkata",
-   "shot": "eye-level candid shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
-   "hint_source": "keyword",
-   "hint_sector": "amc_broking",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "INDIAN EXCHANGES IN FOCUS: HOW \u00b7 RESULTS"
-  },
-  {
-   "date": "2026-11-13T03:59:02",
-   "slug": "ai-ecosystem-shakeup-tech-rivals",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7676b6b613965629",
-   "story": "stock_move",
-   "sector": "data_centre",
-   "scene_id": "product:ai_tech",
-   "setting": "in Surat",
-   "shot": "high-angle overhead shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "AI ECOSYSTEM SHAKEUP \u00b7 SHARES DOWN"
-  },
-  {
    "date": "2026-11-13T05:58:46",
    "slug": "hitachi-energy-jumps-q2-orders",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2811,60 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "COP31 CLIMATE SUMMIT COLLAPSE \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-28T17:46:51",
+   "slug": "vishwas-refoils-ipo-issue-size",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "8dd9d94dd5561a23",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:refinery",
+   "setting": "in Kochi",
+   "shot": "high-angle overhead shot",
+   "light": "bright midday light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "industrial edible oil refinery plant with stainless steel processing vats and piping systems",
+   "hint_source": "profile",
+   "hint_sector": "refinery",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "VISHWAS REFOILS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-28T17:49:39",
+   "slug": "sebi-anchor-lock-in-rules-30-day",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "e3e3caec6f616d6c",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "story:guide:1",
+   "setting": "in Bengaluru",
+   "shot": "high-angle overhead shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 16.297
+  "2026-11": 16.431
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 247
+  "2026-11": 249
  },
- "provider_seq": 505,
+ "provider_seq": 507,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1118
+  "2026-11": 0.1128
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 149,
-   "profile": 87
+   "vision": 150,
+   "profile": 88
   }
  }
 }
