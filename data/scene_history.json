@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-12T13:59:29",
-   "slug": "clean-max-share-price-jumps",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "171d1b1a152bcbdb",
-   "story": "ipo_open",
-   "sector": "renewable",
-   "scene_id": "product:solar",
-   "setting": "in Chennai",
-   "shot": "high-angle overhead shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "engineers installing large solar panels and wind turbine blades at a massive renewable energy farm",
-   "hint_source": "profile",
-   "hint_sector": "solar",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "CLEAN MAX SHARE PRICE \u00b7 IPO"
-  },
-  {
    "date": "2026-11-12T14:58:37",
    "slug": "nasdaq-slumped-points-nvidia-volatility",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MAHANADI COALFIELDS \u00b7 LISTING"
+  },
+  {
+   "date": "2026-11-28T13:58:20",
+   "slug": "sebi-pre-ipo-exchange-plan-inside",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "e8e861f0ea6e6d4e",
+   "story": "regulation",
+   "sector": "exchanges",
+   "scene_id": "story:regulation:0",
+   "setting": "in Kolkata",
+   "shot": "eye-level candid shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 16.163
+  "2026-11": 16.23
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 245
+  "2026-11": 246
  },
- "provider_seq": 503,
+ "provider_seq": 504,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1112
