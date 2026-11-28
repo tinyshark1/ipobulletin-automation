@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-12T07:59:05",
-   "slug": "onemi-tech-share-price-preferential",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b7b5c6c646530f2f",
-   "story": "ipo_open",
-   "sector": "fintech_payments",
-   "scene_id": "product:nbfc",
-   "setting": "in Ahmedabad",
-   "shot": "low-angle shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "financial analysts in an office reviewing credit metrics and loan dashboards on computer screens",
-   "hint_source": "profile",
-   "hint_sector": "nbfc",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ONEMI TECH SHARE PRICE \u00b7 IPO"
-  },
-  {
    "date": "2026-11-12T08:59:01",
    "slug": "hdfc-bank-share-price-focus",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-28T07:58:52",
+   "slug": "lic-q2-portfolio-top-equity",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6b6968a6832b33b6",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Ahmedabad",
+   "shot": "close-up detail shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "financial analysts in an investment office reviewing equity reports and market charts on dual computer monitors",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "LIC Q2 PORTFOLIO \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 15.895
+  "2026-11": 15.962
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 241
+  "2026-11": 242
  },
- "provider_seq": 499,
+ "provider_seq": 500,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1072
+  "2026-11": 0.1082
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 145,
-   "profile": 82
+   "vision": 146,
+   "profile": 83
   }
  }
 }

@@ -395,6 +395,12 @@
   "updated": "2026-10-12",
   "what_it_does": "opticians in a retail store helping customers try on different styles of eyeglasses and sunglasses"
  },
+ "lic q2 portfolio": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-11-28",
+  "what_it_does": "financial analysts in an investment office reviewing equity reports and market charts on dual computer monitors"
+ },
  "madhavaa crafts": {
   "confidence": "medium",
   "sector": "crafts_manufacturing",
