@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9690,
+      "title": "IGI Stake Sale: Blackstone Offloads 1.55% for ₹280 Cr to Meet SEBI Norms",
+      "link": "https://ipobulletin.com/2026/11/igi-stake-sale-blackstone-offloads.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 02:00:01 AM IST"
+    },
+    {
+      "id": 9381,
+      "title": "[LIVING UPDATE] Airpro Technology IPO: Bidding Opens, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 02:00:01 AM IST"
+    },
+    {
       "id": 9682,
       "title": "sNII vs bNII Quotas: How SEBI Allocation Math Works for HNI Investors",
       "link": "https://ipobulletin.com/2026/11/snii-vs-bnii-quotas-sebi.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/11/bosch-share-price-december-record.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-27 11:00:14 AM IST"
-    },
-    {
-      "id": 9633,
-      "title": "Why Angel One Shares Surged 7%: Volume Spike & 32% Monthly Gain Analysis",
-      "link": "https://ipobulletin.com/2026/11/angel-one-shares-surged-volume.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 09:58:43 AM IST"
-    },
-    {
-      "id": 9381,
-      "title": "[LIVING UPDATE] Airpro Technology IPO: Networking Brand Files Draft Papers, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 08:57:29 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-27 04:05:43 PM IST",
+  "last_updated_at": "2026-11-28 02:00:01 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-27 04:05:43 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 02:00:01 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-28T07:30:01+05:30",
+      "outcome": "published",
+      "reason": "#9381, #9690",
+      "run_id": "46095595982",
+      "run_number": "2240",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 171,
+        "posts": [
+          9381,
+          9690
+        ]
+      }
+    },
     {
       "at": "2026-11-27T21:35:43+05:30",
       "outcome": "published",
@@ -1246,28 +1266,6 @@
           8054,
           8875,
           9283
-        ]
-      }
-    },
-    {
-      "at": "2026-11-23T21:32:58+05:30",
-      "outcome": "published",
-      "reason": "#8875, #8054, #9271, #9273",
-      "run_id": "45210852959",
-      "run_number": "2171",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 172,
-        "posts": [
-          8875,
-          8054,
-          9271,
-          9273
         ]
       }
     }

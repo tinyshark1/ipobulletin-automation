@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-12T01:58:27",
-   "slug": "us-dollar-index-climbs-impact",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "174696564e469636",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "story:ipo_open:1",
-   "setting": "in Hyderabad",
-   "shot": "wide establishing shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-12T02:58:35",
    "slug": "bajaj-finance-share-price-qip",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-28T01:59:55",
+   "slug": "igi-stake-sale-blackstone-offloads",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "5c4d1e4b1b1d8d20",
+   "story": "regulation",
+   "sector": "exchanges",
+   "scene_id": "story:regulation:3",
+   "setting": "in Surat",
+   "shot": "high-angle overhead shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 15.627
+  "2026-11": 15.694
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 237
+  "2026-11": 238
  },
- "provider_seq": 495,
+ "provider_seq": 496,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1062
