@@ -560,14 +560,6 @@
   "name": "Shanti Inorganics Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHANTIINOR&series=SME&type=Past"
  },
- "shreesiddhivinayakgreentech": {
-  "dates": [
-   "2026-11-25",
-   "2026-11-27"
-  ],
-  "name": "Shree Siddhivinayak Greentech Industries Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHREESIDHI&series=SME&type=Active"
- },
  "smcglobalsecurities": {
   "dates": [
    "2026-10-05",
@@ -620,6 +612,14 @@
   ],
   "name": "Steamhouse India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=STEAMHOUSE&series=EQ&type=Past"
+ },
+ "swarababyproducts": {
+  "dates": [
+   "2026-12-02",
+   "2026-12-04"
+  ],
+  "name": "Swara Baby Products Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SWARA&series=EQ&type=Upcoming"
  },
  "swastikainfra": {
   "dates": [

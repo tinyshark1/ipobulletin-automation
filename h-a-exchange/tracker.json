@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9697,
+      "title": "OFS vs Fresh Issue in IPOs: What Capital Flow Means for Shareholder Equity",
+      "link": "https://ipobulletin.com/2026/11/ofs-vs-fresh-issue-ipos.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 03:04:17 AM IST"
+    },
+    {
+      "id": 7143,
+      "title": "[LIVING UPDATE] IPO Cut-off Price vs Price Band: How Bidding Rules Protect Retail Bids",
+      "link": "https://ipobulletin.com/research-desk/price-band-and-cut-off-price-20261031",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 03:04:17 AM IST"
+    },
+    {
+      "id": 9381,
+      "title": "[LIVING UPDATE] Airpro Technology IPO: Bidding Underway, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 03:04:17 AM IST"
+    },
+    {
       "id": 9690,
       "title": "IGI Stake Sale: Blackstone Offloads 1.55% for ₹280 Cr to Meet SEBI Norms",
       "link": "https://ipobulletin.com/2026/11/igi-stake-sale-blackstone-offloads.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/11/ion-exchange-shares-hit-52-week.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-27 12:59:18 PM IST"
-    },
-    {
-      "id": 9647,
-      "title": "Brent Crude Eyes $100 Barrier: Hormuz Traffic Slump & Energy Impact",
-      "link": "https://ipobulletin.com/2026/11/brent-crude-eyes-barrier-hormuz.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 11:59:26 AM IST"
-    },
-    {
-      "id": 8875,
-      "title": "[LIVING UPDATE] Foodlink F&B Holdings IPO: ₹361 Cr Issue, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/foodlink-f-b-holdings-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 11:59:26 AM IST"
-    },
-    {
-      "id": 9639,
-      "title": "Bosch Share Price: December 23 Record Date Set for 1:20 Split & Bonus",
-      "link": "https://ipobulletin.com/2026/11/bosch-share-price-december-record.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 11:00:14 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-28 02:00:01 AM IST",
+  "last_updated_at": "2026-11-28 03:04:17 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 02:00:01 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 03:04:17 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-28T08:34:17+05:30",
+      "outcome": "published",
+      "reason": "#9381, #7143, #9697",
+      "run_id": "46100467251",
+      "run_number": "2241",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 7,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 172,
+        "posts": [
+          9381,
+          7143,
+          9697
+        ]
+      }
+    },
     {
       "at": "2026-11-28T07:30:01+05:30",
       "outcome": "published",
@@ -1245,27 +1266,6 @@
         "candidates": 170,
         "posts": [
           9290
-        ]
-      }
-    },
-    {
-      "at": "2026-11-24T07:33:16+05:30",
-      "outcome": "published",
-      "reason": "#8054, #8875, #9283",
-      "run_id": "45308734760",
-      "run_number": "2173",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 163,
-        "posts": [
-          8054,
-          8875,
-          9283
         ]
       }
     }
