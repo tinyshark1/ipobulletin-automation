@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9778,
+      "title": "Nifty 50 Outlook: Crucial 26,000–26,300 Hurdle & Sector Trend Analysis",
+      "link": "https://ipobulletin.com/2026/11/nifty-outlook-crucial-hurdle-sector.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 03:00:03 PM IST"
+    },
+    {
+      "id": 9775,
+      "title": "COP31 Climate Summit Collapse: Impact on Green Financing & Markets",
+      "link": "https://ipobulletin.com/2026/11/cop31-climate-summit-collapse-impact.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 03:00:03 PM IST"
+    },
+    {
       "id": 9769,
       "title": "SEBI Pre-IPO Exchange Plan: Inside the Regulated Liquidity Push",
       "link": "https://ipobulletin.com/2026/11/sebi-pre-ipo-exchange-plan-inside.html",
@@ -91,28 +105,34 @@
       "link": "https://www.business-standard.com/companies/news/bombay-hc-plea-seeks-rbi-direction-for-tata-sons-stock-market-listing-126110601724_1.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-28 06:02:22 AM IST"
-    },
-    {
-      "id": 9710,
-      "title": "Defence Equities Surge 200% YTD: Valuation Analysis & Institutional Inflows",
-      "link": "https://ipobulletin.com/2026/11/defence-equities-surge-ytd-valuation.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 04:58:47 AM IST"
-    },
-    {
-      "id": 9705,
-      "title": "DRHP vs RHP: Critical Changes Before IPO Bidding & SEBI Review Steps",
-      "link": "https://ipobulletin.com/2026/11/drhp-vs-rhp-critical-changes.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 04:05:31 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-28 01:58:26 PM IST",
+  "last_updated_at": "2026-11-28 03:00:03 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 01:58:26 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 03:00:03 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-28T20:30:03+05:30",
+      "outcome": "published",
+      "reason": "#9775, #9778",
+      "run_id": "46157228355",
+      "run_number": "2254",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 166,
+        "posts": [
+          9775,
+          9778
+        ]
+      }
+    },
     {
       "at": "2026-11-28T19:28:26+05:30",
       "outcome": "published",
@@ -1260,25 +1280,6 @@
         "candidates": 174,
         "posts": [
           9366
-        ]
-      }
-    },
-    {
-      "at": "2026-11-24T18:29:42+05:30",
-      "outcome": "published",
-      "reason": "#9360",
-      "run_id": "45398408295",
-      "run_number": "2185",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166,
-        "posts": [
-          9360
         ]
       }
     }

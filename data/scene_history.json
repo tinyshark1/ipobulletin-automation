@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-12T14:58:37",
-   "slug": "nasdaq-slumped-points-nvidia-volatility",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "276262a21b12245b",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Ahmedabad",
-   "shot": "eye-level candid shot",
-   "light": "window light with gentle shadows",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WHY NASDAQ SLUMPED 350 POINTS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-13T02:59:59",
    "slug": "indian-exchanges-focus-equity-surge",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SEBI \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-11-28T14:58:37",
+   "slug": "cop31-climate-summit-collapse-impact",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "444c2cb6262d9e9b",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:3",
+   "setting": "in Indore",
+   "shot": "over-the-shoulder shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "COP31 CLIMATE SUMMIT COLLAPSE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 16.23
+  "2026-11": 16.297
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 246
+  "2026-11": 247
  },
- "provider_seq": 504,
+ "provider_seq": 505,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1112
+  "2026-11": 0.1118
  },
  "extra_calls": {
   "2026-10": {
@@ -2873,7 +2873,7 @@
   },
   "2026-11": {
    "vision": 149,
-   "profile": 86
+   "profile": 87
   }
  }
 }
