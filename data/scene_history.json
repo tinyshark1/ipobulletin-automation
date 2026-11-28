@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-12T05:04:21",
-   "slug": "waca-ipo-filings-what-pre-ipo",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "6e4e5e6e2c6c9c9a",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:0",
-   "setting": "in Indore",
-   "shot": "wide establishing shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-12T05:58:39",
    "slug": "tata-motors-cv-shares-rise",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-28T04:58:40",
+   "slug": "defence-equities-surge-ytd-valuation",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0e0b4f0f4c6d514b",
+   "story": "stock_move",
+   "sector": "defence",
+   "scene_id": "product:steel",
+   "setting": "in Coimbatore",
+   "shot": "high-angle overhead shot",
+   "light": "warm tungsten interior light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "machinists assembling precision metal components inside a heavy engineering defense manufacturing facility",
+   "hint_source": "profile",
+   "hint_sector": "steel",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "DEFENCE EQUITIES \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 15.761
+  "2026-11": 15.828
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 239
+  "2026-11": 240
  },
- "provider_seq": 497,
+ "provider_seq": 498,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1062
+  "2026-11": 0.1072
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 144,
-   "profile": 81
+   "vision": 145,
+   "profile": 82
   }
  }
 }

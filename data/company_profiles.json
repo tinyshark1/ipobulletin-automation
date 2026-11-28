@@ -173,6 +173,12 @@
   "updated": "2026-11-19",
   "what_it_does": "industrial cement manufacturing plant with rotating rotary kilns and towering conveyor belts"
  },
+ "defence equities": {
+  "confidence": "high",
+  "sector": "defence_manufacturing",
+  "updated": "2026-11-28",
+  "what_it_does": "machinists assembling precision metal components inside a heavy engineering defense manufacturing facility"
+ },
  "diwali muhurat picks": {
   "confidence": "high",
   "sector": "financial_services",
