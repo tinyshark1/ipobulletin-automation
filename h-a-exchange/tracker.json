@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9705,
+      "title": "DRHP vs RHP: Critical Changes Before IPO Bidding & SEBI Review Steps",
+      "link": "https://ipobulletin.com/2026/11/drhp-vs-rhp-critical-changes.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 04:05:31 AM IST"
+    },
+    {
+      "id": 7955,
+      "title": "[LIVING UPDATE] SEBI T+3 IPO Listing Timeline: How Allotment, ASBA Unblocking & Debuts Work",
+      "link": "https://ipobulletin.com/research-desk/ipo-refund-and-unblocking-20261110",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 04:05:31 AM IST"
+    },
+    {
+      "id": 9381,
+      "title": "[LIVING UPDATE] Airpro Technology IPO: SME Bidding Opens, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 04:05:31 AM IST"
+    },
+    {
       "id": 9697,
       "title": "OFS vs Fresh Issue in IPOs: What Capital Flow Means for Shareholder Equity",
       "link": "https://ipobulletin.com/2026/11/ofs-vs-fresh-issue-ipos.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/research-desk/price-band-and-cut-off-price-20261031",
       "environment": "cloud (github-actions)",
       "time": "2026-11-27 03:04:38 PM IST"
-    },
-    {
-      "id": 9666,
-      "title": "EV/EBITDA in IPO Valuations: Debt Audits, Peer Math & RHP Metrics",
-      "link": "https://ipobulletin.com/2026/11/ev-ebitda-ipo-valuations-debt.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 03:04:38 PM IST"
-    },
-    {
-      "id": 9660,
-      "title": "HEG Lists at 25% Premium Share Price & News: ₹650 Cr Capex Plan & Post-Demerger Trade",
-      "link": "https://ipobulletin.com/2026/11/heg-lists-premium-share-price.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 01:58:52 PM IST"
-    },
-    {
-      "id": 9654,
-      "title": "Ion Exchange Shares Hit 52-Week Low: 20% Monthly Drop & Valuation Impact",
-      "link": "https://ipobulletin.com/2026/11/ion-exchange-shares-hit-52-week.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-27 12:59:18 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-28 03:04:17 AM IST",
+  "last_updated_at": "2026-11-28 04:05:31 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 03:04:17 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 04:05:31 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-28T09:35:31+05:30",
+      "outcome": "published",
+      "reason": "#9381, #7955, #9705",
+      "run_id": "46105203138",
+      "run_number": "2242",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 7,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          9381,
+          7955,
+          9705
+        ]
+      }
+    },
     {
       "at": "2026-11-28T08:34:17+05:30",
       "outcome": "published",
@@ -1249,25 +1270,6 @@
       "run_number": "2175",
       "event": "workflow_dispatch",
       "source": "wp-observer"
-    },
-    {
-      "at": "2026-11-24T08:28:54+05:30",
-      "outcome": "published",
-      "reason": "#9290",
-      "run_id": "45315983962",
-      "run_number": "2174",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170,
-        "posts": [
-          9290
-        ]
-      }
     }
   ]
 }
