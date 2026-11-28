@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-12T08:59:01",
-   "slug": "hdfc-bank-share-price-focus",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7377752d4d9d273a",
-   "story": "ipo_open",
-   "sector": "banking",
-   "scene_id": "product:bank",
-   "setting": "in Surat",
-   "shot": "close-up detail shot",
-   "light": "window light with gentle shadows",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a modern bank branch interior with counters",
-   "hint_source": "keyword",
-   "hint_sector": "bank",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "HDFC BANK SHARE PRICE IN FOCUS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-12T10:59:25",
    "slug": "page-industries-shares-crashed-q2",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "LIC Q2 PORTFOLIO \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-11-28T08:59:15",
+   "slug": "swaraj-green-power-ipo-issue",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "71490991a3989898",
+   "story": "ipo_open",
+   "sector": "power_steel",
+   "scene_id": "product:refinery",
+   "setting": "in Kochi",
+   "shot": "close-up detail shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "industrial biofuel refinery plant with stainless steel processing tanks and piping infrastructure outdoors",
+   "hint_source": "profile",
+   "hint_sector": "refinery",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SWARAJ GREEN POWER \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 15.962
+  "2026-11": 16.029
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 242
+  "2026-11": 243
  },
- "provider_seq": 500,
+ "provider_seq": 501,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1082
+  "2026-11": 0.1092
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 146,
-   "profile": 83
+   "vision": 147,
+   "profile": 84
   }
  }
 }
