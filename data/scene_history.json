@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-12T10:59:25",
-   "slug": "page-industries-shares-crashed-q2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "d69d99cbc9c9a763",
-   "story": "results",
-   "sector": "retail",
-   "scene_id": "product:apparel",
-   "setting": "in Ahmedabad",
-   "shot": "eye-level candid shot",
-   "light": "bright midday light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "textile workers operating sewing machines in a garment manufacturing and apparel assembly factory",
-   "hint_source": "profile",
-   "hint_sector": "apparel",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WHY PAGE INDUSTRIES \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-12T11:58:33",
    "slug": "zee-entertainment-buyback-tender-premium",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SWARAJ GREEN POWER \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-28T10:59:10",
+   "slug": "binance-asia-strategy-what-bhutan",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2b6ba5a5266df39b",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:crypto_prediction",
+   "setting": "in Kolkata",
+   "shot": "close-up detail shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "cryptocurrency traders at computer monitors reviewing digital asset charts in a modern operations office",
+   "hint_source": "profile",
+   "hint_sector": "crypto_prediction",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BINANCE ASIA STRATEGY \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 16.029
+  "2026-11": 16.096
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 243
+  "2026-11": 244
  },
- "provider_seq": 501,
+ "provider_seq": 502,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1092
+  "2026-11": 0.1102
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 147,
-   "profile": 84
+   "vision": 148,
+   "profile": 85
   }
  }
 }

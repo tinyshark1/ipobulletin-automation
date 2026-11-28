@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9751,
+      "title": "Binance Asia Strategy: What Bhutan Hub Signals Post-$6.3B Cyber Breach",
+      "link": "https://ipobulletin.com/2026/11/binance-asia-strategy-what-bhutan.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 10:59:16 AM IST"
+    },
+    {
       "id": 9745,
       "title": "Tata Sons Listing Row: Bombay HC Ruling & Tata Group Stocks Impact",
       "link": "https://ipobulletin.com/2026/11/tata-sons-listing-row-bombay.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/ofs-vs-fresh-issue-ipos.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-28 03:04:17 AM IST"
-    },
-    {
-      "id": 7143,
-      "title": "[LIVING UPDATE] IPO Cut-off Price vs Price Band: How Bidding Rules Protect Retail Bids",
-      "link": "https://ipobulletin.com/research-desk/price-band-and-cut-off-price-20261031",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 03:04:17 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-28 09:59:06 AM IST",
+  "last_updated_at": "2026-11-28 10:59:16 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 09:59:06 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 10:59:16 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-28T16:29:16+05:30",
+      "outcome": "published",
+      "reason": "#9751",
+      "run_id": "46137508829",
+      "run_number": "2250",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 162,
+        "posts": [
+          9751
+        ]
+      }
+    },
     {
       "at": "2026-11-28T15:29:06+05:30",
       "outcome": "published",
@@ -1257,26 +1276,6 @@
         "candidates": 114,
         "posts": [
           9345
-        ]
-      }
-    },
-    {
-      "at": "2026-11-24T15:29:08+05:30",
-      "outcome": "published",
-      "reason": "#8875, #9337",
-      "run_id": "45369942584",
-      "run_number": "2181",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 172,
-        "posts": [
-          8875,
-          9337
         ]
       }
     }
