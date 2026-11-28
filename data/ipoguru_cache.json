@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-11-27T23:20:23.130669+05:30",
-    "last_call_timestamp": "2026-11-27T23:20:23.130669+05:30",
-    "calls_today": 3,
-    "call_date_ist": "2026-11-27",
+    "updated_at": "2026-11-28T14:24:46.107968+05:30",
+    "last_call_timestamp": "2026-11-28T14:24:46.107968+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-11-28",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,11 +12,11 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 4,
-      "gmp": 4
+      "ipos": 3,
+      "gmp": 3
     },
-    "calendar_date_ist": "2026-11-27",
-    "calendar_updated_at": "2026-11-27T15:08:43.372326+05:30",
+    "calendar_date_ist": "2026-11-28",
+    "calendar_updated_at": "2026-11-28T14:23:44.107968+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
@@ -54,8 +54,8 @@
         "kostak": null,
         "subject_to_sauda": "2700",
         "estimated_listing_price": 102,
-        "updated_at": "2026-11-27T17:18:10.000000Z",
-        "updated_at_label": "27 Nov 2026, 10:48 PM IST"
+        "updated_at": "2026-11-28T08:54:09.000000Z",
+        "updated_at_label": "28 Nov 2026, 02:24 PM IST"
       }
     },
     {
@@ -68,32 +68,13 @@
       "price_band": "181-191",
       "issue_price": "191",
       "gmp": {
-        "price": "4",
-        "percentage": "2.09",
+        "price": "3.5",
+        "percentage": "1.83",
         "kostak": null,
         "subject_to_sauda": "200,,2800",
-        "estimated_listing_price": 195,
-        "updated_at": "2026-11-27T17:18:05.000000Z",
-        "updated_at_label": "27 Nov 2026, 10:48 PM IST"
-      }
-    },
-    {
-      "slug": "shree-siddhivinayak-greentech-industries-sme-ipo",
-      "name": "Shree Siddhivinayak Greentech Industries",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "130-142",
-      "issue_price": "142",
-      "gmp": {
-        "price": "1",
-        "percentage": "0.70",
-        "kostak": null,
-        "subject_to_sauda": "800",
-        "estimated_listing_price": 143,
-        "updated_at": "2026-11-27T17:18:09.000000Z",
-        "updated_at_label": "27 Nov 2026, 10:48 PM IST"
+        "estimated_listing_price": 194.5,
+        "updated_at": "2026-11-28T08:54:05.000000Z",
+        "updated_at_label": "28 Nov 2026, 02:24 PM IST"
       }
     }
   ],
@@ -166,12 +147,12 @@
         "price": "3",
         "percentage": "3.03",
         "kostak": null,
-        "subject_to_sauda": "3600",
+        "subject_to_sauda": "2700",
         "estimated_listing_price": 102,
-        "updated_at": "2026-11-27T09:30:10.000000Z",
-        "updated_at_label": "27 Nov 2026, 03:00 PM IST"
+        "updated_at": "2026-11-28T08:18:04.000000Z",
+        "updated_at_label": "28 Nov 2026, 01:48 PM IST"
       },
-      "subscription_total": "0.62",
+      "subscription_total": "0.79",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -206,57 +187,17 @@
         "price": "4",
         "percentage": "2.09",
         "kostak": null,
-        "subject_to_sauda": "400,,5600",
+        "subject_to_sauda": "200,,2800",
         "estimated_listing_price": 195,
-        "updated_at": "2026-11-27T09:30:10.000000Z",
-        "updated_at_label": "27 Nov 2026, 03:00 PM IST"
+        "updated_at": "2026-11-28T08:18:04.000000Z",
+        "updated_at_label": "28 Nov 2026, 01:48 PM IST"
       },
-      "subscription_total": "1.41",
+      "subscription_total": "1.47",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
       "current_gain_percent": null,
       "web_url": "https://www.ipoguru.in/ipo/foodlink-fb-holdings-india-ipo"
-    },
-    {
-      "slug": "shree-siddhivinayak-greentech-industries-sme-ipo",
-      "name": "Shree Siddhivinayak Greentech Industries",
-      "display_name": "Shree Siddhivinayak Greentech Industries",
-      "type": "SME",
-      "sub_type": "NSE SME",
-      "sector": "Fast Moving Consumer Goods",
-      "industry": "Sugar",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "is_listed": false,
-      "logo": "https://www.ipoguru.in/storage/logos/shree-siddhivinayak-greentech-industries-sme-ipo.webp",
-      "open_date": "2026-11-25",
-      "close_date": "2026-11-27",
-      "allotment_date": "2026-11-30",
-      "listing_date": "2026-12-02",
-      "price_band": "130-142",
-      "price_min": 130,
-      "price_max": 142,
-      "issue_price": "142",
-      "issue_size": "93.66",
-      "lot_size": 1000,
-      "min_investment": 142000,
-      "gmp": {
-        "price": "1",
-        "percentage": "0.70",
-        "kostak": null,
-        "subject_to_sauda": "15200",
-        "estimated_listing_price": 143,
-        "updated_at": "2026-11-27T09:30:10.000000Z",
-        "updated_at_label": "27 Nov 2026, 03:00 PM IST"
-      },
-      "subscription_total": "1.7",
-      "listing_price": null,
-      "listing_gain_percent": null,
-      "cmp": null,
-      "current_gain_percent": null,
-      "web_url": "https://www.ipoguru.in/ipo/shree-siddhivinayak-greentech-industries-sme-ipo"
     }
   ],
   "subscriptions": {}
