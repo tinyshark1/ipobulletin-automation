@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-12T11:58:33",
-   "slug": "zee-entertainment-buyback-tender-premium",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3333b3584d079246",
-   "story": "ipo_open",
-   "sector": "media",
-   "scene_id": "product:entertainment",
-   "setting": "in Mumbai",
-   "shot": "close-up detail shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a cinema hall with plush red seats and a glowing screen",
-   "hint_source": "keyword",
-   "hint_sector": "entertainment",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ZEE ENTERTAINMENT BUYBACK \u00b7 IPO"
-  },
-  {
    "date": "2026-11-12T13:59:29",
    "slug": "clean-max-share-price-jumps",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BINANCE ASIA STRATEGY \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-28T11:59:18",
+   "slug": "mahanadi-coalfields-lists-discount-debut",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3737372723292bf3",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "product:coal_mining",
+   "setting": "in Pune",
+   "shot": "eye-level candid shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "coal miners operating heavy excavation machinery in a vast open cast mine pit",
+   "hint_source": "profile",
+   "hint_sector": "coal_mining",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MAHANADI COALFIELDS \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 16.096
+  "2026-11": 16.163
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 244
+  "2026-11": 245
  },
- "provider_seq": 502,
+ "provider_seq": 503,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1102
+  "2026-11": 0.1112
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 148,
-   "profile": 85
+   "vision": 149,
+   "profile": 86
   }
  }
 }

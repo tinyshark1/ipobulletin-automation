@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9757,
+      "title": "Mahanadi Coalfields Lists at 2% Discount: Debut Trade & Post-Listing Metrics",
+      "link": "https://ipobulletin.com/2026/11/mahanadi-coalfields-lists-discount-debut.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-28 11:59:24 AM IST"
+    },
+    {
       "id": 9751,
       "title": "Binance Asia Strategy: What Bhutan Hub Signals Post-$6.3B Cyber Breach",
       "link": "https://ipobulletin.com/2026/11/binance-asia-strategy-what-bhutan.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-28 04:05:31 AM IST"
-    },
-    {
-      "id": 9697,
-      "title": "OFS vs Fresh Issue in IPOs: What Capital Flow Means for Shareholder Equity",
-      "link": "https://ipobulletin.com/2026/11/ofs-vs-fresh-issue-ipos.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 03:04:17 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-28 10:59:16 AM IST",
+  "last_updated_at": "2026-11-28 11:59:24 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 10:59:16 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-28 11:59:24 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-28T17:29:24+05:30",
+      "outcome": "published",
+      "reason": "#9757",
+      "run_id": "46142226862",
+      "run_number": "2251",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 166,
+        "posts": [
+          9757
+        ]
+      }
+    },
     {
       "at": "2026-11-28T16:29:16+05:30",
       "outcome": "published",
@@ -1258,25 +1277,6 @@
         "api_errors": 0,
         "recovery": false,
         "candidates": 106
-      }
-    },
-    {
-      "at": "2026-11-24T16:17:54+05:30",
-      "outcome": "published",
-      "reason": "#9345",
-      "run_id": "45377839909",
-      "run_number": "2182",
-      "event": "workflow_dispatch",
-      "source": "hermes-gapfill",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 114,
-        "posts": [
-          9345
-        ]
       }
     }
   ]

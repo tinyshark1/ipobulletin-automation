@@ -413,6 +413,12 @@
   "updated": "2026-10-10",
   "what_it_does": "artisans shaping handcrafted wooden and brass decorative items at a traditional workshop bench"
  },
+ "mahanadi coalfields": {
+  "confidence": "high",
+  "sector": "mining",
+  "updated": "2026-11-28",
+  "what_it_does": "coal miners operating heavy excavation machinery in a vast open cast mine pit"
+ },
  "mahindra last mile mobility": {
   "confidence": "high",
   "sector": "electric_vehicles",
