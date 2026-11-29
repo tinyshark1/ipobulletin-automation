@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-13T07:06:55",
-   "slug": "watrana-rentals-ipo-price-band",
-   "model": "cloudflare:@cf/black-forest-labs/flux-1-schnell",
-   "dhash": "929c9dd94a6e2f1c",
-   "story": "ipo_open",
-   "sector": "logistics",
-   "scene_id": "product:logistics",
-   "setting": "in Indore",
-   "shot": "over-the-shoulder shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "warehouse workers operating heavy material handling equipment and aerial work platforms in a logistics hub",
-   "hint_source": "profile",
-   "hint_sector": "logistics",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WATRANA RENTALS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-13T08:59:54",
    "slug": "mcx-share-price-crosses-market",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-29T03:58:29",
+   "slug": "mercor-valuation-10b-surya-midha",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6f698929236b4c65",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Delhi NCR",
+   "shot": "low-angle shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MERCOR VALUATION AT B \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 16.498
+  "2026-11": 16.565
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 250
+  "2026-11": 251
  },
- "provider_seq": 508,
+ "provider_seq": 509,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1128
+  "2026-11": 0.1132
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 150,
+   "vision": 151,
    "profile": 88
   }
  }
