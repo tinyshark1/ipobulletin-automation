@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9381,
+      "title": "[LIVING UPDATE] Airpro Technology IPO: Networking Brand Files Draft Papers, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-29 04:57:37 AM IST"
+    },
+    {
       "id": 9806,
       "title": "Mercor Valuation at $10B: Surya Midha Leads Youngest AI Billionaires List",
       "link": "https://ipobulletin.com/2026/11/mercor-valuation-10b-surya-midha.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-11-28 09:59:06 AM IST"
-    },
-    {
-      "id": 9737,
-      "title": "Swaraj Green Power IPO: ₹1,100 Cr Issue, UDRHP Filing & Debt Strategy",
-      "link": "https://ipobulletin.com/2026/11/swaraj-green-power-ipo-issue.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 08:59:20 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-29 03:58:34 AM IST",
+  "last_updated_at": "2026-11-29 04:57:37 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-29 03:58:34 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-29 04:57:37 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-29T10:27:37+05:30",
+      "outcome": "published",
+      "reason": "#9381",
+      "run_id": "46226966301",
+      "run_number": "2259",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 111,
+        "posts": [
+          9381
+        ]
+      }
+    },
     {
       "at": "2026-11-29T09:28:34+05:30",
       "outcome": "published",
@@ -1258,26 +1277,6 @@
         "candidates": 160,
         "posts": [
           9407
-        ]
-      }
-    },
-    {
-      "at": "2026-11-25T08:29:26+05:30",
-      "outcome": "published",
-      "reason": "#8997, #9400",
-      "run_id": "45536473628",
-      "run_number": "2192",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 160,
-        "posts": [
-          8997,
-          9400
         ]
       }
     }
