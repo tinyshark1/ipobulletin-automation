@@ -6,8 +6,8 @@
   "specs": "[{\"name\": \"web_search\", \"description\": \"Search the web and return titles, URLs and snippets with sources.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"query\": {\"type\": \"string\", \"description\": \"the search query\"}, \"max_results\": {\"type\": \"integer\", \"description\": \"how many results to return\"}}, \"required\": [\"query\"]}}, {\"name\": \"read_url\", \"description\": \"Fetch a web page and return its readable text content.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"url\": {\"type\": \"string\", \"description\": \"the http(s) URL to read\"}}, \"required\": [\"url\"]}}]",
   "meta": "{\"description\": \"Live web search and page reading with sources.\"}",
   "valves": "{}",
-  "updated_at": 1794767920,
+  "updated_at": 1795987837,
   "created_at": 1794767920,
   "version_id": "a133a433-faea-4674-853d-48cc267fd926",
-  "is_active": 0
+  "is_active": 1
 }
