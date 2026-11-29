@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-15T11:59:16",
-   "slug": "bitcoin-slips-toward-what-crypto",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "ccccdc67271e498e",
-   "story": "stock_move",
-   "sector": "crypto_prediction",
-   "scene_id": "product:crypto_prediction",
-   "setting": "in Bengaluru",
-   "shot": "over-the-shoulder shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "an abstract glowing network of digital coin symbols and price nodes on a dark trading screen",
-   "hint_source": "keyword",
-   "hint_sector": "crypto_prediction",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "BITCOIN \u00b7 SHARES DOWN"
-  },
-  {
    "date": "2026-11-15T13:59:08",
    "slug": "upi-ecosystem-cashless-nation-digital",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "RBI \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-11-29T14:00:15",
+   "slug": "groww-silver-etf-fof-what",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1bcbc15f9f878864",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:jewellery",
+   "setting": "in Pune",
+   "shot": "wide establishing shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "financial analysts reviewing commodity market charts and bullion trading screens on desktop computers",
+   "hint_source": "profile",
+   "hint_sector": "jewellery",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "GROWW SILVER ETF FOF \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 16.9
+  "2026-11": 16.967
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 256
+  "2026-11": 257
  },
- "provider_seq": 514,
+ "provider_seq": 515,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.116
+  "2026-11": 0.117
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 155,
-   "profile": 90
+   "vision": 156,
+   "profile": 91
   }
  }
 }

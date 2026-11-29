@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9876,
+      "title": "RHP Risk Factors: How to Separate Generic Warnings from Real Red Flags",
+      "link": "https://ipobulletin.com/2026/11/rhp-risk-factors-separate-generic.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-29 02:06:39 PM IST"
+    },
+    {
+      "id": 7224,
+      "title": "[LIVING UPDATE] IPO Book Building Explained: Price Discovery, Cut-Off Bids & SEBI Rules",
+      "link": "https://ipobulletin.com/research-desk/book-building-process-20261101",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-29 02:06:39 PM IST"
+    },
+    {
+      "id": 7734,
+      "title": "[LIVING UPDATE] Listing Day Circuit Limits: How SEBI, NSE & BSE Price Bands Work",
+      "link": "https://ipobulletin.com/research-desk/listing-day-price-bands-20261107",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-29 02:06:39 PM IST"
+    },
+    {
       "id": 9865,
       "title": "RBI Rate Policy: Why 50 Bps December Hike Call Impacts Indian Equities",
       "link": "https://ipobulletin.com/2026/11/rbi-rate-policy-bps-december.html",
@@ -84,35 +105,37 @@
       "link": "https://ipobulletin.com/2026/11/musk-eyes-spacex-compute-lease.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-29 01:58:40 AM IST"
-    },
-    {
-      "id": 9789,
-      "title": "SEBI Anchor Lock-In Rules: How 30-Day & 90-Day Tranches Drive Volatility",
-      "link": "https://ipobulletin.com/2026/11/sebi-anchor-lock-in-rules-30-day-2.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 05:49:45 PM IST"
-    },
-    {
-      "id": 9381,
-      "title": "[LIVING UPDATE] Airpro Technology IPO: Day 1 Subscribed 0.80x, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 05:49:45 PM IST"
-    },
-    {
-      "id": 9785,
-      "title": "Vishwas Refoils IPO: ₹25.78 Cr Issue Size, Dates & Business Model",
-      "link": "https://ipobulletin.com/2026/11/vishwas-refoils-ipo-issue-size.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 05:49:45 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-29 12:58:47 PM IST",
+  "last_updated_at": "2026-11-29 02:06:39 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-29 12:58:47 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-29 02:06:39 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-29T19:36:39+05:30",
+      "outcome": "published",
+      "reason": "#7734, #7224, #9876",
+      "run_id": "46270151005",
+      "run_number": "2269",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [
+          9871
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 92,
+        "posts": [
+          7734,
+          7224,
+          9876
+        ]
+      }
+    },
     {
       "at": "2026-11-29T18:28:47+05:30",
       "outcome": "published",
@@ -1258,25 +1281,6 @@
         "candidates": 164,
         "posts": [
           9466
-        ]
-      }
-    },
-    {
-      "at": "2026-11-25T17:29:44+05:30",
-      "outcome": "published",
-      "reason": "#9461",
-      "run_id": "45609068532",
-      "run_number": "2202",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 140,
-        "posts": [
-          9461
         ]
       }
     }
