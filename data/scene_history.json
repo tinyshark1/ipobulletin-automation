@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-13T11:59:06",
-   "slug": "turtlemint-fintech-share-price-surges",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9f77262e3d3d0d1f",
-   "story": "results",
-   "sector": "fintech_payments",
-   "scene_id": "product:fintech_payments",
-   "setting": "in Jaipur",
-   "shot": "medium shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a phone making a UPI payment at a shop counter",
-   "hint_source": "keyword",
-   "hint_sector": "fintech_payments",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "TURTLEMINT FINTECH SHARE PRICE \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-15T10:39:53",
    "slug": "il-jin-electronics-ipo-what",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WALL STREET BANKS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-29T10:59:39",
+   "slug": "mrugesh-trading-share-price-circuit",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "a42c2cc4a4818f3b",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:financial_services",
+   "setting": "in Kolkata",
+   "shot": "wide establishing shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "stockbrokers looking at live charts and stock exchange tickers on computer monitors",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "MRUGESH TRADING SHARE PRICE: C \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 16.766
+  "2026-11": 16.833
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 254
+  "2026-11": 255
  },
- "provider_seq": 512,
+ "provider_seq": 513,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.115
+  "2026-11": 0.116
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 154,
-   "profile": 89
+   "vision": 155,
+   "profile": 90
   }
  }
 }
