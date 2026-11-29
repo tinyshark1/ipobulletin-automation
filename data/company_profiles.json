@@ -467,6 +467,12 @@
   "updated": "2026-11-29",
   "what_it_does": "stockbrokers looking at live charts and stock exchange tickers on computer monitors"
  },
+ "msci rebalance": {
+  "confidence": "high",
+  "sector": "financial_markets",
+  "updated": "2026-11-29",
+  "what_it_does": "stock exchange trading floor with financial dealers monitoring equity charts on multiple computer screens"
+ },
  "muhurat trading 2026": {
   "confidence": "high",
   "sector": "financial_services",

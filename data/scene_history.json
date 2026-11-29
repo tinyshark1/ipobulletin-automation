@@ -1,44 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-15T13:59:08",
-   "slug": "upi-ecosystem-cashless-nation-digital",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "57554c54666c6612",
-   "story": "ipo_open",
-   "sector": "fintech_payments",
-   "scene_id": "product:fintech_payments",
-   "setting": "in Kochi",
-   "shot": "wide establishing shot",
-   "light": "overcast monsoon light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a phone making a payment at a shop counter",
-   "hint_source": "keyword",
-   "hint_sector": "fintech_payments",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "UPI ECOSYSTEM & CASHLESS NATIO \u00b7 IPO"
-  },
-  {
-   "date": "2026-11-15T14:39:39",
-   "slug": "scotch-whisky-dispute-nears-resolution",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "cebabdbd69b73747",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:alcobev",
-   "setting": "in Lucknow",
-   "shot": "wide establishing shot",
-   "light": "window light with gentle shadows",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "rows of amber glass bottles on a bottling line",
-   "hint_source": "keyword",
-   "hint_sector": "alcobev",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SCOTCH WHISKY DISPUTE NEARS RE \u00b7 IPO"
-  },
-  {
    "date": "2026-11-15T16:58:54",
    "slug": "mijia-enters-india-xiaomi-appliance",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2811,60 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "GROWW SILVER ETF FOF \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-29T15:00:04",
+   "slug": "msci-rebalance-volume-flow-shifts",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4bdb9d6262c4c34b",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:financial_markets",
+   "setting": "in Mumbai",
+   "shot": "eye-level candid shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "stock exchange trading floor with financial dealers monitoring equity charts on multiple computer screens",
+   "hint_source": "profile",
+   "hint_sector": "financial_markets",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MSCI REBALANCE \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-29T15:03:18",
+   "slug": "ipo-investor-quotas-explained-sebi",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0e0e0e0e0e3c7a16",
+   "story": "guide",
+   "sector": "retail",
+   "scene_id": "story:guide:1",
+   "setting": "in Ahmedabad",
+   "shot": "low-angle shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 16.967
+  "2026-11": 17.101
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 257
+  "2026-11": 259
  },
- "provider_seq": 515,
+ "provider_seq": 517,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.117
+  "2026-11": 0.118
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 156,
-   "profile": 91
+   "vision": 157,
+   "profile": 92
   }
  }
 }

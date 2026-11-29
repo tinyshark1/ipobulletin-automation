@@ -2,6 +2,34 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9887,
+      "title": "IPO Investor Quotas Explained: How SEBI Allocates Shares to QIB, NII & Retail",
+      "link": "https://ipobulletin.com/2026/11/ipo-investor-quotas-explained-sebi.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-29 03:03:24 PM IST"
+    },
+    {
+      "id": 7224,
+      "title": "[LIVING UPDATE] IPO Book Building: How Cut-Off Price Discovery Works Under SEBI Rules",
+      "link": "https://ipobulletin.com/research-desk/book-building-process-20261101",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-29 03:03:24 PM IST"
+    },
+    {
+      "id": 7734,
+      "title": "[LIVING UPDATE] Listing Day Price Bands: SEBI Pre-Open Rules & Circuit Filters Explained",
+      "link": "https://ipobulletin.com/research-desk/listing-day-price-bands-20261107",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-29 03:03:24 PM IST"
+    },
+    {
+      "id": 9883,
+      "title": "MSCI Rebalance: Volume & Flow Shifts Ahead for LIC, NTPC and Coforge",
+      "link": "https://ipobulletin.com/2026/11/msci-rebalance-volume-flow-shifts.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-29 03:03:24 PM IST"
+    },
+    {
       "id": 9876,
       "title": "RHP Risk Factors: How to Separate Generic Warnings from Real Red Flags",
       "link": "https://ipobulletin.com/2026/11/rhp-risk-factors-separate-generic.html",
@@ -77,42 +105,36 @@
       "link": "https://ipobulletin.com/2026/11/encube-ethicals-ipo-sebi-clears.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-29 05:58:41 AM IST"
-    },
-    {
-      "id": 9381,
-      "title": "[LIVING UPDATE] Airpro Technology IPO: Networking Brand Files Draft Papers, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-29 04:57:37 AM IST"
-    },
-    {
-      "id": 9806,
-      "title": "Mercor Valuation at $10B: Surya Midha Leads Youngest AI Billionaires List",
-      "link": "https://ipobulletin.com/2026/11/mercor-valuation-10b-surya-midha.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-29 03:58:34 AM IST"
-    },
-    {
-      "id": 9800,
-      "title": "Mastering the SEBI T+3 IPO Timeline: Allotment, Demat Credit & ASBA Rules",
-      "link": "https://ipobulletin.com/2026/11/mastering-sebi-t-ipo-timeline.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-29 03:02:30 AM IST"
-    },
-    {
-      "id": 9795,
-      "title": "Musk Eyes SpaceX Compute Lease to Google: AI Infrastructure & Valuation Impact",
-      "link": "https://ipobulletin.com/2026/11/musk-eyes-spacex-compute-lease.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-29 01:58:40 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-29 02:06:39 PM IST",
+  "last_updated_at": "2026-11-29 03:03:24 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-29 02:06:39 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-29 03:03:24 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-29T20:33:24+05:30",
+      "outcome": "published",
+      "reason": "#9883, #7734, #7224, #9887",
+      "run_id": "46275601387",
+      "run_number": "2270",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 3,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 91,
+        "posts": [
+          9883,
+          7734,
+          7224,
+          9887
+        ]
+      }
+    },
     {
       "at": "2026-11-29T19:36:39+05:30",
       "outcome": "published",
@@ -1262,25 +1284,6 @@
         "candidates": 159,
         "posts": [
           9471
-        ]
-      }
-    },
-    {
-      "at": "2026-11-25T18:28:37+05:30",
-      "outcome": "published",
-      "reason": "#9466",
-      "run_id": "45618594916",
-      "run_number": "2203",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 164,
-        "posts": [
-          9466
         ]
       }
     }
