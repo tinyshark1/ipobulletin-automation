@@ -377,6 +377,12 @@
   "updated": "2026-11-02",
   "what_it_does": "financial traders at computer terminals in a trading room analyzing bond yield charts"
  },
+ "jefferies picks 7 value stocks": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-11-29",
+  "what_it_does": "financial analysts in an office reviewing equity market charts on multi-monitor workstations"
+ },
  "jio financial q2 results net sales": {
   "confidence": "high",
   "sector": "financial_services",

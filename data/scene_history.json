@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-13T09:58:25",
-   "slug": "auto-ancillary-stocks-rally-automotive",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "236362622b27cbc3",
-   "story": "stock_move",
-   "sector": "automotive",
-   "scene_id": "product:auto_parts",
-   "setting": "in Pune",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "precision-machined auto parts and gears on a factory workbench",
-   "hint_source": "keyword",
-   "hint_sector": "auto_parts",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "AUTO ANCILLARY \u00b7 SHARES UP"
-  },
-  {
    "date": "2026-11-13T10:58:36",
    "slug": "carlsberg-india-ipo-600m-issue",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ARCHER HOSPITALITY CAPEX \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-29T07:58:38",
+   "slug": "jefferies-picks-value-stocks-up",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7f1fd4c48d8dbdba",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Bengaluru",
+   "shot": "low-angle shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "financial analysts in an office reviewing equity market charts on multi-monitor workstations",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "JEFFERIES PICKS 7 VALUE STOCKS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 16.632
+  "2026-11": 16.699
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 252
+  "2026-11": 253
  },
- "provider_seq": 510,
+ "provider_seq": 511,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1136
+  "2026-11": 0.1146
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 152,
-   "profile": 88
+   "vision": 153,
+   "profile": 89
   }
  }
 }
