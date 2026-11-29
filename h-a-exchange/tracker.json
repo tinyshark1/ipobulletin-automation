@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9858,
+      "title": "Stock Technical Analysis: Nifty Key Support, PSU Railway Charts & Setup Guide",
+      "link": "https://ipobulletin.com/2026/11/stock-technical-analysis-nifty-key.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-29 11:59:29 AM IST"
+    },
+    {
       "id": 9851,
       "title": "Mrugesh Trading Share Price: Circuit Rally Drives ₹9,670 Cr Valuation Gap",
       "link": "https://ipobulletin.com/2026/11/mrugesh-trading-share-price-circuit.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/nifty-outlook-crucial-hurdle-sector.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-28 03:00:03 PM IST"
-    },
-    {
-      "id": 9775,
-      "title": "COP31 Climate Summit Collapse: Impact on Green Financing & Markets",
-      "link": "https://ipobulletin.com/2026/11/cop31-climate-summit-collapse-impact.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 03:00:03 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-29 10:59:45 AM IST",
+  "last_updated_at": "2026-11-29 11:59:29 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-29 10:59:45 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-29 11:59:29 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-29T17:29:29+05:30",
+      "outcome": "published",
+      "reason": "#9858",
+      "run_id": "46259702010",
+      "run_number": "2267",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 93,
+        "posts": [
+          9858
+        ]
+      }
+    },
     {
       "at": "2026-11-29T16:29:45+05:30",
       "outcome": "published",
@@ -1258,25 +1277,6 @@
         "candidates": 105,
         "posts": [
           9455
-        ]
-      }
-    },
-    {
-      "at": "2026-11-25T15:29:58+05:30",
-      "outcome": "published",
-      "reason": "#9449",
-      "run_id": "45590180532",
-      "run_number": "2199",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 137,
-        "posts": [
-          9449
         ]
       }
     }
