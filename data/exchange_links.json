@@ -302,15 +302,6 @@
   "name": "LCC Projects Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LCCPROJECT&series=EQ&type=Past"
  },
- "lumino": {
-  "dates": [
-   "2026-08-27",
-   "2026-08-31",
-   "2026-09-03"
-  ],
-  "name": "Lumino Industries Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LUMINO&series=EQ&type=Past"
- },
  "mahanadicoalfields": {
   "dates": [
    "2026-11-19",
