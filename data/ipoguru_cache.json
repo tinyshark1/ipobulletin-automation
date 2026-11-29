@@ -1,9 +1,9 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-11-29T14:12:22.259339+05:30",
-    "last_call_timestamp": "2026-11-29T14:12:22.259339+05:30",
-    "calls_today": 2,
+    "updated_at": "2026-11-29T22:12:47.828063+05:30",
+    "last_call_timestamp": "2026-11-29T22:12:47.828063+05:30",
+    "calls_today": 3,
     "call_date_ist": "2026-11-29",
     "daily_limit": 8,
     "min_gap_seconds": 60,
@@ -30,13 +30,13 @@
       "price_band": "99",
       "issue_price": "99",
       "gmp": {
-        "price": "3",
-        "percentage": "3.03",
+        "price": "1",
+        "percentage": "1.01",
         "kostak": null,
         "subject_to_sauda": "2700",
-        "estimated_listing_price": 102,
-        "updated_at": "2026-11-29T08:18:05.000000Z",
-        "updated_at_label": "29 Nov 2026, 01:48 PM IST"
+        "estimated_listing_price": 100,
+        "updated_at": "2026-11-29T16:42:04.000000Z",
+        "updated_at_label": "29 Nov 2026, 10:12 PM IST"
       }
     },
     {
@@ -54,8 +54,8 @@
         "kostak": null,
         "subject_to_sauda": "200,,2800",
         "estimated_listing_price": 194.5,
-        "updated_at": "2026-11-29T08:18:05.000000Z",
-        "updated_at_label": "29 Nov 2026, 01:48 PM IST"
+        "updated_at": "2026-11-29T16:42:04.000000Z",
+        "updated_at_label": "29 Nov 2026, 10:12 PM IST"
       }
     }
   ],
