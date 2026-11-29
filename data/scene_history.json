@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-13T10:58:36",
-   "slug": "carlsberg-india-ipo-600m-issue",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b377689c97337150",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:alcobev",
-   "setting": "in Surat",
-   "shot": "high-angle overhead shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "brewery workers inspecting stainless steel fermentation tanks and bottling lines in a modern facility",
-   "hint_source": "profile",
-   "hint_sector": "alcobev",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "CARLSBERG INDIA \u00b7 IPO"
-  },
-  {
    "date": "2026-11-13T11:59:06",
    "slug": "turtlemint-fintech-share-price-surges",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "JEFFERIES PICKS 7 VALUE STOCKS \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-29T09:59:22",
+   "slug": "wall-street-banks-near-400m",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "058d39a38f0e2931",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:bank",
+   "setting": "in Indore",
+   "shot": "eye-level candid shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a modern bank branch interior with counters",
+   "hint_source": "keyword",
+   "hint_sector": "bank",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WALL STREET BANKS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 16.699
+  "2026-11": 16.766
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 253
+  "2026-11": 254
  },
- "provider_seq": 511,
+ "provider_seq": 512,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1146
+  "2026-11": 0.115
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 153,
+   "vision": 154,
    "profile": 89
   }
  }
