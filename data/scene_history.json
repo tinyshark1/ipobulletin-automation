@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-15T10:39:53",
-   "slug": "il-jin-electronics-ipo-what",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "f6d6ccca6642c891",
-   "story": "ipo_open",
-   "sector": "consumer_durables",
-   "scene_id": "product:electronics_mfg",
-   "setting": "in Chennai",
-   "shot": "medium shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a circuit-board assembly line with robotic pick-and-place arms",
-   "hint_source": "keyword",
-   "hint_sector": "electronics_mfg",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "IL JIN ELECTRONICS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-15T11:59:16",
    "slug": "bitcoin-slips-toward-what-crypto",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "MRUGESH TRADING SHARE PRICE: C \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-29T12:58:41",
+   "slug": "rbi-rate-policy-bps-december",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "242d7373731d774e",
+   "story": "regulation",
+   "sector": "banking",
+   "scene_id": "sector:banking:1",
+   "setting": "in Pune",
+   "shot": "medium shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "RBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 16.833
+  "2026-11": 16.9
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 255
+  "2026-11": 256
  },
- "provider_seq": 513,
+ "provider_seq": 514,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.116
