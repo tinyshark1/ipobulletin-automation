@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9825,
+      "title": "Archer Hospitality ₹200 Cr Capex: Inside the 750-Key Astor Expansion Strategy",
+      "link": "https://ipobulletin.com/2026/11/archer-hospitality-capex-inside-750-key.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-29 06:58:28 AM IST"
+    },
+    {
       "id": 9818,
       "title": "Encube Ethicals IPO: SEBI Clears ₹3,000 Cr Issue, Key RHP Details",
       "link": "https://ipobulletin.com/2026/11/encube-ethicals-ipo-sebi-clears.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/binance-asia-strategy-what-bhutan.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-28 10:59:16 AM IST"
-    },
-    {
-      "id": 9745,
-      "title": "Tata Sons Listing Row: Bombay HC Ruling & Tata Group Stocks Impact",
-      "link": "https://ipobulletin.com/2026/11/tata-sons-listing-row-bombay.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-28 09:59:06 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-29 05:58:41 AM IST",
+  "last_updated_at": "2026-11-29 06:58:28 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-29 05:58:41 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-29 06:58:28 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-29T12:28:28+05:30",
+      "outcome": "published",
+      "reason": "#9825",
+      "run_id": "46235724933",
+      "run_number": "2261",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 106,
+        "posts": [
+          9825
+        ]
+      }
+    },
     {
       "at": "2026-11-29T11:28:41+05:30",
       "outcome": "published",
@@ -1258,25 +1277,6 @@
         "candidates": 134,
         "posts": [
           9422
-        ]
-      }
-    },
-    {
-      "at": "2026-11-25T10:29:10+05:30",
-      "outcome": "published",
-      "reason": "#9414",
-      "run_id": "45550167194",
-      "run_number": "2194",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 139,
-        "posts": [
-          9414
         ]
       }
     }

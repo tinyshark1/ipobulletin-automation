@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-13T08:59:54",
-   "slug": "mcx-share-price-crosses-market",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "5392c2ad4c07ad34",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_exchange",
-   "setting": "in Coimbatore",
-   "shot": "high-angle overhead shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "financial traders in a stock exchange room monitoring live market indices on computer screens",
-   "hint_source": "profile",
-   "hint_sector": "financial_exchange",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "MCX SHARE PRICE CROSSES \u00b7 IPO"
-  },
-  {
    "date": "2026-11-13T09:58:25",
    "slug": "auto-ancillary-stocks-rally-automotive",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MERCOR VALUATION AT B \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-29T06:58:23",
+   "slug": "archer-hospitality-capex-inside-750-key",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9f8da5347446cecd",
+   "story": "ipo_open",
+   "sector": "hospitality",
+   "scene_id": "product:hotels",
+   "setting": "in Kochi",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a luxury hotel lobby with warm lighting and luggage trolleys",
+   "hint_source": "keyword",
+   "hint_sector": "hotels",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ARCHER HOSPITALITY CAPEX \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 16.565
+  "2026-11": 16.632
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 251
+  "2026-11": 252
  },
- "provider_seq": 509,
+ "provider_seq": 510,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1132
+  "2026-11": 0.1136
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 151,
+   "vision": 152,
    "profile": 88
   }
  }
