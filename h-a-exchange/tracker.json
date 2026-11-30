@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9948,
+      "title": "NSE Shares: 43% Surge From 52-Week Low Drives Valuation to Global Top 3",
+      "link": "https://ipobulletin.com/2026/11/nse-shares-surge-52-week-low.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-30 06:58:48 AM IST"
+    },
+    {
       "id": 9942,
       "title": "Jindal Drilling Share Price in Focus 17%: ₹1,143 Cr ONGC Order Analysis",
       "link": "https://ipobulletin.com/2026/11/jindal-drilling-share-price-focus.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/rhp-risk-factors-separate-generic.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-29 02:06:39 PM IST"
-    },
-    {
-      "id": 7224,
-      "title": "[LIVING UPDATE] IPO Book Building Explained: Price Discovery, Cut-Off Bids & SEBI Rules",
-      "link": "https://ipobulletin.com/research-desk/book-building-process-20261101",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-29 02:06:39 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-30 05:58:17 AM IST",
+  "last_updated_at": "2026-11-30 06:58:48 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-30 05:58:17 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-30 06:58:48 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-30T12:28:48+05:30",
+      "outcome": "published",
+      "reason": "#9948",
+      "run_id": "46369977117",
+      "run_number": "2279",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 120,
+        "posts": [
+          9948
+        ]
+      }
+    },
     {
       "at": "2026-11-30T11:28:17+05:30",
       "outcome": "published",
@@ -1268,25 +1287,6 @@
         "candidates": 172,
         "posts": [
           9526
-        ]
-      }
-    },
-    {
-      "at": "2026-11-26T12:28:13+05:30",
-      "outcome": "published",
-      "reason": "#9520",
-      "run_id": "45771689525",
-      "run_number": "2212",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 165,
-        "posts": [
-          9520
         ]
       }
     }

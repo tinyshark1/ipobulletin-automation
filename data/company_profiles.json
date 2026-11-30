@@ -527,6 +527,12 @@
   "updated": "2026-11-20",
   "what_it_does": "financial traders in a stock exchange trading floor monitoring live market data screens"
  },
+ "nse shares 43": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-11-30",
+  "what_it_does": "financial traders in a busy stock exchange trading floor with large electronic price tickers"
+ },
  "ntpc": {
   "confidence": "high",
   "sector": "power_generation",

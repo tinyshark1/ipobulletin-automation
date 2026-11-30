@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-16T03:59:11",
-   "slug": "waaree-energies-share-price-stock",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "59594e19cac7d781",
-   "story": "stock_move",
-   "sector": "renewable",
-   "scene_id": "product:solar",
-   "setting": "in Surat",
-   "shot": "over-the-shoulder shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "factory workers assembling blue photovoltaic solar panels on automated manufacturing assembly lines",
-   "hint_source": "profile",
-   "hint_sector": "solar",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WAAREE ENERGIES SHARE PRICE \u00b7 SHARES DOWN"
-  },
-  {
    "date": "2026-11-16T04:59:20",
    "slug": "va-tech-wabag-shares-slid",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WHY ITC HOTELS \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-11-30T06:58:42",
+   "slug": "nse-shares-surge-52-week-low",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3f9b9bff919391cd",
+   "story": "stock_move",
+   "sector": "exchanges",
+   "scene_id": "product:financial_services",
+   "setting": "in Ahmedabad",
+   "shot": "wide establishing shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "financial traders in a busy stock exchange trading floor with large electronic price tickers",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "NSE SHARES: 43 \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 17.369
+  "2026-11": 17.436
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 263
+  "2026-11": 264
  },
- "provider_seq": 521,
+ "provider_seq": 522,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.12
+  "2026-11": 0.121
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 159,
-   "profile": 94
+   "vision": 160,
+   "profile": 95
   }
  }
 }
