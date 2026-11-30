@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9935,
+      "title": "Why ITC Hotels Shares Surged 9%: ₹2,367 Cr BAT Exit & Valuation Multiples",
+      "link": "https://ipobulletin.com/2026/11/itc-hotels-shares-surged-bat.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-30 04:58:51 AM IST"
+    },
+    {
       "id": 9927,
       "title": "KOSPI Surges Past 5,080: South Korea Expands Market Rescue Fund",
       "link": "https://ipobulletin.com/2026/11/kospi-surges-past-south-korea.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/listing-day-price-bands-20261107",
       "environment": "cloud (github-actions)",
       "time": "2026-11-29 02:06:39 PM IST"
-    },
-    {
-      "id": 9865,
-      "title": "RBI Rate Policy: Why 50 Bps December Hike Call Impacts Indian Equities",
-      "link": "https://ipobulletin.com/2026/11/rbi-rate-policy-bps-december.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-29 12:58:47 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-30 03:58:44 AM IST",
+  "last_updated_at": "2026-11-30 04:58:51 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-30 03:58:44 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-30 04:58:51 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-30T10:28:51+05:30",
+      "outcome": "published",
+      "reason": "#9935",
+      "run_id": "46356375721",
+      "run_number": "2277",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 116,
+        "posts": [
+          9935
+        ]
+      }
+    },
     {
       "at": "2026-11-30T09:28:44+05:30",
       "outcome": "published",
@@ -1269,25 +1288,6 @@
         "posts": [
           8659,
           9514
-        ]
-      }
-    },
-    {
-      "at": "2026-11-26T10:29:15+05:30",
-      "outcome": "published",
-      "reason": "#9506",
-      "run_id": "45758369180",
-      "run_number": "2210",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 171,
-        "posts": [
-          9506
         ]
       }
     }

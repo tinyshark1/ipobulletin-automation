@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-16T01:59:47",
-   "slug": "lico-materials-eyes-revenue-inside",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "13b159242434babc",
-   "story": "results",
-   "sector": "battery",
-   "scene_id": "product:ev",
-   "setting": "in Kolkata",
-   "shot": "eye-level candid shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "an electric car charging at a modern charging bay",
-   "hint_source": "keyword",
-   "hint_sector": "ev",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "LICO MATERIALS \u00b7 RESULTS"
-  },
-  {
    "date": "2026-11-16T03:59:11",
    "slug": "waaree-energies-share-price-stock",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "KOSPI \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-30T04:58:46",
+   "slug": "itc-hotels-shares-surged-bat",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "109125496b4f5920",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "product:hotels",
+   "setting": "in Mumbai",
+   "shot": "close-up detail shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a luxury hotel lobby with warm lighting and luggage trolleys",
+   "hint_source": "keyword",
+   "hint_sector": "hotels",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WHY ITC HOTELS \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 17.302
+  "2026-11": 17.369
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 262
+  "2026-11": 263
  },
- "provider_seq": 520,
+ "provider_seq": 521,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1196
+  "2026-11": 0.12
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 158,
+   "vision": 159,
    "profile": 94
   }
  }
