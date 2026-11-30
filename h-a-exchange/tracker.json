@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9975,
+      "title": "Travelstack Tech IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/2026/11/travelstack-tech-ipo-sebi-approval.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-30 10:31:47 AM IST"
+    },
+    {
       "id": 9968,
       "title": "India IPO Inflows: Fundraising Surges 25% to $12.5B Despite Nifty Swings",
       "link": "https://ipobulletin.com/2026/11/india-ipo-inflows-fundraising-surges.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/ipo-investor-quotas-explained-sebi.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-29 03:03:24 PM IST"
-    },
-    {
-      "id": 7224,
-      "title": "[LIVING UPDATE] IPO Book Building: How Cut-Off Price Discovery Works Under SEBI Rules",
-      "link": "https://ipobulletin.com/research-desk/book-building-process-20261101",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-29 03:03:24 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-30 09:58:59 AM IST",
+  "last_updated_at": "2026-11-30 10:31:47 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-30 09:58:59 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-30 10:31:47 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-30T16:01:47+05:30",
+      "outcome": "published",
+      "reason": "#9975",
+      "run_id": "46400538186",
+      "run_number": "2283",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 100,
+        "posts": [
+          9975
+        ]
+      }
+    },
     {
       "at": "2026-11-30T15:28:59+05:30",
       "outcome": "published",
@@ -1268,25 +1287,6 @@
         "posts": [
           9136,
           9552
-        ]
-      }
-    },
-    {
-      "at": "2026-11-26T16:29:21+05:30",
-      "outcome": "published",
-      "reason": "#9545",
-      "run_id": "45805958509",
-      "run_number": "2217",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 167,
-        "posts": [
-          9545
         ]
       }
     }

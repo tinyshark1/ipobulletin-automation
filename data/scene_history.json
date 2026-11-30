@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-16T08:03:58",
-   "slug": "mahindra-logistics-shares-fell-ceo",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1b090b8b9d75d6d6",
-   "story": "stock_move",
-   "sector": "logistics",
-   "scene_id": "product:logistics",
-   "setting": "in Delhi NCR",
-   "shot": "high-angle overhead shot",
-   "light": "bright midday light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a busy warehouse with forklifts and parcels on conveyor belts",
-   "hint_source": "keyword",
-   "hint_sector": "logistics",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WHY MAHINDRA LOGISTICS SHARES \u00b7 SHARES"
-  },
-  {
    "date": "2026-11-16T09:58:42",
    "slug": "pharma-shares-falling-nifty-pharma",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-30T10:31:42",
+   "slug": "travelstack-tech-ipo-sebi-approval",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "d4791d8d842c4ccd",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "story:ipo_open:2",
+   "setting": "in Jaipur",
+   "shot": "over-the-shoulder shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 17.57
+  "2026-11": 17.637
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 266
+  "2026-11": 267
  },
- "provider_seq": 524,
+ "provider_seq": 525,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.122
