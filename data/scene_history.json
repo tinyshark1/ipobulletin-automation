@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-16T13:59:29",
-   "slug": "wall-street-focus-s-p",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9797dd9d5167677c",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:textiles",
-   "setting": "in Surat",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "colourful yarn spools running on looms in a textile mill",
-   "hint_source": "keyword",
-   "hint_sector": "textiles",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "WALL STREET \u00b7 IPO"
-  },
-  {
    "date": "2026-11-16T15:00:01",
    "slug": "msci-india-dollar-eps-breakout",
    "model": "gemini-3.1-flash-image",
@@ -2849,19 +2830,38 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "DEFENCE STOCK RETREATS AFTER 1 \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-11-30T18:08:00",
+   "slug": "india-ipo-pipeline-issues-target",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "e971d19b0e263736",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:1",
+   "setting": "in Delhi NCR",
+   "shot": "high-angle overhead shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 17.838
+  "2026-11": 17.905
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 270
+  "2026-11": 271
  },
- "provider_seq": 528,
+ "provider_seq": 529,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238
