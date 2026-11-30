@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-16T10:59:36",
-   "slug": "sensex-outlook-morgan-stanley-projects",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8fcb4a664b49494b",
-   "story": "market_wrap",
-   "sector": "exchanges",
-   "scene_id": "story:market_wrap:2",
-   "setting": "in Pune",
-   "shot": "over-the-shoulder shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-16T12:58:32",
    "slug": "india-s-us-treasury-holdings",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ICICI BANK LEADS MARKET GAINER \u00b7 IPO"
+  },
+  {
+   "date": "2026-11-30T13:59:26",
+   "slug": "sp-group-seeks-000-cr-tata",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "67579bab62630f16",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:conglomerate",
+   "setting": "in Coimbatore",
+   "shot": "medium shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "executives in a boardroom reviewing financial documents and corporate restructuring charts",
+   "hint_source": "profile",
+   "hint_sector": "conglomerate",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SP GROUP SEEKS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 17.704
+  "2026-11": 17.771
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 268
+  "2026-11": 269
  },
- "provider_seq": 526,
+ "provider_seq": 527,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1224
+  "2026-11": 0.1234
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 162,
-   "profile": 96
+   "vision": 163,
+   "profile": 97
   }
  }
 }
