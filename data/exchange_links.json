@@ -159,15 +159,6 @@
   "name": "Elevate Campuses Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ELEVATE&series=EQ&type=Past"
  },
- "esdssoftwaresolution": {
-  "dates": [
-   "2026-08-28",
-   "2026-09-01",
-   "2026-09-04"
-  ],
-  "name": "ESDS Software Solution Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ESDS&series=EQ&type=Past"
- },
  "eventions": {
   "dates": [
    "2026-09-30",
@@ -443,15 +434,6 @@
   "name": "Prasol Chemicals Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PRASOLCHEM&series=EQ&type=Past"
  },
- "priorityjewels": {
-  "dates": [
-   "2026-08-28",
-   "2026-09-01",
-   "2026-09-04"
-  ],
-  "name": "Priority Jewels Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PRIORITY&series=EQ&type=Past"
- },
  "purplestylelabs": {
   "dates": [
    "2026-08-31",
@@ -550,6 +532,14 @@
   ],
   "name": "Shanti Inorganics Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHANTIINOR&series=SME&type=Past"
+ },
+ "shreesiddhivinayakgreentech": {
+  "dates": [
+   "2026-11-25",
+   "2026-11-27"
+  ],
+  "name": "Shree Siddhivinayak Greentech Industries Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHREESIDHI&series=SME&type=Past"
  },
  "smcglobalsecurities": {
   "dates": [

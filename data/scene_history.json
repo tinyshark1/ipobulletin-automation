@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-16T04:59:20",
-   "slug": "va-tech-wabag-shares-slid",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "181c98c888390b1f",
-   "story": "stock_move",
-   "sector": "it_software",
-   "scene_id": "product:plastics_pipes",
-   "setting": "in Jaipur",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "industrial water treatment plant with massive filtration tanks and reverse osmosis pipes",
-   "hint_source": "profile",
-   "hint_sector": "plastics_pipes",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "VA TECH WABAG \u00b7 SHARES"
-  },
-  {
    "date": "2026-11-16T06:59:28",
    "slug": "kpi-green-energy-slipped-q2",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "NSE SHARES: 43 \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-11-30T07:58:32",
+   "slug": "bertelsmann-india-strategy-targeting-yearly",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "bbe3eed2d5bd2fce",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:venture_capital",
+   "setting": "in Hyderabad",
+   "shot": "high-angle overhead shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "venture capitalists around a sleek conference table reviewing startup pitch decks on laptops",
+   "hint_source": "profile",
+   "hint_sector": "venture_capital",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BERTELSMANN INDIA STRATEGY \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 17.436
+  "2026-11": 17.503
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 264
+  "2026-11": 265
  },
- "provider_seq": 522,
+ "provider_seq": 523,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.121
+  "2026-11": 0.122
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,8 +2872,8 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 160,
-   "profile": 95
+   "vision": 161,
+   "profile": 96
   }
  }
 }

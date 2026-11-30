@@ -77,6 +77,12 @@
   "updated": "2026-11-12",
   "what_it_does": "financial analysts reviewing stock market charts and loan data on multiple office computer screens"
  },
+ "bertelsmann india strategy": {
+  "confidence": "high",
+  "sector": "venture_capital",
+  "updated": "2026-11-30",
+  "what_it_does": "venture capitalists around a sleek conference table reviewing startup pitch decks on laptops"
+ },
  "binance asia strategy": {
   "confidence": "high",
   "sector": "cryptocurrency",
