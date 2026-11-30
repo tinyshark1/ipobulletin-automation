@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-15T16:58:54",
-   "slug": "mijia-enters-india-xiaomi-appliance",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "dac6cf494a49494f",
-   "story": "ipo_open",
-   "sector": "consumer_durables",
-   "scene_id": "product:consumer_durables",
-   "setting": "in Jaipur",
-   "shot": "low-angle shot",
-   "light": "bright midday light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "modern home appliances in a bright showroom",
-   "hint_source": "keyword",
-   "hint_sector": "consumer_durables",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "MIJIA ENTERS INDIA AT \u00b7 IPO"
-  },
-  {
    "date": "2026-11-15T16:59:45",
    "slug": "it-mutual-funds-focus-managing",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-11-30T01:59:39",
+   "slug": "jigar-mansatta-tax-audits-key",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "d65656561e36e6ce",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Mumbai",
+   "shot": "eye-level candid shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 17.101
+  "2026-11": 17.168
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 259
+  "2026-11": 260
  },
- "provider_seq": 517,
+ "provider_seq": 518,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.118
+  "2026-11": 0.1186
  },
  "extra_calls": {
   "2026-10": {
@@ -2873,7 +2873,7 @@
   },
   "2026-11": {
    "vision": 157,
-   "profile": 92
+   "profile": 93
   }
  }
 }
