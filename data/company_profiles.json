@@ -407,6 +407,12 @@
   "updated": "2026-10-29",
   "what_it_does": "factory workers operating heavy machinery spooling copper wires and cables on industrial spools"
  },
+ "kospi": {
+  "confidence": "high",
+  "sector": "financial_markets",
+  "updated": "2026-11-30",
+  "what_it_does": "stockbrokers and traders on a busy trading floor watching digital market index boards"
+ },
  "lenskart solutions block deal triggers 5": {
   "confidence": "high",
   "sector": "eyewear_retail",
