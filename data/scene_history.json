@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-16T09:58:42",
-   "slug": "pharma-shares-falling-nifty-pharma",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1e63c90b2d6b1bb3",
-   "story": "market_wrap",
-   "sector": "pharma",
-   "scene_id": "story:market_wrap:3",
-   "setting": "in Pune",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-16T10:59:36",
    "slug": "sensex-outlook-morgan-stanley-projects",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,41 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SEBI \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-11-30T12:59:40",
+   "slug": "icici-bank-leads-market-gainers",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "97deced989f5f5f3",
+   "story": "ipo_open",
+   "sector": "banking",
+   "scene_id": "product:bank",
+   "setting": "in Bengaluru",
+   "shot": "close-up detail shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a modern bank branch interior with counters",
+   "hint_source": "keyword",
+   "hint_sector": "bank",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ICICI BANK LEADS MARKET GAINER \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 17.637
+  "2026-11": 17.704
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 267
+  "2026-11": 268
  },
- "provider_seq": 525,
+ "provider_seq": 526,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.122
+  "2026-11": 0.1224
  },
  "extra_calls": {
   "2026-10": {
@@ -2872,7 +2872,7 @@
    "profile": 80
   },
   "2026-11": {
-   "vision": 161,
+   "vision": 162,
    "profile": 96
   }
  }
