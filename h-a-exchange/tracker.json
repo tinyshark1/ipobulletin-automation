@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10007,
+      "title": "Defence Stock Retreats After 199% Surge: Valuation & Support Levels",
+      "link": "https://ipobulletin.com/2026/11/defence-stock-retreats-surge-valuation.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-30 03:00:05 PM IST"
+    },
+    {
+      "id": 10004,
+      "title": "Tata Sons IPO: Board Approves Listing Plan Amid Regulatory Pressure",
+      "link": "https://ipobulletin.com/2026/11/tata-sons-ipo-board-approves.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-30 03:00:05 PM IST"
+    },
+    {
+      "id": 9136,
+      "title": "[LIVING UPDATE] Monomark Engineering IPO: ₹60–₹65 Price Band, ₹175.5 Cr Issue & Dates",
+      "link": "https://ipocentral.in/monomark-engineering-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-11-30 03:00:05 PM IST"
+    },
+    {
       "id": 9997,
       "title": "SP Group Seeks ₹25,000-Cr Tata Sons Buyback: Debt & Valuation Impact",
       "link": "https://ipobulletin.com/2026/11/sp-group-seeks-000-cr-tata.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/11/kospi-surges-past-south-korea.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-30 03:58:44 AM IST"
-    },
-    {
-      "id": 9919,
-      "title": "Gold Prices Rebound: What US Jobs Data & SEBI Rules Signal for Rates",
-      "link": "https://ipobulletin.com/2026/11/gold-prices-rebound-what-us.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-30 02:59:18 AM IST"
-    },
-    {
-      "id": 9911,
-      "title": "Jigar Mansatta on Tax Audits: Key Rules for Assessees & Investors",
-      "link": "https://ipobulletin.com/2026/11/jigar-mansatta-tax-audits-key.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-30 01:59:45 AM IST"
-    },
-    {
-      "id": 9290,
-      "title": "[LIVING UPDATE] Asian Markets Rally: GIFT Nifty Signals, Nikkei Volatility & Nvidia Cues",
-      "link": "https://www.business-standard.com/markets/news/asian-shares-rally-as-huang-returns-to-nvidia-sparking-wall-street-rebound-126112400069_1.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-30 01:59:45 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-11-30 01:59:33 PM IST",
+  "last_updated_at": "2026-11-30 03:00:05 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-30 01:59:33 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-11-30 03:00:05 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-11-30T20:30:06+05:30",
+      "outcome": "published",
+      "reason": "#9136, #10004, #10007",
+      "run_id": "46444557073",
+      "run_number": "2287",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 162,
+        "posts": [
+          9136,
+          10004,
+          10007
+        ]
+      }
+    },
     {
       "at": "2026-11-30T19:29:33+05:30",
       "outcome": "published",
@@ -1265,27 +1286,6 @@
         "posts": [
           9492,
           9583
-        ]
-      }
-    },
-    {
-      "at": "2026-11-26T20:33:31+05:30",
-      "outcome": "published",
-      "reason": "#8054, #9572, #9574",
-      "run_id": "45844082267",
-      "run_number": "2221",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          8054,
-          9572,
-          9574
         ]
       }
     }
