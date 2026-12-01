@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-16T15:00:01",
-   "slug": "msci-india-dollar-eps-breakout",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0f1b34c589180919",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "story:ipo_open:2",
-   "setting": "in Coimbatore",
-   "shot": "eye-level candid shot",
-   "light": "overcast monsoon light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "MSCI INDIA DOLLAR EPS BREAKOUT \u00b7 IPO"
-  },
-  {
    "date": "2026-11-17T01:59:02",
    "slug": "asian-equities-slide-us-chip",
    "model": "gemini-3.1-flash-image",
@@ -2849,22 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-01T02:58:28",
+   "slug": "itc-coforge-share-price-focus",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "694b4b48c4c60181",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:amc_broking",
+   "setting": "in Kochi",
+   "shot": "medium shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
+   "hint_source": "keyword",
+   "hint_sector": "amc_broking",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ITC & COFORGE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
-  "2026-11": 17.905
+  "2026-11": 17.905,
+  "2026-12": 0.067
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
-  "2026-11": 271
+  "2026-11": 271,
+  "2026-12": 1
  },
- "provider_seq": 529,
+ "provider_seq": 530,
  "spend": {
   "2026-10": 0.0964,
-  "2026-11": 0.1238
+  "2026-11": 0.1238,
+  "2026-12": 0.0004
  },
  "extra_calls": {
   "2026-10": {
@@ -2874,6 +2877,9 @@
   "2026-11": {
    "vision": 164,
    "profile": 97
+  },
+  "2026-12": {
+   "vision": 1
   }
  }
 }
