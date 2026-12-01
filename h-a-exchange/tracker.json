@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10114,
+      "title": "SEBI Margin System Overhaul: How Predictable Frameworks Impact Market Liquidity",
+      "link": "https://ipobulletin.com/2026/12/sebi-margin-system-overhaul-predictable.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-01 01:59:23 PM IST"
+    },
+    {
       "id": 10107,
       "title": "Sensex Drops 538 Pts: ₹2.3 Lakh Cr Wiped Out as Profit-Taking Hits D-St",
       "link": "https://ipobulletin.com/2026/12/sensex-drops-pts-lakh-wiped.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-01 01:39:26 AM IST"
-    },
-    {
-      "id": 9337,
-      "title": "[LIVING UPDATE] Matangi Rubber IPO: ₹125 Cr Issue Opens Today at ₹492 Cr Valuation",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBBUEtFaXRZT2ZoT2JqUmF2M2o2SjdWc0V4REVQT25EdnRnLU50cmtQelphajc1cVAzaEhqMXdRZ2lJNzhZOTI3VzczMTFSNTlIYkZ5Vml3?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-01 01:39:26 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-01 12:58:36 PM IST",
+  "last_updated_at": "2026-12-01 01:59:23 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-01 12:58:36 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-01 01:59:23 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-01T19:29:23+05:30",
+      "outcome": "published",
+      "reason": "#10114",
+      "run_id": "46661756449",
+      "run_number": "2304",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 163,
+        "posts": [
+          10114
+        ]
+      }
+    },
     {
       "at": "2026-12-01T18:28:36+05:30",
       "outcome": "published",
@@ -1255,26 +1274,6 @@
           9381,
           7143,
           9697
-        ]
-      }
-    },
-    {
-      "at": "2026-11-28T07:30:01+05:30",
-      "outcome": "published",
-      "reason": "#9381, #9690",
-      "run_id": "46095595982",
-      "run_number": "2240",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 171,
-        "posts": [
-          9381,
-          9690
         ]
       }
     }

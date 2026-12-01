@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-17T10:59:31",
-   "slug": "millions-platform-zero-brokerage-us-stocks",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "26061c1d4d2d2d13",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:amc_broking",
-   "setting": "in Ahmedabad",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
-   "hint_source": "keyword",
-   "hint_sector": "amc_broking",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "MILLIONS PLATFORM \u00b7 IPO"
-  },
-  {
    "date": "2026-11-17T12:58:42",
    "slug": "stt-ltcg-tax-relief-what",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SENSEX \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-12-01T13:59:18",
+   "slug": "sebi-margin-system-overhaul-predictable",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "d757999996194c62",
+   "story": "regulation",
+   "sector": "exchanges",
+   "scene_id": "story:regulation:3",
+   "setting": "in Kochi",
+   "shot": "eye-level candid shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 0.469
+  "2026-12": 0.536
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 7
+  "2026-12": 8
  },
- "provider_seq": 536,
+ "provider_seq": 537,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
