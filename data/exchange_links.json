@@ -31,7 +31,7 @@
    "2026-12-03"
   ],
   "name": "A J Packaging Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AJPACK&series=SME&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AJPACK&series=SME&type=Active"
  },
  "aonesteels": {
   "dates": [
@@ -174,7 +174,7 @@
    "2026-11-30"
   ],
   "name": "Foodlink F&B Holdings (India) Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FOODLINK&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FOODLINK&series=EQ&type=Past"
  },
  "fusioncx": {
   "dates": [
@@ -326,7 +326,7 @@
    "2026-12-03"
   ],
   "name": "Matangi Rubber Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MATANGI&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MATANGI&series=EQ&type=Active"
  },
  "maxwellengineeringsolutions": {
   "dates": [
