@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-01 01:59:15 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-01T08:09:23+05:30",
+      "outcome": "no_candidate",
+      "reason": "fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics",
+      "run_id": "46562478585",
+      "run_number": "2292",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 111
+      }
+    },
+    {
       "at": "2026-12-01T07:29:15+05:30",
       "outcome": "published",
       "reason": "#10026",
@@ -1266,25 +1282,6 @@
         "candidates": 180,
         "posts": [
           9607
-        ]
-      }
-    },
-    {
-      "at": "2026-11-27T10:27:44+05:30",
-      "outcome": "published",
-      "reason": "#9381",
-      "run_id": "45942824099",
-      "run_number": "2226",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 181,
-        "posts": [
-          9381
         ]
       }
     }
