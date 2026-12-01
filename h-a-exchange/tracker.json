@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10092,
+      "title": "Titan & Listed Stocks Offering Shareholder Perks: Non-Cash Yield & Returns",
+      "link": "https://ipobulletin.com/2026/12/titan-listed-stocks-offering-shareholder.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-01 10:59:23 AM IST"
+    },
+    {
       "id": 10084,
       "title": "Hotel Stocks Rally Up to 5%: IHCL, EIH & ITC Lead Hospitality Sector Gains",
       "link": "https://ipobulletin.com/2026/12/hotel-stocks-rally-up-ihcl.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/tata-sons-ipo-board-approves.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-30 03:00:05 PM IST"
-    },
-    {
-      "id": 9136,
-      "title": "[LIVING UPDATE] Monomark Engineering IPO: ₹60–₹65 Price Band, ₹175.5 Cr Issue & Dates",
-      "link": "https://ipocentral.in/monomark-engineering-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-30 03:00:05 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-01 09:59:35 AM IST",
+  "last_updated_at": "2026-12-01 10:59:23 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-01 09:59:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-01 10:59:23 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-01T16:29:23+05:30",
+      "outcome": "published",
+      "reason": "#10092",
+      "run_id": "46631584983",
+      "run_number": "2301",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 168,
+        "posts": [
+          10092
+        ]
+      }
+    },
     {
       "at": "2026-12-01T15:29:35+05:30",
       "outcome": "published",
@@ -1262,25 +1281,6 @@
           7143,
           7224,
           9670
-        ]
-      }
-    },
-    {
-      "at": "2026-11-27T19:28:52+05:30",
-      "outcome": "published",
-      "reason": "#9660",
-      "run_id": "46011452200",
-      "run_number": "2236",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          9660
         ]
       }
     }

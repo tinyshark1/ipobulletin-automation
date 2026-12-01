@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-17T07:59:05",
-   "slug": "kaynes-tech-shares-slumped-q2",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "eded9dd58d8f4db5",
-   "story": "results",
-   "sector": "it_software",
-   "scene_id": "product:electronics_mfg",
-   "setting": "in Pune",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "electronics assembly technicians operating surface mount technology machines on a circuit board manufacturing floor",
-   "hint_source": "profile",
-   "hint_sector": "electronics_mfg",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WHY KAYNES TECH \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-17T09:58:44",
    "slug": "eicher-motors-shares-rally-royal",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "HOTEL \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-01T10:59:16",
+   "slug": "titan-listed-stocks-offering-shareholder",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3676c9cf87131a80",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:jewellery",
+   "setting": "in Hyderabad",
+   "shot": "medium shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "artisans crafting fine gold jewellery and luxury wristwatches at polished wooden workbenches",
+   "hint_source": "profile",
+   "hint_sector": "jewellery",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "TITAN & LISTED \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 0.335
+  "2026-12": 0.402
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 5
+  "2026-12": 6
  },
- "provider_seq": 534,
+ "provider_seq": 535,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.002
+  "2026-12": 0.003
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 5
+   "vision": 6,
+   "profile": 1
   }
  }
 }
