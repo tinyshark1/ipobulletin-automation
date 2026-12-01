@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-17T01:59:02",
-   "slug": "asian-equities-slide-us-chip",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "670b618a1c5c2c2c",
-   "story": "market_wrap",
-   "sector": null,
-   "scene_id": "story:market_wrap:0",
-   "setting": "in Indore",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-17T03:59:57",
    "slug": "itc-shares-jumped-5-month-highs",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ITC & COFORGE \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-01T03:58:41",
+   "slug": "ather-energy-share-price-vwap",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "36b6362f0f3e365f",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:amc_broking",
+   "setting": "in Pune",
+   "shot": "medium shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
+   "hint_source": "keyword",
+   "hint_sector": "amc_broking",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ATHER ENERGY SHARE PRICE: 2.5% \u00b7 Q2 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 0.067
+  "2026-12": 0.134
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 1
+  "2026-12": 2
  },
- "provider_seq": 530,
+ "provider_seq": 531,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0004
+  "2026-12": 0.0008
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 1
+   "vision": 2
   }
  }
 }
