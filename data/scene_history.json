@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-17T09:58:44",
-   "slug": "eicher-motors-shares-rally-royal",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "430b072bf617375b",
-   "story": "market_wrap",
-   "sector": "automotive",
-   "scene_id": "story:market_wrap:1",
-   "setting": "in Jaipur",
-   "shot": "low-angle shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-17T10:59:31",
    "slug": "millions-platform-zero-brokerage-us-stocks",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "TITAN & LISTED \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-01T12:58:30",
+   "slug": "sensex-drops-pts-lakh-wiped",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0d13936b2b4d6367",
+   "story": "results",
+   "sector": "exchanges",
+   "scene_id": "sector:exchanges:0",
+   "setting": "in Bengaluru",
+   "shot": "medium shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SENSEX \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 0.402
+  "2026-12": 0.469
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 6
+  "2026-12": 7
  },
- "provider_seq": 535,
+ "provider_seq": 536,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
