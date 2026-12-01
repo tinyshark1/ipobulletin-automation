@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-17T04:59:11",
-   "slug": "hindustan-zinc-share-price-capex",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4f63696f5d7fe3d2",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:aluminium_copper",
-   "setting": "in Kolkata",
-   "shot": "wide establishing shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "stacked aluminium ingots gleaming in a smelter warehouse",
-   "hint_source": "keyword",
-   "hint_sector": "aluminium_copper",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "HINDUSTAN ZINC SHARE PRICE \u00b7 IPO"
-  },
-  {
    "date": "2026-11-17T07:03:20",
    "slug": "trump-media-share-price-falls",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INDIGO PAINTS SHARE PRICE \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-01T07:00:10",
+   "slug": "bloom-energy-s-24b-spacex",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1d1b7b1f4d594d4d",
+   "story": "ipo_open",
+   "sector": "data_centre",
+   "scene_id": "product:space_aerospace",
+   "setting": "in Delhi NCR",
+   "shot": "close-up detail shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a reusable rocket lifting off from a coastal launch pad at dawn, bright exhaust plume",
+   "hint_source": "keyword",
+   "hint_sector": "space_aerospace",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BLOOM ENERGY'S B SPACEX DEAL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 0.201
+  "2026-12": 0.268
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 3
+  "2026-12": 4
  },
- "provider_seq": 532,
+ "provider_seq": 533,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0012
+  "2026-12": 0.0016
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 3
+   "vision": 4
   }
  }
 }
