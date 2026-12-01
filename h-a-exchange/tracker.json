@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10056,
+      "title": "Indigo Paints Share Price Surges 8%: Maiden Buyback Plan & Key Dates",
+      "link": "https://ipobulletin.com/2026/12/indigo-paints-share-price-surges.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-01 06:00:14 AM IST"
+    },
+    {
       "id": 10049,
       "title": "MTAR Technologies Surges 20%: SpaceX-Bloom Energy Catalyst & Financial Review",
       "link": "https://ipobulletin.com/2026/12/mtar-technologies-surges-spacex-bloom-energy.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/11/travelstack-tech-ipo-sebi-approval.html",
       "environment": "cloud (github-actions)",
       "time": "2026-11-30 10:31:47 AM IST"
-    },
-    {
-      "id": 9968,
-      "title": "India IPO Inflows: Fundraising Surges 25% to $12.5B Despite Nifty Swings",
-      "link": "https://ipobulletin.com/2026/11/india-ipo-inflows-fundraising-surges.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-11-30 09:58:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-01 04:58:35 AM IST",
+  "last_updated_at": "2026-12-01 06:00:14 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-01 04:58:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-01 06:00:14 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-01T11:30:14+05:30",
+      "outcome": "published",
+      "reason": "#10056",
+      "run_id": "46586646014",
+      "run_number": "2296",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 166,
+        "posts": [
+          10056
+        ]
+      }
+    },
     {
       "at": "2026-12-01T10:28:35+05:30",
       "outcome": "published",
@@ -1262,25 +1281,6 @@
         "candidates": 180,
         "posts": [
           9633
-        ]
-      }
-    },
-    {
-      "at": "2026-11-27T14:27:29+05:30",
-      "outcome": "published",
-      "reason": "#9381",
-      "run_id": "45969589415",
-      "run_number": "2230",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 178,
-        "posts": [
-          9381
         ]
       }
     }

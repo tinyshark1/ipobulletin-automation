@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-17T03:59:57",
-   "slug": "itc-shares-jumped-5-month-highs",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "cccc9bbbcb1b7bc6",
-   "story": "stock_move",
-   "sector": null,
-   "scene_id": "product:fmcg",
-   "setting": "in Surat",
-   "shot": "over-the-shoulder shot",
-   "light": "bright midday light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "factory workers operating cigarette manufacturing machines on a packaging floor with tobacco processing equipment",
-   "hint_source": "profile",
-   "hint_sector": "fmcg",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "WHY ITC \u00b7 SHARES UP"
-  },
-  {
    "date": "2026-11-17T04:59:11",
    "slug": "hindustan-zinc-share-price-capex",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ATHER ENERGY SHARE PRICE: 2.5% \u00b7 Q2 RESULTS"
+  },
+  {
+   "date": "2026-12-01T06:00:08",
+   "slug": "indigo-paints-share-price-surges",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "8b8e8b96949499ab",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:paints",
+   "setting": "in Surat",
+   "shot": "medium shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "open paint cans in vivid colours with a roller on a freshly painted wall",
+   "hint_source": "keyword",
+   "hint_sector": "paints",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INDIGO PAINTS SHARE PRICE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 0.134
+  "2026-12": 0.201
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 2
+  "2026-12": 3
  },
- "provider_seq": 531,
+ "provider_seq": 532,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0008
+  "2026-12": 0.0012
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 2
+   "vision": 3
   }
  }
 }
