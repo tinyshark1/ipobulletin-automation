@@ -239,6 +239,12 @@
   "updated": "2026-10-10",
   "what_it_does": "customer support agents wearing headsets at rows of computer desks in a modern contact centre"
  },
+ "gift city retail assets hit m": {
+  "confidence": "medium",
+  "sector": "financial_services",
+  "updated": "2026-12-01",
+  "what_it_does": "financial analysts reviewing international market data on multi-screen trading terminals inside a modern office"
+ },
  "grey market premium": {
   "confidence": "high",
   "sector": "financial_services",

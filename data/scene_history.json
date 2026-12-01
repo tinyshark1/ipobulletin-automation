@@ -1,44 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-17T12:58:42",
-   "slug": "stt-ltcg-tax-relief-what",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "27c6cedd89cacec6",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Indore",
-   "shot": "over-the-shoulder shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "financial brokers and market association representatives sitting around a conference table holding policy proposals",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "STT & LTCG TAX RELIEF \u00b7 IPO"
-  },
-  {
-   "date": "2026-11-17T13:58:51",
-   "slug": "centricity-wealthtech-nri-push-targeting",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0585cb0f0e0c8c8f",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:wealthtech",
-   "setting": "in Pune",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "financial advisors in a modern glass office reviewing cross-border investment portfolios on computer screens",
-   "hint_source": "profile",
-   "hint_sector": "wealthtech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "CENTRICITY WEALTHTECH NRI PUSH \u00b7 RESULTS"
-  },
-  {
    "date": "2026-11-17T15:00:04",
    "slug": "blackrock-crosses-stake-axis-bank",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2811,63 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SEBI \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-12-01T15:59:08",
+   "slug": "singapore-airlines-infusion-air-india",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "80020990064be064",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:aviation",
+   "setting": "in Hyderabad",
+   "shot": "wide establishing shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a passenger jet taking off at sunset",
+   "hint_source": "keyword",
+   "hint_sector": "aviation",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SINGAPORE AIRLINES \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-01T16:01:34",
+   "slug": "gift-city-retail-assets-hit",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4820321cd9d41e26",
+   "story": "ipo_open",
+   "sector": "retail",
+   "scene_id": "product:financial_services",
+   "setting": "in Coimbatore",
+   "shot": "eye-level candid shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "financial analysts reviewing international market data on multi-screen trading terminals inside a modern office",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "GIFT CITY RETAIL ASSETS HIT M \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 0.536
+  "2026-12": 0.67
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 8
+  "2026-12": 10
  },
- "provider_seq": 537,
+ "provider_seq": 539,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.003
+  "2026-12": 0.0044
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 6,
-   "profile": 1
+   "vision": 8,
+   "profile": 2
   }
  }
 }
