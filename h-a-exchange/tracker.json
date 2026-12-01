@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10122,
+      "title": "BlackRock India Strategy: 7% GDP Shift, Blue-Chip Rotation & Equity Outlook",
+      "link": "https://ipobulletin.com/2026/12/blackrock-india-strategy-gdp-shift.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-01 02:59:19 PM IST"
+    },
+    {
+      "id": 9136,
+      "title": "[LIVING UPDATE] Monomark Engineering IPO: ₹175.5 Cr Issue, Price Band ₹60–₹65 & Key Dates",
+      "link": "https://ipocentral.in/monomark-engineering-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-01 02:59:19 PM IST"
+    },
+    {
+      "id": 9056,
+      "title": "[LIVING UPDATE] A J Packaging IPO: DRHP Filing, Metal Container Portfolio & Listing Scope",
+      "link": "https://ipocentral.in/a-j-packaging-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-01 02:59:19 PM IST"
+    },
+    {
       "id": 10114,
       "title": "SEBI Margin System Overhaul: How Predictable Frameworks Impact Market Liquidity",
       "link": "https://ipobulletin.com/2026/12/sebi-margin-system-overhaul-predictable.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/ather-energy-share-price-vwap.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-01 03:58:46 AM IST"
-    },
-    {
-      "id": 10036,
-      "title": "ITC & Coforge Share Price in Focus: Brokerage Valuation & Key Technical Levels",
-      "link": "https://ipobulletin.com/2026/12/itc-coforge-share-price-focus.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-01 02:58:33 AM IST"
-    },
-    {
-      "id": 10026,
-      "title": "Asian Markets Advance on AI Tech Rally: GIFT Nifty Signals Firm Cues",
-      "link": "https://ipobulletin.com/2026/12/asian-markets-advance-ai-tech.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-01 01:59:15 AM IST"
-    },
-    {
-      "id": 9381,
-      "title": "[LIVING UPDATE] Airpro Technology IPO: Networking Brand Files Draft Papers, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/airpro-technology-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-01 01:39:26 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-01 01:59:23 PM IST",
+  "last_updated_at": "2026-12-01 02:59:19 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-01 01:59:23 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-01 02:59:19 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-01T20:29:19+05:30",
+      "outcome": "published",
+      "reason": "#9056, #9136, #10122",
+      "run_id": "46673193123",
+      "run_number": "2305",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          9056,
+          9136,
+          10122
+        ]
+      }
+    },
     {
       "at": "2026-12-01T19:29:23+05:30",
       "outcome": "published",
@@ -1253,27 +1274,6 @@
           9381,
           7955,
           9705
-        ]
-      }
-    },
-    {
-      "at": "2026-11-28T08:34:17+05:30",
-      "outcome": "published",
-      "reason": "#9381, #7143, #9697",
-      "run_id": "46100467251",
-      "run_number": "2241",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 7,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 172,
-        "posts": [
-          9381,
-          7143,
-          9697
         ]
       }
     }

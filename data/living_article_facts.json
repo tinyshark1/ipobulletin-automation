@@ -337,10 +337,10 @@
     "updated_at": "2026-12-01T07:09:22.113074+05:30"
   },
   "9056": {
-    "hash": "43063be6de5efe0c3b25080c57e5c8fabbe7569ad8767bfb89adf98d16f9e8d3",
+    "hash": "3818c3df77e8892d631cc638025004a646f39a07b26c07c80fd6a05e4793306c",
     "facts": {
       "milestone": "opening-day",
-      "total_sub": "3.21x",
+      "total_sub": "4.65x",
       "qib_sub": "0.00x",
       "nii_sub": "0.00x",
       "registrar": "Mufg Intime India Private Limited",
@@ -348,6 +348,6 @@
       "issue_size": "{'shares': None, 'amount': None} Cr",
       "reason": "Issue opens for bidding today (01 Dec 2026)"
     },
-    "updated_at": "2026-12-01T14:27:38.673647+05:30"
+    "updated_at": "2026-12-01T20:27:44.941996+05:30"
   }
 }
