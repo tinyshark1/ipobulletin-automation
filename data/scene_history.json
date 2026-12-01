@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-17T07:03:20",
-   "slug": "trump-media-share-price-falls",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "664686654b1919e6",
-   "story": "stock_move",
-   "sector": "media",
-   "scene_id": "product:entertainment",
-   "setting": "in Surat",
-   "shot": "low-angle shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a cinema hall with plush red seats and a glowing screen",
-   "hint_source": "keyword",
-   "hint_sector": "entertainment",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "TRUMP MEDIA SHARE PRICE \u00b7 SHARES DOWN"
-  },
-  {
    "date": "2026-11-17T07:59:05",
    "slug": "kaynes-tech-shares-slumped-q2",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BLOOM ENERGY'S B SPACEX DEAL \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-01T09:59:30",
+   "slug": "hotel-stocks-rally-up-ihcl",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "36260e0e39333725",
+   "story": "ipo_open",
+   "sector": "hospitality",
+   "scene_id": "product:hotels",
+   "setting": "in Delhi NCR",
+   "shot": "over-the-shoulder shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a luxury hotel lobby with warm lighting and luggage trolleys",
+   "hint_source": "keyword",
+   "hint_sector": "hotels",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "HOTEL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 0.268
+  "2026-12": 0.335
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 4
+  "2026-12": 5
  },
- "provider_seq": 533,
+ "provider_seq": 534,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0016
+  "2026-12": 0.002
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 4
+   "vision": 5
   }
  }
 }
