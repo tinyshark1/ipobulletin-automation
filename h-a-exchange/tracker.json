@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 7591,
+      "title": "[LIVING UPDATE] Reading an RHP: 10 Critical Sections Every Investor Must Audit",
+      "link": "https://ipobulletin.com/research-desk/reading-an-rhp-20261105",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 04:07:03 PM IST"
+    },
+    {
+      "id": 7385,
+      "title": "[LIVING UPDATE] IPO Shareholder Quota: SEBI Rules, Record Dates & Bidding Mechanics",
+      "link": "https://ipobulletin.com/research-desk/shareholder-reservation-quota-20261103",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 04:07:03 PM IST"
+    },
+    {
+      "id": 10243,
+      "title": "Dangote Refinery: Stock Dips in Post-Listing Trade Following $4.1B Book",
+      "link": "https://ipobulletin.com/2026/12/dangote-refinery-stock-dips-post-listing.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 04:07:03 PM IST"
+    },
+    {
       "id": 10237,
       "title": "Navigating IPO Allotments: Master Registrar and Exchange Verification Steps",
       "link": "https://ipobulletin.com/2026/12/navigating-ipo-allotments-master-registrar.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/book-building-process-guide-retail.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-02 09:02:22 AM IST"
-    },
-    {
-      "id": 9225,
-      "title": "[LIVING UPDATE] Why APL Apollo Surged 5%: Tata Steel Recasts ₹28,000 Cr Deal",
-      "link": "https://www.business-standard.com/markets/news/stocks-at-52-week-low-tata-power-cochin-shipyard-apl-apollo-aadhar-housing-126112300552_1.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 09:02:22 AM IST"
-    },
-    {
-      "id": 10182,
-      "title": "Crude Oil in Focus Above $91: Why IndiGo, Asian Paints & Nifty Slump",
-      "link": "https://ipobulletin.com/2026/12/crude-oil-focus-above-indigo.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 07:59:06 AM IST"
-    },
-    {
-      "id": 10175,
-      "title": "Vodafone Idea Share Price: Nomura Upgrades to Buy Seeing 38% Upside",
-      "link": "https://ipobulletin.com/2026/12/vodafone-idea-share-price-nomura.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 06:58:53 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-02 03:09:29 PM IST",
+  "last_updated_at": "2026-12-02 04:07:03 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 03:09:29 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 04:07:03 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-02T21:37:03+05:30",
+      "outcome": "published",
+      "reason": "#10243, #7385, #7591",
+      "run_id": "46920819308",
+      "run_number": "2323",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 7,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 179,
+        "posts": [
+          10243,
+          7385,
+          7591
+        ]
+      }
+    },
     {
       "at": "2026-12-02T20:39:29+05:30",
       "outcome": "published",
@@ -1255,25 +1276,6 @@
         "candidates": 115,
         "posts": [
           9818
-        ]
-      }
-    },
-    {
-      "at": "2026-11-29T10:27:37+05:30",
-      "outcome": "published",
-      "reason": "#9381",
-      "run_id": "46226966301",
-      "run_number": "2259",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 111,
-        "posts": [
-          9381
         ]
       }
     }

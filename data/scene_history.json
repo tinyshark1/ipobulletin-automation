@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-18T14:05:27",
-   "slug": "indospace-park-launch-expansion-signals",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "732d4d4771321617",
-   "story": "ipo_open",
-   "sector": "logistics",
-   "scene_id": "product:commercial_vehicles",
-   "setting": "in Kolkata",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "forklift operators loading pallets onto delivery trucks inside a large modern industrial warehouse",
-   "hint_source": "profile",
-   "hint_sector": "commercial_vehicles",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "INDOSPACE \u00b7 IPO"
-  },
-  {
    "date": "2026-11-18T15:01:22",
    "slug": "sebi-anchor-lock-in-rules-30-day",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-02T16:00:42",
+   "slug": "dangote-refinery-stock-dips-post-listing",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "5f3fbf06643c7ce1",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "product:refinery",
+   "setting": "in Hyderabad",
+   "shot": "eye-level candid shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "an oil with flare stacks and pipelines at dusk",
+   "hint_source": "keyword",
+   "hint_sector": "refinery",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "DANGOTE REFINERY \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 1.273
+  "2026-12": 1.34
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 19
+  "2026-12": 20
  },
- "provider_seq": 548,
+ "provider_seq": 549,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0084
+  "2026-12": 0.0088
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 12,
+   "vision": 13,
    "profile": 6
   }
  }
