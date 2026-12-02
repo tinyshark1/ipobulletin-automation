@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-18T05:58:53",
-   "slug": "crystal-crop-ipo-anchor-book",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "27763131b1f83405",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:agri",
-   "setting": "in Pune",
-   "shot": "medium shot",
-   "light": "overcast monsoon light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "golden wheat fields at harvest with a combine harvester",
-   "hint_source": "keyword",
-   "hint_sector": "agri",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "CRYSTAL CROP \u00b7 IPO"
-  },
-  {
    "date": "2026-11-18T06:58:52",
    "slug": "spicejet-share-price-surges-fundraise",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-02T09:59:21",
+   "slug": "dee-development-share-price-hits",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "d99b1997276dcd8f",
+   "story": "regulation",
+   "sector": null,
+   "scene_id": "product:infrastructure",
+   "setting": "in Surat",
+   "shot": "high-angle overhead shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "heavy industrial fabrication workshop with large metal piping and welding equipment",
+   "hint_source": "profile",
+   "hint_sector": "infrastructure",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "DEE DEVELOPMENT \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 0.938
+  "2026-12": 1.005
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 14
+  "2026-12": 15
  },
- "provider_seq": 543,
+ "provider_seq": 544,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0054
+  "2026-12": 0.0064
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 9,
-   "profile": 3
+   "vision": 10,
+   "profile": 4
   }
  }
 }

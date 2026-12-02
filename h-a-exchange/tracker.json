@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10200,
+      "title": "DEE Development Share Price Hits 5% Circuit: ₹630 Target & Order Book Review",
+      "link": "https://ipobulletin.com/2026/12/dee-development-share-price-hits.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 09:59:26 AM IST"
+    },
+    {
+      "id": 10147,
+      "title": "[LIVING UPDATE] RBI Pushes for Bond Market Liquidity: What 60% Tenor Concentration Signals",
+      "link": "https://www.business-standard.com/markets/news/stock-market-live-december-2-nse-bse-sensex-today-nifty50-gift-nifty-warren-buffett-rbi-mpc-meet-126120200093_1.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 09:59:26 AM IST"
+    },
+    {
       "id": 10192,
       "title": "Book Building Process Guide: Retail Bidding Strategies & Price Discovery",
       "link": "https://ipobulletin.com/2026/12/book-building-process-guide-retail.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/singapore-airlines-infusion-air-india.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-01 04:01:39 PM IST"
-    },
-    {
-      "id": 10122,
-      "title": "BlackRock India Strategy: 7% GDP Shift, Blue-Chip Rotation & Equity Outlook",
-      "link": "https://ipobulletin.com/2026/12/blackrock-india-strategy-gdp-shift.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-01 02:59:19 PM IST"
-    },
-    {
-      "id": 9136,
-      "title": "[LIVING UPDATE] Monomark Engineering IPO: ₹175.5 Cr Issue, Price Band ₹60–₹65 & Key Dates",
-      "link": "https://ipocentral.in/monomark-engineering-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-01 02:59:19 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-02 09:02:22 AM IST",
+  "last_updated_at": "2026-12-02 09:59:26 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 09:02:22 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 09:59:26 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-02T15:29:26+05:30",
+      "outcome": "published",
+      "reason": "#10147, #10200",
+      "run_id": "46856084353",
+      "run_number": "2317",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 176,
+        "posts": [
+          10147,
+          10200
+        ]
+      }
+    },
     {
       "at": "2026-12-02T14:32:22+05:30",
       "outcome": "published",
@@ -1253,25 +1273,6 @@
         "posts": [
           9775,
           9778
-        ]
-      }
-    },
-    {
-      "at": "2026-11-28T19:28:26+05:30",
-      "outcome": "published",
-      "reason": "#9769",
-      "run_id": "46152098229",
-      "run_number": "2253",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166,
-        "posts": [
-          9769
         ]
       }
     }
