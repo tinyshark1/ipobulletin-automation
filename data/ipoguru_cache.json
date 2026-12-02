@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-02T10:54:23.044633+05:30",
-    "last_call_timestamp": "2026-12-02T10:54:23.044633+05:30",
+    "updated_at": "2026-12-03T04:11:56.900861+05:30",
+    "last_call_timestamp": "2026-12-03T04:11:56.900861+05:30",
     "calls_today": 2,
-    "call_date_ist": "2026-12-02",
+    "call_date_ist": "2026-12-03",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,14 +12,52 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 4,
-      "gmp": 4
+      "ipos": 6,
+      "gmp": 6
     },
-    "calendar_date_ist": "2026-12-02",
-    "calendar_updated_at": "2026-12-02T10:53:21.044633+05:30",
+    "calendar_date_ist": "2026-12-03",
+    "calendar_updated_at": "2026-12-03T04:10:54.900861+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
+    {
+      "slug": "encube-ethicals-ipo",
+      "name": "Encube Ethicals",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "625-657",
+      "issue_price": "657",
+      "gmp": {
+        "price": "186",
+        "percentage": "28.31",
+        "kostak": null,
+        "subject_to_sauda": "3000,,42000",
+        "estimated_listing_price": 843,
+        "updated_at": "2026-12-02T22:06:07.000000Z",
+        "updated_at_label": "03 Dec 2026, 03:36 AM IST"
+      }
+    },
+    {
+      "slug": "vishwas-refoils-consumer-sme-ipo",
+      "name": "Vishwas Refoils & Consumer",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "85-90",
+      "issue_price": "90",
+      "gmp": {
+        "price": "3",
+        "percentage": "3.33",
+        "kostak": null,
+        "subject_to_sauda": "3600",
+        "estimated_listing_price": 93,
+        "updated_at": "2026-12-02T22:06:11.000000Z",
+        "updated_at_label": "03 Dec 2026, 03:36 AM IST"
+      }
+    },
     {
       "slug": "swara-baby-products-ipo",
       "name": "Swara Baby Products",
@@ -30,13 +68,13 @@
       "price_band": "105-111",
       "issue_price": "111",
       "gmp": {
-        "price": "1.75",
-        "percentage": "1.58",
+        "price": "0.65",
+        "percentage": "0.59",
         "kostak": null,
         "subject_to_sauda": "300,,4200",
-        "estimated_listing_price": 112.75,
-        "updated_at": "2026-12-02T05:18:05.000000Z",
-        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
+        "estimated_listing_price": 111.65,
+        "updated_at": "2026-12-02T22:06:07.000000Z",
+        "updated_at_label": "03 Dec 2026, 03:36 AM IST"
       }
     },
     {
@@ -49,13 +87,13 @@
       "price_band": "60-65",
       "issue_price": "65",
       "gmp": {
-        "price": "15",
-        "percentage": "23.08",
+        "price": "18",
+        "percentage": "27.69",
         "kostak": null,
-        "subject_to_sauda": "2600,,36400",
-        "estimated_listing_price": 80,
-        "updated_at": "2026-12-02T05:18:05.000000Z",
-        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
+        "subject_to_sauda": "3100,,43400",
+        "estimated_listing_price": 83,
+        "updated_at": "2026-12-02T22:06:06.000000Z",
+        "updated_at_label": "03 Dec 2026, 03:36 AM IST"
       }
     },
     {
@@ -68,13 +106,13 @@
       "price_band": "163-172",
       "issue_price": "172",
       "gmp": {
-        "price": "34",
-        "percentage": "19.77",
+        "price": "38",
+        "percentage": "22.09",
         "kostak": null,
         "subject_to_sauda": "2200,,30800",
-        "estimated_listing_price": 206,
-        "updated_at": "2026-12-02T05:18:05.000000Z",
-        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
+        "estimated_listing_price": 210,
+        "updated_at": "2026-12-02T22:06:05.000000Z",
+        "updated_at_label": "03 Dec 2026, 03:36 AM IST"
       }
     },
     {
@@ -87,17 +125,97 @@
       "price_band": "175-180",
       "issue_price": "180",
       "gmp": {
-        "price": "26",
-        "percentage": "14.44",
+        "price": "21",
+        "percentage": "11.67",
         "kostak": null,
         "subject_to_sauda": "12200",
-        "estimated_listing_price": 206,
-        "updated_at": "2026-12-02T05:18:08.000000Z",
-        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
+        "estimated_listing_price": 201,
+        "updated_at": "2026-12-02T22:06:10.000000Z",
+        "updated_at_label": "03 Dec 2026, 03:36 AM IST"
       }
     }
   ],
   "ipos": [
+    {
+      "slug": "encube-ethicals-ipo",
+      "name": "Encube Ethicals",
+      "display_name": "Encube Ethicals",
+      "type": "Mainboard",
+      "sub_type": "Equity",
+      "sector": "Healthcare",
+      "industry": "Pharmaceuticals",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/encube-ethicals-ipo.webp",
+      "open_date": "2026-12-03",
+      "close_date": "2026-12-07",
+      "allotment_date": "2026-12-08",
+      "listing_date": "2026-12-10",
+      "price_band": "625-657",
+      "price_min": 625,
+      "price_max": 657,
+      "issue_price": "657",
+      "issue_size": "2830.79",
+      "lot_size": 22,
+      "min_investment": 14454,
+      "gmp": {
+        "price": "186",
+        "percentage": "28.31",
+        "kostak": null,
+        "subject_to_sauda": "3000,,42000",
+        "estimated_listing_price": 843,
+        "updated_at": "2026-12-02T22:06:07.000000Z",
+        "updated_at_label": "03 Dec 2026, 03:36 AM IST"
+      },
+      "subscription_total": null,
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/encube-ethicals-ipo"
+    },
+    {
+      "slug": "vishwas-refoils-consumer-sme-ipo",
+      "name": "Vishwas Refoils & Consumer",
+      "display_name": "Vishwas Refoils & Consumer",
+      "type": "SME",
+      "sub_type": "BSE SME",
+      "sector": "Fast Moving Consumer Goods",
+      "industry": "Edible Oil",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/vishwas-refoils-consumer-sme-ipo.webp",
+      "open_date": "2026-12-03",
+      "close_date": "2026-12-07",
+      "allotment_date": "2026-12-08",
+      "listing_date": "2026-12-10",
+      "price_band": "85-90",
+      "price_min": 85,
+      "price_max": 90,
+      "issue_price": "90",
+      "issue_size": "25.78",
+      "lot_size": 1600,
+      "min_investment": 144000,
+      "gmp": {
+        "price": "3",
+        "percentage": "3.33",
+        "kostak": null,
+        "subject_to_sauda": "3600",
+        "estimated_listing_price": 93,
+        "updated_at": "2026-12-02T22:06:11.000000Z",
+        "updated_at_label": "03 Dec 2026, 03:36 AM IST"
+      },
+      "subscription_total": null,
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/vishwas-refoils-consumer-sme-ipo"
+    },
     {
       "slug": "swara-baby-products-ipo",
       "name": "Swara Baby Products",
@@ -123,15 +241,15 @@
       "lot_size": 135,
       "min_investment": 14985,
       "gmp": {
-        "price": "1.75",
-        "percentage": "1.58",
+        "price": "0.65",
+        "percentage": "0.59",
         "kostak": null,
         "subject_to_sauda": "300,,4200",
-        "estimated_listing_price": 112.75,
-        "updated_at": "2026-12-02T05:18:05.000000Z",
-        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
+        "estimated_listing_price": 111.65,
+        "updated_at": "2026-12-02T22:06:07.000000Z",
+        "updated_at_label": "03 Dec 2026, 03:36 AM IST"
       },
-      "subscription_total": "0.02",
+      "subscription_total": "0.17",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -163,15 +281,15 @@
       "lot_size": 225,
       "min_investment": 14625,
       "gmp": {
-        "price": "15",
-        "percentage": "23.08",
+        "price": "18",
+        "percentage": "27.69",
         "kostak": null,
-        "subject_to_sauda": "2600,,36400",
-        "estimated_listing_price": 80,
-        "updated_at": "2026-12-02T05:18:05.000000Z",
-        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
+        "subject_to_sauda": "3100,,43400",
+        "estimated_listing_price": 83,
+        "updated_at": "2026-12-02T22:06:06.000000Z",
+        "updated_at_label": "03 Dec 2026, 03:36 AM IST"
       },
-      "subscription_total": "1.28",
+      "subscription_total": "8.06",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -203,15 +321,15 @@
       "lot_size": 87,
       "min_investment": 14964,
       "gmp": {
-        "price": "34",
-        "percentage": "19.77",
+        "price": "38",
+        "percentage": "22.09",
         "kostak": null,
         "subject_to_sauda": "2200,,30800",
-        "estimated_listing_price": 206,
-        "updated_at": "2026-12-02T05:18:05.000000Z",
-        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
+        "estimated_listing_price": 210,
+        "updated_at": "2026-12-02T22:06:05.000000Z",
+        "updated_at_label": "03 Dec 2026, 03:36 AM IST"
       },
-      "subscription_total": "13.72",
+      "subscription_total": "31.21",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -243,15 +361,15 @@
       "lot_size": 800,
       "min_investment": 144000,
       "gmp": {
-        "price": "26",
-        "percentage": "14.44",
+        "price": "21",
+        "percentage": "11.67",
         "kostak": null,
         "subject_to_sauda": "12200",
-        "estimated_listing_price": 206,
-        "updated_at": "2026-12-02T05:18:08.000000Z",
-        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
+        "estimated_listing_price": 201,
+        "updated_at": "2026-12-02T22:06:10.000000Z",
+        "updated_at_label": "03 Dec 2026, 03:36 AM IST"
       },
-      "subscription_total": "5.81",
+      "subscription_total": "8.37",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
