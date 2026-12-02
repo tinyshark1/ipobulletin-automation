@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-18T06:58:52",
-   "slug": "spicejet-share-price-surges-fundraise",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1f1bfb6d4feff707",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:aviation",
-   "setting": "in Kolkata",
-   "shot": "over-the-shoulder shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "commercial airliner on a tarmac during boarding with ground staff loading cargo",
-   "hint_source": "profile",
-   "hint_sector": "aviation",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SPICEJET SHARE PRICE \u00b7 IPO"
-  },
-  {
    "date": "2026-11-18T10:02:51",
    "slug": "ipo-legal-disclosures-outstanding-court",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "DEE DEVELOPMENT \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-12-02T11:00:05",
+   "slug": "rbi-bond-market-liquidity-rohit",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "8e9e8d9f8f15130d",
+   "story": "regulation",
+   "sector": "banking",
+   "scene_id": "story:regulation:1",
+   "setting": "in Hyderabad",
+   "shot": "over-the-shoulder shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "RBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 1.005
+  "2026-12": 1.072
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 15
+  "2026-12": 16
  },
- "provider_seq": 544,
+ "provider_seq": 545,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
