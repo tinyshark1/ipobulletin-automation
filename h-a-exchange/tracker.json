@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10147,
+      "title": "GIFT Nifty Slips 200 Pts: $130B Record Volume & Opening Cues",
+      "link": "https://ipobulletin.com/2026/12/gift-nifty-slips-pts-130b.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 02:58:54 AM IST"
+    },
+    {
       "id": 10141,
       "title": "Warren Buffett's Japan Play: How $1T Titan Sparked Global Nikkei Surge",
       "link": "https://ipobulletin.com/2026/12/warren-buffett-s-japan-play.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/bloom-energy-s-24b-spacex.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-01 07:00:16 AM IST"
-    },
-    {
-      "id": 8638,
-      "title": "[LIVING UPDATE] Axis Bank Share Price Rises 2%: Valuation Multiples, RoE & Brokerage Targets",
-      "link": "https://www.business-standard.com/markets/news/stocks-to-watch-iifl-finance-grasim-axis-bank-hcl-tech-rites-airtel-126111800141_1.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-01 07:00:16 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-02 01:59:10 AM IST",
+  "last_updated_at": "2026-12-02 02:58:54 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 01:59:10 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 02:58:54 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-02T08:28:54+05:30",
+      "outcome": "published",
+      "reason": "#10147",
+      "run_id": "46798835996",
+      "run_number": "2310",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 171,
+        "posts": [
+          10147
+        ]
+      }
+    },
     {
       "at": "2026-12-02T07:29:10+05:30",
       "outcome": "published",
@@ -1252,25 +1271,6 @@
         "candidates": 170,
         "posts": [
           9730
-        ]
-      }
-    },
-    {
-      "at": "2026-11-28T12:28:47+05:30",
-      "outcome": "published",
-      "reason": "#9724",
-      "run_id": "46118905753",
-      "run_number": "2245",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 164,
-        "posts": [
-          9724
         ]
       }
     }
