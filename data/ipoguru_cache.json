@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-01T22:51:18.054864+05:30",
-    "last_call_timestamp": "2026-12-01T22:51:18.054864+05:30",
-    "calls_today": 3,
-    "call_date_ist": "2026-12-01",
+    "updated_at": "2026-12-02T10:54:23.044633+05:30",
+    "last_call_timestamp": "2026-12-02T10:54:23.044633+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-12-02",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,14 +12,52 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 3,
-      "gmp": 3
+      "ipos": 4,
+      "gmp": 4
     },
-    "calendar_date_ist": "2026-12-01",
-    "calendar_updated_at": "2026-12-01T02:18:19.206829+05:30",
+    "calendar_date_ist": "2026-12-02",
+    "calendar_updated_at": "2026-12-02T10:53:21.044633+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
+    {
+      "slug": "swara-baby-products-ipo",
+      "name": "Swara Baby Products",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "105-111",
+      "issue_price": "111",
+      "gmp": {
+        "price": "1.75",
+        "percentage": "1.58",
+        "kostak": null,
+        "subject_to_sauda": "300,,4200",
+        "estimated_listing_price": 112.75,
+        "updated_at": "2026-12-02T05:18:05.000000Z",
+        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
+      }
+    },
+    {
+      "slug": "monomark-engineering-india-ipo",
+      "name": "Monomark Engineering India",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "60-65",
+      "issue_price": "65",
+      "gmp": {
+        "price": "15",
+        "percentage": "23.08",
+        "kostak": null,
+        "subject_to_sauda": "2600,,36400",
+        "estimated_listing_price": 80,
+        "updated_at": "2026-12-02T05:18:05.000000Z",
+        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
+      }
+    },
     {
       "slug": "matangi-rubber-ipo",
       "name": "Matangi Rubber",
@@ -35,8 +73,8 @@
         "kostak": null,
         "subject_to_sauda": "2200,,30800",
         "estimated_listing_price": 206,
-        "updated_at": "2026-12-01T17:18:05.000000Z",
-        "updated_at_label": "01 Dec 2026, 10:48 PM IST"
+        "updated_at": "2026-12-02T05:18:05.000000Z",
+        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
       }
     },
     {
@@ -54,31 +92,92 @@
         "kostak": null,
         "subject_to_sauda": "12200",
         "estimated_listing_price": 206,
-        "updated_at": "2026-12-01T17:18:10.000000Z",
-        "updated_at_label": "01 Dec 2026, 10:48 PM IST"
-      }
-    },
-    {
-      "slug": "airpro-technology-india-sme-ipo",
-      "name": "Airpro Technology India",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "99",
-      "issue_price": "99",
-      "gmp": {
-        "price": "0",
-        "percentage": "0.00",
-        "kostak": null,
-        "subject_to_sauda": "900",
-        "estimated_listing_price": 99,
-        "updated_at": "2026-12-01T17:18:10.000000Z",
-        "updated_at_label": "01 Dec 2026, 10:48 PM IST"
+        "updated_at": "2026-12-02T05:18:08.000000Z",
+        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
       }
     }
   ],
   "ipos": [
+    {
+      "slug": "swara-baby-products-ipo",
+      "name": "Swara Baby Products",
+      "display_name": "Swara Baby Products",
+      "type": "Mainboard",
+      "sub_type": "Equity",
+      "sector": "Fast Moving Consumer Goods",
+      "industry": "Personal Care",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/company_logos/5232-21a968d4b108.webp",
+      "open_date": "2026-12-02",
+      "close_date": "2026-12-04",
+      "allotment_date": "2026-12-07",
+      "listing_date": "2026-12-09",
+      "price_band": "105-111",
+      "price_min": 105,
+      "price_max": 111,
+      "issue_price": "111",
+      "issue_size": "799.88",
+      "lot_size": 135,
+      "min_investment": 14985,
+      "gmp": {
+        "price": "1.75",
+        "percentage": "1.58",
+        "kostak": null,
+        "subject_to_sauda": "300,,4200",
+        "estimated_listing_price": 112.75,
+        "updated_at": "2026-12-02T05:18:05.000000Z",
+        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
+      },
+      "subscription_total": "0.02",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/swara-baby-products-ipo"
+    },
+    {
+      "slug": "monomark-engineering-india-ipo",
+      "name": "Monomark Engineering India",
+      "display_name": "Monomark Engineering India",
+      "type": "Mainboard",
+      "sub_type": "Equity",
+      "sector": "Services",
+      "industry": "Diversified Commercial Services",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/monomark-engineering-india-ipo.webp",
+      "open_date": "2026-12-02",
+      "close_date": "2026-12-04",
+      "allotment_date": "2026-12-07",
+      "listing_date": "2026-12-09",
+      "price_band": "60-65",
+      "price_min": 60,
+      "price_max": 65,
+      "issue_price": "65",
+      "issue_size": "175.5",
+      "lot_size": 225,
+      "min_investment": 14625,
+      "gmp": {
+        "price": "15",
+        "percentage": "23.08",
+        "kostak": null,
+        "subject_to_sauda": "2600,,36400",
+        "estimated_listing_price": 80,
+        "updated_at": "2026-12-02T05:18:05.000000Z",
+        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
+      },
+      "subscription_total": "1.28",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/monomark-engineering-india-ipo"
+    },
     {
       "slug": "matangi-rubber-ipo",
       "name": "Matangi Rubber",
@@ -107,12 +206,12 @@
         "price": "34",
         "percentage": "19.77",
         "kostak": null,
-        "subject_to_sauda": "1900,,26600",
+        "subject_to_sauda": "2200,,30800",
         "estimated_listing_price": 206,
-        "updated_at": "2026-11-30T20:18:04.000000Z",
-        "updated_at_label": "01 Dec 2026, 01:48 AM IST"
+        "updated_at": "2026-12-02T05:18:05.000000Z",
+        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
       },
-      "subscription_total": null,
+      "subscription_total": "13.72",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -149,55 +248,15 @@
         "kostak": null,
         "subject_to_sauda": "12200",
         "estimated_listing_price": 206,
-        "updated_at": "2026-11-30T20:18:05.000000Z",
-        "updated_at_label": "01 Dec 2026, 01:48 AM IST"
+        "updated_at": "2026-12-02T05:18:08.000000Z",
+        "updated_at_label": "02 Dec 2026, 10:48 AM IST"
       },
-      "subscription_total": null,
+      "subscription_total": "5.81",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
       "current_gain_percent": null,
       "web_url": "https://www.ipoguru.in/ipo/a-j-packaging-sme-ipo"
-    },
-    {
-      "slug": "airpro-technology-india-sme-ipo",
-      "name": "Airpro Technology India",
-      "display_name": "Airpro Technology India",
-      "type": "SME",
-      "sub_type": "NSE SME",
-      "sector": "Telecommunication",
-      "industry": "Telecom - Equipment & Accessories",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "is_listed": false,
-      "logo": "https://www.ipoguru.in/storage/logos/airpro-technology-india-sme-ipo.webp",
-      "open_date": "2026-11-27",
-      "close_date": "2026-12-01",
-      "allotment_date": "2026-12-02",
-      "listing_date": "2026-12-04",
-      "price_band": "99",
-      "price_min": 99,
-      "price_max": 99,
-      "issue_price": "99",
-      "issue_size": "35.64",
-      "lot_size": 1200,
-      "min_investment": 118800,
-      "gmp": {
-        "price": "3",
-        "percentage": "3.03",
-        "kostak": null,
-        "subject_to_sauda": "900",
-        "estimated_listing_price": 102,
-        "updated_at": "2026-11-30T20:18:04.000000Z",
-        "updated_at_label": "01 Dec 2026, 01:48 AM IST"
-      },
-      "subscription_total": "1.08",
-      "listing_price": null,
-      "listing_gain_percent": null,
-      "cmp": null,
-      "current_gain_percent": null,
-      "web_url": "https://www.ipoguru.in/ipo/airpro-technology-india-sme-ipo"
     }
   ],
   "subscriptions": {}
