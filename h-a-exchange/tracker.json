@@ -2,6 +2,34 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10237,
+      "title": "Navigating IPO Allotments: Master Registrar and Exchange Verification Steps",
+      "link": "https://ipobulletin.com/2026/12/navigating-ipo-allotments-master-registrar.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 03:09:29 PM IST"
+    },
+    {
+      "id": 7591,
+      "title": "[LIVING UPDATE] IPO Prospectus Review: 10 Critical RHP Sections to Check Before Bidding",
+      "link": "https://ipobulletin.com/research-desk/reading-an-rhp-20261105",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 03:09:29 PM IST"
+    },
+    {
+      "id": 7385,
+      "title": "[LIVING UPDATE] IPO Shareholder Quota Rules: Double Bidding Mechanics & SEBI Guidelines",
+      "link": "https://ipobulletin.com/research-desk/shareholder-reservation-quota-20261103",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 03:09:29 PM IST"
+    },
+    {
+      "id": 10232,
+      "title": "Mehta Hitech IPO: Issue Opens December 8, Fresh Issue Expansion & Details",
+      "link": "https://ipobulletin.com/2026/12/mehta-hitech-ipo-issue-opens.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 03:09:29 PM IST"
+    },
+    {
       "id": 10226,
       "title": "Spinny IPO: Tech Team Restructuring Signals Pre-Listing Cost Push",
       "link": "https://ipobulletin.com/2026/12/spinny-ipo-tech-team-restructuring.html",
@@ -77,42 +105,36 @@
       "link": "https://ipobulletin.com/2026/12/vodafone-idea-share-price-nomura.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-02 06:58:53 AM IST"
-    },
-    {
-      "id": 10168,
-      "title": "Small-Cap Equities: Heavy Volume Drives 12% Rally & 300% 5-Year Gain Review",
-      "link": "https://ipobulletin.com/2026/12/small-cap-equities-heavy-volume-drives.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 05:58:48 AM IST"
-    },
-    {
-      "id": 9056,
-      "title": "[LIVING UPDATE] A J Packaging IPO: DRHP Filing, Metal Container Portfolio & Listing Scope",
-      "link": "https://ipocentral.in/a-j-packaging-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 04:57:57 AM IST"
-    },
-    {
-      "id": 10157,
-      "title": "Pre-IPO Shareholder Lock-In: SEBI Rules, Expiry Timelines & Floating Stock Risks",
-      "link": "https://ipobulletin.com/2026/12/pre-ipo-shareholder-lock-in-sebi-rules.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 04:04:59 AM IST"
-    },
-    {
-      "id": 7385,
-      "title": "[LIVING UPDATE] Shareholder Reservation Quota: Dual-Category Bidding & IPO Allocation Impact",
-      "link": "https://ipobulletin.com/research-desk/shareholder-reservation-quota-20261103",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 04:04:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-02 01:58:51 PM IST",
+  "last_updated_at": "2026-12-02 03:09:29 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 01:58:51 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 03:09:29 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-02T20:39:29+05:30",
+      "outcome": "published",
+      "reason": "#10232, #7385, #7591, #10237",
+      "run_id": "46908558660",
+      "run_number": "2322",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 178,
+        "posts": [
+          10232,
+          7385,
+          7591,
+          10237
+        ]
+      }
+    },
     {
       "at": "2026-12-02T19:28:51+05:30",
       "outcome": "published",
@@ -1252,25 +1274,6 @@
         "candidates": 111,
         "posts": [
           9381
-        ]
-      }
-    },
-    {
-      "at": "2026-11-29T09:28:34+05:30",
-      "outcome": "published",
-      "reason": "#9806",
-      "run_id": "46222586621",
-      "run_number": "2258",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 160,
-        "posts": [
-          9806
         ]
       }
     }
