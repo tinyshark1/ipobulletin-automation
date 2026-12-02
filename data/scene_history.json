@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-18T01:59:24",
-   "slug": "anthropic-ipo-amazon-google-hold",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "6b5e536e4ac6c6ce",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:it_services",
-   "setting": "in Indore",
-   "shot": "low-angle shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "software engineers in a modern tech office reviewing neural network architectures on multi-monitor workstations",
-   "hint_source": "profile",
-   "hint_sector": "it_services",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "ANTHROPIC \u00b7 IPO"
-  },
-  {
    "date": "2026-11-18T02:59:31",
    "slug": "iifl-finance-shares-focus-fairfax",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-02T04:04:54",
+   "slug": "pre-ipo-shareholder-lock-in-sebi-rules",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "f3375654c9d8c5a3",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "sector:exchanges:0",
+   "setting": "in Pune",
+   "shot": "over-the-shoulder shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 0.737
+  "2026-12": 0.804
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 11
+  "2026-12": 12
  },
- "provider_seq": 540,
+ "provider_seq": 541,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

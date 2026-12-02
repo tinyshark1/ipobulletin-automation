@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10157,
+      "title": "Pre-IPO Shareholder Lock-In: SEBI Rules, Expiry Timelines & Floating Stock Risks",
+      "link": "https://ipobulletin.com/2026/12/pre-ipo-shareholder-lock-in-sebi-rules.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 04:04:59 AM IST"
+    },
+    {
+      "id": 7385,
+      "title": "[LIVING UPDATE] Shareholder Reservation Quota: Dual-Category Bidding & IPO Allocation Impact",
+      "link": "https://ipobulletin.com/research-desk/shareholder-reservation-quota-20261103",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 04:04:59 AM IST"
+    },
+    {
+      "id": 9621,
+      "title": "[LIVING UPDATE] Swara Baby Products IPO: ₹800 Cr Issue Opens, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9OMnVTcVhVYXNHaFJzWnBJUmJiT0NaY3RVbXowazI1VENmZTlWV2JMUUJUanJuYWNfRF9ERndSYkJURTRFZ3VUTExKOXo5Y3BPSmlyYUl1TmdWaFlj?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 04:04:59 AM IST"
+    },
+    {
       "id": 10147,
       "title": "GIFT Nifty Slips 200 Pts: $130B Record Volume & Opening Cues",
       "link": "https://ipobulletin.com/2026/12/gift-nifty-slips-pts-130b.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/hotel-stocks-rally-up-ihcl.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-01 09:59:35 AM IST"
-    },
-    {
-      "id": 9056,
-      "title": "[LIVING UPDATE] A J Packaging IPO: DRHP Filing, Metal Container Portfolio & Listing Scope",
-      "link": "https://ipocentral.in/a-j-packaging-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-01 08:57:42 AM IST"
-    },
-    {
-      "id": 10071,
-      "title": "Kissht Valuation Outlook: Nuvama Projects 50% Upside on Hybrid Lend-Tech Model",
-      "link": "https://ipobulletin.com/2026/12/kissht-valuation-outlook-nuvama-projects.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-01 07:58:27 AM IST"
-    },
-    {
-      "id": 10065,
-      "title": "Bloom Energy's $24B SpaceX Deal: Why MTAR Tech Hit 20% Upper Circuit",
-      "link": "https://ipobulletin.com/2026/12/bloom-energy-s-24b-spacex.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-01 07:00:16 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-02 02:58:54 AM IST",
+  "last_updated_at": "2026-12-02 04:04:59 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 02:58:54 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 04:04:59 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-02T09:34:59+05:30",
+      "outcome": "published",
+      "reason": "#9621, #7385, #10157",
+      "run_id": "46806263958",
+      "run_number": "2311",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 172,
+        "posts": [
+          9621,
+          7385,
+          10157
+        ]
+      }
+    },
     {
       "at": "2026-12-02T08:28:54+05:30",
       "outcome": "published",
@@ -1252,25 +1273,6 @@
         "posts": [
           9381,
           9737
-        ]
-      }
-    },
-    {
-      "at": "2026-11-28T13:28:58+05:30",
-      "outcome": "published",
-      "reason": "#9730",
-      "run_id": "46123492216",
-      "run_number": "2246",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170,
-        "posts": [
-          9730
         ]
       }
     }
