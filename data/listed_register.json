@@ -1,4 +1,4 @@
-{"updated":"2026-12-01","sources":{"nse_main":{"ok":true,"fetched":"2026-12-01","rows":2640},"nse_sme":{"ok":true,"fetched":"2026-12-01","rows":582},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-12-02","sources":{"nse_main":{"ok":true,"fetched":"2026-12-02","rows":2641},"nse_sme":{"ok":true,"fetched":"2026-12-02","rows":582},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -769,6 +769,7 @@
 {"name":"Federal-Mogul Goetze (India) Limited.","symbol":"FMGOETZE","exchange":"NSE","board":"main","listed":"1995-02-08","source":"nse_main","first_seen":null},
 {"name":"Future Market Networks Limited","symbol":"FMNL","exchange":"NSE","board":"main","listed":"2010-12-31","source":"nse_main","first_seen":null},
 {"name":"Focus Lighting and Fixtures Limited","symbol":"FOCUS","exchange":"NSE","board":"main","listed":"2021-11-24","source":"nse_main","first_seen":null},
+{"name":"Foodlink F&B Holdings (India) Limited","symbol":"FOODLINK","exchange":"NSE","board":"main","listed":"2026-12-03","source":"nse_main","first_seen":null},
 {"name":"Foods & Inns Limited","symbol":"FOODSIN","exchange":"NSE","board":"main","listed":"2021-11-16","source":"nse_main","first_seen":null},
 {"name":"FORCE MOTORS LTD","symbol":"FORCEMOT","exchange":"NSE","board":"main","listed":"2024-02-14","source":"nse_main","first_seen":null},
 {"name":"Fortis Healthcare Limited","symbol":"FORTIS","exchange":"NSE","board":"main","listed":"2007-05-09","source":"nse_main","first_seen":null},
@@ -2860,7 +2861,6 @@
 {"name":"Indian Emulsifiers Limited","symbol":"IEML","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Indian Emulsifiers Limited-RE","symbol":"IEML-RE1","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Indifra Limited","symbol":"INDIFRA","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
-{"name":"Infinium Pharmachem Limited","symbol":"INFINIUM","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Influx Healthtech Limited","symbol":"INFLUX","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Infollion Research Services Limited","symbol":"INFOLLION","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Interiors & More Limited","symbol":"INM","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
@@ -3094,6 +3094,7 @@
 {"name":"Shreedhar Spinners Limited","symbol":"SHREEDHAR","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Shree Karni Fabcom Limited","symbol":"SHREEKARNI","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Shree OSFM E-Mobility Limited","symbol":"SHREEOSFM","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
+{"name":"Shree Siddhivinayak Greentech Industries Limited","symbol":"SHREESIDHI","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Shri Ahimsa Naturals Limited","symbol":"SHRIAHIMSA","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Shri Kanha Stainless Limited","symbol":"SHRIKANHA","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Shri Techtex Limited","symbol":"SHRITECH","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
