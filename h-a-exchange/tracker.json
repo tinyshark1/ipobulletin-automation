@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10168,
+      "title": "Small-Cap Equities: Heavy Volume Drives 12% Rally & 300% 5-Year Gain Review",
+      "link": "https://ipobulletin.com/2026/12/small-cap-equities-heavy-volume-drives.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 05:58:48 AM IST"
+    },
+    {
       "id": 9056,
       "title": "[LIVING UPDATE] A J Packaging IPO: DRHP Filing, Metal Container Portfolio & Listing Scope",
       "link": "https://ipocentral.in/a-j-packaging-ipo-gmp-price-allotment/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/inside-shree-balajee-tapes-ipo.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-01 11:58:45 AM IST"
-    },
-    {
-      "id": 10092,
-      "title": "Titan & Listed Stocks Offering Shareholder Perks: Non-Cash Yield & Returns",
-      "link": "https://ipobulletin.com/2026/12/titan-listed-stocks-offering-shareholder.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-01 10:59:23 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-02 04:57:57 AM IST",
+  "last_updated_at": "2026-12-02 05:58:48 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 04:57:57 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 05:58:48 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-02T11:28:48+05:30",
+      "outcome": "published",
+      "reason": "#10168",
+      "run_id": "46820828346",
+      "run_number": "2313",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 174,
+        "posts": [
+          10168
+        ]
+      }
+    },
     {
       "at": "2026-12-02T10:27:57+05:30",
       "outcome": "published",
@@ -1252,26 +1271,6 @@
         "candidates": 162,
         "posts": [
           9751
-        ]
-      }
-    },
-    {
-      "at": "2026-11-28T15:29:06+05:30",
-      "outcome": "published",
-      "reason": "#9381, #9745",
-      "run_id": "46132806183",
-      "run_number": "2249",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 164,
-        "posts": [
-          9381,
-          9745
         ]
       }
     }
