@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10182,
+      "title": "Crude Oil in Focus Above $91: Why IndiGo, Asian Paints & Nifty Slump",
+      "link": "https://ipobulletin.com/2026/12/crude-oil-focus-above-indigo.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-02 07:59:06 AM IST"
+    },
+    {
       "id": 10175,
       "title": "Vodafone Idea Share Price: Nomura Upgrades to Buy Seeing 38% Upside",
       "link": "https://ipobulletin.com/2026/12/vodafone-idea-share-price-nomura.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/sebi-margin-system-overhaul-predictable.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-01 01:59:23 PM IST"
-    },
-    {
-      "id": 10107,
-      "title": "Sensex Drops 538 Pts: ₹2.3 Lakh Cr Wiped Out as Profit-Taking Hits D-St",
-      "link": "https://ipobulletin.com/2026/12/sensex-drops-pts-lakh-wiped.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-01 12:58:36 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-02 06:58:53 AM IST",
+  "last_updated_at": "2026-12-02 07:59:06 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 06:58:53 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 07:59:06 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-02T13:29:06+05:30",
+      "outcome": "published",
+      "reason": "#10182",
+      "run_id": "46836835035",
+      "run_number": "2315",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 175,
+        "posts": [
+          10182
+        ]
+      }
+    },
     {
       "at": "2026-12-02T12:28:53+05:30",
       "outcome": "published",
@@ -1252,25 +1271,6 @@
         "candidates": 163,
         "posts": [
           9763
-        ]
-      }
-    },
-    {
-      "at": "2026-11-28T17:29:24+05:30",
-      "outcome": "published",
-      "reason": "#9757",
-      "run_id": "46142226862",
-      "run_number": "2251",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166,
-        "posts": [
-          9757
         ]
       }
     }
