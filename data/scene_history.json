@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-18T02:59:31",
-   "slug": "iifl-finance-shares-focus-fairfax",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "97979666a686cf61",
-   "story": "stock_move",
-   "sector": null,
-   "scene_id": "product:nbfc",
-   "setting": "in Lucknow",
-   "shot": "medium shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "bank loan officers reviewing financial documents and mortgage applications at a desk in a branch office",
-   "hint_source": "profile",
-   "hint_sector": "nbfc",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "IIFL FINANCE \u00b7 SHARES"
-  },
-  {
    "date": "2026-11-18T04:00:01",
    "slug": "asia-markets-rebound-msci-index",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-02T06:58:47",
+   "slug": "vodafone-idea-share-price-nomura",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1b5bcd750f173149",
+   "story": "ipo_open",
+   "sector": "telecom",
+   "scene_id": "product:telecom",
+   "setting": "in Hyderabad",
+   "shot": "high-angle overhead shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "telecom operations room with glowing fibre-optic server racks and network switching equipment",
+   "hint_source": "profile",
+   "hint_sector": "telecom",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "VODAFONE IDEA SHARE PRICE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 0.804
+  "2026-12": 0.871
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 12
+  "2026-12": 13
  },
- "provider_seq": 541,
+ "provider_seq": 542,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0044
+  "2026-12": 0.0054
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 8,
-   "profile": 2
+   "vision": 9,
+   "profile": 3
   }
  }
 }
