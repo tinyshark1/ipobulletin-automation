@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-18T10:02:51",
-   "slug": "ipo-legal-disclosures-outstanding-court",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7c7e7a36befe7e3f",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:1",
-   "setting": "in Indore",
-   "shot": "close-up detail shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-18T10:59:59",
    "slug": "mainboard-ipos-pipeline-upcoming-issues",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "RBI \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-12-02T12:59:05",
+   "slug": "warren-buffett-s-trillion-empire",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "33a96d48d1133b19",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Lucknow",
+   "shot": "close-up detail shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "portfolio managers around a conference table reviewing financial charts on laptops",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WARREN BUFFETT'S TRILLION EMPI \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 1.072
+  "2026-12": 1.139
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 16
+  "2026-12": 17
  },
- "provider_seq": 545,
+ "provider_seq": 546,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0064
+  "2026-12": 0.0074
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 10,
-   "profile": 4
+   "vision": 11,
+   "profile": 5
   }
  }
 }
