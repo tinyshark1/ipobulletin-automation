@@ -23,7 +23,7 @@
    "2026-12-01"
   ],
   "name": "Airpro Technology India Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AIRPRO&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AIRPRO&series=SME&type=Past"
  },
  "ajpackaging": {
   "dates": [
@@ -159,6 +159,14 @@
   "name": "Elevate Campuses Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ELEVATE&series=EQ&type=Past"
  },
+ "encubeethicals": {
+  "dates": [
+   "2026-12-03",
+   "2026-12-07"
+  ],
+  "name": "Encube Ethicals Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ENCUBE&series=EQ&type=Upcoming"
+ },
  "eventions": {
   "dates": [
    "2026-09-30",
@@ -238,6 +246,14 @@
   ],
   "name": "Himalayan Solar Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HIMALAYAN&series=SME&type=Past"
+ },
+ "integrismedtech": {
+  "dates": [
+   "2026-12-04",
+   "2026-12-08"
+  ],
+  "name": "Integris Medtech Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INTEGRIS&series=EQ&type=Upcoming"
  },
  "jindalsupreme": {
   "dates": [
@@ -361,7 +377,7 @@
    "2026-12-04"
   ],
   "name": "Monomark Engineering (India) Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MONOMARK&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MONOMARK&series=EQ&type=Active"
  },
  "nationalstockexchangeof": {
   "dates": [
@@ -536,7 +552,8 @@
  "shreesiddhivinayakgreentech": {
   "dates": [
    "2026-11-25",
-   "2026-11-27"
+   "2026-11-27",
+   "2026-12-02"
   ],
   "name": "Shree Siddhivinayak Greentech Industries Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHREESIDHI&series=SME&type=Past"
@@ -600,7 +617,7 @@
    "2026-12-04"
   ],
   "name": "Swara Baby Products Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SWARA&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SWARA&series=EQ&type=Active"
  },
  "swastikainfra": {
   "dates": [
@@ -611,6 +628,14 @@
   "name": "Swastika Infra Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SWASTIKAIN&series=EQ&type=Past"
  },
+ "tmctransformers": {
+  "dates": [
+   "2026-12-04",
+   "2026-12-08"
+  ],
+  "name": "TMC Transformers (India) Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TMCINDIA&series=EQ&type=Upcoming"
+ },
  "tonboimaging": {
   "dates": [
    "2026-10-15",
@@ -619,6 +644,14 @@
   ],
   "name": "Tonbo Imaging India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TONBO&series=EQ&type=Past"
+ },
+ "travelstacktech": {
+  "dates": [
+   "2026-12-04",
+   "2026-12-08"
+  ],
+  "name": "Travelstack Tech Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TRAVELPLUS&series=EQ&type=Upcoming"
  },
  "vaibhavvyapaar": {
   "dates": [
