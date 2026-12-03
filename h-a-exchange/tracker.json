@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10335,
+      "title": "SEBI Revises InvIT Conversion Norms: 75% Vote Rule Eases Public Listing Path",
+      "link": "https://ipobulletin.com/2026/12/sebi-revises-invit-conversion-norms.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-03 02:59:43 PM IST"
+    },
+    {
+      "id": 10333,
+      "title": "NSE Valuation Surge: Why Morgan Stanley Raised Target Price to ₹2,785",
+      "link": "https://ipobulletin.com/2026/12/nse-valuation-surge-morgan-stanley.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-03 02:59:43 PM IST"
+    },
+    {
+      "id": 9785,
+      "title": "[LIVING UPDATE] Vishwas Refoils IPO: Issue Details, Grey Market Trends & Business Model",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPQ2tEd1hZUk5xOWFLeDVxclhXRVN3N3VvanZIMVJmd2NQZnRpU3I0TUxPN3MxVThWRVRWaWx4blVqTHppdlQtT2R2Y0NlNElRY0JVMVV0dENYQzgxVXNHeTQyc0ZIMEt6aGlkaTY3NC1pQ2NvQ2NRMkpmVTBPYXREbTdKN2dtam5mVWpaS1ZR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-03 02:59:43 PM IST"
+    },
+    {
       "id": 10326,
       "title": "US Tech Futures Slide: What Nvidia Scrutiny Means for Global Markets",
       "link": "https://ipobulletin.com/2026/12/us-tech-futures-slide-what.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/luxury-real-estate-hnis-allocate.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-03 03:58:36 AM IST"
-    },
-    {
-      "id": 10259,
-      "title": "Jio Platforms: $480M Accenture AI Joint Venture Targets Global Markets",
-      "link": "https://ipobulletin.com/2026/12/jio-platforms-480m-accenture-ai.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-03 02:58:44 AM IST"
-    },
-    {
-      "id": 10253,
-      "title": "Nvidia Under Scrutiny: US Probe on China Chip Smuggling & Market Risks",
-      "link": "https://ipobulletin.com/2026/12/nvidia-scrutiny-us-probe-china.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-03 01:59:15 AM IST"
-    },
-    {
-      "id": 7591,
-      "title": "[LIVING UPDATE] Reading an RHP: 10 Critical Sections Every Investor Must Audit",
-      "link": "https://ipobulletin.com/research-desk/reading-an-rhp-20261105",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 04:07:03 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-03 01:58:42 PM IST",
+  "last_updated_at": "2026-12-03 02:59:43 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-03 01:58:42 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-03 02:59:43 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-03T20:29:43+05:30",
+      "outcome": "published",
+      "reason": "#9785, #10333, #10335",
+      "run_id": "47132551051",
+      "run_number": "2338",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 140,
+        "posts": [
+          9785,
+          10333,
+          10335
+        ]
+      }
+    },
     {
       "at": "2026-12-03T19:28:42+05:30",
       "outcome": "published",
@@ -1246,27 +1267,6 @@
         "candidates": 99,
         "posts": [
           9927
-        ]
-      }
-    },
-    {
-      "at": "2026-11-30T08:29:18+05:30",
-      "outcome": "published",
-      "reason": "#9919",
-      "run_id": "46343933752",
-      "run_number": "2275",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [
-          9917
-        ],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 94,
-        "posts": [
-          9919
         ]
       }
     }

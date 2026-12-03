@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-19T13:01:30",
-   "slug": "ipo-bid-revisions-rules-cut-off",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "868d6531434b2560",
-   "story": "guide",
-   "sector": "fintech_payments",
-   "scene_id": "sector:fintech_payments:0",
-   "setting": "in Jaipur",
-   "shot": "over-the-shoulder shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-19T13:59:20",
    "slug": "ltcg-tax-debate-dalal-street",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "US TECH FUTURES \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-03T14:59:38",
+   "slug": "sebi-revises-invit-conversion-norms",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9e968c4d45130e0e",
+   "story": "listing_day",
+   "sector": "exchanges",
+   "scene_id": "story:listing_day:2",
+   "setting": "in Hyderabad",
+   "shot": "low-angle shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 1.876
+  "2026-12": 1.943
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 28
+  "2026-12": 29
  },
- "provider_seq": 557,
+ "provider_seq": 558,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
