@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10313,
+      "title": "Aditya Creative Ornaments IPO: B2B Gold Jewellery Model, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/2026/12/aditya-creative-ornaments-ipo-b2b.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-03 12:00:41 PM IST"
+    },
+    {
       "id": 10307,
       "title": "Flipkart Leadership Shift: What Rohit Bhagat as CEO Signals for IPO Path",
       "link": "https://ipobulletin.com/2026/12/flipkart-leadership-shift-what-rohit.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/dangote-refinery-stock-dips-post-listing.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-02 04:07:03 PM IST"
-    },
-    {
-      "id": 10237,
-      "title": "Navigating IPO Allotments: Master Registrar and Exchange Verification Steps",
-      "link": "https://ipobulletin.com/2026/12/navigating-ipo-allotments-master-registrar.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 03:09:29 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-03 11:00:06 AM IST",
+  "last_updated_at": "2026-12-03 12:00:41 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-03 11:00:06 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-03 12:00:41 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-03T17:30:41+05:30",
+      "outcome": "published",
+      "reason": "#10313",
+      "run_id": "47100828756",
+      "run_number": "2335",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 140,
+        "posts": [
+          10313
+        ]
+      }
+    },
     {
       "at": "2026-12-03T16:30:06+05:30",
       "outcome": "published",
@@ -1249,27 +1268,6 @@
         "candidates": 80,
         "posts": [
           9337
-        ]
-      }
-    },
-    {
-      "at": "2026-11-29T21:35:33+05:30",
-      "outcome": "published",
-      "reason": "#9893, #7734, #7385",
-      "run_id": "46281209531",
-      "run_number": "2271",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 7,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 87,
-        "posts": [
-          9893,
-          7734,
-          7385
         ]
       }
     }
