@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9818,
+      "title": "[LIVING UPDATE] Encube Ethicals IPO: SEBI Clears ₹3,000 Cr Issue, Key RHP Details",
+      "link": "https://ipocentral.in/encube-ethicals-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-03 04:57:39 AM IST"
+    },
+    {
       "id": 10265,
       "title": "Luxury Real Estate: Why HNIs Allocate Capital to Himalayan Retreats",
       "link": "https://ipobulletin.com/2026/12/luxury-real-estate-hnis-allocate.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/rbi-bond-market-liquidity-rohit.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-02 11:00:11 AM IST"
-    },
-    {
-      "id": 9136,
-      "title": "[LIVING UPDATE] Monomark Engineering IPO: Day 1 Subscribed 4x, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/monomark-engineering-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 11:00:11 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-03 03:58:36 AM IST",
+  "last_updated_at": "2026-12-03 04:57:39 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-03 03:58:36 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-03 04:57:39 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-03T10:27:39+05:30",
+      "outcome": "published",
+      "reason": "#9818",
+      "run_id": "47038917937",
+      "run_number": "2328",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 178,
+        "posts": [
+          9818
+        ]
+      }
+    },
     {
       "at": "2026-12-03T09:28:36+05:30",
       "outcome": "published",
@@ -1257,25 +1276,6 @@
         "candidates": 108,
         "posts": [
           9844
-        ]
-      }
-    },
-    {
-      "at": "2026-11-29T14:28:37+05:30",
-      "outcome": "published",
-      "reason": "#9838",
-      "run_id": "46244961724",
-      "run_number": "2263",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 105,
-        "posts": [
-          9838
         ]
       }
     }
