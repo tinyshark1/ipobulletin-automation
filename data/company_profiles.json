@@ -809,6 +809,12 @@
   "updated": "2026-10-17",
   "what_it_does": "traders in a busy financial exchange, watching multiple screens with charts and data, talking on phones"
  },
+ "us tech futures": {
+  "confidence": "high",
+  "sector": "semiconductors",
+  "updated": "2026-12-03",
+  "what_it_does": "cleanroom technicians in sterile suits operating robotic semiconductor wafer fabrication equipment inside a foundry"
+ },
  "va tech wabag": {
   "confidence": "high",
   "sector": "water_infrastructure",
