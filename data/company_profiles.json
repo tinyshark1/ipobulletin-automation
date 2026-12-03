@@ -623,6 +623,12 @@
   "updated": "2026-10-10",
   "what_it_does": "a person in a hard hat and safety vest working on a construction site"
  },
+ "razorpay": {
+  "confidence": "high",
+  "sector": "fintech",
+  "updated": "2026-12-03",
+  "what_it_does": "software developers reviewing financial transaction dashboards on dual computer monitors in a modern office"
+ },
  "reliance brands fy26 results": {
   "confidence": "high",
   "sector": "retail",

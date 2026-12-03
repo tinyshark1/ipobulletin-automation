@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10280,
+      "title": "Razorpay IPO: Updated Draft Papers Filed for $290.4M Public Issue & Valuation",
+      "link": "https://ipobulletin.com/2026/12/razorpay-ipo-updated-draft-papers.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-03 07:00:18 AM IST"
+    },
+    {
       "id": 10274,
       "title": "Arvind SmartSpaces Share Price in Focus: ₹1,000 Target & Growth Drivers",
       "link": "https://ipobulletin.com/2026/12/arvind-smartspaces-share-price-focus.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/warren-buffett-s-trillion-empire.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-02 12:59:11 PM IST"
-    },
-    {
-      "id": 10213,
-      "title": "Kaynes Technology Touches 52-Week Low: Why Shares Dropped 16% in a Month",
-      "link": "https://ipobulletin.com/2026/12/kaynes-technology-touches-52-week-low.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 11:58:16 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-03 05:59:29 AM IST",
+  "last_updated_at": "2026-12-03 07:00:18 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-03 05:59:29 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-03 07:00:18 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-03T12:30:18+05:30",
+      "outcome": "published",
+      "reason": "#10280",
+      "run_id": "47053913161",
+      "run_number": "2330",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 174,
+        "posts": [
+          10280
+        ]
+      }
+    },
     {
       "at": "2026-12-03T11:29:29+05:30",
       "outcome": "published",
@@ -1257,25 +1276,6 @@
         "candidates": 93,
         "posts": [
           9858
-        ]
-      }
-    },
-    {
-      "at": "2026-11-29T16:29:45+05:30",
-      "outcome": "published",
-      "reason": "#9851",
-      "run_id": "46254750109",
-      "run_number": "2266",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 105,
-        "posts": [
-          9851
         ]
       }
     }

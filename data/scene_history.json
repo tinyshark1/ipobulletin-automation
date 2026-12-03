@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-19T02:00:36",
-   "slug": "anthropic-ipo-issue-price-analysis",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "f6bd0dd692cebe07",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:it_services",
-   "setting": "in Jaipur",
-   "shot": "low-angle shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "software engineers in a modern tech office reviewing neural network architectures on multi-monitor workstations",
-   "hint_source": "profile",
-   "hint_sector": "it_services",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "ANTHROPIC \u00b7 IPO"
-  },
-  {
    "date": "2026-11-19T02:59:07",
    "slug": "dalmia-bharat-board-consider-share",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "LUXURY REAL ESTATE \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-03T07:00:12",
+   "slug": "razorpay-ipo-updated-draft-papers",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9993b331341a2232",
+   "story": "ipo_open",
+   "sector": "fintech_payments",
+   "scene_id": "product:fintech_payments",
+   "setting": "in Kolkata",
+   "shot": "close-up detail shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "software developers reviewing financial transaction dashboards on dual computer monitors in a modern office",
+   "hint_source": "profile",
+   "hint_sector": "fintech_payments",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "RAZORPAY \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 1.474
+  "2026-12": 1.541
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 22
+  "2026-12": 23
  },
- "provider_seq": 551,
+ "provider_seq": 552,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0096
+  "2026-12": 0.0106
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 15,
-   "profile": 6
+   "vision": 16,
+   "profile": 7
   }
  }
 }
