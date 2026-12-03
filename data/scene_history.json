@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-19T07:58:40",
-   "slug": "nlc-india-renewables-ipo-fresh",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0f07250523524607",
-   "story": "ipo_open",
-   "sector": "renewable",
-   "scene_id": "product:solar",
-   "setting": "in Lucknow",
-   "shot": "low-angle shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "engineers inspecting large solar panel arrays across a vast desert power plant",
-   "hint_source": "profile",
-   "hint_sector": "solar",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "NLC INDIA RENEWABLES \u00b7 IPO"
-  },
-  {
    "date": "2026-11-19T10:01:44",
    "slug": "sebi-minimum-public-shareholding-what",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WHY BITCOIN FELL 7% BELOW \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-03T11:00:01",
+   "slug": "flipkart-leadership-shift-what-rohit",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4222cd4c44961451",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:e_commerce",
+   "setting": "in Kolkata",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "fulfillment center workers packing cardboard boxes with consumer goods beside automated conveyor belts",
+   "hint_source": "profile",
+   "hint_sector": "e_commerce",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "FLIPKART LEADERSHIP \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 1.675
+  "2026-12": 1.742
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 25
+  "2026-12": 26
  },
- "provider_seq": 554,
+ "provider_seq": 555,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.012
+  "2026-12": 0.013
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 18,
-   "profile": 8
+   "vision": 19,
+   "profile": 9
   }
  }
 }
