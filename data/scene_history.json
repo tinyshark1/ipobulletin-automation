@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-19T13:59:20",
-   "slug": "ltcg-tax-debate-dalal-street",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8d2d256b0606c68e",
-   "story": "market_wrap",
-   "sector": null,
-   "scene_id": "story:market_wrap:2",
-   "setting": "in Coimbatore",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "LTCG TAX DEBATE \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-19T15:03:19",
    "slug": "applying-ipos-family-accounts-rules",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SEBI \u00b7 LISTING"
+  },
+  {
+   "date": "2026-12-03T15:59:10",
+   "slug": "iex-mineral-trading-arm-what",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "03078dba5cd4c5c9",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:coal_mining",
+   "setting": "in Indore",
+   "shot": "medium shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a large open-pit mine with haul trucks on terraced benches",
+   "hint_source": "keyword",
+   "hint_sector": "coal_mining",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "IEX MINERAL TRADING ARM \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 1.943
+  "2026-12": 2.01
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 29
+  "2026-12": 30
  },
- "provider_seq": 558,
+ "provider_seq": 559,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.014
+  "2026-12": 0.0144
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 20,
+   "vision": 21,
    "profile": 10
   }
  }
