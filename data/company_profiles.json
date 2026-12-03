@@ -335,6 +335,12 @@
   "updated": "2026-11-18",
   "what_it_does": "bank loan officers reviewing financial documents and mortgage applications at a desk in a branch office"
  },
+ "incred holdings": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-12-03",
+  "what_it_does": "financial analysts in a corporate boardroom reviewing loan portfolios and charts on desktop computers"
+ },
  "india government bonds": {
   "confidence": "high",
   "sector": "financial_services",

@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10288,
+      "title": "InCred Holdings IPO: Fresh Issue Cut to ₹750 Cr, Valuation & RHP Details",
+      "link": "https://ipobulletin.com/2026/12/incred-holdings-ipo-fresh-issue.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-03 07:59:45 AM IST"
+    },
+    {
+      "id": 9818,
+      "title": "[LIVING UPDATE] Encube Ethicals IPO: ₹2,830 Cr Issue Opens, Anchor Book & Day 1 Bidding",
+      "link": "https://ipocentral.in/encube-ethicals-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-03 07:59:45 AM IST"
+    },
+    {
       "id": 10280,
       "title": "Razorpay IPO: Updated Draft Papers Filed for $290.4M Public Issue & Valuation",
       "link": "https://ipobulletin.com/2026/12/razorpay-ipo-updated-draft-papers.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/mehta-hitech-ipo-issue-opens.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-02 03:09:29 PM IST"
-    },
-    {
-      "id": 10226,
-      "title": "Spinny IPO: Tech Team Restructuring Signals Pre-Listing Cost Push",
-      "link": "https://ipobulletin.com/2026/12/spinny-ipo-tech-team-restructuring.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 01:58:51 PM IST"
-    },
-    {
-      "id": 10219,
-      "title": "Warren Buffett's $1.2 Trillion Empire: Best Wins, Costly Misses & Strategy",
-      "link": "https://ipobulletin.com/2026/12/warren-buffett-s-trillion-empire.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 12:59:11 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-03 07:00:18 AM IST",
+  "last_updated_at": "2026-12-03 07:59:45 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-03 07:00:18 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-03 07:59:45 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-03T13:29:45+05:30",
+      "outcome": "published",
+      "reason": "#9818, #10288",
+      "run_id": "47062117223",
+      "run_number": "2331",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 179,
+        "posts": [
+          9818,
+          10288
+        ]
+      }
+    },
     {
       "at": "2026-12-03T12:30:18+05:30",
       "outcome": "published",
@@ -1257,25 +1277,6 @@
         "candidates": 97,
         "posts": [
           9865
-        ]
-      }
-    },
-    {
-      "at": "2026-11-29T17:29:29+05:30",
-      "outcome": "published",
-      "reason": "#9858",
-      "run_id": "46259702010",
-      "run_number": "2267",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 93,
-        "posts": [
-          9858
         ]
       }
     }

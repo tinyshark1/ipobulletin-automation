@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-19T02:59:07",
-   "slug": "dalmia-bharat-board-consider-share",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4fdb5bdb8d8b93ae",
-   "story": "results",
-   "sector": "infrastructure",
-   "scene_id": "product:cement",
-   "setting": "in Mumbai",
-   "shot": "over-the-shoulder shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "industrial cement manufacturing plant with rotating rotary kilns and towering conveyor belts",
-   "hint_source": "profile",
-   "hint_sector": "cement",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "DALMIA BHARAT \u00b7 Q2 RESULTS"
-  },
-  {
    "date": "2026-11-19T06:58:49",
    "slug": "nifty-psu-bank-index-sbi",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "RAZORPAY \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-03T07:59:39",
+   "slug": "incred-holdings-ipo-fresh-issue",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6f476aefcd8bab00",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:nbfc",
+   "setting": "in Indore",
+   "shot": "high-angle overhead shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "financial analysts in a corporate boardroom reviewing loan portfolios and charts on desktop computers",
+   "hint_source": "profile",
+   "hint_sector": "nbfc",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INCRED HOLDINGS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 1.541
+  "2026-12": 1.608
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 23
+  "2026-12": 24
  },
- "provider_seq": 552,
+ "provider_seq": 553,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0106
+  "2026-12": 0.0116
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 16,
-   "profile": 7
+   "vision": 17,
+   "profile": 8
   }
  }
 }
