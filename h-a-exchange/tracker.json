@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10253,
+      "title": "Nvidia Under Scrutiny: US Probe on China Chip Smuggling & Market Risks",
+      "link": "https://ipobulletin.com/2026/12/nvidia-scrutiny-us-probe-china.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-03 01:59:15 AM IST"
+    },
+    {
       "id": 7591,
       "title": "[LIVING UPDATE] Reading an RHP: 10 Critical Sections Every Investor Must Audit",
       "link": "https://ipobulletin.com/research-desk/reading-an-rhp-20261105",
@@ -98,21 +105,33 @@
       "link": "https://www.business-standard.com/markets/news/stock-market-live-december-2-nse-bse-sensex-today-nifty50-gift-nifty-warren-buffett-rbi-mpc-meet-126120200093_1.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-02 09:59:26 AM IST"
-    },
-    {
-      "id": 10192,
-      "title": "Book Building Process Guide: Retail Bidding Strategies & Price Discovery",
-      "link": "https://ipobulletin.com/2026/12/book-building-process-guide-retail.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-02 09:02:22 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-02 04:07:03 PM IST",
+  "last_updated_at": "2026-12-03 01:59:15 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-02 04:07:03 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-03 01:59:15 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-03T07:29:16+05:30",
+      "outcome": "published",
+      "reason": "#10253",
+      "run_id": "47015665678",
+      "run_number": "2325",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 174,
+        "posts": [
+          10253
+        ]
+      }
+    },
     {
       "at": "2026-12-02T21:37:03+05:30",
       "outcome": "published",
@@ -1257,25 +1276,6 @@
         "candidates": 106,
         "posts": [
           9825
-        ]
-      }
-    },
-    {
-      "at": "2026-11-29T11:28:41+05:30",
-      "outcome": "published",
-      "reason": "#9818",
-      "run_id": "46231288269",
-      "run_number": "2260",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 115,
-        "posts": [
-          9818
         ]
       }
     }
