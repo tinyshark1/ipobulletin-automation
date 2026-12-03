@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-19T10:01:44",
-   "slug": "sebi-minimum-public-shareholding-what",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8fce552b9111131f",
-   "story": "guide",
-   "sector": "retail",
-   "scene_id": "sector:retail:0",
-   "setting": "in Indore",
-   "shot": "low-angle shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-19T11:01:59",
    "slug": "demat-account-ipo-bidding-sebi",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "FLIPKART LEADERSHIP \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-03T12:59:33",
+   "slug": "indian-rupee-slips-omc-dollar",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7d4dcdddce1e3c7c",
+   "story": "subscription",
+   "sector": "banking",
+   "scene_id": "story:subscription:1",
+   "setting": "in Indore",
+   "shot": "wide establishing shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "RUPEE \u00b7 IPO SUBSCRIPTION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 1.742
+  "2026-12": 1.809
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 26
+  "2026-12": 27
  },
- "provider_seq": 555,
+ "provider_seq": 556,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
