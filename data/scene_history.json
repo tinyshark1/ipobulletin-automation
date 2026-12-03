@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-19T06:58:49",
-   "slug": "nifty-psu-bank-index-sbi",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9f9e9b99d9c989b1",
-   "story": "market_wrap",
-   "sector": "banking",
-   "scene_id": "sector:banking:1",
-   "setting": "in Coimbatore",
-   "shot": "over-the-shoulder shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-19T07:58:40",
    "slug": "nlc-india-renewables-ipo-fresh",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INCRED HOLDINGS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-03T09:59:27",
+   "slug": "bitcoin-fell-below-quantum-security",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4d4d85313031571c",
+   "story": "ipo_open",
+   "sector": "crypto_prediction",
+   "scene_id": "product:crypto_prediction",
+   "setting": "in Delhi NCR",
+   "shot": "close-up detail shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "an abstract glowing network of digital coin symbols and price nodes on a dark trading screen",
+   "hint_source": "keyword",
+   "hint_sector": "crypto_prediction",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WHY BITCOIN FELL 7% BELOW \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 1.608
+  "2026-12": 1.675
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 24
+  "2026-12": 25
  },
- "provider_seq": 553,
+ "provider_seq": 554,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0116
+  "2026-12": 0.012
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 17,
+   "vision": 18,
    "profile": 8
   }
  }
