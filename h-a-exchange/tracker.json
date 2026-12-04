@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-04 12:06:15 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-04T23:28:40+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'Travelstack Tech IPO: SEBI Approval, Issue Size, Dates & DRHP Details'",
+      "run_id": "47392437839",
+      "run_number": "2358",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 146
+      }
+    },
+    {
       "at": "2026-12-04T22:28:29+05:30",
       "outcome": "no_candidate",
       "reason": "no verified story and no fallback topic",
@@ -1250,25 +1266,6 @@
         "posts": [
           8638,
           10065
-        ]
-      }
-    },
-    {
-      "at": "2026-12-01T11:30:14+05:30",
-      "outcome": "published",
-      "reason": "#10056",
-      "run_id": "46586646014",
-      "run_number": "2296",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166,
-        "posts": [
-          10056
         ]
       }
     }
