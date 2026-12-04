@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-20T04:59:09",
-   "slug": "foodlink-f-b-holdings-ipo",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b69631651599cb64",
-   "story": "ipo_open",
-   "sector": "food",
-   "scene_id": "product:hospitality",
-   "setting": "in Mumbai",
-   "shot": "eye-level candid shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "chefs plating gourmet dishes in a commercial kitchen with stainless steel prep counters",
-   "hint_source": "profile",
-   "hint_sector": "hospitality",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "FOODLINK F&B HOLDINGS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-20T06:59:46",
    "slug": "nse-share-price-hits-record",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-04T08:59:25",
+   "slug": "heg-advanced-materials-gained-demerger",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "5c3a585938783e2c",
+   "story": "merger",
+   "sector": null,
+   "scene_id": "product:manufacturing",
+   "setting": "in Jaipur",
+   "shot": "wide establishing shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "technicians assembling graphite electrodes inside a manufacturing plant with industrial furnaces and heavy machinery",
+   "hint_source": "profile",
+   "hint_sector": "manufacturing",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "WHY HEG ADVANCED MATERIALS GAI \u00b7 MERGER"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 2.345
+  "2026-12": 2.412
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 35
+  "2026-12": 36
  },
- "provider_seq": 564,
+ "provider_seq": 565,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0168
+  "2026-12": 0.0178
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 24,
-   "profile": 12
+   "vision": 25,
+   "profile": 13
   }
  }
 }
