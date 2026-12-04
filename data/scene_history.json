@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-20T01:58:28",
-   "slug": "nifty-momentum-signals-dma-breakouts",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8ca581e4844b53a7",
-   "story": "market_wrap",
-   "sector": null,
-   "scene_id": "story:market_wrap:1",
-   "setting": "in Mumbai",
-   "shot": "high-angle overhead shot",
-   "light": "cool fluorescent office light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-20T03:59:59",
    "slug": "tata-technologies-share-price-3b",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MAX HEALTHCARE SHARE PRICE \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-04T05:59:03",
+   "slug": "paras-defence-surges-airbus-drone",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "377fb393962f6f4f",
+   "story": "ipo_open",
+   "sector": "drones",
+   "scene_id": "product:drones",
+   "setting": "in Ahmedabad",
+   "shot": "medium shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a quadcopter drone hovering over green farmland at sunrise",
+   "hint_source": "keyword",
+   "hint_sector": "drones",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "PARAS DEFENCE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 2.211
+  "2026-12": 2.278
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 33
+  "2026-12": 34
  },
- "provider_seq": 562,
+ "provider_seq": 563,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0164
+  "2026-12": 0.0168
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 23,
+   "vision": 24,
    "profile": 12
   }
  }
