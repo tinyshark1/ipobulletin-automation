@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10401,
+      "title": "RoNW & RoE in IPO Prospectus: How Return Ratios Signal Capital Efficiency",
+      "link": "https://ipobulletin.com/2026/12/ronw-roe-ipo-prospectus-return.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-04 08:06:16 AM IST"
+    },
+    {
+      "id": 9961,
+      "title": "[LIVING UPDATE] TMC Transformers IPO: ₹550 Cr Issue Opens, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/tmc-transformers-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-04 08:06:16 AM IST"
+    },
+    {
+      "id": 9136,
+      "title": "[LIVING UPDATE] Monomark Engineering IPO: Issue Booked 39x, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/monomark-engineering-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-04 08:06:16 AM IST"
+    },
+    {
       "id": 10393,
       "title": "Bank & NBFC IPOs: Why P/B Valuation Drives Lending Multiples",
       "link": "https://ipobulletin.com/2026/12/bank-nbfc-ipos-p-b.html",
@@ -84,35 +105,35 @@
       "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-03 04:05:28 PM IST"
-    },
-    {
-      "id": 7591,
-      "title": "[LIVING UPDATE] Red Herring Prospectus Guide: 10 Critical RHP Sections to Audit Before Bidding",
-      "link": "https://ipobulletin.com/research-desk/reading-an-rhp-20261105",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-03 04:05:28 PM IST"
-    },
-    {
-      "id": 10341,
-      "title": "IEX Mineral Trading Arm: What Exchange Subsidiary Signals for Market Reach",
-      "link": "https://ipobulletin.com/2026/12/iex-mineral-trading-arm-what.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-03 04:05:28 PM IST"
-    },
-    {
-      "id": 10335,
-      "title": "SEBI Revises InvIT Conversion Norms: 75% Vote Rule Eases Public Listing Path",
-      "link": "https://ipobulletin.com/2026/12/sebi-revises-invit-conversion-norms.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-03 02:59:43 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-04 07:04:47 AM IST",
+  "last_updated_at": "2026-12-04 08:06:16 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-04 07:04:47 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-04 08:06:16 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-04T13:36:16+05:30",
+      "outcome": "published",
+      "reason": "#9136, #9961, #10401",
+      "run_id": "47293284524",
+      "run_number": "2347",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 7,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 132,
+        "posts": [
+          9136,
+          9961,
+          10401
+        ]
+      }
+    },
     {
       "at": "2026-12-04T12:34:47+05:30",
       "outcome": "published",
@@ -1257,25 +1278,6 @@
         "candidates": 161,
         "posts": [
           9990
-        ]
-      }
-    },
-    {
-      "at": "2026-11-30T17:30:00+05:30",
-      "outcome": "published",
-      "reason": "#9983",
-      "run_id": "46413900244",
-      "run_number": "2284",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 139,
-        "posts": [
-          9983
         ]
       }
     }
