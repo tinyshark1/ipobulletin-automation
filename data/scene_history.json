@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-19T17:03:24",
-   "slug": "ipo-share-taxation-capital-gains",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "394e591b0d2e6e68",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:0",
-   "setting": "in Mumbai",
-   "shot": "low-angle shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-20T01:58:28",
    "slug": "nifty-momentum-signals-dma-breakouts",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-04T04:59:25",
+   "slug": "max-healthcare-share-price-bullish",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0c0c4e4ccaca594b",
+   "story": "ipo_open",
+   "sector": "healthcare",
+   "scene_id": "product:healthcare",
+   "setting": "in Indore",
+   "shot": "low-angle shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "doctors and nurses in scrubs reviewing patient monitors inside a modern hospital ward",
+   "hint_source": "profile",
+   "hint_sector": "healthcare",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MAX HEALTHCARE SHARE PRICE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 2.144
+  "2026-12": 2.211
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 32
+  "2026-12": 33
  },
- "provider_seq": 561,
+ "provider_seq": 562,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0154
+  "2026-12": 0.0164
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 22,
-   "profile": 11
+   "vision": 23,
+   "profile": 12
   }
  }
 }

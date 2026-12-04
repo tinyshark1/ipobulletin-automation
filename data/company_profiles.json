@@ -485,6 +485,12 @@
   "updated": "2026-11-23",
   "what_it_does": "auto assembly line workers on a factory floor assembling cars with robotic arms"
  },
+ "max healthcare share price": {
+  "confidence": "high",
+  "sector": "healthcare",
+  "updated": "2026-12-04",
+  "what_it_does": "doctors and nurses in scrubs reviewing patient monitors inside a modern hospital ward"
+ },
  "mazagon dock share price": {
   "confidence": "high",
   "sector": "defense_shipbuilding",
