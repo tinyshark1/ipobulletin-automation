@@ -1,44 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-19T15:03:19",
-   "slug": "applying-ipos-family-accounts-rules",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "06060616160e0c1c",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "sector:exchanges:0",
-   "setting": "in Jaipur",
-   "shot": "close-up detail shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
-   "date": "2026-11-19T16:02:10",
-   "slug": "ipo-upi-mandates-common-failure",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "5b2726aece4ce5e5",
-   "story": "guide",
-   "sector": "fintech_payments",
-   "scene_id": "sector:fintech_payments:0",
-   "setting": "in Mumbai",
-   "shot": "close-up detail shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-19T17:03:24",
    "slug": "ipo-share-taxation-capital-gains",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2811,63 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "IEX MINERAL TRADING ARM \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-04T03:59:37",
+   "slug": "us-dollar-index-touches-21-month",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "bbcbcfcfcece8b85",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:foreign_exchange",
+   "setting": "in Lucknow",
+   "shot": "close-up detail shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "currency traders at computer terminals in a bustling forex trading room monitoring live exchange rates",
+   "hint_source": "profile",
+   "hint_sector": "foreign_exchange",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "US DOLLAR INDEX TOUCHES 21 \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-04T04:02:28",
+   "slug": "understanding-ipo-gmp-kostak-pricing",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1f69230b1b3be646",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Kochi",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 2.01
+  "2026-12": 2.144
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 30
+  "2026-12": 32
  },
- "provider_seq": 559,
+ "provider_seq": 561,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0144
+  "2026-12": 0.0154
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 21,
-   "profile": 10
+   "vision": 22,
+   "profile": 11
   }
  }
 }

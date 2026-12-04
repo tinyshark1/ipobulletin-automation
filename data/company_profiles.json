@@ -803,6 +803,12 @@
   "updated": "2026-11-07",
   "what_it_does": "currency traders in a financial exchange office reviewing currency rates on computer monitors"
  },
+ "us dollar index touches 21": {
+  "confidence": "high",
+  "sector": "foreign_exchange",
+  "updated": "2026-12-04",
+  "what_it_does": "currency traders at computer terminals in a bustling forex trading room monitoring live exchange rates"
+ },
  "us dollar weekly loss": {
   "confidence": "high",
   "sector": "financial_services",

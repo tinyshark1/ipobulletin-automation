@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10374,
+      "title": "Mastering Shareholder Quota in IPOs: Allocation Rules & Investment Strategy",
+      "link": "https://ipobulletin.com/2026/12/mastering-shareholder-quota-ipos-allocation.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-04 04:04:00 AM IST"
+    },
+    {
+      "id": 9961,
+      "title": "[LIVING UPDATE] TMC Transformers IPO: ₹550 Cr Issue Opens at ₹611–₹642 Price Band",
+      "link": "https://ipocentral.in/tmc-transformers-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-04 04:04:00 AM IST"
+    },
+    {
       "id": 10354,
       "title": "Mastering IPO Red Herring Prospectuses: 10 Essential Sections to Evaluate",
       "link": "https://ipobulletin.com/2026/12/mastering-ipo-red-herring-prospectuses.html",
@@ -91,28 +105,37 @@
       "link": "https://ipobulletin.com/2026/12/flipkart-leadership-shift-what-rohit.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-03 11:00:06 AM IST"
-    },
-    {
-      "id": 10301,
-      "title": "Why Bitcoin Fell 7% Below $56,000: Quantum Security Risks & Tech Warning",
-      "link": "https://ipobulletin.com/2026/12/bitcoin-fell-below-quantum-security.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-03 09:59:34 AM IST"
-    },
-    {
-      "id": 10295,
-      "title": "Gold Price Correction: Macro Drivers, US Fed Policy & Asset Allocation",
-      "link": "https://ipobulletin.com/2026/12/gold-price-correction-macro-drivers.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-03 08:58:40 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-04 02:03:37 AM IST",
+  "last_updated_at": "2026-12-04 04:04:00 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-04 02:03:37 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-04 04:04:00 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-04T09:34:00+05:30",
+      "outcome": "published",
+      "reason": "#9961, #10374",
+      "run_id": "47262860394",
+      "run_number": "2343",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 3,
+        "drafts": [
+          10369,
+          10372
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 143,
+        "posts": [
+          9961,
+          10374
+        ]
+      }
+    },
     {
       "at": "2026-12-04T08:35:44+05:30",
       "outcome": "published",
@@ -1250,25 +1273,6 @@
         "candidates": 131,
         "posts": [
           9961
-        ]
-      }
-    },
-    {
-      "at": "2026-11-30T13:28:38+05:30",
-      "outcome": "published",
-      "reason": "#9954",
-      "run_id": "46377590807",
-      "run_number": "2280",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 130,
-        "posts": [
-          9954
         ]
       }
     }
