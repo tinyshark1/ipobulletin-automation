@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10415,
+      "title": "IPO UPI Mandate Unblock: SEBI T+3 Rules, Refund Timelines & Bank Delays",
+      "link": "https://ipobulletin.com/2026/12/ipo-upi-mandate-unblock-sebi.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-04 10:04:06 AM IST"
+    },
+    {
+      "id": 7779,
+      "title": "[LIVING UPDATE] SME IPO Market Makers: How Mandatory Liquidity Rules Protect Retail Capital",
+      "link": "https://ipobulletin.com/research-desk/market-maker-in-sme-ipos-20261108",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-04 10:04:06 AM IST"
+    },
+    {
+      "id": 8697,
+      "title": "[LIVING UPDATE] SME Migration to Mainboard: SEBI Rules, Criteria & Shareholder Impact",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-04 10:04:06 AM IST"
+    },
+    {
       "id": 10407,
       "title": "Why HEG Advanced Materials Gained 25%: Demerger & Order Book Catalysts",
       "link": "https://ipobulletin.com/2026/12/heg-advanced-materials-gained-demerger.html",
@@ -84,35 +105,35 @@
       "link": "https://ipocentral.in/tmc-transformers-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-04 04:04:00 AM IST"
-    },
-    {
-      "id": 10354,
-      "title": "Mastering IPO Red Herring Prospectuses: 10 Essential Sections to Evaluate",
-      "link": "https://ipobulletin.com/2026/12/mastering-ipo-red-herring-prospectuses.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-04 02:03:37 AM IST"
-    },
-    {
-      "id": 9893,
-      "title": "[LIVING UPDATE] Integris Medtech IPO: ₹501 Cr Anchor Book, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/integris-medtech-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-04 02:03:37 AM IST"
-    },
-    {
-      "id": 10026,
-      "title": "[LIVING UPDATE] Asian Markets: US Chip Rally of 3.9% Drives Tech Futures & Nifty Cues",
-      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-update-asian-stocks-rise-on-ai-trade-bonds-hold-losses/articleshow/136310759.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-04 02:03:37 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-04 08:59:32 AM IST",
+  "last_updated_at": "2026-12-04 10:04:06 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-04 08:59:32 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-04 10:04:06 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-04T15:34:06+05:30",
+      "outcome": "published",
+      "reason": "#8697, #7779, #10415",
+      "run_id": "47311216619",
+      "run_number": "2349",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 136,
+        "posts": [
+          8697,
+          7779,
+          10415
+        ]
+      }
+    },
     {
       "at": "2026-12-04T14:29:32+05:30",
       "outcome": "published",
@@ -1258,26 +1279,6 @@
           9136,
           10004,
           10007
-        ]
-      }
-    },
-    {
-      "at": "2026-11-30T19:29:33+05:30",
-      "outcome": "published",
-      "reason": "#9136, #9997",
-      "run_id": "46433543164",
-      "run_number": "2286",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 155,
-        "posts": [
-          9136,
-          9997
         ]
       }
     }
