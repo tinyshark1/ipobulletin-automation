@@ -114,6 +114,26 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-04 02:03:37 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-04T08:35:44+05:30",
+      "outcome": "published",
+      "reason": "#10026, #9961",
+      "run_id": "47255425333",
+      "run_number": "2342",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 8,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 138,
+        "posts": [
+          10026,
+          9961
+        ]
+      }
+    },
+    {
       "at": "2026-12-04T08:03:40+05:30",
       "outcome": "no_candidate",
       "reason": "fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics; quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibited claim 'T+6'. Per SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2; quality gate: near-duplicate of recent post 'IPO Grey Mark",
@@ -1249,25 +1269,6 @@
         "candidates": 130,
         "posts": [
           9954
-        ]
-      }
-    },
-    {
-      "at": "2026-11-30T12:28:48+05:30",
-      "outcome": "published",
-      "reason": "#9948",
-      "run_id": "46369977117",
-      "run_number": "2279",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 120,
-        "posts": [
-          9948
         ]
       }
     }
