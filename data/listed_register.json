@@ -1,4 +1,4 @@
-{"updated":"2026-12-04","sources":{"nse_main":{"ok":true,"fetched":"2026-12-04","rows":2641},"nse_sme":{"ok":true,"fetched":"2026-12-04","rows":582},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-12-05","sources":{"nse_main":{"ok":true,"fetched":"2026-12-05","rows":2641},"nse_sme":{"ok":true,"fetched":"2026-12-05","rows":583},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -2662,6 +2662,7 @@
 {"name":"Ahimsa Industries Limited","symbol":"AHIMSA","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Abhishek Integrations Limited","symbol":"AILIMITED","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Aimtron Electronics Limited","symbol":"AIMTRON","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
+{"name":"Airpro Technology India Limited","symbol":"AIRPRO","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"ANI Integrated Services Limited","symbol":"AISL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Akanksha Power and Infrastructure Limited","symbol":"AKANKSHA","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Akiko Global Services Limited","symbol":"AKIKO","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
