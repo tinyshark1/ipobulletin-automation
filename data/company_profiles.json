@@ -875,6 +875,12 @@
   "updated": "2026-10-30",
   "what_it_does": "construction workers in hard hats pouring concrete at a large building site"
  },
+ "veritas finance": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-12-05",
+  "what_it_does": "loan officers discussing loan applications with small business owners at a desk"
+ },
  "vishwas refoils": {
   "confidence": "high",
   "sector": "food_processing",
