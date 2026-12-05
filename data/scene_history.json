@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-20T15:01:55",
-   "slug": "ofs-mechanism-explained-stock-exchange",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c2c3c6d2cfc180a9",
-   "story": "guide",
-   "sector": "retail",
-   "scene_id": "story:guide:1",
-   "setting": "in Surat",
-   "shot": "close-up detail shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-21T01:59:03",
    "slug": "sensex-sip-timing-analysis-what",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-05T09:59:46",
+   "slug": "coal-india-infosys-cpcl-dividend",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "81c9096745478eb3",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:coal_mining",
+   "setting": "in Pune",
+   "shot": "close-up detail shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a large open-pit mine with haul trucks on terraced benches",
+   "hint_source": "keyword",
+   "hint_sector": "coal_mining",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "COAL INDIA, INFOSYS & CPCL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 2.814
+  "2026-12": 2.881
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 42
+  "2026-12": 43
  },
- "provider_seq": 571,
+ "provider_seq": 572,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0192
+  "2026-12": 0.0196
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 27,
+   "vision": 28,
    "profile": 14
   }
  }
