@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10530,
+      "title": "Penny Stock Surge: Examining The ₹0.42 to ₹85.67 Move & Capital Risks",
+      "link": "https://ipobulletin.com/2026/12/penny-stock-surge-examining-move.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-05 10:58:36 AM IST"
+    },
+    {
       "id": 10524,
       "title": "Coal India, Infosys & CPCL: Dividend Yield Screening & Cash Return Trends",
       "link": "https://ipobulletin.com/2026/12/coal-india-infosys-cpcl-dividend.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/phonepe-ipo-12-15-billion-listing.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-05 02:58:43 AM IST"
-    },
-    {
-      "id": 10466,
-      "title": "Bitcoin Slips to $50,000: Why $7 Trillion Treasury Market Stays Resilient",
-      "link": "https://ipobulletin.com/2026/12/bitcoin-slips-trillion-treasury-market.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 01:59:25 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-05 09:59:52 AM IST",
+  "last_updated_at": "2026-12-05 10:58:36 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-05 09:59:52 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-05 10:58:36 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-05T16:28:36+05:30",
+      "outcome": "published",
+      "reason": "#10530",
+      "run_id": "47511899450",
+      "run_number": "2370",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 133,
+        "posts": [
+          10530
+        ]
+      }
+    },
     {
       "at": "2026-12-05T15:29:52+05:30",
       "outcome": "published",
@@ -1247,25 +1266,6 @@
         "candidates": 170,
         "posts": [
           10141
-        ]
-      }
-    },
-    {
-      "at": "2026-12-01T23:35:45+05:30",
-      "outcome": "published",
-      "reason": "#9136",
-      "run_id": "46710031127",
-      "run_number": "2307",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 109,
-        "posts": [
-          9136
         ]
       }
     }
