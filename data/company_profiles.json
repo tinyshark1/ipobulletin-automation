@@ -125,6 +125,12 @@
   "updated": "2026-10-24",
   "what_it_does": "stockbrokers and traders analyzing red charts on multi screen desktop terminals"
  },
+ "bse 500 momentum": {
+  "confidence": "high",
+  "sector": "financial_markets",
+  "updated": "2026-12-05",
+  "what_it_does": "financial traders at computer workstations monitoring stock market charts and ticker data on multiple monitors"
+ },
  "carlsberg india": {
   "confidence": "high",
   "sector": "beverages",

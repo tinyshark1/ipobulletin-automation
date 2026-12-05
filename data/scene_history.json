@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-21T04:58:07",
-   "slug": "wall-street-outlook-retail-trends",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "ddd7d2cf67c6cedb",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "sector:it_software:0",
-   "setting": "in Kolkata",
-   "shot": "close-up detail shot",
-   "light": "bright midday light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "WALL STREET OUTLOOK \u00b7 IPO"
-  },
-  {
    "date": "2026-11-21T06:58:28",
    "slug": "ai-investment-outlook-barclays-warns",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "WHY WALL STREET GIANTS \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-12-05T14:00:35",
+   "slug": "bse-momentum-surge-equities-log",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "cece296921343c00",
+   "story": "stock_move",
+   "sector": "exchanges",
+   "scene_id": "product:financial_markets",
+   "setting": "in Pune",
+   "shot": "eye-level candid shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "financial traders at computer workstations monitoring stock market charts and ticker data on multiple monitors",
+   "hint_source": "profile",
+   "hint_sector": "financial_markets",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BSE 500 MOMENTUM \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 3.015
+  "2026-12": 3.082
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 45
+  "2026-12": 46
  },
- "provider_seq": 574,
+ "provider_seq": 575,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0212
+  "2026-12": 0.0222
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 29,
-   "profile": 16
+   "vision": 30,
+   "profile": 17
   }
  }
 }
