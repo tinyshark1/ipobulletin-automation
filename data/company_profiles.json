@@ -821,6 +821,12 @@
   "updated": "2026-10-17",
   "what_it_does": "traders in a busy financial exchange, watching multiple screens with charts and data, talking on phones"
  },
+ "us stocks face fed policy test": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-12-05",
+  "what_it_does": "financial traders at computer screens on a stock exchange trading floor"
+ },
  "us tech futures": {
   "confidence": "high",
   "sector": "semiconductors",

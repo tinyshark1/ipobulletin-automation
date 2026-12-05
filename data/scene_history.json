@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-20T10:59:09",
-   "slug": "eldorado-agritech-ipo-issue-trimmed",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0333333379192e8c",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:agri",
-   "setting": "in Hyderabad",
-   "shot": "medium shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "golden wheat fields at harvest with a combine harvester",
-   "hint_source": "keyword",
-   "hint_sector": "agri",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ELDORADO AGRITECH \u00b7 IPO"
-  },
-  {
    "date": "2026-11-20T13:00:13",
    "slug": "indusind-bank-shares-surged-heavy",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "PHONEPE \u00b7 LISTING"
+  },
+  {
+   "date": "2026-12-05T03:58:18",
+   "slug": "us-stocks-face-fed-policy",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "cf4e736dcdeb63f3",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:financial_services",
+   "setting": "in Ahmedabad",
+   "shot": "wide establishing shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "financial traders at computer screens on a stock exchange trading floor",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "US STOCKS FACE FED POLICY TEST \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 2.613
+  "2026-12": 2.68
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 39
+  "2026-12": 40
  },
- "provider_seq": 568,
+ "provider_seq": 569,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0182
+  "2026-12": 0.0192
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 26,
-   "profile": 13
+   "vision": 27,
+   "profile": 14
   }
  }
 }
