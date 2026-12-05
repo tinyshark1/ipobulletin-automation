@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-20T09:58:52",
-   "slug": "textile-stocks-rally-up-indo",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "723232b5bbcde7cb",
-   "story": "ipo_open",
-   "sector": "textiles",
-   "scene_id": "product:textiles",
-   "setting": "in Lucknow",
-   "shot": "close-up detail shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "colourful yarn spools running on looms in a mill",
-   "hint_source": "keyword",
-   "hint_sector": "textiles",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "TEXTILE \u00b7 IPO"
-  },
-  {
    "date": "2026-11-20T10:59:09",
    "slug": "eldorado-agritech-ipo-issue-trimmed",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-05T02:58:38",
+   "slug": "phonepe-ipo-12-15-billion-listing",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "464e2a85c94bbb00",
+   "story": "listing_day",
+   "sector": "fintech_payments",
+   "scene_id": "product:fintech_payments",
+   "setting": "in Lucknow",
+   "shot": "low-angle shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "smartphone users scanning qr codes at retail store checkout counters to complete digital payments",
+   "hint_source": "profile",
+   "hint_sector": "fintech_payments",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "PHONEPE \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 2.546
+  "2026-12": 2.613
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 38
+  "2026-12": 39
  },
- "provider_seq": 567,
+ "provider_seq": 568,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0178
+  "2026-12": 0.0182
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 25,
+   "vision": 26,
    "profile": 13
   }
  }

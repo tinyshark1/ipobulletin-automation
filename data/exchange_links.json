@@ -20,7 +20,8 @@
  "airprotechnology": {
   "dates": [
    "2026-11-27",
-   "2026-12-01"
+   "2026-12-01",
+   "2026-12-04"
   ],
   "name": "Airpro Technology India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AIRPRO&series=SME&type=Past"
@@ -31,7 +32,7 @@
    "2026-12-03"
   ],
   "name": "A J Packaging Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AJPACK&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AJPACK&series=SME&type=Past"
  },
  "aonesteels": {
   "dates": [
@@ -50,15 +51,6 @@
   ],
   "name": "ArMee Infotech Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ARMEE&series=EQ&type=Past"
- },
- "ashutoshfibre": {
-  "dates": [
-   "2026-08-31",
-   "2026-09-02",
-   "2026-09-07"
-  ],
-  "name": "Ashutosh Fibre Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ASHUTOSH&series=SME&type=Past"
  },
  "assetreconstruction": {
   "dates": [
@@ -132,15 +124,6 @@
   "name": "Crystal Crop Protection Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CRYSTALCP&series=EQ&type=Past"
  },
- "deepajewellers": {
-  "dates": [
-   "2026-09-01",
-   "2026-09-03",
-   "2026-09-08"
-  ],
-  "name": "Deepa Jewellers Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=DEEPA&series=EQ&type=Past"
- },
  "eaaaalternatives": {
   "dates": [
    "2026-10-26",
@@ -165,7 +148,7 @@
    "2026-12-07"
   ],
   "name": "Encube Ethicals Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ENCUBE&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ENCUBE&series=EQ&type=Active"
  },
  "eventions": {
   "dates": [
@@ -179,7 +162,8 @@
  "foodlinkfandbholdings": {
   "dates": [
    "2026-11-26",
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-03"
   ],
   "name": "Foodlink F&B Holdings (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FOODLINK&series=EQ&type=Past"
@@ -220,6 +204,14 @@
   "name": "Green Asia Impex Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GREENASIA&series=SME&type=Past"
  },
+ "gujaratvictoryforgings": {
+  "dates": [
+   "2026-12-07",
+   "2026-12-09"
+  ],
+  "name": "Gujarat Victory Forgings Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GUJVICTORY&series=EQ&type=Upcoming"
+ },
  "hdfireprotect": {
   "dates": [
    "2026-10-13",
@@ -253,7 +245,7 @@
    "2026-12-08"
   ],
   "name": "Integris Medtech Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INTEGRIS&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INTEGRIS&series=EQ&type=Active"
  },
  "jindalsupreme": {
   "dates": [
@@ -342,7 +334,7 @@
    "2026-12-03"
   ],
   "name": "Matangi Rubber Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MATANGI&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MATANGI&series=EQ&type=Past"
  },
  "maxwellengineeringsolutions": {
   "dates": [
@@ -352,6 +344,22 @@
   ],
   "name": "Maxwell Engineering Solutions Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MAXENGS&series=SME&type=Past"
+ },
+ "mehtahitech": {
+  "dates": [
+   "2026-12-08",
+   "2026-12-10"
+  ],
+  "name": "Mehta Hitech Industries Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MEHTAHITEC&series=EQ&type=Upcoming"
+ },
+ "milestonegears": {
+  "dates": [
+   "2026-12-08",
+   "2026-12-10"
+  ],
+  "name": "Milestone Gears Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MILEGEARS&series=EQ&type=Upcoming"
  },
  "mksonsfinejewels": {
   "dates": [
@@ -370,14 +378,6 @@
   ],
   "name": "Moneyview Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MONEYVIEW&series=EQ&type=Past"
- },
- "monomarkengineering": {
-  "dates": [
-   "2026-12-02",
-   "2026-12-04"
-  ],
-  "name": "Monomark Engineering (India) Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MONOMARK&series=EQ&type=Active"
  },
  "nationalstockexchangeof": {
   "dates": [
@@ -450,15 +450,6 @@
   "name": "Prasol Chemicals Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PRASOLCHEM&series=EQ&type=Past"
  },
- "purplestylelabs": {
-  "dates": [
-   "2026-08-31",
-   "2026-09-02",
-   "2026-09-07"
-  ],
-  "name": "Purple Style Labs Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PERNIASPOP&series=EQ&type=Past"
- },
  "qualianceinternational": {
   "dates": [
    "2026-09-04",
@@ -476,15 +467,6 @@
   ],
   "name": "Ravita Engineering Services Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RAVITA&series=SME&type=Past"
- },
- "raysofbeliefforprofitsocialenterprisefpse": {
-  "dates": [
-   "2026-09-01",
-   "2026-09-03",
-   "2026-09-08"
-  ],
-  "name": "Rays of Belief Limited- For Profit Social Enterprise (FPSE)",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MOMSBELIEF&series=EQ&type=Past"
  },
  "rentomojo": {
   "dates": [
@@ -540,14 +522,13 @@
   "name": "Shah Investor's Home Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHAHINVEST&series=EQ&type=Past"
  },
- "shantiinorganics": {
+ "shreebalajeetapesandpackaging": {
   "dates": [
-   "2026-08-31",
-   "2026-09-02",
-   "2026-09-07"
+   "2026-12-04",
+   "2026-12-08"
   ],
-  "name": "Shanti Inorganics Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHANTIINOR&series=SME&type=Past"
+  "name": "Shree Balajee Tapes and Packaging Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SBTAPES&series=SME&type=Active"
  },
  "shreesiddhivinayakgreentech": {
   "dates": [
@@ -557,6 +538,14 @@
   ],
   "name": "Shree Siddhivinayak Greentech Industries Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SHREESIDHI&series=SME&type=Past"
+ },
+ "shreyasfabtech": {
+  "dates": [
+   "2026-12-07",
+   "2026-12-09"
+  ],
+  "name": "Shreyas Fabtech Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFABTECH&series=SME&type=Upcoming"
  },
  "smcglobalsecurities": {
   "dates": [
@@ -611,14 +600,6 @@
   "name": "Steamhouse India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=STEAMHOUSE&series=EQ&type=Past"
  },
- "swarababyproducts": {
-  "dates": [
-   "2026-12-02",
-   "2026-12-04"
-  ],
-  "name": "Swara Baby Products Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SWARA&series=EQ&type=Active"
- },
  "swastikainfra": {
   "dates": [
    "2026-09-23",
@@ -634,7 +615,7 @@
    "2026-12-08"
   ],
   "name": "TMC Transformers (India) Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TMCINDIA&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TMCINDIA&series=EQ&type=Active"
  },
  "tonboimaging": {
   "dates": [
@@ -651,7 +632,7 @@
    "2026-12-08"
   ],
   "name": "Travelstack Tech Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TRAVELPLUS&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TRAVELPLUS&series=EQ&type=Active"
  },
  "vaibhavvyapaar": {
   "dates": [
@@ -715,6 +696,14 @@
   ],
   "name": "Watrana Rentals Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=WATRANA&series=SME&type=Past"
+ },
+ "yogirajpowertech": {
+  "dates": [
+   "2026-12-07",
+   "2026-12-09"
+  ],
+  "name": "Yogiraj Powertech Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=YOGIRAJ&series=SME&type=Upcoming"
  },
  "zetwerkmanufacturingbusinesses": {
   "dates": [
