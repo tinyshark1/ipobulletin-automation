@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-05 08:57:42 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-05T15:15:18+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'Travelstack Tech IPO: SEBI Approval, Issue Size, Dates & DRHP Details'; quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibited claim 'T+6'. Per SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2",
+      "run_id": "47505664360",
+      "run_number": "2368",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 89
+      }
+    },
+    {
       "at": "2026-12-05T14:27:42+05:30",
       "outcome": "published",
       "reason": "#10098",
@@ -1249,27 +1265,6 @@
         "posts": [
           10128,
           10130
-        ]
-      }
-    },
-    {
-      "at": "2026-12-01T20:29:19+05:30",
-      "outcome": "published",
-      "reason": "#9056, #9136, #10122",
-      "run_id": "46673193123",
-      "run_number": "2305",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170,
-        "posts": [
-          9056,
-          9136,
-          10122
         ]
       }
     }
