@@ -288,3 +288,30 @@ def audit_readability(text: str) -> Dict[str, Any]:
         "avg_sentence_words": round(avg_sentence_words, 1),
         "issues": issues,
     }
+
+
+def build_focus_keyword(title: str, entity: str = "", category: str = "") -> str:
+    """Derives a concise 2-5 word AIOSEO focus keyphrase from entity, category, and title."""
+    clean_entity = re.sub(
+        r"\s+(?:Private\s+Limited|Pvt\.?\s*Ltd\.?|Limited|Ltd\.?)(?=\s|$)",
+        "",
+        (entity or "").strip(),
+        flags=re.I,
+    ).strip(" .,-")
+    cat_l = (category or "").strip().lower()
+    if clean_entity:
+        if "gmp" in cat_l or "gmp" in (title or "").lower():
+            kw = f"{clean_entity} IPO GMP" if "ipo" not in clean_entity.lower() else f"{clean_entity} GMP"
+        elif "allotment" in cat_l or "allotment" in (title or "").lower():
+            kw = f"{clean_entity} IPO allotment" if "ipo" not in clean_entity.lower() else f"{clean_entity} allotment"
+        elif "ipo" in cat_l or "ipo" in (title or "").lower():
+            kw = f"{clean_entity} IPO" if "ipo" not in clean_entity.lower() else clean_entity
+        else:
+            kw = clean_entity
+        words = kw.split()
+        return " ".join(words[:5])
+
+    # Fallback: take first 4 meaningful words from title before colon/dash
+    head = re.split(r"[:|\-–—]", (title or "").strip())[0].strip()
+    words = [w for w in re.findall(r"[A-Za-z0-9₹&.]+", head) if w.lower() not in {"the", "a", "an", "of", "in", "on", "for", "to", "with", "and"}]
+    return " ".join(words[:4]) if words else "IPO Bulletin"
