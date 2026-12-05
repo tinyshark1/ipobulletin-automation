@@ -114,6 +114,25 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-05 04:04:11 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-05T23:28:42+05:30",
+      "outcome": "published",
+      "reason": "#9136",
+      "run_id": "47550738457",
+      "run_number": "2377",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 130,
+        "posts": [
+          9136
+        ]
+      }
+    },
+    {
       "at": "2026-12-05T22:29:34+05:30",
       "outcome": "held",
       "reason": "#10570: IPO date(s) not found in the source dossier or exchange feed: 5 Dec (held as draft for review)",
@@ -1239,25 +1258,6 @@
         "posts": [
           9225,
           10192
-        ]
-      }
-    },
-    {
-      "at": "2026-12-02T13:29:06+05:30",
-      "outcome": "published",
-      "reason": "#10182",
-      "run_id": "46836835035",
-      "run_number": "2315",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          10182
         ]
       }
     }
