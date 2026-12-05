@@ -977,6 +977,12 @@
   "updated": "2026-11-12",
   "what_it_does": "textile workers operating sewing machines in a garment manufacturing and apparel assembly factory"
  },
+ "why wall street giants": {
+  "confidence": "medium",
+  "sector": "financial_services",
+  "updated": "2026-12-05",
+  "what_it_does": "financial analysts in a trading room reviewing stock market charts on computer screens"
+ },
  "zetwerk": {
   "confidence": "high",
   "sector": "manufacturing",
