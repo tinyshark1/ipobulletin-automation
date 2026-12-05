@@ -361,5 +361,19 @@
       "reason": "Issue opens for bidding today (03 Dec 2026)"
     },
     "updated_at": "2026-12-03T10:27:36.298239+05:30"
+  },
+  "10098": {
+    "hash": "900c196f7aa7c81a9813b77bc72f200bc9753fd1055641dca73eed28b43d43b2",
+    "facts": {
+      "milestone": "subscription-update",
+      "total_sub": "0.24x",
+      "qib_sub": "0.00x",
+      "nii_sub": "0.00x",
+      "registrar": "Mas Services Limited",
+      "price_band": "{'min': 114.0, 'max': 114.0, 'currency': 'INR'}",
+      "issue_size": "{'shares': None, 'amount': None} Cr",
+      "reason": "Active issue open for subscription (04 Dec – 08 Dec 2026)"
+    },
+    "updated_at": "2026-12-05T14:27:39.422571+05:30"
   }
 }
