@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-04T22:08:33.139801+05:30",
-    "last_call_timestamp": "2026-12-04T22:08:33.139801+05:30",
-    "calls_today": 3,
-    "call_date_ist": "2026-12-04",
+    "updated_at": "2026-12-05T14:29:54.984467+05:30",
+    "last_call_timestamp": "2026-12-05T14:29:54.984467+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-12-05",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,11 +12,11 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 8,
-      "gmp": 8
+      "ipos": 6,
+      "gmp": 6
     },
-    "calendar_date_ist": "2026-12-04",
-    "calendar_updated_at": "2026-12-04T13:00:17.065108+05:30",
+    "calendar_date_ist": "2026-12-05",
+    "calendar_updated_at": "2026-12-05T14:28:52.984467+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
@@ -30,13 +30,13 @@
       "price_band": "611-642",
       "issue_price": "642",
       "gmp": {
-        "price": "30",
-        "percentage": "4.67",
+        "price": "31.5",
+        "percentage": "4.91",
         "kostak": null,
         "subject_to_sauda": "500,,7000",
-        "estimated_listing_price": 672,
-        "updated_at": "2026-12-04T16:06:07.000000Z",
-        "updated_at_label": "04 Dec 2026, 09:36 PM IST"
+        "estimated_listing_price": 673.5,
+        "updated_at": "2026-12-05T08:54:08.000000Z",
+        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
       }
     },
     {
@@ -54,8 +54,8 @@
         "kostak": null,
         "subject_to_sauda": "100,,1400",
         "estimated_listing_price": 177.5,
-        "updated_at": "2026-12-04T16:06:07.000000Z",
-        "updated_at_label": "04 Dec 2026, 09:36 PM IST"
+        "updated_at": "2026-12-05T08:54:08.000000Z",
+        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
       }
     },
     {
@@ -68,13 +68,13 @@
       "price_band": "450-473",
       "issue_price": "473",
       "gmp": {
-        "price": "15",
-        "percentage": "3.17",
+        "price": "14.5",
+        "percentage": "3.07",
         "kostak": null,
         "subject_to_sauda": "400,,5600",
-        "estimated_listing_price": 488,
-        "updated_at": "2026-12-04T16:06:07.000000Z",
-        "updated_at_label": "04 Dec 2026, 09:36 PM IST"
+        "estimated_listing_price": 487.5,
+        "updated_at": "2026-12-05T08:54:07.000000Z",
+        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
       }
     },
     {
@@ -92,8 +92,8 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 114,
-        "updated_at": "2026-12-04T16:06:11.000000Z",
-        "updated_at_label": "04 Dec 2026, 09:36 PM IST"
+        "updated_at": "2026-12-05T08:54:12.000000Z",
+        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
       }
     },
     {
@@ -111,8 +111,8 @@
         "kostak": null,
         "subject_to_sauda": "3700,,51800",
         "estimated_listing_price": 882,
-        "updated_at": "2026-12-04T16:06:06.000000Z",
-        "updated_at_label": "04 Dec 2026, 09:36 PM IST"
+        "updated_at": "2026-12-05T08:54:07.000000Z",
+        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
       }
     },
     {
@@ -130,46 +130,8 @@
         "kostak": null,
         "subject_to_sauda": "3600",
         "estimated_listing_price": 93,
-        "updated_at": "2026-12-04T16:06:10.000000Z",
-        "updated_at_label": "04 Dec 2026, 09:36 PM IST"
-      }
-    },
-    {
-      "slug": "swara-baby-products-ipo",
-      "name": "Swara Baby Products",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "105-111",
-      "issue_price": "111",
-      "gmp": {
-        "price": "0",
-        "percentage": "0.00",
-        "kostak": null,
-        "subject_to_sauda": "0",
-        "estimated_listing_price": 111,
-        "updated_at": "2026-12-04T16:06:05.000000Z",
-        "updated_at_label": "04 Dec 2026, 09:36 PM IST"
-      }
-    },
-    {
-      "slug": "monomark-engineering-india-ipo",
-      "name": "Monomark Engineering India",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "60-65",
-      "issue_price": "65",
-      "gmp": {
-        "price": "20",
-        "percentage": "30.77",
-        "kostak": null,
-        "subject_to_sauda": "3100,,43400",
-        "estimated_listing_price": 85,
-        "updated_at": "2026-12-04T16:06:04.000000Z",
-        "updated_at_label": "04 Dec 2026, 09:36 PM IST"
+        "updated_at": "2026-12-05T08:54:11.000000Z",
+        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
       }
     }
   ],
@@ -199,15 +161,15 @@
       "lot_size": 23,
       "min_investment": 14766,
       "gmp": {
-        "price": "34",
-        "percentage": "5.30",
+        "price": "31.5",
+        "percentage": "4.91",
         "kostak": null,
-        "subject_to_sauda": "700,,9800",
-        "estimated_listing_price": 676,
-        "updated_at": "2026-12-04T07:06:05.000000Z",
-        "updated_at_label": "04 Dec 2026, 12:36 PM IST"
+        "subject_to_sauda": "500,,7000",
+        "estimated_listing_price": 673.5,
+        "updated_at": "2026-12-05T08:54:08.000000Z",
+        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
       },
-      "subscription_total": "0.08",
+      "subscription_total": "0.14",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -239,15 +201,15 @@
       "lot_size": 85,
       "min_investment": 14875,
       "gmp": {
-        "price": "2",
-        "percentage": "1.14",
+        "price": "2.5",
+        "percentage": "1.43",
         "kostak": null,
-        "subject_to_sauda": "0",
-        "estimated_listing_price": 177,
-        "updated_at": "2026-12-04T07:06:05.000000Z",
-        "updated_at_label": "04 Dec 2026, 12:36 PM IST"
+        "subject_to_sauda": "100,,1400",
+        "estimated_listing_price": 177.5,
+        "updated_at": "2026-12-05T08:54:08.000000Z",
+        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
       },
-      "subscription_total": "0.01",
+      "subscription_total": "0.15",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -279,15 +241,15 @@
       "lot_size": 31,
       "min_investment": 14663,
       "gmp": {
-        "price": "15",
-        "percentage": "3.17",
+        "price": "14.5",
+        "percentage": "3.07",
         "kostak": null,
-        "subject_to_sauda": "500,,7000",
-        "estimated_listing_price": 488,
-        "updated_at": "2026-12-04T07:06:05.000000Z",
-        "updated_at_label": "04 Dec 2026, 12:36 PM IST"
+        "subject_to_sauda": "400,,5600",
+        "estimated_listing_price": 487.5,
+        "updated_at": "2026-12-05T08:54:07.000000Z",
+        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
       },
-      "subscription_total": "0.05",
+      "subscription_total": "0.08",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -324,10 +286,10 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 114,
-        "updated_at": "2026-12-04T07:06:07.000000Z",
-        "updated_at_label": "04 Dec 2026, 12:36 PM IST"
+        "updated_at": "2026-12-05T08:54:12.000000Z",
+        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
       },
-      "subscription_total": "0.05",
+      "subscription_total": "0.25",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -359,15 +321,15 @@
       "lot_size": 22,
       "min_investment": 14454,
       "gmp": {
-        "price": "223",
-        "percentage": "33.94",
+        "price": "225",
+        "percentage": "34.25",
         "kostak": null,
-        "subject_to_sauda": "3100,,43400",
-        "estimated_listing_price": 880,
-        "updated_at": "2026-12-04T07:06:05.000000Z",
-        "updated_at_label": "04 Dec 2026, 12:36 PM IST"
+        "subject_to_sauda": "3700,,51800",
+        "estimated_listing_price": 882,
+        "updated_at": "2026-12-05T08:54:07.000000Z",
+        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
       },
-      "subscription_total": "1.20",
+      "subscription_total": "2.23",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -404,95 +366,15 @@
         "kostak": null,
         "subject_to_sauda": "3600",
         "estimated_listing_price": 93,
-        "updated_at": "2026-12-04T07:06:07.000000Z",
-        "updated_at_label": "04 Dec 2026, 12:36 PM IST"
+        "updated_at": "2026-12-05T08:54:11.000000Z",
+        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
       },
-      "subscription_total": "3.22",
+      "subscription_total": "3.67",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
       "current_gain_percent": null,
       "web_url": "https://www.ipoguru.in/ipo/vishwas-refoils-consumer-sme-ipo"
-    },
-    {
-      "slug": "swara-baby-products-ipo",
-      "name": "Swara Baby Products",
-      "display_name": "Swara Baby Products",
-      "type": "Mainboard",
-      "sub_type": "Equity",
-      "sector": "Fast Moving Consumer Goods",
-      "industry": "Personal Care",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "is_listed": false,
-      "logo": "https://www.ipoguru.in/storage/company_logos/5232-21a968d4b108.webp",
-      "open_date": "2026-12-02",
-      "close_date": "2026-12-04",
-      "allotment_date": "2026-12-07",
-      "listing_date": "2026-12-09",
-      "price_band": "105-111",
-      "price_min": 105,
-      "price_max": 111,
-      "issue_price": "111",
-      "issue_size": "799.88",
-      "lot_size": 135,
-      "min_investment": 14985,
-      "gmp": {
-        "price": "0.5",
-        "percentage": "0.45",
-        "kostak": null,
-        "subject_to_sauda": "100,,1400",
-        "estimated_listing_price": 111.5,
-        "updated_at": "2026-12-04T07:06:05.000000Z",
-        "updated_at_label": "04 Dec 2026, 12:36 PM IST"
-      },
-      "subscription_total": "0.27",
-      "listing_price": null,
-      "listing_gain_percent": null,
-      "cmp": null,
-      "current_gain_percent": null,
-      "web_url": "https://www.ipoguru.in/ipo/swara-baby-products-ipo"
-    },
-    {
-      "slug": "monomark-engineering-india-ipo",
-      "name": "Monomark Engineering India",
-      "display_name": "Monomark Engineering India",
-      "type": "Mainboard",
-      "sub_type": "Equity",
-      "sector": "Services",
-      "industry": "Diversified Commercial Services",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "is_listed": false,
-      "logo": "https://www.ipoguru.in/storage/logos/monomark-engineering-india-ipo.webp",
-      "open_date": "2026-12-02",
-      "close_date": "2026-12-04",
-      "allotment_date": "2026-12-07",
-      "listing_date": "2026-12-09",
-      "price_band": "60-65",
-      "price_min": 60,
-      "price_max": 65,
-      "issue_price": "65",
-      "issue_size": "175.5",
-      "lot_size": 225,
-      "min_investment": 14625,
-      "gmp": {
-        "price": "22",
-        "percentage": "33.85",
-        "kostak": null,
-        "subject_to_sauda": "3100,,43400",
-        "estimated_listing_price": 87,
-        "updated_at": "2026-12-04T07:06:05.000000Z",
-        "updated_at_label": "04 Dec 2026, 12:36 PM IST"
-      },
-      "subscription_total": "64.35",
-      "listing_price": null,
-      "listing_gain_percent": null,
-      "cmp": null,
-      "current_gain_percent": null,
-      "web_url": "https://www.ipoguru.in/ipo/monomark-engineering-india-ipo"
     }
   ],
   "subscriptions": {}
