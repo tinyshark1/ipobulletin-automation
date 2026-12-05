@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10499,
+      "title": "IPO WACA Metrics Explained: Tracking Pre-IPO Costs vs Issue Price",
+      "link": "https://ipobulletin.com/2026/12/ipo-waca-metrics-explained-tracking.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-05 07:04:56 AM IST"
+    },
+    {
+      "id": 7779,
+      "title": "[LIVING UPDATE] SME IPO Market Makers: How Liquidity Rules Work Under SEBI Norms",
+      "link": "https://ipobulletin.com/research-desk/market-maker-in-sme-ipos-20261108",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-05 07:04:56 AM IST"
+    },
+    {
+      "id": 8697,
+      "title": "[LIVING UPDATE] SME to Mainboard Migration: SEBI Norms, Eligibility & Step-by-Step Rules",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-05 07:04:56 AM IST"
+    },
+    {
       "id": 10491,
       "title": "Nifty 50 Target Set at 28,500: Inside Goldman Sachs' 2027 Earnings Outlook",
       "link": "https://ipobulletin.com/2026/12/nifty-target-set-inside-goldman.html",
@@ -84,35 +105,35 @@
       "link": "https://ipocentral.in/encube-ethicals-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-04 11:05:37 AM IST"
-    },
-    {
-      "id": 10415,
-      "title": "IPO UPI Mandate Unblock: SEBI T+3 Rules, Refund Timelines & Bank Delays",
-      "link": "https://ipobulletin.com/2026/12/ipo-upi-mandate-unblock-sebi.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-04 10:04:06 AM IST"
-    },
-    {
-      "id": 7779,
-      "title": "[LIVING UPDATE] SME IPO Market Makers: How Mandatory Liquidity Rules Protect Retail Capital",
-      "link": "https://ipobulletin.com/research-desk/market-maker-in-sme-ipos-20261108",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-04 10:04:06 AM IST"
-    },
-    {
-      "id": 8697,
-      "title": "[LIVING UPDATE] SME Migration to Mainboard: SEBI Rules, Criteria & Shareholder Impact",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-04 10:04:06 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-05 05:58:54 AM IST",
+  "last_updated_at": "2026-12-05 07:04:56 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-05 05:58:54 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-05 07:04:56 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-05T12:34:56+05:30",
+      "outcome": "published",
+      "reason": "#8697, #7779, #10499",
+      "run_id": "47491495108",
+      "run_number": "2365",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 132,
+        "posts": [
+          8697,
+          7779,
+          10499
+        ]
+      }
+    },
     {
       "at": "2026-12-05T11:28:54+05:30",
       "outcome": "published",
@@ -1247,25 +1268,6 @@
         "candidates": 165,
         "posts": [
           10107
-        ]
-      }
-    },
-    {
-      "at": "2026-12-01T17:28:45+05:30",
-      "outcome": "published",
-      "reason": "#10098",
-      "run_id": "46641269595",
-      "run_number": "2302",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166,
-        "posts": [
-          10098
         ]
       }
     }

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-20T13:59:37",
-   "slug": "gold-adulteration-alert-gjc-flags",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "a1838baba3090b46",
-   "story": "ipo_open",
-   "sector": "jewellery",
-   "scene_id": "story:ipo_open:3",
-   "setting": "in Bengaluru",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true,
-   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-20T15:01:55",
    "slug": "ofs-mechanism-explained-stock-exchange",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-12-05T07:04:50",
+   "slug": "ipo-waca-metrics-explained-tracking",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7252587475d464cc",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:1",
+   "setting": "in Jaipur",
+   "shot": "wide establishing shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 2.747
+  "2026-12": 2.814
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 41
+  "2026-12": 42
  },
- "provider_seq": 570,
+ "provider_seq": 571,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
