@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8434,
+      "title": "[LIVING UPDATE] IPO Valuation Explained: How RHP Basis for Issue Price Works",
+      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-05 04:04:11 PM IST"
+    },
+    {
+      "id": 7779,
+      "title": "[LIVING UPDATE] SME IPO Market Makers: How Liquidity Rules & Bid-Ask Spreads Protect Retail Capital",
+      "link": "https://ipobulletin.com/research-desk/market-maker-in-sme-ipos-20261108",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-05 04:04:11 PM IST"
+    },
+    {
+      "id": 10562,
+      "title": "SEBI F&O Expiry Overhaul: December 7 CAS Shift & 3 PM VWAP Explained",
+      "link": "https://ipobulletin.com/2026/12/sebi-f-o-expiry-overhaul.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-05 04:04:11 PM IST"
+    },
+    {
       "id": 10552,
       "title": "BSE 500 Momentum Surge: 4 Equities Log 5-Day Winning Run up to 8%",
       "link": "https://ipobulletin.com/2026/12/bse-momentum-surge-equities-log.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/ipo-kpi-disclosures-sebi-rules.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-05 08:03:39 AM IST"
-    },
-    {
-      "id": 9975,
-      "title": "[LIVING UPDATE] Travelstack Tech IPO: ₹663 Cr Issue Size, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1KcXRFSDNjWjh4eFo0UnQyUWZSbXE5ZFJjUXFadlJVWFEyQ2tFLVkyZjFLR0JwdkN2V1lCQVpSYktJRklwcGNWcF9QTDloWEZRcF8yYUV4eko?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 08:03:39 AM IST"
-    },
-    {
-      "id": 9893,
-      "title": "[LIVING UPDATE] Integris Medtech IPO: ₹501 Cr Anchor Book, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/integris-medtech-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 08:03:39 AM IST"
-    },
-    {
-      "id": 10499,
-      "title": "IPO WACA Metrics Explained: Tracking Pre-IPO Costs vs Issue Price",
-      "link": "https://ipobulletin.com/2026/12/ipo-waca-metrics-explained-tracking.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 07:04:56 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-05 02:00:41 PM IST",
+  "last_updated_at": "2026-12-05 04:04:11 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-05 02:00:41 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-05 04:04:11 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-05T21:34:11+05:30",
+      "outcome": "published",
+      "reason": "#10562, #7779, #8434",
+      "run_id": "47539091128",
+      "run_number": "2375",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 128,
+        "posts": [
+          10562,
+          7779,
+          8434
+        ]
+      }
+    },
     {
       "at": "2026-12-05T20:41:47+05:30",
       "outcome": "failed",
@@ -1238,25 +1259,6 @@
         "candidates": 176,
         "posts": [
           10175
-        ]
-      }
-    },
-    {
-      "at": "2026-12-02T11:28:48+05:30",
-      "outcome": "published",
-      "reason": "#10168",
-      "run_id": "46820828346",
-      "run_number": "2313",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 174,
-        "posts": [
-          10168
         ]
       }
     }
