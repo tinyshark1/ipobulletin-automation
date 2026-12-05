@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10484,
+      "title": "OpenAI IPO: Revenue Push, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/2026/12/openai-ipo-revenue-push-issue.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-05 04:58:26 AM IST"
+    },
+    {
       "id": 10478,
       "title": "US Stocks Face Fed Policy Test: Rate Hike Path & Tech Volatility",
       "link": "https://ipobulletin.com/2026/12/us-stocks-face-fed-policy.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/heg-advanced-materials-gained-demerger.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-04 08:59:32 AM IST"
-    },
-    {
-      "id": 10401,
-      "title": "RoNW & RoE in IPO Prospectus: How Return Ratios Signal Capital Efficiency",
-      "link": "https://ipobulletin.com/2026/12/ronw-roe-ipo-prospectus-return.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-04 08:06:16 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-05 03:58:23 AM IST",
+  "last_updated_at": "2026-12-05 04:58:26 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-05 03:58:23 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-05 04:58:26 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-05T10:28:26+05:30",
+      "outcome": "published",
+      "reason": "#10484",
+      "run_id": "47481241944",
+      "run_number": "2363",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 139,
+        "posts": [
+          10484
+        ]
+      }
+    },
     {
       "at": "2026-12-05T09:28:23+05:30",
       "outcome": "published",
@@ -1247,25 +1266,6 @@
         "candidates": 168,
         "posts": [
           10092
-        ]
-      }
-    },
-    {
-      "at": "2026-12-01T15:29:35+05:30",
-      "outcome": "published",
-      "reason": "#10084",
-      "run_id": "46621588469",
-      "run_number": "2300",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 171,
-        "posts": [
-          10084
         ]
       }
     }
