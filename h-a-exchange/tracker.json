@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10536,
+      "title": "Gujarat Victory Forgings IPO: ₹142–₹152 Price Band, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/2026/12/gujarat-victory-forgings-ipo-price.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-05 11:59:19 AM IST"
+    },
+    {
+      "id": 9893,
+      "title": "[LIVING UPDATE] Integris Medtech IPO: ₹501 Cr Anchor Book, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/integris-medtech-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-05 11:59:19 AM IST"
+    },
+    {
       "id": 10530,
       "title": "Penny Stock Surge: Examining The ₹0.42 to ₹85.67 Move & Capital Risks",
       "link": "https://ipobulletin.com/2026/12/penny-stock-surge-examining-move.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/openai-ipo-revenue-push-issue.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-05 04:58:26 AM IST"
-    },
-    {
-      "id": 10478,
-      "title": "US Stocks Face Fed Policy Test: Rate Hike Path & Tech Volatility",
-      "link": "https://ipobulletin.com/2026/12/us-stocks-face-fed-policy.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 03:58:23 AM IST"
-    },
-    {
-      "id": 10471,
-      "title": "PhonePe IPO: $12-15 Billion Listing Plans Face NPCI Market-Share Cap Hurdles",
-      "link": "https://ipobulletin.com/2026/12/phonepe-ipo-12-15-billion-listing.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 02:58:43 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-05 10:58:36 AM IST",
+  "last_updated_at": "2026-12-05 11:59:19 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-05 10:58:36 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-05 11:59:19 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-05T17:29:19+05:30",
+      "outcome": "published",
+      "reason": "#9893, #10536",
+      "run_id": "47517015398",
+      "run_number": "2371",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 133,
+        "posts": [
+          9893,
+          10536
+        ]
+      }
+    },
     {
       "at": "2026-12-05T16:28:36+05:30",
       "outcome": "published",
@@ -1247,25 +1267,6 @@
         "candidates": 171,
         "posts": [
           10147
-        ]
-      }
-    },
-    {
-      "at": "2026-12-02T07:29:10+05:30",
-      "outcome": "published",
-      "reason": "#10141",
-      "run_id": "46791274008",
-      "run_number": "2309",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170,
-        "posts": [
-          10141
         ]
       }
     }
