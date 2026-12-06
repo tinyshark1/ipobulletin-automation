@@ -818,10 +818,12 @@ def _run():
             if featured_media_id:
                 print(f"[OK] Uploaded featured media (ID: {featured_media_id})")
 
-        # Ensure excerpt conforms to 140-160 char target
+        # Ensure excerpt conforms to 140-160 char target and derive AIOSEO focus keyword
+        focus_keyword = ""
         try:
-            from quality.seo_element_gate import repair_meta_description
+            from quality.seo_element_gate import repair_meta_description, build_focus_keyword
             excerpt = repair_meta_description(excerpt, title=title, entity=entity_name)
+            focus_keyword = build_focus_keyword(title=title, entity=entity_name, category=category)
         except Exception:
             pass
 
@@ -835,6 +837,7 @@ def _run():
             featured_media_id=featured_media_id,
             status=post_status,
             slug=slug,
+            focus_keyword=focus_keyword,
         )
 
         if post_result and post_status == "draft":
