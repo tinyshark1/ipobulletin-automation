@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-22T02:58:52",
-   "slug": "nvidia-shares-focus-sec-inquiry",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b6b59753c3434bc9",
-   "story": "stock_move",
-   "sector": null,
-   "scene_id": "product:semiconductor",
-   "setting": "in Lucknow",
-   "shot": "close-up detail shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "cleanroom technicians in bunny suits inspecting silicon wafer microchips under high magnification microscopes",
-   "hint_source": "profile",
-   "hint_sector": "semiconductor",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "NVIDIA \u00b7 SHARES"
-  },
-  {
    "date": "2026-11-22T05:00:17",
    "slug": "confidential-ipo-pre-filing-sebi-regulations",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "EETHA BOX OFFICE \u00b7 IPO SUBSCRIPTION"
+  },
+  {
+   "date": "2026-12-06T13:04:21",
+   "slug": "offer-sale-nse-bse-ofs",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c7d3d4cc9980abcb",
+   "story": "guide",
+   "sector": "retail",
+   "scene_id": "sector:retail:0",
+   "setting": "in Delhi NCR",
+   "shot": "medium shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 3.685
+  "2026-12": 3.752
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 55
+  "2026-12": 56
  },
- "provider_seq": 584,
+ "provider_seq": 585,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
