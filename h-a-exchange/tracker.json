@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10609,
+      "title": "SEBI Retail IPO Allotment: How the Minimum-Lot Lottery System Works",
+      "link": "https://ipobulletin.com/2026/12/sebi-retail-ipo-allotment-minimum-lot.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 06:03:52 AM IST"
+    },
+    {
+      "id": 8697,
+      "title": "[LIVING UPDATE] SME Platform to Mainboard: SEBI Eligibility, Timelines & Retail Impact",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 06:03:52 AM IST"
+    },
+    {
+      "id": 9961,
+      "title": "[LIVING UPDATE] TMC Transformers IPO: ₹550 Cr Issue, ₹611–₹642 Price Band & Valuation",
+      "link": "https://ipocentral.in/tmc-transformers-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 06:03:52 AM IST"
+    },
+    {
       "id": 10602,
       "title": "8th Pay Commission Payout: What ₹3.8 Lakh Cr Math Means for Markets",
       "link": "https://ipobulletin.com/2026/12/8th-pay-commission-payout-what.html",
@@ -84,35 +105,35 @@
       "link": "https://ipocentral.in/integris-medtech-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-05 01:00:06 PM IST"
-    },
-    {
-      "id": 10536,
-      "title": "Gujarat Victory Forgings IPO: ₹142–₹152 Price Band, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/2026/12/gujarat-victory-forgings-ipo-price.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 11:59:19 AM IST"
-    },
-    {
-      "id": 9893,
-      "title": "[LIVING UPDATE] Integris Medtech IPO: ₹501 Cr Anchor Book, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/integris-medtech-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 11:59:19 AM IST"
-    },
-    {
-      "id": 10530,
-      "title": "Penny Stock Surge: Examining The ₹0.42 to ₹85.67 Move & Capital Risks",
-      "link": "https://ipobulletin.com/2026/12/penny-stock-surge-examining-move.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 10:58:36 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-06 04:58:46 AM IST",
+  "last_updated_at": "2026-12-06 06:03:52 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 04:58:46 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 06:03:52 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-06T11:33:52+05:30",
+      "outcome": "published",
+      "reason": "#9961, #8697, #10609",
+      "run_id": "47615450391",
+      "run_number": "2383",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 5,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 97,
+        "posts": [
+          9961,
+          8697,
+          10609
+        ]
+      }
+    },
     {
       "at": "2026-12-06T10:28:46+05:30",
       "outcome": "published",
@@ -1237,25 +1258,6 @@
         "candidates": 174,
         "posts": [
           10226
-        ]
-      }
-    },
-    {
-      "at": "2026-12-02T18:29:12+05:30",
-      "outcome": "published",
-      "reason": "#10219",
-      "run_id": "46886210087",
-      "run_number": "2320",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 179,
-        "posts": [
-          10219
         ]
       }
     }
