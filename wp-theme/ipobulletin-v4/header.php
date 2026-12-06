@@ -72,7 +72,7 @@ $market = ipob_get_live_market_status();
 			<?php endif; ?>
 		</div>
 		<div class="ticker-item" data-tooltip="Gold (COMEX futures, USD/oz) <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['gold_asof'] ?? $market['timestamp'] ) ); ?>" title="Gold (COMEX futures, USD/oz) <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['gold_asof'] ?? $market['timestamp'] ) ); ?>">
-			<span class="ticker-label">Gold (COMEX futures, USD/oz)</span>
+			<span class="ticker-label">Gold (USD/oz)</span>
 			<span class="ticker-val tnum"><?php echo ( ! empty( $market['gold'] ) && '—' !== $market['gold'] && 'Data updating' !== $market['gold'] ) ? ( '$' . esc_html( $market['gold'] ) ) : 'Data updating'; ?></span>
 			<?php if ( ! empty( $market['gold_chg'] ) ) : ?>
 				<?php $is_down = strpos( $market['gold_chg'], '-' ) === 0; ?>
@@ -80,7 +80,7 @@ $market = ipob_get_live_market_status();
 			<?php endif; ?>
 		</div>
 		<div class="ticker-item" data-tooltip="Brent (futures, USD/bbl) <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['crude_asof'] ?? $market['timestamp'] ) ); ?>" title="Brent (futures, USD/bbl) <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['crude_asof'] ?? $market['timestamp'] ) ); ?>">
-			<span class="ticker-label">Brent (futures, USD/bbl)</span>
+			<span class="ticker-label">Brent (USD/bbl)</span>
 			<span class="ticker-val tnum"><?php echo ( ! empty( $market['crude'] ) && '—' !== $market['crude'] && 'Data updating' !== $market['crude'] ) ? ( '$' . esc_html( $market['crude'] ) ) : 'Data updating'; ?></span>
 			<?php if ( ! empty( $market['crude_chg'] ) ) : ?>
 				<?php $is_down = strpos( $market['crude_chg'], '-' ) === 0; ?>
@@ -90,6 +90,10 @@ $market = ipob_get_live_market_status();
 		<div class="ticker-item" data-tooltip="USD / INR rate <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['usdinr_asof'] ?? $market['timestamp'] ) ); ?>" title="USD / INR rate <?php echo esc_attr( $mkt_closed ? '(' . ( $market['status_text'] ?? 'Last close' ) . ')' : 'as of ' . ( $market['usdinr_asof'] ?? $market['timestamp'] ) ); ?>">
 			<span class="ticker-label">USD / INR</span>
 			<span class="ticker-val tnum"><?php echo ( ! empty( $market['usdinr'] ) && '—' !== $market['usdinr'] && 'Data updating' !== $market['usdinr'] ) ? ( '₹' . esc_html( $market['usdinr'] ) ) : 'Data updating'; ?></span>
+			<?php if ( ! empty( $market['usdinr_chg'] ) ) : ?>
+				<?php $is_down = strpos( $market['usdinr_chg'], '-' ) === 0; ?>
+				<span class="ticker-delta <?php echo $is_down ? 'down' : 'up'; ?>"><?php echo esc_html( $market['usdinr_chg'] ); ?></span>
+			<?php endif; ?>
 		</div>
 	</div>
 </div>
