@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10582,
+      "title": "Social Worth Technologies IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/2026/12/social-worth-technologies-ipo-sebi.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 01:58:41 AM IST"
+    },
+    {
       "id": 8434,
       "title": "[LIVING UPDATE] IPO Valuation Explained: How RHP Basis for Issue Price Works",
       "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/shree-balajee-tapes-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-05 08:57:42 AM IST"
-    },
-    {
-      "id": 10507,
-      "title": "IPO KPI Disclosures: How SEBI Rules Protect Retail Investors",
-      "link": "https://ipobulletin.com/2026/12/ipo-kpi-disclosures-sebi-rules.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 08:03:39 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-05 04:04:11 PM IST",
+  "last_updated_at": "2026-12-06 01:58:41 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-05 04:04:11 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 01:58:41 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-06T07:28:41+05:30",
+      "outcome": "published",
+      "reason": "#10582",
+      "run_id": "47595630071",
+      "run_number": "2379",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 130,
+        "posts": [
+          10582
+        ]
+      }
+    },
     {
       "at": "2026-12-05T23:28:42+05:30",
       "outcome": "published",
@@ -1238,26 +1257,6 @@
         "posts": [
           10147,
           10200
-        ]
-      }
-    },
-    {
-      "at": "2026-12-02T14:32:22+05:30",
-      "outcome": "published",
-      "reason": "#9225, #10192",
-      "run_id": "46846031273",
-      "run_number": "2316",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 178,
-        "posts": [
-          9225,
-          10192
         ]
       }
     }

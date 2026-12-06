@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-21T07:59:16",
-   "slug": "max-healthcare-deepak-fertilisers-rally",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "142f278752603119",
-   "story": "ipo_open",
-   "sector": "healthcare",
-   "scene_id": "product:agri_inputs",
-   "setting": "in Lucknow",
-   "shot": "low-angle shot",
-   "light": "overcast monsoon light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a farmer's hands holding fertiliser granules over a green field",
-   "hint_source": "keyword",
-   "hint_sector": "agri_inputs",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "MAX HEALTHCARE, DEEPAK FERTILI \u00b7 IPO"
-  },
-  {
    "date": "2026-11-21T08:58:40",
    "slug": "hsbc-upgrades-fy27-earnings-indian",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "VERITAS FINANCE \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-06T01:58:35",
+   "slug": "social-worth-technologies-ipo-sebi",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "73bba9d93973e100",
+   "story": "ipo_open",
+   "sector": "fintech_payments",
+   "scene_id": "story:ipo_open:3",
+   "setting": "in Pune",
+   "shot": "wide establishing shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 3.149
+  "2026-12": 3.216
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 47
+  "2026-12": 48
  },
- "provider_seq": 576,
+ "provider_seq": 577,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
