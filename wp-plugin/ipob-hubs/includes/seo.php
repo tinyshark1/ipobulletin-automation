@@ -333,12 +333,43 @@ function ipob_hubs_publisher() {
 	);
 }
 
+/**
+ * Canonical Person author node for IPO hub pages.
+ *
+ * @return array
+ */
+function ipob_hubs_author_node() {
+	$base = untrailingslashit( home_url() );
+	return array(
+		'@type'       => 'Person',
+		'@id'         => "{$base}/author/rajesh-verma/#person",
+		'name'        => 'Rajesh Verma',
+		'jobTitle'    => 'Lead Financial Researcher & Editor',
+		'description' => 'Rajesh Verma is IPO Bulletin\'s lead financial researcher and editor, tracking Indian primary markets, SEBI filings, grey-market premiums and NSE/BSE listing gains since 2018.',
+		'url'         => "{$base}/author/rajesh-verma/",
+		'sameAs'      => array(
+			"{$base}/about-us/",
+		),
+	);
+}
+
+/**
+ * Build the JSON-LD @graph for the current hub/archive view.
+ *
+ * IPO detail pages (type=ipo): Article + FinancialProduct + BreadcrumbList.
+ * Archive / stock / index pages: CollectionPage + ItemList + BreadcrumbList (unchanged).
+ *
+ * @param array  $view Computed view from ipob_hubs_current_view().
+ * @param string $url  Canonical URL of the page.
+ * @return array Full JSON-LD payload (includes @context).
+ */
 function ipob_hubs_schema( $view, $url ) {
 	$name   = 'archive' === $view['type'] ? $view['title'] : $view['name'];
+	$base   = untrailingslashit( home_url() );
 	$crumbs = array( array( 'Home', home_url( '/' ) ) );
 	if ( 'ipo' === $view['type'] || 'archive' === $view['type'] ) {
 		$crumbs[] = array( 'IPOs', home_url( '/ipo/' ) );
-	} elseif ( 'ipob_stock' === $view['term']->taxonomy ) {
+	} elseif ( isset( $view['term'] ) && 'ipob_stock' === $view['term']->taxonomy ) {
 		$crumbs[] = array( 'Stocks', home_url( '/stock/' ) );
 	} else {
 		$crumbs[] = array( 'Indices', home_url( '/index/' ) );
@@ -347,6 +378,124 @@ function ipob_hubs_schema( $view, $url ) {
 		$crumbs[] = array( $name, $url );
 	}
 
+	$breadcrumb_node = array(
+		'@type'           => 'BreadcrumbList',
+		'@id'             => $url . '#breadcrumb',
+		'itemListElement' => array_map(
+			function ( $c, $i ) {
+				return array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => $c[0], 'item' => $c[1] );
+			},
+			$crumbs,
+			array_keys( $crumbs )
+		),
+	);
+
+	// ---- IPO detail hub: emit Article + FinancialProduct ----
+	if ( 'ipo' === $view['type'] ) {
+		$graph = array( $breadcrumb_node );
+
+		// Find the most-recent post tagged with this IPO term for dates.
+		$posts    = $view['posts'] ?? array();
+		$latest   = ! empty( $posts ) ? end( $posts ) : null;
+		$pub_date = $latest ? get_the_date( 'c', $latest ) : gmdate( 'c' );
+		$mod_date = $latest ? get_the_modified_date( 'c', $latest ) : gmdate( 'c' );
+
+		// Use term's last-modified post date if available; fall back to term creation date.
+		if ( ! $latest ) {
+			$term_obj = $view['term'] ?? null;
+			if ( $term_obj ) {
+				$pub_date = gmdate( 'c', (int) get_term_meta( $term_obj->term_id, '_ipob_created', true ) ?: time() );
+				$mod_date = $pub_date;
+			}
+		}
+
+		$description = $view['intro'] ?? $view['name'] . ' IPO — issue dates, price band, lot size, GMP and subscription status on IPO Bulletin.';
+
+		$graph[] = array(
+			'@type' => 'Article',
+			'@id'              => $url . '#article',
+			'isPartOf'         => array( '@id' => $url . '#page' ),
+			'headline'         => esc_html( $view['name'] ) . ': GMP Today, Issue Dates, Price Band, Lot Size, Subscription & Allotment Status',
+			'description'      => esc_html( $description ),
+			'mainEntityOfPage' => $url,
+			'datePublished'    => $pub_date,
+			'dateModified'     => $mod_date,
+			'inLanguage'       => 'en-IN',
+			'publisher'        => array( '@id' => "{$base}/#organization" ),
+			'author'           => ipob_hubs_author_node(),
+			'breadcrumb'       => array( '@id' => $url . '#breadcrumb' ),
+		);
+
+		// WebPage node so isPartOf resolves.
+		$graph[] = array(
+			'@type'      => 'WebPage',
+			'@id'        => $url . '#page',
+			'url'        => $url,
+			'name'       => esc_html( $name ),
+			'inLanguage' => 'en-IN',
+			'isPartOf'   => array( '@type' => 'WebSite', 'url' => home_url( '/' ), 'name' => get_bloginfo( 'name' ) ),
+		);
+
+		// FinancialProduct node — only when real price/lot data is available.
+		$b = $view['blocks'] ?? array();
+		if ( isset( $b['price'] ) ) {
+			$fp = array(
+				'@type'       => 'FinancialProduct',
+				'@id'         => $url . '#ipo-product',
+				'name'        => esc_html( $view['name'] ),
+				'description' => esc_html( $description ),
+				'url'         => $url,
+				'provider'    => array( '@id' => "{$base}/#organization" ),
+			);
+			if ( ! empty( $b['price']['price_low'] ) ) {
+				$fp['offers'] = array(
+					'@type'         => 'Offer',
+					'priceCurrency' => 'INR',
+					'lowPrice'      => (float) $b['price']['price_low'],
+					'highPrice'     => (float) $b['price']['price_high'],
+					'description'   => 'Price band per share',
+				);
+			}
+			if ( ! empty( $b['price']['lot_size'] ) ) {
+				$fp['additionalProperty'][] = array(
+					'@type' => 'PropertyValue',
+					'name'  => 'Lot Size',
+					'value' => (int) $b['price']['lot_size'],
+				);
+			}
+			// Issue dates as additionalProperty.
+			$date_labels = array(
+				'open_date'      => 'Opening Date',
+				'close_date'     => 'Closing Date',
+				'allotment_date' => 'Allotment Date',
+				'listing_date'   => 'Listing Date',
+			);
+			foreach ( $date_labels as $key => $label ) {
+				if ( ! empty( $view['dates'][ $key ] ) ) {
+					$fp['additionalProperty'][] = array(
+						'@type' => 'PropertyValue',
+						'name'  => $label,
+						'value' => esc_html( $view['dates'][ $key ] ),
+					);
+				}
+			}
+			if ( isset( $b['listing']['issue_price'] ) && $b['listing']['issue_price'] > 0 ) {
+				$fp['additionalProperty'][] = array(
+					'@type' => 'PropertyValue',
+					'name'  => 'Issue Price',
+					'value' => (float) $b['listing']['issue_price'],
+				);
+			}
+			$graph[] = $fp;
+		}
+
+		return array(
+			'@context' => 'https://schema.org',
+			'@graph'   => $graph,
+		);
+	}
+
+	// ---- Archive / stock / index hub: original CollectionPage + ItemList ----
 	$list = array();
 	if ( 'archive' === $view['type'] ) {
 		foreach ( array_slice( $view['items'], 0, 100 ) as $i => $it ) {
@@ -372,17 +521,7 @@ function ipob_hubs_schema( $view, $url ) {
 				'breadcrumb' => array( '@id' => $url . '#breadcrumb' ),
 				'mainEntity' => array( '@type' => 'ItemList', 'numberOfItems' => count( $list ), 'itemListElement' => $list ),
 			),
-			array(
-				'@type'           => 'BreadcrumbList',
-				'@id'             => $url . '#breadcrumb',
-				'itemListElement' => array_map(
-					function ( $c, $i ) {
-						return array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => $c[0], 'item' => $c[1] );
-					},
-					$crumbs,
-					array_keys( $crumbs )
-				),
-			),
+			$breadcrumb_node,
 		),
 	);
 }
@@ -398,6 +537,24 @@ add_action( 'wp_head', function () {
 	}
 	echo '<script type="application/ld+json">' . wp_json_encode( ipob_hubs_schema( $view, $url ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 }, 30 );
+
+// ---- P0-1: og:type=article + article:published_time / article:modified_time + meta name="author" for IPO hubs.
+add_action( 'wp_head', function () {
+	$view = ipob_hubs_current_view();
+	if ( ! $view || 'ipo' !== $view['type'] ) {
+		return;
+	}
+	// Find the most-recent post for dates.
+	$posts    = $view['posts'] ?? array();
+	$latest   = ! empty( $posts ) ? end( $posts ) : null;
+	$pub_iso  = $latest ? get_the_date( 'c', $latest ) : gmdate( 'c' );
+	$mod_iso  = $latest ? get_the_modified_date( 'c', $latest ) : gmdate( 'c' );
+
+	echo '<meta property="og:type" content="article" />' . "\n";
+	echo '<meta property="article:published_time" content="' . esc_attr( $pub_iso ) . '" />' . "\n";
+	echo '<meta property="article:modified_time" content="' . esc_attr( $mod_iso ) . '" />' . "\n";
+	echo '<meta name="author" content="Rajesh Verma" />' . "\n";
+}, 31 );
 
 // ---- Sitemap cleanup (1.3.1): exclude noindex hub terms and 301-redirected legacy slugs from XML sitemaps.
 const IPOB_HUBS_REDIRECTED_PAGE_SLUGS = array(
@@ -453,6 +610,55 @@ add_filter( 'aioseo_sitemap_terms', function ( $terms ) {
 		)
 	);
 }, 20 );
+
+// ---- P1-3: Real lastmod dates for ipob_ipo and ipob_stock sitemaps.
+// AIOSEO's wpSitemapIndexTerms / wpSitemapTerm filters let us inject lastmod per term.
+add_filter( 'aioseo_sitemap_term', function ( $term_data, $term ) {
+	if ( ! is_array( $term_data ) || ! ( $term instanceof WP_Term ) ) {
+		return $term_data;
+	}
+	if ( ! in_array( $term->taxonomy, array( 'ipob_ipo', 'ipob_stock' ), true ) ) {
+		return $term_data;
+	}
+
+	// Find the most recently modified post in this term.
+	$q = new WP_Query(
+		array(
+			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'posts_per_page'      => 1,
+			'orderby'             => 'modified',
+			'order'               => 'DESC',
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+			'tax_query'           => array(
+				array(
+					'taxonomy' => $term->taxonomy,
+					'field'    => 'term_id',
+					'terms'    => $term->term_id,
+				),
+			),
+		)
+	);
+
+	if ( $q->have_posts() ) {
+		$post = $q->posts[0];
+		$lastmod = get_post_modified_time( 'c', true, $post );
+		if ( $lastmod ) {
+			$term_data['lastmod'] = $lastmod;
+		}
+	}
+
+	// Raise priority for open/upcoming IPOs.
+	if ( 'ipob_ipo' === $term->taxonomy ) {
+		$meta_status = get_term_meta( $term->term_id, 'ipob_status', true );
+		if ( in_array( $meta_status, array( 'open', 'upcoming' ), true ) ) {
+			$term_data['priority'] = '0.9';
+		}
+	}
+
+	return $term_data;
+}, 10, 2 );
 
 add_filter( 'aioseo_sitemap_posts', function ( $posts ) {
 	if ( ! is_array( $posts ) ) {

@@ -4,7 +4,7 @@ on:
   schedule:
     # Hourly at :07 IST (01:37 UTC) from 07:07 to 20:07 IST (01:37 to 14:37 UTC) = 14 slots/day.
     # 14 hourly slots: max 8 NEW articles, 6 living-article updates; nothing after 20:30 IST.
-    - cron: '37 1-14 * * *'
+    - cron: '37 1-17 * * *'
   workflow_dispatch:
     inputs:
       topic:

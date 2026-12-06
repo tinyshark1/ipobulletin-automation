@@ -17,9 +17,9 @@ def _fail_if_gemini_called(*a, **k):
     raise AssertionError("Gemini text must not be called when the budget cap is reached")
 
 
-def test_budget_default_is_10(monkeypatch):
+def test_budget_default_is_30(monkeypatch):
     monkeypatch.delenv("GEMINI_TEXT_MONTHLY_BUDGET_USD", raising=False)
-    assert TG.get_monthly_text_budget() == 10.0
+    assert TG.get_monthly_text_budget() == 30.0
 
 
 def test_cap_reached_skips_gemini_and_claude_only_when_enabled(tmp_path, monkeypatch, capsys):

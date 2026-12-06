@@ -189,7 +189,13 @@ def wait_until_ist(target_time_str: str, now_provider=None, sleep_fn=time.sleep)
     if now_provider is None:
         now_provider = lambda: _dt.datetime.now(mb.IST)
 
-    max_wait_seconds = 20 * 60
+    # GitHub Actions scheduled (`on: schedule`) runs for this workflow have been observed starting
+    # 3-6.5h later than their nominal cron time, so the runner can land anywhere from ~05:00 to
+    # ~08:15 IST. A short cap here (previously 20 min) left most early starts unable to reach the
+    # 07:30 IST send target, which combined with check_window() running *before* this wait (see
+    # main()) caused most days to skip sending entirely. Default to 3h of headroom; override via
+    # BRIEF_MAX_WAIT_SECONDS if needed. Pair with a matching `timeout-minutes` in the workflow.
+    max_wait_seconds = int(os.getenv("BRIEF_MAX_WAIT_SECONDS", str(3 * 60 * 60)))
     start_monotonic = time.monotonic()
 
     while True:
@@ -310,7 +316,7 @@ def main(argv=None) -> int:
     ap.add_argument("--wait-until-ist", help="HH:MM in IST; sleeps checking every 15s until this time before sending (max 20 min)")
     args = ap.parse_args(argv)
 
-    now = None
+    explicit_now = bool(args.now) or bool(os.getenv('MORNING_BRIEF_NOW'))
     if args.now:
         now = _dt.datetime.fromisoformat(args.now)
     elif os.getenv('MORNING_BRIEF_NOW'):
@@ -319,6 +325,19 @@ def main(argv=None) -> int:
         now = _dt.datetime.now(mb.IST)
     now = now if now.tzinfo else now.replace(tzinfo=mb.IST)
     now = now.astimezone(mb.IST)
+
+    force = args.force or truthy(os.getenv("FORCE"))
+
+    # Wait for the target send time BEFORE collecting content / checking the send window, not after.
+    # Previously this wait happened only after check_window() had already passed, so a run that
+    # started before the window (e.g. GitHub's scheduled trigger firing hours early) was rejected
+    # as "outside window" immediately and never got a chance to wait for 07:30 IST at all. Skipped
+    # for explicit --now/MORNING_BRIEF_NOW (tests, backdated previews) so those stay deterministic.
+    target_send_ist = args.wait_until_ist or os.getenv("BRIEF_SEND_AT_IST")
+    if args.send and target_send_ist and not force and not explicit_now:
+        wait_until_ist(target_send_ist)
+        now = _dt.datetime.now(mb.IST)
+
     brief = mb.collect(now, weekly=args.weekly)
     ensure_fresh_post_first(brief, now)
     kind = "weekly" if args.weekly else "brief"
@@ -338,8 +357,6 @@ def main(argv=None) -> int:
     sent_file = Path(os.getenv("BRIEF_SENT_LOG") or (out / ".sent_dates.json"))
     ist_date = now.date().isoformat()
 
-    force = args.force or truthy(os.getenv("FORCE"))
-
     if args.send:
         ok_win, win_msg = check_window(now, weekly=args.weekly, force=force)
         if not ok_win:
@@ -357,10 +374,6 @@ def main(argv=None) -> int:
     (out / f"{stem}.txt").write_text(text_out, encoding="utf-8")
     summary["subject"] = subj
     summary["html_bytes"] = len(html_out.encode())
-
-    target_send_ist = args.wait_until_ist or os.getenv("BRIEF_SEND_AT_IST")
-    if args.send and target_send_ist:
-        wait_until_ist(target_send_ist)
 
     if not args.send:
         return finish("rendered only (no --send)")

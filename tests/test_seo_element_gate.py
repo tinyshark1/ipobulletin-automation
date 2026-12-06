@@ -197,3 +197,50 @@ def test_ipo_calendar_updater_utility_page_titles():
         assert len(clean) <= 50, f"Utility page push title too long ({len(clean)} chars): '{clean}'"
 
 
+def test_build_focus_keyword_and_wp_payload(monkeypatch):
+    """Verify focus keyword generation and AIOSEO REST payload wiring in publish_post."""
+    import json
+    from unittest.mock import MagicMock
+    from quality.seo_element_gate import build_focus_keyword
+    from publisher import wp_client
+
+    assert build_focus_keyword("Hero Motors IPO GMP Today", entity="Hero Motors Limited", category="GMP Updates") == "Hero Motors IPO GMP"
+    assert build_focus_keyword("Apex Solar Allotment Status", entity="Apex Solar Pvt. Ltd.", category="IPO News") == "Apex Solar IPO allotment"
+    assert build_focus_keyword("SEBI F&O Expiry Overhaul: CAS Shift Explained", entity="", category="Market Analysis") == "SEBI F&O Expiry Overhaul"
+
+    captured = {}
+
+    class DummyResp:
+        def __init__(self, body):
+            self._body = body
+
+        def read(self):
+            return json.dumps(self._body).encode("utf-8")
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setattr(wp_client, "get_or_create_category", lambda name: 7)
+
+    def fake_urlopen(req, timeout=30):
+        captured["payload"] = json.loads(req.data.decode("utf-8"))
+        return DummyResp({"id": 999, "link": "https://ipobulletin.com/news/test/"})
+
+    monkeypatch.setattr(wp_client.urllib.request, "urlopen", fake_urlopen)
+    res = wp_client.publish_post(
+        title="Hero Motors IPO GMP Today",
+        content_html="<p>Test</p>",
+        category_name="GMP Updates",
+        tags=[],
+        excerpt="Hero Motors IPO GMP today and price band details.",
+        status="draft",
+        focus_keyword="Hero Motors IPO GMP",
+    )
+    assert res and res["id"] == 999
+    assert captured["payload"]["aioseo_meta_data"]["keyphrases"]["focus"]["keyphrase"] == "Hero Motors IPO GMP"
+
+
+

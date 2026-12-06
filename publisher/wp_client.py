@@ -245,6 +245,7 @@ def publish_post(
     featured_media_id: Optional[int] = None,
     status: str = PUBLISH_STATUS,
     slug: Optional[str] = None,
+    focus_keyword: str = "",
 ) -> Optional[Dict[str, Any]]:
     """Creates a new post on ipobulletin.com via WordPress REST API."""
     url = f"{WP_URL}/wp-json/wp/v2/posts"
@@ -270,6 +271,12 @@ def publish_post(
 
     if featured_media_id:
         payload["featured_media"] = featured_media_id
+
+    if focus_keyword:
+        payload["aioseo_meta_data"] = {
+            "keyphrases": {"focus": {"keyphrase": focus_keyword.strip()}},
+            "description": excerpt or title,
+        }
 
     try:
         data = json.dumps(payload).encode("utf-8")

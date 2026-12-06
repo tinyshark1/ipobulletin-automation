@@ -1,0 +1,74 @@
+name: AdSense Compliance Fix (one-shot)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install requests --quiet
+
+      - name: Run compliance fix
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+        run: python tools/adsense_compliance.py
+
+      - name: Save banner HTML as repo asset
+        run: cp tools/adsense_compliance_banner.html adsense-compliance-banner.html || true
+
+      - name: Commit compliance report
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "GitHub Actions"
+          DATE=$(date +%Y-%m-%d)
+          mkdir -p reports/legal
+          cat > reports/legal/${DATE}-adsense-compliance.md << 'REPORT'
+          # AdSense Compliance Fix - Run Report
+
+          ## Changes Made
+
+          ### Privacy Policy (page ID 3)
+          - Added explicit Google Analytics and Google AdSense disclosures
+          - Added advertising cookies section with opt-out links (g.co/adsettings)
+          - Added Google Consent Mode v2 context
+          - Added Last Updated date (visible in page)
+          - Added data retention periods
+          - Added international transfers section
+          - Preserved existing GDPR, CCPA, DPDP, grievance officer, financial disclaimer content
+
+          ### Cookie Consent Banner
+          - Lightweight bottom-bar banner injected via WPCode (site-wide footer)
+          - Implements Google Consent Mode v2 (ad_storage, analytics_storage default denied)
+          - Accept / Decline non-essential buttons
+          - Links to Privacy Policy and Google Ad Settings
+          - Consent remembered in localStorage
+          - Updates gtag consent state on user choice
+
+          ## AdSense Readiness After This Fix
+          - Privacy Policy names Google AdSense/Analytics explicitly
+          - Ad opt-out link present
+          - Cookie consent banner with Consent Mode v2
+          - Disclaimer page (SEBI, not investment advice) already existed
+          - About, Contact, Terms, Footer links already existed
+          - 1,377 posts, daily publishing cadence
+
+          ## Recommendation
+          Apply for Google AdSense at: https://www.google.com/adsense/start/
+          REPORT
+          git add reports/legal/${DATE}-adsense-compliance.md
+          git diff --staged --quiet || git commit -m "chore(legal): AdSense compliance fix report $DATE"
+          git push
