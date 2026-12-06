@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10651,
+      "title": "IPO Bid Modification: Step-by-Step Rules to Revise or Cancel Bids",
+      "link": "https://ipobulletin.com/2026/12/ipo-bid-modification-step-by-step-rules.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 11:03:56 AM IST"
+    },
+    {
+      "id": 8697,
+      "title": "[LIVING UPDATE] SME Migration to Mainboard: SEBI Rules, Eligibility Criteria & Process Explained",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 11:03:56 AM IST"
+    },
+    {
+      "id": 9621,
+      "title": "[LIVING UPDATE] Swara Baby Products IPO: Issue Trimmed to ₹632 Cr on 0.70x Bids",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9OMnVTcVhVYXNHaFJzWnBJUmJiT0NaY3RVbXowazI1VENmZTlWV2JMUUJUanJuYWNfRF9ERndSYkJURTRFZ3VUTExKOXo5Y3BPSmlyYUl1TmdWaFlj?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 11:03:56 AM IST"
+    },
+    {
       "id": 10643,
       "title": "Bharti Airtel Share Price: Axis Projects 23% Upside on Earnings",
       "link": "https://ipobulletin.com/2026/12/bharti-airtel-share-price-axis.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/8th-pay-commission-payout-what.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-06 04:58:46 AM IST"
-    },
-    {
-      "id": 10595,
-      "title": "Oracle Stock Tumbles to 3-Year Low: Credit Default Swaps & Yields Surge",
-      "link": "https://ipobulletin.com/2026/12/oracle-stock-tumbles-3-year-low.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 04:00:30 AM IST"
-    },
-    {
-      "id": 9621,
-      "title": "[LIVING UPDATE] Swara Baby Products IPO: ₹800 Cr Issue Secures 0.70x Demand on Final Bidding Day",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9OMnVTcVhVYXNHaFJzWnBJUmJiT0NaY3RVbXowazI1VENmZTlWV2JMUUJUanJuYWNfRF9ERndSYkJURTRFZ3VUTExKOXo5Y3BPSmlyYUl1TmdWaFlj?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 04:00:30 AM IST"
-    },
-    {
-      "id": 10588,
-      "title": "Jensen Huang US Senate Hearing: Chip Export Scrutiny & Tech Impact",
-      "link": "https://ipobulletin.com/2026/12/jensen-huang-us-senate-hearing.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 02:58:18 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-06 09:59:18 AM IST",
+  "last_updated_at": "2026-12-06 11:03:56 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 09:59:18 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 11:03:56 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-06T16:33:57+05:30",
+      "outcome": "published",
+      "reason": "#9621, #8697, #10651",
+      "run_id": "47641110213",
+      "run_number": "2389",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 5,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 98,
+        "posts": [
+          9621,
+          8697,
+          10651
+        ]
+      }
+    },
     {
       "at": "2026-12-06T15:29:18+05:30",
       "outcome": "published",
@@ -1237,25 +1258,6 @@
         "candidates": 178,
         "posts": [
           9818
-        ]
-      }
-    },
-    {
-      "at": "2026-12-03T09:28:36+05:30",
-      "outcome": "published",
-      "reason": "#10265",
-      "run_id": "47031485301",
-      "run_number": "2327",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          10265
         ]
       }
     }
