@@ -7,10 +7,18 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-// Add canonical link for SEO consolidation
-add_action( 'wp_head', function() {
-	echo '<link rel="canonical" href="' . esc_url( home_url( '/open-ipos/' ) ) . '" />' . "\n";
-}, 1 );
+// Consolidate canonical to /open-ipos without duplicating AIOSEO's canonical tag
+add_filter( 'aioseo_canonical_url', function() {
+	return untrailingslashit( home_url( '/open-ipos' ) );
+}, 99 );
+add_filter( 'get_canonical_url', function() {
+	return untrailingslashit( home_url( '/open-ipos' ) );
+}, 99 );
+if ( ! defined( 'AIOSEO_VERSION' ) ) {
+	add_action( 'wp_head', function() {
+		echo '<link rel="canonical" href="' . esc_url( untrailingslashit( home_url( '/open-ipos' ) ) ) . '" />' . "\n";
+	}, 1 );
+}
 
 get_header();
 
