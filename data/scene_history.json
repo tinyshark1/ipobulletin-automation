@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-21T15:02:08",
-   "slug": "sebi-ipo-approval-validity-12-month",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0f0f0e070d393300",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "story:guide:0",
-   "setting": "in Surat",
-   "shot": "low-angle shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-22T01:59:15",
    "slug": "j-packaging-ipo-drhp-filing",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SPICEJET SHARE PRICE & Q4 LOSS \u00b7 Q4 RESULTS"
+  },
+  {
+   "date": "2026-12-06T09:59:12",
+   "slug": "bharti-airtel-share-price-axis",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2b5e6c1d0b4ad7e6",
+   "story": "results",
+   "sector": "telecom",
+   "scene_id": "product:telecom",
+   "setting": "in Kochi",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "telecom network operations center with glowing fiber optic server racks and monitoring screens",
+   "hint_source": "profile",
+   "hint_sector": "telecom",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BHARTI AIRTEL SHARE PRICE \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 3.551
+  "2026-12": 3.618
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 53
+  "2026-12": 54
  },
- "provider_seq": 582,
+ "provider_seq": 583,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0268
+  "2026-12": 0.0278
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 34,
-   "profile": 22
+   "vision": 35,
+   "profile": 23
   }
  }
 }

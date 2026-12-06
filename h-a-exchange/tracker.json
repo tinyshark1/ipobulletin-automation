@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10643,
+      "title": "Bharti Airtel Share Price: Axis Projects 23% Upside on Earnings",
+      "link": "https://ipobulletin.com/2026/12/bharti-airtel-share-price-axis.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 09:59:18 AM IST"
+    },
+    {
       "id": 10635,
       "title": "SpiceJet Share Price & Q4 Loss: ₹705 Cr Deficit, ₹5,500 Cr Capital Plan",
       "link": "https://ipobulletin.com/2026/12/spicejet-share-price-q4-loss.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/jensen-huang-us-senate-hearing.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-06 02:58:18 AM IST"
-    },
-    {
-      "id": 10582,
-      "title": "Social Worth Technologies IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/2026/12/social-worth-technologies-ipo-sebi.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 01:58:41 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-06 08:58:40 AM IST",
+  "last_updated_at": "2026-12-06 09:59:18 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 08:58:40 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 09:59:18 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-06T15:29:18+05:30",
+      "outcome": "published",
+      "reason": "#10643",
+      "run_id": "47635765158",
+      "run_number": "2388",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 99,
+        "posts": [
+          10643
+        ]
+      }
+    },
     {
       "at": "2026-12-06T14:55:32+05:30",
       "outcome": "not_due",
@@ -1237,25 +1256,6 @@
         "candidates": 177,
         "posts": [
           10265
-        ]
-      }
-    },
-    {
-      "at": "2026-12-03T08:28:44+05:30",
-      "outcome": "published",
-      "reason": "#10259",
-      "run_id": "47023723552",
-      "run_number": "2326",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 173,
-        "posts": [
-          10259
         ]
       }
     }
