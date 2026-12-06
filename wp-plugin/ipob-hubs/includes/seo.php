@@ -52,10 +52,8 @@ add_filter( 'document_title_parts', function ( $parts ) {
 	if ( ! $view ) {
 		return $parts;
 	}
-	if ( 'ipo' === $view['type'] ) {
-		$parts['title'] = $view['name'] . ': GMP Today, Issue Dates, Price Band, Lot Size, Subscription & Allotment Status';
-	} elseif ( 'simple' === $view['type'] ) {
-		$parts['title'] = $view['name'] . ': Share Price, Live NSE/BSE News, Financial Results & Valuation Analysis';
+	if ( 'ipo' === $view['type'] || 'simple' === $view['type'] ) {
+		$parts = array( 'title' => ipob_hubs_view_document_title( $view ) );
 	} else {
 		// /ipo/ archive views run on index.php, so WordPress (and SEO plugins) treat them as the front page and
 		// would add the site tagline: replace the whole title.
@@ -156,13 +154,30 @@ function ipob_hubs_archive_description( $view ) {
 	);
 }
 
+function ipob_hubs_clean_hub_name( $name ) {
+	$clean = trim( preg_replace( '/\s+(IPO|Limited|Ltd\.?|Pvt\.?\s*Ltd\.?)\b/i', '', (string) $name ) );
+	return $clean ?: $name;
+}
+
 function ipob_hubs_view_document_title( $view ) {
-	$sep = apply_filters( 'document_title_separator', '-' );
 	if ( 'ipo' === $view['type'] ) {
-		return $view['name'] . ': GMP Today, Issue Dates, Price Band, Lot Size, Subscription & Allotment Status ' . $sep . ' ' . get_bloginfo( 'name', 'display' );
+		$clean = ipob_hubs_clean_hub_name( $view['name'] );
+		$t     = $clean . ' IPO: GMP, Dates, Price Band';
+		if ( mb_strlen( $t ) > 60 ) {
+			$t = $clean . ' IPO: GMP & Dates';
+		}
+		if ( mb_strlen( $t ) > 60 ) {
+			$t = rtrim( mb_substr( $clean, 0, 48 ), ' ,.-' ) . ' IPO: GMP';
+		}
+		return $t;
 	}
 	if ( 'simple' === $view['type'] ) {
-		return $view['name'] . ': Share Price, Live NSE/BSE News, Financial Results & Valuation Analysis ' . $sep . ' ' . get_bloginfo( 'name', 'display' );
+		$clean = ipob_hubs_clean_hub_name( $view['name'] );
+		$t     = $clean . ': Share Price & Updates';
+		if ( mb_strlen( $t ) > 60 ) {
+			$t = rtrim( mb_substr( $clean, 0, 42 ), ' ,.-' ) . ': Price & News';
+		}
+		return $t;
 	}
 	return ipob_hubs_archive_document_title( $view );
 }
@@ -243,28 +258,44 @@ add_filter( 'aioseo_canonical_url', function ( $url ) {
 /** AIOSEO Open Graph / Twitter tags: the same title, description and URL as the page. */
 $ipob_hubs_archive_social = function ( $tags ) {
 	if ( ! is_array( $tags ) ) {
-		return $tags;
+		$tags = array();
 	}
+	$default_img = home_url( '/wp-content/themes/ipobulletin-v4/assets/logo-icon.png' );
 	$view = ipob_hubs_current_view();
 	if ( $view ) {
 		$title     = ipob_hubs_view_document_title( $view );
 		$desc      = ipob_hubs_view_description( $view );
 		$canonical = 'archive' === $view['type'] ? ipob_hubs_archive_canonical( $view['filters'] ) : get_term_link( $view['term'] );
 		if ( ! is_wp_error( $canonical ) ) {
-			foreach ( array( 'og:title' => $title, 'twitter:title' => $title, 'og:description' => $desc, 'twitter:description' => $desc, 'og:url' => $canonical ) as $k => $v ) {
-				if ( array_key_exists( $k, $tags ) ) {
-					$tags[ $k ] = $v;
-				}
+			$tags['og:title']            = $title;
+			$tags['twitter:title']       = $title;
+			$tags['og:description']      = $desc;
+			$tags['twitter:description']  = $desc;
+			$tags['og:url']              = $canonical;
+			$tags['og:type']             = 'website';
+			$tags['twitter:card']        = 'summary_large_image';
+			if ( empty( $tags['og:image'] ) ) {
+				$tags['og:image'] = $default_img;
+			}
+			if ( empty( $tags['twitter:image'] ) ) {
+				$tags['twitter:image'] = $default_img;
 			}
 		}
 		return $tags;
 	}
 	$core = ipob_hubs_core_page_seo();
 	if ( $core ) {
-		foreach ( array( 'og:title' => $core['title'], 'twitter:title' => $core['title'], 'og:description' => $core['description'], 'twitter:description' => $core['description'] ) as $k => $v ) {
-			if ( array_key_exists( $k, $tags ) ) {
-				$tags[ $k ] = $v;
+		$tags['og:title']            = $core['title'];
+		$tags['twitter:title']       = $core['title'];
+		$tags['og:description']      = $core['description'];
+		$tags['twitter:description']  = $core['description'];
+		$tags['og:type']             = 'website';
+		$tags['twitter:card']        = 'summary_large_image';
+		if ( empty( $tags['og:image'] ) ) {
+			$tags['og:image'] = $default_img;
 			}
+		if ( empty( $tags['twitter:image'] ) ) {
+			$tags['twitter:image'] = $default_img;
 		}
 	}
 	return $tags;
@@ -538,8 +569,11 @@ const IPOB_HUBS_REDIRECTED_CATEGORY_SLUGS = array(
 );
 
 function ipob_hubs_is_term_indexable( $term ) {
-	if ( ! ( $term instanceof WP_Term ) ) {
+	if ( ! is_object( $term ) ) {
 		return true;
+	}
+	if ( 'ipob_term' === $term->taxonomy ) {
+		return (int) $term->count > 0;
 	}
 	if ( 'ipob_ipo' === $term->taxonomy ) {
 		$v = ipob_hubs_ipo_view( $term );
@@ -1019,6 +1053,129 @@ add_action( 'template_redirect', function () {
 		return $html;
 	} );
 }, 0 );
+
+// ---- Robots.txt: Disallow /?s= while preserving sitemaps and API endpoints
+add_filter( 'robots_txt', function ( $output, $public ) {
+	$rule = "Disallow: /?s=\nDisallow: /*?s=\n";
+	if ( false === strpos( $output, 'Disallow: /?s=' ) ) {
+		$output .= $rule;
+	}
+	return $output;
+}, 20, 2 );
+
+// ---- Company Page & Hub SEO Sanitizer: Enforce exactly 1 meta description, 1 canonical,
+// full OG & Twitter card tags, and exactly 1 BreadcrumbList, 1 Organization, 1 WebSite in schema.
+add_action( 'template_redirect', function () {
+	if ( is_admin() ) {
+		return;
+	}
+	$view = ipob_hubs_current_view();
+	if ( ! $view ) {
+		return;
+	}
+	ob_start( function ( $html ) use ( $view ) {
+		// 1. Enforce Title <= 60 chars
+		$target_title = ipob_hubs_view_document_title( $view );
+		$html         = preg_replace(
+			'#<title[^>]*>.*?</title>#is',
+			'<title>' . esc_html( $target_title ) . '</title>',
+			$html,
+			1
+		);
+
+		// 2. Deduplicate <link rel="canonical"> to exactly 1
+		$canon_url = ( 'archive' === $view['type'] ) ? ipob_hubs_archive_canonical( $view['filters'] ) : get_term_link( $view['term'] );
+		if ( ! is_wp_error( $canon_url ) ) {
+			$html = preg_replace( '#<link[^>]+rel=["\']canonical["\'][^>]*>\s*#i', '', $html );
+			$html = preg_replace(
+				'#(<head[^>]*>)#i',
+				'$1' . "\n" . '<link rel="canonical" href="' . esc_url( $canon_url ) . '" />',
+				$html,
+				1
+			);
+		}
+
+		// 3. Deduplicate <meta name="description"> to exactly 1
+		$target_desc = ipob_hubs_view_description( $view );
+		$html        = preg_replace( '#<meta[^>]+name=["\']description["\'][^>]*>\s*#i', '', $html );
+		$html        = preg_replace(
+			'#(<head[^>]*>)#i',
+			'$1' . "\n" . '<meta name="description" content="' . esc_attr( $target_desc ) . '" />',
+			$html,
+			1
+		);
+
+		// 4. Ensure complete OpenGraph and Twitter tags in <head>
+		$og_tags = array(
+			'og:title'            => $target_title,
+			'og:description'      => $target_desc,
+			'og:type'             => 'website',
+			'og:url'              => ! is_wp_error( $canon_url ) ? $canon_url : '',
+			'og:image'            => home_url( '/wp-content/themes/ipobulletin-v4/assets/logo-icon.png' ),
+			'twitter:card'        => 'summary_large_image',
+			'twitter:title'       => $target_title,
+			'twitter:description' => $target_desc,
+			'twitter:image'       => home_url( '/wp-content/themes/ipobulletin-v4/assets/logo-icon.png' ),
+		);
+		$injections = '';
+		foreach ( $og_tags as $prop => $val ) {
+			if ( false === strpos( $prop, 'twitter:' ) ) {
+				if ( ! preg_match( '#<meta[^>]+property=["\']' . preg_quote( $prop, '#' ) . '["\']#i', $html ) ) {
+					$injections .= '<meta property="' . esc_attr( $prop ) . '" content="' . esc_attr( $val ) . '" />' . "\n";
+				}
+			} else {
+				if ( ! preg_match( '#<meta[^>]+name=["\']' . preg_quote( $prop, '#' ) . '["\']#i', $html ) ) {
+					$injections .= '<meta name="' . esc_attr( $prop ) . '" content="' . esc_attr( $val ) . '" />' . "\n";
+				}
+			}
+		}
+		if ( $injections ) {
+			$html = preg_replace( '#(<head[^>]*>)#i', '$1' . "\n" . $injections, $html, 1 );
+		}
+
+		// 5. JSON-LD Schema Deduplication: 1 BreadcrumbList, 1 Organization, 1 WebSite, keeping Event & FAQPage
+		$seen_types = array();
+		$html = preg_replace_callback(
+			'#<script\s+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>#is',
+			function ( $m ) use ( &$seen_types ) {
+				$raw = trim( $m[1] );
+				$data = json_decode( $raw, true );
+				if ( ! is_array( $data ) ) {
+					return $m[0];
+				}
+				if ( ! isset( $data['@graph'] ) ) {
+					$stype = $data['@type'] ?? '';
+					if ( in_array( $stype, array( 'Event', 'FAQPage' ), true ) ) {
+						return $m[0];
+					}
+					if ( in_array( $stype, array( 'BreadcrumbList', 'Organization', 'NewsMediaOrganization', 'WebSite', 'CollectionPage' ), true ) ) {
+						if ( isset( $seen_types[ $stype ] ) ) {
+							return '';
+						}
+						$seen_types[ $stype ] = true;
+					}
+					return $m[0];
+				}
+				if ( isset( $seen_types['has_primary_graph'] ) ) {
+					return '';
+				}
+				$seen_types['has_primary_graph'] = true;
+				foreach ( $data['@graph'] as $node ) {
+					if ( is_array( $node ) && ! empty( $node['@type'] ) ) {
+						$types = is_array( $node['@type'] ) ? $node['@type'] : array( $node['@type'] );
+						foreach ( $types as $t ) {
+							$seen_types[ $t ] = true;
+						}
+					}
+				}
+				return $m[0];
+			},
+			$html
+		);
+
+		return $html;
+	} );
+}, 1 );
 
 // ---- IndexNow Key Verification Endpoint:
 // Serves the official IndexNow verification key 8b214e03477da894176ae9ff4afc0556 as text/plain.
