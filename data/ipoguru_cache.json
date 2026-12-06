@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-05T22:18:47.443356+05:30",
-    "last_call_timestamp": "2026-12-05T22:18:47.443356+05:30",
-    "calls_today": 3,
-    "call_date_ist": "2026-12-05",
+    "updated_at": "2026-12-06T14:20:26.083300+05:30",
+    "last_call_timestamp": "2026-12-06T14:20:26.083300+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-12-06",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -15,8 +15,8 @@
       "ipos": 6,
       "gmp": 6
     },
-    "calendar_date_ist": "2026-12-05",
-    "calendar_updated_at": "2026-12-05T14:28:52.984467+05:30",
+    "calendar_date_ist": "2026-12-06",
+    "calendar_updated_at": "2026-12-06T14:19:24.083300+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
@@ -35,8 +35,8 @@
         "kostak": null,
         "subject_to_sauda": "600,,8400",
         "estimated_listing_price": 674,
-        "updated_at": "2026-12-05T16:42:07.000000Z",
-        "updated_at_label": "05 Dec 2026, 10:12 PM IST"
+        "updated_at": "2026-12-06T08:18:06.000000Z",
+        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
       }
     },
     {
@@ -54,8 +54,8 @@
         "kostak": null,
         "subject_to_sauda": "100,,1400",
         "estimated_listing_price": 177.5,
-        "updated_at": "2026-12-05T16:42:06.000000Z",
-        "updated_at_label": "05 Dec 2026, 10:12 PM IST"
+        "updated_at": "2026-12-06T08:18:05.000000Z",
+        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
       }
     },
     {
@@ -73,8 +73,8 @@
         "kostak": null,
         "subject_to_sauda": "400,,5600",
         "estimated_listing_price": 487,
-        "updated_at": "2026-12-05T16:42:06.000000Z",
-        "updated_at_label": "05 Dec 2026, 10:12 PM IST"
+        "updated_at": "2026-12-06T08:18:05.000000Z",
+        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
       }
     },
     {
@@ -92,8 +92,8 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 114,
-        "updated_at": "2026-12-05T16:42:10.000000Z",
-        "updated_at_label": "05 Dec 2026, 10:12 PM IST"
+        "updated_at": "2026-12-06T08:18:08.000000Z",
+        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
       }
     },
     {
@@ -106,13 +106,13 @@
       "price_band": "625-657",
       "issue_price": "657",
       "gmp": {
-        "price": "226",
-        "percentage": "34.40",
+        "price": "228",
+        "percentage": "34.70",
         "kostak": null,
         "subject_to_sauda": "3700,,51800",
-        "estimated_listing_price": 883,
-        "updated_at": "2026-12-05T16:42:06.000000Z",
-        "updated_at_label": "05 Dec 2026, 10:12 PM IST"
+        "estimated_listing_price": 885,
+        "updated_at": "2026-12-06T08:18:05.000000Z",
+        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
       }
     },
     {
@@ -130,8 +130,8 @@
         "kostak": null,
         "subject_to_sauda": "3600",
         "estimated_listing_price": 93,
-        "updated_at": "2026-12-05T16:42:09.000000Z",
-        "updated_at_label": "05 Dec 2026, 10:12 PM IST"
+        "updated_at": "2026-12-06T08:18:08.000000Z",
+        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
       }
     }
   ],
@@ -157,17 +157,17 @@
       "price_min": 611,
       "price_max": 642,
       "issue_price": "642",
-      "issue_size": "550",
+      "issue_size": "549.79",
       "lot_size": 23,
       "min_investment": 14766,
       "gmp": {
-        "price": "31.5",
-        "percentage": "4.91",
+        "price": "32",
+        "percentage": "4.98",
         "kostak": null,
-        "subject_to_sauda": "500,,7000",
-        "estimated_listing_price": 673.5,
-        "updated_at": "2026-12-05T08:54:08.000000Z",
-        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
+        "subject_to_sauda": "600,,8400",
+        "estimated_listing_price": 674,
+        "updated_at": "2026-12-06T08:18:06.000000Z",
+        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
       },
       "subscription_total": "0.14",
       "listing_price": null,
@@ -206,8 +206,8 @@
         "kostak": null,
         "subject_to_sauda": "100,,1400",
         "estimated_listing_price": 177.5,
-        "updated_at": "2026-12-05T08:54:08.000000Z",
-        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
+        "updated_at": "2026-12-06T08:18:05.000000Z",
+        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
       },
       "subscription_total": "0.15",
       "listing_price": null,
@@ -241,13 +241,13 @@
       "lot_size": 31,
       "min_investment": 14663,
       "gmp": {
-        "price": "14.5",
-        "percentage": "3.07",
+        "price": "14",
+        "percentage": "2.96",
         "kostak": null,
         "subject_to_sauda": "400,,5600",
-        "estimated_listing_price": 487.5,
-        "updated_at": "2026-12-05T08:54:07.000000Z",
-        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
+        "estimated_listing_price": 487,
+        "updated_at": "2026-12-06T08:18:05.000000Z",
+        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
       },
       "subscription_total": "0.08",
       "listing_price": null,
@@ -286,8 +286,8 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 114,
-        "updated_at": "2026-12-05T08:54:12.000000Z",
-        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
+        "updated_at": "2026-12-06T08:18:08.000000Z",
+        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
       },
       "subscription_total": "0.25",
       "listing_price": null,
@@ -321,13 +321,13 @@
       "lot_size": 22,
       "min_investment": 14454,
       "gmp": {
-        "price": "225",
-        "percentage": "34.25",
+        "price": "228",
+        "percentage": "34.70",
         "kostak": null,
         "subject_to_sauda": "3700,,51800",
-        "estimated_listing_price": 882,
-        "updated_at": "2026-12-05T08:54:07.000000Z",
-        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
+        "estimated_listing_price": 885,
+        "updated_at": "2026-12-06T08:18:05.000000Z",
+        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
       },
       "subscription_total": "2.23",
       "listing_price": null,
@@ -366,8 +366,8 @@
         "kostak": null,
         "subject_to_sauda": "3600",
         "estimated_listing_price": 93,
-        "updated_at": "2026-12-05T08:54:11.000000Z",
-        "updated_at_label": "05 Dec 2026, 02:24 PM IST"
+        "updated_at": "2026-12-06T08:18:08.000000Z",
+        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
       },
       "subscription_total": "3.67",
       "listing_price": null,
