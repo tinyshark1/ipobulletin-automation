@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-21T14:59:46",
-   "slug": "nasdaq-slides-anthropic-pullback-sparked",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "36336b2729ba725b",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:financial_exchange",
-   "setting": "in Kolkata",
-   "shot": "high-angle overhead shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "financial traders at computer terminals inside a bustling stock exchange trading floor",
-   "hint_source": "profile",
-   "hint_sector": "financial_exchange",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "NASDAQ \u00b7 IPO"
-  },
-  {
    "date": "2026-11-21T15:02:08",
    "slug": "sebi-ipo-approval-validity-12-month",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-06T08:58:34",
+   "slug": "spicejet-share-price-q4-loss",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "03070ca12369310e",
+   "story": "results",
+   "sector": null,
+   "scene_id": "product:aviation",
+   "setting": "in Ahmedabad",
+   "shot": "wide establishing shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "commercial airline mechanics inspecting commercial passenger aircraft parked on an airport tarmac",
+   "hint_source": "profile",
+   "hint_sector": "aviation",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SPICEJET SHARE PRICE & Q4 LOSS \u00b7 Q4 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 3.484
+  "2026-12": 3.551
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 52
+  "2026-12": 53
  },
- "provider_seq": 581,
+ "provider_seq": 582,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0258
+  "2026-12": 0.0268
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 33,
-   "profile": 21
+   "vision": 34,
+   "profile": 22
   }
  }
 }

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10635,
+      "title": "SpiceJet Share Price & Q4 Loss: ₹705 Cr Deficit, ₹5,500 Cr Capital Plan",
+      "link": "https://ipobulletin.com/2026/12/spicejet-share-price-q4-loss.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 08:58:40 AM IST"
+    },
+    {
       "id": 10629,
       "title": "Promoter Holding Post-IPO: SEBI Lock-in Rules & Stake Dilution Explained",
       "link": "https://ipobulletin.com/2026/12/promoter-holding-post-ipo-sebi-lock-in-2.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/social-worth-technologies-ipo-sebi.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-06 01:58:41 AM IST"
-    },
-    {
-      "id": 8434,
-      "title": "[LIVING UPDATE] IPO Valuation Explained: How RHP Basis for Issue Price Works",
-      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 04:04:11 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-06 08:06:21 AM IST",
+  "last_updated_at": "2026-12-06 08:58:40 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 08:06:21 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 08:58:40 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-06T14:28:40+05:30",
+      "outcome": "published",
+      "reason": "#10635",
+      "run_id": "47630464447",
+      "run_number": "2386",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 89,
+        "posts": [
+          10635
+        ]
+      }
+    },
     {
       "at": "2026-12-06T13:36:21+05:30",
       "outcome": "published",
@@ -1240,27 +1259,6 @@
         "candidates": 174,
         "posts": [
           10253
-        ]
-      }
-    },
-    {
-      "at": "2026-12-02T21:37:03+05:30",
-      "outcome": "published",
-      "reason": "#10243, #7385, #7591",
-      "run_id": "46920819308",
-      "run_number": "2323",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 7,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 179,
-        "posts": [
-          10243,
-          7385,
-          7591
         ]
       }
     }
