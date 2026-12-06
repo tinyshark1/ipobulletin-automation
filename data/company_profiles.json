@@ -599,6 +599,12 @@
   "updated": "2026-11-12",
   "what_it_does": "financial analysts in an office reviewing credit metrics and loan dashboards on computer screens"
  },
+ "oracle": {
+  "confidence": "high",
+  "sector": "enterprise_technology",
+  "updated": "2026-12-06",
+  "what_it_does": "software engineers in a server room monitoring data racks and computer screens"
+ },
  "paras healthcare": {
   "confidence": "high",
   "sector": "healthcare",

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-21T08:58:40",
-   "slug": "hsbc-upgrades-fy27-earnings-indian",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0b4ed62f0d352a96",
-   "story": "results",
-   "sector": "exchanges",
-   "scene_id": "product:banking",
-   "setting": "in Delhi NCR",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "bankers around a conference table reviewing financial spreadsheets on laptops in an office",
-   "hint_source": "profile",
-   "hint_sector": "banking",
-   "hint_confidence": "medium",
-   "logo": true,
-   "story_tag": "HSBC \u00b7 RESULTS"
-  },
-  {
    "date": "2026-11-21T10:02:59",
    "slug": "sebi-observation-letter-what-drhp",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SEBI \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-06T04:00:25",
+   "slug": "oracle-stock-tumbles-3-year-low",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "060711132d2d0c04",
+   "story": "stock_move",
+   "sector": "data_centre",
+   "scene_id": "product:data_centre",
+   "setting": "in Kochi",
+   "shot": "wide establishing shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "software engineers in a server room monitoring data racks and computer screens",
+   "hint_source": "profile",
+   "hint_sector": "data_centre",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "ORACLE \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 3.216
+  "2026-12": 3.283
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 48
+  "2026-12": 49
  },
- "provider_seq": 577,
+ "provider_seq": 578,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0232
+  "2026-12": 0.0242
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 31,
-   "profile": 18
+   "vision": 32,
+   "profile": 19
   }
  }
 }

@@ -352,6 +352,14 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Surge_xt_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "CC BY-SA 4.0",
       "recorded": "2026-12-05"
+    },
+    "oracle": {
+      "name": "Oracle",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Oracle_StorageTek_logo.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Oracle_StorageTek_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "Public domain",
+      "recorded": "2026-12-06"
     }
   }
 }
