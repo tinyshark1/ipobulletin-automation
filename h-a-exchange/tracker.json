@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10673,
+      "title": "IPO Registrar Explained: Allotment Process, ASBA Unblocking & SEBI Rules",
+      "link": "https://ipobulletin.com/2026/12/ipo-registrar-explained-allotment-process.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 02:04:14 PM IST"
+    },
+    {
+      "id": 7779,
+      "title": "[LIVING UPDATE] SME IPO Market Makers: Liquidity Rules, 3-Year Mandates & Bid-Ask Spreads",
+      "link": "https://ipobulletin.com/research-desk/market-maker-in-sme-ipos-20261108",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 02:04:14 PM IST"
+    },
+    {
+      "id": 8697,
+      "title": "[LIVING UPDATE] SME Mainboard Migration: Step-by-Step Rules & Eligibility Explained",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 02:04:14 PM IST"
+    },
+    {
       "id": 10665,
       "title": "Offer for Sale on NSE & BSE: How the OFS Window Works for Retail Bidders",
       "link": "https://ipobulletin.com/2026/12/offer-sale-nse-bse-ofs.html",
@@ -84,35 +105,35 @@
       "link": "https://ipocentral.in/mehta-hitech-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-06 08:06:21 AM IST"
-    },
-    {
-      "id": 10619,
-      "title": "IPO Litigation Disclosures: SEBI Rules, Materiality Limits & Risk Audit",
-      "link": "https://ipobulletin.com/2026/12/ipo-litigation-disclosures-sebi-rules.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 07:07:02 AM IST"
-    },
-    {
-      "id": 8697,
-      "title": "[LIVING UPDATE] SME to Mainboard Migration: SEBI Norms, Eligibility Criteria & Steps",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 07:07:02 AM IST"
-    },
-    {
-      "id": 9961,
-      "title": "[LIVING UPDATE] TMC Transformers IPO: Price Band ₹611–₹642, ₹550 Cr Issue & Valuation",
-      "link": "https://ipocentral.in/tmc-transformers-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 07:07:02 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-06 01:04:28 PM IST",
+  "last_updated_at": "2026-12-06 02:04:14 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 01:04:28 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 02:04:14 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-06T19:34:14+05:30",
+      "outcome": "published",
+      "reason": "#8697, #7779, #10673",
+      "run_id": "47657896860",
+      "run_number": "2392",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 85,
+        "posts": [
+          8697,
+          7779,
+          10673
+        ]
+      }
+    },
     {
       "at": "2026-12-06T18:34:28+05:30",
       "outcome": "published",
@@ -1241,25 +1262,6 @@
         "posts": [
           9818,
           10288
-        ]
-      }
-    },
-    {
-      "at": "2026-12-03T12:30:18+05:30",
-      "outcome": "published",
-      "reason": "#10280",
-      "run_id": "47053913161",
-      "run_number": "2330",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 174,
-        "posts": [
-          10280
         ]
       }
     }
