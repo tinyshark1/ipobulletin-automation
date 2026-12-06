@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-21T10:02:59",
-   "slug": "sebi-observation-letter-what-drhp",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3daca40c0c2c6dc0",
-   "story": "guide",
-   "sector": "retail",
-   "scene_id": "story:guide:1",
-   "setting": "in Jaipur",
-   "shot": "over-the-shoulder shot",
-   "light": "warm tungsten interior light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-21T11:58:57",
    "slug": "red-chip-overseas-ipos-beijing-listing",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "ORACLE \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-12-06T04:58:41",
+   "slug": "8th-pay-commission-payout-what",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0a1a38b81c3c1919",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:0",
+   "setting": "in Bengaluru",
+   "shot": "eye-level candid shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "8TH PAY COMMISSION PAYOUT \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 3.283
+  "2026-12": 3.35
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 49
+  "2026-12": 50
  },
- "provider_seq": 578,
+ "provider_seq": 579,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0242
+  "2026-12": 0.0248
  },
  "extra_calls": {
   "2026-10": {
@@ -2880,7 +2880,7 @@
   },
   "2026-12": {
    "vision": 32,
-   "profile": 19
+   "profile": 20
   }
  }
 }
