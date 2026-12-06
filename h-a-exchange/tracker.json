@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10619,
+      "title": "IPO Litigation Disclosures: SEBI Rules, Materiality Limits & Risk Audit",
+      "link": "https://ipobulletin.com/2026/12/ipo-litigation-disclosures-sebi-rules.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 07:07:02 AM IST"
+    },
+    {
+      "id": 8697,
+      "title": "[LIVING UPDATE] SME to Mainboard Migration: SEBI Norms, Eligibility Criteria & Steps",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 07:07:02 AM IST"
+    },
+    {
+      "id": 9961,
+      "title": "[LIVING UPDATE] TMC Transformers IPO: Price Band ₹611–₹642, ₹550 Cr Issue & Valuation",
+      "link": "https://ipocentral.in/tmc-transformers-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 07:07:02 AM IST"
+    },
+    {
       "id": 10609,
       "title": "SEBI Retail IPO Allotment: How the Minimum-Lot Lottery System Works",
       "link": "https://ipobulletin.com/2026/12/sebi-retail-ipo-allotment-minimum-lot.html",
@@ -84,35 +105,37 @@
       "link": "https://ipobulletin.com/2026/12/bse-momentum-surge-equities-log.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-05 02:00:41 PM IST"
-    },
-    {
-      "id": 9893,
-      "title": "[LIVING UPDATE] Integris Medtech IPO: ₹501 Cr Anchor Book, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/integris-medtech-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 02:00:41 PM IST"
-    },
-    {
-      "id": 10544,
-      "title": "Why Wall Street Giants Surge: 11 S&P Stocks Delivering 759% Returns in 2026",
-      "link": "https://ipobulletin.com/2026/12/wall-street-giants-surge-s.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 01:00:06 PM IST"
-    },
-    {
-      "id": 9893,
-      "title": "[LIVING UPDATE] Integris Medtech IPO: ₹501 Cr Anchor Book, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/integris-medtech-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-05 01:00:06 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-06 06:03:52 AM IST",
+  "last_updated_at": "2026-12-06 07:07:02 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 06:03:52 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 07:07:02 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-06T12:37:02+05:30",
+      "outcome": "published",
+      "reason": "#9961, #8697, #10619",
+      "run_id": "47620393497",
+      "run_number": "2384",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [
+          10616
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 98,
+        "posts": [
+          9961,
+          8697,
+          10619
+        ]
+      }
+    },
     {
       "at": "2026-12-06T11:33:52+05:30",
       "outcome": "published",
@@ -1239,25 +1262,6 @@
           7385,
           7591,
           10237
-        ]
-      }
-    },
-    {
-      "at": "2026-12-02T19:28:51+05:30",
-      "outcome": "published",
-      "reason": "#10226",
-      "run_id": "46896953920",
-      "run_number": "2321",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 174,
-        "posts": [
-          10226
         ]
       }
     }

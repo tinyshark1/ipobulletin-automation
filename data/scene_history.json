@@ -1,44 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-21T11:58:57",
-   "slug": "red-chip-overseas-ipos-beijing-listing",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c6d6b6b535173131",
-   "story": "listing_day",
-   "sector": "exchanges",
-   "scene_id": "product:semiconductor",
-   "setting": "in Chennai",
-   "shot": "wide establishing shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a silicon wafer under clean-room lights with technicians in white suits",
-   "hint_source": "keyword",
-   "hint_sector": "semiconductor",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "RED \u00b7 LISTING"
-  },
-  {
-   "date": "2026-11-21T13:01:33",
-   "slug": "merchant-bankers-ipos-what-brlms",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "ae1e96ee8d0e6e36",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "story:guide:0",
-   "setting": "in Indore",
-   "shot": "eye-level candid shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-21T14:59:46",
    "slug": "nasdaq-slides-anthropic-pullback-sparked",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2811,63 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "8TH PAY COMMISSION PAYOUT \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-06T07:00:24",
+   "slug": "lalbaba-engineering-ipo-india-s",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "5b4e6c485a57570f",
+   "story": "listing_day",
+   "sector": "power_steel",
+   "scene_id": "product:steel",
+   "setting": "in Surat",
+   "shot": "low-angle shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "industrial manufacturing plant floor with heavy machinery cutting seamless steel tubes",
+   "hint_source": "profile",
+   "hint_sector": "steel",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "LALBABA ENGINEERING \u00b7 LISTING"
+  },
+  {
+   "date": "2026-12-06T07:06:56",
+   "slug": "ipo-litigation-disclosures-sebi-rules",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "140436365c8c1ebe",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "story:guide:1",
+   "setting": "in Bengaluru",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 3.35
+  "2026-12": 3.484
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 50
+  "2026-12": 52
  },
- "provider_seq": 579,
+ "provider_seq": 581,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0248
+  "2026-12": 0.0258
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 32,
-   "profile": 20
+   "vision": 33,
+   "profile": 21
   }
  }
 }
