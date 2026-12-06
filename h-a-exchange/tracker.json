@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10657,
+      "title": "Eetha Box Office: Day 2 Collection Hits ₹9.75 Cr in Multiplex Clash",
+      "link": "https://ipobulletin.com/2026/12/eetha-box-office-day-collection.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-06 11:58:55 AM IST"
+    },
+    {
       "id": 10651,
       "title": "IPO Bid Modification: Step-by-Step Rules to Revise or Cancel Bids",
       "link": "https://ipobulletin.com/2026/12/ipo-bid-modification-step-by-step-rules.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/tmc-transformers-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-06 06:03:52 AM IST"
-    },
-    {
-      "id": 10602,
-      "title": "8th Pay Commission Payout: What ₹3.8 Lakh Cr Math Means for Markets",
-      "link": "https://ipobulletin.com/2026/12/8th-pay-commission-payout-what.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 04:58:46 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-06 11:03:56 AM IST",
+  "last_updated_at": "2026-12-06 11:58:55 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 11:03:56 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-06 11:58:55 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-06T17:28:55+05:30",
+      "outcome": "published",
+      "reason": "#10657",
+      "run_id": "47646467240",
+      "run_number": "2390",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 96,
+        "posts": [
+          10657
+        ]
+      }
+    },
     {
       "at": "2026-12-06T16:33:57+05:30",
       "outcome": "published",
@@ -1239,25 +1258,6 @@
         "candidates": 180,
         "posts": [
           10274
-        ]
-      }
-    },
-    {
-      "at": "2026-12-03T10:27:39+05:30",
-      "outcome": "published",
-      "reason": "#9818",
-      "run_id": "47038917937",
-      "run_number": "2328",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 178,
-        "posts": [
-          9818
         ]
       }
     }

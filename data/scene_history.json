@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-22T01:59:15",
-   "slug": "j-packaging-ipo-drhp-filing",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "ec5d4d4eccccdccc",
-   "story": "ipo_open",
-   "sector": "power_steel",
-   "scene_id": "product:steel",
-   "setting": "in Ahmedabad",
-   "shot": "high-angle overhead shot",
-   "light": "overcast monsoon light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "molten steel pouring from a ladle in a steel plant with orange sparks",
-   "hint_source": "keyword",
-   "hint_sector": "steel",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "A J PACKAGING \u00b7 IPO"
-  },
-  {
    "date": "2026-11-22T02:58:52",
    "slug": "nvidia-shares-focus-sec-inquiry",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BHARTI AIRTEL SHARE PRICE \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-12-06T11:58:49",
+   "slug": "eetha-box-office-day-collection",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1b1fee0c2c020f4b",
+   "story": "subscription",
+   "sector": null,
+   "scene_id": "product:entertainment",
+   "setting": "in Kolkata",
+   "shot": "close-up detail shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a cinema hall with plush red seats and a glowing screen",
+   "hint_source": "keyword",
+   "hint_sector": "entertainment",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "EETHA BOX OFFICE \u00b7 IPO SUBSCRIPTION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 3.618
+  "2026-12": 3.685
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 54
+  "2026-12": 55
  },
- "provider_seq": 583,
+ "provider_seq": 584,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0278
+  "2026-12": 0.0282
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 35,
+   "vision": 36,
    "profile": 23
   }
  }
