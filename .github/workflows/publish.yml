@@ -203,3 +203,14 @@ jobs:
           OWNER_ALERT_TO: ${{ secrets.OWNER_ALERT_TO }}
           DIGEST_PREVIEW_TO: ${{ secrets.DIGEST_PREVIEW_TO }}
         run: python3 tools/publisher_health.py --current "${{ job.status == 'success' && 'success' || 'failure' }}"
+
+      - name: Refresh IPO Data Bridge on WordPress (hourly backstop)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+          IPOB_API_KEY: ${{ secrets.IPOB_API_KEY }}
+        run: python3 tools/push_ipo_data.py
