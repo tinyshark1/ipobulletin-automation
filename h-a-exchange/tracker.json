@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10761,
+      "title": "Cloud Interiors IPO: SME Issue Opens Today, Bidding Dates & What GMP Signals",
+      "link": "https://ipobulletin.com/2026/12/cloud-interiors-ipo-sme-issue.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 10:59:38 AM IST"
+    },
+    {
+      "id": 10232,
+      "title": "[LIVING UPDATE] Mehta Hitech IPO: Price Band ₹225–₹240, ₹153 Cr Issue Size & RHP Details",
+      "link": "https://ipocentral.in/mehta-hitech-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 10:59:38 AM IST"
+    },
+    {
       "id": 10743,
       "title": "Cupid Share Price Hits 52-Week High: 331% Gain in 2026 & Key Levels",
       "link": "https://ipobulletin.com/2026/12/cupid-share-price-hits-52-week.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/offer-sale-nse-bse-ofs.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-06 01:04:28 PM IST"
-    },
-    {
-      "id": 7779,
-      "title": "[LIVING UPDATE] SME IPO Market Makers Explained: SEBI Rules, Liquidity Risks & 2-Way Quotes",
-      "link": "https://ipobulletin.com/research-desk/market-maker-in-sme-ipos-20261108",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 01:04:28 PM IST"
-    },
-    {
-      "id": 8697,
-      "title": "[LIVING UPDATE] SME Migration to Mainboard: SEBI Rules, Step-by-Step Process & Math",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 01:04:28 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-07 08:58:49 AM IST",
+  "last_updated_at": "2026-12-07 10:59:38 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 08:58:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 10:59:38 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-07T16:29:38+05:30",
+      "outcome": "published",
+      "reason": "#10232, #10761",
+      "run_id": "47805097758",
+      "run_number": "2408",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 92,
+        "posts": [
+          10232,
+          10761
+        ]
+      }
+    },
     {
       "at": "2026-12-07T16:00:50+05:30",
       "outcome": "published",
@@ -1220,27 +1240,6 @@
           9136,
           9961,
           10401
-        ]
-      }
-    },
-    {
-      "at": "2026-12-04T12:34:47+05:30",
-      "outcome": "published",
-      "reason": "#8697, #7779, #10393",
-      "run_id": "47285244516",
-      "run_number": "2346",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 141,
-        "posts": [
-          8697,
-          7779,
-          10393
         ]
       }
     }
