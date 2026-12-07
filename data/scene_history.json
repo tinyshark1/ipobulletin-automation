@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-22T09:01:43",
-   "slug": "ipo-share-lock-in-expiry-sebi",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c5858c8b13076170",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "story:guide:0",
-   "setting": "in Hyderabad",
-   "shot": "eye-level candid shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-22T11:58:57",
    "slug": "mahindra-last-mile-mobility-ipo",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ATOMBERG TECHNOLOGIES \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-07T05:58:28",
+   "slug": "razorpay-ipo-drhp-flags-cyber",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6d6774ac8d87979f",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "story:ipo_open:1",
+   "setting": "in Delhi NCR",
+   "shot": "wide establishing shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "RBI \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 3.953
+  "2026-12": 4.02
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 59
+  "2026-12": 60
  },
- "provider_seq": 588,
+ "provider_seq": 589,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
