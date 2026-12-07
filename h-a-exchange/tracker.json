@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10783,
+      "title": "OYO IPO: ₹3,350 Cr Issue Size, Valuation Analysis & Price Band Review",
+      "link": "https://ipobulletin.com/2026/12/oyo-ipo-issue-size-valuation.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 01:59:12 PM IST"
+    },
+    {
+      "id": 10232,
+      "title": "[LIVING UPDATE] Mehta Hitech IPO: Price Band ₹225–₹240, ₹153 Cr Issue & Key Details",
+      "link": "https://ipocentral.in/mehta-hitech-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 01:59:12 PM IST"
+    },
+    {
       "id": 10776,
       "title": "Defence Stocks in Focus: Elara Capital Projects 36% Upside on 52-Week Peak",
       "link": "https://ipobulletin.com/2026/12/defence-stocks-focus-elara-capital.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/equity-investments-long-term-discipline-beats.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-07 01:58:50 AM IST"
-    },
-    {
-      "id": 10673,
-      "title": "IPO Registrar Explained: Allotment Process, ASBA Unblocking & SEBI Rules",
-      "link": "https://ipobulletin.com/2026/12/ipo-registrar-explained-allotment-process.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 02:04:14 PM IST"
-    },
-    {
-      "id": 7779,
-      "title": "[LIVING UPDATE] SME IPO Market Makers: Liquidity Rules, 3-Year Mandates & Bid-Ask Spreads",
-      "link": "https://ipobulletin.com/research-desk/market-maker-in-sme-ipos-20261108",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 02:04:14 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-07 01:00:20 PM IST",
+  "last_updated_at": "2026-12-07 01:59:12 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 01:00:20 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 01:59:12 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-07T19:29:12+05:30",
+      "outcome": "published",
+      "reason": "#10232, #10783",
+      "run_id": "47836106123",
+      "run_number": "2411",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 105,
+        "posts": [
+          10232,
+          10783
+        ]
+      }
+    },
     {
       "at": "2026-12-07T18:30:20+05:30",
       "outcome": "published",
@@ -1217,27 +1237,6 @@
           9818,
           9961,
           10423
-        ]
-      }
-    },
-    {
-      "at": "2026-12-04T15:34:06+05:30",
-      "outcome": "published",
-      "reason": "#8697, #7779, #10415",
-      "run_id": "47311216619",
-      "run_number": "2349",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 136,
-        "posts": [
-          8697,
-          7779,
-          10415
         ]
       }
     }
