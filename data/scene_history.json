@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-22T14:59:00",
-   "slug": "cii-vision-inside-reforms-india",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1193535b0f0d2333",
-   "story": "ipo_open",
-   "sector": "banking",
-   "scene_id": "product:it_services",
-   "setting": "in Bengaluru",
-   "shot": "close-up detail shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "policymakers and economists around a conference table reviewing financial reform blueprints",
-   "hint_source": "profile",
-   "hint_sector": "it_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "CII VISION 2047 \u00b7 IPO"
-  },
-  {
    "date": "2026-11-22T14:59:47",
    "slug": "penny-stocks-crashed-financial-risks",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "CUPID \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-07T11:58:31",
+   "slug": "sensex-jumps-points-it-buying",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b1b4b5bd3e3c9e40",
+   "story": "market_wrap",
+   "sector": "it_software",
+   "scene_id": "sector:it_software:1",
+   "setting": "in Kolkata",
+   "shot": "medium shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.154
+  "2026-12": 4.221
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 62
+  "2026-12": 63
  },
- "provider_seq": 591,
+ "provider_seq": 592,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
