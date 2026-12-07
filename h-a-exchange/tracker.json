@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10737,
+      "title": "Fibe Parent IPO: Price Band ₹170–₹179, ₹1,418 Cr Issue & RHP Details",
+      "link": "https://ipobulletin.com/2026/12/fibe-parent-ipo-price-band.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 07:58:38 AM IST"
+    },
+    {
       "id": 10731,
       "title": "SME IPO Market Makers Explained: Regulatory Rules, Spreads & Risk",
       "link": "https://ipobulletin.com/2026/12/sme-ipo-market-makers-explained.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/eetha-box-office-day-collection.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-06 11:58:55 AM IST"
-    },
-    {
-      "id": 10651,
-      "title": "IPO Bid Modification: Step-by-Step Rules to Revise or Cancel Bids",
-      "link": "https://ipobulletin.com/2026/12/ipo-bid-modification-step-by-step-rules.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 11:03:56 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-07 07:01:59 AM IST",
+  "last_updated_at": "2026-12-07 07:58:38 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 07:01:59 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 07:58:38 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-07T13:28:38+05:30",
+      "outcome": "published",
+      "reason": "#10737",
+      "run_id": "47775944454",
+      "run_number": "2404",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 88,
+        "posts": [
+          10737
+        ]
+      }
+    },
     {
       "at": "2026-12-07T12:31:59+05:30",
       "outcome": "published",
@@ -1226,26 +1245,6 @@
         "posts": [
           9961,
           10374
-        ]
-      }
-    },
-    {
-      "at": "2026-12-04T08:35:44+05:30",
-      "outcome": "published",
-      "reason": "#10026, #9961",
-      "run_id": "47255425333",
-      "run_number": "2342",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 8,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 138,
-        "posts": [
-          10026,
-          9961
         ]
       }
     }

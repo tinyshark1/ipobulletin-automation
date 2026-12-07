@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-22T11:58:57",
-   "slug": "mahindra-last-mile-mobility-ipo",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3535d4cccdc5d151",
-   "story": "listing_day",
-   "sector": null,
-   "scene_id": "product:automobile",
-   "setting": "in Delhi NCR",
-   "shot": "close-up detail shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "electric three wheeler cargo and passenger vehicles being assembled on an automated factory floor",
-   "hint_source": "profile",
-   "hint_sector": "automobile",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "MAHINDRA LAST MILE MOBILITY \u00b7 LISTING"
-  },
-  {
    "date": "2026-11-22T12:59:01",
    "slug": "south-korea-shares-falling-stabilization",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "RBI \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-07T07:58:32",
+   "slug": "fibe-parent-ipo-price-band",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b7745c1cdcfcfcdc",
+   "story": "ipo_open",
+   "sector": "fintech_payments",
+   "scene_id": "product:fintech_payments",
+   "setting": "in Mumbai",
+   "shot": "eye-level candid shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "financial analysts reviewing loan approval dashboards on computers in a modern digital lending office",
+   "hint_source": "profile",
+   "hint_sector": "fintech_payments",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "FIBE PARENT \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.02
+  "2026-12": 4.087
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 60
+  "2026-12": 61
  },
- "provider_seq": 589,
+ "provider_seq": 590,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0302
+  "2026-12": 0.0312
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 38,
-   "profile": 25
+   "vision": 39,
+   "profile": 26
   }
  }
 }

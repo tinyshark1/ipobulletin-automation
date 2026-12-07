@@ -257,6 +257,12 @@
   "updated": "2026-10-31",
   "what_it_does": "pharmaceutical laboratory technicians in white coats operating automated pill sorting machines"
  },
+ "fibe parent": {
+  "confidence": "high",
+  "sector": "fintech",
+  "updated": "2026-12-07",
+  "what_it_does": "financial analysts reviewing loan approval dashboards on computers in a modern digital lending office"
+ },
  "flipkart leadership": {
   "confidence": "high",
   "sector": "e_commerce",
