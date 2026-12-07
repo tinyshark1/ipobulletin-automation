@@ -375,5 +375,17 @@
       "reason": "Active issue open for subscription (04 Dec – 08 Dec 2026)"
     },
     "updated_at": "2026-12-05T14:27:39.422571+05:30"
+  },
+  "10536": {
+    "hash": "55797e9e1553e0696ffb330c5e4c6deca7231934960942a2d6afb77fb194ba7e",
+    "facts": {
+      "milestone": "opening-day",
+      "total_sub": "0.00x",
+      "registrar": "KFin Technologies Limited",
+      "price_band": "{'min': 142.0, 'max': 152.0, 'currency': 'INR'}",
+      "issue_size": "{'shares': None, 'amount': None} Cr",
+      "reason": "Issue opens for bidding today (07 Dec 2026)"
+    },
+    "updated_at": "2026-12-07T10:27:45.041628+05:30"
   }
 }

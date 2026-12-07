@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10536,
+      "title": "[LIVING UPDATE] Gujarat Victory Forgings IPO: ₹142–₹152 Price Band, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1zeWtQQzROR0EwSWdUUVVydllkS1hoWm5rMmhDTmE5dGM1UEtsNE1vd2ZYR0ZxeVhybllySDVwSi1tVlpMaE5uem1UcmlKc3EzcHdOSzRSS3N5X3F2RDZRR2VLdw?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 04:57:49 AM IST"
+    },
+    {
       "id": 10713,
       "title": "Atomberg Technologies IPO: Fresh Issue Cut to ₹425 Cr Ahead of Dec 11 Launch",
       "link": "https://ipobulletin.com/2026/12/atomberg-technologies-ipo-fresh-issue.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/bharti-airtel-share-price-axis.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-06 09:59:18 AM IST"
-    },
-    {
-      "id": 10635,
-      "title": "SpiceJet Share Price & Q4 Loss: ₹705 Cr Deficit, ₹5,500 Cr Capital Plan",
-      "link": "https://ipobulletin.com/2026/12/spicejet-share-price-q4-loss.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 08:58:40 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-07 03:58:38 AM IST",
+  "last_updated_at": "2026-12-07 04:57:49 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 03:58:38 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 04:57:49 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-07T10:27:49+05:30",
+      "outcome": "published",
+      "reason": "#10536",
+      "run_id": "47752726435",
+      "run_number": "2401",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 85,
+        "posts": [
+          10536
+        ]
+      }
+    },
     {
       "at": "2026-12-07T09:28:38+05:30",
       "outcome": "published",
@@ -1225,27 +1244,6 @@
           10026,
           9893,
           10354
-        ]
-      }
-    },
-    {
-      "at": "2026-12-03T21:35:28+05:30",
-      "outcome": "published",
-      "reason": "#10341, #7591, #8697",
-      "run_id": "47144629250",
-      "run_number": "2339",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 7,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 141,
-        "posts": [
-          10341,
-          7591,
-          8697
         ]
       }
     }
