@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-22T08:01:26",
-   "slug": "ipo-strategy-guide-balancing-quick",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "6765ce62c398d90f",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:1",
-   "setting": "in Pune",
-   "shot": "eye-level candid shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-22T09:01:43",
    "slug": "ipo-share-lock-in-expiry-sebi",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-07T03:58:31",
+   "slug": "atomberg-technologies-ipo-fresh-issue",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "a64723272aaa9e8e",
+   "story": "ipo_open",
+   "sector": "consumer_durables",
+   "scene_id": "product:consumer_durables",
+   "setting": "in Hyderabad",
+   "shot": "close-up detail shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "assembly line workers testing brushless direct current ceiling fans on a factory floor",
+   "hint_source": "profile",
+   "hint_sector": "consumer_durables",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ATOMBERG TECHNOLOGIES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 3.886
+  "2026-12": 3.953
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 58
+  "2026-12": 59
  },
- "provider_seq": 587,
+ "provider_seq": 588,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0292
+  "2026-12": 0.0302
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 37,
-   "profile": 24
+   "vision": 38,
+   "profile": 25
   }
  }
 }
