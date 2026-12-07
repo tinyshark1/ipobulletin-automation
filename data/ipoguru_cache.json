@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-06T22:17:56.487078+05:30",
-    "last_call_timestamp": "2026-12-06T22:17:56.487078+05:30",
-    "calls_today": 3,
-    "call_date_ist": "2026-12-06",
+    "updated_at": "2026-12-07T15:17:24.599264+05:30",
+    "last_call_timestamp": "2026-12-07T15:17:24.599264+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-12-07",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,14 +12,90 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 6,
-      "gmp": 6
+      "ipos": 10,
+      "gmp": 10
     },
-    "calendar_date_ist": "2026-12-06",
-    "calendar_updated_at": "2026-12-06T14:19:24.083300+05:30",
+    "calendar_date_ist": "2026-12-07",
+    "calendar_updated_at": "2026-12-07T15:16:22.599264+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
+    {
+      "slug": "gujarat-victory-forgings-ipo",
+      "name": "Gujarat Victory Forgings",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "142-152",
+      "issue_price": "152",
+      "gmp": {
+        "price": "13",
+        "percentage": "8.55",
+        "kostak": null,
+        "subject_to_sauda": "1600,,22400",
+        "estimated_listing_price": 165,
+        "updated_at": "2026-12-07T09:30:24.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+      }
+    },
+    {
+      "slug": "yogiraj-powertech-sme-ipo",
+      "name": "Yogiraj Powertech",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "81",
+      "issue_price": "81",
+      "gmp": {
+        "price": "8",
+        "percentage": "9.88",
+        "kostak": null,
+        "subject_to_sauda": "4900",
+        "estimated_listing_price": 89,
+        "updated_at": "2026-12-07T09:30:28.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+      }
+    },
+    {
+      "slug": "shreyas-fabtech-sme-ipo",
+      "name": "Shreyas Fabtech",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "66-70",
+      "issue_price": "70",
+      "gmp": {
+        "price": "3",
+        "percentage": "4.29",
+        "kostak": null,
+        "subject_to_sauda": "3000",
+        "estimated_listing_price": 73,
+        "updated_at": "2026-12-07T09:30:28.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+      }
+    },
+    {
+      "slug": "cloud-interiors-sme-ipo",
+      "name": "Cloud Interiors",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "64-66",
+      "issue_price": "66",
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": "0",
+        "estimated_listing_price": 66,
+        "updated_at": "2026-12-07T09:30:28.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+      }
+    },
     {
       "slug": "tmc-transformers-india-ipo",
       "name": "TMC Transformers India",
@@ -30,13 +106,13 @@
       "price_band": "611-642",
       "issue_price": "642",
       "gmp": {
-        "price": "32",
-        "percentage": "4.98",
+        "price": "29",
+        "percentage": "4.52",
         "kostak": null,
         "subject_to_sauda": "600,,8400",
-        "estimated_listing_price": 674,
-        "updated_at": "2026-12-06T16:42:06.000000Z",
-        "updated_at_label": "06 Dec 2026, 10:12 PM IST"
+        "estimated_listing_price": 671,
+        "updated_at": "2026-12-07T09:30:24.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
       }
     },
     {
@@ -49,13 +125,13 @@
       "price_band": "166-175",
       "issue_price": "175",
       "gmp": {
-        "price": "2.5",
-        "percentage": "1.43",
+        "price": "0",
+        "percentage": "0.00",
         "kostak": null,
         "subject_to_sauda": "100,,1400",
-        "estimated_listing_price": 177.5,
-        "updated_at": "2026-12-06T16:42:05.000000Z",
-        "updated_at_label": "06 Dec 2026, 10:12 PM IST"
+        "estimated_listing_price": 175,
+        "updated_at": "2026-12-07T09:30:24.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
       }
     },
     {
@@ -68,13 +144,13 @@
       "price_band": "450-473",
       "issue_price": "473",
       "gmp": {
-        "price": "14",
-        "percentage": "2.96",
+        "price": "10",
+        "percentage": "2.11",
         "kostak": null,
         "subject_to_sauda": "400,,5600",
-        "estimated_listing_price": 487,
-        "updated_at": "2026-12-06T16:42:05.000000Z",
-        "updated_at_label": "06 Dec 2026, 10:12 PM IST"
+        "estimated_listing_price": 483,
+        "updated_at": "2026-12-07T09:30:23.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
       }
     },
     {
@@ -92,8 +168,8 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 114,
-        "updated_at": "2026-12-06T16:42:08.000000Z",
-        "updated_at_label": "06 Dec 2026, 10:12 PM IST"
+        "updated_at": "2026-12-07T09:30:28.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
       }
     },
     {
@@ -106,13 +182,13 @@
       "price_band": "625-657",
       "issue_price": "657",
       "gmp": {
-        "price": "220",
-        "percentage": "33.49",
+        "price": "230",
+        "percentage": "35.01",
         "kostak": null,
         "subject_to_sauda": "3700,,51800",
-        "estimated_listing_price": 877,
-        "updated_at": "2026-12-06T16:42:05.000000Z",
-        "updated_at_label": "06 Dec 2026, 10:12 PM IST"
+        "estimated_listing_price": 887,
+        "updated_at": "2026-12-07T09:30:23.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
       }
     },
     {
@@ -125,17 +201,177 @@
       "price_band": "85-90",
       "issue_price": "90",
       "gmp": {
-        "price": "3",
-        "percentage": "3.33",
+        "price": "1",
+        "percentage": "1.11",
         "kostak": null,
         "subject_to_sauda": "3600",
-        "estimated_listing_price": 93,
-        "updated_at": "2026-12-06T16:42:08.000000Z",
-        "updated_at_label": "06 Dec 2026, 10:12 PM IST"
+        "estimated_listing_price": 91,
+        "updated_at": "2026-12-07T09:30:28.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
       }
     }
   ],
   "ipos": [
+    {
+      "slug": "gujarat-victory-forgings-ipo",
+      "name": "Gujarat Victory Forgings",
+      "display_name": "Gujarat Victory Forgings",
+      "type": "Mainboard",
+      "sub_type": "Equity",
+      "sector": "Metals & Mining",
+      "industry": "Copper",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/gujarat-victory-forging-ipo.webp",
+      "open_date": "2026-12-07",
+      "close_date": "2026-12-09",
+      "allotment_date": "2026-12-10",
+      "listing_date": "2026-12-14",
+      "price_band": "142-152",
+      "price_min": 142,
+      "price_max": 152,
+      "issue_price": "152",
+      "issue_size": "281.2",
+      "lot_size": 98,
+      "min_investment": 14896,
+      "gmp": {
+        "price": "13",
+        "percentage": "8.55",
+        "kostak": null,
+        "subject_to_sauda": "1600,,22400",
+        "estimated_listing_price": 165,
+        "updated_at": "2026-12-07T09:30:24.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+      },
+      "subscription_total": "0.56",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/gujarat-victory-forgings-ipo"
+    },
+    {
+      "slug": "yogiraj-powertech-sme-ipo",
+      "name": "Yogiraj Powertech",
+      "display_name": "Yogiraj Powertech",
+      "type": "SME",
+      "sub_type": "NSE SME",
+      "sector": "Construction",
+      "industry": "Civil Construction",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/yogiraj-powertech-sme-ipo.webp",
+      "open_date": "2026-12-07",
+      "close_date": "2026-12-09",
+      "allotment_date": "2026-12-10",
+      "listing_date": "2026-12-14",
+      "price_band": "81",
+      "price_min": 81,
+      "price_max": 81,
+      "issue_price": "81",
+      "issue_size": "52.73",
+      "lot_size": 1600,
+      "min_investment": 129600,
+      "gmp": {
+        "price": "8",
+        "percentage": "9.88",
+        "kostak": null,
+        "subject_to_sauda": "4900",
+        "estimated_listing_price": 89,
+        "updated_at": "2026-12-07T09:30:28.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+      },
+      "subscription_total": "0.03",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/yogiraj-powertech-sme-ipo"
+    },
+    {
+      "slug": "shreyas-fabtech-sme-ipo",
+      "name": "Shreyas Fabtech",
+      "display_name": "Shreyas Fabtech",
+      "type": "SME",
+      "sub_type": "NSE SME",
+      "sector": "Capital Goods",
+      "industry": "Iron & Steel Products",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/shreyas-fabtech-sme-ipo.webp",
+      "open_date": "2026-12-07",
+      "close_date": "2026-12-09",
+      "allotment_date": "2026-12-10",
+      "listing_date": "2026-12-14",
+      "price_band": "66-70",
+      "price_min": 66,
+      "price_max": 70,
+      "issue_price": "70",
+      "issue_size": "40.4",
+      "lot_size": 2000,
+      "min_investment": 140000,
+      "gmp": {
+        "price": "3",
+        "percentage": "4.29",
+        "kostak": null,
+        "subject_to_sauda": "3000",
+        "estimated_listing_price": 73,
+        "updated_at": "2026-12-07T09:30:28.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+      },
+      "subscription_total": "1.95",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/shreyas-fabtech-sme-ipo"
+    },
+    {
+      "slug": "cloud-interiors-sme-ipo",
+      "name": "Cloud Interiors",
+      "display_name": "Cloud Interiors",
+      "type": "SME",
+      "sub_type": "BSE SME",
+      "sector": "Construction",
+      "industry": "Civil Construction",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/cloud-interiors-sme-ipo.webp",
+      "open_date": "2026-12-07",
+      "close_date": "2026-12-09",
+      "allotment_date": "2026-12-10",
+      "listing_date": "2026-12-14",
+      "price_band": "64-66",
+      "price_min": 64,
+      "price_max": 66,
+      "issue_price": "66",
+      "issue_size": "43.03",
+      "lot_size": 2000,
+      "min_investment": 132000,
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": "0",
+        "estimated_listing_price": 66,
+        "updated_at": "2026-12-07T09:30:28.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+      },
+      "subscription_total": "1.39",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/cloud-interiors-sme-ipo"
+    },
     {
       "slug": "tmc-transformers-india-ipo",
       "name": "TMC Transformers India",
@@ -161,15 +397,15 @@
       "lot_size": 23,
       "min_investment": 14766,
       "gmp": {
-        "price": "32",
-        "percentage": "4.98",
+        "price": "29",
+        "percentage": "4.52",
         "kostak": null,
         "subject_to_sauda": "600,,8400",
-        "estimated_listing_price": 674,
-        "updated_at": "2026-12-06T08:18:06.000000Z",
-        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
+        "estimated_listing_price": 671,
+        "updated_at": "2026-12-07T09:30:24.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
       },
-      "subscription_total": "0.14",
+      "subscription_total": "0.43",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -201,15 +437,15 @@
       "lot_size": 85,
       "min_investment": 14875,
       "gmp": {
-        "price": "2.5",
-        "percentage": "1.43",
+        "price": "0",
+        "percentage": "0.00",
         "kostak": null,
         "subject_to_sauda": "100,,1400",
-        "estimated_listing_price": 177.5,
-        "updated_at": "2026-12-06T08:18:05.000000Z",
-        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
+        "estimated_listing_price": 175,
+        "updated_at": "2026-12-07T09:30:24.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
       },
-      "subscription_total": "0.15",
+      "subscription_total": "0.18",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -241,15 +477,15 @@
       "lot_size": 31,
       "min_investment": 14663,
       "gmp": {
-        "price": "14",
-        "percentage": "2.96",
+        "price": "10",
+        "percentage": "2.11",
         "kostak": null,
         "subject_to_sauda": "400,,5600",
-        "estimated_listing_price": 487,
-        "updated_at": "2026-12-06T08:18:05.000000Z",
-        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
+        "estimated_listing_price": 483,
+        "updated_at": "2026-12-07T09:30:23.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
       },
-      "subscription_total": "0.08",
+      "subscription_total": "0.19",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -286,10 +522,10 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 114,
-        "updated_at": "2026-12-06T08:18:08.000000Z",
-        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
+        "updated_at": "2026-12-07T09:30:28.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
       },
-      "subscription_total": "0.25",
+      "subscription_total": "0.42",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -321,15 +557,15 @@
       "lot_size": 22,
       "min_investment": 14454,
       "gmp": {
-        "price": "228",
-        "percentage": "34.70",
+        "price": "230",
+        "percentage": "35.01",
         "kostak": null,
         "subject_to_sauda": "3700,,51800",
-        "estimated_listing_price": 885,
-        "updated_at": "2026-12-06T08:18:05.000000Z",
-        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
+        "estimated_listing_price": 887,
+        "updated_at": "2026-12-07T09:30:23.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
       },
-      "subscription_total": "2.23",
+      "subscription_total": "55.72",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -361,15 +597,15 @@
       "lot_size": 1600,
       "min_investment": 144000,
       "gmp": {
-        "price": "3",
-        "percentage": "3.33",
+        "price": "1",
+        "percentage": "1.11",
         "kostak": null,
         "subject_to_sauda": "3600",
-        "estimated_listing_price": 93,
-        "updated_at": "2026-12-06T08:18:08.000000Z",
-        "updated_at_label": "06 Dec 2026, 01:48 PM IST"
+        "estimated_listing_price": 91,
+        "updated_at": "2026-12-07T09:30:28.000000Z",
+        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
       },
-      "subscription_total": "3.67",
+      "subscription_total": "8.38",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
