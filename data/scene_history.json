@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-22T16:04:20",
-   "slug": "asba-ipo-bidding-bank-lien",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b1b1f9b0a4e961f1",
-   "story": "guide",
-   "sector": "fintech_payments",
-   "scene_id": "story:guide:1",
-   "setting": "in Mumbai",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-23T01:58:41",
    "slug": "global-markets-ai-tech-selloff",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "DEFENCE \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-07T15:00:46",
+   "slug": "propstack-knight-frank-deal-commercial",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "98cdb2b8ae0a0800",
+   "story": "ipo_open",
+   "sector": "real_estate",
+   "scene_id": "product:real_estate",
+   "setting": "in Ahmedabad",
+   "shot": "eye-level candid shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a hand holding new house keys in front of a modern residential apartment building",
+   "hint_source": "keyword",
+   "hint_sector": "real_estate",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "PROPSTACK & KNIGHT FRANK DEAL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.288
+  "2026-12": 4.355
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 64
+  "2026-12": 65
  },
- "provider_seq": 593,
+ "provider_seq": 594,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0326
+  "2026-12": 0.033
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 41,
+   "vision": 42,
    "profile": 27
   }
  }

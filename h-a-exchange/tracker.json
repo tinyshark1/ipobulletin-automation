@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8434,
+      "title": "[LIVING UPDATE] IPO Basis for Issue Price: How RHP Valuation Metrics Are Calculated",
+      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 03:06:18 PM IST"
+    },
+    {
+      "id": 10789,
+      "title": "Propstack & Knight Frank Deal: Commercial Realty Data & Market Impact",
+      "link": "https://ipobulletin.com/2026/12/propstack-knight-frank-deal-commercial.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 03:06:18 PM IST"
+    },
+    {
       "id": 10783,
       "title": "OYO IPO: ₹3,350 Cr Issue Size, Valuation Analysis & Price Band Review",
       "link": "https://ipobulletin.com/2026/12/oyo-ipo-issue-size-valuation.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/atomberg-technologies-ipo-fresh-issue.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-07 03:58:38 AM IST"
-    },
-    {
-      "id": 10705,
-      "title": "WHI Holdings IPO Delayed: Bain-Backed Firm Probes Cyber Breach",
-      "link": "https://ipobulletin.com/2026/12/whi-holdings-ipo-delayed-bain-backed.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-07 02:59:58 AM IST"
-    },
-    {
-      "id": 10698,
-      "title": "Equity Investments: Why Long-Term Discipline Beats Trading Scams",
-      "link": "https://ipobulletin.com/2026/12/equity-investments-long-term-discipline-beats.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-07 01:58:50 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-07 01:59:12 PM IST",
+  "last_updated_at": "2026-12-07 03:06:18 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 01:59:12 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 03:06:18 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-07T20:36:18+05:30",
+      "outcome": "published",
+      "reason": "#10789, #8434",
+      "run_id": "47848087310",
+      "run_number": "2412",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 8,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 107,
+        "posts": [
+          10789,
+          8434
+        ]
+      }
+    },
     {
       "at": "2026-12-07T19:29:12+05:30",
       "outcome": "published",
@@ -1216,27 +1236,6 @@
           9961,
           8697,
           10432
-        ]
-      }
-    },
-    {
-      "at": "2026-12-04T16:35:37+05:30",
-      "outcome": "published",
-      "reason": "#9818, #9961, #10423",
-      "run_id": "47320592559",
-      "run_number": "2350",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 7,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 139,
-        "posts": [
-          9818,
-          9961,
-          10423
         ]
       }
     }
