@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10731,
+      "title": "SME IPO Market Makers Explained: Regulatory Rules, Spreads & Risk",
+      "link": "https://ipobulletin.com/2026/12/sme-ipo-market-makers-explained.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 07:01:59 AM IST"
+    },
+    {
+      "id": 8697,
+      "title": "[LIVING UPDATE] SME Migration to Mainboard: SEBI Norms, Capital Rules & Process Explained",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 07:01:59 AM IST"
+    },
+    {
       "id": 10724,
       "title": "Razorpay IPO: DRHP Flags ₹58 Cr Cyber Loss, RBI Scrutiny & Regulatory Risks",
       "link": "https://ipobulletin.com/2026/12/razorpay-ipo-drhp-flags-cyber.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/ipo-bid-modification-step-by-step-rules.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-06 11:03:56 AM IST"
-    },
-    {
-      "id": 8697,
-      "title": "[LIVING UPDATE] SME Migration to Mainboard: SEBI Rules, Eligibility Criteria & Process Explained",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 11:03:56 AM IST"
-    },
-    {
-      "id": 9621,
-      "title": "[LIVING UPDATE] Swara Baby Products IPO: Issue Trimmed to ₹632 Cr on 0.70x Bids",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9OMnVTcVhVYXNHaFJzWnBJUmJiT0NaY3RVbXowazI1VENmZTlWV2JMUUJUanJuYWNfRF9ERndSYkJURTRFZ3VUTExKOXo5Y3BPSmlyYUl1TmdWaFlj?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-06 11:03:56 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-07 05:58:34 AM IST",
+  "last_updated_at": "2026-12-07 07:01:59 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 05:58:34 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 07:01:59 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-07T12:31:59+05:30",
+      "outcome": "published",
+      "reason": "#8697, #10731",
+      "run_id": "47767784117",
+      "run_number": "2403",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 89,
+        "posts": [
+          8697,
+          10731
+        ]
+      }
+    },
     {
       "at": "2026-12-07T11:28:34+05:30",
       "outcome": "published",
@@ -1227,22 +1247,6 @@
           10026,
           9961
         ]
-      }
-    },
-    {
-      "at": "2026-12-04T08:03:40+05:30",
-      "outcome": "no_candidate",
-      "reason": "fact validation failed: IPO article missing mandatory lot-size / retail / HNI investment economics; quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibited claim 'T+6'. Per SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2; quality gate: near-duplicate of recent post 'IPO Grey Mark",
-      "run_id": "47252067899",
-      "run_number": "2341",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 89
       }
     }
   ]
