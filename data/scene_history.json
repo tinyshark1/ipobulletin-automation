@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-22T05:59:31",
-   "slug": "reliance-brands-fy26-results-loss",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "28b0e4edcd8f2767",
-   "story": "results",
-   "sector": "retail",
-   "scene_id": "product:retail",
-   "setting": "in Ahmedabad",
-   "shot": "low-angle shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "shoppers walking past luxury storefront displays and designer fashion boutiques inside a modern retail mall",
-   "hint_source": "profile",
-   "hint_sector": "retail",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "RELIANCE BRANDS FY26 RESULTS \u00b7 RESULTS"
-  },
-  {
    "date": "2026-11-22T08:01:26",
    "slug": "ipo-strategy-guide-balancing-quick",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "EQUITY INVESTMENTS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-07T02:59:15",
+   "slug": "gold-prices-slip-oz-fomc",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4d9c9999c8dad8e3",
+   "story": "ipo_open",
+   "sector": "jewellery",
+   "scene_id": "sector:jewellery:0",
+   "setting": "in Chennai",
+   "shot": "medium shot",
+   "light": "bright midday light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 3.819
+  "2026-12": 3.886
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 57
+  "2026-12": 58
  },
- "provider_seq": 586,
+ "provider_seq": 587,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

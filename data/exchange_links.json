@@ -210,7 +210,7 @@
    "2026-12-09"
   ],
   "name": "Gujarat Victory Forgings Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GUJVICTORY&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GUJVICTORY&series=EQ&type=Active"
  },
  "hdfireprotect": {
   "dates": [
@@ -379,6 +379,14 @@
   "name": "Moneyview Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MONEYVIEW&series=EQ&type=Past"
  },
+ "monomarkengineering": {
+  "dates": [
+   "2026-12-02",
+   "2026-12-04"
+  ],
+  "name": "Monomark Engineering (India) Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MONOMARK&series=EQ&type=Past"
+ },
  "nationalstockexchangeof": {
   "dates": [
    "2026-09-17",
@@ -449,15 +457,6 @@
   ],
   "name": "Prasol Chemicals Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PRASOLCHEM&series=EQ&type=Past"
- },
- "qualianceinternational": {
-  "dates": [
-   "2026-09-04",
-   "2026-09-08",
-   "2026-09-11"
-  ],
-  "name": "Qualiance International Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=QUALIANCE&series=SME&type=Past"
  },
  "ravitaengineeringservices": {
   "dates": [
@@ -545,7 +544,7 @@
    "2026-12-09"
   ],
   "name": "Shreyas Fabtech Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFABTECH&series=SME&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFABTECH&series=SME&type=Active"
  },
  "smcglobalsecurities": {
   "dates": [
@@ -599,6 +598,14 @@
   ],
   "name": "Steamhouse India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=STEAMHOUSE&series=EQ&type=Past"
+ },
+ "swarababyproducts": {
+  "dates": [
+   "2026-12-02",
+   "2026-12-04"
+  ],
+  "name": "Swara Baby Products Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SWARA&series=EQ&type=Past"
  },
  "swastikainfra": {
   "dates": [
@@ -703,7 +710,7 @@
    "2026-12-09"
   ],
   "name": "Yogiraj Powertech Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=YOGIRAJ&series=SME&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=YOGIRAJ&series=SME&type=Active"
  },
  "zetwerkmanufacturingbusinesses": {
   "dates": [
