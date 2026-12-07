@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-07T15:17:24.599264+05:30",
-    "last_call_timestamp": "2026-12-07T15:17:24.599264+05:30",
+    "updated_at": "2026-12-08T02:55:06.355167+05:30",
+    "last_call_timestamp": "2026-12-08T02:55:06.355167+05:30",
     "calls_today": 2,
-    "call_date_ist": "2026-12-07",
+    "call_date_ist": "2026-12-08",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,14 +12,71 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 10,
-      "gmp": 10
+      "ipos": 11,
+      "gmp": 11
     },
-    "calendar_date_ist": "2026-12-07",
-    "calendar_updated_at": "2026-12-07T15:16:22.599264+05:30",
+    "calendar_date_ist": "2026-12-08",
+    "calendar_updated_at": "2026-12-08T02:54:04.355167+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
+    {
+      "slug": "mehta-hitech-industries-ipo",
+      "name": "Mehta Hitech Industries",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "225-240",
+      "issue_price": "240",
+      "gmp": {
+        "price": "28.5",
+        "percentage": "11.88",
+        "kostak": null,
+        "subject_to_sauda": "1300,,18200",
+        "estimated_listing_price": 268.5,
+        "updated_at": "2026-12-07T20:54:09.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
+      }
+    },
+    {
+      "slug": "milestone-gears-ipo",
+      "name": "Milestone Gears",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "211-222",
+      "issue_price": "222",
+      "gmp": {
+        "price": "5",
+        "percentage": "2.25",
+        "kostak": null,
+        "subject_to_sauda": "300,,4200",
+        "estimated_listing_price": 227,
+        "updated_at": "2026-12-07T20:54:09.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
+      }
+    },
+    {
+      "slug": "mother-agri-food-sme-ipo",
+      "name": "Mother Agri Food",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "40-42",
+      "issue_price": "42",
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": "0",
+        "estimated_listing_price": 42,
+        "updated_at": "2026-12-07T20:54:14.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
+      }
+    },
     {
       "slug": "gujarat-victory-forgings-ipo",
       "name": "Gujarat Victory Forgings",
@@ -30,13 +87,13 @@
       "price_band": "142-152",
       "issue_price": "152",
       "gmp": {
-        "price": "13",
-        "percentage": "8.55",
+        "price": "8",
+        "percentage": "5.26",
         "kostak": null,
-        "subject_to_sauda": "1600,,22400",
-        "estimated_listing_price": 165,
-        "updated_at": "2026-12-07T09:30:24.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "subject_to_sauda": "1000,,14000",
+        "estimated_listing_price": 160,
+        "updated_at": "2026-12-07T20:54:09.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       }
     },
     {
@@ -49,13 +106,13 @@
       "price_band": "81",
       "issue_price": "81",
       "gmp": {
-        "price": "8",
-        "percentage": "9.88",
+        "price": "15",
+        "percentage": "18.52",
         "kostak": null,
-        "subject_to_sauda": "4900",
-        "estimated_listing_price": 89,
-        "updated_at": "2026-12-07T09:30:28.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "subject_to_sauda": "9700",
+        "estimated_listing_price": 96,
+        "updated_at": "2026-12-07T20:54:14.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       }
     },
     {
@@ -71,10 +128,10 @@
         "price": "3",
         "percentage": "4.29",
         "kostak": null,
-        "subject_to_sauda": "3000",
+        "subject_to_sauda": "4600",
         "estimated_listing_price": 73,
-        "updated_at": "2026-12-07T09:30:28.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "updated_at": "2026-12-07T20:54:14.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       }
     },
     {
@@ -92,8 +149,8 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 66,
-        "updated_at": "2026-12-07T09:30:28.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "updated_at": "2026-12-07T20:54:14.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       }
     },
     {
@@ -106,13 +163,13 @@
       "price_band": "611-642",
       "issue_price": "642",
       "gmp": {
-        "price": "29",
-        "percentage": "4.52",
+        "price": "14",
+        "percentage": "2.18",
         "kostak": null,
-        "subject_to_sauda": "600,,8400",
-        "estimated_listing_price": 671,
-        "updated_at": "2026-12-07T09:30:24.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "subject_to_sauda": "500,,7000",
+        "estimated_listing_price": 656,
+        "updated_at": "2026-12-07T20:54:08.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       }
     },
     {
@@ -130,8 +187,8 @@
         "kostak": null,
         "subject_to_sauda": "100,,1400",
         "estimated_listing_price": 175,
-        "updated_at": "2026-12-07T09:30:24.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "updated_at": "2026-12-07T20:54:08.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       }
     },
     {
@@ -144,13 +201,13 @@
       "price_band": "450-473",
       "issue_price": "473",
       "gmp": {
-        "price": "10",
-        "percentage": "2.11",
+        "price": "7",
+        "percentage": "1.48",
         "kostak": null,
-        "subject_to_sauda": "400,,5600",
-        "estimated_listing_price": 483,
-        "updated_at": "2026-12-07T09:30:23.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "subject_to_sauda": "200,,2800",
+        "estimated_listing_price": 480,
+        "updated_at": "2026-12-07T20:54:07.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       }
     },
     {
@@ -168,50 +225,132 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 114,
-        "updated_at": "2026-12-07T09:30:28.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
-      }
-    },
-    {
-      "slug": "encube-ethicals-ipo",
-      "name": "Encube Ethicals",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "625-657",
-      "issue_price": "657",
-      "gmp": {
-        "price": "230",
-        "percentage": "35.01",
-        "kostak": null,
-        "subject_to_sauda": "3700,,51800",
-        "estimated_listing_price": 887,
-        "updated_at": "2026-12-07T09:30:23.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
-      }
-    },
-    {
-      "slug": "vishwas-refoils-consumer-sme-ipo",
-      "name": "Vishwas Refoils & Consumer",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "85-90",
-      "issue_price": "90",
-      "gmp": {
-        "price": "1",
-        "percentage": "1.11",
-        "kostak": null,
-        "subject_to_sauda": "3600",
-        "estimated_listing_price": 91,
-        "updated_at": "2026-12-07T09:30:28.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "updated_at": "2026-12-07T20:54:13.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       }
     }
   ],
   "ipos": [
+    {
+      "slug": "mehta-hitech-industries-ipo",
+      "name": "Mehta Hitech Industries",
+      "display_name": "Mehta Hitech Industries",
+      "type": "Mainboard",
+      "sub_type": "Equity",
+      "sector": "Capital Goods",
+      "industry": "Industrial Products",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/company_logos/5188-21f5d902868e.webp",
+      "open_date": "2026-12-08",
+      "close_date": "2026-12-10",
+      "allotment_date": "2026-12-11",
+      "listing_date": "2026-12-15",
+      "price_band": "225-240",
+      "price_min": 225,
+      "price_max": 240,
+      "issue_price": "240",
+      "issue_size": "153.5",
+      "lot_size": 60,
+      "min_investment": 14400,
+      "gmp": {
+        "price": "28.5",
+        "percentage": "11.88",
+        "kostak": null,
+        "subject_to_sauda": "1300,,18200",
+        "estimated_listing_price": 268.5,
+        "updated_at": "2026-12-07T20:54:09.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
+      },
+      "subscription_total": null,
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/mehta-hitech-industries-ipo"
+    },
+    {
+      "slug": "milestone-gears-ipo",
+      "name": "Milestone Gears",
+      "display_name": "Milestone Gears",
+      "type": "Mainboard",
+      "sub_type": "Equity",
+      "sector": "Automobile and Auto Components",
+      "industry": "Auto Components & Equipments",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/company_logos/5177-761660068fc4.webp",
+      "open_date": "2026-12-08",
+      "close_date": "2026-12-10",
+      "allotment_date": "2026-12-11",
+      "listing_date": "2026-12-15",
+      "price_band": "211-222",
+      "price_min": 211,
+      "price_max": 222,
+      "issue_price": "222",
+      "issue_size": "975",
+      "lot_size": 67,
+      "min_investment": 14874,
+      "gmp": {
+        "price": "5",
+        "percentage": "2.25",
+        "kostak": null,
+        "subject_to_sauda": "300,,4200",
+        "estimated_listing_price": 227,
+        "updated_at": "2026-12-07T20:54:09.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
+      },
+      "subscription_total": null,
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/milestone-gears-ipo"
+    },
+    {
+      "slug": "mother-agri-food-sme-ipo",
+      "name": "Mother Agri Food",
+      "display_name": "Mother Agri Food",
+      "type": "SME",
+      "sub_type": "BSE SME",
+      "sector": "Fast Moving Consumer Goods",
+      "industry": "Other Agricultural Products",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/mother-agri-food-sme-ipo.webp",
+      "open_date": "2026-12-08",
+      "close_date": "2026-12-10",
+      "allotment_date": "2026-12-11",
+      "listing_date": "2026-12-15",
+      "price_band": "40-42",
+      "price_min": 40,
+      "price_max": 42,
+      "issue_price": "42",
+      "issue_size": "26.57",
+      "lot_size": 3000,
+      "min_investment": 126000,
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": "0",
+        "estimated_listing_price": 42,
+        "updated_at": "2026-12-07T20:54:14.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
+      },
+      "subscription_total": null,
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/mother-agri-food-sme-ipo"
+    },
     {
       "slug": "gujarat-victory-forgings-ipo",
       "name": "Gujarat Victory Forgings",
@@ -237,15 +376,15 @@
       "lot_size": 98,
       "min_investment": 14896,
       "gmp": {
-        "price": "13",
-        "percentage": "8.55",
+        "price": "8",
+        "percentage": "5.26",
         "kostak": null,
-        "subject_to_sauda": "1600,,22400",
-        "estimated_listing_price": 165,
-        "updated_at": "2026-12-07T09:30:24.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "subject_to_sauda": "1000,,14000",
+        "estimated_listing_price": 160,
+        "updated_at": "2026-12-07T20:54:09.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       },
-      "subscription_total": "0.56",
+      "subscription_total": "0.68",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -277,15 +416,15 @@
       "lot_size": 1600,
       "min_investment": 129600,
       "gmp": {
-        "price": "8",
-        "percentage": "9.88",
+        "price": "15",
+        "percentage": "18.52",
         "kostak": null,
-        "subject_to_sauda": "4900",
-        "estimated_listing_price": 89,
-        "updated_at": "2026-12-07T09:30:28.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "subject_to_sauda": "9700",
+        "estimated_listing_price": 96,
+        "updated_at": "2026-12-07T20:54:14.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       },
-      "subscription_total": "0.03",
+      "subscription_total": "0.05",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -320,12 +459,12 @@
         "price": "3",
         "percentage": "4.29",
         "kostak": null,
-        "subject_to_sauda": "3000",
+        "subject_to_sauda": "4600",
         "estimated_listing_price": 73,
-        "updated_at": "2026-12-07T09:30:28.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "updated_at": "2026-12-07T20:54:14.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       },
-      "subscription_total": "1.95",
+      "subscription_total": "2.16",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -362,10 +501,10 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 66,
-        "updated_at": "2026-12-07T09:30:28.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "updated_at": "2026-12-07T20:54:14.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       },
-      "subscription_total": "1.39",
+      "subscription_total": "1.65",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -397,15 +536,15 @@
       "lot_size": 23,
       "min_investment": 14766,
       "gmp": {
-        "price": "29",
-        "percentage": "4.52",
+        "price": "14",
+        "percentage": "2.18",
         "kostak": null,
-        "subject_to_sauda": "600,,8400",
-        "estimated_listing_price": 671,
-        "updated_at": "2026-12-07T09:30:24.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "subject_to_sauda": "500,,7000",
+        "estimated_listing_price": 656,
+        "updated_at": "2026-12-07T20:54:08.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       },
-      "subscription_total": "0.43",
+      "subscription_total": "0.52",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -442,10 +581,10 @@
         "kostak": null,
         "subject_to_sauda": "100,,1400",
         "estimated_listing_price": 175,
-        "updated_at": "2026-12-07T09:30:24.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "updated_at": "2026-12-07T20:54:08.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       },
-      "subscription_total": "0.18",
+      "subscription_total": "0.26",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -477,15 +616,15 @@
       "lot_size": 31,
       "min_investment": 14663,
       "gmp": {
-        "price": "10",
-        "percentage": "2.11",
+        "price": "7",
+        "percentage": "1.48",
         "kostak": null,
-        "subject_to_sauda": "400,,5600",
-        "estimated_listing_price": 483,
-        "updated_at": "2026-12-07T09:30:23.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "subject_to_sauda": "200,,2800",
+        "estimated_listing_price": 480,
+        "updated_at": "2026-12-07T20:54:07.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       },
-      "subscription_total": "0.19",
+      "subscription_total": "0.22",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -522,95 +661,15 @@
         "kostak": null,
         "subject_to_sauda": "0",
         "estimated_listing_price": 114,
-        "updated_at": "2026-12-07T09:30:28.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
+        "updated_at": "2026-12-07T20:54:13.000000Z",
+        "updated_at_label": "08 Dec 2026, 02:24 AM IST"
       },
-      "subscription_total": "0.42",
+      "subscription_total": "0.44",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
       "current_gain_percent": null,
       "web_url": "https://www.ipoguru.in/ipo/shree-balajee-tapes-packaging-sme-ipo"
-    },
-    {
-      "slug": "encube-ethicals-ipo",
-      "name": "Encube Ethicals",
-      "display_name": "Encube Ethicals",
-      "type": "Mainboard",
-      "sub_type": "Equity",
-      "sector": "Healthcare",
-      "industry": "Pharmaceuticals",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "is_listed": false,
-      "logo": "https://www.ipoguru.in/storage/logos/encube-ethicals-ipo.webp",
-      "open_date": "2026-12-03",
-      "close_date": "2026-12-07",
-      "allotment_date": "2026-12-08",
-      "listing_date": "2026-12-10",
-      "price_band": "625-657",
-      "price_min": 625,
-      "price_max": 657,
-      "issue_price": "657",
-      "issue_size": "2830.79",
-      "lot_size": 22,
-      "min_investment": 14454,
-      "gmp": {
-        "price": "230",
-        "percentage": "35.01",
-        "kostak": null,
-        "subject_to_sauda": "3700,,51800",
-        "estimated_listing_price": 887,
-        "updated_at": "2026-12-07T09:30:23.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
-      },
-      "subscription_total": "55.72",
-      "listing_price": null,
-      "listing_gain_percent": null,
-      "cmp": null,
-      "current_gain_percent": null,
-      "web_url": "https://www.ipoguru.in/ipo/encube-ethicals-ipo"
-    },
-    {
-      "slug": "vishwas-refoils-consumer-sme-ipo",
-      "name": "Vishwas Refoils & Consumer",
-      "display_name": "Vishwas Refoils & Consumer",
-      "type": "SME",
-      "sub_type": "BSE SME",
-      "sector": "Fast Moving Consumer Goods",
-      "industry": "Edible Oil",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "is_listed": false,
-      "logo": "https://www.ipoguru.in/storage/logos/vishwas-refoils-consumer-sme-ipo.webp",
-      "open_date": "2026-12-03",
-      "close_date": "2026-12-07",
-      "allotment_date": "2026-12-08",
-      "listing_date": "2026-12-10",
-      "price_band": "85-90",
-      "price_min": 85,
-      "price_max": 90,
-      "issue_price": "90",
-      "issue_size": "25.78",
-      "lot_size": 1600,
-      "min_investment": 144000,
-      "gmp": {
-        "price": "1",
-        "percentage": "1.11",
-        "kostak": null,
-        "subject_to_sauda": "3600",
-        "estimated_listing_price": 91,
-        "updated_at": "2026-12-07T09:30:28.000000Z",
-        "updated_at_label": "07 Dec 2026, 03:00 PM IST"
-      },
-      "subscription_total": "8.38",
-      "listing_price": null,
-      "listing_gain_percent": null,
-      "cmp": null,
-      "current_gain_percent": null,
-      "web_url": "https://www.ipoguru.in/ipo/vishwas-refoils-consumer-sme-ipo"
     }
   ],
   "subscriptions": {}
