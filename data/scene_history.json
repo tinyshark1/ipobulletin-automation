@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-23T01:58:41",
-   "slug": "global-markets-ai-tech-selloff",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "6d8c5c5e5c6c3c34",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "sector:it_software:1",
-   "setting": "in Kochi",
-   "shot": "medium shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true,
-   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-23T03:58:36",
    "slug": "apl-apollo-tubes-plunges-inside",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "PROPSTACK & KNIGHT FRANK DEAL \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-07T16:01:46",
+   "slug": "inside-ipo-grey-markets-kostak",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4a4bca8809444442",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Jaipur",
+   "shot": "over-the-shoulder shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.355
+  "2026-12": 4.422
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 65
+  "2026-12": 66
  },
- "provider_seq": 594,
+ "provider_seq": 595,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

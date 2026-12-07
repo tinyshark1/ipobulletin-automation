@@ -3,6 +3,27 @@
   "recent_publishes": [
     {
       "id": 8434,
+      "title": "[LIVING UPDATE] IPO Basis for Issue Price: How RHP Financial Metrics Justify Valuation",
+      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 04:06:12 PM IST"
+    },
+    {
+      "id": 10796,
+      "title": "Inside IPO Grey Markets: How Kostak, Sauda Contracts & GMP Rates Work",
+      "link": "https://ipobulletin.com/2026/12/inside-ipo-grey-markets-kostak-2.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 04:06:12 PM IST"
+    },
+    {
+      "id": 10320,
+      "title": "[LIVING UPDATE] Indian Rupee Rebounds to 92.72: Equity Inflows & RBI Policy Impact",
+      "link": "https://www.thehindu.com/business/markets/rupee-falls-2-paise-to-close-at-9297-against-us-dollar/article71773102.ece",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 04:06:12 PM IST"
+    },
+    {
+      "id": 8434,
       "title": "[LIVING UPDATE] IPO Basis for Issue Price: How RHP Valuation Metrics Are Calculated",
       "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
       "environment": "cloud (github-actions)",
@@ -84,35 +105,35 @@
       "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-07 07:01:59 AM IST"
-    },
-    {
-      "id": 10724,
-      "title": "Razorpay IPO: DRHP Flags ₹58 Cr Cyber Loss, RBI Scrutiny & Regulatory Risks",
-      "link": "https://ipobulletin.com/2026/12/razorpay-ipo-drhp-flags-cyber.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-07 05:58:34 AM IST"
-    },
-    {
-      "id": 10536,
-      "title": "[LIVING UPDATE] Gujarat Victory Forgings IPO: ₹142–₹152 Price Band, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1zeWtQQzROR0EwSWdUUVVydllkS1hoWm5rMmhDTmE5dGM1UEtsNE1vd2ZYR0ZxeVhybllySDVwSi1tVlpMaE5uem1UcmlKc3EzcHdOSzRSS3N5X3F2RDZRR2VLdw?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-07 04:57:49 AM IST"
-    },
-    {
-      "id": 10713,
-      "title": "Atomberg Technologies IPO: Fresh Issue Cut to ₹425 Cr Ahead of Dec 11 Launch",
-      "link": "https://ipobulletin.com/2026/12/atomberg-technologies-ipo-fresh-issue.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-07 03:58:38 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-07 03:06:18 PM IST",
+  "last_updated_at": "2026-12-07 04:06:12 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 03:06:18 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 04:06:12 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-07T21:36:12+05:30",
+      "outcome": "published",
+      "reason": "#10320, #10796, #8434",
+      "run_id": "47860213284",
+      "run_number": "2413",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 7,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 107,
+        "posts": [
+          10320,
+          10796,
+          8434
+        ]
+      }
+    },
     {
       "at": "2026-12-07T20:36:18+05:30",
       "outcome": "published",
@@ -1215,27 +1236,6 @@
         "candidates": 146,
         "posts": [
           9975
-        ]
-      }
-    },
-    {
-      "at": "2026-12-04T17:36:15+05:30",
-      "outcome": "published",
-      "reason": "#9961, #8697, #10432",
-      "run_id": "47329677352",
-      "run_number": "2351",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 138,
-        "posts": [
-          9961,
-          8697,
-          10432
         ]
       }
     }
