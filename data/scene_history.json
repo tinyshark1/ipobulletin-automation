@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-22T14:59:47",
-   "slug": "penny-stocks-crashed-financial-risks",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c953574fa48c4862",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:2",
-   "setting": "in Hyderabad",
-   "shot": "eye-level candid shot",
-   "light": "bright midday light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "WHY THESE 5 PENNY \u00b7 IPO"
-  },
-  {
    "date": "2026-11-22T16:04:20",
    "slug": "asba-ipo-bidding-bank-lien",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-07T13:00:12",
+   "slug": "defence-stocks-focus-elara-capital",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0f5f4f4f64390f08",
+   "story": "ipo_open",
+   "sector": "defence",
+   "scene_id": "product:defence",
+   "setting": "in Kochi",
+   "shot": "wide establishing shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a military transport aircraft on a runway beside an aerospace hangar",
+   "hint_source": "keyword",
+   "hint_sector": "defence",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "DEFENCE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.221
+  "2026-12": 4.288
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 63
+  "2026-12": 64
  },
- "provider_seq": 592,
+ "provider_seq": 593,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0322
+  "2026-12": 0.0326
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 40,
+   "vision": 41,
    "profile": 27
   }
  }

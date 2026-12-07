@@ -360,6 +360,14 @@
       "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Oracle_StorageTek_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "license": "Public domain",
       "recorded": "2026-12-06"
+    },
+    "defence": {
+      "name": "Defence",
+      "source_type": "wikimedia_commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Defence_Accounts_Department.png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Logo_of_the_Defence_Accounts_Department.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC0",
+      "recorded": "2026-12-07"
     }
   }
 }
