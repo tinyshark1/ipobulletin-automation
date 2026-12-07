@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-22T12:59:01",
-   "slug": "south-korea-shares-falling-stabilization",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "59595d1436075312",
-   "story": "stock_move",
-   "sector": "exchanges",
-   "scene_id": "product:semiconductor",
-   "setting": "in Surat",
-   "shot": "eye-level candid shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a silicon wafer under clean-room lights with technicians in white suits",
-   "hint_source": "keyword",
-   "hint_sector": "semiconductor",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "WHY SOUTH KOREA SHARES ARE FAL \u00b7 SHARES DOWN"
-  },
-  {
    "date": "2026-11-22T14:59:00",
    "slug": "cii-vision-inside-reforms-india",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "FIBE PARENT \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-07T08:58:44",
+   "slug": "cupid-share-price-hits-52-week",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "eaadaacece161713",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:healthcare",
+   "setting": "in Coimbatore",
+   "shot": "wide establishing shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "factory workers operating automated assembly lines producing packaged condoms and diagnostic kits",
+   "hint_source": "profile",
+   "hint_sector": "healthcare",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "CUPID \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.087
+  "2026-12": 4.154
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 61
+  "2026-12": 62
  },
- "provider_seq": 590,
+ "provider_seq": 591,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0312
+  "2026-12": 0.0322
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 39,
-   "profile": 26
+   "vision": 40,
+   "profile": 27
   }
  }
 }
