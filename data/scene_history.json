@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-22T05:00:17",
-   "slug": "confidential-ipo-pre-filing-sebi-regulations",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "fa7aebb3d35733b3",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "sector:exchanges:0",
-   "setting": "in Ahmedabad",
-   "shot": "close-up detail shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-22T05:59:31",
    "slug": "reliance-brands-fy26-results-loss",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-07T01:58:44",
+   "slug": "equity-investments-long-term-discipline-beats",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9c9ccc4bc72f33e6",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:financial_services",
+   "setting": "in Pune",
+   "shot": "eye-level candid shot",
+   "light": "warm tungsten interior light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "financial analysts in an office reviewing market charts and investment portfolios on computers",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "EQUITY INVESTMENTS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 3.752
+  "2026-12": 3.819
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 56
+  "2026-12": 57
  },
- "provider_seq": 585,
+ "provider_seq": 586,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0282
+  "2026-12": 0.0292
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 36,
-   "profile": 23
+   "vision": 37,
+   "profile": 24
   }
  }
 }

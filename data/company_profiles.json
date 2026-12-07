@@ -227,6 +227,12 @@
   "updated": "2026-10-18",
   "what_it_does": "office workers at desks on computers, some looking at stock charts, others filling out forms"
  },
+ "equity investments": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-12-07",
+  "what_it_does": "financial analysts in an office reviewing market charts and investment portfolios on computers"
+ },
  "european equities": {
   "confidence": "high",
   "sector": "financial_services",
