@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-23T03:58:36",
-   "slug": "apl-apollo-tubes-plunges-inside",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1f97e5a62fcdc74f",
-   "story": "merger",
-   "sector": "power_steel",
-   "scene_id": "product:steel",
-   "setting": "in Coimbatore",
-   "shot": "medium shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "molten steel pouring from a ladle in a steel plant with orange sparks",
-   "hint_source": "keyword",
-   "hint_sector": "steel",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "APL APOLLO TUBES \u00b7 MERGER"
-  },
-  {
    "date": "2026-11-23T05:59:59",
    "slug": "maruti-suzuki-share-price-rallies",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-07T17:00:37",
+   "slug": "us-tech-sell-off-tesla-slides",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1b5755470f4d3d0c",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:space_aerospace",
+   "setting": "in Hyderabad",
+   "shot": "wide establishing shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a reusable rocket lifting off from a coastal launch pad at dawn, bright exhaust plume",
+   "hint_source": "keyword",
+   "hint_sector": "space_aerospace",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "US TECH SELL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.422
+  "2026-12": 4.556
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 66
+  "2026-12": 68
  },
- "provider_seq": 595,
+ "provider_seq": 596,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.033
+  "2026-12": 0.0338
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 42,
+   "vision": 44,
    "profile": 27
   }
  }

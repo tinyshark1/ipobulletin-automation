@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10804,
+      "title": "US Tech Sell-Off: Tesla Slides 11% on SpaceX Split as Chip Stocks Fall",
+      "link": "https://ipobulletin.com/2026/12/us-tech-sell-off-tesla-slides.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 05:00:42 PM IST"
+    },
+    {
+      "id": 10802,
+      "title": "AssetGro Fintech IPO: SEBI Clears ₹2,500 Cr Public Issue & Structure",
+      "link": "https://ipobulletin.com/2026/12/assetgro-fintech-ipo-sebi-clears.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-07 05:00:42 PM IST"
+    },
+    {
       "id": 8434,
       "title": "[LIVING UPDATE] IPO Basis for Issue Price: How RHP Financial Metrics Justify Valuation",
       "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/fibe-parent-ipo-price-band.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-07 07:58:38 AM IST"
-    },
-    {
-      "id": 10731,
-      "title": "SME IPO Market Makers Explained: Regulatory Rules, Spreads & Risk",
-      "link": "https://ipobulletin.com/2026/12/sme-ipo-market-makers-explained.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-07 07:01:59 AM IST"
-    },
-    {
-      "id": 8697,
-      "title": "[LIVING UPDATE] SME Migration to Mainboard: SEBI Norms, Capital Rules & Process Explained",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fVHRxd1F0Z3p5eV9IOW1Db1R5YmozN1VGeDhPX1NzRUltaTd0VmN6VTgxTmkzMzlZQ204T2RGYTVBODMzOTRXWk5KZkoyZ3VFdGpkM05R?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-07 07:01:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-07 04:06:12 PM IST",
+  "last_updated_at": "2026-12-07 05:00:42 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 04:06:12 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-07 05:00:42 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-07T22:30:42+05:30",
+      "outcome": "published",
+      "reason": "#10802, #10804",
+      "run_id": "47872651332",
+      "run_number": "2414",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 108,
+        "posts": [
+          10802,
+          10804
+        ]
+      }
+    },
     {
       "at": "2026-12-07T21:36:12+05:30",
       "outcome": "published",
@@ -1218,25 +1238,6 @@
         "api_errors": 0,
         "recovery": false,
         "candidates": 97
-      }
-    },
-    {
-      "at": "2026-12-04T18:28:16+05:30",
-      "outcome": "published",
-      "reason": "#9975",
-      "run_id": "47338938324",
-      "run_number": "2352",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 146,
-        "posts": [
-          9975
-        ]
       }
     }
   ]
