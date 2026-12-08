@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-23T08:59:23",
-   "slug": "ptc-industries-shares-rebound-400-tonne",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "66a6c4b579cc24cb",
-   "story": "regulation",
-   "sector": "defence",
-   "scene_id": "product:defence",
-   "setting": "in Pune",
-   "shot": "high-angle overhead shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a military transport aircraft on a runway beside an aerospace hangar",
-   "hint_source": "keyword",
-   "hint_sector": "defence",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "PTC INDUSTRIES SHARES REBOUND \u00b7 REGULATION"
-  },
-  {
    "date": "2026-11-23T10:59:19",
    "slug": "nifty-dips-below-sensex-lost",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-08T04:59:01",
+   "slug": "dixon-technologies-rsi-crosses-as",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c6cfdb93c1c8c8c9",
+   "story": "ipo_open",
+   "sector": "consumer_durables",
+   "scene_id": "product:smartphone",
+   "setting": "in Kolkata",
+   "shot": "low-angle shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "assembly line workers in a factory manufacturing smartphones and washing machine appliances",
+   "hint_source": "profile",
+   "hint_sector": "smartphone",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "DIXON TECHNOLOGIES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.69
+  "2026-12": 4.757
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 70
+  "2026-12": 71
  },
- "provider_seq": 598,
+ "provider_seq": 599,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0342
+  "2026-12": 0.0352
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 45,
-   "profile": 27
+   "vision": 46,
+   "profile": 28
   }
  }
 }

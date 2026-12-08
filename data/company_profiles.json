@@ -227,6 +227,12 @@
   "updated": "2026-10-27",
   "what_it_does": "financial analysts sitting around a conference table reviewing stock charts on laptops"
  },
+ "dixon technologies": {
+  "confidence": "high",
+  "sector": "electronics_manufacturing",
+  "updated": "2026-12-08",
+  "what_it_does": "assembly line workers in a factory manufacturing smartphones and washing machine appliances"
+ },
  "eloelo group series c": {
   "confidence": "high",
   "sector": "digital_entertainment",
