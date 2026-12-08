@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-23T05:59:59",
-   "slug": "maruti-suzuki-share-price-rallies",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1224149938b59199",
-   "story": "stock_move",
-   "sector": null,
-   "scene_id": "product:automotive",
-   "setting": "in Bengaluru",
-   "shot": "over-the-shoulder shot",
-   "light": "window light with gentle shadows",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "auto assembly line workers on a factory floor assembling cars with robotic arms",
-   "hint_source": "profile",
-   "hint_sector": "automotive",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "MARUTI SUZUKI SHARE PRICE \u00b7 SHARES"
-  },
-  {
    "date": "2026-11-23T07:58:51",
    "slug": "india-auto-retail-surges-25l",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "US TECH SELL \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-08T02:00:47",
+   "slug": "milestone-gears-ipo-issue-opens",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1a9ece4b832e361e",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:auto_parts",
+   "setting": "in Bengaluru",
+   "shot": "over-the-shoulder shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "precision-machined auto parts and on a factory workbench",
+   "hint_source": "keyword",
+   "hint_sector": "auto_parts",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MILESTONE GEARS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.556
+  "2026-12": 4.623
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 68
+  "2026-12": 69
  },
- "provider_seq": 596,
+ "provider_seq": 597,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0338
+  "2026-12": 0.0342
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 44,
+   "vision": 45,
    "profile": 27
   }
  }
