@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10892,
+      "title": "Pernod Ricard India IPO: Board Overhaul Sets Stage for Mega Listing",
+      "link": "https://ipobulletin.com/2026/12/pernod-ricard-india-ipo-board.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-08 12:59:27 PM IST"
+    },
+    {
       "id": 10886,
       "title": "Rights Issues vs IPOs: Mechanics, Renunciation & SEBI Framework",
       "link": "https://ipobulletin.com/2026/12/rights-issues-vs-ipos-mechanics.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/us-tech-sell-off-tesla-slides.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-07 05:00:42 PM IST"
-    },
-    {
-      "id": 10802,
-      "title": "AssetGro Fintech IPO: SEBI Clears ₹2,500 Cr Public Issue & Structure",
-      "link": "https://ipobulletin.com/2026/12/assetgro-fintech-ipo-sebi-clears.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-07 05:00:42 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-08 12:01:28 PM IST",
+  "last_updated_at": "2026-12-08 12:59:27 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-08 12:01:28 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-08 12:59:27 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-08T18:29:27+05:30",
+      "outcome": "published",
+      "reason": "#10892",
+      "run_id": "48064816946",
+      "run_number": "2428",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 123,
+        "posts": [
+          10892
+        ]
+      }
+    },
     {
       "at": "2026-12-08T17:31:28+05:30",
       "outcome": "published",
@@ -1239,27 +1258,6 @@
           9893,
           9975,
           10507
-        ]
-      }
-    },
-    {
-      "at": "2026-12-05T12:34:56+05:30",
-      "outcome": "published",
-      "reason": "#8697, #7779, #10499",
-      "run_id": "47491495108",
-      "run_number": "2365",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 132,
-        "posts": [
-          8697,
-          7779,
-          10499
         ]
       }
     }

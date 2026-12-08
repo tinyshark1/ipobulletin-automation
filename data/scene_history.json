@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-23T16:00:06",
-   "slug": "bisleri-fssai-scanner-packaged-water",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "dcd88d8dade3fb69",
-   "story": "ipo_open",
-   "sector": "fmcg",
-   "scene_id": "product:fmcg",
-   "setting": "in Bengaluru",
-   "shot": "high-angle overhead shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "neat rows of unbranded shampoo, soap and detergent packs on a supermarket shelf",
-   "hint_source": "keyword",
-   "hint_sector": "fmcg",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "BISLERI UNDER FSSAI SCANNER \u00b7 IPO"
-  },
-  {
    "date": "2026-11-23T16:02:51",
    "slug": "ipo-grading-india-sebi-scale",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "SILVER OUTLOOK 2027 \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-08T12:59:20",
+   "slug": "pernod-ricard-india-ipo-board",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "d2d696be8cc5aada",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "product:alcobev",
+   "setting": "in Ahmedabad",
+   "shot": "low-angle shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "distillery workers inspecting glass bottles on a moving conveyor belt in a bottling plant",
+   "hint_source": "profile",
+   "hint_sector": "alcobev",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "PERNOD RICARD INDIA \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 5.025
+  "2026-12": 5.092
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 75
+  "2026-12": 76
  },
- "provider_seq": 603,
+ "provider_seq": 604,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0376
+  "2026-12": 0.0386
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 49,
-   "profile": 30
+   "vision": 50,
+   "profile": 31
   }
  }
 }
