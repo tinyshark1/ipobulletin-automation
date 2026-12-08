@@ -641,6 +641,12 @@
   "updated": "2026-11-12",
   "what_it_does": "financial analysts in an office reviewing credit metrics and loan dashboards on computer screens"
  },
+ "openai": {
+  "confidence": "high",
+  "sector": "artificial_intelligence",
+  "updated": "2026-12-08",
+  "what_it_does": "software engineers in a modern tech office reviewing neural network diagrams on large monitors"
+ },
  "oracle": {
   "confidence": "high",
   "sector": "enterprise_technology",

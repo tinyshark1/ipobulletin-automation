@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-23T16:02:51",
-   "slug": "ipo-grading-india-sebi-scale",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "747c7c7a67666c6d",
-   "story": "guide",
-   "sector": "retail",
-   "scene_id": "story:guide:1",
-   "setting": "in Chennai",
-   "shot": "close-up detail shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-24T02:58:47",
    "slug": "asian-markets-surge-what-nvidia",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "PERNOD RICARD INDIA \u00b7 LISTING"
+  },
+  {
+   "date": "2026-12-08T14:03:22",
+   "slug": "openai-ipo-strategy-revenue-shift",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c84b2c6c6d6cccea",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:it_services",
+   "setting": "in Kochi",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "software engineers in a modern tech office reviewing neural network diagrams on large monitors",
+   "hint_source": "profile",
+   "hint_sector": "it_services",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "OPENAI \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 5.092
+  "2026-12": 5.159
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 76
+  "2026-12": 77
  },
- "provider_seq": 604,
+ "provider_seq": 605,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0386
+  "2026-12": 0.0396
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 50,
-   "profile": 31
+   "vision": 51,
+   "profile": 32
   }
  }
 }
