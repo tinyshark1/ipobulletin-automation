@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10886,
+      "title": "Rights Issues vs IPOs: Mechanics, Renunciation & SEBI Framework",
+      "link": "https://ipobulletin.com/2026/12/rights-issues-vs-ipos-mechanics.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-08 12:01:28 PM IST"
+    },
+    {
+      "id": 10320,
+      "title": "[LIVING UPDATE] Indian Rupee Rebounds to 92.54: RBI Dollar Bets & Rate Impact",
+      "link": "https://www.thehindu.com/business/markets/rupee-falls-2-paise-to-close-at-9297-against-us-dollar/article71773102.ece",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-08 12:01:28 PM IST"
+    },
+    {
       "id": 10871,
       "title": "Silver Outlook 2027: Technical $55 Breakout Eyes $70 Target on Fed Cues",
       "link": "https://ipobulletin.com/2026/12/silver-outlook-technical-breakout-eyes.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/assetgro-fintech-ipo-sebi-clears.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-07 05:00:42 PM IST"
-    },
-    {
-      "id": 8434,
-      "title": "[LIVING UPDATE] IPO Basis for Issue Price: How RHP Financial Metrics Justify Valuation",
-      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-07 04:06:12 PM IST"
-    },
-    {
-      "id": 10796,
-      "title": "Inside IPO Grey Markets: How Kostak, Sauda Contracts & GMP Rates Work",
-      "link": "https://ipobulletin.com/2026/12/inside-ipo-grey-markets-kostak-2.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-07 04:06:12 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-08 09:58:49 AM IST",
+  "last_updated_at": "2026-12-08 12:01:28 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-08 09:58:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-08 12:01:28 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-08T17:31:28+05:30",
+      "outcome": "published",
+      "reason": "#10320, #10886",
+      "run_id": "48054629978",
+      "run_number": "2426",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 3,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 119,
+        "posts": [
+          10320,
+          10886
+        ]
+      }
+    },
     {
       "at": "2026-12-08T16:36:45+05:30",
       "outcome": "published",
@@ -1240,25 +1260,6 @@
           8697,
           7779,
           10499
-        ]
-      }
-    },
-    {
-      "at": "2026-12-05T11:28:54+05:30",
-      "outcome": "published",
-      "reason": "#10491",
-      "run_id": "47486350312",
-      "run_number": "2364",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 134,
-        "posts": [
-          10491
         ]
       }
     }
