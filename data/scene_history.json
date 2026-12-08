@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-23T14:59:43",
-   "slug": "take-two-gaming-sector-gta-drives",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "361e165050404f47",
-   "story": "ipo_open",
-   "sector": "gaming",
-   "scene_id": "product:gaming",
-   "setting": "in Coimbatore",
-   "shot": "over-the-shoulder shot",
-   "light": "window light with gentle shadows",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a gaming setup with a glowing keyboard and headset",
-   "hint_source": "keyword",
-   "hint_sector": "gaming",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "TAKE \u00b7 IPO"
-  },
-  {
    "date": "2026-11-23T16:00:06",
    "slug": "bisleri-fssai-scanner-packaged-water",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "STOCK MARKET TRENDS VS PRICE N \u00b7 SHARES"
+  },
+  {
+   "date": "2026-12-08T09:58:43",
+   "slug": "silver-outlook-technical-breakout-eyes",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "131a5692121efef8",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:jewellery",
+   "setting": "in Bengaluru",
+   "shot": "eye-level candid shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "gold necklaces and diamond rings in a softly lit showroom case",
+   "hint_source": "keyword",
+   "hint_sector": "jewellery",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "SILVER OUTLOOK 2027 \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.958
+  "2026-12": 5.025
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 74
+  "2026-12": 75
  },
- "provider_seq": 602,
+ "provider_seq": 603,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0366
+  "2026-12": 0.0376
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 48,
-   "profile": 29
+   "vision": 49,
+   "profile": 30
   }
  }
 }
