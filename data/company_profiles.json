@@ -815,6 +815,12 @@
   "updated": "2026-10-15",
   "what_it_does": "software developers coding at workstations in an open-plan office"
  },
+ "stock market trends vs price noise": {
+  "confidence": "high",
+  "sector": "financial_markets",
+  "updated": "2026-12-08",
+  "what_it_does": "financial analysts studying stock charts and price on computer screens"
+ },
  "stt ltcg tax relief": {
   "confidence": "high",
   "sector": "financial_services",

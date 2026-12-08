@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-23T13:58:55",
-   "slug": "sg-mart-shares-drop-post",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "34931313939692b3",
-   "story": "stock_move",
-   "sector": "power_steel",
-   "scene_id": "product:steel",
-   "setting": "in Mumbai",
-   "shot": "medium shot",
-   "light": "bright midday light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "forklift operators loading heavy steel beams and building materials inside a massive wholesale warehouse",
-   "hint_source": "profile",
-   "hint_sector": "steel",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SG MART \u00b7 SHARES DOWN"
-  },
-  {
    "date": "2026-11-23T14:59:43",
    "slug": "take-two-gaming-sector-gta-drives",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "NVIDIA SHARE PRICE VOLATILITY \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-08T08:59:25",
+   "slug": "stock-market-trends-vs-price",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "fcf95e53dbc3c7cf",
+   "story": "stock_move",
+   "sector": "exchanges",
+   "scene_id": "product:financial_markets",
+   "setting": "in Coimbatore",
+   "shot": "medium shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "financial analysts studying stock charts and price on computer screens",
+   "hint_source": "profile",
+   "hint_sector": "financial_markets",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "STOCK MARKET TRENDS VS PRICE N \u00b7 SHARES"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.891
+  "2026-12": 4.958
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 73
+  "2026-12": 74
  },
- "provider_seq": 601,
+ "provider_seq": 602,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0356
+  "2026-12": 0.0366
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 47,
-   "profile": 28
+   "vision": 48,
+   "profile": 29
   }
  }
 }

@@ -8,6 +8,14 @@
   "name": "AceVector Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ACEVECTOR&series=EQ&type=Past"
  },
+ "adityacreativeornaments": {
+  "dates": [
+   "2026-12-09",
+   "2026-12-11"
+  ],
+  "name": "Aditya Creative Ornaments Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ACOL&series=SME&type=Upcoming"
+ },
  "adroit": {
   "dates": [
    "2026-09-23",
@@ -29,7 +37,8 @@
  "ajpackaging": {
   "dates": [
    "2026-12-01",
-   "2026-12-03"
+   "2026-12-03",
+   "2026-12-08"
   ],
   "name": "A J Packaging Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AJPACK&series=SME&type=Past"
@@ -148,7 +157,7 @@
    "2026-12-07"
   ],
   "name": "Encube Ethicals Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ENCUBE&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ENCUBE&series=EQ&type=Past"
  },
  "eventions": {
   "dates": [
@@ -238,6 +247,14 @@
   ],
   "name": "Himalayan Solar Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HIMALAYAN&series=SME&type=Past"
+ },
+ "incredholdings": {
+  "dates": [
+   "2026-12-09",
+   "2026-12-11"
+  ],
+  "name": "InCred Holdings Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INCRDFIN&series=EQ&type=Upcoming"
  },
  "integrismedtech": {
   "dates": [
@@ -331,7 +348,8 @@
  "matangirubber": {
   "dates": [
    "2026-12-01",
-   "2026-12-03"
+   "2026-12-03",
+   "2026-12-08"
   ],
   "name": "Matangi Rubber Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MATANGI&series=EQ&type=Past"
@@ -351,7 +369,7 @@
    "2026-12-10"
   ],
   "name": "Mehta Hitech Industries Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MEHTAHITEC&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MEHTAHITEC&series=EQ&type=Active"
  },
  "milestonegears": {
   "dates": [
@@ -359,7 +377,7 @@
    "2026-12-10"
   ],
   "name": "Milestone Gears Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MILEGEARS&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MILEGEARS&series=EQ&type=Active"
  },
  "mksonsfinejewels": {
   "dates": [
@@ -676,6 +694,14 @@
   ],
   "name": "Veegaland Developers Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VEEGALAND&series=EQ&type=Past"
+ },
+ "veritasfinance": {
+  "dates": [
+   "2026-12-09",
+   "2026-12-11"
+  ],
+  "name": "Veritas Finance Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VERITASFIN&series=EQ&type=Upcoming"
  },
  "vinodtexworld": {
   "dates": [
