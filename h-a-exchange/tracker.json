@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10916,
+      "title": "Tesla-SpaceX Merger Collapse: Valuation Gaps & AI Strategy Shift",
+      "link": "https://ipobulletin.com/2026/12/tesla-spacex-merger-collapse-valuation-gaps.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-08 03:59:14 PM IST"
+    },
+    {
+      "id": 10914,
+      "title": "Voltas Share Price in Focus: Price Hikes, Copper Slump & Market Drivers",
+      "link": "https://ipobulletin.com/2026/12/voltas-share-price-focus-price.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-08 03:59:14 PM IST"
+    },
+    {
       "id": 10908,
       "title": "Indian Rupee at 92.54: Foreign Inflows, Exporter Hedging & RBI Dollar Actions",
       "link": "https://ipobulletin.com/2026/12/indian-rupee-foreign-inflows-exporter.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/australian-dollar-falls-rba-policy.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-08 02:58:41 AM IST"
-    },
-    {
-      "id": 10814,
-      "title": "Milestone Gears IPO: ₹975 Cr Issue Opens Today, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/2026/12/milestone-gears-ipo-issue-opens.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-08 02:00:54 AM IST"
-    },
-    {
-      "id": 10288,
-      "title": "[LIVING UPDATE] InCred Holdings IPO: ₹1,494 Cr Issue, ₹123–₹130 Price Band & Key Details",
-      "link": "https://ipocentral.in/incred-holdings-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-08 02:00:54 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-08 02:59:19 PM IST",
+  "last_updated_at": "2026-12-08 03:59:14 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-08 02:59:19 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-08 03:59:14 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-08T21:29:14+05:30",
+      "outcome": "published",
+      "reason": "#10914, #10916",
+      "run_id": "48099757080",
+      "run_number": "2431",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 127,
+        "posts": [
+          10914,
+          10916
+        ]
+      }
+    },
     {
       "at": "2026-12-08T20:29:19+05:30",
       "outcome": "published",
@@ -1232,22 +1252,6 @@
           9975,
           10524
         ]
-      }
-    },
-    {
-      "at": "2026-12-05T15:15:18+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: near-duplicate of recent post 'Travelstack Tech IPO: SEBI Approval, Issue Size, Dates & DRHP Details'; quality gate: SEBI Compliance Violation [SEBI-CIR-2023-T3-LISTING]: Found prohibited claim 'T+6'. Per SEBI Circular SEBI/HO/CFD/TPD1/CIR/P/2",
-      "run_id": "47505664360",
-      "run_number": "2368",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 89
       }
     }
   ]

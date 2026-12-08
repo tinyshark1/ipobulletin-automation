@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-24T05:59:09",
-   "slug": "crude-oil-near-3-month-low",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "aaaa8ca40c0d8c84",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:0",
-   "setting": "in Kochi",
-   "shot": "close-up detail shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "CRUDE OIL \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-24T08:00:02",
    "slug": "us-dollar-index-near-20-month",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "RUPEE \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-12-08T15:58:39",
+   "slug": "voltas-share-price-focus-price",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "361b595fddd57fdf",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:aluminium_copper",
+   "setting": "in Surat",
+   "shot": "low-angle shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "stacked aluminium ingots gleaming in a smelter warehouse",
+   "hint_source": "keyword",
+   "hint_sector": "aluminium_copper",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "VOLTAS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 5.226
+  "2026-12": 5.293
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 78
+  "2026-12": 79
  },
- "provider_seq": 606,
+ "provider_seq": 607,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0396
+  "2026-12": 0.04
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 51,
+   "vision": 52,
    "profile": 32
   }
  }
