@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-23T12:01:11",
-   "slug": "ipo-lot-size-explained-sebi",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "696929ccbc24b2ab",
-   "story": "guide",
-   "sector": "retail",
-   "scene_id": "sector:retail:0",
-   "setting": "in Lucknow",
-   "shot": "high-angle overhead shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-23T13:58:55",
    "slug": "sg-mart-shares-drop-post",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "CRUDE OIL \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-08T07:59:41",
+   "slug": "nvidia-share-price-volatility-citi",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "346c44444ccca6a6",
+   "story": "ipo_open",
+   "sector": "semiconductor",
+   "scene_id": "product:ai_tech",
+   "setting": "in Bengaluru",
+   "shot": "over-the-shoulder shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "NVIDIA SHARE PRICE VOLATILITY \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.824
+  "2026-12": 4.891
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 72
+  "2026-12": 73
  },
- "provider_seq": 600,
+ "provider_seq": 601,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0352
+  "2026-12": 0.0356
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 46,
+   "vision": 47,
    "profile": 28
   }
  }
