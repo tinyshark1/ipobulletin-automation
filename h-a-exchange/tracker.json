@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10827,
+      "title": "Nifty 500 Technical Breakout: 5 Stocks Cross 200-DMA With Over 1.5% Gains",
+      "link": "https://ipobulletin.com/2026/12/nifty-technical-breakout-stocks-cross-2.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-08 03:58:53 AM IST"
+    },
+    {
       "id": 10820,
       "title": "Australian Dollar Falls: RBA 4.85% Policy Test & Global Forex Impact",
       "link": "https://ipobulletin.com/2026/12/australian-dollar-falls-rba-policy.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/defence-stocks-focus-elara-capital.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-07 01:00:20 PM IST"
-    },
-    {
-      "id": 10769,
-      "title": "Sensex Jumps 681 Points: IT Buying & Revised Closing Auction Impact",
-      "link": "https://ipobulletin.com/2026/12/sensex-jumps-points-it-buying.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-07 11:58:36 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-08 02:58:41 AM IST",
+  "last_updated_at": "2026-12-08 03:58:53 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-08 02:58:41 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-08 03:58:53 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-08T09:28:53+05:30",
+      "outcome": "published",
+      "reason": "#10827",
+      "run_id": "47982690797",
+      "run_number": "2418",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 116,
+        "posts": [
+          10827
+        ]
+      }
+    },
     {
       "at": "2026-12-08T08:28:41+05:30",
       "outcome": "published",
@@ -1230,22 +1249,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 141
-      }
-    },
-    {
-      "at": "2026-12-04T20:27:49+05:30",
-      "outcome": "no_candidate",
-      "reason": "no verified story and no fallback topic",
-      "run_id": "47359311797",
-      "run_number": "2355",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 142
       }
     }
   ]

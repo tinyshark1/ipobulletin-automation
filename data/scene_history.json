@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-23T07:58:51",
-   "slug": "india-auto-retail-surges-25l",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3e3316161606a664",
-   "story": "stock_move",
-   "sector": "ev",
-   "scene_id": "product:ev",
-   "setting": "in Kolkata",
-   "shot": "close-up detail shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "an electric car charging at a modern charging bay",
-   "hint_source": "keyword",
-   "hint_sector": "ev",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "INDIA AUTO RETAIL \u00b7 SHARES UP"
-  },
-  {
    "date": "2026-11-23T08:59:23",
    "slug": "ptc-industries-shares-rebound-400-tonne",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MILESTONE GEARS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-08T03:58:47",
+   "slug": "nifty-technical-breakout-stocks-cross",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0a0a383061928c0d",
+   "story": "market_wrap",
+   "sector": "exchanges",
+   "scene_id": "story:market_wrap:0",
+   "setting": "in Coimbatore",
+   "shot": "wide establishing shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.623
+  "2026-12": 4.69
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 69
+  "2026-12": 70
  },
- "provider_seq": 597,
+ "provider_seq": 598,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
