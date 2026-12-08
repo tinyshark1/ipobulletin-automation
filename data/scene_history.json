@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-23T10:59:19",
-   "slug": "nifty-dips-below-sensex-lost",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1e9d8c4a0eae2626",
-   "story": "market_wrap",
-   "sector": "exchanges",
-   "scene_id": "story:market_wrap:2",
-   "setting": "in Pune",
-   "shot": "medium shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-23T12:01:11",
    "slug": "ipo-lot-size-explained-sebi",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "DIXON TECHNOLOGIES \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-08T06:58:27",
+   "slug": "indian-bonds-rally-crude-decline",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6c6c743a666d7946",
+   "story": "ipo_open",
+   "sector": "banking",
+   "scene_id": "sector:banking:1",
+   "setting": "in Pune",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "CRUDE OIL \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 4.757
+  "2026-12": 4.824
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 71
+  "2026-12": 72
  },
- "provider_seq": 599,
+ "provider_seq": 600,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

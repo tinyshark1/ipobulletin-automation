@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10849,
+      "title": "Indian Bonds Rally on Crude Decline: What ₹32,000 Cr State Auctions Signal",
+      "link": "https://ipobulletin.com/2026/12/indian-bonds-rally-crude-decline.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-08 06:58:33 AM IST"
+    },
+    {
       "id": 10843,
       "title": "Tesla Plunges $168B as SpaceX Deal Collapses: Standalone Valuation & AI Outlook",
       "link": "https://ipobulletin.com/2026/12/tesla-plunges-168b-as-spacex.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/propstack-knight-frank-deal-commercial.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-07 03:06:18 PM IST"
-    },
-    {
-      "id": 10783,
-      "title": "OYO IPO: ₹3,350 Cr Issue Size, Valuation Analysis & Price Band Review",
-      "link": "https://ipobulletin.com/2026/12/oyo-ipo-issue-size-valuation.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-07 01:59:12 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-08 05:59:28 AM IST",
+  "last_updated_at": "2026-12-08 06:58:33 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-08 05:59:28 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-08 06:58:33 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-08T12:28:33+05:30",
+      "outcome": "published",
+      "reason": "#10849",
+      "run_id": "48006384790",
+      "run_number": "2421",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 114,
+        "posts": [
+          10849
+        ]
+      }
+    },
     {
       "at": "2026-12-08T11:29:28+05:30",
       "outcome": "published",
@@ -1239,22 +1258,6 @@
           9961,
           10466
         ]
-      }
-    },
-    {
-      "at": "2026-12-04T23:28:40+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: near-duplicate of recent post 'Travelstack Tech IPO: SEBI Approval, Issue Size, Dates & DRHP Details'",
-      "run_id": "47392437839",
-      "run_number": "2358",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 146
       }
     }
   ]
