@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-09 01:35:38 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-09T20:27:51+05:30",
+      "outcome": "no_candidate",
+      "reason": "no verified story and no fallback topic",
+      "run_id": "48330067734",
+      "run_number": "2447",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 124
+      }
+    },
+    {
       "at": "2026-12-09T19:28:38+05:30",
       "outcome": "no_candidate",
       "reason": "quality gate: near-duplicate of recent post 'Lalbaba Engineering IPO: India's Top CFS Tube Maker Plans Market Debut'",
@@ -1243,29 +1259,6 @@
           10232,
           7779,
           10629
-        ]
-      }
-    },
-    {
-      "at": "2026-12-06T12:37:02+05:30",
-      "outcome": "published",
-      "reason": "#9961, #8697, #10619",
-      "run_id": "47620393497",
-      "run_number": "2384",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [
-          10616
-        ],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 98,
-        "posts": [
-          9961,
-          8697,
-          10619
         ]
       }
     }
