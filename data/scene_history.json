@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-24T16:02:16",
-   "slug": "iifcl-ipo-lakh-loan-book",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "dbeb6b4b0f0e2e7e",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:nbfc",
-   "setting": "in Mumbai",
-   "shot": "low-angle shot",
-   "light": "bright midday light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a loan officer handing over papers across a desk in a small finance office",
-   "hint_source": "keyword",
-   "hint_sector": "nbfc",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "IIFCL \u00b7 IPO"
-  },
-  {
    "date": "2026-11-25T01:58:50",
    "slug": "lenskart-block-deal-goldman-sachs",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-09T11:59:01",
+   "slug": "adani-enterprises-public-bond-sale",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "40a4a42430a49456",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Coimbatore",
+   "shot": "over-the-shoulder shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "financial traders in a modern stock exchange office reviewing market charts on computer screens",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "ADANI ENTERPRISES PUBLIC BOND \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 5.829
+  "2026-12": 5.896
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 87
+  "2026-12": 88
  },
- "provider_seq": 614,
+ "provider_seq": 615,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0422
+  "2026-12": 0.0432
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 56,
-   "profile": 33
+   "vision": 57,
+   "profile": 34
   }
  }
 }
