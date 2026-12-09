@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-24T15:59:09",
-   "slug": "airpro-technology-ipo-networking-brand",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b9bb2d8d848cbd3c",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:hardware",
-   "setting": "in Bengaluru",
-   "shot": "over-the-shoulder shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "technicians assembling ethernet switches and wireless access points at a networking hardware assembly workbench",
-   "hint_source": "profile",
-   "hint_sector": "hardware",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "AIRPRO TECHNOLOGY \u00b7 IPO"
-  },
-  {
    "date": "2026-11-24T16:02:16",
    "slug": "iifcl-ipo-lakh-loan-book",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MICROSOFT \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-12-09T11:02:09",
+   "slug": "ipo-listing-gains-tax-guide",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6c6c6c6c5cd9c1e1",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:1",
+   "setting": "in Delhi NCR",
+   "shot": "over-the-shoulder shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 5.762
+  "2026-12": 5.829
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 86
+  "2026-12": 87
  },
- "provider_seq": 613,
+ "provider_seq": 614,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
