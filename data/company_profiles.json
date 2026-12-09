@@ -83,6 +83,12 @@
   "updated": "2026-11-12",
   "what_it_does": "financial analysts reviewing stock market charts and loan data on multiple office computer screens"
  },
+ "bel gillette india": {
+  "confidence": "medium",
+  "sector": "defense_aerospace",
+  "updated": "2026-12-09",
+  "what_it_does": "defense electronics engineers testing radar displays and circuit boards in a manufacturing laboratory"
+ },
  "bertelsmann india strategy": {
   "confidence": "high",
   "sector": "venture_capital",

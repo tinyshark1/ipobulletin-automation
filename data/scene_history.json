@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-24T11:58:27",
-   "slug": "india-labour-survey-overhaul-plfs",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "de1edc8dc5945161",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:government_administration",
-   "setting": "in Delhi NCR",
-   "shot": "eye-level candid shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "government statisticians reviewing national employment data and labor charts on computer screens",
-   "hint_source": "profile",
-   "hint_sector": "government_administration",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "INDIA LABOUR SURVEY OVERHAUL \u00b7 IPO"
-  },
-  {
    "date": "2026-11-24T13:58:41",
    "slug": "indian-pe-vc-deals-hit",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-09T03:59:06",
+   "slug": "bel-gillette-india-slip-below",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2929a91356868e01",
+   "story": "ipo_open",
+   "sector": "consumer_durables",
+   "scene_id": "product:space_aerospace",
+   "setting": "in Kolkata",
+   "shot": "high-angle overhead shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "defense electronics engineers testing radar displays and circuit boards in a manufacturing laboratory",
+   "hint_source": "profile",
+   "hint_sector": "space_aerospace",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "BEL, GILLETTE INDIA \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 5.494
+  "2026-12": 5.561
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 82
+  "2026-12": 83
  },
- "provider_seq": 610,
+ "provider_seq": 611,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.04
+  "2026-12": 0.041
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 52,
-   "profile": 32
+   "vision": 53,
+   "profile": 33
   }
  }
 }
