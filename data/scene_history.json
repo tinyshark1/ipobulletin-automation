@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-24T14:58:41",
-   "slug": "south-indian-bank-rbi-nod",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "10191435a5e8c986",
-   "story": "regulation",
-   "sector": "banking",
-   "scene_id": "sector:banking:0",
-   "setting": "in Bengaluru",
-   "shot": "eye-level candid shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true,
-   "story_tag": "RBI \u00b7 REGULATION"
-  },
-  {
    "date": "2026-11-24T15:59:09",
    "slug": "airpro-technology-ipo-networking-brand",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "PHONEPE \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-09T07:59:27",
+   "slug": "microsoft-stock-gains-ai-regulatory",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0f5a984d0f124a08",
+   "story": "stock_move",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Kochi",
+   "shot": "high-angle overhead shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MICROSOFT \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 5.628
+  "2026-12": 5.762
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 84
+  "2026-12": 86
  },
- "provider_seq": 612,
+ "provider_seq": 613,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0414
+  "2026-12": 0.0422
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 54,
+   "vision": 56,
    "profile": 33
   }
  }

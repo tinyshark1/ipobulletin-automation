@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10970,
+      "title": "Microsoft Stock Gains 4%: AI Regulatory Push & Nvidia Ties Fuel Rebound",
+      "link": "https://ipobulletin.com/2026/12/microsoft-stock-gains-ai-regulatory.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-09 07:59:33 AM IST"
+    },
+    {
       "id": 10962,
       "title": "PhonePe IPO: Profitability Milestone, Issue Size, Dates & DRHP Details",
       "link": "https://ipobulletin.com/2026/12/phonepe-ipo-profitability-milestone-issue.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/piccadily-agro-share-price-hits.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-08 02:59:19 PM IST"
-    },
-    {
-      "id": 10892,
-      "title": "Pernod Ricard India IPO: Board Overhaul Sets Stage for Mega Listing",
-      "link": "https://ipobulletin.com/2026/12/pernod-ricard-india-ipo-board.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-08 12:59:27 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-09 07:00:38 AM IST",
+  "last_updated_at": "2026-12-09 07:59:33 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-09 07:00:38 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-09 07:59:33 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-09T13:29:33+05:30",
+      "outcome": "published",
+      "reason": "#10970",
+      "run_id": "48256298740",
+      "run_number": "2439",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 121,
+        "posts": [
+          10970
+        ]
+      }
+    },
     {
       "at": "2026-12-09T12:30:38+05:30",
       "outcome": "published",
@@ -1244,27 +1263,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 129
-      }
-    },
-    {
-      "at": "2026-12-05T21:34:11+05:30",
-      "outcome": "published",
-      "reason": "#10562, #7779, #8434",
-      "run_id": "47539091128",
-      "run_number": "2375",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 128,
-        "posts": [
-          10562,
-          7779,
-          8434
-        ]
       }
     }
   ]
