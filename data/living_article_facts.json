@@ -401,5 +401,16 @@
       "reason": "Issue opens for bidding today (09 Dec 2026)"
     },
     "updated_at": "2026-12-09T14:27:49.406602+05:30"
+  },
+  "10997": {
+    "hash": "f625663f6310ca16589d5893faed1305044cd40ba8234e89610baf9fabaa3d67",
+    "facts": {
+      "milestone": "opening-day",
+      "total_sub": "0.02x",
+      "registrar": "MUFG Intime India Private Limited",
+      "issue_size": "{'shares': None, 'amount': None} Cr",
+      "reason": "Issue opens for bidding today (09 Dec 2026)"
+    },
+    "updated_at": "2026-12-09T19:05:35.641571+05:30"
   }
 }
