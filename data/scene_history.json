@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-24T13:58:41",
-   "slug": "indian-pe-vc-deals-hit",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3d7c5e1e1edcf93d",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:3",
-   "setting": "in Bengaluru",
-   "shot": "medium shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INDIAN PE/VC DEALS HIT \u00b7 IPO"
-  },
-  {
    "date": "2026-11-24T14:58:41",
    "slug": "south-indian-bank-rbi-nod",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "BEL, GILLETTE INDIA \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-09T07:00:32",
+   "slug": "phonepe-ipo-profitability-milestone-issue",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "cdcfc38e8eeda530",
+   "story": "ipo_open",
+   "sector": "fintech_payments",
+   "scene_id": "product:fintech_payments",
+   "setting": "in Hyderabad",
+   "shot": "medium shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "smartphone users scanning qr codes at retail store checkout counters to complete digital payments",
+   "hint_source": "profile",
+   "hint_sector": "fintech_payments",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "PHONEPE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 5.561
+  "2026-12": 5.628
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 83
+  "2026-12": 84
  },
- "provider_seq": 611,
+ "provider_seq": 612,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.041
+  "2026-12": 0.0414
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 53,
+   "vision": 54,
    "profile": 33
   }
  }
