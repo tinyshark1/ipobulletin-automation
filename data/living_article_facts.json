@@ -389,15 +389,17 @@
     "updated_at": "2026-12-07T10:27:45.041628+05:30"
   },
   "10313": {
-    "hash": "38c9372ef075ad6d6969abcb475012428c2f0b9b925e4d374d57d0409a2bbadb",
+    "hash": "a06a10f2387a400c5ef4e140e4e78ae73507b6416a2affe87bdd897fdba6d836",
     "facts": {
       "milestone": "opening-day",
-      "total_sub": "0.00x",
+      "total_sub": "0.19x",
+      "qib_sub": "0.00x",
+      "nii_sub": "0.00x",
       "registrar": "Integrated Registry Management Services Private Limited",
       "price_band": "{'min': 101.0, 'max': 106.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
       "reason": "Issue opens for bidding today (09 Dec 2026)"
     },
-    "updated_at": "2026-12-09T10:27:53.568899+05:30"
+    "updated_at": "2026-12-09T14:27:49.406602+05:30"
   }
 }
