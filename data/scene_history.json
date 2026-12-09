@@ -1,44 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-24T08:00:02",
-   "slug": "us-dollar-index-near-20-month",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "ac2822506e363331",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "story:ipo_open:1",
-   "setting": "in Kochi",
-   "shot": "over-the-shoulder shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "US DOLLAR INDEX NEAR 20 \u00b7 IPO"
-  },
-  {
-   "date": "2026-11-24T09:01:30",
-   "slug": "ipo-application-checklist-asba-limits",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "717978397b6b46d6",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:0",
-   "setting": "in Coimbatore",
-   "shot": "eye-level candid shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-24T10:47:48",
    "slug": "small-cap-stocks-monthly-gain-circuit",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2811,59 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "VOLTAS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-09T01:59:36",
+   "slug": "asian-markets-fall-fed-decision",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "673891096c4dabe0",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:2",
+   "setting": "in Hyderabad",
+   "shot": "medium shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-09T02:06:49",
+   "slug": "demat-vs-trading-account-ipos",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "57eccce6ee4f070f",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:1",
+   "setting": "in Coimbatore",
+   "shot": "over-the-shoulder shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 5.293
+  "2026-12": 5.427
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 79
+  "2026-12": 81
  },
- "provider_seq": 607,
+ "provider_seq": 609,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

@@ -8,13 +8,21 @@
   "name": "AceVector Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ACEVECTOR&series=EQ&type=Past"
  },
+ "adanienterprises": {
+  "dates": [
+   "2026-12-09",
+   "2026-12-22"
+  ],
+  "name": "Adani Enterprises Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AELNCD4&series=DEBT&type=Active"
+ },
  "adityacreativeornaments": {
   "dates": [
    "2026-12-09",
    "2026-12-11"
   ],
   "name": "Aditya Creative Ornaments Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ACOL&series=SME&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ACOL&series=SME&type=Active"
  },
  "adroit": {
   "dates": [
@@ -254,7 +262,7 @@
    "2026-12-11"
   ],
   "name": "InCred Holdings Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INCRDFIN&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INCRDFIN&series=EQ&type=Active"
  },
  "integrismedtech": {
   "dates": [
@@ -262,7 +270,7 @@
    "2026-12-08"
   ],
   "name": "Integris Medtech Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INTEGRIS&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INTEGRIS&series=EQ&type=Past"
  },
  "jindalsupreme": {
   "dates": [
@@ -308,6 +316,14 @@
   ],
   "name": "Kheria Autocomp Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=KHERIAAUTO&series=SME&type=Past"
+ },
+ "lalbabaengineering": {
+  "dates": [
+   "2026-12-10",
+   "2026-12-14"
+  ],
+  "name": "Lalbaba Engineering Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LALBABA&series=EQ&type=Upcoming"
  },
  "lccprojects": {
   "dates": [
@@ -400,7 +416,8 @@
  "monomarkengineering": {
   "dates": [
    "2026-12-02",
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-09"
   ],
   "name": "Monomark Engineering (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MONOMARK&series=EQ&type=Past"
@@ -421,6 +438,14 @@
   ],
   "name": "Nityas Gems and Jewellery Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NITYAS&series=EQ&type=Past"
+ },
+ "oravelstays": {
+  "dates": [
+   "2026-12-11",
+   "2026-12-15"
+  ],
+  "name": "Oravel Stays Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PRISMOYO&series=EQ&type=Upcoming"
  },
  "orientcables": {
   "dates": [
@@ -545,7 +570,7 @@
    "2026-12-08"
   ],
   "name": "Shree Balajee Tapes and Packaging Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SBTAPES&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SBTAPES&series=SME&type=Past"
  },
  "shreesiddhivinayakgreentech": {
   "dates": [
@@ -571,6 +596,14 @@
   ],
   "name": "SMC Global Securities Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SMCG04&series=DEBT&type=Past"
+ },
+ "socialworthtechnologies": {
+  "dates": [
+   "2026-12-10",
+   "2026-12-14"
+  ],
+  "name": "Social Worth Technologies Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FIBE&series=EQ&type=Upcoming"
  },
  "sonaselection": {
   "dates": [
@@ -620,7 +653,8 @@
  "swarababyproducts": {
   "dates": [
    "2026-12-02",
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-09"
   ],
   "name": "Swara Baby Products Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SWARA&series=EQ&type=Past"
@@ -640,7 +674,7 @@
    "2026-12-08"
   ],
   "name": "TMC Transformers (India) Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TMCINDIA&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TMCINDIA&series=EQ&type=Past"
  },
  "tonboimaging": {
   "dates": [
@@ -657,7 +691,7 @@
    "2026-12-08"
   ],
   "name": "Travelstack Tech Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TRAVELPLUS&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TRAVELPLUS&series=EQ&type=Past"
  },
  "vaibhavvyapaar": {
   "dates": [
@@ -701,7 +735,7 @@
    "2026-12-11"
   ],
   "name": "Veritas Finance Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VERITASFIN&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VERITASFIN&series=EQ&type=Active"
  },
  "vinodtexworld": {
   "dates": [

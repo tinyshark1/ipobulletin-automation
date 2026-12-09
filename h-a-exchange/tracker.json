@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10927,
+      "title": "Demat vs Trading Account for IPOs: Process, ASBA Rules & Checklist",
+      "link": "https://ipobulletin.com/2026/12/demat-vs-trading-account-ipos.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-09 02:06:56 AM IST"
+    },
+    {
+      "id": 10288,
+      "title": "[LIVING UPDATE] InCred Holdings IPO: Business Model, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/incred-holdings-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-09 02:06:56 AM IST"
+    },
+    {
+      "id": 10570,
+      "title": "[LIVING UPDATE] Veritas Finance IPO: ₹1,184 Cr Issue Opens, ₹333–₹351 Price Band & Anchor Details",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxONDRyUzRkb2xRUzdnTEpVRnZRcHNOWmxmUjVPTlE1REh0Y09lSTFzcDNhOXR5MTJzVks3a19jQmhzWVhLR09yalpRZnZWaHA4SjJvdFE5T1lydjJoT2lBdHd3bE0tOFZRWDk1dGk0cFhkRWc2YlBoWVZjOEVZVzRYbVNIUFJGVXVGd1BZaGZUX0FYMnhXZXAtMDE2dXNMRzFwaDRPTi1mUlBySXhfNThuTm1GUy1YMzF6dHVVaWdYTG5CTVpGWWxR0gHMAUFVX3lxTE0zUjhUSnIzbFR3U29kMjR4bDM3NkExazF3c1NhdnY2YnlvelBrb2s4NDBUZ1RzWjZySFIzOF9YRkpvUkxFVU1GdGFrb1B6ZnhCR3pGbVNWRktCb1hPOUh6bjQtYjRLcHBVZkZCVmpnQVZfTGxoZ0hVeGtmbFI1MlRqTDlDTldFYUtkbU00dFBVNGVlQlNCMXlSSHJNSjh3WjFXb3htRFI4TkxJZGtDSTdUNUhhcVcxbHRRSGtzcldPeUwzY25Yc05tRVhZZg?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-09 02:06:56 AM IST"
+    },
+    {
       "id": 10916,
       "title": "Tesla-SpaceX Merger Collapse: Valuation Gaps & AI Strategy Shift",
       "link": "https://ipobulletin.com/2026/12/tesla-spacex-merger-collapse-valuation-gaps.html",
@@ -84,35 +105,37 @@
       "link": "https://ipobulletin.com/2026/12/tesla-plunges-168b-as-spacex.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-08 05:59:28 AM IST"
-    },
-    {
-      "id": 10836,
-      "title": "Dixon Technologies: RSI Crosses 50 as Emkay Sets ₹16,400 Target",
-      "link": "https://ipobulletin.com/2026/12/dixon-technologies-rsi-crosses-as.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-08 04:59:07 AM IST"
-    },
-    {
-      "id": 10827,
-      "title": "Nifty 500 Technical Breakout: 5 Stocks Cross 200-DMA With Over 1.5% Gains",
-      "link": "https://ipobulletin.com/2026/12/nifty-technical-breakout-stocks-cross-2.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-08 03:58:53 AM IST"
-    },
-    {
-      "id": 10820,
-      "title": "Australian Dollar Falls: RBA 4.85% Policy Test & Global Forex Impact",
-      "link": "https://ipobulletin.com/2026/12/australian-dollar-falls-rba-policy.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-08 02:58:41 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-08 03:59:14 PM IST",
+  "last_updated_at": "2026-12-09 02:06:56 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-08 03:59:14 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-09 02:06:56 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-09T07:36:56+05:30",
+      "outcome": "published",
+      "reason": "#10570, #10288, #10927",
+      "run_id": "48209002328",
+      "run_number": "2433",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [
+          10924
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 118,
+        "posts": [
+          10570,
+          10288,
+          10927
+        ]
+      }
+    },
     {
       "at": "2026-12-08T21:29:14+05:30",
       "outcome": "published",
@@ -1230,27 +1253,6 @@
         "candidates": 133,
         "posts": [
           10530
-        ]
-      }
-    },
-    {
-      "at": "2026-12-05T15:29:52+05:30",
-      "outcome": "published",
-      "reason": "#9893, #9975, #10524",
-      "run_id": "47506800820",
-      "run_number": "2369",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 134,
-        "posts": [
-          9893,
-          9975,
-          10524
         ]
       }
     }
