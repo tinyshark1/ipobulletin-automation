@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-24T10:47:48",
-   "slug": "small-cap-stocks-monthly-gain-circuit",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "6b6252464fcbce00",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "story:ipo_open:3",
-   "setting": "in Lucknow",
-   "shot": "wide establishing shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SMALL-CAP STOCKS UNDER : 32% M \u00b7 IPO"
-  },
-  {
    "date": "2026-11-24T11:58:27",
    "slug": "india-labour-survey-overhaul-plfs",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-09T03:05:03",
+   "slug": "sebi-multiple-application-rules-one",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1d12222d0b3a6a79",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "sector:exchanges:0",
+   "setting": "in Pune",
+   "shot": "eye-level candid shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 5.427
+  "2026-12": 5.494
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 81
+  "2026-12": 82
  },
- "provider_seq": 609,
+ "provider_seq": 610,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
