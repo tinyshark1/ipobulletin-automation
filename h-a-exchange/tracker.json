@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-09 01:35:38 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-09T23:28:45+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'InCred Holdings IPO: Fresh Issue Cut to ₹750 Cr, Valuation & RHP Detai'; quality gate: near-duplicate of recent post 'Lalbaba Engineering IPO: India's Top CFS Tube Maker Plans Market Debut'",
+      "run_id": "48367755644",
+      "run_number": "2450",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 130
+      }
+    },
+    {
       "at": "2026-12-09T22:28:25+05:30",
       "outcome": "no_candidate",
       "reason": "quality gate: near-duplicate of recent post 'Lalbaba Engineering IPO: India's Top CFS Tube Maker Plans Market Debut'",
@@ -1236,22 +1252,6 @@
         "posts": [
           10643
         ]
-      }
-    },
-    {
-      "at": "2026-12-06T14:55:32+05:30",
-      "outcome": "not_due",
-      "reason": "not due: slot 2026-12-06T14 already has post #10635",
-      "run_id": "47632977479",
-      "run_number": "2387",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 0
       }
     }
   ]
