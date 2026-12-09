@@ -1,4 +1,4 @@
-{"updated":"2026-12-08","sources":{"nse_main":{"ok":true,"fetched":"2026-12-08","rows":2642},"nse_sme":{"ok":true,"fetched":"2026-12-08","rows":584},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-12-09","sources":{"nse_main":{"ok":true,"fetched":"2026-12-09","rows":2644},"nse_sme":{"ok":true,"fetched":"2026-12-09","rows":584},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -1521,6 +1521,7 @@
 {"name":"Monarch Networth Capital Limited","symbol":"MONARCH","exchange":"NSE","board":"main","listed":"2022-01-06","source":"nse_main","first_seen":null},
 {"name":"Moneyboxx Finance Limited","symbol":"MONEYBOXX","exchange":"NSE","board":"main","listed":"2025-10-15","source":"nse_main","first_seen":null},
 {"name":"Moneyview Limited","symbol":"MONEYVIEW","exchange":"NSE","board":"main","listed":"2026-10-01","source":"nse_main","first_seen":null},
+{"name":"Monomark Engineering (India) Limited","symbol":"MONOMARK","exchange":"NSE","board":"main","listed":"2026-12-09","source":"nse_main","first_seen":null},
 {"name":"Monte Carlo Fashions Limited","symbol":"MONTECARLO","exchange":"NSE","board":"main","listed":"2014-12-19","source":"nse_main","first_seen":null},
 {"name":"MONTEIL LIMITED","symbol":"MONTEIL","exchange":"NSE","board":"main","listed":"2023-04-10","source":"nse_main","first_seen":null},
 {"name":"Morarjee Textiles Limited","symbol":"MORARJEE","exchange":"NSE","board":"main","listed":"2012-09-14","source":"nse_main","first_seen":null},
@@ -2292,6 +2293,7 @@
 {"name":"SVP GLOBAL TEXTILES LIMITED","symbol":"SVPGLOB","exchange":"NSE","board":"main","listed":"2021-07-14","source":"nse_main","first_seen":null},
 {"name":"SWAN CORP LIMITED","symbol":"SWANCORP","exchange":"NSE","board":"main","listed":"2012-05-29","source":"nse_main","first_seen":null},
 {"name":"Swan Defence and Heavy Industries Limited","symbol":"SWANDEF","exchange":"NSE","board":"main","listed":"2025-01-20","source":"nse_main","first_seen":null},
+{"name":"Swara Baby Products Limited","symbol":"SWARA","exchange":"NSE","board":"main","listed":"2026-12-09","source":"nse_main","first_seen":null},
 {"name":"Swaraj Suiting Limited","symbol":"SWARAJ","exchange":"NSE","board":"main","listed":"2026-08-13","source":"nse_main","first_seen":null},
 {"name":"Swaraj Engines Limited","symbol":"SWARAJENG","exchange":"NSE","board":"main","listed":"1995-12-06","source":"nse_main","first_seen":null},
 {"name":"Swarnsarita Jewels India Limited","symbol":"SWARNSAR","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
