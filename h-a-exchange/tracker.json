@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11080,
+      "title": "SpiceJet BSE Trading Suspension: SAT Appeal, Retail Impact & Mutual Fund Risk",
+      "link": "https://ipobulletin.com/2026/12/spicejet-bse-trading-suspension-sat.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-10 07:59:26 AM IST"
+    },
+    {
       "id": 11073,
       "title": "Trade Setup: Nifty Near 25,900 as Sensex Drops 350 Pts from Highs",
       "link": "https://ipobulletin.com/2026/12/trade-setup-nifty-near-as.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
       "environment": "cloud (github-actions)",
       "time": "2026-12-09 12:05:15 PM IST"
-    },
-    {
-      "id": 10990,
-      "title": "IPO Listing Gains Tax Guide: STCG vs LTCG Rules, Rates & Math Explained",
-      "link": "https://ipobulletin.com/2026/12/ipo-listing-gains-tax-guide.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-09 11:02:15 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-10 06:39:53 AM IST",
+  "last_updated_at": "2026-12-10 07:59:26 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 06:39:53 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 07:59:26 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-10T13:29:26+05:30",
+      "outcome": "published",
+      "reason": "#11080",
+      "run_id": "48500018627",
+      "run_number": "2459",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 167,
+        "posts": [
+          11080
+        ]
+      }
+    },
     {
       "at": "2026-12-10T12:09:53+05:30",
       "outcome": "published",
@@ -1238,22 +1257,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 72
-      }
-    },
-    {
-      "at": "2026-12-06T22:28:24+05:30",
-      "outcome": "no_candidate",
-      "reason": "daily cap reached and no new hard IPO fact (allotment / listing / final subscription / price band) for a cap-exempt post",
-      "run_id": "47676066281",
-      "run_number": "2395",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 74
       }
     }
   ]
