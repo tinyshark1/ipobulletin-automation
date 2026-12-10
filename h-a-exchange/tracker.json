@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 12:39:53 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-10T18:28:32+05:30",
+      "outcome": "no_candidate",
+      "reason": "daily cap reached and no new hard IPO fact (allotment / listing / final subscription / price band) for a cap-exempt post",
+      "run_id": "48550878470",
+      "run_number": "2468",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 171
+      }
+    },
+    {
       "at": "2026-12-10T18:09:53+05:30",
       "outcome": "published",
       "reason": "#10288, #10582",
@@ -1244,25 +1260,6 @@
         "candidates": 92,
         "posts": [
           10743
-        ]
-      }
-    },
-    {
-      "at": "2026-12-07T13:28:38+05:30",
-      "outcome": "published",
-      "reason": "#10737",
-      "run_id": "47775944454",
-      "run_number": "2404",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 88,
-        "posts": [
-          10737
         ]
       }
     }
