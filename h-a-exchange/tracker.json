@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11049,
+      "title": "Why Gold & Silver Slipped on MCX: US Fed Rate Hike & Bullion Outlook",
+      "link": "https://ipobulletin.com/2026/12/gold-silver-slipped-mcx-us.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-10 03:58:50 AM IST"
+    },
+    {
       "id": 11043,
       "title": "KKR Flags $4T Private Equity Exit Logjam: What It Means for Global IPOs",
       "link": "https://ipobulletin.com/2026/12/kkr-flags-4t-private-equity.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/microsoft-stock-gains-ai-regulatory.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-09 07:59:33 AM IST"
-    },
-    {
-      "id": 10962,
-      "title": "PhonePe IPO: Profitability Milestone, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/2026/12/phonepe-ipo-profitability-milestone-issue.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-09 07:00:38 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-10 02:58:36 AM IST",
+  "last_updated_at": "2026-12-10 03:58:50 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 02:58:36 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 03:58:50 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-10T09:28:50+05:30",
+      "outcome": "published",
+      "reason": "#11049",
+      "run_id": "48468194844",
+      "run_number": "2453",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 135,
+        "posts": [
+          11049
+        ]
+      }
+    },
     {
       "at": "2026-12-10T08:28:36+05:30",
       "outcome": "published",
@@ -1230,25 +1249,6 @@
           8697,
           7779,
           10665
-        ]
-      }
-    },
-    {
-      "at": "2026-12-06T17:28:55+05:30",
-      "outcome": "published",
-      "reason": "#10657",
-      "run_id": "47646467240",
-      "run_number": "2390",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 96,
-        "posts": [
-          10657
         ]
       }
     }
