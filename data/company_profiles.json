@@ -401,6 +401,12 @@
   "updated": "2026-12-03",
   "what_it_does": "financial analysts in a corporate boardroom reviewing loan portfolios and charts on desktop computers"
  },
+ "india earnings cycle": {
+  "confidence": "medium",
+  "sector": "financial_services",
+  "updated": "2026-12-10",
+  "what_it_does": "financial analysts reviewing market dashboards and corporate charts on computer monitors in a trading office"
+ },
  "india government bonds": {
   "confidence": "high",
   "sector": "financial_services",
