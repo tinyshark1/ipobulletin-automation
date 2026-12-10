@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10997,
+      "title": "[LIVING UPDATE] Adani Enterprises Public Bond Sale: What Day 1 Demand Signals for Debt Markets",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/investors-pile-into-adanis-latest-retail-bond-sale-on-first-day/articleshow/136590737.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-10 01:39:20 PM IST"
+    },
+    {
       "id": 10582,
       "title": "[LIVING UPDATE] Social Worth Technologies IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQOTljcUJxbE82cXNWb0MyZ0pnS19QMVM3MGtZTDhobElJOVd6WTFIakdMWUhBd1ZlYlo2UGE2d0xhQ25ZNHl0RUZ5NDgwczZoWkdZVUl5clBkMmw3VVZtQ01TX0hmS1N0MUljSU1jaHZnQmFyZFRFSHNlMWpwQzNxUnhiRTJwRTk1MXJaYnRSSQ?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
       "environment": "cloud (github-actions)",
       "time": "2026-12-10 06:02:36 AM IST"
-    },
-    {
-      "id": 10313,
-      "title": "[LIVING UPDATE] Aditya Creative Ornaments IPO: B2B Gold Jewellery Model, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/aditya-creative-ornaments-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-10 05:38:54 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-10 12:39:53 PM IST",
+  "last_updated_at": "2026-12-10 01:39:20 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 12:39:53 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 01:39:20 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-10T19:09:20+05:30",
+      "outcome": "published",
+      "reason": "#10997",
+      "run_id": "48558445805",
+      "run_number": "2469",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 105,
+        "posts": [
+          10997
+        ]
+      }
+    },
     {
       "at": "2026-12-10T18:28:32+05:30",
       "outcome": "no_candidate",
@@ -1241,25 +1260,6 @@
         "posts": [
           7955,
           8434
-        ]
-      }
-    },
-    {
-      "at": "2026-12-07T14:28:49+05:30",
-      "outcome": "published",
-      "reason": "#10743",
-      "run_id": "47785030942",
-      "run_number": "2405",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 92,
-        "posts": [
-          10743
         ]
       }
     }
