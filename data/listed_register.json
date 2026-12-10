@@ -1,4 +1,4 @@
-{"updated":"2026-12-09","sources":{"nse_main":{"ok":true,"fetched":"2026-12-09","rows":2644},"nse_sme":{"ok":true,"fetched":"2026-12-09","rows":584},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-12-10","sources":{"nse_main":{"ok":true,"fetched":"2026-12-10","rows":2646},"nse_sme":{"ok":true,"fetched":"2026-12-10","rows":583},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -701,6 +701,7 @@
 {"name":"Empower India Limited","symbol":"EMPOWER","exchange":"NSE","board":"main","listed":"2026-04-20","source":"nse_main","first_seen":null},
 {"name":"EMS Limited","symbol":"EMSLIMITED","exchange":"NSE","board":"main","listed":"2023-09-21","source":"nse_main","first_seen":null},
 {"name":"eMudhra Limited","symbol":"EMUDHRA","exchange":"NSE","board":"main","listed":"2022-06-01","source":"nse_main","first_seen":null},
+{"name":"Encube Ethicals Limited","symbol":"ENCUBE","exchange":"NSE","board":"main","listed":"2026-12-10","source":"nse_main","first_seen":null},
 {"name":"Endurance Technologies Limited","symbol":"ENDURANCE","exchange":"NSE","board":"main","listed":"2016-10-19","source":"nse_main","first_seen":null},
 {"name":"Energy Development Company Limited","symbol":"ENERGYDEV","exchange":"NSE","board":"main","listed":"2007-11-02","source":"nse_main","first_seen":null},
 {"name":"Engineers India Limited","symbol":"ENGINERSIN","exchange":"NSE","board":"main","listed":"1997-08-20","source":"nse_main","first_seen":null},
@@ -2158,6 +2159,7 @@
 {"name":"Siyaram Silk Mills Limited","symbol":"SIYSIL","exchange":"NSE","board":"main","listed":"2007-01-29","source":"nse_main","first_seen":null},
 {"name":"S.J.S. Enterprises Limited","symbol":"SJS","exchange":"NSE","board":"main","listed":"2021-11-15","source":"nse_main","first_seen":null},
 {"name":"SJVN Limited","symbol":"SJVN","exchange":"NSE","board":"main","listed":"2010-05-20","source":"nse_main","first_seen":null},
+{"name":"Shri Keshav Cements and Infra Limited","symbol":"SKCIL","exchange":"NSE","board":"main","listed":"2026-12-11","source":"nse_main","first_seen":null},
 {"name":"SKF India Limited","symbol":"SKFINDIA","exchange":"NSE","board":"main","listed":"1999-01-27","source":"nse_main","first_seen":null},
 {"name":"SKF India (Industrial) Limited","symbol":"SKFINDUS","exchange":"NSE","board":"main","listed":"2025-12-05","source":"nse_main","first_seen":null},
 {"name":"Skipper Limited","symbol":"SKIPPER","exchange":"NSE","board":"main","listed":"2015-05-27","source":"nse_main","first_seen":null},
@@ -2864,7 +2866,6 @@
 {"name":"Ideal Technoplast Industries Limited","symbol":"IDEALTECHO","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Identical Brains Studios Limited","symbol":"IDENTICAL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Indian Emulsifiers Limited","symbol":"IEML","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
-{"name":"Indian Emulsifiers Limited-RE","symbol":"IEML-RE1","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Indifra Limited","symbol":"INDIFRA","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Influx Healthtech Limited","symbol":"INFLUX","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Infollion Research Services Limited","symbol":"INFOLLION","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
