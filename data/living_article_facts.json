@@ -389,10 +389,10 @@
     "updated_at": "2026-12-07T10:27:45.041628+05:30"
   },
   "10313": {
-    "hash": "a160d4199f487fa363390dcb18f0cbaacad63e9bc9e2922755bdfdb1aa410e3e",
+    "hash": "6e20e86eb6aacd7a86b53251f7ae79795ab078ec748201639d37b959055672c6",
     "facts": {
       "milestone": "subscription-update",
-      "total_sub": "0.19x",
+      "total_sub": "0.49x",
       "qib_sub": "0.00x",
       "nii_sub": "0.00x",
       "registrar": "Integrated Registry Management Services Private Limited",
@@ -400,7 +400,7 @@
       "issue_size": "{'shares': None, 'amount': None} Cr",
       "reason": "Active issue open for subscription (09 Dec – 11 Dec 2026)"
     },
-    "updated_at": "2026-12-10T11:08:50.797890+05:30"
+    "updated_at": "2026-12-10T15:27:48.715809+05:30"
   },
   "10997": {
     "hash": "496dc1cbcf1b6475f753ea396539081f66bf8d80c9e78bfc1577aa902f82c5a9",
