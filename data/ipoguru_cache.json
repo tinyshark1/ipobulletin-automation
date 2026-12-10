@@ -1,9 +1,9 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-10T04:35:37.143489+05:30",
-    "last_call_timestamp": "2026-12-10T04:35:37.143489+05:30",
-    "calls_today": 2,
+    "updated_at": "2026-12-10T20:50:22.503734+05:30",
+    "last_call_timestamp": "2026-12-10T20:50:22.503734+05:30",
+    "calls_today": 3,
     "call_date_ist": "2026-12-10",
     "daily_limit": 8,
     "min_gap_seconds": 60,
@@ -13,7 +13,7 @@
     "ipos_stale_since": null,
     "last_good_counts": {
       "ipos": 9,
-      "gmp": 9
+      "gmp": 6
     },
     "calendar_date_ist": "2026-12-10",
     "calendar_updated_at": "2026-12-10T04:34:35.143489+05:30",
@@ -30,13 +30,13 @@
       "price_band": "170-179",
       "issue_price": "179",
       "gmp": {
-        "price": "7",
-        "percentage": "3.91",
+        "price": "2",
+        "percentage": "1.12",
         "kostak": null,
-        "subject_to_sauda": "400,,5600",
-        "estimated_listing_price": 186,
-        "updated_at": "2026-12-09T22:42:07.000000Z",
-        "updated_at_label": "10 Dec 2026, 04:12 AM IST"
+        "subject_to_sauda": "200,,2800",
+        "estimated_listing_price": 181,
+        "updated_at": "2026-12-10T14:54:09.000000Z",
+        "updated_at_label": "10 Dec 2026, 08:24 PM IST"
       }
     },
     {
@@ -49,13 +49,13 @@
       "price_band": "400-422",
       "issue_price": "422",
       "gmp": {
-        "price": "65",
-        "percentage": "15.40",
+        "price": "77",
+        "percentage": "18.25",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 487,
-        "updated_at": "2026-12-09T22:42:07.000000Z",
-        "updated_at_label": "10 Dec 2026, 04:12 AM IST"
+        "estimated_listing_price": 499,
+        "updated_at": "2026-12-10T14:54:08.000000Z",
+        "updated_at_label": "10 Dec 2026, 08:24 PM IST"
       }
     },
     {
@@ -73,8 +73,8 @@
         "kostak": null,
         "subject_to_sauda": "100,,1400",
         "estimated_listing_price": 354,
-        "updated_at": "2026-12-09T22:42:07.000000Z",
-        "updated_at_label": "10 Dec 2026, 04:12 AM IST"
+        "updated_at": "2026-12-10T14:54:07.000000Z",
+        "updated_at_label": "10 Dec 2026, 08:24 PM IST"
       }
     },
     {
@@ -87,13 +87,13 @@
       "price_band": "123-130",
       "issue_price": "130",
       "gmp": {
-        "price": "2",
-        "percentage": "1.54",
+        "price": "1.25",
+        "percentage": "0.96",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 132,
-        "updated_at": "2026-12-09T22:42:07.000000Z",
-        "updated_at_label": "10 Dec 2026, 04:12 AM IST"
+        "estimated_listing_price": 131.25,
+        "updated_at": "2026-12-10T14:54:06.000000Z",
+        "updated_at_label": "10 Dec 2026, 08:24 PM IST"
       }
     },
     {
@@ -106,13 +106,13 @@
       "price_band": "81",
       "issue_price": "81",
       "gmp": {
-        "price": "7",
-        "percentage": "8.64",
+        "price": "11",
+        "percentage": "13.58",
         "kostak": null,
-        "subject_to_sauda": "0",
-        "estimated_listing_price": 88,
-        "updated_at": "2026-12-09T22:42:11.000000Z",
-        "updated_at_label": "10 Dec 2026, 04:12 AM IST"
+        "subject_to_sauda": "10900",
+        "estimated_listing_price": 92,
+        "updated_at": "2026-12-10T14:54:13.000000Z",
+        "updated_at_label": "10 Dec 2026, 08:24 PM IST"
       }
     },
     {
@@ -130,65 +130,8 @@
         "kostak": null,
         "subject_to_sauda": "1800",
         "estimated_listing_price": 108,
-        "updated_at": "2026-12-09T22:42:10.000000Z",
-        "updated_at_label": "10 Dec 2026, 04:12 AM IST"
-      }
-    },
-    {
-      "slug": "mehta-hitech-industries-ipo",
-      "name": "Mehta Hitech Industries",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "225-240",
-      "issue_price": "240",
-      "gmp": {
-        "price": "24",
-        "percentage": "10.00",
-        "kostak": null,
-        "subject_to_sauda": "1100,,15400",
-        "estimated_listing_price": 264,
-        "updated_at": "2026-12-09T22:42:07.000000Z",
-        "updated_at_label": "10 Dec 2026, 04:12 AM IST"
-      }
-    },
-    {
-      "slug": "milestone-gears-ipo",
-      "name": "Milestone Gears",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "211-222",
-      "issue_price": "222",
-      "gmp": {
-        "price": "5",
-        "percentage": "2.25",
-        "kostak": null,
-        "subject_to_sauda": "300,,4200",
-        "estimated_listing_price": 227,
-        "updated_at": "2026-12-09T22:42:06.000000Z",
-        "updated_at_label": "10 Dec 2026, 04:12 AM IST"
-      }
-    },
-    {
-      "slug": "mother-agri-food-sme-ipo",
-      "name": "Mother Agri Food",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "40-42",
-      "issue_price": "42",
-      "gmp": {
-        "price": "0",
-        "percentage": "0.00",
-        "kostak": null,
-        "subject_to_sauda": "0",
-        "estimated_listing_price": 42,
-        "updated_at": "2026-12-09T22:42:09.000000Z",
-        "updated_at_label": "10 Dec 2026, 04:12 AM IST"
+        "updated_at": "2026-12-10T14:54:13.000000Z",
+        "updated_at_label": "10 Dec 2026, 08:24 PM IST"
       }
     }
   ],
