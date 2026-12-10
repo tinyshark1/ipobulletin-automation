@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10616,
+      "title": "[LIVING UPDATE] Lalbaba Engineering IPO: India's Top CFS Tube Maker Plans Market Debut",
+      "link": "https://ipocentral.in/lalbaba-engineering-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-10 11:40:56 AM IST"
+    },
+    {
+      "id": 10157,
+      "title": "[LIVING UPDATE] Anchor Lock-In Expiry: What 30-Day & 90-Day Rules Mean for Stock Price Volatility",
+      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-10 11:40:56 AM IST"
+    },
+    {
+      "id": 10288,
+      "title": "[LIVING UPDATE] InCred Holdings IPO: Day 2 Booked 66%, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/incred-holdings-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-10 11:40:56 AM IST"
+    },
+    {
       "id": 10313,
       "title": "[LIVING UPDATE] Aditya Creative Ornaments IPO: B2B Gold Jewellery Model, Issue Size, Dates & DRHP Details",
       "link": "https://ipocentral.in/aditya-creative-ornaments-ipo-gmp-price-allotment/",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/kkr-flags-4t-private-equity.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-10 02:58:36 AM IST"
-    },
-    {
-      "id": 11038,
-      "title": "India Inc Earnings Cycle: Corporate Profit Growth Faces Margin Pressure",
-      "link": "https://ipobulletin.com/2026/12/india-inc-earnings-cycle-corporate.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-10 01:58:56 AM IST"
-    },
-    {
-      "id": 10997,
-      "title": "[LIVING UPDATE] Adani Enterprises Public Bond Sale: What Day 1 Demand Signals for Debt Markets",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/investors-pile-into-adanis-latest-retail-bond-sale-on-first-day/articleshow/136590737.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-09 01:35:38 PM IST"
-    },
-    {
-      "id": 10157,
-      "title": "[LIVING UPDATE] Anchor Investor Rules: How 30-Day & 90-Day Expiries Drive Stock Volatility",
-      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-09 01:35:38 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-10 09:57:52 AM IST",
+  "last_updated_at": "2026-12-10 11:40:56 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 09:57:52 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 11:40:56 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-10T17:10:56+05:30",
+      "outcome": "published",
+      "reason": "#10288, #10157, #10616",
+      "run_id": "48537333654",
+      "run_number": "2465",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 117,
+        "posts": [
+          10288,
+          10157,
+          10616
+        ]
+      }
+    },
     {
       "at": "2026-12-10T16:35:04+05:30",
       "outcome": "published",
@@ -1242,25 +1263,6 @@
         "candidates": 82,
         "posts": [
           10724
-        ]
-      }
-    },
-    {
-      "at": "2026-12-07T10:27:49+05:30",
-      "outcome": "published",
-      "reason": "#10536",
-      "run_id": "47752726435",
-      "run_number": "2401",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 85,
-        "posts": [
-          10536
         ]
       }
     }
