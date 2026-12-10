@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11117,
+      "title": "IndusInd Bank Probe: SAT Denies Arun Khurana Access to 1.7 TB SEBI Data Dump",
+      "link": "https://ipobulletin.com/2026/12/indusind-bank-probe-sat-denies.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-10 11:59:45 AM IST"
+    },
+    {
       "id": 10616,
       "title": "[LIVING UPDATE] Lalbaba Engineering IPO: India's Top CFS Tube Maker Plans Market Debut",
       "link": "https://ipocentral.in/lalbaba-engineering-ipo-gmp-price-allotment/",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/gold-silver-slipped-mcx-us.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-10 03:58:50 AM IST"
-    },
-    {
-      "id": 11043,
-      "title": "KKR Flags $4T Private Equity Exit Logjam: What It Means for Global IPOs",
-      "link": "https://ipobulletin.com/2026/12/kkr-flags-4t-private-equity.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-10 02:58:36 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-10 11:40:56 AM IST",
+  "last_updated_at": "2026-12-10 11:59:45 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 11:40:56 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 11:59:45 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-10T17:29:45+05:30",
+      "outcome": "published",
+      "reason": "#11117",
+      "run_id": "48540457342",
+      "run_number": "2466",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 168,
+        "posts": [
+          11117
+        ]
+      }
+    },
     {
       "at": "2026-12-10T17:10:56+05:30",
       "outcome": "published",
@@ -1244,25 +1263,6 @@
         "posts": [
           8697,
           10731
-        ]
-      }
-    },
-    {
-      "at": "2026-12-07T11:28:34+05:30",
-      "outcome": "published",
-      "reason": "#10724",
-      "run_id": "47759980874",
-      "run_number": "2402",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 82,
-        "posts": [
-          10724
         ]
       }
     }
