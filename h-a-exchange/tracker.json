@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10616,
+      "title": "[LIVING UPDATE] Lalbaba Engineering IPO: India's Top CFS Tube Maker Plans Market Debut",
+      "link": "https://ipocentral.in/lalbaba-engineering-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-10 06:02:36 AM IST"
+    },
+    {
+      "id": 8434,
+      "title": "[LIVING UPDATE] IPO Valuation Explained: How Companies Justify Their Offer Price",
+      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-10 06:02:36 AM IST"
+    },
+    {
+      "id": 10157,
+      "title": "[LIVING UPDATE] Navigating Anchor Investor Lock-Ins: Managing Post-Listing Volatility",
+      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-10 06:02:36 AM IST"
+    },
+    {
       "id": 10313,
       "title": "[LIVING UPDATE] Aditya Creative Ornaments IPO: B2B Gold Jewellery Model, Issue Size, Dates & DRHP Details",
       "link": "https://ipocentral.in/aditya-creative-ornaments-ipo-gmp-price-allotment/",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
       "environment": "cloud (github-actions)",
       "time": "2026-12-09 11:02:15 AM IST"
-    },
-    {
-      "id": 10570,
-      "title": "[LIVING UPDATE] Veritas Finance IPO: Price Band ₹333–₹351, Anchor Book & Day 1 Subscription",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxONDRyUzRkb2xRUzdnTEpVRnZRcHNOWmxmUjVPTlE1REh0Y09lSTFzcDNhOXR5MTJzVks3a19jQmhzWVhLR09yalpRZnZWaHA4SjJvdFE5T1lydjJoT2lBdHd3bE0tOFZRWDk1dGk0cFhkRWc2YlBoWVZjOEVZVzRYbVNIUFJGVXVGd1BZaGZUX0FYMnhXZXAtMDE2dXNMRzFwaDRPTi1mUlBySXhfNThuTm1GUy1YMzF6dHVVaWdYTG5CTVpGWWxR0gHMAUFVX3lxTE0zUjhUSnIzbFR3U29kMjR4bDM3NkExazF3c1NhdnY2YnlvelBrb2s4NDBUZ1RzWjZySFIzOF9YRkpvUkxFVU1GdGFrb1B6ZnhCR3pGbVNWRktCb1hPOUh6bjQtYjRLcHBVZkZCVmpnQVZfTGxoZ0hVeGtmbFI1MlRqTDlDTldFYUtkbU00dFBVNGVlQlNCMXlSSHJNSjh3WjFXb3htRFI4TkxJZGtDSTdUNUhhcVcxbHRRSGtzcldPeUwzY25Yc05tRVhZZg?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-09 11:02:15 AM IST"
-    },
-    {
-      "id": 10982,
-      "title": "Shukra Medtech Share Price: South Korea JV & ₹526 Cr Capital Inflow",
-      "link": "https://ipobulletin.com/2026/12/shukra-medtech-share-price-south.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-09 09:59:59 AM IST"
-    },
-    {
-      "id": 10570,
-      "title": "[LIVING UPDATE] Veritas Finance IPO: Price Band ₹333–₹351, Dates, Anchor Book & Review",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxONDRyUzRkb2xRUzdnTEpVRnZRcHNOWmxmUjVPTlE1REh0Y09lSTFzcDNhOXR5MTJzVks3a19jQmhzWVhLR09yalpRZnZWaHA4SjJvdFE5T1lydjJoT2lBdHd3bE0tOFZRWDk1dGk0cFhkRWc2YlBoWVZjOEVZVzRYbVNIUFJGVXVGd1BZaGZUX0FYMnhXZXAtMDE2dXNMRzFwaDRPTi1mUlBySXhfNThuTm1GUy1YMzF6dHVVaWdYTG5CTVpGWWxR0gHMAUFVX3lxTE0zUjhUSnIzbFR3U29kMjR4bDM3NkExazF3c1NhdnY2YnlvelBrb2s4NDBUZ1RzWjZySFIzOF9YRkpvUkxFVU1GdGFrb1B6ZnhCR3pGbVNWRktCb1hPOUh6bjQtYjRLcHBVZkZCVmpnQVZfTGxoZ0hVeGtmbFI1MlRqTDlDTldFYUtkbU00dFBVNGVlQlNCMXlSSHJNSjh3WjFXb3htRFI4TkxJZGtDSTdUNUhhcVcxbHRRSGtzcldPeUwzY25Yc05tRVhZZg?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-09 09:59:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-10 05:38:54 AM IST",
+  "last_updated_at": "2026-12-10 06:02:36 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 05:38:54 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 06:02:36 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-10T11:32:36+05:30",
+      "outcome": "published",
+      "reason": "#10157, #8434, #10616",
+      "run_id": "48483373314",
+      "run_number": "2457",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 5,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 165,
+        "posts": [
+          10157,
+          8434,
+          10616
+        ]
+      }
+    },
     {
       "at": "2026-12-10T11:08:54+05:30",
       "outcome": "published",
@@ -1222,22 +1243,6 @@
       "reason": "no verified story and no fallback topic",
       "run_id": "47669983175",
       "run_number": "2394",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 76
-      }
-    },
-    {
-      "at": "2026-12-06T20:27:52+05:30",
-      "outcome": "no_candidate",
-      "reason": "no verified story and no fallback topic",
-      "run_id": "47663833850",
-      "run_number": "2393",
       "event": "workflow_dispatch",
       "source": "wp-observer",
       "details": {
