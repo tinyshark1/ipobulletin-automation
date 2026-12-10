@@ -497,6 +497,12 @@
   "updated": "2026-10-29",
   "what_it_does": "factory workers operating heavy machinery spooling copper wires and cables on industrial spools"
  },
+ "kkr flags t equity exit logjam": {
+  "confidence": "high",
+  "sector": "private_equity",
+  "updated": "2026-12-10",
+  "what_it_does": "financial analysts in a boardroom reviewing global market data charts on computer screens"
+ },
  "kospi": {
   "confidence": "high",
   "sector": "financial_markets",

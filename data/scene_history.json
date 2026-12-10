@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-25T02:59:21",
-   "slug": "european-equities-tech-selloff-deepens",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "05051dbdcb91857d",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:financial_services",
-   "setting": "in Delhi NCR",
-   "shot": "close-up detail shot",
-   "light": "overcast monsoon light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "financial traders watching multiple screens with stock charts and data, some on phones",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "EUROPEAN EQUITIES \u00b7 IPO"
-  },
-  {
    "date": "2026-11-25T04:59:04",
    "slug": "brokerage-stocks-focus-sebi-mtf",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "INDIA EARNINGS CYCLE \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-12-10T02:58:29",
+   "slug": "kkr-flags-4t-private-equity",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7f7f77f61b2c7851",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:private_equity",
+   "setting": "in Hyderabad",
+   "shot": "high-angle overhead shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "financial analysts in a boardroom reviewing global market data charts on computer screens",
+   "hint_source": "profile",
+   "hint_sector": "private_equity",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "KKR FLAGS T EQUITY EXIT LOGJAM \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 5.963
+  "2026-12": 6.03
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 89
+  "2026-12": 90
  },
- "provider_seq": 616,
+ "provider_seq": 617,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0442
+  "2026-12": 0.0452
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 58,
-   "profile": 35
+   "vision": 59,
+   "profile": 36
   }
  }
 }
