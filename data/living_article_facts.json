@@ -445,19 +445,19 @@
     "updated_at": "2026-12-10T18:09:51.042988+05:30"
   },
   "10713": {
-    "hash": "bb05e6b45551fbec2e20022ca73cbf72afe7cd784664d34464a7acc17df1bcca",
+    "hash": "7d16d1fbd7c30575248ab696a38e1efba8943ba9f1962e359a2fa6951bc23f87",
     "facts": {
       "milestone": "opening-day",
-      "total_sub": "0.69x",
-      "qib_sub": "0.35x",
-      "nii_sub": "1.10x",
-      "retail_sub": "2.69x",
-      "employee_sub": "0.61x",
+      "total_sub": "1.28x",
+      "qib_sub": "0.66x",
+      "nii_sub": "2.74x",
+      "retail_sub": "4.92x",
+      "employee_sub": "1.05x",
       "registrar": "MUFG Intime India Private Limited",
       "price_band": "{'min': 120.0, 'max': 127.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
       "reason": "Issue opens for bidding today (11 Dec 2026)"
     },
-    "updated_at": "2026-12-11T14:27:54.739607+05:30"
+    "updated_at": "2026-12-11T20:27:41.605727+05:30"
   }
 }
