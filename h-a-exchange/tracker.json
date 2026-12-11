@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10713,
+      "title": "[LIVING UPDATE] Atomberg Technologies IPO: Fresh Issue Cut to ₹425 Cr Ahead of Dec 11 Launch",
+      "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-11 08:57:58 AM IST"
+    },
+    {
       "id": 11188,
       "title": "Sillverton Industries IPO: ₹425 Cr Issue, Issue Size, Dates & DRHP Details",
       "link": "https://ipobulletin.com/2026/12/sillverton-industries-ipo-issue-issue.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQOTljcUJxbE82cXNWb0MyZ0pnS19QMVM3MGtZTDhobElJOVd6WTFIakdMWUhBd1ZlYlo2UGE2d0xhQ25ZNHl0RUZ5NDgwczZoWkdZVUl5clBkMmw3VVZtQ01TX0hmS1N0MUljSU1jaHZnQmFyZFRFSHNlMWpwQzNxUnhiRTJwRTk1MXJaYnRSSQ?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-10 12:39:53 PM IST"
-    },
-    {
-      "id": 10288,
-      "title": "[LIVING UPDATE] InCred Holdings IPO: Day 2 Booked 66%, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/incred-holdings-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-10 12:39:53 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-11 06:59:28 AM IST",
+  "last_updated_at": "2026-12-11 08:57:58 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-11 06:59:28 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-11 08:57:58 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-11T14:27:58+05:30",
+      "outcome": "published",
+      "reason": "#10713",
+      "run_id": "48749393964",
+      "run_number": "2483",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 165,
+        "posts": [
+          10713
+        ]
+      }
+    },
     {
       "at": "2026-12-11T13:41:47+05:30",
       "outcome": "failed",
@@ -1218,25 +1237,6 @@
         "candidates": 117,
         "posts": [
           10843
-        ]
-      }
-    },
-    {
-      "at": "2026-12-08T10:29:07+05:30",
-      "outcome": "published",
-      "reason": "#10836",
-      "run_id": "47990372227",
-      "run_number": "2419",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 113,
-        "posts": [
-          10836
         ]
       }
     }
