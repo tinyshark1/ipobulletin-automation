@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-25T08:59:32",
-   "slug": "haldyn-glass-surges-heinz-glas",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "37948c2e8e9afaa6",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:manufacturing",
-   "setting": "in Ahmedabad",
-   "shot": "medium shot",
-   "light": "bright midday light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "factory workers inspecting molten bottles on a high speed conveyor belt",
-   "hint_source": "profile",
-   "hint_sector": "manufacturing",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "HALDYN GLASS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-25T11:09:07",
    "slug": "anchor-investors-ipos-sebi-allocation",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-11T02:59:26",
+   "slug": "gift-nifty-tumbles-points-what",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "a723230b43070507",
+   "story": "market_wrap",
+   "sector": "it_software",
+   "scene_id": "story:market_wrap:3",
+   "setting": "in Bengaluru",
+   "shot": "wide establishing shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 6.231
+  "2026-12": 6.298
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 93
+  "2026-12": 94
  },
- "provider_seq": 620,
+ "provider_seq": 621,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
