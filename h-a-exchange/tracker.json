@@ -114,6 +114,24 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-11 04:00:04 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-11T22:29:08+05:30",
+      "outcome": "held",
+      "reason": "#11256: quality gate: 'Bidding Schedule: The issue opens on Wednesday, December 16, 2026, hav...' refers to 2026-11-27 as upcoming/current",
+      "run_id": "48830640716",
+      "run_number": "2491",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [
+          11256
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173
+      }
+    },
+    {
       "at": "2026-12-11T21:30:04+05:30",
       "outcome": "published",
       "reason": "#10616, #10713, #11250",
@@ -1219,25 +1237,6 @@
       "run_number": "2429",
       "event": "workflow_dispatch",
       "source": "wp-observer"
-    },
-    {
-      "at": "2026-12-08T18:29:27+05:30",
-      "outcome": "published",
-      "reason": "#10892",
-      "run_id": "48064816946",
-      "run_number": "2428",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 123,
-        "posts": [
-          10892
-        ]
-      }
     }
   ]
 }

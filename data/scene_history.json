@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-26T02:58:37",
-   "slug": "gift-nifty-hints-firm-open",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "99092394446d2c94",
-   "story": "market_wrap",
-   "sector": "it_software",
-   "scene_id": "story:market_wrap:1",
-   "setting": "in Ahmedabad",
-   "shot": "medium shot",
-   "light": "bright midday light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-26T04:59:08",
    "slug": "jupiter-wagons-rallies-days-south",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "GQG \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-11T16:59:03",
+   "slug": "svatantra-microfin-ipo-band-issue",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "931353630f872b37",
+   "story": "ipo_open",
+   "sector": "nbfc",
+   "scene_id": "product:nbfc",
+   "setting": "in Ahmedabad",
+   "shot": "close-up detail shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "loan officers meeting rural women in a village courtyard discussing microfinance repayment",
+   "hint_source": "profile",
+   "hint_sector": "nbfc",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SVATANTRA MICROFIN \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 6.633
+  "2026-12": 6.7
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 99
+  "2026-12": 100
  },
- "provider_seq": 626,
+ "provider_seq": 627,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0496
+  "2026-12": 0.0506
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 64,
-   "profile": 40
+   "vision": 65,
+   "profile": 41
   }
  }
 }
