@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-25T13:58:59",
-   "slug": "lg-electronics-india-stake-sale",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "339594561636b5d1",
-   "story": "ipo_open",
-   "sector": "consumer_durables",
-   "scene_id": "product:electronics_mfg",
-   "setting": "in Mumbai",
-   "shot": "close-up detail shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a circuit-board assembly line with robotic pick-and-place arms",
-   "hint_source": "keyword",
-   "hint_sector": "electronics_mfg",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "LG ELECTRONICS INDIA STAKE SAL \u00b7 IPO"
-  },
-  {
    "date": "2026-11-25T14:59:44",
    "slug": "schaeffler-india-share-price-focus",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "GOVINDAH NUTRITION \u00b7 GMP"
+  },
+  {
+   "date": "2026-12-11T12:58:51",
+   "slug": "eicher-motors-bse-leaders-hit",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0d9d355595151517",
+   "story": "market_wrap",
+   "sector": "exchanges",
+   "scene_id": "story:market_wrap:2",
+   "setting": "in Surat",
+   "shot": "low-angle shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 6.432
+  "2026-12": 6.499
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 96
+  "2026-12": 97
  },
- "provider_seq": 623,
+ "provider_seq": 624,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
