@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10616,
+      "title": "[LIVING UPDATE] Lalbaba Engineering IPO: India's Top CFS Tube Maker Plans Market Debut",
+      "link": "https://ipocentral.in/lalbaba-engineering-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-11 09:57:43 AM IST"
+    },
+    {
       "id": 10713,
       "title": "[LIVING UPDATE] Atomberg Technologies IPO: Fresh Issue Cut to ₹425 Cr Ahead of Dec 11 Launch",
       "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/investors-pile-into-adanis-latest-retail-bond-sale-on-first-day/articleshow/136590737.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-12-10 01:39:20 PM IST"
-    },
-    {
-      "id": 10582,
-      "title": "[LIVING UPDATE] Social Worth Technologies IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQOTljcUJxbE82cXNWb0MyZ0pnS19QMVM3MGtZTDhobElJOVd6WTFIakdMWUhBd1ZlYlo2UGE2d0xhQ25ZNHl0RUZ5NDgwczZoWkdZVUl5clBkMmw3VVZtQ01TX0hmS1N0MUljSU1jaHZnQmFyZFRFSHNlMWpwQzNxUnhiRTJwRTk1MXJaYnRSSQ?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-10 12:39:53 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-11 08:57:58 AM IST",
+  "last_updated_at": "2026-12-11 09:57:43 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-11 08:57:58 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-11 09:57:43 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-11T15:27:43+05:30",
+      "outcome": "published",
+      "reason": "#10616",
+      "run_id": "48758862043",
+      "run_number": "2484",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 179,
+        "posts": [
+          10616
+        ]
+      }
+    },
     {
       "at": "2026-12-11T14:27:58+05:30",
       "outcome": "published",
@@ -1218,25 +1237,6 @@
         "candidates": 114,
         "posts": [
           10849
-        ]
-      }
-    },
-    {
-      "at": "2026-12-08T11:29:28+05:30",
-      "outcome": "published",
-      "reason": "#10843",
-      "run_id": "47998165416",
-      "run_number": "2420",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 117,
-        "posts": [
-          10843
         ]
       }
     }
