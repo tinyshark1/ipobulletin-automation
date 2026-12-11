@@ -815,6 +815,12 @@
   "updated": "2026-10-19",
   "what_it_does": "chocolatiers in aprons decorating chocolates on a conveyor belt in a factory"
  },
+ "sillverton industries": {
+  "confidence": "high",
+  "sector": "paper_manufacturing",
+  "updated": "2026-12-11",
+  "what_it_does": "industrial paper manufacturing plant with massive paper rolls on automated production lines"
+ },
  "south eastern coalfields": {
   "confidence": "high",
   "sector": "mining",

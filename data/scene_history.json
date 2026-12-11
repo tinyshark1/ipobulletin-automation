@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-25T11:09:07",
-   "slug": "anchor-investors-ipos-sebi-allocation",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "ef6f696be9bd2a48",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "sector:exchanges:0",
-   "setting": "in Indore",
-   "shot": "medium shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-25T11:59:38",
    "slug": "phonepe-ipo-issue-size-billion",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-11T06:59:22",
+   "slug": "sillverton-industries-ipo-issue-issue",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6c61670383cde030",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:paper",
+   "setting": "in Lucknow",
+   "shot": "medium shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "industrial paper manufacturing plant with massive paper rolls on automated production lines",
+   "hint_source": "profile",
+   "hint_sector": "paper",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SILLVERTON INDUSTRIES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 6.298
+  "2026-12": 6.365
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 94
+  "2026-12": 95
  },
- "provider_seq": 621,
+ "provider_seq": 622,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0456
+  "2026-12": 0.0466
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 60,
-   "profile": 36
+   "vision": 61,
+   "profile": 37
   }
  }
 }
