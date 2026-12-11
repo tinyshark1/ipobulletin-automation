@@ -317,6 +317,12 @@
   "updated": "2026-12-11",
   "what_it_does": "factory workers operating food processing machinery inside a packaged food manufacturing plant"
  },
+ "gqg": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-12-11",
+  "what_it_does": "financial analysts in a corporate boardroom reviewing equity portfolios and market charts on computer screens"
+ },
  "grey market premium": {
   "confidence": "high",
   "sector": "financial_services",

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-26T01:58:34",
-   "slug": "global-equities-focus-us-proposes",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c23725e2e6672737",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:2",
-   "setting": "in Jaipur",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "GLOBAL EQUITIES IN FOCUS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-26T02:58:37",
    "slug": "gift-nifty-hints-firm-open",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "NAVI \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-11T15:59:58",
+   "slug": "gqg-partners-trims-jsw-energy",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "8f9b868e2d0fa600",
+   "story": "ipo_open",
+   "sector": "power_steel",
+   "scene_id": "product:financial_services",
+   "setting": "in Pune",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "financial analysts in a corporate boardroom reviewing equity portfolios and market charts on computer screens",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "GQG \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 6.566
+  "2026-12": 6.633
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 98
+  "2026-12": 99
  },
- "provider_seq": 625,
+ "provider_seq": 626,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0486
+  "2026-12": 0.0496
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 63,
-   "profile": 39
+   "vision": 64,
+   "profile": 40
   }
  }
 }

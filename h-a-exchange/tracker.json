@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11250,
+      "title": "GQG Partners Trims JSW Energy Stake by ₹713 Cr: Power Portfolio Realignment",
+      "link": "https://ipobulletin.com/2026/12/gqg-partners-trims-jsw-energy.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-11 04:00:04 PM IST"
+    },
+    {
+      "id": 10713,
+      "title": "[LIVING UPDATE] Atomberg Tech IPO Day 1: Subscribed 2x, Issue Size, Dates & DRHP Details",
+      "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-11 04:00:04 PM IST"
+    },
+    {
+      "id": 10616,
+      "title": "[LIVING UPDATE] Lalbaba Engineering IPO: India's Top CFS Tube Maker Plans Market Debut",
+      "link": "https://ipocentral.in/lalbaba-engineering-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-11 04:00:04 PM IST"
+    },
+    {
       "id": 11241,
       "title": "Hotel Polo Towers IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://ipobulletin.com/2026/12/hotel-polo-towers-ipo-valuation.html",
@@ -84,35 +105,35 @@
       "link": "https://ipocentral.in/lalbaba-engineering-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-11 04:57:38 AM IST"
-    },
-    {
-      "id": 11172,
-      "title": "IPO vs FPO: Structural Differences, Pricing Rules & Dilution Explained",
-      "link": "https://ipobulletin.com/2026/12/ipo-vs-fpo-structural-differences.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-11 04:03:55 AM IST"
-    },
-    {
-      "id": 10157,
-      "title": "[LIVING UPDATE] Anchor Lock-In Expiry: How 30-Day & 90-Day SEBI Rules Drive Market Volatility",
-      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-11 04:03:55 AM IST"
-    },
-    {
-      "id": 10288,
-      "title": "[LIVING UPDATE] InCred Holdings IPO: QIB Booked 2x, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/incred-holdings-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-11 04:03:55 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-11 02:58:28 PM IST",
+  "last_updated_at": "2026-12-11 04:00:04 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-11 02:58:28 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-11 04:00:04 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-11T21:30:04+05:30",
+      "outcome": "published",
+      "reason": "#10616, #10713, #11250",
+      "run_id": "48819309339",
+      "run_number": "2490",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          10616,
+          10713,
+          11250
+        ]
+      }
+    },
     {
       "at": "2026-12-11T20:28:28+05:30",
       "outcome": "published",
@@ -1215,26 +1236,6 @@
         "candidates": 123,
         "posts": [
           10892
-        ]
-      }
-    },
-    {
-      "at": "2026-12-08T17:31:28+05:30",
-      "outcome": "published",
-      "reason": "#10320, #10886",
-      "run_id": "48054629978",
-      "run_number": "2426",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 119,
-        "posts": [
-          10320,
-          10886
         ]
       }
     }
