@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-25T07:58:30",
-   "slug": "l-t-share-price-up",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "2e6a6a6a34e33331",
-   "story": "regulation",
-   "sector": "battery",
-   "scene_id": "product:battery",
-   "setting": "in Lucknow",
-   "shot": "high-angle overhead shot",
-   "light": "bright midday light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "lithium battery cells stacked on a clean factory line",
-   "hint_source": "keyword",
-   "hint_sector": "battery",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "L&T SHARE PRICE UP 2 \u00b7 REGULATION"
-  },
-  {
    "date": "2026-11-25T08:59:32",
    "slug": "haldyn-glass-surges-heinz-glas",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SPICEJET BSE TRADING SUSPENSIO \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-11T02:02:54",
+   "slug": "sme-mainboard-migration-sebi-norms",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "787c3cb4741cfffb",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "story:guide:1",
+   "setting": "in Jaipur",
+   "shot": "eye-level candid shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 6.164
+  "2026-12": 6.231
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 92
+  "2026-12": 93
  },
- "provider_seq": 619,
+ "provider_seq": 620,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

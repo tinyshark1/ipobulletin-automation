@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11157,
+      "title": "SME to Mainboard Migration: SEBI Norms, Capital Thresholds & Process",
+      "link": "https://ipobulletin.com/2026/12/sme-mainboard-migration-sebi-norms.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-11 02:03:00 AM IST"
+    },
+    {
+      "id": 10157,
+      "title": "[LIVING UPDATE] Anchor Lock-In Expiry: How 30-Day and 90-Day Tranches Drive Post-Listing Swings",
+      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-11 02:03:00 AM IST"
+    },
+    {
+      "id": 10582,
+      "title": "[LIVING UPDATE] Social Worth Technologies IPO: ₹170–₹179 Price Band, Day 2 Bidding & RHP Details",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQOTljcUJxbE82cXNWb0MyZ0pnS19QMVM3MGtZTDhobElJOVd6WTFIakdMWUhBd1ZlYlo2UGE2d0xhQ25ZNHl0RUZ5NDgwczZoWkdZVUl5clBkMmw3VVZtQ01TX0hmS1N0MUljSU1jaHZnQmFyZFRFSHNlMWpwQzNxUnhiRTJwRTk1MXJaYnRSSQ?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-11 02:03:00 AM IST"
+    },
+    {
       "id": 10313,
       "title": "[LIVING UPDATE] Aditya Creative Ornaments IPO: B2B Gold Jewellery Model, Issue Size, Dates & DRHP Details",
       "link": "https://ipocentral.in/aditya-creative-ornaments-ipo-gmp-price-allotment/",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/spicejet-bse-trading-suspension-sat.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-10 07:59:26 AM IST"
-    },
-    {
-      "id": 11073,
-      "title": "Trade Setup: Nifty Near 25,900 as Sensex Drops 350 Pts from Highs",
-      "link": "https://ipobulletin.com/2026/12/trade-setup-nifty-near-as.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-10 06:39:53 AM IST"
-    },
-    {
-      "id": 10616,
-      "title": "[LIVING UPDATE] Lalbaba Engineering IPO: India's Top CFS Tube Maker Plans Market Debut",
-      "link": "https://ipocentral.in/lalbaba-engineering-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-10 06:02:36 AM IST"
-    },
-    {
-      "id": 8434,
-      "title": "[LIVING UPDATE] IPO Valuation Explained: How Companies Justify Their Offer Price",
-      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-10 06:02:36 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-10 02:40:14 PM IST",
+  "last_updated_at": "2026-12-11 02:03:00 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-10 02:40:14 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-11 02:03:00 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-11T07:33:00+05:30",
+      "outcome": "published",
+      "reason": "#10582, #10157, #11157",
+      "run_id": "48694224910",
+      "run_number": "2476",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 3,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 174,
+        "posts": [
+          10582,
+          10157,
+          11157
+        ]
+      }
+    },
     {
       "at": "2026-12-10T23:29:01+05:30",
       "outcome": "no_candidate",
@@ -1229,26 +1250,6 @@
         "posts": [
           10789,
           8434
-        ]
-      }
-    },
-    {
-      "at": "2026-12-07T19:29:12+05:30",
-      "outcome": "published",
-      "reason": "#10232, #10783",
-      "run_id": "47836106123",
-      "run_number": "2411",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 105,
-        "posts": [
-          10232,
-          10783
         ]
       }
     }

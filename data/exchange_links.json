@@ -78,6 +78,14 @@
   "name": "Asset Reconstruction Company (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ARCIL&series=EQ&type=Past"
  },
+ "atombergtechnologies": {
+  "dates": [
+   "2026-12-11",
+   "2026-12-15"
+  ],
+  "name": "Atomberg Technologies Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ATOMBERG&series=EQ&type=Upcoming"
+ },
  "axiomgasengineering": {
   "dates": [
    "2026-09-18",
@@ -162,7 +170,8 @@
  "encubeethicals": {
   "dates": [
    "2026-12-03",
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-10"
   ],
   "name": "Encube Ethicals Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ENCUBE&series=EQ&type=Past"
@@ -227,7 +236,7 @@
    "2026-12-09"
   ],
   "name": "Gujarat Victory Forgings Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GUJVICTORY&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GUJVICTORY&series=EQ&type=Past"
  },
  "hdfireprotect": {
   "dates": [
@@ -323,7 +332,7 @@
    "2026-12-14"
   ],
   "name": "Lalbaba Engineering Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LALBABA&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LALBABA&series=EQ&type=Active"
  },
  "lccprojects": {
   "dates": [
@@ -483,15 +492,6 @@
   "name": "Pooja Logistics Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=POOJALOGIS&series=SME&type=Past"
  },
- "pranavconstructions": {
-  "dates": [
-   "2026-09-07",
-   "2026-09-09",
-   "2026-09-15"
-  ],
-  "name": "Pranav Constructions Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PRANAV&series=EQ&type=Past"
- },
  "prasolchemicals": {
   "dates": [
    "2026-09-08",
@@ -587,7 +587,7 @@
    "2026-12-09"
   ],
   "name": "Shreyas Fabtech Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFABTECH&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFABTECH&series=SME&type=Past"
  },
  "smcglobalsecurities": {
   "dates": [
@@ -603,7 +603,7 @@
    "2026-12-14"
   ],
   "name": "Social Worth Technologies Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FIBE&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FIBE&series=EQ&type=Active"
  },
  "sonaselection": {
   "dates": [
@@ -770,7 +770,7 @@
    "2026-12-09"
   ],
   "name": "Yogiraj Powertech Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=YOGIRAJ&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=YOGIRAJ&series=SME&type=Past"
  },
  "zetwerkmanufacturingbusinesses": {
   "dates": [
