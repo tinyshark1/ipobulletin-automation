@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-25T14:59:44",
-   "slug": "schaeffler-india-share-price-focus",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9c3d6c1c6c6c4e87",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:auto_parts",
-   "setting": "in Jaipur",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "machinist operating a cnc lathe machine in an automotive bearings manufacturing plant",
-   "hint_source": "profile",
-   "hint_sector": "auto_parts",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "SCHAEFFLER INDIA SHARE PRICE I \u00b7 IPO"
-  },
-  {
    "date": "2026-11-26T01:58:34",
    "slug": "global-equities-focus-us-proposes",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-11T14:00:12",
+   "slug": "navi-ipo-regulatory-risk-audit",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c854f6a686369a00",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:it_services",
+   "setting": "in Kochi",
+   "shot": "wide establishing shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "software engineers in a modern tech office reviewing mobile finance dashboards on glowing displays",
+   "hint_source": "profile",
+   "hint_sector": "it_services",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "NAVI \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 6.499
+  "2026-12": 6.566
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 97
+  "2026-12": 98
  },
- "provider_seq": 624,
+ "provider_seq": 625,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0476
+  "2026-12": 0.0486
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 62,
-   "profile": 38
+   "vision": 63,
+   "profile": 39
   }
  }
 }

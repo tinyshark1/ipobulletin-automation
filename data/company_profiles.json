@@ -605,6 +605,12 @@
   "updated": "2026-11-21",
   "what_it_does": "financial traders at computer terminals inside a bustling stock exchange trading floor"
  },
+ "navi": {
+  "confidence": "high",
+  "sector": "financial_technology",
+  "updated": "2026-12-11",
+  "what_it_does": "software engineers in a modern tech office reviewing mobile finance dashboards on glowing displays"
+ },
  "neogrowth": {
   "confidence": "high",
   "sector": "financial_services",
