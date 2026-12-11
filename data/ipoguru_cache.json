@@ -1,9 +1,9 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-11T06:35:31.728215+05:30",
-    "last_call_timestamp": "2026-12-11T06:35:31.728215+05:30",
-    "calls_today": 2,
+    "updated_at": "2026-12-11T21:50:20.576897+05:30",
+    "last_call_timestamp": "2026-12-11T21:50:20.576897+05:30",
+    "calls_today": 3,
     "call_date_ist": "2026-12-11",
     "daily_limit": 8,
     "min_gap_seconds": 60,
@@ -13,7 +13,7 @@
     "ipos_stale_since": null,
     "last_good_counts": {
       "ipos": 9,
-      "gmp": 9
+      "gmp": 5
     },
     "calendar_date_ist": "2026-12-11",
     "calendar_updated_at": "2026-12-11T06:34:29.728215+05:30",
@@ -21,8 +21,8 @@
   },
   "gmp": [
     {
-      "slug": "oravel-stays-ltd-oravel-stays-oyo-ipo",
-      "name": "Oravel Stays Ltd. (Oravel Stays (OYO) IPO)",
+      "slug": "oravel-stays-ltd-oyo-ipo",
+      "name": "Oravel Stays Ltd (OYO)",
       "type": "Mainboard",
       "status": "Open",
       "stage": "live",
@@ -30,13 +30,13 @@
       "price_band": "12-13",
       "issue_price": "13",
       "gmp": {
-        "price": "0.6",
-        "percentage": "4.62",
+        "price": "0.45",
+        "percentage": "3.46",
         "kostak": null,
-        "subject_to_sauda": "400,,5600",
-        "estimated_listing_price": 13.6,
-        "updated_at": "2026-12-11T00:30:12.000000Z",
-        "updated_at_label": "11 Dec 2026, 06:00 AM IST"
+        "subject_to_sauda": null,
+        "estimated_listing_price": 13.45,
+        "updated_at": "2026-12-11T16:06:08.000000Z",
+        "updated_at_label": "11 Dec 2026, 09:36 PM IST"
       }
     },
     {
@@ -49,13 +49,13 @@
       "price_band": "120-127",
       "issue_price": "127",
       "gmp": {
-        "price": "40",
-        "percentage": "31.50",
+        "price": "52.5",
+        "percentage": "41.34",
         "kostak": null,
-        "subject_to_sauda": "3200,,43500",
-        "estimated_listing_price": 167,
-        "updated_at": "2026-12-11T00:30:12.000000Z",
-        "updated_at_label": "11 Dec 2026, 06:00 AM IST"
+        "subject_to_sauda": null,
+        "estimated_listing_price": 179.5,
+        "updated_at": "2026-12-11T16:06:08.000000Z",
+        "updated_at_label": "11 Dec 2026, 09:36 PM IST"
       }
     },
     {
@@ -68,13 +68,13 @@
       "price_band": "169-178",
       "issue_price": "178",
       "gmp": {
-        "price": "10",
-        "percentage": "5.62",
+        "price": "20",
+        "percentage": "11.24",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 188,
-        "updated_at": "2026-12-11T00:30:16.000000Z",
-        "updated_at_label": "11 Dec 2026, 06:00 AM IST"
+        "estimated_listing_price": 198,
+        "updated_at": "2026-12-11T16:06:11.000000Z",
+        "updated_at_label": "11 Dec 2026, 09:36 PM IST"
       }
     },
     {
@@ -87,13 +87,13 @@
       "price_band": "170-179",
       "issue_price": "179",
       "gmp": {
-        "price": "2",
-        "percentage": "1.12",
+        "price": "4",
+        "percentage": "2.23",
         "kostak": null,
-        "subject_to_sauda": "200,,2800",
-        "estimated_listing_price": 181,
-        "updated_at": "2026-12-11T00:30:11.000000Z",
-        "updated_at_label": "11 Dec 2026, 06:00 AM IST"
+        "subject_to_sauda": null,
+        "estimated_listing_price": 183,
+        "updated_at": "2026-12-11T16:06:07.000000Z",
+        "updated_at_label": "11 Dec 2026, 09:36 PM IST"
       }
     },
     {
@@ -106,89 +106,13 @@
       "price_band": "400-422",
       "issue_price": "422",
       "gmp": {
-        "price": "83",
-        "percentage": "19.67",
+        "price": "84",
+        "percentage": "19.91",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 505,
-        "updated_at": "2026-12-11T00:30:10.000000Z",
-        "updated_at_label": "11 Dec 2026, 06:00 AM IST"
-      }
-    },
-    {
-      "slug": "veritas-finance-ipo",
-      "name": "Veritas Finance",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "333-351",
-      "issue_price": "351",
-      "gmp": {
-        "price": "3",
-        "percentage": "0.85",
-        "kostak": null,
-        "subject_to_sauda": "100,,1400",
-        "estimated_listing_price": 354,
-        "updated_at": "2026-12-11T00:30:09.000000Z",
-        "updated_at_label": "11 Dec 2026, 06:00 AM IST"
-      }
-    },
-    {
-      "slug": "incred-holdings-ipo",
-      "name": "Incred Holdings",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "123-130",
-      "issue_price": "130",
-      "gmp": {
-        "price": "1.25",
-        "percentage": "0.96",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 131.25,
-        "updated_at": "2026-12-11T00:30:08.000000Z",
-        "updated_at_label": "11 Dec 2026, 06:00 AM IST"
-      }
-    },
-    {
-      "slug": "sobo-films-holdings-sme-ipo",
-      "name": "Sobo Films Holdings",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "81",
-      "issue_price": "81",
-      "gmp": {
-        "price": "11",
-        "percentage": "13.58",
-        "kostak": null,
-        "subject_to_sauda": "10900",
-        "estimated_listing_price": 92,
-        "updated_at": "2026-12-11T00:30:15.000000Z",
-        "updated_at_label": "11 Dec 2026, 06:00 AM IST"
-      }
-    },
-    {
-      "slug": "aditya-creative-ornaments-sme-ipo",
-      "name": "Aditya Creative Ornaments",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "101-106",
-      "issue_price": "106",
-      "gmp": {
-        "price": "2",
-        "percentage": "1.89",
-        "kostak": null,
-        "subject_to_sauda": "1800",
-        "estimated_listing_price": 108,
-        "updated_at": "2026-12-11T00:30:15.000000Z",
-        "updated_at_label": "11 Dec 2026, 06:00 AM IST"
+        "estimated_listing_price": 506,
+        "updated_at": "2026-12-11T16:06:06.000000Z",
+        "updated_at_label": "11 Dec 2026, 09:36 PM IST"
       }
     }
   ],
