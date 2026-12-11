@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-25T11:59:38",
-   "slug": "phonepe-ipo-issue-size-billion",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "95bdcccdc5c7c3db",
-   "story": "ipo_open",
-   "sector": "fintech_payments",
-   "scene_id": "product:fintech_payments",
-   "setting": "in Jaipur",
-   "shot": "over-the-shoulder shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "smartphone users scanning qr codes at retail store checkout counters to complete digital payments",
-   "hint_source": "profile",
-   "hint_sector": "fintech_payments",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "PHONEPE \u00b7 IPO"
-  },
-  {
    "date": "2026-11-25T13:58:59",
    "slug": "lg-electronics-india-stake-sale",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SILLVERTON INDUSTRIES \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-11T10:59:25",
+   "slug": "govindah-nutrition-ipo-valuation-analysis",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2db4a4d38cc8cc18",
+   "story": "gmp",
+   "sector": "food",
+   "scene_id": "product:packaged_food",
+   "setting": "in Ahmedabad",
+   "shot": "wide establishing shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "factory workers operating food processing machinery inside a packaged food manufacturing plant",
+   "hint_source": "profile",
+   "hint_sector": "packaged_food",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "GOVINDAH NUTRITION \u00b7 GMP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 6.365
+  "2026-12": 6.432
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 95
+  "2026-12": 96
  },
- "provider_seq": 622,
+ "provider_seq": 623,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0466
+  "2026-12": 0.0476
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 61,
-   "profile": 37
+   "vision": 62,
+   "profile": 38
   }
  }
 }
