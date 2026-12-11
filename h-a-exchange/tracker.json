@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11172,
+      "title": "IPO vs FPO: Structural Differences, Pricing Rules & Dilution Explained",
+      "link": "https://ipobulletin.com/2026/12/ipo-vs-fpo-structural-differences.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-11 04:03:55 AM IST"
+    },
+    {
+      "id": 10157,
+      "title": "[LIVING UPDATE] Anchor Lock-In Expiry: How 30-Day & 90-Day SEBI Rules Drive Market Volatility",
+      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-11 04:03:55 AM IST"
+    },
+    {
+      "id": 10288,
+      "title": "[LIVING UPDATE] InCred Holdings IPO: QIB Booked 2x, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/incred-holdings-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-11 04:03:55 AM IST"
+    },
+    {
       "id": 11163,
       "title": "GIFT Nifty Tumbles 200 Points: What Asian Tech Rout Signals for Dalal Street",
       "link": "https://ipobulletin.com/2026/12/gift-nifty-tumbles-points-what.html",
@@ -84,35 +105,35 @@
       "link": "https://ipocentral.in/incred-holdings-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-10 11:40:56 AM IST"
-    },
-    {
-      "id": 10313,
-      "title": "[LIVING UPDATE] Aditya Creative Ornaments IPO: B2B Gold Jewellery Model, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/aditya-creative-ornaments-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-10 09:57:52 AM IST"
-    },
-    {
-      "id": 10997,
-      "title": "[LIVING UPDATE] Adani Enterprises Public Bond Sale: What Day 1 Demand Signals for Debt Markets",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/investors-pile-into-adanis-latest-retail-bond-sale-on-first-day/articleshow/136590737.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-10 09:39:06 AM IST"
-    },
-    {
-      "id": 10582,
-      "title": "[LIVING UPDATE] Social Worth Technologies IPO: SEBI Approval, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQOTljcUJxbE82cXNWb0MyZ0pnS19QMVM3MGtZTDhobElJOVd6WTFIakdMWUhBd1ZlYlo2UGE2d0xhQ25ZNHl0RUZ5NDgwczZoWkdZVUl5clBkMmw3VVZtQ01TX0hmS1N0MUljSU1jaHZnQmFyZFRFSHNlMWpwQzNxUnhiRTJwRTk1MXJaYnRSSQ?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-10 08:57:55 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-11 02:59:32 AM IST",
+  "last_updated_at": "2026-12-11 04:03:55 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-11 02:59:32 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-11 04:03:55 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-11T09:33:55+05:30",
+      "outcome": "published",
+      "reason": "#10288, #10157, #11172",
+      "run_id": "48709547355",
+      "run_number": "2478",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          10288,
+          10157,
+          11172
+        ]
+      }
+    },
     {
       "at": "2026-12-11T08:29:32+05:30",
       "outcome": "published",
@@ -1228,27 +1249,6 @@
         "posts": [
           10802,
           10804
-        ]
-      }
-    },
-    {
-      "at": "2026-12-07T21:36:12+05:30",
-      "outcome": "published",
-      "reason": "#10320, #10796, #8434",
-      "run_id": "47860213284",
-      "run_number": "2413",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 7,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 107,
-        "posts": [
-          10320,
-          10796,
-          8434
         ]
       }
     }
