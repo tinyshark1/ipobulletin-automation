@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-26T06:03:04",
-   "slug": "ipo-listing-day-pre-open-session",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "61656d6c47e7e1e5",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:1",
-   "setting": "in Pune",
-   "shot": "over-the-shoulder shot",
-   "light": "warm tungsten interior light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-26T07:58:42",
    "slug": "spacex-share-distribution-inside-musk",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "AGRUM FOODS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-12T04:03:28",
+   "slug": "reit-invit-unit-ipos-vs",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "052589296928610b",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "sector:exchanges:0",
+   "setting": "in Kochi",
+   "shot": "eye-level candid shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 6.767
+  "2026-12": 6.834
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 101
+  "2026-12": 102
  },
- "provider_seq": 628,
+ "provider_seq": 629,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
