@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11342,
+      "title": "SBI & Large-Caps Power ₹122 Lakh Cr Wealth Creation: Financial Review",
+      "link": "https://ipobulletin.com/2026/12/sbi-large-caps-power-lakh-wealth.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 10:59:41 AM IST"
+    },
+    {
+      "id": 10713,
+      "title": "[LIVING UPDATE] Atomberg Technologies IPO: ₹1,329 Cr Offer, 2x Day 1 Bids & Valuation Review",
+      "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 10:59:41 AM IST"
+    },
+    {
       "id": 11334,
       "title": "New-Age Stocks Post-Listing: Eternal Up 401%, Swiggy Trailing & Metrics",
       "link": "https://ipobulletin.com/2026/12/new-age-stocks-post-listing-eternal-up.html",
@@ -91,28 +105,34 @@
       "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-12-12 04:59:12 AM IST"
-    },
-    {
-      "id": 11286,
-      "title": "REIT & InvIT Unit IPOs vs Equity IPOs: Key SEBI Rules & Cash Flows",
-      "link": "https://ipobulletin.com/2026/12/reit-invit-unit-ipos-vs.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 04:03:34 AM IST"
-    },
-    {
-      "id": 8434,
-      "title": "[LIVING UPDATE] Basis for Issue Price Explained: How RHP Filings Justify IPO Valuation",
-      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 04:03:34 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-12 09:59:38 AM IST",
+  "last_updated_at": "2026-12-12 10:59:41 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 09:59:38 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 10:59:41 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-12T16:29:41+05:30",
+      "outcome": "published",
+      "reason": "#10713, #11342",
+      "run_id": "48965842112",
+      "run_number": "2504",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 159,
+        "posts": [
+          10713,
+          11342
+        ]
+      }
+    },
     {
       "at": "2026-12-12T15:29:38+05:30",
       "outcome": "published",
@@ -1220,27 +1240,6 @@
           10157,
           7955,
           11001
-        ]
-      }
-    },
-    {
-      "at": "2026-12-09T16:32:15+05:30",
-      "outcome": "published",
-      "reason": "#10570, #10157, #10990",
-      "run_id": "48286272141",
-      "run_number": "2442",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 122,
-        "posts": [
-          10570,
-          10157,
-          10990
         ]
       }
     }
