@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-26T10:59:15",
-   "slug": "nse-bse-market-wrap-adani",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "06a6626674707070",
-   "story": "market_wrap",
-   "sector": "exchanges",
-   "scene_id": "product:ports_shipping",
-   "setting": "in Chennai",
-   "shot": "medium shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a container port with gantry cranes and stacked containers",
-   "hint_source": "keyword",
-   "hint_sector": "ports_shipping",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "NSE & BSE MARKET WRAP \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-26T12:03:31",
    "slug": "ipo-subscription-guide-category-demand",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-12T09:06:29",
+   "slug": "ipo-flipping-vs-long-term-investing",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "e3f1e3d49193a5ef",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "sector:exchanges:0",
+   "setting": "in Indore",
+   "shot": "eye-level candid shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 6.968
+  "2026-12": 7.035
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 104
+  "2026-12": 105
  },
- "provider_seq": 631,
+ "provider_seq": 632,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

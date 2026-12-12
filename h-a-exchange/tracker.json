@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11328,
+      "title": "IPO Flipping vs Long-Term Investing: SEBI T+3 Rules & Returns Explainer",
+      "link": "https://ipobulletin.com/2026/12/ipo-flipping-vs-long-term-investing.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 09:06:35 AM IST"
+    },
+    {
+      "id": 8434,
+      "title": "[LIVING UPDATE] IPO Valuation Explained: How RHP Basis for Issue Price Justifies Bids",
+      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 09:06:35 AM IST"
+    },
+    {
+      "id": 10157,
+      "title": "[LIVING UPDATE] Anchor Investor Lock-In: How 30-Day & 90-Day Expiries Drive Volatility",
+      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 09:06:35 AM IST"
+    },
+    {
       "id": 11316,
       "title": "SEBI IPO Clearance Rules: The 12-Month Validity Window & Refiling Impact",
       "link": "https://ipobulletin.com/2026/12/sebi-ipo-clearance-rules-12-month.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
       "environment": "cloud (github-actions)",
       "time": "2026-12-12 04:03:34 AM IST"
-    },
-    {
-      "id": 11277,
-      "title": "Agrum Foods IPO: ₹200 Cr Issue Size, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/2026/12/agrum-foods-ipo-issue-size.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 02:59:11 AM IST"
-    },
-    {
-      "id": 11272,
-      "title": "US Overnight Trading Debut: $8.2B Turnover & Key Market Signals",
-      "link": "https://ipobulletin.com/2026/12/us-overnight-trading-debut-2b.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 01:58:51 AM IST"
-    },
-    {
-      "id": 10997,
-      "title": "[LIVING UPDATE] Adani Enterprises Public Bond Sale: What Day 1 Demand Signals for Debt Markets",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/investors-pile-into-adanis-latest-retail-bond-sale-on-first-day/articleshow/136590737.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-11 05:05:48 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-12 08:03:22 AM IST",
+  "last_updated_at": "2026-12-12 09:06:35 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 08:03:22 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 09:06:35 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-12T14:36:35+05:30",
+      "outcome": "published",
+      "reason": "#10157, #8434, #11328",
+      "run_id": "48954954704",
+      "run_number": "2502",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 7,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 156,
+        "posts": [
+          10157,
+          8434,
+          11328
+        ]
+      }
+    },
     {
       "at": "2026-12-12T14:28:32+05:30",
       "outcome": "published",
@@ -1221,25 +1242,6 @@
         "posts": [
           10570,
           10982
-        ]
-      }
-    },
-    {
-      "at": "2026-12-09T14:27:52+05:30",
-      "outcome": "published",
-      "reason": "#10313",
-      "run_id": "48265727637",
-      "run_number": "2440",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 119,
-        "posts": [
-          10313
         ]
       }
     }
