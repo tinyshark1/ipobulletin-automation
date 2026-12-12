@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11334,
+      "title": "New-Age Stocks Post-Listing: Eternal Up 401%, Swiggy Trailing & Metrics",
+      "link": "https://ipobulletin.com/2026/12/new-age-stocks-post-listing-eternal-up.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 09:59:38 AM IST"
+    },
+    {
       "id": 11328,
       "title": "IPO Flipping vs Long-Term Investing: SEBI T+3 Rules & Returns Explainer",
       "link": "https://ipobulletin.com/2026/12/ipo-flipping-vs-long-term-investing.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
       "environment": "cloud (github-actions)",
       "time": "2026-12-12 04:03:34 AM IST"
-    },
-    {
-      "id": 10157,
-      "title": "[LIVING UPDATE] Anchor Investor Lock-In: How 30 & 90-Day Expiries Drive Stock Volatility",
-      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 04:03:34 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-12 09:06:35 AM IST",
+  "last_updated_at": "2026-12-12 09:59:38 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 09:06:35 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 09:59:38 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-12T15:29:38+05:30",
+      "outcome": "published",
+      "reason": "#11334",
+      "run_id": "48960404414",
+      "run_number": "2503",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 160,
+        "posts": [
+          11334
+        ]
+      }
+    },
     {
       "at": "2026-12-12T14:36:35+05:30",
       "outcome": "published",
@@ -1222,26 +1241,6 @@
           10570,
           10157,
           10990
-        ]
-      }
-    },
-    {
-      "at": "2026-12-09T15:29:59+05:30",
-      "outcome": "published",
-      "reason": "#10570, #10982",
-      "run_id": "48275941282",
-      "run_number": "2441",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 118,
-        "posts": [
-          10570,
-          10982
         ]
       }
     }
