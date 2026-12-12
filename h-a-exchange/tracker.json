@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11358,
+      "title": "Titan Company Secures ₹2,500 Cr Via NCDs: Debt Structure & Balance Sheet Review",
+      "link": "https://ipobulletin.com/2026/12/titan-company-secures-ncds-debt.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 12:59:18 PM IST"
+    },
+    {
+      "id": 8250,
+      "title": "[LIVING UPDATE] Carlsberg India IPO: ₹6,700 Cr OFS Issue, $2.7B Valuation & Dates",
+      "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQeHp6clptQ21Ock5mamdCWTloTlo4bFE1V1YtS0otY0dtWjV3YTBMU3hwdmhKalR5N3EtNWd6YTlnRUE1MFBUSjJOSXlzUmtpU3VtWGhfaEZOMGxTbFp0WnhoU3VmX0NzWktlY0VlWkpXdDBCNThNcWtrYk03TG52VllZTTZqU0tIYmZESGVVQ2l1MVNzdV9oUGlwYl9fVFloTkJ4b3NURkpTeGM3SGtWRGpZY2RsSWZOWG1ITk1qNUtxR0VtWktEaTVqQ3RkZ3dkS1NzOXI3dVpsTEdBVjNoTEc3aEliQU1YeXZ0T3hiWS04ZzJKTUp1WU5WUW9JVDJI?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 12:59:18 PM IST"
+    },
+    {
       "id": 11349,
       "title": "Why These 5 Solo Mutual Fund Bets Are Surging 119% in FY27: Financial Impact",
       "link": "https://ipobulletin.com/2026/12/solo-mutual-fund-bets-surging.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
       "environment": "cloud (github-actions)",
       "time": "2026-12-12 07:03:48 AM IST"
-    },
-    {
-      "id": 10157,
-      "title": "[LIVING UPDATE] Navigating Anchor Lock-Ins: 30-Day vs 90-Day Expiry & Volatility Risks",
-      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 07:03:48 AM IST"
-    },
-    {
-      "id": 11299,
-      "title": "Wall Street Outlook: Oracle, Micron Earnings & AI Capex Under Scrutiny",
-      "link": "https://ipobulletin.com/2026/12/wall-street-outlook-oracle-micron.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 06:00:05 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-12 11:59:56 AM IST",
+  "last_updated_at": "2026-12-12 12:59:18 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 11:59:56 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 12:59:18 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-12T18:29:18+05:30",
+      "outcome": "published",
+      "reason": "#8250, #11358",
+      "run_id": "48976857707",
+      "run_number": "2506",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 154,
+        "posts": [
+          8250,
+          11358
+        ]
+      }
+    },
     {
       "at": "2026-12-12T17:29:56+05:30",
       "outcome": "published",
@@ -1217,26 +1237,6 @@
         "posts": [
           10157,
           10997
-        ]
-      }
-    },
-    {
-      "at": "2026-12-09T18:36:45+05:30",
-      "outcome": "published",
-      "reason": "#10157, #8434",
-      "run_id": "48306883820",
-      "run_number": "2444",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 8,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 120,
-        "posts": [
-          10157,
-          8434
         ]
       }
     }

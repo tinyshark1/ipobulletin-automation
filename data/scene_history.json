@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-26T15:02:48",
-   "slug": "ipo-allotment-math-retail-oversubscription",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c64d29174c0e1dbd",
-   "story": "guide",
-   "sector": "retail",
-   "scene_id": "sector:retail:0",
-   "setting": "in Jaipur",
-   "shot": "over-the-shoulder shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-27T02:00:07",
    "slug": "ashiana-housing-inside-chennai-senior",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SOLO MUTUAL FUND BETS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-12T12:59:13",
+   "slug": "titan-company-secures-ncds-debt",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "98c8a6e24b4b494c",
+   "story": "ipo_open",
+   "sector": "retail",
+   "scene_id": "product:jewellery",
+   "setting": "in Hyderabad",
+   "shot": "wide establishing shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "artisans in a bright workshop assembling gold and diamond jewellery with precision tools",
+   "hint_source": "profile",
+   "hint_sector": "jewellery",
+   "hint_confidence": "medium",
+   "logo": true,
+   "story_tag": "TITAN COMPANY \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 7.169
+  "2026-12": 7.236
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 107
+  "2026-12": 108
  },
- "provider_seq": 634,
+ "provider_seq": 635,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0534
+  "2026-12": 0.0544
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 69,
-   "profile": 43
+   "vision": 70,
+   "profile": 44
   }
  }
 }

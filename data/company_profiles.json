@@ -941,6 +941,12 @@
   "updated": "2026-10-16",
   "what_it_does": "musicians recording vocals in a soundproof studio, a mixing engineer at a console, and a video editor cutting footage"
  },
+ "titan company": {
+  "confidence": "medium",
+  "sector": "jewellery",
+  "updated": "2026-12-12",
+  "what_it_does": "artisans in a bright workshop assembling gold and diamond jewellery with precision tools"
+ },
  "titan listed": {
   "confidence": "high",
   "sector": "jewellery",
