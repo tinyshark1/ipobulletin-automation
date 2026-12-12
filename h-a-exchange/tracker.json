@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11272,
+      "title": "US Overnight Trading Debut: $8.2B Turnover & Key Market Signals",
+      "link": "https://ipobulletin.com/2026/12/us-overnight-trading-debut-2b.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 01:58:51 AM IST"
+    },
+    {
       "id": 10997,
       "title": "[LIVING UPDATE] Adani Enterprises Public Bond Sale: What Day 1 Demand Signals for Debt Markets",
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/investors-pile-into-adanis-latest-retail-bond-sale-on-first-day/articleshow/136590737.cms",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/sillverton-industries-ipo-issue-issue.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-11 06:59:28 AM IST"
-    },
-    {
-      "id": 10313,
-      "title": "[LIVING UPDATE] Aditya Creative Ornaments IPO: B2B Gold Jewellery Model, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/aditya-creative-ornaments-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-11 05:58:31 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-11 05:05:48 PM IST",
+  "last_updated_at": "2026-12-12 01:58:51 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-11 05:05:48 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 01:58:51 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-12T07:28:51+05:30",
+      "outcome": "published",
+      "reason": "#11272",
+      "run_id": "48916056167",
+      "run_number": "2494",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 169,
+        "posts": [
+          11272
+        ]
+      }
+    },
     {
       "at": "2026-12-11T23:27:55+05:30",
       "outcome": "no_candidate",
@@ -1222,26 +1241,6 @@
           10570,
           10288,
           10927
-        ]
-      }
-    },
-    {
-      "at": "2026-12-08T21:29:14+05:30",
-      "outcome": "published",
-      "reason": "#10914, #10916",
-      "run_id": "48099757080",
-      "run_number": "2431",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 127,
-        "posts": [
-          10914,
-          10916
         ]
       }
     }
