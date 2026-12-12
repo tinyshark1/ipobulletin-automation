@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11316,
+      "title": "SEBI IPO Clearance Rules: The 12-Month Validity Window & Refiling Impact",
+      "link": "https://ipobulletin.com/2026/12/sebi-ipo-clearance-rules-12-month.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 08:03:22 AM IST"
+    },
+    {
+      "id": 8434,
+      "title": "[LIVING UPDATE] IPO Valuation Mechanics: Decoding the Basis for Issue Price & Pricing Risks",
+      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 08:03:22 AM IST"
+    },
+    {
+      "id": 10157,
+      "title": "[LIVING UPDATE] Anchor Lock-In Expiry: Why 30-Day & 90-Day Windows Drive Post-IPO Swings",
+      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 08:03:22 AM IST"
+    },
+    {
       "id": 11307,
       "title": "IPO Family Bidding: SEBI Third-Party UPI Rules & Allotment Math Explained",
       "link": "https://ipobulletin.com/2026/12/ipo-family-bidding-sebi-third-party.html",
@@ -84,35 +105,35 @@
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/investors-pile-into-adanis-latest-retail-bond-sale-on-first-day/articleshow/136590737.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-12-11 05:05:48 PM IST"
-    },
-    {
-      "id": 10582,
-      "title": "[LIVING UPDATE] Social Worth Technologies IPO: Day 2 Bidding at 33%, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQOTljcUJxbE82cXNWb0MyZ0pnS19QMVM3MGtZTDhobElJOVd6WTFIakdMWUhBd1ZlYlo2UGE2d0xhQ25ZNHl0RUZ5NDgwczZoWkdZVUl5clBkMmw3VVZtQ01TX0hmS1N0MUljSU1jaHZnQmFyZFRFSHNlMWpwQzNxUnhiRTJwRTk1MXJaYnRSSQ?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-11 05:05:48 PM IST"
-    },
-    {
-      "id": 11250,
-      "title": "GQG Partners Trims JSW Energy Stake by ₹713 Cr: Power Portfolio Realignment",
-      "link": "https://ipobulletin.com/2026/12/gqg-partners-trims-jsw-energy.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-11 04:00:04 PM IST"
-    },
-    {
-      "id": 10713,
-      "title": "[LIVING UPDATE] Atomberg Tech IPO Day 1: Subscribed 2x, Issue Size, Dates & DRHP Details",
-      "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-11 04:00:04 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-12 07:03:48 AM IST",
+  "last_updated_at": "2026-12-12 08:03:22 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 07:03:48 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 08:03:22 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-12T13:33:22+05:30",
+      "outcome": "published",
+      "reason": "#10157, #8434, #11316",
+      "run_id": "48949598436",
+      "run_number": "2500",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 7,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 157,
+        "posts": [
+          10157,
+          8434,
+          11316
+        ]
+      }
+    },
     {
       "at": "2026-12-12T12:33:48+05:30",
       "outcome": "published",
@@ -1219,25 +1240,6 @@
         "candidates": 121,
         "posts": [
           10970
-        ]
-      }
-    },
-    {
-      "at": "2026-12-09T12:30:38+05:30",
-      "outcome": "published",
-      "reason": "#10962",
-      "run_id": "48247787023",
-      "run_number": "2438",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 120,
-        "posts": [
-          10962
         ]
       }
     }
