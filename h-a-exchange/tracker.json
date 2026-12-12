@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 12:59:18 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-12T23:29:23+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'OYO IPO: ₹3,350 Cr Issue Size, Valuation Analysis & Price Band Review'; daily cap reached and no new hard IPO fact (allotment / listing / final subscription / price band) for a cap-exempt post",
+      "run_id": "49006840040",
+      "run_number": "2511",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 146
+      }
+    },
+    {
       "at": "2026-12-12T22:29:12+05:30",
       "outcome": "no_candidate",
       "reason": "quality gate: SEBI Compliance Violation [SEBI-EXCHANGE-TRADING-DAYS]: Found prohibited claim 'trading on Saturday'. Per SEBI & Stock Exchang; daily cap reached and no new hard IPO fact (allotment / listing / final subscription / price band) for a cap-exempt post",
@@ -1220,22 +1236,6 @@
       "source": "wp-observer",
       "details": {
         "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 130
-      }
-    },
-    {
-      "at": "2026-12-09T22:28:25+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: near-duplicate of recent post 'Lalbaba Engineering IPO: India's Top CFS Tube Maker Plans Market Debut'",
-      "run_id": "48355383108",
-      "run_number": "2449",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
         "drafts": [],
         "api_errors": 0,
         "recovery": true,
