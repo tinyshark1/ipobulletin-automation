@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-26T07:58:42",
-   "slug": "spacex-share-distribution-inside-musk",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "ef6f6f9f931b1b59",
-   "story": "ipo_open",
-   "sector": "space_aerospace",
-   "scene_id": "product:space_aerospace",
-   "setting": "in Chennai",
-   "shot": "wide establishing shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a reusable rocket lifting off from a coastal launch pad at dawn, bright exhaust plume",
-   "hint_source": "keyword",
-   "hint_sector": "space_aerospace",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SPACEX SHARE DISTRIBUTION \u00b7 IPO"
-  },
-  {
    "date": "2026-11-26T08:58:24",
    "slug": "mutual-fund-sip-exits-rise",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-12T05:59:59",
+   "slug": "wall-street-outlook-oracle-micron",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0ef6b4bc23c5c91b",
+   "story": "results",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Surat",
+   "shot": "wide establishing shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WALL STREET OUTLOOK \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 6.834
+  "2026-12": 6.901
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 102
+  "2026-12": 103
  },
- "provider_seq": 629,
+ "provider_seq": 630,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0516
+  "2026-12": 0.052
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 66,
+   "vision": 67,
    "profile": 42
   }
  }
