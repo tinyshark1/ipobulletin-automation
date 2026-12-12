@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-26T04:59:08",
-   "slug": "jupiter-wagons-rallies-days-south",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b7b3198395214183",
-   "story": "stock_move",
-   "sector": null,
-   "scene_id": "product:railways",
-   "setting": "in Surat",
-   "shot": "low-angle shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a new train coach on factory rails",
-   "hint_source": "keyword",
-   "hint_sector": "railways",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "JUPITER WAGONS \u00b7 SHARES"
-  },
-  {
    "date": "2026-11-26T06:03:04",
    "slug": "ipo-listing-day-pre-open-session",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SVATANTRA MICROFIN \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-12T02:59:06",
+   "slug": "agrum-foods-ipo-issue-size",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "cccaedaecfcd178e",
+   "story": "ipo_open",
+   "sector": "food",
+   "scene_id": "product:agri",
+   "setting": "in Ahmedabad",
+   "shot": "low-angle shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "food processing plant workers inspecting packaged agricultural commodities on automated conveyor belts",
+   "hint_source": "profile",
+   "hint_sector": "agri",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "AGRUM FOODS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 6.7
+  "2026-12": 6.767
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 100
+  "2026-12": 101
  },
- "provider_seq": 627,
+ "provider_seq": 628,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0506
+  "2026-12": 0.0516
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 65,
-   "profile": 41
+   "vision": 66,
+   "profile": 42
   }
  }
 }

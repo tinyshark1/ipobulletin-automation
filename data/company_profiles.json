@@ -23,6 +23,12 @@
   "updated": "2026-10-15",
   "what_it_does": "stock market traders watching multiple computer screens displaying real-time financial charts and data"
  },
+ "agrum foods": {
+  "confidence": "high",
+  "sector": "food_processing",
+  "updated": "2026-12-12",
+  "what_it_does": "food processing plant workers inspecting packaged agricultural commodities on automated conveyor belts"
+ },
  "airpro technology": {
   "confidence": "high",
   "sector": "hardware",
