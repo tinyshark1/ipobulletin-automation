@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11293,
+      "title": "SAIL OFS Subscribed 16.5% by Retail: What Low Demand Signals for PSU Bids",
+      "link": "https://ipobulletin.com/2026/12/sail-ofs-subscribed-retail-what.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 04:59:12 AM IST"
+    },
+    {
+      "id": 10713,
+      "title": "[LIVING UPDATE] Atomberg Technologies IPO: 2x Day 1 Demand, Issue Size, Dates & DRHP Details",
+      "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-12 04:59:12 AM IST"
+    },
+    {
       "id": 11286,
       "title": "REIT & InvIT Unit IPOs vs Equity IPOs: Key SEBI Rules & Cash Flows",
       "link": "https://ipobulletin.com/2026/12/reit-invit-unit-ipos-vs.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/navi-ipo-regulatory-risk-audit.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-11 02:00:18 PM IST"
-    },
-    {
-      "id": 11227,
-      "title": "Eicher Motors & BSE 100 Leaders Hit 52-Week Highs as Sensex Jumps 765 Pts",
-      "link": "https://ipobulletin.com/2026/12/eicher-motors-bse-leaders-hit.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-11 12:58:56 PM IST"
-    },
-    {
-      "id": 11218,
-      "title": "Fibe IPO Day 2: QIB Booked 100%, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/2026/12/fibe-ipo-day-qib-booked.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-11 11:58:51 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-12 04:03:34 AM IST",
+  "last_updated_at": "2026-12-12 04:59:12 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 04:03:34 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-12 04:59:12 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-12T10:29:12+05:30",
+      "outcome": "published",
+      "reason": "#10713, #11293",
+      "run_id": "48933481126",
+      "run_number": "2497",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 167,
+        "posts": [
+          10713,
+          11293
+        ]
+      }
+    },
     {
       "at": "2026-12-12T09:33:34+05:30",
       "outcome": "published",
@@ -1216,25 +1236,6 @@
         "candidates": 125,
         "posts": [
           10313
-        ]
-      }
-    },
-    {
-      "at": "2026-12-09T09:29:13+05:30",
-      "outcome": "published",
-      "reason": "#10944",
-      "run_id": "48224700197",
-      "run_number": "2435",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 117,
-        "posts": [
-          10944
         ]
       }
     }
