@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-26T08:58:24",
-   "slug": "mutual-fund-sip-exits-rise",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "5a18999b1b5b6f39",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:amc_broking",
-   "setting": "in Lucknow",
-   "shot": "low-angle shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "an investor checking a - app on a tablet at home",
-   "hint_source": "keyword",
-   "hint_sector": "amc_broking",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "MUTUAL FUND SIP EXITS RISE \u00b7 IPO"
-  },
-  {
    "date": "2026-11-26T10:59:15",
    "slug": "nse-bse-market-wrap-adani",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WALL STREET OUTLOOK \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-12-12T07:03:42",
+   "slug": "ipo-family-bidding-sebi-third-party",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0e6e460f7d458e13",
+   "story": "guide",
+   "sector": "fintech_payments",
+   "scene_id": "sector:fintech_payments:0",
+   "setting": "in Kochi",
+   "shot": "eye-level candid shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 6.901
+  "2026-12": 6.968
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 103
+  "2026-12": 104
  },
- "provider_seq": 630,
+ "provider_seq": 631,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
