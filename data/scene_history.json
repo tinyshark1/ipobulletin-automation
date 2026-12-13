@@ -1,44 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-27T15:04:33",
-   "slug": "fixed-price-vs-book-built-ipos-sebi",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "c1c9922b5473f0ec",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "sector:exchanges:0",
-   "setting": "in Lucknow",
-   "shot": "medium shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
-   "date": "2026-11-27T15:59:48",
-   "slug": "sensex-drops-points-it-majors",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7f6bb5cc2964cccc",
-   "story": "market_wrap",
-   "sector": "it_software",
-   "scene_id": "sector:it_software:0",
-   "setting": "in Jaipur",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-28T01:59:55",
    "slug": "igi-stake-sale-blackstone-offloads",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2811,59 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-13T16:03:15",
+   "slug": "sebi-drhp-observations-explained-validity",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "fc7cbc3c367e7c7c",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "story:guide:1",
+   "setting": "in Lucknow",
+   "shot": "over-the-shoulder shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-13T16:06:05",
+   "slug": "upi-ipo-application-guide-mandate",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1e4c5616370e8686",
+   "story": "guide",
+   "sector": "fintech_payments",
+   "scene_id": "sector:fintech_payments:1",
+   "setting": "in Ahmedabad",
+   "shot": "eye-level candid shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 7.772
+  "2026-12": 7.906
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 116
+  "2026-12": 118
  },
- "provider_seq": 643,
+ "provider_seq": 645,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

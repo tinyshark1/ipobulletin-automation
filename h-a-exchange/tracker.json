@@ -2,6 +2,34 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11488,
+      "title": "UPI IPO Application Guide: Mandate Rules, Fund Blocking & SEBI T+3 Norms",
+      "link": "https://ipobulletin.com/2026/12/upi-ipo-application-guide-mandate.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 04:06:10 PM IST"
+    },
+    {
+      "id": 11486,
+      "title": "SEBI DRHP Observations Explained: Validity, RHP Rules & IPO Timeline",
+      "link": "https://ipobulletin.com/2026/12/sebi-drhp-observations-explained-validity.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 04:06:10 PM IST"
+    },
+    {
+      "id": 8434,
+      "title": "[LIVING UPDATE] Basis for Issue Price: How RHP Valuation Multiples Are Calculated",
+      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 04:06:10 PM IST"
+    },
+    {
+      "id": 10157,
+      "title": "[LIVING UPDATE] SEBI Anchor Lock-In Rules: 30 vs 90-Day Impact on Stock Volatility",
+      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 04:06:10 PM IST"
+    },
+    {
       "id": 8434,
       "title": "[LIVING UPDATE] RHP Basis for Issue Price: How Companies Justify IPO Valuation Multiples",
       "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
@@ -77,42 +105,36 @@
       "link": "https://ipobulletin.com/2026/12/ipo-opportunities-focus-valuation-analysis.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-13 09:00:03 AM IST"
-    },
-    {
-      "id": 11428,
-      "title": "Adani Power & Midcaps: 5-Year Return Analysis & ₹13,700 Cr Block Deals",
-      "link": "https://ipobulletin.com/2026/12/adani-power-midcaps-5-year-return.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 07:58:32 AM IST"
-    },
-    {
-      "id": 11421,
-      "title": "MSEDCL IPO: ₹10,000 Cr Issue Size, Dates & State Power Discom Pipeline",
-      "link": "https://ipobulletin.com/2026/12/msedcl-ipo-issue-size-dates.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 06:58:30 AM IST"
-    },
-    {
-      "id": 11413,
-      "title": "Why 4 BSE Smallcap Stocks Slumped Up to 73%: Six-Month Price & Volume Audit",
-      "link": "https://ipobulletin.com/2026/12/bse-smallcap-stocks-slumped-up.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 05:58:23 AM IST"
-    },
-    {
-      "id": 11405,
-      "title": "Carlsberg India IPO: ₹6,700 Cr Pure OFS, Bidding Dates & Valuation Review",
-      "link": "https://ipobulletin.com/2026/12/carlsberg-india-ipo-pure-ofs.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 04:59:18 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-13 03:05:49 PM IST",
+  "last_updated_at": "2026-12-13 04:06:10 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 03:05:49 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 04:06:10 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-13T21:36:10+05:30",
+      "outcome": "published",
+      "reason": "#10157, #8434, #11486, #11488",
+      "run_id": "49130835827",
+      "run_number": "2528",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 4,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 79,
+        "posts": [
+          10157,
+          8434,
+          11486,
+          11488
+        ]
+      }
+    },
     {
       "at": "2026-12-13T20:35:49+05:30",
       "outcome": "published",
@@ -1227,27 +1249,6 @@
         "candidates": 168,
         "posts": [
           11117
-        ]
-      }
-    },
-    {
-      "at": "2026-12-10T17:10:56+05:30",
-      "outcome": "published",
-      "reason": "#10288, #10157, #10616",
-      "run_id": "48537333654",
-      "run_number": "2465",
-      "event": "workflow_dispatch",
-      "source": "hermes-gapfill",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 117,
-        "posts": [
-          10288,
-          10157,
-          10616
         ]
       }
     }
