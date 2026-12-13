@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11469,
+      "title": "SEBI 25% Public Float Mandate: Compliance Rules & Dilution Mechanics",
+      "link": "https://ipobulletin.com/2026/12/sebi-public-float-mandate-compliance.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 02:02:01 PM IST"
+    },
+    {
+      "id": 10157,
+      "title": "[LIVING UPDATE] Anchor Lock-In Expiry: Why 30-Day & 90-Day Rules Trigger Stock Volatility",
+      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 02:02:01 PM IST"
+    },
+    {
+      "id": 10713,
+      "title": "[LIVING UPDATE] Atomberg Technologies IPO: ₹1,329 Cr Issue, ₹7,000 Cr Value & Day 1 Demand",
+      "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 02:02:01 PM IST"
+    },
+    {
       "id": 11461,
       "title": "Paptech Corp IPO: DRHP Filings, Valuation Metrics & Offer Details",
       "link": "https://ipobulletin.com/2026/12/paptech-corp-ipo-drhp-filings.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/titan-company-secures-ncds-debt.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-12 12:59:18 PM IST"
-    },
-    {
-      "id": 8250,
-      "title": "[LIVING UPDATE] Carlsberg India IPO: ₹6,700 Cr OFS Issue, $2.7B Valuation & Dates",
-      "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQeHp6clptQ21Ock5mamdCWTloTlo4bFE1V1YtS0otY0dtWjV3YTBMU3hwdmhKalR5N3EtNWd6YTlnRUE1MFBUSjJOSXlzUmtpU3VtWGhfaEZOMGxTbFp0WnhoU3VmX0NzWktlY0VlWkpXdDBCNThNcWtrYk03TG52VllZTTZqU0tIYmZESGVVQ2l1MVNzdV9oUGlwYl9fVFloTkJ4b3NURkpTeGM3SGtWRGpZY2RsSWZOWG1ITk1qNUtxR0VtWktEaTVqQ3RkZ3dkS1NzOXI3dVpsTEdBVjNoTEc3aEliQU1YeXZ0T3hiWS04ZzJKTUp1WU5WUW9JVDJI?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 12:59:18 PM IST"
-    },
-    {
-      "id": 11349,
-      "title": "Why These 5 Solo Mutual Fund Bets Are Surging 119% in FY27: Financial Impact",
-      "link": "https://ipobulletin.com/2026/12/solo-mutual-fund-bets-surging.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 11:59:56 AM IST"
-    },
-    {
-      "id": 10713,
-      "title": "[LIVING UPDATE] Atomberg Technologies IPO: ₹1,330 Cr Issue, 2x Day 1 Bidding & Valuation Review",
-      "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 11:59:56 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-13 12:59:37 PM IST",
+  "last_updated_at": "2026-12-13 02:02:01 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 12:59:37 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 02:02:01 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-13T19:32:01+05:30",
+      "outcome": "published",
+      "reason": "#10713, #10157, #11469",
+      "run_id": "49118296101",
+      "run_number": "2525",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 4,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 84,
+        "posts": [
+          10713,
+          10157,
+          11469
+        ]
+      }
+    },
     {
       "at": "2026-12-13T18:29:37+05:30",
       "outcome": "published",
@@ -1225,25 +1246,6 @@
         "candidates": 170,
         "posts": [
           9090,
-          10157
-        ]
-      }
-    },
-    {
-      "at": "2026-12-10T16:10:36+05:30",
-      "outcome": "published",
-      "reason": "#10157",
-      "run_id": "48527008413",
-      "run_number": "2463",
-      "event": "workflow_dispatch",
-      "source": "hermes-gapfill",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 117,
-        "posts": [
           10157
         ]
       }

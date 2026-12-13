@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-27T13:58:46",
-   "slug": "heg-lists-premium-share-price",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "5033cb6b63391e0f",
-   "story": "merger",
-   "sector": null,
-   "scene_id": "product:manufacturing",
-   "setting": "in Indore",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "industrial workers in a factory operating heavy machinery to manufacture large graphite electrodes",
-   "hint_source": "profile",
-   "hint_sector": "manufacturing",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "HEG \u00b7 MERGER"
-  },
-  {
    "date": "2026-11-27T15:04:33",
    "slug": "fixed-price-vs-book-built-ipos-sebi",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "PAPTECH \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-13T14:01:55",
+   "slug": "sebi-public-float-mandate-compliance",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2f8f95131b3b0e9c",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "story:guide:0",
+   "setting": "in Coimbatore",
+   "shot": "wide establishing shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 7.705
+  "2026-12": 7.772
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 115
+  "2026-12": 116
  },
- "provider_seq": 642,
+ "provider_seq": 643,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
