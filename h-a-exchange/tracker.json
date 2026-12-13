@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11413,
+      "title": "Why 4 BSE Smallcap Stocks Slumped Up to 73%: Six-Month Price & Volume Audit",
+      "link": "https://ipobulletin.com/2026/12/bse-smallcap-stocks-slumped-up.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 05:58:23 AM IST"
+    },
+    {
       "id": 11405,
       "title": "Carlsberg India IPO: ₹6,700 Cr Pure OFS, Bidding Dates & Valuation Review",
       "link": "https://ipobulletin.com/2026/12/carlsberg-india-ipo-pure-ofs.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/sebi-ipo-clearance-rules-12-month.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-12 08:03:22 AM IST"
-    },
-    {
-      "id": 8434,
-      "title": "[LIVING UPDATE] IPO Valuation Mechanics: Decoding the Basis for Issue Price & Pricing Risks",
-      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 08:03:22 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-13 04:59:18 AM IST",
+  "last_updated_at": "2026-12-13 05:58:23 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 04:59:18 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 05:58:23 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-13T11:28:23+05:30",
+      "outcome": "published",
+      "reason": "#11413",
+      "run_id": "49074107126",
+      "run_number": "2517",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 116,
+        "posts": [
+          11413
+        ]
+      }
+    },
     {
       "at": "2026-12-13T10:29:18+05:30",
       "outcome": "published",
@@ -1228,25 +1247,6 @@
         "candidates": 116,
         "posts": [
           10313
-        ]
-      }
-    },
-    {
-      "at": "2026-12-10T10:27:50+05:30",
-      "outcome": "published",
-      "reason": "#10997",
-      "run_id": "48475741699",
-      "run_number": "2455",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 169,
-        "posts": [
-          10997
         ]
       }
     }
