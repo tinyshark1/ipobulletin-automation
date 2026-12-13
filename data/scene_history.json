@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-27T02:00:07",
-   "slug": "ashiana-housing-inside-chennai-senior",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4d4d6b4f8f393925",
-   "story": "ipo_open",
-   "sector": "real_estate",
-   "scene_id": "product:real_estate",
-   "setting": "in Surat",
-   "shot": "high-angle overhead shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "elderly residents walking in landscaped gardens outside modern senior living apartment buildings",
-   "hint_source": "profile",
-   "hint_sector": "real_estate",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ASHIANA HOUSING \u00b7 IPO"
-  },
-  {
    "date": "2026-11-27T02:58:53",
    "slug": "rbi-state-debt-switch-first",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "medium",
    "logo": true,
    "story_tag": "TITAN COMPANY \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-13T03:58:22",
+   "slug": "crude-oil-drops-what-brent",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7375f13359d97878",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:3",
+   "setting": "in Kochi",
+   "shot": "eye-level candid shot",
+   "light": "window light with gentle shadows",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "CRUDE OIL \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 7.236
+  "2026-12": 7.303
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 108
+  "2026-12": 109
  },
- "provider_seq": 635,
+ "provider_seq": 636,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
