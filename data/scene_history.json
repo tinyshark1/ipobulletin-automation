@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-27T06:59:19",
-   "slug": "titan-gold-financiers-rose-up",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4b1b294fcfcfcada",
-   "story": "ipo_open",
-   "sector": "jewellery",
-   "scene_id": "sector:jewellery:0",
-   "setting": "in Indore",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true,
-   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-27T09:58:38",
    "slug": "angel-one-shares-surged-volume",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MSEDCL \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-13T07:58:26",
+   "slug": "adani-power-midcaps-5-year-return",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "dcac64e22664610f",
+   "story": "ipo_open",
+   "sector": "power_steel",
+   "scene_id": "product:power",
+   "setting": "in Coimbatore",
+   "shot": "eye-level candid shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "power plant control room with technicians monitoring turbine generators and electrical grid dashboards",
+   "hint_source": "profile",
+   "hint_sector": "power",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ADANI POWER & MIDCAPS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 7.437
+  "2026-12": 7.504
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 111
+  "2026-12": 112
  },
- "provider_seq": 638,
+ "provider_seq": 639,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0552
+  "2026-12": 0.0562
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 72,
-   "profile": 44
+   "vision": 73,
+   "profile": 45
   }
  }
 }

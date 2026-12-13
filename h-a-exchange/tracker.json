@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11428,
+      "title": "Adani Power & Midcaps: 5-Year Return Analysis & ₹13,700 Cr Block Deals",
+      "link": "https://ipobulletin.com/2026/12/adani-power-midcaps-5-year-return.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 07:58:32 AM IST"
+    },
+    {
       "id": 11421,
       "title": "MSEDCL IPO: ₹10,000 Cr Issue Size, Dates & State Power Discom Pipeline",
       "link": "https://ipobulletin.com/2026/12/msedcl-ipo-issue-size-dates.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
       "environment": "cloud (github-actions)",
       "time": "2026-12-12 09:06:35 AM IST"
-    },
-    {
-      "id": 10157,
-      "title": "[LIVING UPDATE] Anchor Investor Lock-In: How 30-Day & 90-Day Expiries Drive Volatility",
-      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 09:06:35 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-13 06:58:30 AM IST",
+  "last_updated_at": "2026-12-13 07:58:32 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 06:58:30 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 07:58:32 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-13T13:28:32+05:30",
+      "outcome": "published",
+      "reason": "#11428",
+      "run_id": "49084403115",
+      "run_number": "2519",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 103,
+        "posts": [
+          11428
+        ]
+      }
+    },
     {
       "at": "2026-12-13T12:28:30+05:30",
       "outcome": "published",
@@ -1226,27 +1245,6 @@
         "candidates": 114,
         "posts": [
           11073
-        ]
-      }
-    },
-    {
-      "at": "2026-12-10T11:32:36+05:30",
-      "outcome": "published",
-      "reason": "#10157, #8434, #10616",
-      "run_id": "48483373314",
-      "run_number": "2457",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 5,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 165,
-        "posts": [
-          10157,
-          8434,
-          10616
         ]
       }
     }

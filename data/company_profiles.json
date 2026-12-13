@@ -23,6 +23,12 @@
   "updated": "2026-10-15",
   "what_it_does": "stock market traders watching multiple computer screens displaying real-time financial charts and data"
  },
+ "adani power midcaps": {
+  "confidence": "high",
+  "sector": "power_energy",
+  "updated": "2026-12-13",
+  "what_it_does": "power plant control room with technicians monitoring turbine generators and electrical grid dashboards"
+ },
  "agrum foods": {
   "confidence": "high",
   "sector": "food_processing",
