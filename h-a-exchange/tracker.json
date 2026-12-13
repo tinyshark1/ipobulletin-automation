@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11455,
+      "title": "Anthropic AI Safety Warning: Early Backer Flags Tech Valuation Risks",
+      "link": "https://ipobulletin.com/2026/12/anthropic-ai-safety-warning-early.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 11:58:18 AM IST"
+    },
+    {
       "id": 11449,
       "title": "Small-Cap Mutual Funds: What Top AMCs Bought & Sold in Key November Churn",
       "link": "https://ipobulletin.com/2026/12/small-cap-mutual-funds-what-top.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/sbi-large-caps-power-lakh-wealth.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-12 10:59:41 AM IST"
-    },
-    {
-      "id": 10713,
-      "title": "[LIVING UPDATE] Atomberg Technologies IPO: ₹1,329 Cr Offer, 2x Day 1 Bids & Valuation Review",
-      "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 10:59:41 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-13 11:00:04 AM IST",
+  "last_updated_at": "2026-12-13 11:58:18 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 11:00:04 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 11:58:18 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-13T17:28:18+05:30",
+      "outcome": "published",
+      "reason": "#11455",
+      "run_id": "49106525956",
+      "run_number": "2523",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 96,
+        "posts": [
+          11455
+        ]
+      }
+    },
     {
       "at": "2026-12-13T16:30:04+05:30",
       "outcome": "published",
@@ -1226,25 +1245,6 @@
         "candidates": 169,
         "posts": [
           10313
-        ]
-      }
-    },
-    {
-      "at": "2026-12-10T15:09:06+05:30",
-      "outcome": "published",
-      "reason": "#10997",
-      "run_id": "48516528507",
-      "run_number": "2461",
-      "event": "workflow_dispatch",
-      "source": "hermes-gapfill",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 118,
-        "posts": [
-          10997
         ]
       }
     }
