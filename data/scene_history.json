@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-27T02:58:53",
-   "slug": "rbi-state-debt-switch-first",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "6e4c4d59322d55d6",
-   "story": "regulation",
-   "sector": "banking",
-   "scene_id": "story:regulation:2",
-   "setting": "in Surat",
-   "shot": "eye-level candid shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true,
-   "story_tag": "RBI \u00b7 REGULATION"
-  },
-  {
    "date": "2026-11-27T05:58:26",
    "slug": "dalal-street-turnaround-stocks-rebound",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "CRUDE OIL \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-13T04:59:12",
+   "slug": "carlsberg-india-ipo-pure-ofs",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "a3a321849425050b",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:alcobev",
+   "setting": "in Pune",
+   "shot": "low-angle shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "brewery workers inspecting stainless steel fermentation tanks and bottling lines in a modern facility",
+   "hint_source": "profile",
+   "hint_sector": "alcobev",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "CARLSBERG INDIA \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 7.303
+  "2026-12": 7.37
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 109
+  "2026-12": 110
  },
- "provider_seq": 636,
+ "provider_seq": 637,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0544
+  "2026-12": 0.0548
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 70,
+   "vision": 71,
    "profile": 44
   }
  }

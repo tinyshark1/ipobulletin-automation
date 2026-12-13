@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11405,
+      "title": "Carlsberg India IPO: ₹6,700 Cr Pure OFS, Bidding Dates & Valuation Review",
+      "link": "https://ipobulletin.com/2026/12/carlsberg-india-ipo-pure-ofs.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 04:59:18 AM IST"
+    },
+    {
+      "id": 10530,
+      "title": "[LIVING UPDATE] BSE Penny Stocks Slump: Why 4 Micro-Caps Plunged Up to 73% in 6 Months",
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNS3Q1amkzT2xoUl9ybGg3a3BYLTh0cmhWcWRSeXotNTVvWmhob3ZMeEkzeFltRUVjalhZLU5DeXlXM1AzUkc0c0RmN3pkdk9aS0hjeUJrdHVBWnJpOTFQYWkxWmJMMlZUYlVsMTlqTlQzZVd2MGpnaVpWSk0zZGE0WXkwRmJsaHd2cnhxMzhkeVFDX041d3FZRE1xZVl4bmQ4dGFZWVZiUEtxemgyY1Y0V2xGNE1DX2kwdWRnbDJvM3ZOd2w1Tk96TVNQVlY1bDBJakpzRW1ud1JDN0hwMEJmbmd6YTJlYUNCekpvdUpneVTSAfYBQVVfeXFMTWlGc1pjRThZcEw0S3kxVWI0YklrM0thOHRRUWpuYV80TGpxTDMyUUFTYjYxYjdJaFdYbHdZYTBzTHVWbzlzNkExNVFQbmNTdzhzOWFNTjRVZmZjYVhUbXAzdzI5MlZjVHdRb2NxWHVIc3dseHE0Qk9wdElJdy1tZnEzY2FHZUdJZVozQXo1UHBfLURqVTROLU9zWEYxZVRwYkt0amdrY0daUTR6UUNpQU51WWtLQ28tUFp4R1YzZzhFNVdGa1hidzI5U014SjNNcGU4VUY5bUpxV1ZySkI4RHBCVXhpMzRKM3QzME9nUHR2amt3T1FB?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 04:59:18 AM IST"
+    },
+    {
       "id": 11398,
       "title": "Crude Oil Drops 6% to $84.77: What Brent Slump Means for Indian Equities",
       "link": "https://ipobulletin.com/2026/12/crude-oil-drops-what-brent.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
       "environment": "cloud (github-actions)",
       "time": "2026-12-12 08:03:22 AM IST"
-    },
-    {
-      "id": 10157,
-      "title": "[LIVING UPDATE] Anchor Lock-In Expiry: Why 30-Day & 90-Day Windows Drive Post-IPO Swings",
-      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 08:03:22 AM IST"
-    },
-    {
-      "id": 11307,
-      "title": "IPO Family Bidding: SEBI Third-Party UPI Rules & Allotment Math Explained",
-      "link": "https://ipobulletin.com/2026/12/ipo-family-bidding-sebi-third-party.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 07:03:48 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-13 03:58:27 AM IST",
+  "last_updated_at": "2026-12-13 04:59:18 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 03:58:27 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 04:59:18 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-13T10:29:18+05:30",
+      "outcome": "published",
+      "reason": "#10530, #11405",
+      "run_id": "49069108565",
+      "run_number": "2516",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 126,
+        "posts": [
+          10530,
+          11405
+        ]
+      }
+    },
     {
       "at": "2026-12-13T09:28:27+05:30",
       "outcome": "published",
@@ -1227,25 +1247,6 @@
         "candidates": 169,
         "posts": [
           10997
-        ]
-      }
-    },
-    {
-      "at": "2026-12-10T09:28:50+05:30",
-      "outcome": "published",
-      "reason": "#11049",
-      "run_id": "48468194844",
-      "run_number": "2453",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 135,
-        "posts": [
-          11049
         ]
       }
     }
