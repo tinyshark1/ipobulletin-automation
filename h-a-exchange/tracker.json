@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 8434,
+      "title": "[LIVING UPDATE] RHP Basis for Issue Price: How Companies Justify IPO Valuation Multiples",
+      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 03:05:49 PM IST"
+    },
+    {
+      "id": 10157,
+      "title": "[LIVING UPDATE] Anchor Investor Lock-In: How 30-Day & 90-Day Expiries Drive Secondary Volatility",
+      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 03:05:49 PM IST"
+    },
+    {
+      "id": 11476,
+      "title": "RBI Repo Rate Outlook: SBI Research Projects Rupee at 90-92 & Rate Pause",
+      "link": "https://ipobulletin.com/2026/12/rbi-repo-rate-outlook-sbi.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-13 03:05:49 PM IST"
+    },
+    {
       "id": 11469,
       "title": "SEBI 25% Public Float Mandate: Compliance Rules & Dilution Mechanics",
       "link": "https://ipobulletin.com/2026/12/sebi-public-float-mandate-compliance.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/carlsberg-india-ipo-pure-ofs.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-13 04:59:18 AM IST"
-    },
-    {
-      "id": 10530,
-      "title": "[LIVING UPDATE] BSE Penny Stocks Slump: Why 4 Micro-Caps Plunged Up to 73% in 6 Months",
-      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNS3Q1amkzT2xoUl9ybGg3a3BYLTh0cmhWcWRSeXotNTVvWmhob3ZMeEkzeFltRUVjalhZLU5DeXlXM1AzUkc0c0RmN3pkdk9aS0hjeUJrdHVBWnJpOTFQYWkxWmJMMlZUYlVsMTlqTlQzZVd2MGpnaVpWSk0zZGE0WXkwRmJsaHd2cnhxMzhkeVFDX041d3FZRE1xZVl4bmQ4dGFZWVZiUEtxemgyY1Y0V2xGNE1DX2kwdWRnbDJvM3ZOd2w1Tk96TVNQVlY1bDBJakpzRW1ud1JDN0hwMEJmbmd6YTJlYUNCekpvdUpneVTSAfYBQVVfeXFMTWlGc1pjRThZcEw0S3kxVWI0YklrM0thOHRRUWpuYV80TGpxTDMyUUFTYjYxYjdJaFdYbHdZYTBzTHVWbzlzNkExNVFQbmNTdzhzOWFNTjRVZmZjYVhUbXAzdzI5MlZjVHdRb2NxWHVIc3dseHE0Qk9wdElJdy1tZnEzY2FHZUdJZVozQXo1UHBfLURqVTROLU9zWEYxZVRwYkt0amdrY0daUTR6UUNpQU51WWtLQ28tUFp4R1YzZzhFNVdGa1hidzI5U014SjNNcGU4VUY5bUpxV1ZySkI4RHBCVXhpMzRKM3QzME9nUHR2amt3T1FB?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 04:59:18 AM IST"
-    },
-    {
-      "id": 11398,
-      "title": "Crude Oil Drops 6% to $84.77: What Brent Slump Means for Indian Equities",
-      "link": "https://ipobulletin.com/2026/12/crude-oil-drops-what-brent.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 03:58:27 AM IST"
-    },
-    {
-      "id": 11358,
-      "title": "Titan Company Secures ₹2,500 Cr Via NCDs: Debt Structure & Balance Sheet Review",
-      "link": "https://ipobulletin.com/2026/12/titan-company-secures-ncds-debt.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-12 12:59:18 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-13 02:02:01 PM IST",
+  "last_updated_at": "2026-12-13 03:05:49 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 02:02:01 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 03:05:49 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-13T20:35:49+05:30",
+      "outcome": "published",
+      "reason": "#11476, #10157, #8434",
+      "run_id": "49124516099",
+      "run_number": "2526",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 7,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 79,
+        "posts": [
+          11476,
+          10157,
+          8434
+        ]
+      }
+    },
     {
       "at": "2026-12-13T19:32:01+05:30",
       "outcome": "published",
@@ -1227,26 +1248,6 @@
           10288,
           10157,
           10616
-        ]
-      }
-    },
-    {
-      "at": "2026-12-10T16:35:04+05:30",
-      "outcome": "published",
-      "reason": "#9090, #10157",
-      "run_id": "48530251691",
-      "run_number": "2464",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 8,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 170,
-        "posts": [
-          9090,
-          10157
         ]
       }
     }
