@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-27T05:58:26",
-   "slug": "dalal-street-turnaround-stocks-rebound",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "60191c198391356f",
-   "story": "market_wrap",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Ahmedabad",
-   "shot": "close-up detail shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "financial traders at computer workstations monitoring stock market charts on multiple screens",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "DALAL STREET TURNAROUND \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-27T06:59:19",
    "slug": "titan-gold-financiers-rose-up",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "CARLSBERG INDIA \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-13T06:58:24",
+   "slug": "msedcl-ipo-issue-size-dates",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "e7e5a5a5a6b51307",
+   "story": "ipo_open",
+   "sector": "power_steel",
+   "scene_id": "product:power",
+   "setting": "in Mumbai",
+   "shot": "eye-level candid shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "high-voltage transmission towers across fields at sunrise",
+   "hint_source": "keyword",
+   "hint_sector": "power",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MSEDCL \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 7.37
+  "2026-12": 7.437
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 110
+  "2026-12": 111
  },
- "provider_seq": 637,
+ "provider_seq": 638,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0548
+  "2026-12": 0.0552
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 71,
+   "vision": 72,
    "profile": 44
   }
  }
