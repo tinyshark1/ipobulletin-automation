@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-27T09:58:38",
-   "slug": "angel-one-shares-surged-volume",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9d1569e99d6dc919",
-   "story": "stock_move",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Jaipur",
-   "shot": "high-angle overhead shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "financial traders at modern desks analyzing stock market charts on multiple computer monitors",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WHY ANGEL ONE \u00b7 SHARES UP"
-  },
-  {
    "date": "2026-11-27T11:00:09",
    "slug": "bosch-share-price-december-record",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ADANI POWER & MIDCAPS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-13T10:00:03",
+   "slug": "ujin-pharma-ipo-issue-opens",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "24013b9b8b2e2333",
+   "story": "ipo_open",
+   "sector": "pharma",
+   "scene_id": "product:pharma",
+   "setting": "in Pune",
+   "shot": "high-angle overhead shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "medicine blister packs moving through a pharmaceutical lab line",
+   "hint_source": "keyword",
+   "hint_sector": "pharma",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "UJIN PHARMA \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 7.504
+  "2026-12": 7.571
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 112
+  "2026-12": 113
  },
- "provider_seq": 639,
+ "provider_seq": 640,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0562
+  "2026-12": 0.0566
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 73,
+   "vision": 74,
    "profile": 45
   }
  }
