@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11600,
+      "title": "Meta Platforms in Focus: Multi-App Outage, Infrastructure & Market Impact",
+      "link": "https://ipobulletin.com/2026/12/meta-platforms-focus-multi-app-outage.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-14 01:58:38 PM IST"
+    },
+    {
       "id": 11594,
       "title": "PI Industries Share Price Hits 52-Week Low: BofA Downgrade & Valuation Impact",
       "link": "https://ipobulletin.com/2026/12/pi-industries-share-price-hits.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/indian-personal-finance-mutual-funds.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-14 01:58:48 AM IST"
-    },
-    {
-      "id": 10713,
-      "title": "[LIVING UPDATE] Atomberg Technologies IPO: ₹1,330 Cr Issue Size, Dates & Valuations",
-      "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 05:59:52 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-14 12:58:36 PM IST",
+  "last_updated_at": "2026-12-14 01:58:38 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-14 12:58:36 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-14 01:58:38 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-14T19:28:38+05:30",
+      "outcome": "published",
+      "reason": "#11600",
+      "run_id": "49302750770",
+      "run_number": "2544",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 127,
+        "posts": [
+          11600
+        ]
+      }
+    },
     {
       "at": "2026-12-14T18:28:36+05:30",
       "outcome": "published",
@@ -1258,15 +1277,6 @@
           10713
         ]
       }
-    },
-    {
-      "at": "2026-12-11T13:41:47+05:30",
-      "outcome": "failed",
-      "reason": "run ended (cancelled) without recording an outcome; see the run log",
-      "run_id": "48740464109",
-      "run_number": "2482",
-      "event": "workflow_dispatch",
-      "source": "wp-observer"
     }
   ]
 }

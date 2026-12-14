@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-28T17:46:51",
-   "slug": "vishwas-refoils-ipo-issue-size",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8dd9d94dd5561a23",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:refinery",
-   "setting": "in Kochi",
-   "shot": "high-angle overhead shot",
-   "light": "bright midday light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "industrial edible oil refinery plant with stainless steel processing vats and piping systems",
-   "hint_source": "profile",
-   "hint_sector": "refinery",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "VISHWAS REFOILS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-28T17:49:39",
    "slug": "sebi-anchor-lock-in-rules-30-day",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "FIBE \u00b7 IPO SUBSCRIPTION"
+  },
+  {
+   "date": "2026-12-14T13:58:32",
+   "slug": "meta-platforms-focus-multi-app-outage",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "171f651313694783",
+   "story": "ipo_open",
+   "sector": "data_centre",
+   "scene_id": "product:construction_epc",
+   "setting": "in Kochi",
+   "shot": "wide establishing shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a highway flyover under construction with cranes",
+   "hint_source": "keyword",
+   "hint_sector": "construction_epc",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "META PLATFORMS IN FOCUS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 8.576
+  "2026-12": 8.643
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 128
+  "2026-12": 129
  },
- "provider_seq": 655,
+ "provider_seq": 656,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.063
+  "2026-12": 0.0634
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 84,
+   "vision": 85,
    "profile": 49
   }
  }
