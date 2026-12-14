@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11594,
+      "title": "PI Industries Share Price Hits 52-Week Low: BofA Downgrade & Valuation Impact",
+      "link": "https://ipobulletin.com/2026/12/pi-industries-share-price-hits.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-14 12:58:36 PM IST"
+    },
+    {
       "id": 11588,
       "title": "Fibe IPO Fully Subscribed: TPG-Backed Lender Clears 1.0x Bidding Mark",
       "link": "https://ipobulletin.com/2026/12/fibe-ipo-fully-subscribed-tpg-backed.html",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-12-13 05:59:52 PM IST"
-    },
-    {
-      "id": 11256,
-      "title": "[LIVING UPDATE] Svatantra Microfin IPO: ₹2,115 Cr Issue, ₹104–₹110 Price Band & Valuation",
-      "link": "https://www.business-standard.com/markets/ipo/svatantra-microfin-sets-104-110-price-band-for-ipo-opening-december-16-126121101120_1.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 05:59:52 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-14 11:59:00 AM IST",
+  "last_updated_at": "2026-12-14 12:58:36 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-14 11:59:00 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-14 12:58:36 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-14T18:28:36+05:30",
+      "outcome": "published",
+      "reason": "#11594",
+      "run_id": "49291304323",
+      "run_number": "2543",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 131,
+        "posts": [
+          11594
+        ]
+      }
+    },
     {
       "at": "2026-12-14T17:29:00+05:30",
       "outcome": "published",
@@ -1248,25 +1267,6 @@
       "run_number": "2482",
       "event": "workflow_dispatch",
       "source": "wp-observer"
-    },
-    {
-      "at": "2026-12-11T12:29:28+05:30",
-      "outcome": "published",
-      "reason": "#11188",
-      "run_id": "48732253530",
-      "run_number": "2481",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          11188
-        ]
-      }
     }
   ]
 }
