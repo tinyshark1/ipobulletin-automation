@@ -899,6 +899,12 @@
   "updated": "2026-12-08",
   "what_it_does": "financial analysts studying stock charts and price on computer screens"
  },
+ "stocks in focus": {
+  "confidence": "medium",
+  "sector": "pharmaceuticals",
+  "updated": "2026-12-14",
+  "what_it_does": "white coated pharmaceutical researchers in a laboratory operating pill presses and liquid formulation filling equipment"
+ },
  "stt ltcg tax relief": {
   "confidence": "high",
   "sector": "financial_services",
