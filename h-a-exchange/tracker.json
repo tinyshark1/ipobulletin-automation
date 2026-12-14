@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11557,
+      "title": "Alphabet vs Meta: Cloud Growth, Valuation Multiples & AI Capex Comparison",
+      "link": "https://ipobulletin.com/2026/12/alphabet-vs-meta-cloud-growth.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-14 07:58:29 AM IST"
+    },
+    {
       "id": 11551,
       "title": "Black Box Share Price Surges on $500M US Data Centre Order Win",
       "link": "https://ipobulletin.com/2026/12/black-box-share-price-surges.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
       "environment": "cloud (github-actions)",
       "time": "2026-12-13 03:05:49 PM IST"
-    },
-    {
-      "id": 10157,
-      "title": "[LIVING UPDATE] Anchor Investor Lock-In: How 30-Day & 90-Day Expiries Drive Secondary Volatility",
-      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 03:05:49 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-14 06:59:42 AM IST",
+  "last_updated_at": "2026-12-14 07:58:29 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-14 06:59:42 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-14 07:58:29 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-14T13:28:29+05:30",
+      "outcome": "published",
+      "reason": "#11557",
+      "run_id": "49239540852",
+      "run_number": "2538",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 116,
+        "posts": [
+          11557
+        ]
+      }
+    },
     {
       "at": "2026-12-14T12:29:42+05:30",
       "outcome": "published",
@@ -1245,27 +1264,6 @@
         "candidates": 175,
         "posts": [
           11163
-        ]
-      }
-    },
-    {
-      "at": "2026-12-11T07:33:00+05:30",
-      "outcome": "published",
-      "reason": "#10582, #10157, #11157",
-      "run_id": "48694224910",
-      "run_number": "2476",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 174,
-        "posts": [
-          10582,
-          10157,
-          11157
         ]
       }
     }
