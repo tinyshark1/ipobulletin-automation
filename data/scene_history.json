@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-28T10:59:10",
-   "slug": "binance-asia-strategy-what-bhutan",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "2b6ba5a5266df39b",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:crypto_prediction",
-   "setting": "in Kolkata",
-   "shot": "close-up detail shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "cryptocurrency traders at computer monitors reviewing digital asset charts in a modern operations office",
-   "hint_source": "profile",
-   "hint_sector": "crypto_prediction",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "BINANCE ASIA STRATEGY \u00b7 IPO"
-  },
-  {
    "date": "2026-11-28T11:59:18",
    "slug": "mahanadi-coalfields-lists-discount-debut",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BLACK BOX SHARE PRICE \u00b7 REGULATION"
+  },
+  {
+   "date": "2026-12-14T08:59:19",
+   "slug": "angel-one-bse-surge-up",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "202065544e63159e",
+   "story": "stock_move",
+   "sector": "exchanges",
+   "scene_id": "product:financial_services",
+   "setting": "in Indore",
+   "shot": "wide establishing shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "stock market traders and financial brokers working in a bustling trading floor with multiple computer screens displaying stock charts",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ANGEL ONE & BSE \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 8.308
+  "2026-12": 8.375
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 124
+  "2026-12": 125
  },
- "provider_seq": 651,
+ "provider_seq": 652,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0602
+  "2026-12": 0.0612
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 80,
-   "profile": 47
+   "vision": 81,
+   "profile": 48
   }
  }
 }

@@ -53,6 +53,12 @@
   "updated": "2026-11-05",
   "what_it_does": "bottling plant workers inspecting glass liquor bottles on a high speed conveyor belt"
  },
+ "angel one bse": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-12-14",
+  "what_it_does": "stock market traders and financial brokers working in a bustling trading floor with multiple computer screens displaying stock charts"
+ },
  "angel one market": {
   "confidence": "high",
   "sector": "financial_services",

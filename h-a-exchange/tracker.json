@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11565,
+      "title": "Angel One & BSE Surge up to 7%: LTCG Tax Removal Buzz & Valuation Impact",
+      "link": "https://ipobulletin.com/2026/12/angel-one-bse-surge-up.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-14 08:59:24 AM IST"
+    },
+    {
+      "id": 11256,
+      "title": "[LIVING UPDATE] Svatantra Microfin IPO: Price Band ₹104–₹110, Issue Dates & Valuation",
+      "link": "https://www.business-standard.com/markets/ipo/svatantra-microfin-sets-104-110-price-band-for-ipo-opening-december-16-126121101120_1.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-14 08:59:24 AM IST"
+    },
+    {
       "id": 11557,
       "title": "Alphabet vs Meta: Cloud Growth, Valuation Multiples & AI Capex Comparison",
       "link": "https://ipobulletin.com/2026/12/alphabet-vs-meta-cloud-growth.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
       "environment": "cloud (github-actions)",
       "time": "2026-12-13 04:06:10 PM IST"
-    },
-    {
-      "id": 10157,
-      "title": "[LIVING UPDATE] SEBI Anchor Lock-In Rules: 30 vs 90-Day Impact on Stock Volatility",
-      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 04:06:10 PM IST"
-    },
-    {
-      "id": 8434,
-      "title": "[LIVING UPDATE] RHP Basis for Issue Price: How Companies Justify IPO Valuation Multiples",
-      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 03:05:49 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-14 07:58:29 AM IST",
+  "last_updated_at": "2026-12-14 08:59:24 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-14 07:58:29 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-14 08:59:24 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-14T14:29:25+05:30",
+      "outcome": "published",
+      "reason": "#11256, #11565",
+      "run_id": "49249014447",
+      "run_number": "2539",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 120,
+        "posts": [
+          11256,
+          11565
+        ]
+      }
+    },
     {
       "at": "2026-12-14T13:28:29+05:30",
       "outcome": "published",
@@ -1245,25 +1265,6 @@
           10288,
           10157,
           11172
-        ]
-      }
-    },
-    {
-      "at": "2026-12-11T08:29:32+05:30",
-      "outcome": "published",
-      "reason": "#11163",
-      "run_id": "48702051718",
-      "run_number": "2477",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 175,
-        "posts": [
-          11163
         ]
       }
     }
