@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-28T06:02:17",
-   "slug": "cut-off-price-ipos-what-ticking",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4f0fcf8f2b3b45c5",
-   "story": "guide",
-   "sector": "retail",
-   "scene_id": "sector:retail:0",
-   "setting": "in Ahmedabad",
-   "shot": "wide establishing shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-28T07:58:52",
    "slug": "lic-q2-portfolio-top-equity",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "AXIS BANK & ITC IN FOCUS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-14T06:02:44",
+   "slug": "endurance-tech-surges-sessions-auto",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "eda9abb9a9213d73",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:auto_parts",
+   "setting": "in Delhi NCR",
+   "shot": "over-the-shoulder shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "precision-machined auto parts and gears on a factory workbench",
+   "hint_source": "keyword",
+   "hint_sector": "auto_parts",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ENDURANCE TECH \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 8.107
+  "2026-12": 8.174
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 121
+  "2026-12": 122
  },
- "provider_seq": 648,
+ "provider_seq": 649,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0584
+  "2026-12": 0.0588
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 77,
+   "vision": 78,
    "profile": 46
   }
  }
