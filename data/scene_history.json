@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-28T13:58:20",
-   "slug": "sebi-pre-ipo-exchange-plan-inside",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "e8e861f0ea6e6d4e",
-   "story": "regulation",
-   "sector": "exchanges",
-   "scene_id": "story:regulation:0",
-   "setting": "in Kolkata",
-   "shot": "eye-level candid shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SEBI \u00b7 REGULATION"
-  },
-  {
    "date": "2026-11-28T14:58:37",
    "slug": "cop31-climate-summit-collapse-impact",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "VOLKSWAGEN B TAX CHALLENGE \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-14T11:00:05",
+   "slug": "asian-ai-stocks-face-policy",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "d9c6d61251d11939",
+   "story": "ipo_open",
+   "sector": "data_centre",
+   "scene_id": "product:ai_tech",
+   "setting": "in Kochi",
+   "shot": "eye-level candid shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ASIAN AI STOCKS FACE POLICY SC \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 8.442
+  "2026-12": 8.509
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 126
+  "2026-12": 127
  },
- "provider_seq": 653,
+ "provider_seq": 654,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0622
+  "2026-12": 0.0626
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 82,
+   "vision": 83,
    "profile": 49
   }
  }
