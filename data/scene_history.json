@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-28T04:58:40",
-   "slug": "defence-equities-surge-ytd-valuation",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0e0b4f0f4c6d514b",
-   "story": "stock_move",
-   "sector": "defence",
-   "scene_id": "product:steel",
-   "setting": "in Coimbatore",
-   "shot": "high-angle overhead shot",
-   "light": "warm tungsten interior light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "machinists assembling precision metal components inside a heavy engineering defense manufacturing facility",
-   "hint_source": "profile",
-   "hint_sector": "steel",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "DEFENCE EQUITIES \u00b7 SHARES UP"
-  },
-  {
    "date": "2026-11-28T06:02:17",
    "slug": "cut-off-price-ipos-what-ticking",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-14T04:58:49",
+   "slug": "axis-bank-itc-focus-technical",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7b7b7bfb93dbda66",
+   "story": "ipo_open",
+   "sector": "banking",
+   "scene_id": "product:amc_broking",
+   "setting": "in Lucknow",
+   "shot": "close-up detail shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
+   "hint_source": "keyword",
+   "hint_sector": "amc_broking",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "AXIS BANK & ITC IN FOCUS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 8.04
+  "2026-12": 8.107
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 120
+  "2026-12": 121
  },
- "provider_seq": 647,
+ "provider_seq": 648,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.058
+  "2026-12": 0.0584
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 76,
+   "vision": 77,
    "profile": 46
   }
  }
