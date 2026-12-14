@@ -1,9 +1,9 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-14T04:59:53.761104+05:30",
-    "last_call_timestamp": "2026-12-14T04:59:53.761104+05:30",
-    "calls_today": 2,
+    "updated_at": "2026-12-14T21:04:20.551509+05:30",
+    "last_call_timestamp": "2026-12-14T21:04:20.551509+05:30",
+    "calls_today": 3,
     "call_date_ist": "2026-12-14",
     "daily_limit": 8,
     "min_gap_seconds": 60,
@@ -13,7 +13,7 @@
     "ipos_stale_since": null,
     "last_good_counts": {
       "ipos": 5,
-      "gmp": 5
+      "gmp": 3
     },
     "calendar_date_ist": "2026-12-14",
     "calendar_updated_at": "2026-12-14T04:58:51.761104+05:30",
@@ -30,13 +30,13 @@
       "price_band": "12-13",
       "issue_price": "13",
       "gmp": {
-        "price": "0.5",
-        "percentage": "3.85",
+        "price": "0.25",
+        "percentage": "1.92",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 13.5,
-        "updated_at": "2026-12-13T23:18:08.000000Z",
-        "updated_at_label": "14 Dec 2026, 04:48 AM IST"
+        "estimated_listing_price": 13.25,
+        "updated_at": "2026-12-14T15:30:11.000000Z",
+        "updated_at_label": "14 Dec 2026, 09:00 PM IST"
       }
     },
     {
@@ -49,13 +49,13 @@
       "price_band": "120-127",
       "issue_price": "127",
       "gmp": {
-        "price": "65",
-        "percentage": "51.18",
+        "price": "55",
+        "percentage": "43.31",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 192,
-        "updated_at": "2026-12-13T23:18:07.000000Z",
-        "updated_at_label": "14 Dec 2026, 04:48 AM IST"
+        "estimated_listing_price": 182,
+        "updated_at": "2026-12-14T15:30:11.000000Z",
+        "updated_at_label": "14 Dec 2026, 09:00 PM IST"
       }
     },
     {
@@ -73,46 +73,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 212,
-        "updated_at": "2026-12-13T23:18:11.000000Z",
-        "updated_at_label": "14 Dec 2026, 04:48 AM IST"
-      }
-    },
-    {
-      "slug": "social-worth-technologies-ipo",
-      "name": "Social Worth Technologies",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "170-179",
-      "issue_price": "179",
-      "gmp": {
-        "price": "6",
-        "percentage": "3.35",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 185,
-        "updated_at": "2026-12-13T23:18:07.000000Z",
-        "updated_at_label": "14 Dec 2026, 04:48 AM IST"
-      }
-    },
-    {
-      "slug": "lalbaba-engineering-ipo",
-      "name": "Lalbaba Engineering",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "400-422",
-      "issue_price": "422",
-      "gmp": {
-        "price": "82",
-        "percentage": "19.43",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 504,
-        "updated_at": "2026-12-13T23:18:06.000000Z",
-        "updated_at_label": "14 Dec 2026, 04:48 AM IST"
+        "updated_at": "2026-12-14T15:30:16.000000Z",
+        "updated_at_label": "14 Dec 2026, 09:00 PM IST"
       }
     }
   ],
