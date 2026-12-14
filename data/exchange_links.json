@@ -8,6 +8,22 @@
   "name": "AceVector Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ACEVECTOR&series=EQ&type=Past"
  },
+ "adanienterprises": {
+  "dates": [
+   "2026-12-09",
+   "2026-12-11"
+  ],
+  "name": "Adani Enterprises Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AELNCD4&series=DEBT&type=Past"
+ },
+ "adityacreativeornaments": {
+  "dates": [
+   "2026-12-09",
+   "2026-12-11"
+  ],
+  "name": "Aditya Creative Ornaments Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ACOL&series=SME&type=Past"
+ },
  "adroit": {
   "dates": [
    "2026-09-23",
@@ -215,7 +231,8 @@
  "gujaratvictoryforgings": {
   "dates": [
    "2026-12-07",
-   "2026-12-09"
+   "2026-12-09",
+   "2026-12-14"
   ],
   "name": "Gujarat Victory Forgings Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GUJVICTORY&series=EQ&type=Past"
@@ -246,6 +263,14 @@
   ],
   "name": "Himalayan Solar Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HIMALAYAN&series=SME&type=Past"
+ },
+ "incredholdings": {
+  "dates": [
+   "2026-12-09",
+   "2026-12-11"
+  ],
+  "name": "InCred Holdings Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INCRDFIN&series=EQ&type=Past"
  },
  "integrismedtech": {
   "dates": [
@@ -299,15 +324,6 @@
   ],
   "name": "Mahanadi Coalfields Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MAHACOAL&series=EQ&type=Past"
- },
- "manikaplastech": {
-  "dates": [
-   "2026-09-11",
-   "2026-09-16",
-   "2026-09-21"
-  ],
-  "name": "Manika Plastech Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MANIKA&series=EQ&type=Past"
  },
  "matangirubber": {
   "dates": [
@@ -506,10 +522,19 @@
  "shreyasfabtech": {
   "dates": [
    "2026-12-07",
-   "2026-12-09"
+   "2026-12-09",
+   "2026-12-14"
   ],
   "name": "Shreyas Fabtech Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFABTECH&series=SME&type=Past"
+ },
+ "sillverton": {
+  "dates": [
+   "2026-12-16",
+   "2026-12-18"
+  ],
+  "name": "Sillverton Industries Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SILLVERTON&series=EQ&type=Upcoming"
  },
  "smcglobalsecurities": {
   "dates": [
@@ -562,6 +587,14 @@
   ],
   "name": "SS Retail Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SSRETAIL&series=EQ&type=Past"
+ },
+ "svatantramicrofin": {
+  "dates": [
+   "2026-12-16",
+   "2026-12-18"
+  ],
+  "name": "Svatantra Microfin Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SVATANTRA&series=EQ&type=Upcoming"
  },
  "swarababyproducts": {
   "dates": [
@@ -635,6 +668,14 @@
   "name": "Vedant Poly Fabs Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VPFL&series=SME&type=Past"
  },
+ "veritasfinance": {
+  "dates": [
+   "2026-12-09",
+   "2026-12-11"
+  ],
+  "name": "Veritas Finance Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VERITASFIN&series=EQ&type=Past"
+ },
  "vishalnirmiti": {
   "dates": [
    "2026-09-30",
@@ -656,7 +697,8 @@
  "yogirajpowertech": {
   "dates": [
    "2026-12-07",
-   "2026-12-09"
+   "2026-12-09",
+   "2026-12-14"
   ],
   "name": "Yogiraj Powertech Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=YOGIRAJ&series=SME&type=Past"

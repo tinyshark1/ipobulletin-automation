@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11588,
+      "title": "Fibe IPO Fully Subscribed: TPG-Backed Lender Clears 1.0x Bidding Mark",
+      "link": "https://ipobulletin.com/2026/12/fibe-ipo-fully-subscribed-tpg-backed.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-14 11:59:00 AM IST"
+    },
+    {
       "id": 11581,
       "title": "Asian AI Stocks Face Policy Scrutiny: Key Triggers & Valuation Shifts",
       "link": "https://ipobulletin.com/2026/12/asian-ai-stocks-face-policy.html",
@@ -98,21 +105,33 @@
       "link": "https://www.business-standard.com/markets/ipo/svatantra-microfin-sets-104-110-price-band-for-ipo-opening-december-16-126121101120_1.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-13 05:59:52 PM IST"
-    },
-    {
-      "id": 11499,
-      "title": "ITC Hotels Strategy: 22,000 Keys by 2031, Growth Roadmap & Stock Outlook",
-      "link": "https://ipobulletin.com/2026/12/itc-hotels-strategy-keys-growth.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 05:59:52 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-14 11:00:11 AM IST",
+  "last_updated_at": "2026-12-14 11:59:00 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-14 11:00:11 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-14 11:59:00 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-14T17:29:00+05:30",
+      "outcome": "published",
+      "reason": "#11588",
+      "run_id": "49280627272",
+      "run_number": "2542",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 128,
+        "posts": [
+          11588
+        ]
+      }
+    },
     {
       "at": "2026-12-14T16:30:11+05:30",
       "outcome": "published",
@@ -1246,26 +1265,6 @@
         "candidates": 175,
         "posts": [
           11188
-        ]
-      }
-    },
-    {
-      "at": "2026-12-11T11:28:31+05:30",
-      "outcome": "published",
-      "reason": "#10582, #10313",
-      "run_id": "48724438680",
-      "run_number": "2480",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 178,
-        "posts": [
-          10582,
-          10313
         ]
       }
     }
