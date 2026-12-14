@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-28T03:04:11",
-   "slug": "ofs-vs-fresh-issue-ipos",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "264644cdc5c4c265",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:1",
-   "setting": "in Jaipur",
-   "shot": "high-angle overhead shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-28T04:58:40",
    "slug": "defence-equities-surge-ytd-valuation",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INDIAN PERSONAL FINANCE 2026 \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-14T02:58:39",
+   "slug": "gold-price-rebounds-fed-rate",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "dfdedfcecbc3c7cf",
+   "story": "ipo_open",
+   "sector": "jewellery",
+   "scene_id": "story:ipo_open:0",
+   "setting": "in Indore",
+   "shot": "over-the-shoulder shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 7.973
+  "2026-12": 8.04
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 119
+  "2026-12": 120
  },
- "provider_seq": 646,
+ "provider_seq": 647,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

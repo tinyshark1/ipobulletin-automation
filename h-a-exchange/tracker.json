@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11513,
+      "title": "Gold Price Rebounds to $3,744: Fed Rate Trajectory & ₹1.27 Lakh Support",
+      "link": "https://ipobulletin.com/2026/12/gold-price-rebounds-fed-rate.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-14 02:58:46 AM IST"
+    },
+    {
       "id": 11508,
       "title": "Indian Personal Finance 2026: Mutual Funds, Tax Regimes & Asset Allocation",
       "link": "https://ipobulletin.com/2026/12/indian-personal-finance-mutual-funds.html",
@@ -98,21 +105,33 @@
       "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-12-13 02:02:01 PM IST"
-    },
-    {
-      "id": 11461,
-      "title": "Paptech Corp IPO: DRHP Filings, Valuation Metrics & Offer Details",
-      "link": "https://ipobulletin.com/2026/12/paptech-corp-ipo-drhp-filings.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 12:59:37 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-14 01:58:48 AM IST",
+  "last_updated_at": "2026-12-14 02:58:46 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-14 01:58:48 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-14 02:58:46 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-14T08:28:46+05:30",
+      "outcome": "published",
+      "reason": "#11513",
+      "run_id": "49201846897",
+      "run_number": "2532",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 89,
+        "posts": [
+          11513
+        ]
+      }
+    },
     {
       "at": "2026-12-14T07:28:48+05:30",
       "outcome": "published",
@@ -1236,25 +1255,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 172
-      }
-    },
-    {
-      "at": "2026-12-10T19:09:20+05:30",
-      "outcome": "published",
-      "reason": "#10997",
-      "run_id": "48558445805",
-      "run_number": "2469",
-      "event": "workflow_dispatch",
-      "source": "hermes-gapfill",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 105,
-        "posts": [
-          10997
-        ]
       }
     }
   ]
