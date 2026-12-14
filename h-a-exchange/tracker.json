@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11508,
+      "title": "Indian Personal Finance 2026: Mutual Funds, Tax Regimes & Asset Allocation",
+      "link": "https://ipobulletin.com/2026/12/indian-personal-finance-mutual-funds.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-14 01:58:48 AM IST"
+    },
+    {
       "id": 10713,
       "title": "[LIVING UPDATE] Atomberg Technologies IPO: ₹1,330 Cr Issue Size, Dates & Valuations",
       "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/paptech-corp-ipo-drhp-filings.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-13 12:59:37 PM IST"
-    },
-    {
-      "id": 11455,
-      "title": "Anthropic AI Safety Warning: Early Backer Flags Tech Valuation Risks",
-      "link": "https://ipobulletin.com/2026/12/anthropic-ai-safety-warning-early.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-13 11:58:18 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-13 05:59:52 PM IST",
+  "last_updated_at": "2026-12-14 01:58:48 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-13 05:59:52 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-14 01:58:48 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-14T07:28:48+05:30",
+      "outcome": "published",
+      "reason": "#11508",
+      "run_id": "49195021669",
+      "run_number": "2531",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 73,
+        "posts": [
+          11508
+        ]
+      }
+    },
     {
       "at": "2026-12-13T23:29:52+05:30",
       "outcome": "published",
@@ -1236,22 +1255,6 @@
         "posts": [
           10997
         ]
-      }
-    },
-    {
-      "at": "2026-12-10T18:28:32+05:30",
-      "outcome": "no_candidate",
-      "reason": "daily cap reached and no new hard IPO fact (allotment / listing / final subscription / price band) for a cap-exempt post",
-      "run_id": "48550878470",
-      "run_number": "2468",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 171
       }
     }
   ]

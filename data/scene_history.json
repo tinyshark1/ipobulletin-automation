@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-28T01:59:55",
-   "slug": "igi-stake-sale-blackstone-offloads",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "5c4d1e4b1b1d8d20",
-   "story": "regulation",
-   "sector": "exchanges",
-   "scene_id": "story:regulation:3",
-   "setting": "in Surat",
-   "shot": "high-angle overhead shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SEBI \u00b7 REGULATION"
-  },
-  {
    "date": "2026-11-28T03:04:11",
    "slug": "ofs-vs-fresh-issue-ipos",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-14T01:58:42",
+   "slug": "indian-personal-finance-mutual-funds",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3e3e3e3727363fe5",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:amc_broking",
+   "setting": "in Kochi",
+   "shot": "low-angle shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
+   "hint_source": "keyword",
+   "hint_sector": "amc_broking",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INDIAN PERSONAL FINANCE 2026 \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 7.906
+  "2026-12": 7.973
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 118
+  "2026-12": 119
  },
- "provider_seq": 645,
+ "provider_seq": 646,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0576
+  "2026-12": 0.058
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 75,
+   "vision": 76,
    "profile": 46
   }
  }
