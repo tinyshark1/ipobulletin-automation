@@ -1055,6 +1055,12 @@
   "updated": "2026-12-02",
   "what_it_does": "telecom operations room with glowing fibre-optic server racks and network switching equipment"
  },
+ "volkswagen b tax challenge": {
+  "confidence": "high",
+  "sector": "automotive",
+  "updated": "2026-12-14",
+  "what_it_does": "automotive assembly line workers fitting knocked down car components on a factory floor"
+ },
  "voltas": {
   "confidence": "high",
   "sector": "consumer_durables",

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-28T11:59:18",
-   "slug": "mahanadi-coalfields-lists-discount-debut",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3737372723292bf3",
-   "story": "listing_day",
-   "sector": null,
-   "scene_id": "product:coal_mining",
-   "setting": "in Pune",
-   "shot": "eye-level candid shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "coal miners operating heavy excavation machinery in a vast open cast mine pit",
-   "hint_source": "profile",
-   "hint_sector": "coal_mining",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "MAHANADI COALFIELDS \u00b7 LISTING"
-  },
-  {
    "date": "2026-11-28T13:58:20",
    "slug": "sebi-pre-ipo-exchange-plan-inside",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ANGEL ONE & BSE \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-12-14T09:58:51",
+   "slug": "volkswagen-2b-tax-challenge-balance",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2b964dadab955555",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:automotive",
+   "setting": "in Delhi NCR",
+   "shot": "wide establishing shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "automotive assembly line workers fitting knocked down car components on a factory floor",
+   "hint_source": "profile",
+   "hint_sector": "automotive",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "VOLKSWAGEN B TAX CHALLENGE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 8.375
+  "2026-12": 8.442
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 125
+  "2026-12": 126
  },
- "provider_seq": 652,
+ "provider_seq": 653,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0612
+  "2026-12": 0.0622
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 81,
-   "profile": 48
+   "vision": 82,
+   "profile": 49
   }
  }
 }
