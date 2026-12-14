@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-28T17:49:39",
-   "slug": "sebi-anchor-lock-in-rules-30-day",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "e3e3caec6f616d6c",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "story:guide:1",
-   "setting": "in Bengaluru",
-   "shot": "high-angle overhead shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-29T03:02:23",
    "slug": "mastering-sebi-t-ipo-timeline",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "META PLATFORMS IN FOCUS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-14T15:00:46",
+   "slug": "mcx-launches-natural-gas-lite",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "36123a796a7c6db9",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:oil_gas_upstream",
+   "setting": "in Bengaluru",
+   "shot": "wide establishing shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "an offshore drilling rig on a calm sea at sunrise",
+   "hint_source": "keyword",
+   "hint_sector": "oil_gas_upstream",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "MCX \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 8.643
+  "2026-12": 8.71
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 129
+  "2026-12": 130
  },
- "provider_seq": 656,
+ "provider_seq": 657,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0634
+  "2026-12": 0.0638
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 85,
+   "vision": 86,
    "profile": 49
   }
  }
