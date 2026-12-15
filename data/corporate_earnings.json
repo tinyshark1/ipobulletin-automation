@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-15T01:57:31.594293",
+  "last_updated": "2026-12-15T05:57:07.300086",
   "scorecard": [
     {
       "company": "Premier Energies",
@@ -82,12 +82,12 @@
       "company": "Reliance Industries",
       "ticker": "RELIANCE",
       "board": "Nifty 50",
-      "period": "Q2FY27",
+      "period": "Q1 FY25",
       "revenue": 236217.0,
-      "pat": 65.0,
-      "pat_growth": 6.0,
+      "pat": 591.0,
+      "pat_growth": 14.0,
       "margin": 16.4,
-      "driver": "Audited Q2FY27 filings: net profit at ₹65.0 Cr with +6.0% YoY trajectory."
+      "driver": "Audited Q1 FY25 filings: net profit at ₹591.0 Cr with +14.0% YoY trajectory."
     },
     {
       "company": "Larsen & Toubro",

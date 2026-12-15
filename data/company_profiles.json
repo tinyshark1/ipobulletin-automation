@@ -755,6 +755,12 @@
   "updated": "2026-10-29",
   "what_it_does": "electricians pulling heavy electrical cables through industrial conduits in a large manufacturing warehouse"
  },
+ "poonawalla fincorp hits": {
+  "confidence": "medium",
+  "sector": "financial_services",
+  "updated": "2026-12-15",
+  "what_it_does": "financial analysts reviewing stock market charts and trade data on computer screens"
+ },
  "rainbow children s medicare": {
   "confidence": "high",
   "sector": "healthcare",

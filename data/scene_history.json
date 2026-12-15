@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-29T06:58:23",
-   "slug": "archer-hospitality-capex-inside-750-key",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9f8da5347446cecd",
-   "story": "ipo_open",
-   "sector": "hospitality",
-   "scene_id": "product:hotels",
-   "setting": "in Kochi",
-   "shot": "high-angle overhead shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a luxury hotel lobby with warm lighting and luggage trolleys",
-   "hint_source": "keyword",
-   "hint_sector": "hotels",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ARCHER HOSPITALITY CAPEX \u00b7 IPO"
-  },
-  {
    "date": "2026-11-29T07:58:38",
    "slug": "jefferies-picks-value-stocks-up",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "BANK NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-15T05:58:33",
+   "slug": "poonawalla-fincorp-hits-52-week-high",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3c3e3cccc8cd4d3e",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:financial_services",
+   "setting": "in Lucknow",
+   "shot": "over-the-shoulder shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "financial analysts reviewing stock market charts and trade data on computer screens",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "POONAWALLA FINCORP HITS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 8.844
+  "2026-12": 8.911
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 132
+  "2026-12": 133
  },
- "provider_seq": 659,
+ "provider_seq": 660,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0638
+  "2026-12": 0.0648
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 86,
-   "profile": 49
+   "vision": 87,
+   "profile": 50
   }
  }
 }
