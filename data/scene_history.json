@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-29T10:59:39",
-   "slug": "mrugesh-trading-share-price-circuit",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "a42c2cc4a4818f3b",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "product:financial_services",
-   "setting": "in Kolkata",
-   "shot": "wide establishing shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "stockbrokers looking at live charts and stock exchange tickers on computer monitors",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "MRUGESH TRADING SHARE PRICE: C \u00b7 IPO"
-  },
-  {
    "date": "2026-11-29T12:58:41",
    "slug": "rbi-rate-policy-bps-december",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WOCKHARDT \u00b7 SHARES"
+  },
+  {
+   "date": "2026-12-15T09:58:21",
+   "slug": "dasra-healthcare-ipo-issue-details",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "07a7ce541d4c6b3b",
+   "story": "gmp",
+   "sector": "healthcare",
+   "scene_id": "story:gmp:3",
+   "setting": "in Hyderabad",
+   "shot": "close-up detail shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "DASRA HEALTHCARE \u00b7 GMP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 9.045
+  "2026-12": 9.112
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 135
+  "2026-12": 136
  },
- "provider_seq": 662,
+ "provider_seq": 663,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0656
+  "2026-12": 0.0662
  },
  "extra_calls": {
   "2026-10": {
@@ -2880,7 +2880,7 @@
   },
   "2026-12": {
    "vision": 89,
-   "profile": 50
+   "profile": 51
   }
  }
 }

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11670,
+      "title": "Dasra Healthcare IPO: Issue Details, Dates & Grey Market Status",
+      "link": "https://ipobulletin.com/2026/12/dasra-healthcare-ipo-issue-details.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-15 09:58:28 AM IST"
+    },
+    {
       "id": 11664,
       "title": "Wockhardt Rallies 3% on Zaynich Drug Launch & January F&O Inclusion",
       "link": "https://ipobulletin.com/2026/12/wockhardt-rallies-zaynich-drug-launch.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/fibe-ipo-fully-subscribed-tpg-backed.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-14 11:59:00 AM IST"
-    },
-    {
-      "id": 11581,
-      "title": "Asian AI Stocks Face Policy Scrutiny: Key Triggers & Valuation Shifts",
-      "link": "https://ipobulletin.com/2026/12/asian-ai-stocks-face-policy.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-14 11:00:11 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-15 08:58:47 AM IST",
+  "last_updated_at": "2026-12-15 09:58:28 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 08:58:47 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 09:58:28 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-15T15:28:28+05:30",
+      "outcome": "published",
+      "reason": "#11670",
+      "run_id": "49513065598",
+      "run_number": "2554",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 154,
+        "posts": [
+          11670
+        ]
+      }
+    },
     {
       "at": "2026-12-15T14:28:47+05:30",
       "outcome": "published",
@@ -1258,26 +1277,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 171
-      }
-    },
-    {
-      "at": "2026-12-11T22:35:48+05:30",
-      "outcome": "published",
-      "reason": "#10582, #10997",
-      "run_id": "48831994751",
-      "run_number": "2492",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 124,
-        "posts": [
-          10582,
-          10997
-        ]
       }
     }
   ]
