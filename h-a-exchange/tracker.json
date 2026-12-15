@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11692,
+      "title": "SEBI AMC Pay Rules: Consolidated Executive Remuneration & Mutual Fund Impact",
+      "link": "https://ipobulletin.com/2026/12/sebi-amc-pay-rules-consolidated.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-15 12:58:54 PM IST"
+    },
+    {
       "id": 11685,
       "title": "Patanjali Foods Sinks to 52-Week Low: Dec 16 Buyback Meet in Focus",
       "link": "https://ipobulletin.com/2026/12/patanjali-foods-sinks-52-week-low.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/meta-platforms-focus-multi-app-outage.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-14 01:58:38 PM IST"
-    },
-    {
-      "id": 11594,
-      "title": "PI Industries Share Price Hits 52-Week Low: BofA Downgrade & Valuation Impact",
-      "link": "https://ipobulletin.com/2026/12/pi-industries-share-price-hits.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-14 12:58:36 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-15 11:58:55 AM IST",
+  "last_updated_at": "2026-12-15 12:58:54 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 11:58:55 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 12:58:54 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-15T18:28:54+05:30",
+      "outcome": "published",
+      "reason": "#11692",
+      "run_id": "49545139547",
+      "run_number": "2557",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 166,
+        "posts": [
+          11692
+        ]
+      }
+    },
     {
       "at": "2026-12-15T17:28:55+05:30",
       "outcome": "published",
@@ -1263,25 +1282,6 @@
           10157,
           8434,
           11286
-        ]
-      }
-    },
-    {
-      "at": "2026-12-12T08:29:11+05:30",
-      "outcome": "published",
-      "reason": "#11277",
-      "run_id": "48922206303",
-      "run_number": "2495",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 171,
-        "posts": [
-          11277
         ]
       }
     }

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-29T14:00:15",
-   "slug": "groww-silver-etf-fof-what",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1bcbc15f9f878864",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:jewellery",
-   "setting": "in Pune",
-   "shot": "wide establishing shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "financial analysts reviewing commodity market charts and bullion trading screens on desktop computers",
-   "hint_source": "profile",
-   "hint_sector": "jewellery",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "GROWW SILVER ETF FOF \u00b7 IPO"
-  },
-  {
    "date": "2026-11-29T15:00:04",
    "slug": "msci-rebalance-volume-flow-shifts",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "PATANJALI FOODS SINKS TO 52 \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-15T12:58:48",
+   "slug": "sebi-amc-pay-rules-consolidated",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "f3b3a7cf5b4fe6a5",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "story:guide:1",
+   "setting": "in Mumbai",
+   "shot": "close-up detail shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 9.179
+  "2026-12": 9.246
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 137
+  "2026-12": 138
  },
- "provider_seq": 664,
+ "provider_seq": 665,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
