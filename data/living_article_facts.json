@@ -459,5 +459,19 @@
       "reason": "Issue opens for bidding today (11 Dec 2026)"
     },
     "updated_at": "2026-12-11T20:27:41.605727+05:30"
+  },
+  "11677": {
+    "hash": "1ea94eed50d8c832200fde95ab358e356b8c40f24ebe0d32a558a6563ef479fe",
+    "facts": {
+      "milestone": "opening-day",
+      "total_sub": "1.33x",
+      "qib_sub": "0.00x",
+      "nii_sub": "0.00x",
+      "registrar": "Cameo Corporate Services Limited",
+      "price_band": "{'min': 112.0, 'max': 118.0, 'currency': 'INR'}",
+      "issue_size": "{'shares': None, 'amount': None} Cr",
+      "reason": "Issue opens for bidding today (15 Dec 2026)"
+    },
+    "updated_at": "2026-12-15T20:27:41.639007+05:30"
   }
 }
