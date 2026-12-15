@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-29T09:59:22",
-   "slug": "wall-street-banks-near-400m",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "058d39a38f0e2931",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "product:bank",
-   "setting": "in Indore",
-   "shot": "eye-level candid shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a modern bank branch interior with counters",
-   "hint_source": "keyword",
-   "hint_sector": "bank",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WALL STREET BANKS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-29T10:59:39",
    "slug": "mrugesh-trading-share-price-circuit",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "SUN PHARMA \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-12-15T08:58:40",
+   "slug": "wockhardt-rallies-zaynich-drug-launch",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c9690ddd391d87b3",
+   "story": "stock_move",
+   "sector": "pharma",
+   "scene_id": "product:pharma",
+   "setting": "in Delhi NCR",
+   "shot": "eye-level candid shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "medicine blister packs moving through a pharmaceutical lab line",
+   "hint_source": "keyword",
+   "hint_sector": "pharma",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WOCKHARDT \u00b7 SHARES"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 8.978
+  "2026-12": 9.045
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 134
+  "2026-12": 135
  },
- "provider_seq": 661,
+ "provider_seq": 662,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0652
+  "2026-12": 0.0656
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 88,
+   "vision": 89,
    "profile": 50
   }
  }
