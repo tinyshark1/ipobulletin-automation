@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11698,
+      "title": "APPL Containers IPO: Price Band ₹774–₹819, ₹307 Cr Issue & GMP Details",
+      "link": "https://ipobulletin.com/2026/12/appl-containers-ipo-price-band.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-15 02:00:05 PM IST"
+    },
+    {
       "id": 11692,
       "title": "SEBI AMC Pay Rules: Consolidated Executive Remuneration & Mutual Fund Impact",
       "link": "https://ipobulletin.com/2026/12/sebi-amc-pay-rules-consolidated.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/mcx-launches-natural-gas-lite.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-14 03:06:28 PM IST"
-    },
-    {
-      "id": 11600,
-      "title": "Meta Platforms in Focus: Multi-App Outage, Infrastructure & Market Impact",
-      "link": "https://ipobulletin.com/2026/12/meta-platforms-focus-multi-app-outage.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-14 01:58:38 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-15 12:58:54 PM IST",
+  "last_updated_at": "2026-12-15 02:00:05 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 12:58:54 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 02:00:05 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-15T19:30:05+05:30",
+      "outcome": "published",
+      "reason": "#11698",
+      "run_id": "49556679025",
+      "run_number": "2558",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 169,
+        "posts": [
+          11698
+        ]
+      }
+    },
     {
       "at": "2026-12-15T18:28:54+05:30",
       "outcome": "published",
@@ -1261,27 +1280,6 @@
         "posts": [
           10713,
           11293
-        ]
-      }
-    },
-    {
-      "at": "2026-12-12T09:33:34+05:30",
-      "outcome": "published",
-      "reason": "#10157, #8434, #11286",
-      "run_id": "48927924406",
-      "run_number": "2496",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 164,
-        "posts": [
-          10157,
-          8434,
-          11286
         ]
       }
     }

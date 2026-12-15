@@ -57,7 +57,7 @@
    "2026-12-17"
   ],
   "name": "Alps Digital Devices Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ADD&series=SME&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ADD&series=SME&type=Active"
  },
  "aonesteels": {
   "dates": [
@@ -67,6 +67,14 @@
   ],
   "name": "A-One Steels India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AONESTEELS&series=EQ&type=Past"
+ },
+ "applcontainers": {
+  "dates": [
+   "2026-12-17",
+   "2026-12-21"
+  ],
+  "name": "APPL Containers Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=APPLCONTNR&series=EQ&type=Upcoming"
  },
  "armeeinfotech": {
   "dates": [
@@ -130,6 +138,14 @@
   "name": "Bonfiglioli Transmissions Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=BONFIG&series=EQ&type=Past"
  },
+ "carlsberg": {
+  "dates": [
+   "2026-12-17",
+   "2026-12-21"
+  ],
+  "name": "Carlsberg India Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CARLINDIA&series=EQ&type=Upcoming"
+ },
  "coreintegraconsultingservices": {
   "dates": [
    "2026-09-23",
@@ -154,7 +170,7 @@
    "2026-12-17"
   ],
   "name": "Dasra Healthcare Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=DASRA&series=SME&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=DASRA&series=SME&type=Active"
  },
  "eaaaalternatives": {
   "dates": [
@@ -314,7 +330,7 @@
    "2026-12-14"
   ],
   "name": "Lalbaba Engineering Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LALBABA&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LALBABA&series=EQ&type=Past"
  },
  "mahanadicoalfields": {
   "dates": [
@@ -346,7 +362,8 @@
  "mehtahitech": {
   "dates": [
    "2026-12-08",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-15"
   ],
   "name": "Mehta Hitech Industries Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MEHTAHITEC&series=EQ&type=Past"
@@ -354,7 +371,8 @@
  "milestonegears": {
   "dates": [
    "2026-12-08",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-15"
   ],
   "name": "Milestone Gears Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MILEGEARS&series=EQ&type=Past"
@@ -550,7 +568,7 @@
    "2026-12-14"
   ],
   "name": "Social Worth Technologies Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FIBE&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FIBE&series=EQ&type=Past"
  },
  "sonaselection": {
   "dates": [
@@ -640,6 +658,14 @@
   ],
   "name": "Travelstack Tech Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TRAVELPLUS&series=EQ&type=Past"
+ },
+ "ujinpharma": {
+  "dates": [
+   "2026-12-17",
+   "2026-12-21"
+  ],
+  "name": "Ujin Pharma Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=UJINPHARMA&series=EQ&type=Upcoming"
  },
  "vaibhavvyapaar": {
   "dates": [
