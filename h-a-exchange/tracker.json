@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9028,
+      "title": "[LIVING UPDATE] Merchant Bankers in IPOs: How BRLMs Structure Pricing, Due Diligence & Listing",
+      "link": "https://ipobulletin.com/research-desk/merchant-bankers-role-20261121",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-15 05:06:42 PM IST"
+    },
+    {
+      "id": 11719,
+      "title": "IPO Fund Utilization: How SEBI 'Objects of the Issue' Rules Protect Capital",
+      "link": "https://ipobulletin.com/2026/12/ipo-fund-utilization-sebi-objects.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-15 05:06:42 PM IST"
+    },
+    {
+      "id": 10157,
+      "title": "[LIVING UPDATE] Anchor Lock-In Expiry: How 30-Day & 90-Day Rules Drive Stock Volatility",
+      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-15 05:06:42 PM IST"
+    },
+    {
       "id": 11712,
       "title": "Wall Street Rally: Dow & Nasdaq Futures Surge 1% as AI Sentiment Rebounds",
       "link": "https://ipobulletin.com/2026/12/wall-street-rally-dow-nasdaq.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/poonawalla-fincorp-hits-52-week-high.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-15 05:58:38 AM IST"
-    },
-    {
-      "id": 11631,
-      "title": "Nifty 500 Breakdown: Why 7 Stocks Slipped Below Their 200-DMAs",
-      "link": "https://ipobulletin.com/2026/12/nifty-breakdown-stocks-slipped-below.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-15 03:58:32 AM IST"
-    },
-    {
-      "id": 11623,
-      "title": "Bank Nifty Slips Near 64,000: PSU Bank Drag, FOMC Watch & Dalal Street Setup",
-      "link": "https://ipobulletin.com/2026/12/bank-nifty-slips-near-psu.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-15 02:34:16 AM IST"
-    },
-    {
-      "id": 11617,
-      "title": "India Bonds in Focus: Yields Drop 2.5 bps as CPI Print Eases RBI Rate Bets",
-      "link": "https://ipobulletin.com/2026/12/india-bonds-focus-yields-drop.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-15 01:59:28 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-15 03:59:02 PM IST",
+  "last_updated_at": "2026-12-15 05:06:42 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 03:59:02 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 05:06:42 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-15T22:36:42+05:30",
+      "outcome": "published",
+      "reason": "#10157, #11719, #9028",
+      "run_id": "49595907807",
+      "run_number": "2561",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 7,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 169,
+        "posts": [
+          10157,
+          11719,
+          9028
+        ]
+      }
+    },
     {
       "at": "2026-12-15T21:29:02+05:30",
       "outcome": "published",
@@ -1260,27 +1281,6 @@
           10157,
           8434,
           11316
-        ]
-      }
-    },
-    {
-      "at": "2026-12-12T12:33:48+05:30",
-      "outcome": "published",
-      "reason": "#10157, #8434, #11307",
-      "run_id": "48944244855",
-      "run_number": "2499",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 5,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 161,
-        "posts": [
-          10157,
-          8434,
-          11307
         ]
       }
     }
