@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11657,
+      "title": "Meta Tech Ventures IPO: Issue Details, Dates & What Grey Market Signals",
+      "link": "https://ipobulletin.com/2026/12/meta-tech-ventures-ipo-issue.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-15 07:58:28 AM IST"
+    },
+    {
       "id": 11651,
       "title": "Sun Pharma: $11.75B Organon Buyout Sparks 5% Surge to 3-Month High",
       "link": "https://ipobulletin.com/2026/12/sun-pharma-75b-organon-buyout.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-14 11:00:11 AM IST"
-    },
-    {
-      "id": 11574,
-      "title": "Why Hero MotoCorp & Two-Wheeler Stocks Fell Up to 7%: Proposed ABS Mandate Impact",
-      "link": "https://ipobulletin.com/2026/12/hero-motocorp-two-wheeler-stocks-fell.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-14 09:59:45 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-15 06:59:21 AM IST",
+  "last_updated_at": "2026-12-15 07:58:28 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 06:59:21 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 07:58:28 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-15T13:28:28+05:30",
+      "outcome": "published",
+      "reason": "#11657",
+      "run_id": "49492562222",
+      "run_number": "2552",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 157,
+        "posts": [
+          11657
+        ]
+      }
+    },
     {
       "at": "2026-12-15T12:29:21+05:30",
       "outcome": "published",
@@ -1258,27 +1277,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 173
-      }
-    },
-    {
-      "at": "2026-12-11T21:30:04+05:30",
-      "outcome": "published",
-      "reason": "#10616, #10713, #11250",
-      "run_id": "48819309339",
-      "run_number": "2490",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 173,
-        "posts": [
-          10616,
-          10713,
-          11250
-        ]
       }
     }
   ]
