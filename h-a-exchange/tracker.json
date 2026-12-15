@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11651,
+      "title": "Sun Pharma: $11.75B Organon Buyout Sparks 5% Surge to 3-Month High",
+      "link": "https://ipobulletin.com/2026/12/sun-pharma-75b-organon-buyout.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-15 06:59:21 AM IST"
+    },
+    {
       "id": 11644,
       "title": "Poonawalla Fincorp Hits 52-Week High: ₹252 Cr Block Deal & Rally Drivers",
       "link": "https://ipobulletin.com/2026/12/poonawalla-fincorp-hits-52-week-high.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/hero-motocorp-two-wheeler-stocks-fell.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-14 09:59:45 AM IST"
-    },
-    {
-      "id": 11565,
-      "title": "Angel One & BSE Surge up to 7%: LTCG Tax Removal Buzz & Valuation Impact",
-      "link": "https://ipobulletin.com/2026/12/angel-one-bse-surge-up.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-14 08:59:24 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-15 05:58:38 AM IST",
+  "last_updated_at": "2026-12-15 06:59:21 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 05:58:38 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 06:59:21 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-15T12:29:21+05:30",
+      "outcome": "published",
+      "reason": "#11651",
+      "run_id": "49483535064",
+      "run_number": "2551",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 151,
+        "posts": [
+          11651
+        ]
+      }
+    },
     {
       "at": "2026-12-15T11:28:38+05:30",
       "outcome": "published",
@@ -1259,26 +1278,6 @@
           10616,
           10713,
           11250
-        ]
-      }
-    },
-    {
-      "at": "2026-12-11T20:28:28+05:30",
-      "outcome": "published",
-      "reason": "#10713, #11241",
-      "run_id": "48807869649",
-      "run_number": "2489",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 177,
-        "posts": [
-          10713,
-          11241
         ]
       }
     }

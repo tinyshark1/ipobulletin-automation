@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-29T07:58:38",
-   "slug": "jefferies-picks-value-stocks-up",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7f1fd4c48d8dbdba",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Bengaluru",
-   "shot": "low-angle shot",
-   "light": "bright midday light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "financial analysts in an office reviewing equity market charts on multi-monitor workstations",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "JEFFERIES PICKS 7 VALUE STOCKS \u00b7 IPO"
-  },
-  {
    "date": "2026-11-29T09:59:22",
    "slug": "wall-street-banks-near-400m",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "POONAWALLA FINCORP HITS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-15T06:59:15",
+   "slug": "sun-pharma-75b-organon-buyout",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1a968c383a676062",
+   "story": "stock_move",
+   "sector": "pharma",
+   "scene_id": "product:pharma",
+   "setting": "in Jaipur",
+   "shot": "over-the-shoulder shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "medicine blister packs moving through a pharmaceutical lab line",
+   "hint_source": "keyword",
+   "hint_sector": "pharma",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "SUN PHARMA \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 8.911
+  "2026-12": 8.978
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 133
+  "2026-12": 134
  },
- "provider_seq": 660,
+ "provider_seq": 661,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0648
+  "2026-12": 0.0652
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 87,
+   "vision": 88,
    "profile": 50
   }
  }
