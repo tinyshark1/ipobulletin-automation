@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-29T03:02:23",
-   "slug": "mastering-sebi-t-ipo-timeline",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4b09d9551524b090",
-   "story": "guide",
-   "sector": "nbfc",
-   "scene_id": "sector:nbfc:0",
-   "setting": "in Indore",
-   "shot": "wide establishing shot",
-   "light": "bright midday light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-29T03:58:29",
    "slug": "mercor-valuation-10b-surya-midha",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "MCX \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-15T01:59:22",
+   "slug": "india-bonds-focus-yields-drop",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9db30e9b93490a8f",
+   "story": "regulation",
+   "sector": "banking",
+   "scene_id": "story:regulation:2",
+   "setting": "in Indore",
+   "shot": "close-up detail shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "RBI \u00b7 REGULATION"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 8.71
+  "2026-12": 8.777
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 130
+  "2026-12": 131
  },
- "provider_seq": 657,
+ "provider_seq": 658,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
