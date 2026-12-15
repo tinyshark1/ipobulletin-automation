@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11685,
+      "title": "Patanjali Foods Sinks to 52-Week Low: Dec 16 Buyback Meet in Focus",
+      "link": "https://ipobulletin.com/2026/12/patanjali-foods-sinks-52-week-low.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-15 11:58:55 AM IST"
+    },
+    {
       "id": 11670,
       "title": "Dasra Healthcare IPO: Issue Details, Dates & Grey Market Status",
       "link": "https://ipobulletin.com/2026/12/dasra-healthcare-ipo-issue-details.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/pi-industries-share-price-hits.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-14 12:58:36 PM IST"
-    },
-    {
-      "id": 11588,
-      "title": "Fibe IPO Fully Subscribed: TPG-Backed Lender Clears 1.0x Bidding Mark",
-      "link": "https://ipobulletin.com/2026/12/fibe-ipo-fully-subscribed-tpg-backed.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-14 11:59:00 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-15 09:58:28 AM IST",
+  "last_updated_at": "2026-12-15 11:58:55 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 09:58:28 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 11:58:55 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-15T17:28:55+05:30",
+      "outcome": "published",
+      "reason": "#11685",
+      "run_id": "49534368720",
+      "run_number": "2556",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 164,
+        "posts": [
+          11685
+        ]
+      }
+    },
     {
       "at": "2026-12-15T16:35:09+05:30",
       "outcome": "published",
@@ -1263,25 +1282,6 @@
         "candidates": 171,
         "posts": [
           11277
-        ]
-      }
-    },
-    {
-      "at": "2026-12-12T07:28:51+05:30",
-      "outcome": "published",
-      "reason": "#11272",
-      "run_id": "48916056167",
-      "run_number": "2494",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 169,
-        "posts": [
-          11272
         ]
       }
     }

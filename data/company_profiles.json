@@ -725,6 +725,12 @@
   "updated": "2026-10-15",
   "what_it_does": "doctors and nurses attending to patients in hospital beds, medical equipment in operating rooms"
  },
+ "patanjali foods sinks to 52": {
+  "confidence": "high",
+  "sector": "fmcg",
+  "updated": "2026-12-15",
+  "what_it_does": "workers sorting packaged consumer goods on industrial conveyor belts inside a food processing plant"
+ },
  "pci infraprojects": {
   "confidence": "medium",
   "sector": "infrastructure",

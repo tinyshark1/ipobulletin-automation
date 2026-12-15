@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-29T12:58:41",
-   "slug": "rbi-rate-policy-bps-december",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "242d7373731d774e",
-   "story": "regulation",
-   "sector": "banking",
-   "scene_id": "sector:banking:1",
-   "setting": "in Pune",
-   "shot": "medium shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true,
-   "story_tag": "RBI \u00b7 REGULATION"
-  },
-  {
    "date": "2026-11-29T14:00:15",
    "slug": "groww-silver-etf-fof-what",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "DASRA HEALTHCARE \u00b7 GMP"
+  },
+  {
+   "date": "2026-12-15T11:58:49",
+   "slug": "patanjali-foods-sinks-52-week-low",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "30797d753163571e",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:fmcg",
+   "setting": "in Ahmedabad",
+   "shot": "medium shot",
+   "light": "warm tungsten interior light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "workers sorting packaged consumer goods on industrial conveyor belts inside a food processing plant",
+   "hint_source": "profile",
+   "hint_sector": "fmcg",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "PATANJALI FOODS SINKS TO 52 \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 9.112
+  "2026-12": 9.179
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 136
+  "2026-12": 137
  },
- "provider_seq": 663,
+ "provider_seq": 664,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0662
+  "2026-12": 0.0672
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 89,
-   "profile": 51
+   "vision": 90,
+   "profile": 52
   }
  }
 }
