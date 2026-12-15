@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11712,
+      "title": "Wall Street Rally: Dow & Nasdaq Futures Surge 1% as AI Sentiment Rebounds",
+      "link": "https://ipobulletin.com/2026/12/wall-street-rally-dow-nasdaq.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-15 03:59:02 PM IST"
+    },
+    {
+      "id": 11670,
+      "title": "[LIVING UPDATE] Dasra Healthcare IPO: Issue Details, Dates & Grey Market Status",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1zWE9EeWNuNks3UFJFMkVvaktKM0dLb0FaZ3ZCb2VjSmtmSXRGaUd2eG05OXI3cUpRUERCT2E4cE9GLURwUERvYmRISm13Y3VtZ2x5MWRHMXM?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-15 03:59:02 PM IST"
+    },
+    {
       "id": 11706,
       "title": "India 10-Year Bond Yield Drops to 7.19%: Crude Oil & Trade Pact Impact",
       "link": "https://ipobulletin.com/2026/12/india-10-year-bond-yield-drops-2.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/india-bonds-focus-yields-drop.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-15 01:59:28 AM IST"
-    },
-    {
-      "id": 11610,
-      "title": "IPO Extended or Scrapped: SEBI Rules on ASBA Unblocking & Investor Rights",
-      "link": "https://ipobulletin.com/2026/12/ipo-extended-scrapped-sebi-rules.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-14 03:06:28 PM IST"
-    },
-    {
-      "id": 8434,
-      "title": "[LIVING UPDATE] IPO Basis for Issue Price: How Companies Justify Valuations Under SEBI Rules",
-      "link": "https://ipobulletin.com/research-desk/basis-for-issue-price-20261115",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-14 03:06:28 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-15 02:58:42 PM IST",
+  "last_updated_at": "2026-12-15 03:59:02 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 02:58:42 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-15 03:59:02 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-15T21:29:02+05:30",
+      "outcome": "published",
+      "reason": "#11670, #11712",
+      "run_id": "49582548921",
+      "run_number": "2560",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 171,
+        "posts": [
+          11670,
+          11712
+        ]
+      }
+    },
     {
       "at": "2026-12-15T20:28:42+05:30",
       "outcome": "published",
@@ -1261,25 +1281,6 @@
           10157,
           8434,
           11307
-        ]
-      }
-    },
-    {
-      "at": "2026-12-12T11:30:05+05:30",
-      "outcome": "published",
-      "reason": "#11299",
-      "run_id": "48938888303",
-      "run_number": "2498",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 163,
-        "posts": [
-          11299
         ]
       }
     }

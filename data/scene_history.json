@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-29T15:03:18",
-   "slug": "ipo-investor-quotas-explained-sebi",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0e0e0e0e0e3c7a16",
-   "story": "guide",
-   "sector": "retail",
-   "scene_id": "story:guide:1",
-   "setting": "in Ahmedabad",
-   "shot": "low-angle shot",
-   "light": "warm tungsten interior light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-11-30T01:59:39",
    "slug": "jigar-mansatta-tax-audits-key",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "CRUDE OIL \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-15T15:58:57",
+   "slug": "wall-street-rally-dow-nasdaq",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "13331555d4ad1c3e",
+   "story": "stock_move",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Jaipur",
+   "shot": "medium shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "WALL STREET \u00b7 SHARES UP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 9.313
+  "2026-12": 9.447
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 139
+  "2026-12": 141
  },
- "provider_seq": 666,
+ "provider_seq": 667,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0672
+  "2026-12": 0.068
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 90,
+   "vision": 92,
    "profile": 52
   }
  }
