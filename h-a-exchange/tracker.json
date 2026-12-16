@@ -114,6 +114,26 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 09:59:02 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-16T16:35:31+05:30",
+      "outcome": "published",
+      "reason": "#9028, #9076",
+      "run_id": "49780268405",
+      "run_number": "2573",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 8,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 169,
+        "posts": [
+          9028,
+          9076
+        ]
+      }
+    },
+    {
       "at": "2026-12-16T15:29:02+05:30",
       "outcome": "published",
       "reason": "#11789",
@@ -1269,22 +1289,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 146
-      }
-    },
-    {
-      "at": "2026-12-12T22:29:12+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: SEBI Compliance Violation [SEBI-EXCHANGE-TRADING-DAYS]: Found prohibited claim 'trading on Saturday'. Per SEBI & Stock Exchang; daily cap reached and no new hard IPO fact (allotment / listing / final subscription / price band) for a cap-exempt post",
-      "run_id": "49000620095",
-      "run_number": "2510",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 144
       }
     }
   ]
