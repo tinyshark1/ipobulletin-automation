@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11766,
+      "title": "Carlsberg India IPO: Price Band ₹404–₹425, ₹3,673 Cr OFS & Key Dates",
+      "link": "https://ipobulletin.com/2026/12/carlsberg-india-ipo-price-band.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-16 06:58:48 AM IST"
+    },
+    {
       "id": 11670,
       "title": "[LIVING UPDATE] Dasra Healthcare IPO: Issue Details, Dates & Grey Market Status",
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1zWE9EeWNuNks3UFJFMkVvaktKM0dLb0FaZ3ZCb2VjSmtmSXRGaUd2eG05OXI3cUpRUERCT2E4cE9GLURwUERvYmRISm13Y3VtZ2x5MWRHMXM?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1zWE9EeWNuNks3UFJFMkVvaktKM0dLb0FaZ3ZCb2VjSmtmSXRGaUd2eG05OXI3cUpRUERCT2E4cE9GLURwUERvYmRISm13Y3VtZ2x5MWRHMXM?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-15 03:59:02 PM IST"
-    },
-    {
-      "id": 11706,
-      "title": "India 10-Year Bond Yield Drops to 7.19%: Crude Oil & Trade Pact Impact",
-      "link": "https://ipobulletin.com/2026/12/india-10-year-bond-yield-drops-2.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-15 02:58:42 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-16 05:57:46 AM IST",
+  "last_updated_at": "2026-12-16 06:58:48 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 05:57:46 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 06:58:48 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-16T12:28:48+05:30",
+      "outcome": "published",
+      "reason": "#11766",
+      "run_id": "49739238890",
+      "run_number": "2569",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 168,
+        "posts": [
+          11766
+        ]
+      }
+    },
     {
       "at": "2026-12-16T11:27:46+05:30",
       "outcome": "published",
@@ -1260,26 +1279,6 @@
         "candidates": 153,
         "posts": [
           8250
-        ]
-      }
-    },
-    {
-      "at": "2026-12-12T18:29:18+05:30",
-      "outcome": "published",
-      "reason": "#8250, #11358",
-      "run_id": "48976857707",
-      "run_number": "2506",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 154,
-        "posts": [
-          8250,
-          11358
         ]
       }
     }

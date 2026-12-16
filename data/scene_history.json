@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-30T03:58:38",
-   "slug": "kospi-surges-past-south-korea",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4fcd959b939b943f",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "product:financial_markets",
-   "setting": "in Jaipur",
-   "shot": "over-the-shoulder shot",
-   "light": "bright midday light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "stockbrokers and traders on a busy trading floor watching digital market index boards",
-   "hint_source": "profile",
-   "hint_sector": "financial_markets",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "KOSPI \u00b7 IPO"
-  },
-  {
    "date": "2026-11-30T04:58:46",
    "slug": "itc-hotels-shares-surged-bat",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "MARUTI SUZUKI & JAI BALAJI \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-16T06:58:42",
+   "slug": "carlsberg-india-ipo-price-band",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "b1672c98fc4c0833",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:alcobev",
+   "setting": "in Indore",
+   "shot": "eye-level candid shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "brewery workers inspecting stainless steel fermentation tanks and bottling lines in a modern facility",
+   "hint_source": "profile",
+   "hint_sector": "alcobev",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "CARLSBERG INDIA \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 9.581
+  "2026-12": 9.648
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 143
+  "2026-12": 144
  },
- "provider_seq": 669,
+ "provider_seq": 670,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0694
+  "2026-12": 0.0698
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 94,
+   "vision": 95,
    "profile": 53
   }
  }
