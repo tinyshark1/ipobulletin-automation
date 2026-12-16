@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11782,
+      "title": "SEBI IPO Grading Rules: Why Ratings Turned Optional & How Investors Evaluate Risk",
+      "link": "https://ipobulletin.com/2026/12/sebi-ipo-grading-rules-ratings.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-16 09:04:49 AM IST"
+    },
+    {
+      "id": 9028,
+      "title": "[LIVING UPDATE] Decoding Merchant Bankers in IPOs: BRLM Responsibilities & SEBI Framework",
+      "link": "https://ipobulletin.com/research-desk/merchant-bankers-role-20261121",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-16 09:04:49 AM IST"
+    },
+    {
+      "id": 11256,
+      "title": "[LIVING UPDATE] Svatantra Microfin IPO: Valuation Analysis, Issue Size, Dates & DRHP Details",
+      "link": "https://www.business-standard.com/markets/ipo/svatantra-microfin-sets-104-110-price-band-for-ipo-opening-december-16-126121101120_1.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-16 09:04:49 AM IST"
+    },
+    {
       "id": 11774,
       "title": "Small-Cap Outperformer: Board to Weigh Bonus Equity Issue & 50% Dividend",
       "link": "https://ipobulletin.com/2026/12/small-cap-outperformer-board-weigh-bonus.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/research-desk/merchant-bankers-role-20261121",
       "environment": "cloud (github-actions)",
       "time": "2026-12-15 05:06:42 PM IST"
-    },
-    {
-      "id": 11719,
-      "title": "IPO Fund Utilization: How SEBI 'Objects of the Issue' Rules Protect Capital",
-      "link": "https://ipobulletin.com/2026/12/ipo-fund-utilization-sebi-objects.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-15 05:06:42 PM IST"
-    },
-    {
-      "id": 10157,
-      "title": "[LIVING UPDATE] Anchor Lock-In Expiry: How 30-Day & 90-Day Rules Drive Stock Volatility",
-      "link": "https://ipobulletin.com/research-desk/pre-ipo-shareholder-lock-in-20261202",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-15 05:06:42 PM IST"
-    },
-    {
-      "id": 11712,
-      "title": "Wall Street Rally: Dow & Nasdaq Futures Surge 1% as AI Sentiment Rebounds",
-      "link": "https://ipobulletin.com/2026/12/wall-street-rally-dow-nasdaq.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-15 03:59:02 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-16 07:58:52 AM IST",
+  "last_updated_at": "2026-12-16 09:04:49 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 07:58:52 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 09:04:49 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-16T14:34:49+05:30",
+      "outcome": "published",
+      "reason": "#11256, #9028, #11782",
+      "run_id": "49758381941",
+      "run_number": "2571",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          11256,
+          9028,
+          11782
+        ]
+      }
+    },
     {
       "at": "2026-12-16T13:28:53+05:30",
       "outcome": "published",
@@ -1261,25 +1282,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 150
-      }
-    },
-    {
-      "at": "2026-12-12T20:28:45+05:30",
-      "outcome": "published",
-      "reason": "#10713",
-      "run_id": "48988359086",
-      "run_number": "2508",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 152,
-        "posts": [
-          10713
-        ]
       }
     }
   ]

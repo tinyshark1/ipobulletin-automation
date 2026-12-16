@@ -11,15 +11,17 @@
  "adanienterprises": {
   "dates": [
    "2026-12-09",
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-16"
   ],
   "name": "Adani Enterprises Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AELNCD4&series=DEBT&type=Past"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=9AEL29&series=DEBT&type=Past"
  },
  "adityacreativeornaments": {
   "dates": [
    "2026-12-09",
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-16"
   ],
   "name": "Aditya Creative Ornaments Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ACOL&series=SME&type=Past"
@@ -91,7 +93,7 @@
    "2026-12-15"
   ],
   "name": "Atomberg Technologies Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ATOMBERG&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ATOMBERG&series=EQ&type=Past"
  },
  "axiomgasengineering": {
   "dates": [
@@ -291,7 +293,8 @@
  "incredholdings": {
   "dates": [
    "2026-12-09",
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-16"
   ],
   "name": "InCred Holdings Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INCRDFIN&series=EQ&type=Past"
@@ -435,7 +438,7 @@
    "2026-12-15"
   ],
   "name": "Oravel Stays Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PRISMOYO&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=PRISMOYO&series=EQ&type=Past"
  },
  "orientcables": {
   "dates": [
@@ -560,7 +563,7 @@
    "2026-12-18"
   ],
   "name": "Sillverton Industries Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SILLVERTON&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SILLVERTON&series=EQ&type=Active"
  },
  "smcglobalsecurities": {
   "dates": [
@@ -620,7 +623,7 @@
    "2026-12-18"
   ],
   "name": "Svatantra Microfin Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SVATANTRA&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SVATANTRA&series=EQ&type=Active"
  },
  "swarababyproducts": {
   "dates": [
@@ -705,7 +708,8 @@
  "veritasfinance": {
   "dates": [
    "2026-12-09",
-   "2026-12-11"
+   "2026-12-11",
+   "2026-12-16"
   ],
   "name": "Veritas Finance Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VERITASFIN&series=EQ&type=Past"
