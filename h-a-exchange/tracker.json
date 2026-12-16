@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 02:59:46 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-16T21:28:40+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'Veritas Finance IPO: Price Band ₹333–₹351, Issue Dates & Valuations'",
+      "run_id": "49839307106",
+      "run_number": "2578",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 180
+      }
+    },
+    {
       "at": "2026-12-16T20:29:46+05:30",
       "outcome": "published",
       "reason": "#11825, #11828",
@@ -1270,26 +1286,6 @@
         "candidates": 116,
         "posts": [
           11413
-        ]
-      }
-    },
-    {
-      "at": "2026-12-13T10:29:18+05:30",
-      "outcome": "published",
-      "reason": "#10530, #11405",
-      "run_id": "49069108565",
-      "run_number": "2516",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 126,
-        "posts": [
-          10530,
-          11405
         ]
       }
     }
