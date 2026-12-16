@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-16T17:49:54.985703+05:30",
-    "last_call_timestamp": "2026-12-16T17:49:54.985703+05:30",
-    "calls_today": 4,
-    "call_date_ist": "2026-12-16",
+    "updated_at": "2026-12-17T00:10:02.000283+05:30",
+    "last_call_timestamp": "2026-12-17T00:10:02.000283+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-12-17",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,14 +12,109 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 6,
-      "gmp": 6
+      "ipos": 11,
+      "gmp": 11
     },
-    "calendar_date_ist": "2026-12-16",
-    "calendar_updated_at": "2026-12-16T01:46:47.891958+05:30",
+    "calendar_date_ist": "2026-12-17",
+    "calendar_updated_at": "2026-12-17T00:09:00.000283+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
+    {
+      "slug": "carlsberg-india-ipo",
+      "name": "Carlsberg India",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "404-425",
+      "issue_price": "425",
+      "gmp": {
+        "price": "90",
+        "percentage": "21.18",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 515,
+        "updated_at": "2026-12-16T18:30:17.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
+      }
+    },
+    {
+      "slug": "ujin-pharma-ipo",
+      "name": "Ujin Pharma",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "145-153",
+      "issue_price": "153",
+      "gmp": {
+        "price": "5",
+        "percentage": "3.27",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 158,
+        "updated_at": "2026-12-16T18:30:16.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
+      }
+    },
+    {
+      "slug": "hotel-polo-towers-ipo",
+      "name": "Hotel Polo Towers",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "255-268",
+      "issue_price": "268",
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 268,
+        "updated_at": "2026-12-16T18:30:15.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
+      }
+    },
+    {
+      "slug": "appl-containers-ipo",
+      "name": "APPL Containers",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "774-819",
+      "issue_price": "819",
+      "gmp": {
+        "price": "26",
+        "percentage": "3.17",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 845,
+        "updated_at": "2026-12-16T18:30:15.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
+      }
+    },
+    {
+      "slug": "harit-industries-sme-ipo",
+      "name": "Harit Industries",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "114-120",
+      "issue_price": "120",
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 120,
+        "updated_at": "2026-12-16T18:30:24.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
+      }
+    },
     {
       "slug": "sillverton-industries-ipo",
       "name": "Sillverton Industries",
@@ -35,8 +130,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 78,
-        "updated_at": "2026-12-16T11:54:06.000000Z",
-        "updated_at_label": "16 Dec 2026, 05:24 PM IST"
+        "updated_at": "2026-12-16T18:30:15.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
       }
     },
     {
@@ -54,8 +149,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 111,
-        "updated_at": "2026-12-16T11:54:05.000000Z",
-        "updated_at_label": "16 Dec 2026, 05:24 PM IST"
+        "updated_at": "2026-12-16T18:30:15.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
       }
     },
     {
@@ -73,8 +168,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 219,
-        "updated_at": "2026-12-16T11:54:08.000000Z",
-        "updated_at_label": "16 Dec 2026, 05:24 PM IST"
+        "updated_at": "2026-12-16T18:30:23.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
       }
     },
     {
@@ -92,8 +187,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 118,
-        "updated_at": "2026-12-16T11:54:08.000000Z",
-        "updated_at_label": "16 Dec 2026, 05:24 PM IST"
+        "updated_at": "2026-12-16T18:30:22.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
       }
     },
     {
@@ -111,8 +206,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 100,
-        "updated_at": "2026-12-16T11:54:08.000000Z",
-        "updated_at_label": "16 Dec 2026, 05:24 PM IST"
+        "updated_at": "2026-12-16T18:30:21.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
       }
     },
     {
@@ -130,12 +225,212 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 85,
-        "updated_at": "2026-12-16T11:54:08.000000Z",
-        "updated_at_label": "16 Dec 2026, 05:24 PM IST"
+        "updated_at": "2026-12-16T18:30:19.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
       }
     }
   ],
   "ipos": [
+    {
+      "slug": "carlsberg-india-ipo",
+      "name": "Carlsberg India",
+      "display_name": "Carlsberg India",
+      "type": "Mainboard",
+      "sub_type": "Equity",
+      "sector": "Fast Moving Consumer Goods",
+      "industry": "Breweries & Distilleries",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/company_logos/5292-26c2bb2d65d5.webp",
+      "open_date": "2026-12-17",
+      "close_date": "2026-12-21",
+      "allotment_date": "2026-12-22",
+      "listing_date": "2026-12-24",
+      "price_band": "404-425",
+      "price_min": 404,
+      "price_max": 425,
+      "issue_price": "425",
+      "issue_size": "3672.8",
+      "lot_size": 35,
+      "min_investment": 14875,
+      "gmp": {
+        "price": "90",
+        "percentage": "21.18",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 515,
+        "updated_at": "2026-12-16T18:30:17.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
+      },
+      "subscription_total": null,
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/carlsberg-india-ipo"
+    },
+    {
+      "slug": "ujin-pharma-ipo",
+      "name": "Ujin Pharma",
+      "display_name": "Ujin Pharma",
+      "type": "Mainboard",
+      "sub_type": "Equity",
+      "sector": "Chemicals",
+      "industry": "Trading - Chemicals",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/company_logos/5225-cbb3682bcd0c.webp",
+      "open_date": "2026-12-17",
+      "close_date": "2026-12-21",
+      "allotment_date": "2026-12-22",
+      "listing_date": "2026-12-24",
+      "price_band": "145-153",
+      "price_min": 145,
+      "price_max": 153,
+      "issue_price": "153",
+      "issue_size": "293.02",
+      "lot_size": 90,
+      "min_investment": 13770,
+      "gmp": {
+        "price": "5",
+        "percentage": "3.27",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 158,
+        "updated_at": "2026-12-16T18:30:16.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
+      },
+      "subscription_total": null,
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/ujin-pharma-ipo"
+    },
+    {
+      "slug": "hotel-polo-towers-ipo",
+      "name": "Hotel Polo Towers",
+      "display_name": "Hotel Polo Towers",
+      "type": "Mainboard",
+      "sub_type": "Equity",
+      "sector": "Consumer Services",
+      "industry": "Hotels & Resorts",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/company_logos/5169-2d873e89432b.webp",
+      "open_date": "2026-12-17",
+      "close_date": "2026-12-21",
+      "allotment_date": "2026-12-22",
+      "listing_date": "2026-12-24",
+      "price_band": "255-268",
+      "price_min": 255,
+      "price_max": 268,
+      "issue_price": "268",
+      "issue_size": "418",
+      "lot_size": 55,
+      "min_investment": 14740,
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 268,
+        "updated_at": "2026-12-16T18:30:15.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
+      },
+      "subscription_total": null,
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/hotel-polo-towers-ipo"
+    },
+    {
+      "slug": "appl-containers-ipo",
+      "name": "APPL Containers",
+      "display_name": "APPL Containers",
+      "type": "Mainboard",
+      "sub_type": "Equity",
+      "sector": "Capital Goods",
+      "industry": "Industrial Products",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/company_logos/5149-8fb88d0da1d1.webp",
+      "open_date": "2026-12-17",
+      "close_date": "2026-12-21",
+      "allotment_date": "2026-12-22",
+      "listing_date": "2026-12-24",
+      "price_band": "774-819",
+      "price_min": 774,
+      "price_max": 819,
+      "issue_price": "819",
+      "issue_size": "306.72",
+      "lot_size": 18,
+      "min_investment": 14742,
+      "gmp": {
+        "price": "26",
+        "percentage": "3.17",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 845,
+        "updated_at": "2026-12-16T18:30:15.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
+      },
+      "subscription_total": null,
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/appl-containers-ipo"
+    },
+    {
+      "slug": "harit-industries-sme-ipo",
+      "name": "Harit Industries",
+      "display_name": "Harit Industries",
+      "type": "SME",
+      "sub_type": "NSE SME",
+      "sector": "Textiles",
+      "industry": "Other Textile Products",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/harit-industries-sme-ipo.webp",
+      "open_date": "2026-12-17",
+      "close_date": "2026-12-21",
+      "allotment_date": "2026-12-22",
+      "listing_date": "2026-12-24",
+      "price_band": "114-120",
+      "price_min": 114,
+      "price_max": 120,
+      "issue_price": "120",
+      "issue_size": "70",
+      "lot_size": 1200,
+      "min_investment": 144000,
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 120,
+        "updated_at": "2026-12-16T18:30:24.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
+      },
+      "subscription_total": null,
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/harit-industries-sme-ipo"
+    },
     {
       "slug": "sillverton-industries-ipo",
       "name": "Sillverton Industries",
@@ -161,15 +456,15 @@
       "lot_size": 208,
       "min_investment": 14976,
       "gmp": {
-        "price": "10",
-        "percentage": "13.89",
+        "price": "6",
+        "percentage": "8.33",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 82,
-        "updated_at": "2026-12-15T19:42:10.000000Z",
-        "updated_at_label": "16 Dec 2026, 01:12 AM IST"
+        "estimated_listing_price": 78,
+        "updated_at": "2026-12-16T18:30:15.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
       },
-      "subscription_total": null,
+      "subscription_total": "1.06",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -197,19 +492,19 @@
       "price_min": 104,
       "price_max": 110,
       "issue_price": "110",
-      "issue_size": "2116.21",
+      "issue_size": "2115",
       "lot_size": 136,
       "min_investment": 14960,
       "gmp": {
-        "price": "2",
-        "percentage": "1.82",
+        "price": "1",
+        "percentage": "0.91",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 112,
-        "updated_at": "2026-12-15T19:42:10.000000Z",
-        "updated_at_label": "16 Dec 2026, 01:12 AM IST"
+        "estimated_listing_price": 111,
+        "updated_at": "2026-12-16T18:30:15.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
       },
-      "subscription_total": null,
+      "subscription_total": "0.37",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -246,10 +541,10 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 219,
-        "updated_at": "2026-12-15T19:42:16.000000Z",
-        "updated_at_label": "16 Dec 2026, 01:12 AM IST"
+        "updated_at": "2026-12-16T18:30:23.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
       },
-      "subscription_total": "0.35",
+      "subscription_total": "0.48",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -286,10 +581,10 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 118,
-        "updated_at": "2026-12-15T19:42:15.000000Z",
-        "updated_at_label": "16 Dec 2026, 01:12 AM IST"
+        "updated_at": "2026-12-16T18:30:22.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
       },
-      "subscription_total": "1.43",
+      "subscription_total": "1.57",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -326,10 +621,10 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 100,
-        "updated_at": "2026-12-15T19:42:14.000000Z",
-        "updated_at_label": "16 Dec 2026, 01:12 AM IST"
+        "updated_at": "2026-12-16T18:30:21.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
       },
-      "subscription_total": "0.68",
+      "subscription_total": "0.96",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -366,10 +661,10 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 85,
-        "updated_at": "2026-12-15T19:42:14.000000Z",
-        "updated_at_label": "16 Dec 2026, 01:12 AM IST"
+        "updated_at": "2026-12-16T18:30:19.000000Z",
+        "updated_at_label": "17 Dec 2026, 12:00 AM IST"
       },
-      "subscription_total": "1.12",
+      "subscription_total": "4.73",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
