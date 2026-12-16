@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11812,
+      "title": "Mrs Bectors Food Surges 20% in 6 Months: Institutional Buying & Brokerage Targets",
+      "link": "https://ipobulletin.com/2026/12/mrs-bectors-food-surges-months.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-16 12:52:33 PM IST"
+    },
+    {
       "id": 11805,
       "title": "Applying for an IPO: SEBI Rules, T+3 Timeline & Retail Bidding Steps",
       "link": "https://ipobulletin.com/2026/12/applying-ipo-sebi-rules-t.html",
@@ -98,21 +105,33 @@
       "link": "https://www.business-standard.com/markets/ipo/svatantra-microfin-sets-104-110-price-band-for-ipo-opening-december-16-126121101120_1.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-16 04:04:29 AM IST"
-    },
-    {
-      "id": 11743,
-      "title": "Maruti Suzuki & Jai Balaji in Focus: ₹10,000 Cr Deal & Production Alert",
-      "link": "https://ipobulletin.com/2026/12/maruti-suzuki-jai-balaji-focus.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 03:00:13 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-16 12:05:02 PM IST",
+  "last_updated_at": "2026-12-16 12:52:33 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 12:05:02 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 12:52:33 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-16T18:22:33+05:30",
+      "outcome": "published",
+      "reason": "#11812",
+      "run_id": "49800649188",
+      "run_number": "2575",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 113,
+        "posts": [
+          11812
+        ]
+      }
+    },
     {
       "at": "2026-12-16T17:35:02+05:30",
       "outcome": "published",
@@ -1270,26 +1289,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 139,
-        "posts": [
-          10157,
-          8434
-        ]
-      }
-    },
-    {
-      "at": "2026-12-13T07:35:21+05:30",
-      "outcome": "published",
-      "reason": "#10157, #8434",
-      "run_id": "49053721705",
-      "run_number": "2513",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 8,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 144,
         "posts": [
           10157,
           8434
