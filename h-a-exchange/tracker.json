@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11828,
+      "title": "Why European Luxury Stocks Hit 4-Year Lows: STOXX Drops 2.6% & 2027 Outlook",
+      "link": "https://ipobulletin.com/2026/12/european-luxury-stocks-hit-4-year.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-16 02:59:46 PM IST"
+    },
+    {
+      "id": 11825,
+      "title": "Nifty PSU Bank Index Drops 3.8%: Farm Relief Package & Pension Costs in Focus",
+      "link": "https://ipobulletin.com/2026/12/nifty-psu-bank-index-drops.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-16 02:59:46 PM IST"
+    },
+    {
       "id": 11817,
       "title": "India IPO Market Hits Record: What Domestic SIPs Signal for 2027 Pipeline",
       "link": "https://ipobulletin.com/2026/12/india-ipo-market-hits-record.html",
@@ -91,28 +105,34 @@
       "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5JVWhFdFlWZ3JLTTRNZnRvc2lLT0gycXlKU0NoOWM1OGlrVlRwa25wamFVRGNGbHJ1RDdxS2xhcjAzcXd6dF9CNWxDMExvRnEyUW9lYjVaOWhOMWwxWEE?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-16 04:57:53 AM IST"
-    },
-    {
-      "id": 11751,
-      "title": "IPO Lock-in Expiry: Mechanics, Float Expansion & SEBI Regulations",
-      "link": "https://ipobulletin.com/2026/12/ipo-lock-in-expiry-mechanics-float.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 04:04:29 AM IST"
-    },
-    {
-      "id": 11188,
-      "title": "[LIVING UPDATE] Sillverton Industries IPO: ₹425 Cr Issue Opens at ₹68–₹72 Price Band",
-      "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 04:04:29 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-16 01:59:25 PM IST",
+  "last_updated_at": "2026-12-16 02:59:46 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 01:59:25 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 02:59:46 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-16T20:29:46+05:30",
+      "outcome": "published",
+      "reason": "#11825, #11828",
+      "run_id": "49826007020",
+      "run_number": "2577",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 178,
+        "posts": [
+          11825,
+          11828
+        ]
+      }
+    },
     {
       "at": "2026-12-16T19:29:25+05:30",
       "outcome": "published",
@@ -1270,25 +1290,6 @@
         "posts": [
           10530,
           11405
-        ]
-      }
-    },
-    {
-      "at": "2026-12-13T09:28:27+05:30",
-      "outcome": "published",
-      "reason": "#11398",
-      "run_id": "49064070538",
-      "run_number": "2515",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 131,
-        "posts": [
-          11398
         ]
       }
     }
