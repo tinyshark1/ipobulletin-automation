@@ -280,6 +280,14 @@
   "name": "Himalayan Solar Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HIMALAYAN&series=SME&type=Past"
  },
+ "hotelpolotowers": {
+  "dates": [
+   "2026-12-17",
+   "2026-12-21"
+  ],
+  "name": "Hotel Polo Towers Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HOTELPOLO&series=EQ&type=Upcoming"
+ },
  "incredholdings": {
   "dates": [
    "2026-12-09",

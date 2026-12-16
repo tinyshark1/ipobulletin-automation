@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11751,
+      "title": "IPO Lock-in Expiry: Mechanics, Float Expansion & SEBI Regulations",
+      "link": "https://ipobulletin.com/2026/12/ipo-lock-in-expiry-mechanics-float.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-16 04:04:29 AM IST"
+    },
+    {
+      "id": 11188,
+      "title": "[LIVING UPDATE] Sillverton Industries IPO: ₹425 Cr Issue Opens at ₹68–₹72 Price Band",
+      "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-16 04:04:29 AM IST"
+    },
+    {
+      "id": 11256,
+      "title": "[LIVING UPDATE] Svatantra Microfin IPO: ₹2,115 Cr Issue Opens at ₹104–₹110 Price Band",
+      "link": "https://www.business-standard.com/markets/ipo/svatantra-microfin-sets-104-110-price-band-for-ipo-opening-december-16-126121101120_1.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-16 04:04:29 AM IST"
+    },
+    {
       "id": 11743,
       "title": "Maruti Suzuki & Jai Balaji in Focus: ₹10,000 Cr Deal & Production Alert",
       "link": "https://ipobulletin.com/2026/12/maruti-suzuki-jai-balaji-focus.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/appl-containers-ipo-price-band.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-15 02:00:05 PM IST"
-    },
-    {
-      "id": 11692,
-      "title": "SEBI AMC Pay Rules: Consolidated Executive Remuneration & Mutual Fund Impact",
-      "link": "https://ipobulletin.com/2026/12/sebi-amc-pay-rules-consolidated.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-15 12:58:54 PM IST"
-    },
-    {
-      "id": 11685,
-      "title": "Patanjali Foods Sinks to 52-Week Low: Dec 16 Buyback Meet in Focus",
-      "link": "https://ipobulletin.com/2026/12/patanjali-foods-sinks-52-week-low.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-15 11:58:55 AM IST"
-    },
-    {
-      "id": 11670,
-      "title": "Dasra Healthcare IPO: Issue Details, Dates & Grey Market Status",
-      "link": "https://ipobulletin.com/2026/12/dasra-healthcare-ipo-issue-details.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-15 09:58:28 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-16 03:00:13 AM IST",
+  "last_updated_at": "2026-12-16 04:04:29 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 03:00:13 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 04:04:29 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-16T09:34:29+05:30",
+      "outcome": "published",
+      "reason": "#11256, #11188, #11751",
+      "run_id": "49714173262",
+      "run_number": "2566",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 160,
+        "posts": [
+          11256,
+          11188,
+          11751
+        ]
+      }
+    },
     {
       "at": "2026-12-16T08:30:13+05:30",
       "outcome": "published",
@@ -1261,25 +1282,6 @@
         "posts": [
           10713,
           11342
-        ]
-      }
-    },
-    {
-      "at": "2026-12-12T15:29:38+05:30",
-      "outcome": "published",
-      "reason": "#11334",
-      "run_id": "48960404414",
-      "run_number": "2503",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 160,
-        "posts": [
-          11334
         ]
       }
     }
