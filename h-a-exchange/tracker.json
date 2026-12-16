@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11789,
+      "title": "ONGC Share Price Slips to 52-Week Low: Dividend Yield & Value Analysis",
+      "link": "https://ipobulletin.com/2026/12/ongc-share-price-slips-52-week.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-16 09:59:02 AM IST"
+    },
+    {
       "id": 11782,
       "title": "SEBI IPO Grading Rules: Why Ratings Turned Optional & How Investors Evaluate Risk",
       "link": "https://ipobulletin.com/2026/12/sebi-ipo-grading-rules-ratings.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQdzJYcGxPTm91ZWhsUFRCdkFfMlg4bkZucmlrTlhTcW1aVER3bTlmeWZiSzdnWUhSVU9TRkc1UVdCcnFCZXBTa0RSRDNqbkplTkhPUU0yUWFDVm81OHN0Ym9YTFd0OWFia1AwczEyS2ZQMmFfNFN2Y1gtTE1NSlg4RTk5Y000UllVMkdTS0RaUkZqSEFiTWFSdVJ1NDBpSEZfeTVhdWVSYVdRa1BQd1NFcDVBMzQ5aVZKQ2ZFeDEtTEk0YnRJcF80NzRTcFA5UdIBzgFBVV95cUxQdzJYcGxPTm91ZWhsUFRCdkFfMlg4bkZucmlrTlhTcW1aVER3bTlmeWZiSzdnWUhSVU9TRkc1UVdCcnFCZXBTa0RSRDNqbkplTkhPUU0yUWFDVm81OHN0Ym9YTFd0OWFia1AwczEyS2ZQMmFfNFN2Y1gtTE1NSlg4RTk5Y000UllVMkdTS0RaUkZqSEFiTWFSdVJ1NDBpSEZfeTVhdWVSYVdRa1BQd1NFcDVBMzQ5aVZKQ2ZFeDEtTEk0YnRJcF80NzRTcFA5UQ?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-16 01:59:54 AM IST"
-    },
-    {
-      "id": 9028,
-      "title": "[LIVING UPDATE] Merchant Bankers in IPOs: How BRLMs Structure Pricing, Due Diligence & Listing",
-      "link": "https://ipobulletin.com/research-desk/merchant-bankers-role-20261121",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-15 05:06:42 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-16 09:04:49 AM IST",
+  "last_updated_at": "2026-12-16 09:59:02 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 09:04:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 09:59:02 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-16T15:29:02+05:30",
+      "outcome": "published",
+      "reason": "#11789",
+      "run_id": "49769327782",
+      "run_number": "2572",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 170,
+        "posts": [
+          11789
+        ]
+      }
+    },
     {
       "at": "2026-12-16T14:34:49+05:30",
       "outcome": "published",
@@ -1266,22 +1285,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 144
-      }
-    },
-    {
-      "at": "2026-12-12T21:29:11+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: near-duplicate of recent post 'OYO IPO: ₹3,350 Cr Issue Size, Valuation Analysis & Price Band Review'; daily cap reached and no new hard IPO fact (allotment / listing / final subscription / price band) for a cap-exempt post",
-      "run_id": "48994446597",
-      "run_number": "2509",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 150
       }
     }
   ]

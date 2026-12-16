@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-30T06:58:42",
-   "slug": "nse-shares-surge-52-week-low",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3f9b9bff919391cd",
-   "story": "stock_move",
-   "sector": "exchanges",
-   "scene_id": "product:financial_services",
-   "setting": "in Ahmedabad",
-   "shot": "wide establishing shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "financial traders in a busy stock exchange trading floor with large electronic price tickers",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "NSE SHARES: 43 \u00b7 SHARES UP"
-  },
-  {
    "date": "2026-11-30T07:58:32",
    "slug": "bertelsmann-india-strategy-targeting-yearly",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "SMALL \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-16T09:58:57",
+   "slug": "ongc-share-price-slips-52-week",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7363e2b392323333",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "product:oil_and_gas",
+   "setting": "in Kochi",
+   "shot": "close-up detail shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "roughneck workers operating heavy drilling equipment on an offshore oil rig platform",
+   "hint_source": "profile",
+   "hint_sector": "oil_and_gas",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ONGC SHARE PRICE \u00b7 SHARES DOWN"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 9.715
+  "2026-12": 9.849
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 145
+  "2026-12": 147
  },
- "provider_seq": 671,
+ "provider_seq": 672,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0704
+  "2026-12": 0.0718
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 95,
-   "profile": 54
+   "vision": 97,
+   "profile": 55
   }
  }
 }

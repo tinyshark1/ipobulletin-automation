@@ -713,6 +713,12 @@
   "updated": "2026-11-12",
   "what_it_does": "financial analysts in an office reviewing credit metrics and loan dashboards on computer screens"
  },
+ "ongc share price": {
+  "confidence": "high",
+  "sector": "oil_and_gas",
+  "updated": "2026-12-16",
+  "what_it_does": "roughneck workers operating heavy drilling equipment on an offshore oil rig platform"
+ },
  "openai": {
   "confidence": "high",
   "sector": "artificial_intelligence",
