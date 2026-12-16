@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-30T02:58:27",
-   "slug": "us-fed-rate-stance-dollar",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "35e96d6eee676166",
-   "story": "market_wrap",
-   "sector": "jewellery",
-   "scene_id": "story:market_wrap:0",
-   "setting": "in Kochi",
-   "shot": "close-up detail shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-30T03:58:38",
    "slug": "kospi-surges-past-south-korea",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "DHANLAXMI BANK \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-16T03:00:07",
+   "slug": "maruti-suzuki-jai-balaji-focus",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4f5343cbcc49c9c9",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:automobile",
+   "setting": "in Surat",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "automotive assembly line workers fitting doors on passenger cars inside a manufacturing plant",
+   "hint_source": "profile",
+   "hint_sector": "automobile",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "MARUTI SUZUKI & JAI BALAJI \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 9.514
+  "2026-12": 9.581
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 142
+  "2026-12": 143
  },
- "provider_seq": 668,
+ "provider_seq": 669,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0684
+  "2026-12": 0.0694
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 93,
-   "profile": 52
+   "vision": 94,
+   "profile": 53
   }
  }
 }

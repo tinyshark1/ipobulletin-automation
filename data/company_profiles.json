@@ -581,6 +581,12 @@
   "updated": "2026-11-02",
   "what_it_does": "factory workers operating automated bottling lines filling consumer hair oil and personal care products"
  },
+ "maruti suzuki jai balaji": {
+  "confidence": "high",
+  "sector": "automobiles",
+  "updated": "2026-12-16",
+  "what_it_does": "automotive assembly line workers fitting doors on passenger cars inside a manufacturing plant"
+ },
  "maruti suzuki share price": {
   "confidence": "high",
   "sector": "automotive",
