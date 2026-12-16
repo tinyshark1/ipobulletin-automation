@@ -1,4 +1,4 @@
-{"updated":"2026-12-15","sources":{"nse_main":{"ok":true,"fetched":"2026-12-15","rows":2651},"nse_sme":{"ok":true,"fetched":"2026-12-15","rows":586},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-12-16","sources":{"nse_main":{"ok":true,"fetched":"2026-12-16","rows":2654},"nse_sme":{"ok":true,"fetched":"2026-12-16","rows":587},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -183,6 +183,7 @@
 {"name":"Archies Limited","symbol":"ARCHIES","exchange":"NSE","board":"main","listed":"1998-09-02","source":"nse_main","first_seen":null},
 {"name":"Asset Reconstruction Company (India) Limited","symbol":"ARCIL","exchange":"NSE","board":"main","listed":"2026-09-17","source":"nse_main","first_seen":null},
 {"name":"ARCL Organics Limited","symbol":"ARCL","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
+{"name":"Arcotech Limited","symbol":"ARCOTECH","exchange":"NSE","board":"main","listed":"2014-04-16","source":"nse_main","first_seen":null},
 {"name":"Ardee Industries Limited","symbol":"ARDEE","exchange":"NSE","board":"main","listed":"2026-08-12","source":"nse_main","first_seen":null},
 {"name":"Amara Raja Energy & Mobility Limited","symbol":"ARE&M","exchange":"NSE","board":"main","listed":"2003-09-05","source":"nse_main","first_seen":null},
 {"name":"Rajdarshan Industries Limited","symbol":"ARENTERP","exchange":"NSE","board":"main","listed":"1995-10-18","source":"nse_main","first_seen":null},
@@ -1050,6 +1051,7 @@
 {"name":"India Motor Parts and Accessories Limited","symbol":"IMPAL","exchange":"NSE","board":"main","listed":"2005-10-07","source":"nse_main","first_seen":null},
 {"name":"Impex Ferro Tech Limited","symbol":"IMPEXFERRO","exchange":"NSE","board":"main","listed":"2005-02-03","source":"nse_main","first_seen":null},
 {"name":"Insolation Energy Limited","symbol":"INA","exchange":"NSE","board":"main","listed":"2026-03-09","source":"nse_main","first_seen":null},
+{"name":"InCred Holdings Limited","symbol":"INCRDFIN","exchange":"NSE","board":"main","listed":"2026-12-16","source":"nse_main","first_seen":null},
 {"name":"INCREDIBLE INDUSTRIES LIMITED","symbol":"INCREDIBLE","exchange":"NSE","board":"main","listed":"2016-07-01","source":"nse_main","first_seen":null},
 {"name":"Indbank Merchant Banking Services Limited","symbol":"INDBANK","exchange":"NSE","board":"main","listed":"2008-10-08","source":"nse_main","first_seen":null},
 {"name":"Indegene Limited","symbol":"INDGN","exchange":"NSE","board":"main","listed":"2024-05-13","source":"nse_main","first_seen":null},
@@ -2522,6 +2524,7 @@
 {"name":"Venus Pipes & Tubes Limited","symbol":"VENUSPIPES","exchange":"NSE","board":"main","listed":"2022-05-24","source":"nse_main","first_seen":null},
 {"name":"Venus Remedies Limited","symbol":"VENUSREM","exchange":"NSE","board":"main","listed":"2006-12-20","source":"nse_main","first_seen":null},
 {"name":"Veranda Learning Solutions Limited","symbol":"VERANDA","exchange":"NSE","board":"main","listed":"2022-04-11","source":"nse_main","first_seen":null},
+{"name":"Veritas Finance Limited","symbol":"VERITASFIN","exchange":"NSE","board":"main","listed":"2026-12-16","source":"nse_main","first_seen":null},
 {"name":"Vertoz Limited","symbol":"VERTOZ","exchange":"NSE","board":"main","listed":"2020-05-14","source":"nse_main","first_seen":null},
 {"name":"Vesuvius India Limited","symbol":"VESUVIUS","exchange":"NSE","board":"main","listed":"2002-10-04","source":"nse_main","first_seen":null},
 {"name":"Veto Switchgears And Cables Limited","symbol":"VETO","exchange":"NSE","board":"main","listed":"2015-04-29","source":"nse_main","first_seen":null},
@@ -2660,6 +2663,7 @@
 {"name":"Accord Synergy Limited","symbol":"ACCORD","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Accretion Pharmaceuticals Limited","symbol":"ACCPL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Acetech E-Commerce Limited","symbol":"ACETEC","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
+{"name":"Aditya Creative Ornaments Limited","symbol":"ACOL","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Active Infrastructures Limited","symbol":"ACTIVEINFR","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Addictive Learning Technology Limited","symbol":"ADDICTIVE","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
 {"name":"Adisoft Technologies Limited","symbol":"ADISOFT","exchange":"NSE","board":"sme","listed":null,"source":"nse_sme","first_seen":null},
