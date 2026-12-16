@@ -1,9 +1,9 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-16T01:47:49.891958+05:30",
-    "last_call_timestamp": "2026-12-16T01:47:49.891958+05:30",
-    "calls_today": 2,
+    "updated_at": "2026-12-16T08:57:32.321753+05:30",
+    "last_call_timestamp": "2026-12-16T08:57:32.321753+05:30",
+    "calls_today": 3,
     "call_date_ist": "2026-12-16",
     "daily_limit": 8,
     "min_gap_seconds": 60,
@@ -35,8 +35,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 82,
-        "updated_at": "2026-12-15T19:42:10.000000Z",
-        "updated_at_label": "16 Dec 2026, 01:12 AM IST"
+        "updated_at": "2026-12-16T02:54:04.000000Z",
+        "updated_at_label": "16 Dec 2026, 08:24 AM IST"
       }
     },
     {
@@ -54,8 +54,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 112,
-        "updated_at": "2026-12-15T19:42:10.000000Z",
-        "updated_at_label": "16 Dec 2026, 01:12 AM IST"
+        "updated_at": "2026-12-16T02:54:04.000000Z",
+        "updated_at_label": "16 Dec 2026, 08:24 AM IST"
       }
     },
     {
@@ -73,8 +73,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 219,
-        "updated_at": "2026-12-15T19:42:16.000000Z",
-        "updated_at_label": "16 Dec 2026, 01:12 AM IST"
+        "updated_at": "2026-12-16T02:54:05.000000Z",
+        "updated_at_label": "16 Dec 2026, 08:24 AM IST"
       }
     },
     {
@@ -92,8 +92,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 118,
-        "updated_at": "2026-12-15T19:42:15.000000Z",
-        "updated_at_label": "16 Dec 2026, 01:12 AM IST"
+        "updated_at": "2026-12-16T02:54:05.000000Z",
+        "updated_at_label": "16 Dec 2026, 08:24 AM IST"
       }
     },
     {
@@ -111,8 +111,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 100,
-        "updated_at": "2026-12-15T19:42:14.000000Z",
-        "updated_at_label": "16 Dec 2026, 01:12 AM IST"
+        "updated_at": "2026-12-16T02:54:05.000000Z",
+        "updated_at_label": "16 Dec 2026, 08:24 AM IST"
       }
     },
     {
@@ -130,8 +130,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 85,
-        "updated_at": "2026-12-15T19:42:14.000000Z",
-        "updated_at_label": "16 Dec 2026, 01:12 AM IST"
+        "updated_at": "2026-12-16T02:54:04.000000Z",
+        "updated_at_label": "16 Dec 2026, 08:24 AM IST"
       }
     }
   ],
