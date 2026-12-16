@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11817,
+      "title": "India IPO Market Hits Record: What Domestic SIPs Signal for 2027 Pipeline",
+      "link": "https://ipobulletin.com/2026/12/india-ipo-market-hits-record.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-16 01:59:25 PM IST"
+    },
+    {
       "id": 11812,
       "title": "Mrs Bectors Food Surges 20% in 6 Months: Institutional Buying & Brokerage Targets",
       "link": "https://ipobulletin.com/2026/12/mrs-bectors-food-surges-months.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-16 04:04:29 AM IST"
-    },
-    {
-      "id": 11256,
-      "title": "[LIVING UPDATE] Svatantra Microfin IPO: ₹2,115 Cr Issue Opens at ₹104–₹110 Price Band",
-      "link": "https://www.business-standard.com/markets/ipo/svatantra-microfin-sets-104-110-price-band-for-ipo-opening-december-16-126121101120_1.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 04:04:29 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-16 12:52:33 PM IST",
+  "last_updated_at": "2026-12-16 01:59:25 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 12:52:33 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 01:59:25 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-16T19:29:25+05:30",
+      "outcome": "published",
+      "reason": "#11817",
+      "run_id": "49813357566",
+      "run_number": "2576",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 179,
+        "posts": [
+          11817
+        ]
+      }
+    },
     {
       "at": "2026-12-16T18:22:33+05:30",
       "outcome": "published",
@@ -1270,28 +1289,6 @@
         "candidates": 131,
         "posts": [
           11398
-        ]
-      }
-    },
-    {
-      "at": "2026-12-13T08:37:12+05:30",
-      "outcome": "published",
-      "reason": "#10157, #8434",
-      "run_id": "49058950382",
-      "run_number": "2514",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 8,
-        "drafts": [
-          11390
-        ],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 139,
-        "posts": [
-          10157,
-          8434
         ]
       }
     }

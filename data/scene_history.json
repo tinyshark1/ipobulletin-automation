@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-30T09:58:53",
-   "slug": "india-ipo-inflows-fundraising-surges",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "26049d98092d6d6d",
-   "story": "market_wrap",
-   "sector": "exchanges",
-   "scene_id": "story:market_wrap:2",
-   "setting": "in Jaipur",
-   "shot": "close-up detail shot",
-   "light": "overcast monsoon light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-11-30T10:31:42",
    "slug": "travelstack-tech-ipo-sebi-approval",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-16T13:59:20",
+   "slug": "india-ipo-market-hits-record",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2b0b282c38696151",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:1",
+   "setting": "in Indore",
+   "shot": "medium shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 9.916
+  "2026-12": 9.983
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 148
+  "2026-12": 149
  },
- "provider_seq": 673,
+ "provider_seq": 674,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
