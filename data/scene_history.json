@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-11-30T07:58:32",
-   "slug": "bertelsmann-india-strategy-targeting-yearly",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "bbe3eed2d5bd2fce",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:venture_capital",
-   "setting": "in Hyderabad",
-   "shot": "high-angle overhead shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "venture capitalists around a sleek conference table reviewing startup pitch decks on laptops",
-   "hint_source": "profile",
-   "hint_sector": "venture_capital",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "BERTELSMANN INDIA STRATEGY \u00b7 IPO"
-  },
-  {
    "date": "2026-11-30T09:58:53",
    "slug": "india-ipo-inflows-fundraising-surges",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ONGC SHARE PRICE \u00b7 SHARES DOWN"
+  },
+  {
+   "date": "2026-12-16T12:04:56",
+   "slug": "applying-ipo-sebi-rules-t",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "32b133324babab26",
+   "story": "guide",
+   "sector": "retail",
+   "scene_id": "sector:retail:0",
+   "setting": "in Mumbai",
+   "shot": "medium shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 9.849
+  "2026-12": 9.916
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 147
+  "2026-12": 148
  },
- "provider_seq": 672,
+ "provider_seq": 673,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

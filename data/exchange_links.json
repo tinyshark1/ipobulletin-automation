@@ -423,6 +423,15 @@
   "name": "National Stock Exchange of India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NSE&series=EQ&type=Past"
  },
+ "ndrinvittrust": {
+  "dates": [
+   "2026-12-18",
+   "2026-12-22",
+   "2024-02-14"
+  ],
+  "name": "NDR InvIT Trust",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NDRINVIT&series=INVIT&type=Upcoming"
+ },
  "nityasgemsandjewellery": {
   "dates": [
    "2026-09-30",
