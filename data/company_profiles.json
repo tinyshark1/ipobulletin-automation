@@ -539,6 +539,12 @@
   "updated": "2026-11-30",
   "what_it_does": "stockbrokers and traders on a busy trading floor watching digital market index boards"
  },
+ "kwality walls": {
+  "confidence": "high",
+  "sector": "fmcg_dairy",
+  "updated": "2026-12-17",
+  "what_it_does": "factory workers operating automated ice cream packaging lines in a modern dairy processing facility"
+ },
  "lalbaba engineering": {
   "confidence": "high",
   "sector": "manufacturing",

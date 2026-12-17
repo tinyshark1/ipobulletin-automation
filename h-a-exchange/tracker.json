@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11855,
+      "title": "Kwality Walls Share Price in Focus: 53% Six-Month Gain & Q2 Metrics",
+      "link": "https://ipobulletin.com/2026/12/kwality-walls-share-price-focus.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 03:00:13 AM IST"
+    },
+    {
       "id": 11828,
       "title": "Why European Luxury Stocks Hit 4-Year Lows: STOXX Drops 2.6% & 2027 Outlook",
       "link": "https://ipobulletin.com/2026/12/european-luxury-stocks-hit-4-year.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1zWE9EeWNuNks3UFJFMkVvaktKM0dLb0FaZ3ZCb2VjSmtmSXRGaUd2eG05OXI3cUpRUERCT2E4cE9GLURwUERvYmRISm13Y3VtZ2x5MWRHMXM?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-16 05:57:46 AM IST"
-    },
-    {
-      "id": 11677,
-      "title": "[LIVING UPDATE] Alps Digital Devices IPO Opens: Issue Schedule, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5JVWhFdFlWZ3JLTTRNZnRvc2lLT0gycXlKU0NoOWM1OGlrVlRwa25wamFVRGNGbHJ1RDdxS2xhcjAzcXd6dF9CNWxDMExvRnEyUW9lYjVaOWhOMWwxWEE?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 04:57:53 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-16 02:59:46 PM IST",
+  "last_updated_at": "2026-12-17 03:00:13 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-16 02:59:46 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 03:00:13 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-17T08:30:13+05:30",
+      "outcome": "published",
+      "reason": "#11855",
+      "run_id": "49963539984",
+      "run_number": "2583",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 174,
+        "posts": [
+          11855
+        ]
+      }
+    },
     {
       "at": "2026-12-17T07:36:04+05:30",
       "outcome": "published",
@@ -1264,25 +1283,6 @@
         "candidates": 99,
         "posts": [
           11441
-        ]
-      }
-    },
-    {
-      "at": "2026-12-13T14:30:03+05:30",
-      "outcome": "published",
-      "reason": "#11434",
-      "run_id": "49089817413",
-      "run_number": "2520",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 101,
-        "posts": [
-          11434
         ]
       }
     }
