@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-01T06:00:08",
-   "slug": "indigo-paints-share-price-surges",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8b8e8b96949499ab",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:paints",
-   "setting": "in Surat",
-   "shot": "medium shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "open paint cans in vivid colours with a roller on a freshly painted wall",
-   "hint_source": "keyword",
-   "hint_sector": "paints",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "INDIGO PAINTS SHARE PRICE \u00b7 IPO"
-  },
-  {
    "date": "2026-12-01T07:00:10",
    "slug": "bloom-energy-s-24b-spacex",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BANK OF ENGLAND HOLDS RATE \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-17T15:00:14",
+   "slug": "accenture-q1-results-revenue-hits",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "430f27a71f189d43",
+   "story": "results",
+   "sector": null,
+   "scene_id": "story:results:1",
+   "setting": "in Surat",
+   "shot": "low-angle shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 Q1 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 10.452
+  "2026-12": 10.519
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 156
+  "2026-12": 157
  },
- "provider_seq": 681,
+ "provider_seq": 682,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

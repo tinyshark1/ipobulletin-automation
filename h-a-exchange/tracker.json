@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11921,
+      "title": "Accenture Q1 Results: Revenue Hits $19.44B as Consulting Surges 5%",
+      "link": "https://ipobulletin.com/2026/12/accenture-q1-results-revenue-hits.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 03:00:19 PM IST"
+    },
+    {
+      "id": 11919,
+      "title": "BSE Fee Restructuring: Options Charges Hike by 9.2% as Cash Segment Fees Fall 20%",
+      "link": "https://ipobulletin.com/2026/12/bse-fee-restructuring-options-charges.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 03:00:19 PM IST"
+    },
+    {
       "id": 11909,
       "title": "Bank of England Holds Rate at 4%: What Easing Energy Costs Mean for Markets",
       "link": "https://ipobulletin.com/2026/12/bank-england-holds-rate-what.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/european-luxury-stocks-hit-4-year.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-16 02:59:46 PM IST"
-    },
-    {
-      "id": 11825,
-      "title": "Nifty PSU Bank Index Drops 3.8%: Farm Relief Package & Pension Costs in Focus",
-      "link": "https://ipobulletin.com/2026/12/nifty-psu-bank-index-drops.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 02:59:46 PM IST"
-    },
-    {
-      "id": 11817,
-      "title": "India IPO Market Hits Record: What Domestic SIPs Signal for 2027 Pipeline",
-      "link": "https://ipobulletin.com/2026/12/india-ipo-market-hits-record.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 01:59:25 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-17 12:58:39 PM IST",
+  "last_updated_at": "2026-12-17 03:00:19 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 12:58:39 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 03:00:19 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-17T20:30:19+05:30",
+      "outcome": "published",
+      "reason": "#11919, #11921",
+      "run_id": "50081806693",
+      "run_number": "2595",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 157,
+        "posts": [
+          11919,
+          11921
+        ]
+      }
+    },
     {
       "at": "2026-12-17T19:41:49+05:30",
       "outcome": "failed",
@@ -1245,25 +1265,6 @@
         "candidates": 109,
         "posts": [
           11527
-        ]
-      }
-    },
-    {
-      "at": "2026-12-14T09:29:26+05:30",
-      "outcome": "published",
-      "reason": "#11521",
-      "run_id": "49208778450",
-      "run_number": "2533",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 95,
-        "posts": [
-          11521
         ]
       }
     }
