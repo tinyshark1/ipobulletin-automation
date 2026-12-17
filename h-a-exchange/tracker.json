@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11441,
+      "title": "[LIVING UPDATE] Ujin Pharma IPO: Issue Opens Dec 17, Offer Structure, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5wS3lFaEFHSm14ci1WTklGWG9kd1BONlAxTk0wdHNpeTlORTk4MDZZeFI2VXZsdEJtY28tQWF0OVhPcU11ZTVWel9qZVdja3kxbmc?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 09:57:58 AM IST"
+    },
+    {
       "id": 11241,
       "title": "[LIVING UPDATE] Hotel Polo Towers IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9nOTBoQ055QVRodDJ2cGdpczhJUWxFX3RYMFdpRUpQS0VTSXhTVklVUHFFWWhva0JHbmtBY0ZKanZVN2Y3SktwTWxISVZ3MHd0bllmV1lIclRjMzc2U1VOclpoN3lHWFNrN3hB?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/merchant-bankers-role-20261121",
       "environment": "cloud (github-actions)",
       "time": "2026-12-16 12:05:02 PM IST"
-    },
-    {
-      "id": 11789,
-      "title": "ONGC Share Price Slips to 52-Week Low: Dividend Yield & Value Analysis",
-      "link": "https://ipobulletin.com/2026/12/ongc-share-price-slips-52-week.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 09:59:02 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-17 08:57:57 AM IST",
+  "last_updated_at": "2026-12-17 09:57:58 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 08:57:57 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 09:57:58 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-17T15:27:58+05:30",
+      "outcome": "published",
+      "reason": "#11441",
+      "run_id": "50025873638",
+      "run_number": "2590",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 167,
+        "posts": [
+          11441
+        ]
+      }
+    },
     {
       "at": "2026-12-17T14:27:57+05:30",
       "outcome": "published",
@@ -1257,28 +1276,6 @@
         "posts": [
           10713,
           10157
-        ]
-      }
-    },
-    {
-      "at": "2026-12-13T21:36:10+05:30",
-      "outcome": "published",
-      "reason": "#10157, #8434, #11486, #11488",
-      "run_id": "49130835827",
-      "run_number": "2528",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 79,
-        "posts": [
-          10157,
-          8434,
-          11486,
-          11488
         ]
       }
     }
