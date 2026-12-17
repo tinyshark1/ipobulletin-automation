@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-01T07:00:10",
-   "slug": "bloom-energy-s-24b-spacex",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1d1b7b1f4d594d4d",
-   "story": "ipo_open",
-   "sector": "data_centre",
-   "scene_id": "product:space_aerospace",
-   "setting": "in Delhi NCR",
-   "shot": "close-up detail shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a reusable rocket lifting off from a coastal launch pad at dawn, bright exhaust plume",
-   "hint_source": "keyword",
-   "hint_sector": "space_aerospace",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "BLOOM ENERGY'S B SPACEX DEAL \u00b7 IPO"
-  },
-  {
    "date": "2026-12-01T09:59:30",
    "slug": "hotel-stocks-rally-up-ihcl",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 Q1 RESULTS"
+  },
+  {
+   "date": "2026-12-17T15:58:45",
+   "slug": "shalimar-paints-target-hella-merger",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1bdb5c1a97535970",
+   "story": "merger",
+   "sector": null,
+   "scene_id": "product:paints",
+   "setting": "in Indore",
+   "shot": "over-the-shoulder shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "open paint cans in vivid colours with a roller on a freshly painted wall",
+   "hint_source": "keyword",
+   "hint_sector": "paints",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SHALIMAR PAINTS \u00b7 MERGER"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 10.519
+  "2026-12": 10.586
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 157
+  "2026-12": 158
  },
- "provider_seq": 682,
+ "provider_seq": 683,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0762
+  "2026-12": 0.0766
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 102,
+   "vision": 103,
    "profile": 59
   }
  }

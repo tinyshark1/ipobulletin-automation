@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 9240,
+      "title": "[LIVING UPDATE] IPO Lot Size Mechanics: How SEBI Mandates Minimum Retail Bid Value",
+      "link": "https://ipobulletin.com/research-desk/ipo-lot-size-basics-20261123",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 04:05:59 PM IST"
+    },
+    {
+      "id": 9076,
+      "title": "[LIVING UPDATE] SEBI Confidential IPO Pre-Filing: How Silent DRHP Route Works for Investors",
+      "link": "https://ipobulletin.com/research-desk/confidential-pre-filing-route-20261122",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 04:05:59 PM IST"
+    },
+    {
+      "id": 11927,
+      "title": "Shalimar Paints: ₹188 Target & ₹25,000 Cr Hella Merger Catalysts Reviewed",
+      "link": "https://ipobulletin.com/2026/12/shalimar-paints-target-hella-merger.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 04:05:59 PM IST"
+    },
+    {
       "id": 11921,
       "title": "Accenture Q1 Results: Revenue Hits $19.44B as Consulting Surges 5%",
       "link": "https://ipobulletin.com/2026/12/accenture-q1-results-revenue-hits.html",
@@ -84,35 +105,35 @@
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE94QkdnQzhBa2d6S3lCcGhLdm9rZDdsU25YYkpYSjVOVC0wV1ZLU0lITEM0Y2VxajNDZlJxTUU0XzhJSHZWOGZkRGczaFQ1YlNmOUNxeml5Yw?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-17 04:57:40 AM IST"
-    },
-    {
-      "id": 11862,
-      "title": "Sagar Defence IPO: Price Band ₹93–₹98, ₹3,409 Cr Issue & Key Dates",
-      "link": "https://ipobulletin.com/2026/12/sagar-defence-ipo-price-band.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-17 03:59:12 AM IST"
-    },
-    {
-      "id": 11855,
-      "title": "Kwality Walls Share Price in Focus: 53% Six-Month Gain & Q2 Metrics",
-      "link": "https://ipobulletin.com/2026/12/kwality-walls-share-price-focus.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-17 03:00:13 AM IST"
-    },
-    {
-      "id": 11828,
-      "title": "Why European Luxury Stocks Hit 4-Year Lows: STOXX Drops 2.6% & 2027 Outlook",
-      "link": "https://ipobulletin.com/2026/12/european-luxury-stocks-hit-4-year.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 02:59:46 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-17 03:00:19 PM IST",
+  "last_updated_at": "2026-12-17 04:05:59 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 03:00:19 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 04:05:59 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-17T21:35:59+05:30",
+      "outcome": "published",
+      "reason": "#11927, #9076, #9240",
+      "run_id": "50094766936",
+      "run_number": "2597",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 7,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 168,
+        "posts": [
+          11927,
+          9076,
+          9240
+        ]
+      }
+    },
     {
       "at": "2026-12-17T20:30:19+05:30",
       "outcome": "published",
@@ -1246,25 +1267,6 @@
         "candidates": 66,
         "posts": [
           10157
-        ]
-      }
-    },
-    {
-      "at": "2026-12-14T10:28:55+05:30",
-      "outcome": "published",
-      "reason": "#11527",
-      "run_id": "49215775094",
-      "run_number": "2534",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 109,
-        "posts": [
-          11527
         ]
       }
     }
