@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11876,
+      "title": "Social Worth Tech Lists at 2% Discount: Debut Trade & Valuation Review",
+      "link": "https://ipobulletin.com/2026/12/social-worth-tech-lists-discount.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 06:58:38 AM IST"
+    },
+    {
       "id": 11766,
       "title": "[LIVING UPDATE] Carlsberg India IPO: Price Band ₹404–₹425, ₹3,673 Cr OFS & Key Dates",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9qWXMyZzJ1M1hBMFRzenExQ3ViZlh0UjZvdGdEOHNyeExvRG0yMXA5bmpKQ1FqTnFQU1JzNF8yRDhyaEhiaUFrNHFubzBaalBvc3NfRHVaUldoQUVpWHB2a1B0NjhBY2VhZ0xQTWhQcTNiRHN2RVNOX2hR?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/merchant-bankers-role-20261121",
       "environment": "cloud (github-actions)",
       "time": "2026-12-16 09:04:49 AM IST"
-    },
-    {
-      "id": 11256,
-      "title": "[LIVING UPDATE] Svatantra Microfin IPO: Valuation Analysis, Issue Size, Dates & DRHP Details",
-      "link": "https://www.business-standard.com/markets/ipo/svatantra-microfin-sets-104-110-price-band-for-ipo-opening-december-16-126121101120_1.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 09:04:49 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-17 05:58:02 AM IST",
+  "last_updated_at": "2026-12-17 06:58:38 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 05:58:02 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 06:58:38 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-17T12:28:38+05:30",
+      "outcome": "published",
+      "reason": "#11876",
+      "run_id": "49996249656",
+      "run_number": "2587",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 174,
+        "posts": [
+          11876
+        ]
+      }
+    },
     {
       "at": "2026-12-17T11:28:02+05:30",
       "outcome": "published",
@@ -1264,25 +1283,6 @@
           10713,
           10157,
           11469
-        ]
-      }
-    },
-    {
-      "at": "2026-12-13T18:29:37+05:30",
-      "outcome": "published",
-      "reason": "#11461",
-      "run_id": "49112269680",
-      "run_number": "2524",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 89,
-        "posts": [
-          11461
         ]
       }
     }

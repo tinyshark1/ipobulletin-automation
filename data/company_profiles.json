@@ -899,6 +899,12 @@
   "updated": "2026-12-11",
   "what_it_does": "industrial paper manufacturing plant with massive paper rolls on automated production lines"
  },
+ "social worth tech": {
+  "confidence": "high",
+  "sector": "fintech",
+  "updated": "2026-12-17",
+  "what_it_does": "young salaried professionals using mobile phone apps for digital financial credit and loan underwriting"
+ },
  "south eastern coalfields": {
   "confidence": "high",
   "sector": "mining",
