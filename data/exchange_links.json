@@ -61,6 +61,14 @@
   "name": "Alps Digital Devices Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ADD&series=SME&type=Active"
  },
+ "anjalilabtech": {
+  "dates": [
+   "2026-12-18",
+   "2026-12-22"
+  ],
+  "name": "Anjali Labtech Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ANJALILAB&series=EQ&type=Upcoming"
+ },
  "aonesteels": {
   "dates": [
    "2026-09-24",
@@ -76,7 +84,7 @@
    "2026-12-21"
   ],
   "name": "APPL Containers Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=APPLCONTNR&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=APPLCONTNR&series=EQ&type=Active"
  },
  "armeeinfotech": {
   "dates": [
@@ -146,7 +154,7 @@
    "2026-12-21"
   ],
   "name": "Carlsberg India Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CARLINDIA&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CARLINDIA&series=EQ&type=Active"
  },
  "coreintegraconsultingservices": {
   "dates": [
@@ -255,6 +263,14 @@
   "name": "Gujarat Victory Forgings Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=GUJVICTORY&series=EQ&type=Past"
  },
+ "harit": {
+  "dates": [
+   "2026-12-17",
+   "2026-12-21"
+  ],
+  "name": "Harit Industries Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HARITIND&series=SME&type=Active"
+ },
  "hdfireprotect": {
   "dates": [
    "2026-10-13",
@@ -288,7 +304,7 @@
    "2026-12-21"
   ],
   "name": "Hotel Polo Towers Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HOTELPOLO&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HOTELPOLO&series=EQ&type=Active"
  },
  "incredholdings": {
   "dates": [
@@ -338,7 +354,8 @@
  "lalbabaengineering": {
   "dates": [
    "2026-12-10",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-17"
   ],
   "name": "Lalbaba Engineering Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=LALBABA&series=EQ&type=Past"
@@ -585,7 +602,8 @@
  "socialworthtechnologies": {
   "dates": [
    "2026-12-10",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-17"
   ],
   "name": "Social Worth Technologies Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FIBE&series=EQ&type=Past"
@@ -685,7 +703,7 @@
    "2026-12-21"
   ],
   "name": "Ujin Pharma Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=UJINPHARMA&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=UJINPHARMA&series=EQ&type=Active"
  },
  "vaibhavvyapaar": {
   "dates": [
