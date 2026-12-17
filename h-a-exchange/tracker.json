@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11766,
+      "title": "[LIVING UPDATE] Carlsberg India IPO: Price Band ₹404–₹425, ₹3,673 Cr OFS & Key Dates",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9qWXMyZzJ1M1hBMFRzenExQ3ViZlh0UjZvdGdEOHNyeExvRG0yMXA5bmpKQ1FqTnFQU1JzNF8yRDhyaEhiaUFrNHFubzBaalBvc3NfRHVaUldoQUVpWHB2a1B0NjhBY2VhZ0xQTWhQcTNiRHN2RVNOX2hR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 05:58:02 AM IST"
+    },
+    {
       "id": 11698,
       "title": "[LIVING UPDATE] APPL Containers IPO: Price Band ₹774–₹819, ₹307 Cr Issue & GMP Details",
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE94QkdnQzhBa2d6S3lCcGhLdm9rZDdsU25YYkpYSjVOVC0wV1ZLU0lITEM0Y2VxajNDZlJxTUU0XzhJSHZWOGZkRGczaFQ1YlNmOUNxeml5Yw?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://www.business-standard.com/markets/ipo/svatantra-microfin-sets-104-110-price-band-for-ipo-opening-december-16-126121101120_1.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-16 09:04:49 AM IST"
-    },
-    {
-      "id": 11774,
-      "title": "Small-Cap Outperformer: Board to Weigh Bonus Equity Issue & 50% Dividend",
-      "link": "https://ipobulletin.com/2026/12/small-cap-outperformer-board-weigh-bonus.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 07:58:52 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-17 04:57:40 AM IST",
+  "last_updated_at": "2026-12-17 05:58:02 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 04:57:40 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 05:58:02 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-17T11:28:02+05:30",
+      "outcome": "published",
+      "reason": "#11766",
+      "run_id": "49987727846",
+      "run_number": "2586",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 173,
+        "posts": [
+          11766
+        ]
+      }
+    },
     {
       "at": "2026-12-17T10:27:40+05:30",
       "outcome": "published",
@@ -1264,25 +1283,6 @@
         "candidates": 89,
         "posts": [
           11461
-        ]
-      }
-    },
-    {
-      "at": "2026-12-13T17:28:18+05:30",
-      "outcome": "published",
-      "reason": "#11455",
-      "run_id": "49106525956",
-      "run_number": "2523",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 96,
-        "posts": [
-          11455
         ]
       }
     }
