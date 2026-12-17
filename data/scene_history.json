@@ -1,44 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-01T09:59:30",
-   "slug": "hotel-stocks-rally-up-ihcl",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "36260e0e39333725",
-   "story": "ipo_open",
-   "sector": "hospitality",
-   "scene_id": "product:hotels",
-   "setting": "in Delhi NCR",
-   "shot": "over-the-shoulder shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a luxury hotel lobby with warm lighting and luggage trolleys",
-   "hint_source": "keyword",
-   "hint_sector": "hotels",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "HOTEL \u00b7 IPO"
-  },
-  {
-   "date": "2026-12-01T10:59:16",
-   "slug": "titan-listed-stocks-offering-shareholder",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "3676c9cf87131a80",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:jewellery",
-   "setting": "in Hyderabad",
-   "shot": "medium shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "artisans crafting fine gold jewellery and luxury wristwatches at polished wooden workbenches",
-   "hint_source": "profile",
-   "hint_sector": "jewellery",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "TITAN & LISTED \u00b7 IPO"
-  },
-  {
    "date": "2026-12-01T12:58:30",
    "slug": "sensex-drops-pts-lakh-wiped",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2811,63 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SHALIMAR PAINTS \u00b7 MERGER"
+  },
+  {
+   "date": "2026-12-17T17:59:44",
+   "slug": "rupee-drops-vs-us-dollar",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "53564e0f9fd37307",
+   "story": "ipo_open",
+   "sector": "banking",
+   "scene_id": "story:ipo_open:3",
+   "setting": "in Bengaluru",
+   "shot": "eye-level candid shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "RUPEE \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-17T18:00:38",
+   "slug": "small-cap-rally-board-consider-bonus",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c76158edac8d8d8d",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:2",
+   "setting": "in Pune",
+   "shot": "high-angle overhead shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SMALL-CAP \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 10.586
+  "2026-12": 10.72
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 158
+  "2026-12": 160
  },
- "provider_seq": 683,
+ "provider_seq": 685,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0766
+  "2026-12": 0.0772
  },
  "extra_calls": {
   "2026-10": {
@@ -2880,7 +2880,7 @@
   },
   "2026-12": {
    "vision": 103,
-   "profile": 59
+   "profile": 60
   }
  }
 }
