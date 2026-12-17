@@ -1,9 +1,9 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-17T12:43:00.632205+05:30",
-    "last_call_timestamp": "2026-12-17T12:43:00.632205+05:30",
-    "calls_today": 3,
+    "updated_at": "2026-12-17T20:21:30.153358+05:30",
+    "last_call_timestamp": "2026-12-17T20:21:30.153358+05:30",
+    "calls_today": 4,
     "call_date_ist": "2026-12-17",
     "daily_limit": 8,
     "min_gap_seconds": 60,
@@ -13,7 +13,7 @@
     "ipos_stale_since": null,
     "last_good_counts": {
       "ipos": 11,
-      "gmp": 11
+      "gmp": 7
     },
     "calendar_date_ist": "2026-12-17",
     "calendar_updated_at": "2026-12-17T00:09:00.000283+05:30",
@@ -150,82 +150,6 @@
         "subject_to_sauda": null,
         "estimated_listing_price": 111,
         "updated_at": "2026-12-17T03:30:13.000000Z",
-        "updated_at_label": "17 Dec 2026, 09:00 AM IST"
-      }
-    },
-    {
-      "slug": "dasra-healthcare-sme-ipo",
-      "name": "Dasra Healthcare",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "184-194",
-      "issue_price": "194",
-      "gmp": {
-        "price": "35",
-        "percentage": "18.04",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 229,
-        "updated_at": "2026-12-17T03:30:18.000000Z",
-        "updated_at_label": "17 Dec 2026, 09:00 AM IST"
-      }
-    },
-    {
-      "slug": "alps-digital-devices-sme-ipo",
-      "name": "Alps Digital Devices",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "112-118",
-      "issue_price": "118",
-      "gmp": {
-        "price": "0",
-        "percentage": "0.00",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 118,
-        "updated_at": "2026-12-17T03:30:18.000000Z",
-        "updated_at_label": "17 Dec 2026, 09:00 AM IST"
-      }
-    },
-    {
-      "slug": "paptech-corp-sme-ipo",
-      "name": "Paptech Corp",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "95-100",
-      "issue_price": "100",
-      "gmp": {
-        "price": "0",
-        "percentage": "0.00",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 100,
-        "updated_at": "2026-12-17T03:30:18.000000Z",
-        "updated_at_label": "17 Dec 2026, 09:00 AM IST"
-      }
-    },
-    {
-      "slug": "meta-tech-ventures-sme-ipo",
-      "name": "Meta Tech Ventures",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "77",
-      "issue_price": "77",
-      "gmp": {
-        "price": "8",
-        "percentage": "10.39",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 85,
-        "updated_at": "2026-12-17T03:30:18.000000Z",
         "updated_at_label": "17 Dec 2026, 09:00 AM IST"
       }
     }
