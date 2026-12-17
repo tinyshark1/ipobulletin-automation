@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-01T02:58:28",
-   "slug": "itc-coforge-share-price-focus",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "694b4b48c4c60181",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:amc_broking",
-   "setting": "in Kochi",
-   "shot": "medium shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "an investor checking a mutual-fund app on a tablet at home",
-   "hint_source": "keyword",
-   "hint_sector": "amc_broking",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ITC & COFORGE \u00b7 IPO"
-  },
-  {
    "date": "2026-12-01T03:58:41",
    "slug": "ather-energy-share-price-vwap",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "GAYATRI BIOORG SHARE PRICE IN \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-17T11:59:35",
+   "slug": "sensex-rebounds-points-india-eu-trade",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "672f56cc4833331a",
+   "story": "market_wrap",
+   "sector": "exchanges",
+   "scene_id": "story:market_wrap:1",
+   "setting": "in Bengaluru",
+   "shot": "over-the-shoulder shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 10.318
+  "2026-12": 10.385
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 154
+  "2026-12": 155
  },
- "provider_seq": 679,
+ "provider_seq": 680,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

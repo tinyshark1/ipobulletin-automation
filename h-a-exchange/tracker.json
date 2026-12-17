@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11903,
+      "title": "Sensex Rebounds 650 Points: India-EU Trade Optimism & Banking Inflows",
+      "link": "https://ipobulletin.com/2026/12/sensex-rebounds-points-india-eu-trade.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 11:59:42 AM IST"
+    },
+    {
+      "id": 10908,
+      "title": "[LIVING UPDATE] Indian Rupee Dips to 92.28: Why US Dollar Pressure Halted Trade Surge",
+      "link": "https://www.thehindu.com/business/markets/rupee-rises-18-paise-to-9254-against-us-dollar/article71791103.ece",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 11:59:42 AM IST"
+    },
+    {
       "id": 11896,
       "title": "Quick Heal Share Surge: Inside the ₹31-Cr Block Deal & 115% AI Stock Rally",
       "link": "https://ipobulletin.com/2026/12/quick-heal-share-surge-inside.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/mrs-bectors-food-surges-months.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-16 12:52:33 PM IST"
-    },
-    {
-      "id": 11805,
-      "title": "Applying for an IPO: SEBI Rules, T+3 Timeline & Retail Bidding Steps",
-      "link": "https://ipobulletin.com/2026/12/applying-ipo-sebi-rules-t.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 12:05:02 PM IST"
-    },
-    {
-      "id": 9076,
-      "title": "[LIVING UPDATE] Confidential IPO Pre-Filing: Step-by-Step SEBI Rules & Investor Impact",
-      "link": "https://ipobulletin.com/research-desk/confidential-pre-filing-route-20261122",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 12:05:02 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-17 10:59:04 AM IST",
+  "last_updated_at": "2026-12-17 11:59:42 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 10:59:04 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 11:59:42 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-17T17:29:42+05:30",
+      "outcome": "published",
+      "reason": "#10908, #11903",
+      "run_id": "50047151934",
+      "run_number": "2592",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 169,
+        "posts": [
+          10908,
+          11903
+        ]
+      }
+    },
     {
       "at": "2026-12-17T16:29:04+05:30",
       "outcome": "published",
@@ -1254,27 +1274,6 @@
         "candidates": 73,
         "posts": [
           11508
-        ]
-      }
-    },
-    {
-      "at": "2026-12-13T23:29:52+05:30",
-      "outcome": "published",
-      "reason": "#11499, #11256, #10713",
-      "run_id": "49143628926",
-      "run_number": "2530",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 75,
-        "posts": [
-          11499,
-          11256,
-          10713
         ]
       }
     }
