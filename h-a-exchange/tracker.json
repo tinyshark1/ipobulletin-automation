@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11882,
+      "title": "Gayatri BioOrg Share Price in Focus: Trading Trends & Balance Sheet Metrics",
+      "link": "https://ipobulletin.com/2026/12/gayatri-bioorg-share-price-focus.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 07:44:49 AM IST"
+    },
+    {
       "id": 11876,
       "title": "Social Worth Tech Lists at 2% Discount: Debut Trade & Valuation Review",
       "link": "https://ipobulletin.com/2026/12/social-worth-tech-lists-discount.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/sebi-ipo-grading-rules-ratings.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-16 09:04:49 AM IST"
-    },
-    {
-      "id": 9028,
-      "title": "[LIVING UPDATE] Decoding Merchant Bankers in IPOs: BRLM Responsibilities & SEBI Framework",
-      "link": "https://ipobulletin.com/research-desk/merchant-bankers-role-20261121",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 09:04:49 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-17 06:58:38 AM IST",
+  "last_updated_at": "2026-12-17 07:44:49 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 06:58:38 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 07:44:49 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-17T13:14:49+05:30",
+      "outcome": "published",
+      "reason": "#11882",
+      "run_id": "50003154504",
+      "run_number": "2588",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 121,
+        "posts": [
+          11882
+        ]
+      }
+    },
     {
       "at": "2026-12-17T12:28:38+05:30",
       "outcome": "published",
@@ -1262,27 +1281,6 @@
           11476,
           10157,
           8434
-        ]
-      }
-    },
-    {
-      "at": "2026-12-13T19:32:01+05:30",
-      "outcome": "published",
-      "reason": "#10713, #10157, #11469",
-      "run_id": "49118296101",
-      "run_number": "2525",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 84,
-        "posts": [
-          10713,
-          10157,
-          11469
         ]
       }
     }
