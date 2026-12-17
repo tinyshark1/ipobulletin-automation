@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11909,
+      "title": "Bank of England Holds Rate at 4%: What Easing Energy Costs Mean for Markets",
+      "link": "https://ipobulletin.com/2026/12/bank-england-holds-rate-what.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 12:58:39 PM IST"
+    },
+    {
       "id": 11903,
       "title": "Sensex Rebounds 650 Points: India-EU Trade Optimism & Banking Inflows",
       "link": "https://ipobulletin.com/2026/12/sensex-rebounds-points-india-eu-trade.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/india-ipo-market-hits-record.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-16 01:59:25 PM IST"
-    },
-    {
-      "id": 11812,
-      "title": "Mrs Bectors Food Surges 20% in 6 Months: Institutional Buying & Brokerage Targets",
-      "link": "https://ipobulletin.com/2026/12/mrs-bectors-food-surges-months.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 12:52:33 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-17 11:59:42 AM IST",
+  "last_updated_at": "2026-12-17 12:58:39 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 11:59:42 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 12:58:39 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-17T18:28:39+05:30",
+      "outcome": "published",
+      "reason": "#11909",
+      "run_id": "50057984412",
+      "run_number": "2593",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 168,
+        "posts": [
+          11909
+        ]
+      }
+    },
     {
       "at": "2026-12-17T17:29:42+05:30",
       "outcome": "published",
@@ -1255,25 +1274,6 @@
         "candidates": 89,
         "posts": [
           11513
-        ]
-      }
-    },
-    {
-      "at": "2026-12-14T07:28:48+05:30",
-      "outcome": "published",
-      "reason": "#11508",
-      "run_id": "49195021669",
-      "run_number": "2531",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 73,
-        "posts": [
-          11508
         ]
       }
     }
