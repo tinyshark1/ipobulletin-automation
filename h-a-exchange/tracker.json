@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11862,
+      "title": "Sagar Defence IPO: Price Band ₹93–₹98, ₹3,409 Cr Issue & Key Dates",
+      "link": "https://ipobulletin.com/2026/12/sagar-defence-ipo-price-band.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 03:59:12 AM IST"
+    },
+    {
       "id": 11855,
       "title": "Kwality Walls Share Price in Focus: 53% Six-Month Gain & Q2 Metrics",
       "link": "https://ipobulletin.com/2026/12/kwality-walls-share-price-focus.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/carlsberg-india-ipo-price-band.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-16 06:58:48 AM IST"
-    },
-    {
-      "id": 11670,
-      "title": "[LIVING UPDATE] Dasra Healthcare IPO: Issue Details, Dates & Grey Market Status",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1zWE9EeWNuNks3UFJFMkVvaktKM0dLb0FaZ3ZCb2VjSmtmSXRGaUd2eG05OXI3cUpRUERCT2E4cE9GLURwUERvYmRISm13Y3VtZ2x5MWRHMXM?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-16 05:57:46 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-17 03:00:13 AM IST",
+  "last_updated_at": "2026-12-17 03:59:12 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 03:00:13 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 03:59:12 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-17T09:29:12+05:30",
+      "outcome": "published",
+      "reason": "#11862",
+      "run_id": "49971758156",
+      "run_number": "2584",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 172,
+        "posts": [
+          11862
+        ]
+      }
+    },
     {
       "at": "2026-12-17T08:30:13+05:30",
       "outcome": "published",
@@ -1264,25 +1283,6 @@
         "candidates": 99,
         "posts": [
           11449
-        ]
-      }
-    },
-    {
-      "at": "2026-12-13T15:30:09+05:30",
-      "outcome": "published",
-      "reason": "#11441",
-      "run_id": "49095409825",
-      "run_number": "2521",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 99,
-        "posts": [
-          11441
         ]
       }
     }
