@@ -3,6 +3,27 @@
   "recent_publishes": [
     {
       "id": 9240,
+      "title": "[LIVING UPDATE] IPO Lot Size Rules: How SEBI Sets Minimum Retail Outlay and Bid Math",
+      "link": "https://ipobulletin.com/research-desk/ipo-lot-size-basics-20261123",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 05:05:12 PM IST"
+    },
+    {
+      "id": 9076,
+      "title": "[LIVING UPDATE] SEBI Confidential IPO Pre-Filing: Step-by-Step Rules, Timelines & Process",
+      "link": "https://ipobulletin.com/research-desk/confidential-pre-filing-route-20261122",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 05:05:12 PM IST"
+    },
+    {
+      "id": 11934,
+      "title": "ECB Rate Hike to 2.75%: What the 25 Bps Move Means for Global Markets",
+      "link": "https://ipobulletin.com/2026/12/ecb-rate-hike-what-bps.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-17 05:05:12 PM IST"
+    },
+    {
+      "id": 9240,
       "title": "[LIVING UPDATE] IPO Lot Size Mechanics: How SEBI Mandates Minimum Retail Bid Value",
       "link": "https://ipobulletin.com/research-desk/ipo-lot-size-basics-20261123",
       "environment": "cloud (github-actions)",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/gayatri-bioorg-share-price-focus.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-17 07:44:49 AM IST"
-    },
-    {
-      "id": 11876,
-      "title": "Social Worth Tech Lists at 2% Discount: Debut Trade & Valuation Review",
-      "link": "https://ipobulletin.com/2026/12/social-worth-tech-lists-discount.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-17 06:58:38 AM IST"
-    },
-    {
-      "id": 11766,
-      "title": "[LIVING UPDATE] Carlsberg India IPO: Price Band ₹404–₹425, ₹3,673 Cr OFS & Key Dates",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9qWXMyZzJ1M1hBMFRzenExQ3ViZlh0UjZvdGdEOHNyeExvRG0yMXA5bmpKQ1FqTnFQU1JzNF8yRDhyaEhiaUFrNHFubzBaalBvc3NfRHVaUldoQUVpWHB2a1B0NjhBY2VhZ0xQTWhQcTNiRHN2RVNOX2hR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-17 05:58:02 AM IST"
-    },
-    {
-      "id": 11698,
-      "title": "[LIVING UPDATE] APPL Containers IPO: Price Band ₹774–₹819, ₹307 Cr Issue & GMP Details",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE94QkdnQzhBa2d6S3lCcGhLdm9rZDdsU25YYkpYSjVOVC0wV1ZLU0lITEM0Y2VxajNDZlJxTUU0XzhJSHZWOGZkRGczaFQ1YlNmOUNxeml5Yw?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-17 04:57:40 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-17 04:05:59 PM IST",
+  "last_updated_at": "2026-12-17 05:05:12 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 04:05:59 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-17 05:05:12 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-17T22:35:12+05:30",
+      "outcome": "published",
+      "reason": "#11934, #9076, #9240",
+      "run_id": "50107279955",
+      "run_number": "2598",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 7,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 167,
+        "posts": [
+          11934,
+          9076,
+          9240
+        ]
+      }
+    },
     {
       "at": "2026-12-17T21:35:59+05:30",
       "outcome": "published",
@@ -1248,25 +1269,6 @@
         "candidates": 107,
         "posts": [
           11540
-        ]
-      }
-    },
-    {
-      "at": "2026-12-14T11:30:18+05:30",
-      "outcome": "published",
-      "reason": "#10157",
-      "run_id": "49222556954",
-      "run_number": "2535",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 66,
-        "posts": [
-          10157
         ]
       }
     }
