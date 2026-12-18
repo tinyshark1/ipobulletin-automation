@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11766,
+      "title": "[LIVING UPDATE] Carlsberg India IPO: Price Band ₹404–₹425, ₹3,673 Cr OFS & Key Dates",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9qWXMyZzJ1M1hBMFRzenExQ3ViZlh0UjZvdGdEOHNyeExvRG0yMXA5bmpKQ1FqTnFQU1JzNF8yRDhyaEhiaUFrNHFubzBaalBvc3NfRHVaUldoQUVpWHB2a1B0NjhBY2VhZ0xQTWhQcTNiRHN2RVNOX2hR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-18 08:57:46 AM IST"
+    },
+    {
       "id": 11986,
       "title": "Understanding Merchant Bankers in IPOs: Key Responsibilities and Impact",
       "link": "https://ipobulletin.com/2026/12/understanding-merchant-bankers-ipos-key.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/accenture-q1-results-revenue-hits.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-17 03:00:19 PM IST"
-    },
-    {
-      "id": 11919,
-      "title": "BSE Fee Restructuring: Options Charges Hike by 9.2% as Cash Segment Fees Fall 20%",
-      "link": "https://ipobulletin.com/2026/12/bse-fee-restructuring-options-charges.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-17 03:00:19 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-18 08:03:19 AM IST",
+  "last_updated_at": "2026-12-18 08:57:46 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-18 08:03:19 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-18 08:57:46 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-18T14:27:46+05:30",
+      "outcome": "published",
+      "reason": "#11766",
+      "run_id": "50261348603",
+      "run_number": "2609",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 162,
+        "posts": [
+          11766
+        ]
+      }
+    },
     {
       "at": "2026-12-18T13:33:19+05:30",
       "outcome": "published",
@@ -1248,25 +1267,6 @@
           10157,
           8434,
           11610
-        ]
-      }
-    },
-    {
-      "at": "2026-12-14T19:28:38+05:30",
-      "outcome": "published",
-      "reason": "#11600",
-      "run_id": "49302750770",
-      "run_number": "2544",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 127,
-        "posts": [
-          11600
         ]
       }
     }
