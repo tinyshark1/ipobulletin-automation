@@ -263,6 +263,12 @@
   "updated": "2026-12-08",
   "what_it_does": "assembly line workers in a factory manufacturing smartphones and washing machine appliances"
  },
+ "eco fuel systems": {
+  "confidence": "high",
+  "sector": "automotive",
+  "updated": "2026-12-18",
+  "what_it_does": "technicians fitting compressed natural gas conversion kits into vehicle engines in a workshop"
+ },
  "eloelo group series c": {
   "confidence": "high",
   "sector": "digital_entertainment",

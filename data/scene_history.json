@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-01T16:01:34",
-   "slug": "gift-city-retail-assets-hit",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4820321cd9d41e26",
-   "story": "ipo_open",
-   "sector": "retail",
-   "scene_id": "product:financial_services",
-   "setting": "in Coimbatore",
-   "shot": "eye-level candid shot",
-   "light": "cool fluorescent office light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "financial analysts reviewing international market data on multi-screen trading terminals inside a modern office",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "GIFT CITY RETAIL ASSETS HIT M \u00b7 IPO"
-  },
-  {
    "date": "2026-12-02T02:58:49",
    "slug": "gift-nifty-slips-pts-130b",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SUPREET CHEMICALS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-18T13:00:25",
+   "slug": "eco-fuel-systems-ipo-fresh",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "25ed93999999bab4",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:automotive",
+   "setting": "in Mumbai",
+   "shot": "high-angle overhead shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "technicians fitting compressed natural gas conversion kits into vehicle engines in a workshop",
+   "hint_source": "profile",
+   "hint_sector": "automotive",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ECO FUEL SYSTEMS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 10.988
+  "2026-12": 11.055
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 164
+  "2026-12": 165
  },
- "provider_seq": 688,
+ "provider_seq": 689,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.079
+  "2026-12": 0.08
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 106,
-   "profile": 61
+   "vision": 107,
+   "profile": 62
   }
  }
 }
