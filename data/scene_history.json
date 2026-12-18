@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-01T13:59:18",
-   "slug": "sebi-margin-system-overhaul-predictable",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "d757999996194c62",
-   "story": "regulation",
-   "sector": "exchanges",
-   "scene_id": "story:regulation:3",
-   "setting": "in Kochi",
-   "shot": "eye-level candid shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SEBI \u00b7 REGULATION"
-  },
-  {
    "date": "2026-12-01T15:59:08",
    "slug": "singapore-airlines-infusion-air-india",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "GOLD \u00b7 GMP"
+  },
+  {
+   "date": "2026-12-18T06:58:38",
+   "slug": "shaily-engineering-rallies-motilal-oswal",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "37b7b6744c4e9e36",
+   "story": "stock_move",
+   "sector": null,
+   "scene_id": "product:plastics_pipes",
+   "setting": "in Lucknow",
+   "shot": "over-the-shoulder shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "industrial manufacturing plant with robotic injection molding machines producing precision plastic medical components",
+   "hint_source": "profile",
+   "hint_sector": "plastics_pipes",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SHAILY ENGINEERING \u00b7 SHARES"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 10.787
+  "2026-12": 10.854
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 161
+  "2026-12": 162
  },
- "provider_seq": 686,
+ "provider_seq": 687,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0772
+  "2026-12": 0.0782
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 103,
-   "profile": 60
+   "vision": 104,
+   "profile": 61
   }
  }
 }

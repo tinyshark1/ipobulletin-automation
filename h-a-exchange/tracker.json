@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11979,
+      "title": "Shaily Engineering Rallies 6%: Motilal Oswal Sets ₹4,074 Target & Valuation",
+      "link": "https://ipobulletin.com/2026/12/shaily-engineering-rallies-motilal-oswal.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-18 06:58:43 AM IST"
+    },
+    {
       "id": 11698,
       "title": "[LIVING UPDATE] APPL Containers IPO: Price Band ₹774–₹819, ₹307 Cr Issue & GMP Details",
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE94QkdnQzhBa2d6S3lCcGhLdm9rZDdsU25YYkpYSjVOVC0wV1ZLU0lITEM0Y2VxajNDZlJxTUU0XzhJSHZWOGZkRGczaFQ1YlNmOUNxeml5Yw?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/bank-england-holds-rate-what.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-17 12:58:39 PM IST"
-    },
-    {
-      "id": 11903,
-      "title": "Sensex Rebounds 650 Points: India-EU Trade Optimism & Banking Inflows",
-      "link": "https://ipobulletin.com/2026/12/sensex-rebounds-points-india-eu-trade.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-17 11:59:42 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-18 05:58:13 AM IST",
+  "last_updated_at": "2026-12-18 06:58:43 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-18 05:58:13 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-18 06:58:43 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-18T12:28:43+05:30",
+      "outcome": "published",
+      "reason": "#11979",
+      "run_id": "50244005519",
+      "run_number": "2606",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 162,
+        "posts": [
+          11979
+        ]
+      }
+    },
     {
       "at": "2026-12-18T11:28:13+05:30",
       "outcome": "published",
@@ -1248,25 +1267,6 @@
         "candidates": 131,
         "posts": [
           11594
-        ]
-      }
-    },
-    {
-      "at": "2026-12-14T17:29:00+05:30",
-      "outcome": "published",
-      "reason": "#11588",
-      "run_id": "49280627272",
-      "run_number": "2542",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 128,
-        "posts": [
-          11588
         ]
       }
     }

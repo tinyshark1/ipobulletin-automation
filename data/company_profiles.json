@@ -893,6 +893,12 @@
   "updated": "2026-11-23",
   "what_it_does": "forklift operators loading heavy steel beams and building materials inside a massive wholesale warehouse"
  },
+ "shaily engineering": {
+  "confidence": "high",
+  "sector": "plastics_manufacturing",
+  "updated": "2026-12-18",
+  "what_it_does": "industrial manufacturing plant with robotic injection molding machines producing precision plastic medical components"
+ },
  "shellz india": {
   "confidence": "high",
   "sector": "food_manufacturing",
