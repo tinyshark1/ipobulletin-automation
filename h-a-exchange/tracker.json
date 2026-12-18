@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-18 04:06:58 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-18T23:28:39+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'Svatantra Microfin IPO: ₹104–₹110 Band, Issue Size, Dates & DRHP Detai'",
+      "run_id": "50354892901",
+      "run_number": "2619",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 152
+      }
+    },
+    {
       "at": "2026-12-18T22:33:09+05:30",
       "outcome": "published",
       "reason": "#11256, #9076",
@@ -1249,25 +1265,6 @@
         "candidates": 154,
         "posts": [
           11670
-        ]
-      }
-    },
-    {
-      "at": "2026-12-15T14:28:47+05:30",
-      "outcome": "published",
-      "reason": "#11664",
-      "run_id": "49502394085",
-      "run_number": "2553",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 155,
-        "posts": [
-          11664
         ]
       }
     }
