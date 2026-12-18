@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-01T12:58:30",
-   "slug": "sensex-drops-pts-lakh-wiped",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0d13936b2b4d6367",
-   "story": "results",
-   "sector": "exchanges",
-   "scene_id": "sector:exchanges:0",
-   "setting": "in Bengaluru",
-   "shot": "medium shot",
-   "light": "warm tungsten interior light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SENSEX \u00b7 RESULTS"
-  },
-  {
    "date": "2026-12-01T13:59:18",
    "slug": "sebi-margin-system-overhaul-predictable",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "SMALL-CAP \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-18T02:59:17",
+   "slug": "goldenbricks-ipo-valuation-analysis-sector",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1c08382e1d0c06b4",
+   "story": "gmp",
+   "sector": "retail",
+   "scene_id": "story:gmp:1",
+   "setting": "in Jaipur",
+   "shot": "over-the-shoulder shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "GOLD \u00b7 GMP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 10.72
+  "2026-12": 10.787
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 160
+  "2026-12": 161
  },
- "provider_seq": 685,
+ "provider_seq": 686,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
