@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-01T15:59:08",
-   "slug": "singapore-airlines-infusion-air-india",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "80020990064be064",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:aviation",
-   "setting": "in Hyderabad",
-   "shot": "wide establishing shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a passenger jet taking off at sunset",
-   "hint_source": "keyword",
-   "hint_sector": "aviation",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SINGAPORE AIRLINES \u00b7 IPO"
-  },
-  {
    "date": "2026-12-01T16:01:34",
    "slug": "gift-city-retail-assets-hit",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SHAILY ENGINEERING \u00b7 SHARES"
+  },
+  {
+   "date": "2026-12-18T11:58:42",
+   "slug": "supreet-chemicals-ipo-issue-price",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2a9aba2326666763",
+   "story": "ipo_open",
+   "sector": "chemicals",
+   "scene_id": "product:chemicals",
+   "setting": "in Mumbai",
+   "shot": "over-the-shoulder shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a chemical plant with steel reactors, pipes and tanks under industrial lights",
+   "hint_source": "keyword",
+   "hint_sector": "chemicals",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SUPREET CHEMICALS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 10.854
+  "2026-12": 10.988
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 162
+  "2026-12": 164
  },
- "provider_seq": 687,
+ "provider_seq": 688,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0782
+  "2026-12": 0.079
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 104,
+   "vision": 106,
    "profile": 61
   }
  }
