@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-02T02:58:49",
-   "slug": "gift-nifty-slips-pts-130b",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "8d8d4bcecc4f4e4e",
-   "story": "market_wrap",
-   "sector": "exchanges",
-   "scene_id": "story:market_wrap:3",
-   "setting": "in Delhi NCR",
-   "shot": "close-up detail shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-12-02T04:04:54",
    "slug": "pre-ipo-shareholder-lock-in-sebi-rules",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ECO FUEL SYSTEMS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-18T14:58:22",
+   "slug": "jain-group-capex-what-bengal",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "72fddbb2db9d94d6",
+   "story": "ipo_open",
+   "sector": "infrastructure",
+   "scene_id": "product:real_estate",
+   "setting": "in Bengaluru",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a hand holding new house keys in front of a modern residential apartment building",
+   "hint_source": "keyword",
+   "hint_sector": "real_estate",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "JAIN GROUP CAPEX \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 11.055
+  "2026-12": 11.122
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 165
+  "2026-12": 166
  },
- "provider_seq": 689,
+ "provider_seq": 690,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.08
+  "2026-12": 0.0804
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 107,
+   "vision": 108,
    "profile": 62
   }
  }
