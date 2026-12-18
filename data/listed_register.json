@@ -1,4 +1,4 @@
-{"updated":"2026-12-17","sources":{"nse_main":{"ok":true,"fetched":"2026-12-17","rows":2656},"nse_sme":{"ok":true,"fetched":"2026-12-17","rows":588},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-12-18","sources":{"nse_main":{"ok":true,"fetched":"2026-12-18","rows":2658},"nse_sme":{"ok":true,"fetched":"2026-12-18","rows":588},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -243,6 +243,7 @@
 {"name":"ATLANTAA LIMITED","symbol":"ATLANTAA","exchange":"NSE","board":"main","listed":"2006-09-25","source":"nse_main","first_seen":null},
 {"name":"Atlanta Electricals Limited","symbol":"ATLANTAELE","exchange":"NSE","board":"main","listed":"2025-09-29","source":"nse_main","first_seen":null},
 {"name":"Atlas Cycles (Haryana) Limited","symbol":"ATLASCYCLE","exchange":"NSE","board":"main","listed":"1996-10-23","source":"nse_main","first_seen":null},
+{"name":"Atomberg Technologies Limited","symbol":"ATOMBERG","exchange":"NSE","board":"main","listed":"2026-12-18","source":"nse_main","first_seen":null},
 {"name":"Atul Limited","symbol":"ATUL","exchange":"NSE","board":"main","listed":"1998-05-06","source":"nse_main","first_seen":null},
 {"name":"Atul Auto Limited","symbol":"ATULAUTO","exchange":"NSE","board":"main","listed":"2013-06-26","source":"nse_main","first_seen":null},
 {"name":"AU Small Finance Bank Limited","symbol":"AUBANK","exchange":"NSE","board":"main","listed":"2017-07-10","source":"nse_main","first_seen":null},
@@ -1837,6 +1838,7 @@
 {"name":"Primo Chemicals Limited","symbol":"PRIMO","exchange":"NSE","board":"main","listed":"2025-04-22","source":"nse_main","first_seen":null},
 {"name":"Prince Pipes And Fittings Limited","symbol":"PRINCEPIPE","exchange":"NSE","board":"main","listed":"2019-12-30","source":"nse_main","first_seen":null},
 {"name":"Priority Jewels Limited","symbol":"PRIORITY","exchange":"NSE","board":"main","listed":"2026-09-04","source":"nse_main","first_seen":null},
+{"name":"Oravel Stays Limited","symbol":"PRISMOYO","exchange":"NSE","board":"main","listed":"2026-12-18","source":"nse_main","first_seen":null},
 {"name":"Prismx Global Ventures Limited","symbol":"PRISMX","exchange":"NSE","board":"main","listed":"2026-08-17","source":"nse_main","first_seen":null},
 {"name":"Priti International Limited","symbol":"PRITI","exchange":"NSE","board":"main","listed":"2022-03-02","source":"nse_main","first_seen":null},
 {"name":"Pritika Auto Industries Limited","symbol":"PRITIKAUTO","exchange":"NSE","board":"main","listed":"2021-08-10","source":"nse_main","first_seen":null},
