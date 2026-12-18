@@ -59,7 +59,7 @@
    "2026-12-17"
   ],
   "name": "Alps Digital Devices Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ADD&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ADD&series=SME&type=Past"
  },
  "anjalilabtech": {
   "dates": [
@@ -67,7 +67,7 @@
    "2026-12-22"
   ],
   "name": "Anjali Labtech Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ANJALILAB&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ANJALILAB&series=EQ&type=Active"
  },
  "aonesteels": {
   "dates": [
@@ -180,7 +180,7 @@
    "2026-12-17"
   ],
   "name": "Dasra Healthcare Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=DASRA&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=DASRA&series=SME&type=Past"
  },
  "eaaaalternatives": {
   "dates": [
@@ -447,7 +447,7 @@
    "2024-02-14"
   ],
   "name": "NDR InvIT Trust",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NDRINVIT&series=INVIT&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NDRINVIT&series=IV&type=Active"
  },
  "nityasgemsandjewellery": {
   "dates": [
