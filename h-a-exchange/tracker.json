@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11698,
+      "title": "[LIVING UPDATE] APPL Containers IPO: Price Band ₹774–₹819, ₹307 Cr Issue & GMP Details",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE94QkdnQzhBa2d6S3lCcGhLdm9rZDdsU25YYkpYSjVOVC0wV1ZLU0lITEM0Y2VxajNDZlJxTUU0XzhJSHZWOGZkRGczaFQ1YlNmOUNxeml5Yw?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-18 05:58:13 AM IST"
+    },
+    {
       "id": 11847,
       "title": "[LIVING UPDATE] NDR InvIT Trust IPO: ₹750 Cr Issue, Issue Size, Dates & DRHP Details",
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBabDRkcFpYNktieDhuUHJwTUJFdDRJcmZkQk1QY19OVVBGX3ZaRFBqYlBOeWM0TktOcThIT1dsaFBrTEU2YkttdjZLQmtaaUdnLXBsamtiRQ?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/sensex-rebounds-points-india-eu-trade.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-17 11:59:42 AM IST"
-    },
-    {
-      "id": 10908,
-      "title": "[LIVING UPDATE] Indian Rupee Dips to 92.28: Why US Dollar Pressure Halted Trade Surge",
-      "link": "https://www.thehindu.com/business/markets/rupee-rises-18-paise-to-9254-against-us-dollar/article71791103.ece",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-17 11:59:42 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-18 04:57:49 AM IST",
+  "last_updated_at": "2026-12-18 05:58:13 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-18 04:57:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-18 05:58:13 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-18T11:28:13+05:30",
+      "outcome": "published",
+      "reason": "#11698",
+      "run_id": "50236027942",
+      "run_number": "2605",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 153,
+        "posts": [
+          11698
+        ]
+      }
+    },
     {
       "at": "2026-12-18T10:27:49+05:30",
       "outcome": "published",
@@ -1248,26 +1267,6 @@
         "candidates": 128,
         "posts": [
           11588
-        ]
-      }
-    },
-    {
-      "at": "2026-12-14T16:30:11+05:30",
-      "outcome": "published",
-      "reason": "#11188, #11581",
-      "run_id": "49270202883",
-      "run_number": "2541",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 124,
-        "posts": [
-          11188,
-          11581
         ]
       }
     }
