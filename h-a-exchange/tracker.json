@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11847,
+      "title": "[LIVING UPDATE] NDR InvIT Trust IPO: ₹750 Cr Issue, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBabDRkcFpYNktieDhuUHJwTUJFdDRJcmZkQk1QY19OVVBGX3ZaRFBqYlBOeWM0TktOcThIT1dsaFBrTEU2YkttdjZLQmtaaUdnLXBsamtiRQ?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-18 04:57:49 AM IST"
+    },
+    {
       "id": 11958,
       "title": "Goldenbricks IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://ipobulletin.com/2026/12/goldenbricks-ipo-valuation-analysis-sector.html",
@@ -98,21 +105,33 @@
       "link": "https://www.thehindu.com/business/markets/rupee-rises-18-paise-to-9254-against-us-dollar/article71791103.ece",
       "environment": "cloud (github-actions)",
       "time": "2026-12-17 11:59:42 AM IST"
-    },
-    {
-      "id": 11896,
-      "title": "Quick Heal Share Surge: Inside the ₹31-Cr Block Deal & 115% AI Stock Rally",
-      "link": "https://ipobulletin.com/2026/12/quick-heal-share-surge-inside.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-17 10:59:04 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-18 02:59:24 AM IST",
+  "last_updated_at": "2026-12-18 04:57:49 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-18 02:59:24 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-18 04:57:49 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-18T10:27:49+05:30",
+      "outcome": "published",
+      "reason": "#11847",
+      "run_id": "50228388356",
+      "run_number": "2604",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 169,
+        "posts": [
+          11847
+        ]
+      }
+    },
     {
       "at": "2026-12-18T09:36:33+05:30",
       "outcome": "published",
@@ -1249,27 +1268,6 @@
         "posts": [
           11188,
           11581
-        ]
-      }
-    },
-    {
-      "at": "2026-12-14T15:29:45+05:30",
-      "outcome": "published",
-      "reason": "#11574",
-      "run_id": "49259543738",
-      "run_number": "2540",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [
-          11571
-        ],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 118,
-        "posts": [
-          11574
         ]
       }
     }
