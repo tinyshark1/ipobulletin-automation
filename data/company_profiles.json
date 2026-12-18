@@ -1049,6 +1049,12 @@
   "updated": "2026-10-17",
   "what_it_does": "traders in a busy financial exchange, watching multiple screens with charts and data, talking on phones"
  },
+ "us markets earnings watch": {
+  "confidence": "high",
+  "sector": "automotive_manufacturing",
+  "updated": "2026-12-18",
+  "what_it_does": "recreational vehicles on an assembly line with workers inspecting motorhome interiors"
+ },
  "us stocks face fed policy test": {
   "confidence": "high",
   "sector": "financial_services",

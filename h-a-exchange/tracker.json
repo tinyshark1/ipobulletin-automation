@@ -2,6 +2,34 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12034,
+      "title": "IPO Minimum Subscription Rule: What Happens When an Issue Misses 90% Target",
+      "link": "https://ipobulletin.com/2026/12/ipo-minimum-subscription-rule-what.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-18 04:06:58 PM IST"
+    },
+    {
+      "id": 9076,
+      "title": "[LIVING UPDATE] SEBI Confidential Pre-Filing Route: How It Works, Timelines & Retail Impact",
+      "link": "https://ipobulletin.com/research-desk/confidential-pre-filing-route-20261122",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-18 04:06:58 PM IST"
+    },
+    {
+      "id": 12031,
+      "title": "US Markets Earnings Watch: Carnival, Darden & Winnebago Q1 Prints in Focus",
+      "link": "https://ipobulletin.com/2026/12/us-markets-earnings-watch-carnival.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-18 04:06:58 PM IST"
+    },
+    {
+      "id": 11256,
+      "title": "[LIVING UPDATE] Svatantra Microfin IPO Closes: QIBs Bid 5.06x in ₹2,115 Cr Issue",
+      "link": "https://www.business-standard.com/markets/ipo/svatantra-microfin-sets-104-110-price-band-for-ipo-opening-december-16-126121101120_1.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-18 04:06:58 PM IST"
+    },
+    {
       "id": 12025,
       "title": "Jain Group ₹900 Cr Capex: What Bengal Realty Push Signals for Sector",
       "link": "https://ipobulletin.com/2026/12/jain-group-capex-what-bengal.html",
@@ -77,42 +105,36 @@
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE94QkdnQzhBa2d6S3lCcGhLdm9rZDdsU25YYkpYSjVOVC0wV1ZLU0lITEM0Y2VxajNDZlJxTUU0XzhJSHZWOGZkRGczaFQ1YlNmOUNxeml5Yw?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-18 05:58:13 AM IST"
-    },
-    {
-      "id": 11847,
-      "title": "[LIVING UPDATE] NDR InvIT Trust IPO: ₹750 Cr Issue, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBabDRkcFpYNktieDhuUHJwTUJFdDRJcmZkQk1QY19OVVBGX3ZaRFBqYlBOeWM0TktOcThIT1dsaFBrTEU2YkttdjZLQmtaaUdnLXBsamtiRQ?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-18 04:57:49 AM IST"
-    },
-    {
-      "id": 11958,
-      "title": "Goldenbricks IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://ipobulletin.com/2026/12/goldenbricks-ipo-valuation-analysis-sector.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-18 02:59:24 AM IST"
-    },
-    {
-      "id": 11943,
-      "title": "Small-Cap Rally: Board to Consider Bonus Issue & Dividend on Dec 23",
-      "link": "https://ipobulletin.com/2026/12/small-cap-rally-board-consider-bonus.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-17 06:00:42 PM IST"
-    },
-    {
-      "id": 11941,
-      "title": "Rupee Drops to 92.28 vs US Dollar: Currency Drivers & Forex Outlook",
-      "link": "https://ipobulletin.com/2026/12/rupee-drops-vs-us-dollar.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-17 06:00:42 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-18 02:58:28 PM IST",
+  "last_updated_at": "2026-12-18 04:06:58 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-18 02:58:28 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-18 04:06:58 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-18T21:36:58+05:30",
+      "outcome": "published",
+      "reason": "#11256, #12031, #9076, #12034",
+      "run_id": "50332189197",
+      "run_number": "2617",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 156,
+        "posts": [
+          11256,
+          12031,
+          9076,
+          12034
+        ]
+      }
+    },
     {
       "at": "2026-12-18T20:28:28+05:30",
       "outcome": "published",
@@ -1245,25 +1267,6 @@
         "candidates": 157,
         "posts": [
           11657
-        ]
-      }
-    },
-    {
-      "at": "2026-12-15T12:29:21+05:30",
-      "outcome": "published",
-      "reason": "#11651",
-      "run_id": "49483535064",
-      "run_number": "2551",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 151,
-        "posts": [
-          11651
         ]
       }
     }

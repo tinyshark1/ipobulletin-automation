@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-02T04:04:54",
-   "slug": "pre-ipo-shareholder-lock-in-sebi-rules",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "f3375654c9d8c5a3",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "sector:exchanges:0",
-   "setting": "in Pune",
-   "shot": "over-the-shoulder shot",
-   "light": "window light with gentle shadows",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-12-02T06:58:47",
    "slug": "vodafone-idea-share-price-nomura",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "JAIN GROUP CAPEX \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-18T15:59:43",
+   "slug": "us-markets-earnings-watch-carnival",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "17d3d395e36f3d7f",
+   "story": "results",
+   "sector": "exchanges",
+   "scene_id": "product:automotive_manufacturing",
+   "setting": "in Indore",
+   "shot": "over-the-shoulder shot",
+   "light": "warm tungsten interior light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "recreational vehicles on an assembly line with workers inspecting motorhome interiors",
+   "hint_source": "profile",
+   "hint_sector": "automotive_manufacturing",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "US MARKETS EARNINGS WATCH \u00b7 Q1 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 11.122
+  "2026-12": 11.189
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 166
+  "2026-12": 167
  },
- "provider_seq": 690,
+ "provider_seq": 691,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0804
+  "2026-12": 0.0814
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 108,
-   "profile": 62
+   "vision": 109,
+   "profile": 63
   }
  }
 }
