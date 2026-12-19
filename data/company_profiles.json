@@ -965,6 +965,12 @@
   "updated": "2026-10-15",
   "what_it_does": "software developers coding at workstations in an open-plan office"
  },
+ "sterlite technologies": {
+  "confidence": "high",
+  "sector": "telecom",
+  "updated": "2026-12-19",
+  "what_it_does": "technicians testing optical fiber cables and server racks in a modern telecom manufacturing facility"
+ },
  "stock market trends vs price noise": {
   "confidence": "high",
   "sector": "financial_markets",

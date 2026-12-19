@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12087,
+      "title": "Sterlite Technologies: Why Stock Fell 35% After 415% YTD Surge in 2026",
+      "link": "https://ipobulletin.com/2026/12/sterlite-technologies-stock-fell-ytd.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-19 08:00:04 AM IST"
+    },
+    {
+      "id": 11188,
+      "title": "[LIVING UPDATE] Sillverton Industries IPO: ₹425 Cr Issue Subscribed 3x, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-19 08:00:04 AM IST"
+    },
+    {
       "id": 12080,
       "title": "Bitcoin Dip-Buying Trends: Why 2026 Sell-Offs Saw Buyers Outnumber Sellers",
       "link": "https://ipobulletin.com/2026/12/bitcoin-dip-buying-trends-sell-offs-saw.html",
@@ -91,28 +105,34 @@
       "link": "https://www.business-standard.com/markets/ipo/svatantra-microfin-sets-104-110-price-band-for-ipo-opening-december-16-126121101120_1.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-18 04:06:58 PM IST"
-    },
-    {
-      "id": 12025,
-      "title": "Jain Group ₹900 Cr Capex: What Bengal Realty Push Signals for Sector",
-      "link": "https://ipobulletin.com/2026/12/jain-group-capex-what-bengal.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-18 02:58:28 PM IST"
-    },
-    {
-      "id": 11441,
-      "title": "[LIVING UPDATE] Ujin Pharma IPO: Issue Opens Dec 17, Offer Structure, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5wS3lFaEFHSm14ci1WTklGWG9kd1BONlAxTk0wdHNpeTlORTk4MDZZeFI2VXZsdEJtY28tQWF0OVhPcU11ZTVWel9qZVdja3kxbmc?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-18 02:58:28 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-19 06:58:49 AM IST",
+  "last_updated_at": "2026-12-19 08:00:04 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 06:58:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 08:00:04 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-19T13:30:04+05:30",
+      "outcome": "published",
+      "reason": "#11188, #12087",
+      "run_id": "50462422911",
+      "run_number": "2628",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 142,
+        "posts": [
+          11188,
+          12087
+        ]
+      }
+    },
     {
       "at": "2026-12-19T12:28:50+05:30",
       "outcome": "published",
@@ -1240,27 +1260,6 @@
         "candidates": 166,
         "posts": [
           10157,
-          9028
-        ]
-      }
-    },
-    {
-      "at": "2026-12-15T22:36:42+05:30",
-      "outcome": "published",
-      "reason": "#10157, #11719, #9028",
-      "run_id": "49595907807",
-      "run_number": "2561",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 7,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 169,
-        "posts": [
-          10157,
-          11719,
           9028
         ]
       }
