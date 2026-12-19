@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11441,
+      "title": "[LIVING UPDATE] Ujin Pharma IPO: Issue Opens Dec 17, Offer Structure, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5wS3lFaEFHSm14ci1WTklGWG9kd1BONlAxTk0wdHNpeTlORTk4MDZZeFI2VXZsdEJtY28tQWF0OVhPcU11ZTVWel9qZVdja3kxbmc?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-19 10:57:57 AM IST"
+    },
+    {
       "id": 11241,
       "title": "[LIVING UPDATE] Hotel Polo Towers IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9nOTBoQ055QVRodDJ2cGdpczhJUWxFX3RYMFdpRUpQS0VTSXhTVklVUHFFWWhva0JHbmtBY0ZKanZVN2Y3SktwTWxISVZ3MHd0bllmV1lIclRjMzc2U1VOclpoN3lHWFNrN3hB?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/ipo-minimum-subscription-rule-what.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-18 04:06:58 PM IST"
-    },
-    {
-      "id": 9076,
-      "title": "[LIVING UPDATE] SEBI Confidential Pre-Filing Route: How It Works, Timelines & Retail Impact",
-      "link": "https://ipobulletin.com/research-desk/confidential-pre-filing-route-20261122",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-18 04:06:58 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-19 09:57:53 AM IST",
+  "last_updated_at": "2026-12-19 10:57:57 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 09:57:53 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 10:57:57 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-19T16:27:57+05:30",
+      "outcome": "published",
+      "reason": "#11441",
+      "run_id": "50478867896",
+      "run_number": "2631",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 148,
+        "posts": [
+          11441
+        ]
+      }
+    },
     {
       "at": "2026-12-19T15:27:53+05:30",
       "outcome": "published",
@@ -1239,26 +1258,6 @@
           11256,
           11188,
           11751
-        ]
-      }
-    },
-    {
-      "at": "2026-12-16T08:30:13+05:30",
-      "outcome": "published",
-      "reason": "#11256, #11743",
-      "run_id": "49705842786",
-      "run_number": "2565",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 164,
-        "posts": [
-          11256,
-          11743
         ]
       }
     }
