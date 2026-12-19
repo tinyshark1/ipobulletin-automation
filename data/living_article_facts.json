@@ -461,18 +461,18 @@
     "updated_at": "2026-12-11T20:27:41.605727+05:30"
   },
   "11677": {
-    "hash": "8ccd37cae265c22cffecb5e715fb8a59f74fa66df978331ba12222171a64e4ad",
+    "hash": "9c0ba612640c64e3511f0b4365c9d00f394f679eb0da56e42e92ba5032b44116",
     "facts": {
-      "milestone": "subscription-update",
-      "total_sub": "1.33x",
+      "milestone": "awaiting-listing",
+      "total_sub": "0.00x",
       "qib_sub": "0.00x",
       "nii_sub": "0.00x",
       "registrar": "Cameo Corporate Services Limited",
       "price_band": "{'min': 112.0, 'max': 118.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
-      "reason": "Active issue open for subscription (15 Dec – 17 Dec 2026)"
+      "reason": "Issue closed, awaiting allotment and listing"
     },
-    "updated_at": "2026-12-16T10:27:49.866369+05:30"
+    "updated_at": "2026-12-19T19:03:01.881220+05:30"
   },
   "11670": {
     "hash": "32a57a98db5d1ac681c07f23916cea7d9f6b059f78920721c528578b80d54abe",
