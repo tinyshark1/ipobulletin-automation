@@ -1,4 +1,4 @@
-{"updated":"2026-12-18","sources":{"nse_main":{"ok":true,"fetched":"2026-12-18","rows":2658},"nse_sme":{"ok":true,"fetched":"2026-12-18","rows":588},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-12-19","sources":{"nse_main":{"ok":true,"fetched":"2026-12-19","rows":2658},"nse_sme":{"ok":true,"fetched":"2026-12-19","rows":588},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
