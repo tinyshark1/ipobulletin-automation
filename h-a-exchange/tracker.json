@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11847,
+      "title": "[LIVING UPDATE] NDR InvIT Trust IPO: ₹750 Cr Issue, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBabDRkcFpYNktieDhuUHJwTUJFdDRJcmZkQk1QY19OVVBGX3ZaRFBqYlBOeWM0TktOcThIT1dsaFBrTEU2YkttdjZLQmtaaUdnLXBsamtiRQ?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-19 04:57:41 AM IST"
+    },
+    {
       "id": 12062,
       "title": "FPI Capital Rotation: Why Global Funds Are Pivoting Beyond AI to India",
       "link": "https://ipobulletin.com/2026/12/fpi-capital-rotation-global-funds.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9nOTBoQ055QVRodDJ2cGdpczhJUWxFX3RYMFdpRUpQS0VTSXhTVklVUHFFWWhva0JHbmtBY0ZKanZVN2Y3SktwTWxISVZ3MHd0bllmV1lIclRjMzc2U1VOclpoN3lHWFNrN3hB?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-18 10:57:41 AM IST"
-    },
-    {
-      "id": 11950,
-      "title": "[LIVING UPDATE] Harit Industries IPO: Bidding Window, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPajYyek1sb294ZEZKT1BIcHRMTTZfRVBOcVRvUWtsSDJvejdYUmlkN0JRWXNDM1FUOGZmcVIxVTAwTVNncy1EOE9UMXNkcHZDXzl4MDEzMVBBQnlVaDFhVjdTU2Jnd015VHREa2VtVWlOUVE0LWhlcWo4bnQ4Ri0waVo5Yw?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-18 09:57:30 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-19 03:58:44 AM IST",
+  "last_updated_at": "2026-12-19 04:57:41 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 03:58:44 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 04:57:41 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-19T10:27:41+05:30",
+      "outcome": "published",
+      "reason": "#11847",
+      "run_id": "50446017609",
+      "run_number": "2624",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 143,
+        "posts": [
+          11847
+        ]
+      }
+    },
     {
       "at": "2026-12-19T09:28:44+05:30",
       "outcome": "published",
@@ -1244,25 +1263,6 @@
         "candidates": 169,
         "posts": [
           11698
-        ]
-      }
-    },
-    {
-      "at": "2026-12-15T18:28:54+05:30",
-      "outcome": "published",
-      "reason": "#11692",
-      "run_id": "49545139547",
-      "run_number": "2557",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 166,
-        "posts": [
-          11692
         ]
       }
     }
