@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11241,
+      "title": "[LIVING UPDATE] Hotel Polo Towers IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9nOTBoQ055QVRodDJ2cGdpczhJUWxFX3RYMFdpRUpQS0VTSXhTVklVUHFFWWhva0JHbmtBY0ZKanZVN2Y3SktwTWxISVZ3MHd0bllmV1lIclRjMzc2U1VOclpoN3lHWFNrN3hB?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-19 09:57:53 AM IST"
+    },
+    {
       "id": 11950,
       "title": "[LIVING UPDATE] Harit Industries IPO: Bidding Window, Issue Size, Dates & DRHP Details",
       "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPajYyek1sb294ZEZKT1BIcHRMTTZfRVBOcVRvUWtsSDJvejdYUmlkN0JRWXNDM1FUOGZmcVIxVTAwTVNncy1EOE9UMXNkcHZDXzl4MDEzMVBBQnlVaDFhVjdTU2Jnd015VHREa2VtVWlOUVE0LWhlcWo4bnQ4Ri0waVo5Yw?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/confidential-pre-filing-route-20261122",
       "environment": "cloud (github-actions)",
       "time": "2026-12-18 04:06:58 PM IST"
-    },
-    {
-      "id": 12031,
-      "title": "US Markets Earnings Watch: Carnival, Darden & Winnebago Q1 Prints in Focus",
-      "link": "https://ipobulletin.com/2026/12/us-markets-earnings-watch-carnival.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-18 04:06:58 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-19 08:57:44 AM IST",
+  "last_updated_at": "2026-12-19 09:57:53 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 08:57:44 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 09:57:53 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-19T15:27:53+05:30",
+      "outcome": "published",
+      "reason": "#11241",
+      "run_id": "50473376838",
+      "run_number": "2630",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 148,
+        "posts": [
+          11241
+        ]
+      }
+    },
     {
       "at": "2026-12-19T14:27:44+05:30",
       "outcome": "published",
@@ -1240,26 +1259,6 @@
         "posts": [
           11256,
           11743
-        ]
-      }
-    },
-    {
-      "at": "2026-12-16T07:29:54+05:30",
-      "outcome": "published",
-      "reason": "#11405, #11736",
-      "run_id": "49697125095",
-      "run_number": "2564",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 159,
-        "posts": [
-          11405,
-          11736
         ]
       }
     }
