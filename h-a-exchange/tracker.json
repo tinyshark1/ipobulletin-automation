@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11698,
+      "title": "[LIVING UPDATE] APPL Containers IPO: Price Band ₹774–₹819, ₹307 Cr Issue & GMP Details",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE94QkdnQzhBa2d6S3lCcGhLdm9rZDdsU25YYkpYSjVOVC0wV1ZLU0lITEM0Y2VxajNDZlJxTUU0XzhJSHZWOGZkRGczaFQ1YlNmOUNxeml5Yw?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-19 05:57:45 AM IST"
+    },
+    {
       "id": 11847,
       "title": "[LIVING UPDATE] NDR InvIT Trust IPO: ₹750 Cr Issue, Issue Size, Dates & DRHP Details",
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBabDRkcFpYNktieDhuUHJwTUJFdDRJcmZkQk1QY19OVVBGX3ZaRFBqYlBOeWM0TktOcThIT1dsaFBrTEU2YkttdjZLQmtaaUdnLXBsamtiRQ?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/supreet-chemicals-ipo-issue-price.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-18 11:58:47 AM IST"
-    },
-    {
-      "id": 11241,
-      "title": "[LIVING UPDATE] Hotel Polo Towers IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9nOTBoQ055QVRodDJ2cGdpczhJUWxFX3RYMFdpRUpQS0VTSXhTVklVUHFFWWhva0JHbmtBY0ZKanZVN2Y3SktwTWxISVZ3MHd0bllmV1lIclRjMzc2U1VOclpoN3lHWFNrN3hB?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-18 10:57:41 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-19 04:57:41 AM IST",
+  "last_updated_at": "2026-12-19 05:57:45 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 04:57:41 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 05:57:45 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-19T11:27:45+05:30",
+      "outcome": "published",
+      "reason": "#11698",
+      "run_id": "50451523181",
+      "run_number": "2625",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 142,
+        "posts": [
+          11698
+        ]
+      }
+    },
     {
       "at": "2026-12-19T10:27:41+05:30",
       "outcome": "published",
@@ -1244,25 +1263,6 @@
         "posts": [
           11677,
           11706
-        ]
-      }
-    },
-    {
-      "at": "2026-12-15T19:30:05+05:30",
-      "outcome": "published",
-      "reason": "#11698",
-      "run_id": "49556679025",
-      "run_number": "2558",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 169,
-        "posts": [
-          11698
         ]
       }
     }
