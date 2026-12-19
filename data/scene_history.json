@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-02T12:59:05",
-   "slug": "warren-buffett-s-trillion-empire",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "33a96d48d1133b19",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:financial_services",
-   "setting": "in Lucknow",
-   "shot": "close-up detail shot",
-   "light": "bright midday light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "portfolio managers around a conference table reviewing financial charts on laptops",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "WARREN BUFFETT'S TRILLION EMPI \u00b7 IPO"
-  },
-  {
    "date": "2026-12-02T13:58:44",
    "slug": "spinny-ipo-tech-team-restructuring",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "STERLITE TECHNOLOGIES \u00b7 SHARES UP"
+  },
+  {
+   "date": "2026-12-19T13:00:11",
+   "slug": "bse-momentum-equities-gain-up",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "549c993c8e263a39",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:medical_devices",
+   "setting": "in Delhi NCR",
+   "shot": "close-up detail shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "medical technicians in cleanroom assembling intravenous plastic catheters and syringes using automated manufacturing equipment",
+   "hint_source": "profile",
+   "hint_sector": "medical_devices",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BSE 500 MOMENTUM: 9 EQUITIES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 11.457
+  "2026-12": 11.524
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 171
+  "2026-12": 172
  },
- "provider_seq": 695,
+ "provider_seq": 696,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0842
+  "2026-12": 0.0852
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 113,
-   "profile": 65
+   "vision": 114,
+   "profile": 66
   }
  }
 }

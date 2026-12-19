@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12113,
+      "title": "BSE 500 Momentum: 9 Equities Gain Up to 18.28% Over 5 Sessions",
+      "link": "https://ipobulletin.com/2026/12/bse-momentum-equities-gain-up.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-19 01:00:16 PM IST"
+    },
+    {
+      "id": 11685,
+      "title": "[LIVING UPDATE] Patanjali Foods Share Buyback Put on Hold: ₹965 Cr Plan, SEBI Norms & Impact",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-among-5-stocks-that-hit-52-week-lows-and-slipped-up-to-22-in-a-month/slideshow/136756806.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-19 01:00:16 PM IST"
+    },
+    {
+      "id": 11188,
+      "title": "[LIVING UPDATE] Sillverton Industries IPO: ₹425 Cr Issue Booked 3x, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-19 01:00:16 PM IST"
+    },
+    {
       "id": 12105,
       "title": "RBI Repo Rate at 6%: What MPC Minutes Signal for Bank FDs, EMIs & Equities",
       "link": "https://ipobulletin.com/2026/12/rbi-repo-rate-what-mpc.html",
@@ -84,35 +105,35 @@
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBabDRkcFpYNktieDhuUHJwTUJFdDRJcmZkQk1QY19OVVBGX3ZaRFBqYlBOeWM0TktOcThIT1dsaFBrTEU2YkttdjZLQmtaaUdnLXBsamtiRQ?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-19 04:57:41 AM IST"
-    },
-    {
-      "id": 12062,
-      "title": "FPI Capital Rotation: Why Global Funds Are Pivoting Beyond AI to India",
-      "link": "https://ipobulletin.com/2026/12/fpi-capital-rotation-global-funds.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-19 03:58:44 AM IST"
-    },
-    {
-      "id": 12057,
-      "title": "US Stocks Post 3-Day Gain: Micron Fall Stalls Semiconductor Rally",
-      "link": "https://ipobulletin.com/2026/12/us-stocks-post-3-day-gain.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-19 02:59:25 AM IST"
-    },
-    {
-      "id": 12051,
-      "title": "Atomberg Lists at 31% Premium: Post-Listing Surge & Peer Valuation Review",
-      "link": "https://ipobulletin.com/2026/12/atomberg-lists-premium-post-listing-surge.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-19 01:59:34 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-19 11:59:24 AM IST",
+  "last_updated_at": "2026-12-19 01:00:16 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 11:59:24 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 01:00:16 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-19T18:30:16+05:30",
+      "outcome": "published",
+      "reason": "#11188, #11685, #12113",
+      "run_id": "50490054286",
+      "run_number": "2633",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 141,
+        "posts": [
+          11188,
+          11685,
+          12113
+        ]
+      }
+    },
     {
       "at": "2026-12-19T17:29:24+05:30",
       "outcome": "published",
@@ -1238,25 +1259,6 @@
         "candidates": 167,
         "posts": [
           11670
-        ]
-      }
-    },
-    {
-      "at": "2026-12-16T10:27:53+05:30",
-      "outcome": "published",
-      "reason": "#11677",
-      "run_id": "49722283209",
-      "run_number": "2567",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 173,
-        "posts": [
-          11677
         ]
       }
     }

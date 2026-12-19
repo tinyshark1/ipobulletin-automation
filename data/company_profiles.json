@@ -179,6 +179,12 @@
   "updated": "2026-12-05",
   "what_it_does": "financial traders at computer workstations monitoring stock market charts and ticker data on multiple monitors"
  },
+ "bse 500 momentum 9 equities": {
+  "confidence": "high",
+  "sector": "medical_devices",
+  "updated": "2026-12-19",
+  "what_it_does": "medical technicians in cleanroom assembling intravenous plastic catheters and syringes using automated manufacturing equipment"
+ },
  "carlsberg india": {
   "confidence": "high",
   "sector": "beverages",
