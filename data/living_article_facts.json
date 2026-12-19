@@ -561,10 +561,10 @@
     "updated_at": "2026-12-19T10:27:38.714473+05:30"
   },
   "11950": {
-    "hash": "d6f06f6eaa5ce9dbf36ddd006f438be9c2905e21870538836338a7be6d991bea",
+    "hash": "702534d811a1060b3756df7b12c5cc248f27383b01bda27f0fd1dc193403ba8b",
     "facts": {
       "milestone": "subscription-update",
-      "total_sub": "1.19x",
+      "total_sub": "1.51x",
       "qib_sub": "0.00x",
       "nii_sub": "0.00x",
       "registrar": "Bigshare Services Private Limited",
@@ -572,6 +572,6 @@
       "issue_size": "{'shares': None, 'amount': None} Cr",
       "reason": "Active issue open for subscription (17 Dec – 21 Dec 2026)"
     },
-    "updated_at": "2026-12-18T15:27:28.426709+05:30"
+    "updated_at": "2026-12-19T14:27:41.810216+05:30"
   }
 }
