@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-18T20:10:13.998886+05:30",
-    "last_call_timestamp": "2026-12-18T20:10:13.998886+05:30",
-    "calls_today": 3,
-    "call_date_ist": "2026-12-18",
+    "updated_at": "2026-12-19T11:39:13.701174+05:30",
+    "last_call_timestamp": "2026-12-19T11:39:13.701174+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-12-19",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,11 +12,11 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 9,
+      "ipos": 7,
       "gmp": 7
     },
-    "calendar_date_ist": "2026-12-18",
-    "calendar_updated_at": "2026-12-18T12:00:45.143433+05:30",
+    "calendar_date_ist": "2026-12-19",
+    "calendar_updated_at": "2026-12-19T11:38:11.701174+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
@@ -35,8 +35,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 814,
-        "updated_at": "2026-12-18T14:18:10.000000Z",
-        "updated_at_label": "18 Dec 2026, 07:48 PM IST"
+        "updated_at": "2026-12-19T05:54:10.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       }
     },
     {
@@ -54,8 +54,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 77.5,
-        "updated_at": "2026-12-18T14:18:20.000000Z",
-        "updated_at_label": "18 Dec 2026, 07:48 PM IST"
+        "updated_at": "2026-12-19T05:54:17.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       }
     },
     {
@@ -68,13 +68,13 @@
       "price_band": "404-425",
       "issue_price": "425",
       "gmp": {
-        "price": "90",
-        "percentage": "21.18",
+        "price": "91",
+        "percentage": "21.41",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 515,
-        "updated_at": "2026-12-18T14:18:09.000000Z",
-        "updated_at_label": "18 Dec 2026, 07:48 PM IST"
+        "estimated_listing_price": 516,
+        "updated_at": "2026-12-19T05:54:09.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       }
     },
     {
@@ -92,8 +92,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 158.5,
-        "updated_at": "2026-12-18T14:18:08.000000Z",
-        "updated_at_label": "18 Dec 2026, 07:48 PM IST"
+        "updated_at": "2026-12-19T05:54:08.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       }
     },
     {
@@ -111,8 +111,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 268,
-        "updated_at": "2026-12-18T14:18:08.000000Z",
-        "updated_at_label": "18 Dec 2026, 07:48 PM IST"
+        "updated_at": "2026-12-19T05:54:07.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       }
     },
     {
@@ -130,8 +130,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 843,
-        "updated_at": "2026-12-18T14:18:07.000000Z",
-        "updated_at_label": "18 Dec 2026, 07:48 PM IST"
+        "updated_at": "2026-12-19T05:54:07.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       }
     },
     {
@@ -144,13 +144,13 @@
       "price_band": "114-120",
       "issue_price": "120",
       "gmp": {
-        "price": "3",
-        "percentage": "2.50",
+        "price": "1",
+        "percentage": "0.83",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 123,
-        "updated_at": "2026-12-18T14:18:19.000000Z",
-        "updated_at_label": "18 Dec 2026, 07:48 PM IST"
+        "estimated_listing_price": 121,
+        "updated_at": "2026-12-19T05:54:16.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       }
     }
   ],
@@ -180,15 +180,15 @@
       "lot_size": 27,
       "min_investment": 14553,
       "gmp": {
-        "price": "303",
-        "percentage": "56.22",
+        "price": "275",
+        "percentage": "51.02",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 842,
-        "updated_at": "2026-12-17T03:30:17.000000Z",
-        "updated_at_label": "17 Dec 2026, 09:00 AM IST"
+        "estimated_listing_price": 814,
+        "updated_at": "2026-12-19T05:54:10.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       },
-      "subscription_total": "0.98",
+      "subscription_total": "2.91",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -220,15 +220,15 @@
       "lot_size": 1600,
       "min_investment": 120000,
       "gmp": {
-        "price": "0",
-        "percentage": "0.00",
+        "price": "2.5",
+        "percentage": "3.33",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 75,
-        "updated_at": "2026-12-17T03:30:18.000000Z",
-        "updated_at_label": "17 Dec 2026, 09:00 AM IST"
+        "estimated_listing_price": 77.5,
+        "updated_at": "2026-12-19T05:54:17.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       },
-      "subscription_total": "0.21",
+      "subscription_total": "1.68",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -260,15 +260,15 @@
       "lot_size": 35,
       "min_investment": 14875,
       "gmp": {
-        "price": "90",
-        "percentage": "21.18",
+        "price": "91",
+        "percentage": "21.41",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 515,
-        "updated_at": "2026-12-17T03:30:17.000000Z",
-        "updated_at_label": "17 Dec 2026, 09:00 AM IST"
+        "estimated_listing_price": 516,
+        "updated_at": "2026-12-19T05:54:09.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       },
-      "subscription_total": "1.32",
+      "subscription_total": "2.32",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -300,15 +300,15 @@
       "lot_size": 90,
       "min_investment": 13770,
       "gmp": {
-        "price": "5",
-        "percentage": "3.27",
+        "price": "5.5",
+        "percentage": "3.59",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 158,
-        "updated_at": "2026-12-17T03:30:17.000000Z",
-        "updated_at_label": "17 Dec 2026, 09:00 AM IST"
+        "estimated_listing_price": 158.5,
+        "updated_at": "2026-12-19T05:54:08.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       },
-      "subscription_total": "0.52",
+      "subscription_total": "1.41",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -345,10 +345,10 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 268,
-        "updated_at": "2026-12-17T03:30:17.000000Z",
-        "updated_at_label": "17 Dec 2026, 09:00 AM IST"
+        "updated_at": "2026-12-19T05:54:07.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       },
-      "subscription_total": "0.08",
+      "subscription_total": "0.09",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -380,15 +380,15 @@
       "lot_size": 18,
       "min_investment": 14742,
       "gmp": {
-        "price": "26",
-        "percentage": "3.17",
+        "price": "24",
+        "percentage": "2.93",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 845,
-        "updated_at": "2026-12-17T03:30:16.000000Z",
-        "updated_at_label": "17 Dec 2026, 09:00 AM IST"
+        "estimated_listing_price": 843,
+        "updated_at": "2026-12-19T05:54:07.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       },
-      "subscription_total": "3.47",
+      "subscription_total": "3.73",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -420,13 +420,13 @@
       "lot_size": 1200,
       "min_investment": 144000,
       "gmp": {
-        "price": "0",
-        "percentage": "0.00",
+        "price": "1",
+        "percentage": "0.83",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 120,
-        "updated_at": "2026-12-17T03:30:18.000000Z",
-        "updated_at_label": "17 Dec 2026, 09:00 AM IST"
+        "estimated_listing_price": 121,
+        "updated_at": "2026-12-19T05:54:16.000000Z",
+        "updated_at_label": "19 Dec 2026, 11:24 AM IST"
       },
       "subscription_total": "0",
       "listing_price": null,
@@ -434,86 +434,6 @@
       "cmp": null,
       "current_gain_percent": null,
       "web_url": "https://www.ipoguru.in/ipo/harit-industries-sme-ipo"
-    },
-    {
-      "slug": "sillverton-industries-ipo",
-      "name": "Sillverton Industries",
-      "display_name": "Sillverton Industries",
-      "type": "Mainboard",
-      "sub_type": "Equity",
-      "sector": "Forest Materials",
-      "industry": "Paper & Paper Products",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "is_listed": false,
-      "logo": "https://www.ipoguru.in/storage/logos/sillverton-industries-ipo.webp",
-      "open_date": "2026-12-16",
-      "close_date": "2026-12-18",
-      "allotment_date": "2026-12-21",
-      "listing_date": "2026-12-23",
-      "price_band": "68-72",
-      "price_min": 68,
-      "price_max": 72,
-      "issue_price": "72",
-      "issue_size": "425",
-      "lot_size": 208,
-      "min_investment": 14976,
-      "gmp": {
-        "price": "6",
-        "percentage": "8.33",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 78,
-        "updated_at": "2026-12-17T03:30:15.000000Z",
-        "updated_at_label": "17 Dec 2026, 09:00 AM IST"
-      },
-      "subscription_total": "3.13",
-      "listing_price": null,
-      "listing_gain_percent": null,
-      "cmp": null,
-      "current_gain_percent": null,
-      "web_url": "https://www.ipoguru.in/ipo/sillverton-industries-ipo"
-    },
-    {
-      "slug": "svatantra-microfin-ipo",
-      "name": "Svatantra Microfin",
-      "display_name": "Svatantra Microfin",
-      "type": "Mainboard",
-      "sub_type": "Equity",
-      "sector": "Financial Services",
-      "industry": "Microfinance Institutions",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "is_listed": false,
-      "logo": "https://www.ipoguru.in/storage/company_logos/5107-d8da04c7748b.webp",
-      "open_date": "2026-12-16",
-      "close_date": "2026-12-18",
-      "allotment_date": "2026-12-21",
-      "listing_date": "2026-12-23",
-      "price_band": "104-110",
-      "price_min": 104,
-      "price_max": 110,
-      "issue_price": "110",
-      "issue_size": "2115",
-      "lot_size": 136,
-      "min_investment": 14960,
-      "gmp": {
-        "price": "1",
-        "percentage": "0.91",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 111,
-        "updated_at": "2026-12-17T03:30:13.000000Z",
-        "updated_at_label": "17 Dec 2026, 09:00 AM IST"
-      },
-      "subscription_total": "0.64",
-      "listing_price": null,
-      "listing_gain_percent": null,
-      "cmp": null,
-      "current_gain_percent": null,
-      "web_url": "https://www.ipoguru.in/ipo/svatantra-microfin-ipo"
     }
   ],
   "subscriptions": {}
