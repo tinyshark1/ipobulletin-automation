@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-02T09:59:21",
-   "slug": "dee-development-share-price-hits",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "d99b1997276dcd8f",
-   "story": "regulation",
-   "sector": null,
-   "scene_id": "product:infrastructure",
-   "setting": "in Surat",
-   "shot": "high-angle overhead shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "heavy industrial fabrication workshop with large metal piping and welding equipment",
-   "hint_source": "profile",
-   "hint_sector": "infrastructure",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "DEE DEVELOPMENT \u00b7 REGULATION"
-  },
-  {
    "date": "2026-12-02T11:00:05",
    "slug": "rbi-bond-market-liquidity-rohit",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "US STOCKS POST 3-DAY \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-19T06:58:43",
+   "slug": "bitcoin-dip-buying-trends-sell-offs-saw",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "bf8fe793b387cd6b",
+   "story": "ipo_open",
+   "sector": "crypto_prediction",
+   "scene_id": "product:crypto_prediction",
+   "setting": "in Pune",
+   "shot": "close-up detail shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "an abstract glowing network of digital coin symbols and price nodes on a dark trading screen",
+   "hint_source": "keyword",
+   "hint_sector": "crypto_prediction",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "BITCOIN \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 11.323
+  "2026-12": 11.39
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 169
+  "2026-12": 170
  },
- "provider_seq": 693,
+ "provider_seq": 694,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0828
+  "2026-12": 0.0832
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 111,
+   "vision": 112,
    "profile": 64
   }
  }

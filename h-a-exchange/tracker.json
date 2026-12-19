@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12080,
+      "title": "Bitcoin Dip-Buying Trends: Why 2026 Sell-Offs Saw Buyers Outnumber Sellers",
+      "link": "https://ipobulletin.com/2026/12/bitcoin-dip-buying-trends-sell-offs-saw.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-19 06:58:49 AM IST"
+    },
+    {
       "id": 11766,
       "title": "[LIVING UPDATE] Carlsberg India IPO: Price Band ₹404–₹425, ₹3,673 Cr OFS & Key Dates",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9qWXMyZzJ1M1hBMFRzenExQ3ViZlh0UjZvdGdEOHNyeExvRG0yMXA5bmpKQ1FqTnFQU1JzNF8yRDhyaEhiaUFrNHFubzBaalBvc3NfRHVaUldoQUVpWHB2a1B0NjhBY2VhZ0xQTWhQcTNiRHN2RVNOX2hR?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5wS3lFaEFHSm14ci1WTklGWG9kd1BONlAxTk0wdHNpeTlORTk4MDZZeFI2VXZsdEJtY28tQWF0OVhPcU11ZTVWel9qZVdja3kxbmc?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-18 02:58:28 PM IST"
-    },
-    {
-      "id": 12017,
-      "title": "Civil Aviation Slot Reforms: What Policy Shift Signals for Airlines",
-      "link": "https://ipobulletin.com/2026/12/civil-aviation-slot-reforms-what.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-18 01:58:33 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-19 06:55:03 AM IST",
+  "last_updated_at": "2026-12-19 06:58:49 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 06:55:03 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 06:58:49 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-19T12:28:50+05:30",
+      "outcome": "published",
+      "reason": "#12080",
+      "run_id": "50457033824",
+      "run_number": "2627",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 140,
+        "posts": [
+          12080
+        ]
+      }
+    },
     {
       "at": "2026-12-19T12:25:03+05:30",
       "outcome": "published",
@@ -1243,26 +1262,6 @@
           10157,
           11719,
           9028
-        ]
-      }
-    },
-    {
-      "at": "2026-12-15T21:29:02+05:30",
-      "outcome": "published",
-      "reason": "#11670, #11712",
-      "run_id": "49582548921",
-      "run_number": "2560",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 171,
-        "posts": [
-          11670,
-          11712
         ]
       }
     }
