@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-02T06:58:47",
-   "slug": "vodafone-idea-share-price-nomura",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1b5bcd750f173149",
-   "story": "ipo_open",
-   "sector": "telecom",
-   "scene_id": "product:telecom",
-   "setting": "in Hyderabad",
-   "shot": "high-angle overhead shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "telecom operations room with glowing fibre-optic server racks and network switching equipment",
-   "hint_source": "profile",
-   "hint_sector": "telecom",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "VODAFONE IDEA SHARE PRICE \u00b7 IPO"
-  },
-  {
    "date": "2026-12-02T07:59:01",
    "slug": "crude-oil-focus-above-indigo",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "US MARKETS EARNINGS WATCH \u00b7 Q1 RESULTS"
+  },
+  {
+   "date": "2026-12-19T01:59:27",
+   "slug": "atomberg-lists-premium-post-listing-surge",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "dbdec76d6d4b4f66",
+   "story": "listing_day",
+   "sector": null,
+   "scene_id": "product:consumer_durables",
+   "setting": "in Coimbatore",
+   "shot": "medium shot",
+   "light": "cool fluorescent office light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "assembly workers on a factory floor assembling smart ceiling fans and electric motors",
+   "hint_source": "profile",
+   "hint_sector": "consumer_durables",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ATOMBERG \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 11.189
+  "2026-12": 11.256
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 167
+  "2026-12": 168
  },
- "provider_seq": 691,
+ "provider_seq": 692,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0814
+  "2026-12": 0.0824
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 109,
-   "profile": 63
+   "vision": 110,
+   "profile": 64
   }
  }
 }

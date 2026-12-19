@@ -95,6 +95,12 @@
   "updated": "2026-11-11",
   "what_it_does": "financial traders in a stock exchange trading floor monitoring live market charts"
  },
+ "atomberg": {
+  "confidence": "high",
+  "sector": "consumer_appliances",
+  "updated": "2026-12-19",
+  "what_it_does": "assembly workers on a factory floor assembling smart ceiling fans and electric motors"
+ },
  "atomberg technologies": {
   "confidence": "high",
   "sector": "consumer_appliances",
