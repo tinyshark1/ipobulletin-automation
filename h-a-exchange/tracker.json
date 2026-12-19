@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12062,
+      "title": "FPI Capital Rotation: Why Global Funds Are Pivoting Beyond AI to India",
+      "link": "https://ipobulletin.com/2026/12/fpi-capital-rotation-global-funds.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-19 03:58:44 AM IST"
+    },
+    {
       "id": 12057,
       "title": "US Stocks Post 3-Day Gain: Micron Fall Stalls Semiconductor Rally",
       "link": "https://ipobulletin.com/2026/12/us-stocks-post-3-day-gain.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPajYyek1sb294ZEZKT1BIcHRMTTZfRVBOcVRvUWtsSDJvejdYUmlkN0JRWXNDM1FUOGZmcVIxVTAwTVNncy1EOE9UMXNkcHZDXzl4MDEzMVBBQnlVaDFhVjdTU2Jnd015VHREa2VtVWlOUVE0LWhlcWo4bnQ4Ri0waVo5Yw?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-18 09:57:30 AM IST"
-    },
-    {
-      "id": 11766,
-      "title": "[LIVING UPDATE] Carlsberg India IPO: Price Band ₹404–₹425, ₹3,673 Cr OFS & Key Dates",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9qWXMyZzJ1M1hBMFRzenExQ3ViZlh0UjZvdGdEOHNyeExvRG0yMXA5bmpKQ1FqTnFQU1JzNF8yRDhyaEhiaUFrNHFubzBaalBvc3NfRHVaUldoQUVpWHB2a1B0NjhBY2VhZ0xQTWhQcTNiRHN2RVNOX2hR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-18 08:57:46 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-19 02:59:25 AM IST",
+  "last_updated_at": "2026-12-19 03:58:44 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 02:59:25 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 03:58:44 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-19T09:28:44+05:30",
+      "outcome": "published",
+      "reason": "#12062",
+      "run_id": "50440427551",
+      "run_number": "2623",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 146,
+        "posts": [
+          12062
+        ]
+      }
+    },
     {
       "at": "2026-12-19T08:29:25+05:30",
       "outcome": "published",
@@ -1244,25 +1263,6 @@
         "candidates": 166,
         "posts": [
           11692
-        ]
-      }
-    },
-    {
-      "at": "2026-12-15T17:28:55+05:30",
-      "outcome": "published",
-      "reason": "#11685",
-      "run_id": "49534368720",
-      "run_number": "2556",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 164,
-        "posts": [
-          11685
         ]
       }
     }
