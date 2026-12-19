@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-02T07:59:01",
-   "slug": "crude-oil-focus-above-indigo",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1c1c14079c2c6593",
-   "story": "market_wrap",
-   "sector": null,
-   "scene_id": "story:market_wrap:1",
-   "setting": "in Bengaluru",
-   "shot": "wide establishing shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-12-02T09:59:21",
    "slug": "dee-development-share-price-hits",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ATOMBERG \u00b7 LISTING"
+  },
+  {
+   "date": "2026-12-19T02:59:18",
+   "slug": "us-stocks-post-3-day-gain",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "dadacd8d892b3707",
+   "story": "ipo_open",
+   "sector": "semiconductor",
+   "scene_id": "product:semiconductor",
+   "setting": "in Delhi NCR",
+   "shot": "eye-level candid shot",
+   "light": "window light with gentle shadows",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a silicon wafer under clean-room lights with technicians in white suits",
+   "hint_source": "keyword",
+   "hint_sector": "semiconductor",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "US STOCKS POST 3-DAY \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 11.256
+  "2026-12": 11.323
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 168
+  "2026-12": 169
  },
- "provider_seq": 692,
+ "provider_seq": 693,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0824
+  "2026-12": 0.0828
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 110,
+   "vision": 111,
    "profile": 64
   }
  }
