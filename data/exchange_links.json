@@ -192,6 +192,14 @@
   "name": "EAAA India Alternatives Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=EDELALTS&series=EQ&type=Past"
  },
+ "ecofuelsystems": {
+  "dates": [
+   "2026-12-21",
+   "2026-12-23"
+  ],
+  "name": "Eco Fuel Systems (India) Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ECOFUEL&series=SME&type=Upcoming"
+ },
  "elevatecampuses": {
   "dates": [
    "2026-09-23",
@@ -281,15 +289,6 @@
   "name": "HD Fire Protect Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HDFIRE&series=EQ&type=Past"
  },
- "heromotors": {
-  "dates": [
-   "2026-09-16",
-   "2026-09-18",
-   "2026-09-23"
-  ],
-  "name": "Hero Motors Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HEROMOTORS&series=EQ&type=Past"
- },
  "himalayansolar": {
   "dates": [
    "2026-09-25",
@@ -325,15 +324,6 @@
   "name": "Integris Medtech Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=INTEGRIS&series=EQ&type=Past"
  },
- "jindalsupreme": {
-  "dates": [
-   "2026-09-16",
-   "2026-09-18",
-   "2026-09-23"
-  ],
-  "name": "Jindal Supreme (India) Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JSIPL&series=EQ&type=Past"
- },
  "jioplatforms": {
   "dates": [
    "2026-10-21",
@@ -343,14 +333,13 @@
   "name": "Jio Platforms Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=JPL&series=EQ&type=Past"
  },
- "kheriaautocomp": {
+ "krishnabuildspace": {
   "dates": [
-   "2026-09-17",
-   "2026-09-21",
-   "2026-09-24"
+   "2026-12-22",
+   "2026-12-24"
   ],
-  "name": "Kheria Autocomp Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=KHERIAAUTO&series=SME&type=Past"
+  "name": "Krishna Buildspace Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=KBUILD&series=EQ&type=Upcoming"
  },
  "lalbabaengineering": {
   "dates": [
@@ -432,14 +421,6 @@
   ],
   "name": "Monomark Engineering (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MONOMARK&series=EQ&type=Past"
- },
- "nationalstockexchangeof": {
-  "dates": [
-   "2026-09-17",
-   "2026-09-21"
-  ],
-  "name": "National Stock Exchange of India Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NSE&series=EQ&type=Past"
  },
  "ndrinvittrust": {
   "dates": [
@@ -531,6 +512,14 @@
   "name": "Runwal Enterprises Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=RUNWALENTR&series=EQ&type=Past"
  },
+ "sagardefenceengineering": {
+  "dates": [
+   "2026-12-22",
+   "2026-12-24"
+  ],
+  "name": "Sagar Defence Engineering Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SDE&series=EQ&type=Upcoming"
+ },
  "sahajanandmedicaltechnologies": {
   "dates": [
    "2026-10-15",
@@ -585,14 +574,6 @@
   "name": "Shreyas Fabtech Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFABTECH&series=SME&type=Past"
  },
- "sillverton": {
-  "dates": [
-   "2026-12-16",
-   "2026-12-18"
-  ],
-  "name": "Sillverton Industries Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SILLVERTON&series=EQ&type=Active"
- },
  "smcglobalsecurities": {
   "dates": [
    "2026-10-05",
@@ -610,24 +591,6 @@
   "name": "Social Worth Technologies Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=FIBE&series=EQ&type=Past"
  },
- "sonaselection": {
-  "dates": [
-   "2026-09-17",
-   "2026-09-21",
-   "2026-09-24"
-  ],
-  "name": "Sonaselection India Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SONA&series=EQ&type=Past"
- },
- "spectraatechnologysolutions": {
-  "dates": [
-   "2026-09-17",
-   "2026-09-21",
-   "2026-09-24"
-  ],
-  "name": "SpectraA Technology Solutions Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SPECTRAA&series=SME&type=Past"
- },
  "srit": {
   "dates": [
    "2026-09-28",
@@ -637,22 +600,13 @@
   "name": "Srit India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SRIT&series=EQ&type=Past"
  },
- "ssretail": {
+ "supreetchemicals": {
   "dates": [
-   "2026-09-16",
-   "2026-09-18",
-   "2026-09-23"
+   "2026-12-22",
+   "2026-12-24"
   ],
-  "name": "SS Retail Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SSRETAIL&series=EQ&type=Past"
- },
- "svatantramicrofin": {
-  "dates": [
-   "2026-12-16",
-   "2026-12-18"
-  ],
-  "name": "Svatantra Microfin Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SVATANTRA&series=EQ&type=Active"
+  "name": "Supreet Chemicals Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SUPREET&series=EQ&type=Upcoming"
  },
  "swarababyproducts": {
   "dates": [

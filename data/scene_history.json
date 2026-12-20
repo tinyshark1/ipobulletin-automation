@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-02T13:58:44",
-   "slug": "spinny-ipo-tech-team-restructuring",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4727656465cd6838",
-   "story": "listing_day",
-   "sector": "it_software",
-   "scene_id": "product:automobile",
-   "setting": "in Surat",
-   "shot": "medium shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "mechanics in coveralls inspecting used cars inside a bright automotive showroom",
-   "hint_source": "profile",
-   "hint_sector": "automobile",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SPINNY \u00b7 LISTING"
-  },
-  {
    "date": "2026-12-02T15:09:22",
    "slug": "navigating-ipo-allotments-master-registrar",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BSE 500 MOMENTUM: 9 EQUITIES \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-20T01:59:54",
+   "slug": "battery-smart-ipo-sebi-drhp",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "65ddded387cec9c9",
+   "story": "ipo_open",
+   "sector": "battery",
+   "scene_id": "sector:battery:1",
+   "setting": "in Jaipur",
+   "shot": "over-the-shoulder shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "SEBI \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 11.524
+  "2026-12": 11.591
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 172
+  "2026-12": 173
  },
- "provider_seq": 696,
+ "provider_seq": 697,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

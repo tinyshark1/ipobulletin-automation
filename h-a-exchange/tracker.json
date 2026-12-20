@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12143,
+      "title": "Battery Smart IPO: SEBI DRHP Filed for ₹1,650 Cr Offer, Debt Repayment & Capex Plan",
+      "link": "https://ipobulletin.com/2026/12/battery-smart-ipo-sebi-drhp.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-20 02:00:00 AM IST"
+    },
+    {
       "id": 11677,
       "title": "[LIVING UPDATE] Alps Digital Devices IPO Opens: Issue Schedule, Issue Size, Dates & DRHP Details",
       "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5JVWhFdFlWZ3JLTTRNZnRvc2lLT0gycXlKU0NoOWM1OGlrVlRwa25wamFVRGNGbHJ1RDdxS2xhcjAzcXd6dF9CNWxDMExvRnEyUW9lYjVaOWhOMWwxWEE?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9qWXMyZzJ1M1hBMFRzenExQ3ViZlh0UjZvdGdEOHNyeExvRG0yMXA5bmpKQ1FqTnFQU1JzNF8yRDhyaEhiaUFrNHFubzBaalBvc3NfRHVaUldoQUVpWHB2a1B0NjhBY2VhZ0xQTWhQcTNiRHN2RVNOX2hR?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-19 06:55:03 AM IST"
-    },
-    {
-      "id": 11188,
-      "title": "[LIVING UPDATE] Sillverton Industries IPO: ₹425 Cr Issue Subscribed 3x, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-19 06:55:03 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-19 01:33:04 PM IST",
+  "last_updated_at": "2026-12-20 02:00:00 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-19 01:33:04 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-20 02:00:00 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-20T07:30:01+05:30",
+      "outcome": "published",
+      "reason": "#12143",
+      "run_id": "50567608144",
+      "run_number": "2641",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 132,
+        "posts": [
+          12143
+        ]
+      }
+    },
     {
       "at": "2026-12-19T23:27:48+05:30",
       "outcome": "no_candidate",
@@ -1218,25 +1237,6 @@
         "candidates": 179,
         "posts": [
           11817
-        ]
-      }
-    },
-    {
-      "at": "2026-12-16T18:22:33+05:30",
-      "outcome": "published",
-      "reason": "#11812",
-      "run_id": "49800649188",
-      "run_number": "2575",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": false,
-        "candidates": 113,
-        "posts": [
-          11812
         ]
       }
     }
