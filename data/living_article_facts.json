@@ -475,18 +475,18 @@
     "updated_at": "2026-12-19T19:03:01.881220+05:30"
   },
   "11670": {
-    "hash": "32a57a98db5d1ac681c07f23916cea7d9f6b059f78920721c528578b80d54abe",
+    "hash": "4ad36b21d1d9517cd049829fc8802cb7a63cd6cfa2abc06be353d165db9e313d",
     "facts": {
-      "milestone": "subscription-update",
-      "total_sub": "0.33x",
+      "milestone": "awaiting-listing",
+      "total_sub": "0.00x",
       "qib_sub": "0.00x",
       "nii_sub": "0.00x",
       "registrar": "Bigshare Services Private Limited",
       "price_band": "{'min': 184.0, 'max': 194.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
-      "reason": "Active issue open for subscription (15 Dec – 17 Dec 2026)"
+      "reason": "Issue closed, awaiting allotment and listing"
     },
-    "updated_at": "2026-12-16T11:27:43.262499+05:30"
+    "updated_at": "2026-12-20T10:27:37.496812+05:30"
   },
   "11698": {
     "hash": "f0da03a0a56e1930fdaa4604944a3f0c7548af1b2eed9b95a1fd412863e18c92",
