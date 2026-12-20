@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12160,
+      "title": "Anchor Book in Indian IPOs: Allocation Framework, Lock-In & Rules",
+      "link": "https://ipobulletin.com/2026/12/anchor-book-indian-ipos-allocation.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-20 04:04:56 AM IST"
+    },
+    {
+      "id": 11188,
+      "title": "[LIVING UPDATE] Sillverton Industries IPO: ₹425 Cr Issue Booked 7.5x, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-20 04:04:56 AM IST"
+    },
+    {
+      "id": 11651,
+      "title": "[LIVING UPDATE] Sun Pharma Stock Surges 4.4%: $11.75B Organon Deal & Trade Pact Impact",
+      "link": "https://www.business-standard.com/markets/news/sun-pharma-shares-rally-5-in-3-days-near-record-high-here-s-why-126121500439_1.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-20 04:04:56 AM IST"
+    },
+    {
       "id": 12143,
       "title": "Battery Smart IPO: SEBI DRHP Filed for ₹1,650 Cr Offer, Debt Repayment & Capex Plan",
       "link": "https://ipobulletin.com/2026/12/battery-smart-ipo-sebi-drhp.html",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/sterlite-technologies-stock-fell-ytd.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-19 08:00:04 AM IST"
-    },
-    {
-      "id": 11188,
-      "title": "[LIVING UPDATE] Sillverton Industries IPO: ₹425 Cr Issue Subscribed 3x, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-19 08:00:04 AM IST"
-    },
-    {
-      "id": 12080,
-      "title": "Bitcoin Dip-Buying Trends: Why 2026 Sell-Offs Saw Buyers Outnumber Sellers",
-      "link": "https://ipobulletin.com/2026/12/bitcoin-dip-buying-trends-sell-offs-saw.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-19 06:58:49 AM IST"
-    },
-    {
-      "id": 11766,
-      "title": "[LIVING UPDATE] Carlsberg India IPO: Price Band ₹404–₹425, ₹3,673 Cr OFS & Key Dates",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9qWXMyZzJ1M1hBMFRzenExQ3ViZlh0UjZvdGdEOHNyeExvRG0yMXA5bmpKQ1FqTnFQU1JzNF8yRDhyaEhiaUFrNHFubzBaalBvc3NfRHVaUldoQUVpWHB2a1B0NjhBY2VhZ0xQTWhQcTNiRHN2RVNOX2hR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-19 06:55:03 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-20 02:00:00 AM IST",
+  "last_updated_at": "2026-12-20 04:04:56 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-20 02:00:00 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-20 04:04:56 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-20T09:34:56+05:30",
+      "outcome": "published",
+      "reason": "#11651, #11188, #12160",
+      "run_id": "50578162798",
+      "run_number": "2643",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 7,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 122,
+        "posts": [
+          11651,
+          11188,
+          12160
+        ]
+      }
+    },
     {
       "at": "2026-12-20T08:34:47+05:30",
       "outcome": "published",
@@ -1219,26 +1240,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 180
-      }
-    },
-    {
-      "at": "2026-12-16T20:29:46+05:30",
-      "outcome": "published",
-      "reason": "#11825, #11828",
-      "run_id": "49826007020",
-      "run_number": "2577",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 178,
-        "posts": [
-          11825,
-          11828
-        ]
       }
     }
   ]
