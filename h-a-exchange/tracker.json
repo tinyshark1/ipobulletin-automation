@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12177,
+      "title": "Digital Assets in 2027: Structural Shifts Beyond Crypto Speculation",
+      "link": "https://ipobulletin.com/2026/12/digital-assets-structural-shifts-beyond.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-20 06:59:31 AM IST"
+    },
+    {
       "id": 12171,
       "title": "SEBI T+3 IPO Listing Cycle: Day-by-Day Allotment, ASBA & Trading Guide",
       "link": "https://ipobulletin.com/2026/12/sebi-t-ipo-listing-cycle.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-19 11:59:24 AM IST"
-    },
-    {
-      "id": 11441,
-      "title": "[LIVING UPDATE] Ujin Pharma IPO: Issue Opens Dec 17, Offer Structure, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5wS3lFaEFHSm14ci1WTklGWG9kd1BONlAxTk0wdHNpeTlORTk4MDZZeFI2VXZsdEJtY28tQWF0OVhPcU11ZTVWel9qZVdja3kxbmc?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-19 10:57:57 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-20 06:01:49 AM IST",
+  "last_updated_at": "2026-12-20 06:59:31 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-20 06:01:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-20 06:59:31 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-20T12:29:31+05:30",
+      "outcome": "published",
+      "reason": "#12177",
+      "run_id": "50593718475",
+      "run_number": "2646",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 94,
+        "posts": [
+          12177
+        ]
+      }
+    },
     {
       "at": "2026-12-20T11:31:49+05:30",
       "outcome": "published",
@@ -1231,22 +1250,6 @@
           10713,
           10776
         ]
-      }
-    },
-    {
-      "at": "2026-12-16T23:28:17+05:30",
-      "outcome": "no_candidate",
-      "reason": "daily cap reached and no new hard IPO fact (allotment / listing / final subscription / price band) for a cap-exempt post",
-      "run_id": "49865429944",
-      "run_number": "2580",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 179
       }
     }
   ]
