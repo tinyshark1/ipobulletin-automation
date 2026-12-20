@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-03T02:58:37",
-   "slug": "jio-platforms-480m-accenture-ai",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "808484a48ddddece",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:ai_tech",
-   "setting": "in Coimbatore",
-   "shot": "low-angle shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
-   "hint_source": "keyword",
-   "hint_sector": "ai_tech",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "JIO PLATFORMS \u00b7 IPO"
-  },
-  {
    "date": "2026-12-03T03:58:31",
    "slug": "luxury-real-estate-hnis-allocate",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "DIGITAL ASSETS IN 2027 \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-20T09:58:54",
+   "slug": "penny-stocks-pressure-key-triggers",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6d4dcdada97b6949",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "story:ipo_open:0",
+   "setting": "in Coimbatore",
+   "shot": "eye-level candid shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "UNDER PRESSURE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 11.725
+  "2026-12": 11.792
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 175
+  "2026-12": 176
  },
- "provider_seq": 699,
+ "provider_seq": 700,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0856
+  "2026-12": 0.0862
  },
  "extra_calls": {
   "2026-10": {
@@ -2880,7 +2880,7 @@
   },
   "2026-12": {
    "vision": 115,
-   "profile": 66
+   "profile": 67
   }
  }
 }

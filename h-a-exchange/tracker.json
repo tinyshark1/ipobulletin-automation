@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12195,
+      "title": "Penny Stocks Under Pressure: Key Triggers Behind 66% 1-Year Drawdowns",
+      "link": "https://ipobulletin.com/2026/12/penny-stocks-pressure-key-triggers.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-20 09:58:59 AM IST"
+    },
+    {
+      "id": 11188,
+      "title": "[LIVING UPDATE] Sillverton Industries IPO Subscribed 7.5x: Demand, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-20 09:58:59 AM IST"
+    },
+    {
       "id": 12182,
       "title": "MSEDCL IPO: ₹10,000 Cr Fresh Issue, SEBI DRHP Filing & Debt Reduction Plan",
       "link": "https://ipobulletin.com/2026/12/msedcl-ipo-fresh-issue-sebi.html",
@@ -91,28 +105,34 @@
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-among-5-stocks-that-hit-52-week-lows-and-slipped-up-to-22-in-a-month/slideshow/136756806.cms",
       "environment": "cloud (github-actions)",
       "time": "2026-12-19 01:00:16 PM IST"
-    },
-    {
-      "id": 11188,
-      "title": "[LIVING UPDATE] Sillverton Industries IPO: ₹425 Cr Issue Booked 3x, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-19 01:00:16 PM IST"
-    },
-    {
-      "id": 12105,
-      "title": "RBI Repo Rate at 6%: What MPC Minutes Signal for Bank FDs, EMIs & Equities",
-      "link": "https://ipobulletin.com/2026/12/rbi-repo-rate-what-mpc.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-19 11:59:24 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-20 07:59:12 AM IST",
+  "last_updated_at": "2026-12-20 09:58:59 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-20 07:59:12 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-20 09:58:59 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-20T15:28:59+05:30",
+      "outcome": "published",
+      "reason": "#11188, #12195",
+      "run_id": "50610308544",
+      "run_number": "2650",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 81,
+        "posts": [
+          11188,
+          12195
+        ]
+      }
+    },
     {
       "at": "2026-12-20T14:35:35+05:30",
       "outcome": "published",
@@ -1228,25 +1248,6 @@
         "candidates": 176,
         "posts": [
           11698
-        ]
-      }
-    },
-    {
-      "at": "2026-12-17T09:29:12+05:30",
-      "outcome": "published",
-      "reason": "#11862",
-      "run_id": "49971758156",
-      "run_number": "2584",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 172,
-        "posts": [
-          11862
         ]
       }
     }
