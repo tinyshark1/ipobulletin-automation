@@ -561,18 +561,18 @@
     "updated_at": "2026-12-19T10:27:38.714473+05:30"
   },
   "11950": {
-    "hash": "702534d811a1060b3756df7b12c5cc248f27383b01bda27f0fd1dc193403ba8b",
+    "hash": "ab644c56b8c408326225328bbffe0753d4f6417ab02470ec0f18a3213789b49a",
     "facts": {
-      "milestone": "subscription-update",
+      "milestone": "closing-day",
       "total_sub": "1.51x",
       "qib_sub": "0.00x",
       "nii_sub": "0.00x",
       "registrar": "Bigshare Services Private Limited",
       "price_band": "{'min': 114.0, 'max': 120.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
-      "reason": "Active issue open for subscription (17 Dec – 21 Dec 2026)"
+      "reason": "Issue closes today (21 Dec 2026) - final subscription numbers"
     },
-    "updated_at": "2026-12-19T14:27:41.810216+05:30"
+    "updated_at": "2026-12-21T14:27:54.063697+05:30"
   },
   "12010": {
     "hash": "e0062c10c29f1e900756ca90d027b00b1b75b13393f51e5d6b2544479f90b194",
