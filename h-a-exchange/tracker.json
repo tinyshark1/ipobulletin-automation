@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12247,
+      "title": "SEBI Confidential IPO Filings: Mechanism, Milestones & Investor Impact",
+      "link": "https://ipobulletin.com/2026/12/sebi-confidential-ipo-filings-mechanism.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 02:01:56 AM IST"
+    },
+    {
+      "id": 11581,
+      "title": "[LIVING UPDATE] Asian Markets Rally on Wall Street Cues: Tech Sentiment, Oil & Risk Factors",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZmxieUpyTEh1UzBKWk9DZnZRMjZlVUhQNTlrTnJiWWpNLWZubmZXeFdLV1gzNlVhQkJiNFMtUDQ0amMtZy1xT3pLT1o3NjVzNGtkaEpYNzF1UmtkU2VLTUdBY1FZMXBmQm1udDVQODhPa2szQ1RSNFludDNRYURtemFURDhZWnhFSGhzRWNSbmItZHhJOXk1cUtqMDBxaVJRa2Y2eTh1Tkx2VTA?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 02:01:56 AM IST"
+    },
+    {
       "id": 12215,
       "title": "Reading IPO Subscription Numbers: Category Breakdown & Bidding Rules",
       "link": "https://ipobulletin.com/2026/12/reading-ipo-subscription-numbers-category.html",
@@ -91,28 +105,36 @@
       "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-20 04:04:56 AM IST"
-    },
-    {
-      "id": 11651,
-      "title": "[LIVING UPDATE] Sun Pharma Stock Surges 4.4%: $11.75B Organon Deal & Trade Pact Impact",
-      "link": "https://www.business-standard.com/markets/news/sun-pharma-shares-rally-5-in-3-days-near-record-high-here-s-why-126121500439_1.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-20 04:04:56 AM IST"
-    },
-    {
-      "id": 12143,
-      "title": "Battery Smart IPO: SEBI DRHP Filed for ₹1,650 Cr Offer, Debt Repayment & Capex Plan",
-      "link": "https://ipobulletin.com/2026/12/battery-smart-ipo-sebi-drhp.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-20 02:00:00 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-20 01:05:45 PM IST",
+  "last_updated_at": "2026-12-21 02:01:56 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-20 01:05:45 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 02:01:56 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-21T07:31:56+05:30",
+      "outcome": "published",
+      "reason": "#11581, #12247",
+      "run_id": "50710804999",
+      "run_number": "2661",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [
+          12244
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 75,
+        "posts": [
+          11581,
+          12247
+        ]
+      }
+    },
     {
       "at": "2026-12-20T23:31:03+05:30",
       "outcome": "no_candidate",
@@ -1234,15 +1256,6 @@
           11921
         ]
       }
-    },
-    {
-      "at": "2026-12-17T19:41:49+05:30",
-      "outcome": "failed",
-      "reason": "run ended (cancelled) without recording an outcome; see the run log",
-      "run_id": "50069420462",
-      "run_number": "2594",
-      "event": "workflow_dispatch",
-      "source": "wp-observer"
     }
   ]
 }

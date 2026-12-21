@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-03T07:59:39",
-   "slug": "incred-holdings-ipo-fresh-issue",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "6f476aefcd8bab00",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:nbfc",
-   "setting": "in Indore",
-   "shot": "high-angle overhead shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "financial analysts in a corporate boardroom reviewing loan portfolios and charts on desktop computers",
-   "hint_source": "profile",
-   "hint_sector": "nbfc",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "INCRED HOLDINGS \u00b7 IPO"
-  },
-  {
    "date": "2026-12-03T09:59:27",
    "slug": "bitcoin-fell-below-quantum-security",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-21T01:58:50",
+   "slug": "us-fed-rate-hike-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2d1612175b121353",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:2",
+   "setting": "in Ahmedabad",
+   "shot": "wide establishing shot",
+   "light": "bright midday light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "US FED RATE HIKE OUTLOOK \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 11.926
+  "2026-12": 11.993
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 178
+  "2026-12": 179
  },
- "provider_seq": 702,
+ "provider_seq": 703,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0866
+  "2026-12": 0.0872
  },
  "extra_calls": {
   "2026-10": {
@@ -2880,7 +2880,7 @@
   },
   "2026-12": {
    "vision": 116,
-   "profile": 67
+   "profile": 68
   }
  }
 }

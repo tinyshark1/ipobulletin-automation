@@ -104,15 +104,6 @@
   "name": "Atomberg Technologies Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ATOMBERG&series=EQ&type=Past"
  },
- "axiomgasengineering": {
-  "dates": [
-   "2026-09-18",
-   "2026-09-22",
-   "2026-09-25"
-  ],
-  "name": "Axiom Gas Engineering Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=AXIOMGAS&series=SME&type=Past"
- },
  "benchmarkinfotechservices": {
   "dates": [
    "2026-09-25",
@@ -198,7 +189,7 @@
    "2026-12-23"
   ],
   "name": "Eco Fuel Systems (India) Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ECOFUEL&series=SME&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ECOFUEL&series=SME&type=Active"
  },
  "elevatecampuses": {
   "dates": [
@@ -574,6 +565,14 @@
   "name": "Shreyas Fabtech Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SFABTECH&series=SME&type=Past"
  },
+ "sillverton": {
+  "dates": [
+   "2026-12-16",
+   "2026-12-18"
+  ],
+  "name": "Sillverton Industries Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SILLVERTON&series=EQ&type=Past"
+ },
  "smcglobalsecurities": {
   "dates": [
    "2026-10-05",
@@ -607,6 +606,14 @@
   ],
   "name": "Supreet Chemicals Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SUPREET&series=EQ&type=Upcoming"
+ },
+ "svatantramicrofin": {
+  "dates": [
+   "2026-12-16",
+   "2026-12-18"
+  ],
+  "name": "Svatantra Microfin Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SVATANTRA&series=EQ&type=Past"
  },
  "swarababyproducts": {
   "dates": [

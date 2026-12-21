@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-20T07:57:16.093957",
+  "last_updated": "2026-12-21T01:57:32.096377",
   "scorecard": [
     {
       "company": "Premier Energies",
@@ -51,10 +51,10 @@
       "board": "Nifty 50",
       "period": "Q2 FY25",
       "revenue": 108048.0,
-      "pat": 1573.0,
-      "pat_growth": 15.0,
+      "pat": 170.0,
+      "pat_growth": 10.0,
       "margin": 14.6,
-      "driver": "Audited Q2 FY25 filings: net profit at ₹1,573.0 Cr with +15.0% YoY trajectory."
+      "driver": "Audited Q2 FY25 filings: net profit at ₹170.0 Cr with +10.0% YoY trajectory."
     },
     {
       "company": "Bharti Airtel",
@@ -104,12 +104,12 @@
       "company": "Cipla",
       "ticker": "CIPLA",
       "board": "Pharma",
-      "period": "Q1 FY27",
+      "period": "Q2 FY27",
       "revenue": 6694.0,
-      "pat": 789.0,
-      "pat_growth": -39.0,
+      "pat": 878.0,
+      "pat_growth": -35.0,
       "margin": 25.6,
-      "driver": "Audited Q1 FY27 filings: net profit at ₹789.0 Cr with -39.0% YoY trajectory."
+      "driver": "Audited Q2 FY27 filings: net profit at ₹878.0 Cr with -35.0% YoY trajectory."
     },
     {
       "company": "Unicommerce eSolutions",
