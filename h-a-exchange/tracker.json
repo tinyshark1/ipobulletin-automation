@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11441,
+      "title": "[LIVING UPDATE] Ujin Pharma IPO: Issue Opens Dec 17, Offer Structure, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5wS3lFaEFHSm14ci1WTklGWG9kd1BONlAxTk0wdHNpeTlORTk4MDZZeFI2VXZsdEJtY28tQWF0OVhPcU11ZTVWel9qZVdja3kxbmc?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 10:57:41 AM IST"
+    },
+    {
       "id": 11241,
       "title": "[LIVING UPDATE] Hotel Polo Towers IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9nOTBoQ055QVRodDJ2cGdpczhJUWxFX3RYMFdpRUpQS0VTSXhTVklVUHFFWWhva0JHbmtBY0ZKanZVN2Y3SktwTWxISVZ3MHd0bllmV1lIclRjMzc2U1VOclpoN3lHWFNrN3hB?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/sebi-confidential-ipo-filings-mechanism.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-21 02:01:56 AM IST"
-    },
-    {
-      "id": 11581,
-      "title": "[LIVING UPDATE] Asian Markets Rally on Wall Street Cues: Tech Sentiment, Oil & Risk Factors",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZmxieUpyTEh1UzBKWk9DZnZRMjZlVUhQNTlrTnJiWWpNLWZubmZXeFdLV1gzNlVhQkJiNFMtUDQ0amMtZy1xT3pLT1o3NjVzNGtkaEpYNzF1UmtkU2VLTUdBY1FZMXBmQm1udDVQODhPa2szQ1RSNFludDNRYURtemFURDhZWnhFSGhzRWNSbmItZHhJOXk1cUtqMDBxaVJRa2Y2eTh1Tkx2VTA?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-21 02:01:56 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-21 09:58:04 AM IST",
+  "last_updated_at": "2026-12-21 10:57:41 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 09:58:04 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 10:57:41 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-21T16:27:41+05:30",
+      "outcome": "published",
+      "reason": "#11441",
+      "run_id": "50785168386",
+      "run_number": "2671",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 105,
+        "posts": [
+          11441
+        ]
+      }
+    },
     {
       "at": "2026-12-21T15:28:04+05:30",
       "outcome": "published",
@@ -1229,25 +1248,6 @@
         "candidates": 165,
         "posts": [
           11986
-        ]
-      }
-    },
-    {
-      "at": "2026-12-18T12:28:43+05:30",
-      "outcome": "published",
-      "reason": "#11979",
-      "run_id": "50244005519",
-      "run_number": "2606",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 162,
-        "posts": [
-          11979
         ]
       }
     }
