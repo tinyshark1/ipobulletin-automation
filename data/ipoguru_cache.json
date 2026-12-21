@@ -1,9 +1,9 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-21T12:43:33.551025+05:30",
-    "last_call_timestamp": "2026-12-21T12:43:33.551025+05:30",
-    "calls_today": 2,
+    "updated_at": "2026-12-21T23:03:52.445627+05:30",
+    "last_call_timestamp": "2026-12-21T23:03:52.445627+05:30",
+    "calls_today": 3,
     "call_date_ist": "2026-12-21",
     "daily_limit": 8,
     "min_gap_seconds": 60,
@@ -13,7 +13,7 @@
     "ipos_stale_since": null,
     "last_good_counts": {
       "ipos": 10,
-      "gmp": 10
+      "gmp": 5
     },
     "calendar_date_ist": "2026-12-21",
     "calendar_updated_at": "2026-12-21T12:42:31.551025+05:30",
@@ -35,8 +35,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 118,
-        "updated_at": "2026-12-21T07:06:26.000000Z",
-        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
+        "updated_at": "2026-12-21T17:18:11.000000Z",
+        "updated_at_label": "21 Dec 2026, 10:48 PM IST"
       }
     },
     {
@@ -54,8 +54,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 72,
-        "updated_at": "2026-12-21T07:06:26.000000Z",
-        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
+        "updated_at": "2026-12-21T17:18:11.000000Z",
+        "updated_at_label": "21 Dec 2026, 10:48 PM IST"
       }
     },
     {
@@ -73,8 +73,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 145,
-        "updated_at": "2026-12-21T07:06:13.000000Z",
-        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
+        "updated_at": "2026-12-21T17:18:10.000000Z",
+        "updated_at_label": "21 Dec 2026, 10:48 PM IST"
       }
     },
     {
@@ -87,13 +87,13 @@
       "price_band": "512-539",
       "issue_price": "539",
       "gmp": {
-        "price": "253",
-        "percentage": "46.94",
-        "kostak": "325,,2800",
-        "subject_to_sauda": null,
-        "estimated_listing_price": 792,
-        "updated_at": "2026-12-21T07:01:09.000000Z",
-        "updated_at_label": "21 Dec 2026, 12:31 PM IST"
+        "price": "265",
+        "percentage": "49.2",
+        "kostak": "350,,2950",
+        "subject_to_sauda": "5500,77000,77000",
+        "estimated_listing_price": 804,
+        "updated_at": "2026-12-21T16:36:18.000000Z",
+        "updated_at_label": "21 Dec 2026, 10:06 PM IST"
       }
     },
     {
@@ -111,103 +111,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 76,
-        "updated_at": "2026-12-21T07:06:26.000000Z",
-        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
-      }
-    },
-    {
-      "slug": "carlsberg-india-ipo",
-      "name": "Carlsberg India",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "404-425",
-      "issue_price": "425",
-      "gmp": {
-        "price": "91",
-        "percentage": "21.4",
-        "kostak": "525,,4100",
-        "subject_to_sauda": null,
-        "estimated_listing_price": 516,
-        "updated_at": "2026-12-21T07:10:55.000000Z",
-        "updated_at_label": "21 Dec 2026, 12:40 PM IST"
-      }
-    },
-    {
-      "slug": "ujin-pharma-ipo",
-      "name": "Ujin Pharma",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "145-153",
-      "issue_price": "153",
-      "gmp": {
-        "price": "7",
-        "percentage": "4.58",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 160,
-        "updated_at": "2026-12-21T07:06:13.000000Z",
-        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
-      }
-    },
-    {
-      "slug": "hotel-polo-towers-ipo",
-      "name": "Hotel Polo Towers",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "255-268",
-      "issue_price": "268",
-      "gmp": {
-        "price": "0",
-        "percentage": "0.00",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 268,
-        "updated_at": "2026-12-21T07:06:13.000000Z",
-        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
-      }
-    },
-    {
-      "slug": "appl-containers-ipo",
-      "name": "APPL Containers",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "774-819",
-      "issue_price": "819",
-      "gmp": {
-        "price": "29",
-        "percentage": "3.54",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 848,
-        "updated_at": "2026-12-21T07:06:13.000000Z",
-        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
-      }
-    },
-    {
-      "slug": "harit-industries-sme-ipo",
-      "name": "Harit Industries",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "114-120",
-      "issue_price": "120",
-      "gmp": {
-        "price": "2.5",
-        "percentage": "2.08",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 122.5,
-        "updated_at": "2026-12-21T07:06:26.000000Z",
-        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
+        "updated_at": "2026-12-21T17:18:11.000000Z",
+        "updated_at_label": "21 Dec 2026, 10:48 PM IST"
       }
     }
   ],
