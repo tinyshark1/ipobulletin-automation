@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12263,
+      "title": "Asian Markets Edge Higher: GIFT Nifty, Brent at $90 & Tech Headwinds",
+      "link": "https://ipobulletin.com/2026/12/asian-markets-edge-higher-gift.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 04:00:02 AM IST"
+    },
+    {
       "id": 12255,
       "title": "Chalet Hotels Share Price in Focus: Technical Setup & Broker Targets",
       "link": "https://ipobulletin.com/2026/12/chalet-hotels-share-price-focus.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-20 06:01:49 AM IST"
-    },
-    {
-      "id": 11670,
-      "title": "[LIVING UPDATE] Dasra Healthcare IPO: Issue Details, Dates & Grey Market Status",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1zWE9EeWNuNks3UFJFMkVvaktKM0dLb0FaZ3ZCb2VjSmtmSXRGaUd2eG05OXI3cUpRUERCT2E4cE9GLURwUERvYmRISm13Y3VtZ2x5MWRHMXM?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-20 04:57:40 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-21 02:59:51 AM IST",
+  "last_updated_at": "2026-12-21 04:00:02 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 02:59:51 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 04:00:02 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-21T09:30:02+05:30",
+      "outcome": "published",
+      "reason": "#12263",
+      "run_id": "50724568890",
+      "run_number": "2663",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 88,
+        "posts": [
+          12263
+        ]
+      }
+    },
     {
       "at": "2026-12-21T08:29:51+05:30",
       "outcome": "published",
@@ -1231,27 +1250,6 @@
         "candidates": 167,
         "posts": [
           11934,
-          9076,
-          9240
-        ]
-      }
-    },
-    {
-      "at": "2026-12-17T21:35:59+05:30",
-      "outcome": "published",
-      "reason": "#11927, #9076, #9240",
-      "run_id": "50094766936",
-      "run_number": "2597",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 7,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 168,
-        "posts": [
-          11927,
           9076,
           9240
         ]

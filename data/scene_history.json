@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-03T11:00:01",
-   "slug": "flipkart-leadership-shift-what-rohit",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4222cd4c44961451",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:e_commerce",
-   "setting": "in Kolkata",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "fulfillment center workers packing cardboard boxes with consumer goods beside automated conveyor belts",
-   "hint_source": "profile",
-   "hint_sector": "e_commerce",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "FLIPKART LEADERSHIP \u00b7 IPO"
-  },
-  {
    "date": "2026-12-03T12:59:33",
    "slug": "indian-rupee-slips-omc-dollar",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "CHALET HOTELS SHARE PRICE IN F \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-21T03:59:56",
+   "slug": "asian-markets-edge-higher-gift",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "ffb535db8cb1a96d",
+   "story": "market_wrap",
+   "sector": "it_software",
+   "scene_id": "sector:it_software:0",
+   "setting": "in Pune",
+   "shot": "medium shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 12.06
+  "2026-12": 12.127
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 180
+  "2026-12": 181
  },
- "provider_seq": 704,
+ "provider_seq": 705,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
