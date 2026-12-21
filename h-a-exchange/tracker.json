@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11766,
+      "title": "[LIVING UPDATE] Carlsberg India IPO: Price Band ₹404–₹425, ₹3,673 Cr OFS & Key Dates",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9qWXMyZzJ1M1hBMFRzenExQ3ViZlh0UjZvdGdEOHNyeExvRG0yMXA5bmpKQ1FqTnFQU1JzNF8yRDhyaEhiaUFrNHFubzBaalBvc3NfRHVaUldoQUVpWHB2a1B0NjhBY2VhZ0xQTWhQcTNiRHN2RVNOX2hR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 07:48:53 AM IST"
+    },
+    {
       "id": 12279,
       "title": "IPO Oversubscription Explained: Retail Allotment Math & SEBI Rules",
       "link": "https://ipobulletin.com/2026/12/ipo-oversubscription-explained-retail-allotment.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/china-regulatory-risks-focus-media.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-20 10:59:32 AM IST"
-    },
-    {
-      "id": 12195,
-      "title": "Penny Stocks Under Pressure: Key Triggers Behind 66% 1-Year Drawdowns",
-      "link": "https://ipobulletin.com/2026/12/penny-stocks-pressure-key-triggers.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-20 09:58:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-21 07:04:59 AM IST",
+  "last_updated_at": "2026-12-21 07:48:53 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 07:04:59 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 07:48:53 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-21T13:18:53+05:30",
+      "outcome": "published",
+      "reason": "#11766",
+      "run_id": "50754168018",
+      "run_number": "2667",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 87,
+        "posts": [
+          11766
+        ]
+      }
+    },
     {
       "at": "2026-12-21T12:34:59+05:30",
       "outcome": "published",
@@ -1229,25 +1248,6 @@
         "posts": [
           9076,
           9240
-        ]
-      }
-    },
-    {
-      "at": "2026-12-18T08:29:24+05:30",
-      "outcome": "published",
-      "reason": "#11958",
-      "run_id": "50213269241",
-      "run_number": "2602",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 164,
-        "posts": [
-          11958
         ]
       }
     }
