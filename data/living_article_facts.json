@@ -573,5 +573,17 @@
       "reason": "Active issue open for subscription (17 Dec – 21 Dec 2026)"
     },
     "updated_at": "2026-12-19T14:27:41.810216+05:30"
+  },
+  "12010": {
+    "hash": "e0062c10c29f1e900756ca90d027b00b1b75b13393f51e5d6b2544479f90b194",
+    "facts": {
+      "milestone": "opening-day",
+      "total_sub": "0.00x",
+      "registrar": "Skyline Financial Services Private Limited",
+      "price_band": "{'min': 102.0, 'max': 108.0, 'currency': 'INR'}",
+      "issue_size": "{'shares': None, 'amount': None} Cr",
+      "reason": "Issue opens for bidding today (21 Dec 2026)"
+    },
+    "updated_at": "2026-12-21T10:27:43.746624+05:30"
   }
 }

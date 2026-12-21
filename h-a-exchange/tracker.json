@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12010,
+      "title": "[LIVING UPDATE] Eco Fuel Systems IPO: Fresh Issue Details, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/eco-fuel-systems-ipo-review/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 04:57:47 AM IST"
+    },
+    {
       "id": 12263,
       "title": "Asian Markets Edge Higher: GIFT Nifty, Brent at $90 & Tech Headwinds",
       "link": "https://ipobulletin.com/2026/12/asian-markets-edge-higher-gift.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/sebi-t-ipo-listing-cycle.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-20 06:01:49 AM IST"
-    },
-    {
-      "id": 11188,
-      "title": "[LIVING UPDATE] Sillverton Industries IPO: ₹425 Cr Issue Closes at 7.5x Bids & GMP Signals",
-      "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-20 06:01:49 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-21 04:00:02 AM IST",
+  "last_updated_at": "2026-12-21 04:57:47 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 04:00:02 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 04:57:47 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-21T10:27:47+05:30",
+      "outcome": "published",
+      "reason": "#12010",
+      "run_id": "50731554051",
+      "run_number": "2664",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 93,
+        "posts": [
+          12010
+        ]
+      }
+    },
     {
       "at": "2026-12-21T09:30:02+05:30",
       "outcome": "published",
@@ -1231,27 +1250,6 @@
         "posts": [
           11941,
           11943
-        ]
-      }
-    },
-    {
-      "at": "2026-12-17T22:35:12+05:30",
-      "outcome": "published",
-      "reason": "#11934, #9076, #9240",
-      "run_id": "50107279955",
-      "run_number": "2598",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 7,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 167,
-        "posts": [
-          11934,
-          9076,
-          9240
         ]
       }
     }
