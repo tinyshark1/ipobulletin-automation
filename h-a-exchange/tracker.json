@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12292,
+      "title": "Nifty Defence Index Hits Record: Why HAL, Mazagon Dock & Midcaps Gained 10%",
+      "link": "https://ipobulletin.com/2026/12/nifty-defence-index-hits-record.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 07:59:24 AM IST"
+    },
+    {
+      "id": 11685,
+      "title": "[LIVING UPDATE] Patanjali Foods Shares Hit 52-Week Low: ₹965 Cr Buyback on Hold",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-among-5-stocks-that-hit-52-week-lows-and-slipped-up-to-22-in-a-month/slideshow/136756806.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 07:59:24 AM IST"
+    },
+    {
       "id": 11766,
       "title": "[LIVING UPDATE] Carlsberg India IPO: Price Band ₹404–₹425, ₹3,673 Cr OFS & Key Dates",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9qWXMyZzJ1M1hBMFRzenExQ3ViZlh0UjZvdGdEOHNyeExvRG0yMXA5bmpKQ1FqTnFQU1JzNF8yRDhyaEhiaUFrNHFubzBaalBvc3NfRHVaUldoQUVpWHB2a1B0NjhBY2VhZ0xQTWhQcTNiRHN2RVNOX2hR?oc=5",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/research-desk/ipo-lot-size-basics-20261123",
       "environment": "cloud (github-actions)",
       "time": "2026-12-20 01:05:45 PM IST"
-    },
-    {
-      "id": 9076,
-      "title": "[LIVING UPDATE] Confidential IPO Pre-Filing: SEBI Rules, Step-by-Step Process & FAQs",
-      "link": "https://ipobulletin.com/research-desk/confidential-pre-filing-route-20261122",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-20 01:05:45 PM IST"
-    },
-    {
-      "id": 12200,
-      "title": "China Regulatory Risks in Focus: Media Scrutiny, Stock Volatility & Outflows",
-      "link": "https://ipobulletin.com/2026/12/china-regulatory-risks-focus-media.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-20 10:59:32 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-21 07:48:53 AM IST",
+  "last_updated_at": "2026-12-21 07:59:24 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 07:48:53 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 07:59:24 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-21T13:29:24+05:30",
+      "outcome": "published",
+      "reason": "#11685, #12292",
+      "run_id": "50755498346",
+      "run_number": "2668",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 98,
+        "posts": [
+          11685,
+          12292
+        ]
+      }
+    },
     {
       "at": "2026-12-21T13:18:53+05:30",
       "outcome": "published",
@@ -1228,26 +1248,6 @@
         "candidates": 169,
         "posts": [
           11847
-        ]
-      }
-    },
-    {
-      "at": "2026-12-18T09:36:33+05:30",
-      "outcome": "published",
-      "reason": "#9076, #9240",
-      "run_id": "50220919242",
-      "run_number": "2603",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 8,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 165,
-        "posts": [
-          9076,
-          9240
         ]
       }
     }
