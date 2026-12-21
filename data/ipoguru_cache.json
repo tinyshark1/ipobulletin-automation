@@ -1,10 +1,10 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-20T19:33:21.020429+05:30",
-    "last_call_timestamp": "2026-12-20T19:33:21.020429+05:30",
-    "calls_today": 3,
-    "call_date_ist": "2026-12-20",
+    "updated_at": "2026-12-21T12:43:33.551025+05:30",
+    "last_call_timestamp": "2026-12-21T12:43:33.551025+05:30",
+    "calls_today": 2,
+    "call_date_ist": "2026-12-21",
     "daily_limit": 8,
     "min_gap_seconds": 60,
     "source": "IPO Guru Developer API (v2)",
@@ -12,14 +12,71 @@
     "attribution_notice": "Data cross-referenced with IPO Guru (https://www.ipoguru.in/).",
     "ipos_stale_since": null,
     "last_good_counts": {
-      "ipos": 7,
-      "gmp": 7
+      "ipos": 10,
+      "gmp": 10
     },
-    "calendar_date_ist": "2026-12-20",
-    "calendar_updated_at": "2026-12-20T11:43:57.466142+05:30",
+    "calendar_date_ist": "2026-12-21",
+    "calendar_updated_at": "2026-12-21T12:42:31.551025+05:30",
     "gmp_stale_since": null
   },
   "gmp": [
+    {
+      "slug": "ecofuel-systems-india-sme-ipo",
+      "name": "Ecofuel Systems India",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "102-108",
+      "issue_price": "108",
+      "gmp": {
+        "price": "10",
+        "percentage": "9.26",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 118,
+        "updated_at": "2026-12-21T07:06:26.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
+      }
+    },
+    {
+      "slug": "neptune-holidays-sme-ipo",
+      "name": "Neptune Holidays",
+      "type": "SME",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "68-72",
+      "issue_price": "72",
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 72,
+        "updated_at": "2026-12-21T07:06:26.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
+      }
+    },
+    {
+      "slug": "ndr-invit-trust-ipo",
+      "name": "NDR InvIT Trust",
+      "type": "Mainboard",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "price_band": "144-145",
+      "issue_price": "145",
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 145,
+        "updated_at": "2026-12-21T07:06:13.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
+      }
+    },
     {
       "slug": "anjali-labtech-ipo",
       "name": "Anjali Labtech",
@@ -30,13 +87,13 @@
       "price_band": "512-539",
       "issue_price": "539",
       "gmp": {
-        "price": "266",
-        "percentage": "49.35",
-        "kostak": null,
+        "price": "253",
+        "percentage": "46.94",
+        "kostak": "325,,2800",
         "subject_to_sauda": null,
-        "estimated_listing_price": 805,
-        "updated_at": "2026-12-20T13:42:06.000000Z",
-        "updated_at_label": "20 Dec 2026, 07:12 PM IST"
+        "estimated_listing_price": 792,
+        "updated_at": "2026-12-21T07:01:09.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:31 PM IST"
       }
     },
     {
@@ -54,8 +111,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 76,
-        "updated_at": "2026-12-20T13:42:06.000000Z",
-        "updated_at_label": "20 Dec 2026, 07:12 PM IST"
+        "updated_at": "2026-12-21T07:06:26.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
       }
     },
     {
@@ -68,13 +125,13 @@
       "price_band": "404-425",
       "issue_price": "425",
       "gmp": {
-        "price": "86",
-        "percentage": "20.24",
-        "kostak": null,
+        "price": "91",
+        "percentage": "21.4",
+        "kostak": "525,,4100",
         "subject_to_sauda": null,
-        "estimated_listing_price": 511,
-        "updated_at": "2026-12-20T13:42:06.000000Z",
-        "updated_at_label": "20 Dec 2026, 07:12 PM IST"
+        "estimated_listing_price": 516,
+        "updated_at": "2026-12-21T07:10:55.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:40 PM IST"
       }
     },
     {
@@ -87,13 +144,13 @@
       "price_band": "145-153",
       "issue_price": "153",
       "gmp": {
-        "price": "6",
-        "percentage": "3.92",
+        "price": "7",
+        "percentage": "4.58",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 159,
-        "updated_at": "2026-12-20T13:42:06.000000Z",
-        "updated_at_label": "20 Dec 2026, 07:12 PM IST"
+        "estimated_listing_price": 160,
+        "updated_at": "2026-12-21T07:06:13.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
       }
     },
     {
@@ -111,8 +168,8 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 268,
-        "updated_at": "2026-12-20T13:42:06.000000Z",
-        "updated_at_label": "20 Dec 2026, 07:12 PM IST"
+        "updated_at": "2026-12-21T07:06:13.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
       }
     },
     {
@@ -125,13 +182,13 @@
       "price_band": "774-819",
       "issue_price": "819",
       "gmp": {
-        "price": "30",
-        "percentage": "3.66",
+        "price": "29",
+        "percentage": "3.54",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 849,
-        "updated_at": "2026-12-20T13:42:06.000000Z",
-        "updated_at_label": "20 Dec 2026, 07:12 PM IST"
+        "estimated_listing_price": 848,
+        "updated_at": "2026-12-21T07:06:13.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
       }
     },
     {
@@ -144,17 +201,137 @@
       "price_band": "114-120",
       "issue_price": "120",
       "gmp": {
-        "price": "1",
-        "percentage": "0.83",
+        "price": "2.5",
+        "percentage": "2.08",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 121,
-        "updated_at": "2026-12-20T13:42:06.000000Z",
-        "updated_at_label": "20 Dec 2026, 07:12 PM IST"
+        "estimated_listing_price": 122.5,
+        "updated_at": "2026-12-21T07:06:26.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
       }
     }
   ],
   "ipos": [
+    {
+      "slug": "ecofuel-systems-india-sme-ipo",
+      "name": "Ecofuel Systems India",
+      "display_name": "Ecofuel Systems India",
+      "type": "SME",
+      "sub_type": "NSE SME",
+      "sector": "Automobile and Auto Components",
+      "industry": "Auto Components & Equipments",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/ecofuel-systems-india-sme-ipo.webp",
+      "open_date": "2026-12-21",
+      "close_date": "2026-12-23",
+      "allotment_date": "2026-12-24",
+      "listing_date": "2026-12-29",
+      "price_band": "102-108",
+      "price_min": 102,
+      "price_max": 108,
+      "issue_price": "108",
+      "issue_size": "64.83",
+      "lot_size": 1200,
+      "min_investment": 129600,
+      "gmp": {
+        "price": "10",
+        "percentage": "9.26",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 118,
+        "updated_at": "2026-12-21T07:06:26.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
+      },
+      "subscription_total": "0",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/ecofuel-systems-india-sme-ipo"
+    },
+    {
+      "slug": "neptune-holidays-sme-ipo",
+      "name": "Neptune Holidays",
+      "display_name": "Neptune Holidays",
+      "type": "SME",
+      "sub_type": "BSE SME",
+      "sector": "Consumer Services",
+      "industry": "Tour, Travel Related Services",
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/neptune-holidays-sme-ipo.webp",
+      "open_date": "2026-12-21",
+      "close_date": "2026-12-23",
+      "allotment_date": "2026-12-24",
+      "listing_date": "2026-12-29",
+      "price_band": "68-72",
+      "price_min": 68,
+      "price_max": 72,
+      "issue_price": "72",
+      "issue_size": "33.18",
+      "lot_size": 1600,
+      "min_investment": 115200,
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 72,
+        "updated_at": "2026-12-21T07:06:26.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
+      },
+      "subscription_total": "0.01",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/neptune-holidays-sme-ipo"
+    },
+    {
+      "slug": "ndr-invit-trust-ipo",
+      "name": "NDR InvIT Trust",
+      "display_name": "NDR InvIT Trust",
+      "type": "Mainboard",
+      "sub_type": "Trust",
+      "sector": null,
+      "industry": null,
+      "status": "Open",
+      "stage": "live",
+      "dates_tba": false,
+      "is_listed": false,
+      "logo": "https://www.ipoguru.in/storage/logos/ndr-invit-trust-ipo.webp",
+      "open_date": "2026-12-18",
+      "close_date": "2026-12-22",
+      "allotment_date": "2026-12-28",
+      "listing_date": "2026-12-31",
+      "price_band": "144-145",
+      "price_min": 144,
+      "price_max": 145,
+      "issue_price": "145",
+      "issue_size": "750",
+      "lot_size": 103,
+      "min_investment": 14935,
+      "gmp": {
+        "price": "0",
+        "percentage": "0.00",
+        "kostak": null,
+        "subject_to_sauda": null,
+        "estimated_listing_price": 145,
+        "updated_at": "2026-12-21T07:06:13.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
+      },
+      "subscription_total": "0.10",
+      "listing_price": null,
+      "listing_gain_percent": null,
+      "cmp": null,
+      "current_gain_percent": null,
+      "web_url": "https://www.ipoguru.in/ipo/ndr-invit-trust-ipo"
+    },
     {
       "slug": "anjali-labtech-ipo",
       "name": "Anjali Labtech",
@@ -180,15 +357,15 @@
       "lot_size": 27,
       "min_investment": 14553,
       "gmp": {
-        "price": "266",
-        "percentage": "49.35",
-        "kostak": null,
+        "price": "253",
+        "percentage": "46.94",
+        "kostak": "325,,2800",
         "subject_to_sauda": null,
-        "estimated_listing_price": 805,
-        "updated_at": "2026-12-20T05:54:11.000000Z",
-        "updated_at_label": "20 Dec 2026, 11:24 AM IST"
+        "estimated_listing_price": 792,
+        "updated_at": "2026-12-21T07:01:09.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:31 PM IST"
       },
-      "subscription_total": "2.91",
+      "subscription_total": "9.34",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -225,10 +402,10 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 76,
-        "updated_at": "2026-12-20T05:54:18.000000Z",
-        "updated_at_label": "20 Dec 2026, 11:24 AM IST"
+        "updated_at": "2026-12-21T07:06:26.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
       },
-      "subscription_total": "1.68",
+      "subscription_total": "2.35",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -260,15 +437,15 @@
       "lot_size": 35,
       "min_investment": 14875,
       "gmp": {
-        "price": "90",
-        "percentage": "21.18",
-        "kostak": null,
+        "price": "91",
+        "percentage": "21.4",
+        "kostak": "525,,4100",
         "subject_to_sauda": null,
-        "estimated_listing_price": 515,
-        "updated_at": "2026-12-20T05:54:10.000000Z",
-        "updated_at_label": "20 Dec 2026, 11:24 AM IST"
+        "estimated_listing_price": 516,
+        "updated_at": "2026-12-21T07:10:55.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:40 PM IST"
       },
-      "subscription_total": "2.32",
+      "subscription_total": "8.22",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -300,15 +477,15 @@
       "lot_size": 90,
       "min_investment": 13770,
       "gmp": {
-        "price": "6",
-        "percentage": "3.92",
+        "price": "7",
+        "percentage": "4.58",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 159,
-        "updated_at": "2026-12-20T05:54:09.000000Z",
-        "updated_at_label": "20 Dec 2026, 11:24 AM IST"
+        "estimated_listing_price": 160,
+        "updated_at": "2026-12-21T07:06:13.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
       },
-      "subscription_total": "1.41",
+      "subscription_total": "2.54",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -345,10 +522,10 @@
         "kostak": null,
         "subject_to_sauda": null,
         "estimated_listing_price": 268,
-        "updated_at": "2026-12-20T05:54:08.000000Z",
-        "updated_at_label": "20 Dec 2026, 11:24 AM IST"
+        "updated_at": "2026-12-21T07:06:13.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
       },
-      "subscription_total": "0.09",
+      "subscription_total": "0.24",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -380,15 +557,15 @@
       "lot_size": 18,
       "min_investment": 14742,
       "gmp": {
-        "price": "27",
-        "percentage": "3.30",
+        "price": "29",
+        "percentage": "3.54",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 846,
-        "updated_at": "2026-12-20T05:54:07.000000Z",
-        "updated_at_label": "20 Dec 2026, 11:24 AM IST"
+        "estimated_listing_price": 848,
+        "updated_at": "2026-12-21T07:06:13.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
       },
-      "subscription_total": "3.73",
+      "subscription_total": "5.29",
       "listing_price": null,
       "listing_gain_percent": null,
       "cmp": null,
@@ -420,13 +597,13 @@
       "lot_size": 1200,
       "min_investment": 144000,
       "gmp": {
-        "price": "1",
-        "percentage": "0.83",
+        "price": "2.5",
+        "percentage": "2.08",
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 121,
-        "updated_at": "2026-12-20T05:54:17.000000Z",
-        "updated_at_label": "20 Dec 2026, 11:24 AM IST"
+        "estimated_listing_price": 122.5,
+        "updated_at": "2026-12-21T07:06:26.000000Z",
+        "updated_at_label": "21 Dec 2026, 12:36 PM IST"
       },
       "subscription_total": "0",
       "listing_price": null,
