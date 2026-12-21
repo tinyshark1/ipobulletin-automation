@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12279,
+      "title": "IPO Oversubscription Explained: Retail Allotment Math & SEBI Rules",
+      "link": "https://ipobulletin.com/2026/12/ipo-oversubscription-explained-retail-allotment.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 07:04:59 AM IST"
+    },
+    {
+      "id": 9386,
+      "title": "[LIVING UPDATE] IPO Price Band Revision Explained: SEBI ICDR Rules, Extensions & Math",
+      "link": "https://ipobulletin.com/research-desk/price-band-revision-20261124",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 07:04:59 AM IST"
+    },
+    {
+      "id": 9240,
+      "title": "[LIVING UPDATE] IPO Lot Size Rules: How SEBI Sets Minimum Bid Value and Retail Limits",
+      "link": "https://ipobulletin.com/research-desk/ipo-lot-size-basics-20261123",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 07:04:59 AM IST"
+    },
+    {
       "id": 11698,
       "title": "[LIVING UPDATE] APPL Containers IPO: Price Band ₹774–₹819, ₹307 Cr Issue & GMP Details",
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE94QkdnQzhBa2d6S3lCcGhLdm9rZDdsU25YYkpYSjVOVC0wV1ZLU0lITEM0Y2VxajNDZlJxTUU0XzhJSHZWOGZkRGczaFQ1YlNmOUNxeml5Yw?oc=5",
@@ -84,35 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/penny-stocks-pressure-key-triggers.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-20 09:58:59 AM IST"
-    },
-    {
-      "id": 11188,
-      "title": "[LIVING UPDATE] Sillverton Industries IPO Subscribed 7.5x: Demand, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-20 09:58:59 AM IST"
-    },
-    {
-      "id": 12182,
-      "title": "MSEDCL IPO: ₹10,000 Cr Fresh Issue, SEBI DRHP Filing & Debt Reduction Plan",
-      "link": "https://ipobulletin.com/2026/12/msedcl-ipo-fresh-issue-sebi.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-20 07:59:12 AM IST"
-    },
-    {
-      "id": 12177,
-      "title": "Digital Assets in 2027: Structural Shifts Beyond Crypto Speculation",
-      "link": "https://ipobulletin.com/2026/12/digital-assets-structural-shifts-beyond.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-20 06:59:31 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-21 05:57:49 AM IST",
+  "last_updated_at": "2026-12-21 07:04:59 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 05:57:49 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 07:04:59 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-21T12:34:59+05:30",
+      "outcome": "published",
+      "reason": "#9240, #9386, #12279",
+      "run_id": "50747015279",
+      "run_number": "2666",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 6,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 98,
+        "posts": [
+          9240,
+          9386,
+          12279
+        ]
+      }
+    },
     {
       "at": "2026-12-21T11:27:49+05:30",
       "outcome": "published",
@@ -1227,28 +1248,6 @@
         "candidates": 164,
         "posts": [
           11958
-        ]
-      }
-    },
-    {
-      "at": "2026-12-18T07:36:33+05:30",
-      "outcome": "published",
-      "reason": "#9028, #9076",
-      "run_id": "50205285980",
-      "run_number": "2601",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 8,
-        "drafts": [
-          11950
-        ],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 164,
-        "posts": [
-          9028,
-          9076
         ]
       }
     }
