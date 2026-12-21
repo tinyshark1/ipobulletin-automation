@@ -2,6 +2,27 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12320,
+      "title": "SEBI Real Estate Advisory: Unregulated Fractional Platforms vs SM-REITs",
+      "link": "https://ipobulletin.com/2026/12/sebi-real-estate-advisory-unregulated.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 01:00:05 PM IST"
+    },
+    {
+      "id": 11766,
+      "title": "[LIVING UPDATE] Carlsberg India IPO Subscribed 65x: Retail Demand, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9qWXMyZzJ1M1hBMFRzenExQ3ViZlh0UjZvdGdEOHNyeExvRG0yMXA5bmpKQ1FqTnFQU1JzNF8yRDhyaEhiaUFrNHFubzBaalBvc3NfRHVaUldoQUVpWHB2a1B0NjhBY2VhZ0xQTWhQcTNiRHN2RVNOX2hR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 01:00:05 PM IST"
+    },
+    {
+      "id": 11685,
+      "title": "[LIVING UPDATE] Why Patanjali Foods Shares Are Falling: ₹965 Cr Buyback on Hold & What Next",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-among-5-stocks-that-hit-52-week-lows-and-slipped-up-to-22-in-a-month/slideshow/136756806.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 01:00:05 PM IST"
+    },
+    {
       "id": 12313,
       "title": "Bank of Maharashtra Drops 6.5%: Cyber Fraud Impact & PSU Bank Sell-Off",
       "link": "https://ipobulletin.com/2026/12/bank-maharashtra-drops-cyber-fraud.html",
@@ -84,35 +105,35 @@
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE94QkdnQzhBa2d6S3lCcGhLdm9rZDdsU25YYkpYSjVOVC0wV1ZLU0lITEM0Y2VxajNDZlJxTUU0XzhJSHZWOGZkRGczaFQ1YlNmOUNxeml5Yw?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-21 05:57:49 AM IST"
-    },
-    {
-      "id": 12010,
-      "title": "[LIVING UPDATE] Eco Fuel Systems IPO: Fresh Issue Details, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/eco-fuel-systems-ipo-review/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-21 04:57:47 AM IST"
-    },
-    {
-      "id": 12263,
-      "title": "Asian Markets Edge Higher: GIFT Nifty, Brent at $90 & Tech Headwinds",
-      "link": "https://ipobulletin.com/2026/12/asian-markets-edge-higher-gift.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-21 04:00:02 AM IST"
-    },
-    {
-      "id": 12255,
-      "title": "Chalet Hotels Share Price in Focus: Technical Setup & Broker Targets",
-      "link": "https://ipobulletin.com/2026/12/chalet-hotels-share-price-focus.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-21 02:59:51 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-21 12:00:06 PM IST",
+  "last_updated_at": "2026-12-21 01:00:05 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 12:00:06 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 01:00:05 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-21T18:30:05+05:30",
+      "outcome": "published",
+      "reason": "#11685, #11766, #12320",
+      "run_id": "50805490901",
+      "run_number": "2673",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 113,
+        "posts": [
+          11685,
+          11766,
+          12320
+        ]
+      }
+    },
     {
       "at": "2026-12-21T17:30:06+05:30",
       "outcome": "published",
@@ -1230,25 +1251,6 @@
         "candidates": 161,
         "posts": [
           11950
-        ]
-      }
-    },
-    {
-      "at": "2026-12-18T14:27:46+05:30",
-      "outcome": "published",
-      "reason": "#11766",
-      "run_id": "50261348603",
-      "run_number": "2609",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 162,
-        "posts": [
-          11766
         ]
       }
     }
