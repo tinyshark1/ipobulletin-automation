@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12313,
+      "title": "Bank of Maharashtra Drops 6.5%: Cyber Fraud Impact & PSU Bank Sell-Off",
+      "link": "https://ipobulletin.com/2026/12/bank-maharashtra-drops-cyber-fraud.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 12:00:06 PM IST"
+    },
+    {
+      "id": 11685,
+      "title": "[LIVING UPDATE] Patanjali Foods Shares Hit 52-Week Low: ₹965 Cr Buyback Put on Hold",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-among-5-stocks-that-hit-52-week-lows-and-slipped-up-to-22-in-a-month/slideshow/136756806.cms",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-21 12:00:06 PM IST"
+    },
+    {
       "id": 11441,
       "title": "[LIVING UPDATE] Ujin Pharma IPO: Issue Opens Dec 17, Offer Structure, Issue Size, Dates & DRHP Details",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5wS3lFaEFHSm14ci1WTklGWG9kd1BONlAxTk0wdHNpeTlORTk4MDZZeFI2VXZsdEJtY28tQWF0OVhPcU11ZTVWel9qZVdja3kxbmc?oc=5",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/chalet-hotels-share-price-focus.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-21 02:59:51 AM IST"
-    },
-    {
-      "id": 11163,
-      "title": "[LIVING UPDATE] GIFT Nifty: What Asian Tech Rally and $90 Brent Crude Signal for Nifty 50",
-      "link": "https://www.business-standard.com/markets/news/stock-market-live-december-11-nse-bse-sensex-today-nifty50-gift-nifty-rupee-today-126121100095_1.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-21 02:59:51 AM IST"
-    },
-    {
-      "id": 12247,
-      "title": "SEBI Confidential IPO Filings: Mechanism, Milestones & Investor Impact",
-      "link": "https://ipobulletin.com/2026/12/sebi-confidential-ipo-filings-mechanism.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-21 02:01:56 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-21 10:57:41 AM IST",
+  "last_updated_at": "2026-12-21 12:00:06 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 10:57:41 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 12:00:06 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-21T17:30:06+05:30",
+      "outcome": "published",
+      "reason": "#11685, #12313",
+      "run_id": "50795242402",
+      "run_number": "2672",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 111,
+        "posts": [
+          11685,
+          12313
+        ]
+      }
+    },
     {
       "at": "2026-12-21T16:27:41+05:30",
       "outcome": "published",
@@ -1229,25 +1249,6 @@
         "candidates": 162,
         "posts": [
           11766
-        ]
-      }
-    },
-    {
-      "at": "2026-12-18T13:33:19+05:30",
-      "outcome": "published",
-      "reason": "#11986",
-      "run_id": "50252297356",
-      "run_number": "2608",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 5,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 165,
-        "posts": [
-          11986
         ]
       }
     }
