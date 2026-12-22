@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12351,
+      "title": "HAL & Alivus Life in Focus: Kotak Neo Upgrades Targets on 19% EPS CAGR",
+      "link": "https://ipobulletin.com/2026/12/hal-alivus-life-focus-kotak.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-22 02:58:41 AM IST"
+    },
+    {
       "id": 12345,
       "title": "MCX Bullion Index: Gold & Silver Futures Relaunch Cuts Margins by 75%",
       "link": "https://ipobulletin.com/2026/12/mcx-bullion-index-gold-silver.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/price-band-revision-20261124",
       "environment": "cloud (github-actions)",
       "time": "2026-12-21 07:04:59 AM IST"
-    },
-    {
-      "id": 9240,
-      "title": "[LIVING UPDATE] IPO Lot Size Rules: How SEBI Sets Minimum Bid Value and Retail Limits",
-      "link": "https://ipobulletin.com/research-desk/ipo-lot-size-basics-20261123",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-21 07:04:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-22 01:59:29 AM IST",
+  "last_updated_at": "2026-12-22 02:58:41 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-22 01:59:29 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-22 02:58:41 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-22T08:28:41+05:30",
+      "outcome": "published",
+      "reason": "#12351",
+      "run_id": "50958529761",
+      "run_number": "2681",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 128,
+        "posts": [
+          12351
+        ]
+      }
+    },
     {
       "at": "2026-12-22T07:29:29+05:30",
       "outcome": "published",
@@ -1210,26 +1229,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 152
-      }
-    },
-    {
-      "at": "2026-12-18T22:33:09+05:30",
-      "outcome": "published",
-      "reason": "#11256, #9076",
-      "run_id": "50343650477",
-      "run_number": "2618",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 5,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 153,
-        "posts": [
-          11256,
-          9076
-        ]
       }
     }
   ]

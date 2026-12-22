@@ -377,6 +377,12 @@
   "updated": "2026-11-29",
   "what_it_does": "financial analysts reviewing commodity market charts and bullion trading screens on desktop computers"
  },
+ "hal alivus life in focus": {
+  "confidence": "high",
+  "sector": "pharmaceuticals",
+  "updated": "2026-12-22",
+  "what_it_does": "white-coated pharmaceutical technicians in a cleanroom laboratory operating automated chemical synthesis equipment"
+ },
  "haldyn glass": {
   "confidence": "high",
   "sector": "manufacturing",

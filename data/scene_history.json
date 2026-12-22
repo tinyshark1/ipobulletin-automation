@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-03T15:59:10",
-   "slug": "iex-mineral-trading-arm-what",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "03078dba5cd4c5c9",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "product:coal_mining",
-   "setting": "in Indore",
-   "shot": "medium shot",
-   "light": "bright midday light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a large open-pit mine with haul trucks on terraced benches",
-   "hint_source": "keyword",
-   "hint_sector": "coal_mining",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "IEX MINERAL TRADING ARM \u00b7 IPO"
-  },
-  {
    "date": "2026-12-04T03:59:37",
    "slug": "us-dollar-index-touches-21-month",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": true,
    "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-22T02:58:35",
+   "slug": "hal-alivus-life-focus-kotak",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "343116d233331331",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:chemicals",
+   "setting": "in Hyderabad",
+   "shot": "eye-level candid shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "white-coated pharmaceutical technicians in a cleanroom laboratory operating automated chemical synthesis equipment",
+   "hint_source": "profile",
+   "hint_sector": "chemicals",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "HAL & ALIVUS LIFE IN FOCUS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 12.328
+  "2026-12": 12.395
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 184
+  "2026-12": 185
  },
- "provider_seq": 708,
+ "provider_seq": 709,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.088
+  "2026-12": 0.089
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 118,
-   "profile": 68
+   "vision": 119,
+   "profile": 69
   }
  }
 }
