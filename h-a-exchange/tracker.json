@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12440,
+      "title": "Waaree Energies Hits 52-Week Low: Why Solar Stocks Dropped 22% in a Month",
+      "link": "https://ipobulletin.com/2026/12/waaree-energies-hits-52-week-low.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-22 05:59:16 PM IST"
+    },
+    {
+      "id": 11188,
+      "title": "[LIVING UPDATE] Sillverton Industries IPO: ₹425 Cr Issue, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-22 05:59:16 PM IST"
+    },
+    {
       "id": 12433,
       "title": "Why IIFL Finance Fell 15%: ₹9,292 Cr Tax Notice & Brokerage Downgrades",
       "link": "https://ipobulletin.com/2026/12/iifl-finance-fell-tax-notice.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/jio-financial-suzlon-psus-hit.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-22 07:58:25 AM IST"
-    },
-    {
-      "id": 12010,
-      "title": "[LIVING UPDATE] Eco Fuel Systems IPO: Fresh Issue Details, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/eco-fuel-systems-ipo-review/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-22 07:55:58 AM IST"
-    },
-    {
-      "id": 12373,
-      "title": "Kharesiya Brands: Inside the ₹20 Cr Funding Round, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/2026/12/kharesiya-brands-inside-funding-round.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-22 07:00:00 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-22 04:58:51 PM IST",
+  "last_updated_at": "2026-12-22 05:59:16 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-22 04:58:51 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-22 05:59:16 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-22T23:29:16+05:30",
+      "outcome": "published",
+      "reason": "#11188, #12440",
+      "run_id": "51129397703",
+      "run_number": "2698",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 153,
+        "posts": [
+          11188,
+          12440
+        ]
+      }
+    },
     {
       "at": "2026-12-22T22:28:51+05:30",
       "outcome": "published",
@@ -1214,22 +1234,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 140
-      }
-    },
-    {
-      "at": "2026-12-19T19:27:48+05:30",
-      "outcome": "no_candidate",
-      "reason": "no verified story and no fallback topic",
-      "run_id": "50495785175",
-      "run_number": "2635",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 142
       }
     }
   ]

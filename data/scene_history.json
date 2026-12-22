@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-04T11:05:31",
-   "slug": "related-party-deals-ipo-filings-red",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b3c3c7f1dc9c33ec",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "sector:exchanges:0",
-   "setting": "in Ahmedabad",
-   "shot": "eye-level candid shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-12-04T12:06:08",
    "slug": "restated-financials-ipos-what-adjusted",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "CYIENT SHARE PRICE IN FOCUS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-22T17:59:11",
+   "slug": "waaree-energies-hits-52-week-low",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "9f9987cb4b5f5687",
+   "story": "ipo_open",
+   "sector": "renewable",
+   "scene_id": "product:solar",
+   "setting": "in Ahmedabad",
+   "shot": "over-the-shoulder shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "solar panels on a rooftop under bright sun",
+   "hint_source": "keyword",
+   "hint_sector": "solar",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WAAREE ENERGIES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 12.797
+  "2026-12": 12.864
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 191
+  "2026-12": 192
  },
- "provider_seq": 715,
+ "provider_seq": 716,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0928
+  "2026-12": 0.0932
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 124,
+   "vision": 125,
    "profile": 72
   }
  }
