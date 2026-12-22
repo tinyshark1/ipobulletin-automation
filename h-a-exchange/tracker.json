@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11862,
+      "title": "[LIVING UPDATE] Sagar Defence IPO: Price Band ₹93–₹98, ₹3,409 Cr Issue & Key Dates",
+      "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPaHVVeTVjYUdCZ2RhRDBiUjZpTmxnZWRsVThjS2RwZGpUVGJWcmZDd0RheDJHQWwwRkNWYmQ5SjdydTBSaTBpZUR6ejNCeWZqLUNjYzlnUWp0WXZRcEpyTy10OTNSeU44V1ZIQlNZUkwxQXNvNUE2VVlRa0FDOVBDZGlvT3p4Z2xsYmEwa3poeXZxVEJSQ0R5UjFzZzk5SmV0MUNvNndrbnQwSm9PdS04cS1wQXczUm9lYV9vYl9iLUFJeXBKWmFYYk5hX2FLclpBbHJrR0xheWYxNkNMYWpNcmU3MFpwbzU4cWxIdVNIZUNHR2xySXRWdFh4emJFeXFROUFkdXF1T1_SAYICQVVfeXFMTnVfbm9aS1h0UndWREp2eGNicWZqUUQ3M2JzeVBsLVlVSXRZU09yeGNnVUlhS1pqMFlDaFVVc21YTnVYWG9KV25wQkZCaVJIS0lvOFdvUHo5b24yd3BxU3p0N204aEtnemIyTUdYRXBRQWRRNWlQSHRjMzNjR2pnWGhMUkxtX3ptOGkwRDhvZk1TRjJKRzdHa3AxZUVOal92ZUlRYTFnUnBEYzhucE5lWHRJRU11Y0l5bGxnT2lWRkhVbllWajl5NXBnd0pmRkpxOHN5QnA1bzM1Vk1FOUtxX0podVZtai1ITGJ2ay1vTDdFekNoamV1ak9rZ1FfeGRqNEZB?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-22 04:57:53 AM IST"
+    },
+    {
       "id": 12356,
       "title": "Oswal Cables IPO: Price Band ₹100–₹106 for ₹435 Cr Public Issue",
       "link": "https://ipobulletin.com/2026/12/oswal-cables-ipo-price-band.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9qWXMyZzJ1M1hBMFRzenExQ3ViZlh0UjZvdGdEOHNyeExvRG0yMXA5bmpKQ1FqTnFQU1JzNF8yRDhyaEhiaUFrNHFubzBaalBvc3NfRHVaUldoQUVpWHB2a1B0NjhBY2VhZ0xQTWhQcTNiRHN2RVNOX2hR?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-21 07:48:53 AM IST"
-    },
-    {
-      "id": 12279,
-      "title": "IPO Oversubscription Explained: Retail Allotment Math & SEBI Rules",
-      "link": "https://ipobulletin.com/2026/12/ipo-oversubscription-explained-retail-allotment.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-21 07:04:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-22 03:58:52 AM IST",
+  "last_updated_at": "2026-12-22 04:57:53 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-22 03:58:52 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-22 04:57:53 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-22T10:27:53+05:30",
+      "outcome": "published",
+      "reason": "#11862",
+      "run_id": "50976418695",
+      "run_number": "2683",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 145,
+        "posts": [
+          11862
+        ]
+      }
+    },
     {
       "at": "2026-12-22T09:28:52+05:30",
       "outcome": "published",
@@ -1211,26 +1230,6 @@
         "candidates": 149,
         "posts": [
           12057
-        ]
-      }
-    },
-    {
-      "at": "2026-12-19T07:29:34+05:30",
-      "outcome": "published",
-      "reason": "#11188, #12051",
-      "run_id": "50428428753",
-      "run_number": "2621",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 150,
-        "posts": [
-          11188,
-          12051
         ]
       }
     }
