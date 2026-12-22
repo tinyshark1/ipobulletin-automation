@@ -534,19 +534,19 @@
     "updated_at": "2026-12-22T21:27:51.474540+05:30"
   },
   "11441": {
-    "hash": "d659c26c4cf5e75402fa979cc24d3b56b4ea70ef48ba435f9a49fa9cb31779c8",
+    "hash": "f5c665421105fab86c4baf5909315c93918deeee6bbf05729cc41f1c9d84c48d",
     "facts": {
-      "milestone": "closing-day",
-      "total_sub": "1.15x",
-      "qib_sub": "2.76x",
-      "nii_sub": "1.85x",
-      "retail_sub": "0.46x",
+      "milestone": "awaiting-listing",
+      "total_sub": "9.69x",
+      "qib_sub": "14.38x",
+      "nii_sub": "16.35x",
+      "retail_sub": "4.16x",
       "registrar": "KFin Technologies Limited",
       "price_band": "{'min': 145.0, 'max': 153.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
-      "reason": "Issue closes today (21 Dec 2026) - final subscription numbers"
+      "reason": "Issue closed, awaiting allotment and listing"
     },
-    "updated_at": "2026-12-21T16:27:38.608291+05:30"
+    "updated_at": "2026-12-22T22:28:04.303214+05:30"
   },
   "11847": {
     "hash": "e7029af300f3d9660dea671f8bc7c29100d93103b131ac631a592297158dab7a",
