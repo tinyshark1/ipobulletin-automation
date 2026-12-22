@@ -1,9 +1,9 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-22T13:01:01.653640+05:30",
-    "last_call_timestamp": "2026-12-22T13:01:01.653640+05:30",
-    "calls_today": 2,
+    "updated_at": "2026-12-22T21:02:59.041307+05:30",
+    "last_call_timestamp": "2026-12-22T21:02:59.041307+05:30",
+    "calls_today": 3,
     "call_date_ist": "2026-12-22",
     "daily_limit": 8,
     "min_gap_seconds": 60,
@@ -13,7 +13,7 @@
     "ipos_stale_since": null,
     "last_good_counts": {
       "ipos": 9,
-      "gmp": 9
+      "gmp": 6
     },
     "calendar_date_ist": "2026-12-22",
     "calendar_updated_at": "2026-12-22T12:59:59.653640+05:30",
@@ -30,13 +30,13 @@
       "price_band": "134-142",
       "issue_price": "142",
       "gmp": {
-        "price": "15",
-        "percentage": "10.56",
-        "kostak": "300,,3300",
+        "price": null,
+        "percentage": null,
+        "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 157,
-        "updated_at": "2026-12-22T04:36:03.000000Z",
-        "updated_at_label": "22 Dec 2026, 10:06 AM IST"
+        "estimated_listing_price": null,
+        "updated_at": null,
+        "updated_at_label": null
       }
     },
     {
@@ -49,13 +49,13 @@
       "price_band": "93-98",
       "issue_price": "98",
       "gmp": {
-        "price": "2",
-        "percentage": "2.04",
+        "price": null,
+        "percentage": null,
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 100,
-        "updated_at": "2026-12-22T07:06:18.000000Z",
-        "updated_at_label": "22 Dec 2026, 12:36 PM IST"
+        "estimated_listing_price": null,
+        "updated_at": null,
+        "updated_at_label": null
       }
     },
     {
@@ -68,13 +68,13 @@
       "price_band": "129-136",
       "issue_price": "136",
       "gmp": {
-        "price": "7",
-        "percentage": "5.15",
-        "kostak": "300",
+        "price": null,
+        "percentage": null,
+        "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 143,
-        "updated_at": "2026-12-22T07:06:18.000000Z",
-        "updated_at_label": "22 Dec 2026, 12:36 PM IST"
+        "estimated_listing_price": null,
+        "updated_at": null,
+        "updated_at_label": null
       }
     },
     {
@@ -87,13 +87,13 @@
       "price_band": "84",
       "issue_price": "84",
       "gmp": {
-        "price": "0",
-        "percentage": "0.00",
+        "price": null,
+        "percentage": null,
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 84,
-        "updated_at": "2026-12-22T07:06:19.000000Z",
-        "updated_at_label": "22 Dec 2026, 12:36 PM IST"
+        "estimated_listing_price": null,
+        "updated_at": null,
+        "updated_at_label": null
       }
     },
     {
@@ -106,13 +106,13 @@
       "price_band": "102-108",
       "issue_price": "108",
       "gmp": {
-        "price": "23",
-        "percentage": "21.30",
+        "price": null,
+        "percentage": null,
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 131,
-        "updated_at": "2026-12-22T07:06:19.000000Z",
-        "updated_at_label": "22 Dec 2026, 12:36 PM IST"
+        "estimated_listing_price": null,
+        "updated_at": null,
+        "updated_at_label": null
       }
     },
     {
@@ -125,70 +125,13 @@
       "price_band": "68-72",
       "issue_price": "72",
       "gmp": {
-        "price": "0",
-        "percentage": "0.00",
+        "price": null,
+        "percentage": null,
         "kostak": null,
         "subject_to_sauda": null,
-        "estimated_listing_price": 72,
-        "updated_at": "2026-12-22T07:06:19.000000Z",
-        "updated_at_label": "22 Dec 2026, 12:36 PM IST"
-      }
-    },
-    {
-      "slug": "ndr-invit-trust-ipo",
-      "name": "NDR InvIT Trust",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "144-145",
-      "issue_price": "145",
-      "gmp": {
-        "price": "0",
-        "percentage": "0.00",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 145,
-        "updated_at": "2026-12-22T07:06:18.000000Z",
-        "updated_at_label": "22 Dec 2026, 12:36 PM IST"
-      }
-    },
-    {
-      "slug": "anjali-labtech-ipo",
-      "name": "Anjali Labtech",
-      "type": "Mainboard",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "512-539",
-      "issue_price": "539",
-      "gmp": {
-        "price": "290",
-        "percentage": "53.80",
-        "kostak": "350,,3100",
-        "subject_to_sauda": "5500,77000,77000",
-        "estimated_listing_price": 829,
-        "updated_at": "2026-12-22T07:06:18.000000Z",
-        "updated_at_label": "22 Dec 2026, 12:36 PM IST"
-      }
-    },
-    {
-      "slug": "apar-advertisers-sme-ipo",
-      "name": "Apar Advertisers",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "71-75",
-      "issue_price": "75",
-      "gmp": {
-        "price": "0",
-        "percentage": "0.00",
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": 75,
-        "updated_at": "2026-12-22T07:06:19.000000Z",
-        "updated_at_label": "22 Dec 2026, 12:36 PM IST"
+        "estimated_listing_price": null,
+        "updated_at": null,
+        "updated_at_label": null
       }
     }
   ],
