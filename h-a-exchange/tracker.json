@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12345,
+      "title": "MCX Bullion Index: Gold & Silver Futures Relaunch Cuts Margins by 75%",
+      "link": "https://ipobulletin.com/2026/12/mcx-bullion-index-gold-silver.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-22 01:59:29 AM IST"
+    },
+    {
       "id": 12320,
       "title": "SEBI Real Estate Advisory: Unregulated Fractional Platforms vs SM-REITs",
       "link": "https://ipobulletin.com/2026/12/sebi-real-estate-advisory-unregulated.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/ipo-lot-size-basics-20261123",
       "environment": "cloud (github-actions)",
       "time": "2026-12-21 07:04:59 AM IST"
-    },
-    {
-      "id": 11698,
-      "title": "[LIVING UPDATE] APPL Containers IPO: Price Band ₹774–₹819, ₹307 Cr Issue & GMP Details",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE94QkdnQzhBa2d6S3lCcGhLdm9rZDdsU25YYkpYSjVOVC0wV1ZLU0lITEM0Y2VxajNDZlJxTUU0XzhJSHZWOGZkRGczaFQ1YlNmOUNxeml5Yw?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-21 05:57:49 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-21 01:00:05 PM IST",
+  "last_updated_at": "2026-12-22 01:59:29 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-21 01:00:05 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-22 01:59:29 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-22T07:29:29+05:30",
+      "outcome": "published",
+      "reason": "#12345",
+      "run_id": "50949247741",
+      "run_number": "2680",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 122,
+        "posts": [
+          12345
+        ]
+      }
+    },
     {
       "at": "2026-12-21T23:39:54+05:30",
       "outcome": "no_candidate",
@@ -1210,28 +1229,6 @@
         "posts": [
           11256,
           9076
-        ]
-      }
-    },
-    {
-      "at": "2026-12-18T21:36:58+05:30",
-      "outcome": "published",
-      "reason": "#11256, #12031, #9076, #12034",
-      "run_id": "50332189197",
-      "run_number": "2617",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 6,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 156,
-        "posts": [
-          11256,
-          12031,
-          9076,
-          12034
         ]
       }
     }

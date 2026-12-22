@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-03T14:59:38",
-   "slug": "sebi-revises-invit-conversion-norms",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9e968c4d45130e0e",
-   "story": "listing_day",
-   "sector": "exchanges",
-   "scene_id": "story:listing_day:2",
-   "setting": "in Hyderabad",
-   "shot": "low-angle shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SEBI \u00b7 LISTING"
-  },
-  {
    "date": "2026-12-03T15:59:10",
    "slug": "iex-mineral-trading-arm-what",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BANK OF MAHARASHTRA \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-22T01:59:23",
+   "slug": "mcx-bullion-index-gold-silver",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c5d4dadb929b89aa",
+   "story": "ipo_open",
+   "sector": "jewellery",
+   "scene_id": "sector:jewellery:0",
+   "setting": "in Coimbatore",
+   "shot": "over-the-shoulder shot",
+   "light": "bright midday light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": true,
+   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 12.261
+  "2026-12": 12.328
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 183
+  "2026-12": 184
  },
- "provider_seq": 707,
+ "provider_seq": 708,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
