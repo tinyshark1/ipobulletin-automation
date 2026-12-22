@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-04T04:59:25",
-   "slug": "max-healthcare-share-price-bullish",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0c0c4e4ccaca594b",
-   "story": "ipo_open",
-   "sector": "healthcare",
-   "scene_id": "product:healthcare",
-   "setting": "in Indore",
-   "shot": "low-angle shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "doctors and nurses in scrubs reviewing patient monitors inside a modern hospital ward",
-   "hint_source": "profile",
-   "hint_sector": "healthcare",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "MAX HEALTHCARE SHARE PRICE \u00b7 IPO"
-  },
-  {
    "date": "2026-12-04T05:59:03",
    "slug": "paras-defence-surges-airbus-drone",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "KHARESIYA BRANDS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-22T11:58:52",
+   "slug": "vedanta-aluminium-buyback-tender-record",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "4c2d2d2c0c94036f",
+   "story": "ipo_open",
+   "sector": "power_steel",
+   "scene_id": "product:aluminium_copper",
+   "setting": "in Delhi NCR",
+   "shot": "medium shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "stacked ingots gleaming in a smelter warehouse",
+   "hint_source": "keyword",
+   "hint_sector": "aluminium_copper",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "VEDANTA ALUMINIUM BUYBACK \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 12.529
+  "2026-12": 12.596
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 187
+  "2026-12": 188
  },
- "provider_seq": 711,
+ "provider_seq": 712,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.09
+  "2026-12": 0.0904
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 120,
+   "vision": 121,
    "profile": 70
   }
  }
