@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12420,
+      "title": "Nasdaq, S&P 500 Slip: US Chip Export Curbs on China Hit AI Tech Trade",
+      "link": "https://ipobulletin.com/2026/12/nasdaq-s-p-slip-us.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-22 02:58:45 PM IST"
+    },
+    {
+      "id": 11950,
+      "title": "[LIVING UPDATE] Harit Industries IPO: Bidding Window, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPajYyek1sb294ZEZKT1BIcHRMTTZfRVBOcVRvUWtsSDJvejdYUmlkN0JRWXNDM1FUOGZmcVIxVTAwTVNncy1EOE9UMXNkcHZDXzl4MDEzMVBBQnlVaDFhVjdTU2Jnd015VHREa2VtVWlOUVE0LWhlcWo4bnQ4Ri0waVo5Yw?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-22 02:58:45 PM IST"
+    },
+    {
       "id": 12414,
       "title": "Angel One Falls 5% on ₹1,400 Cr Stake Sale Plan: Valuation & Outlook",
       "link": "https://ipobulletin.com/2026/12/angel-one-falls-stake-sale.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/hal-alivus-life-focus-kotak.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-22 02:58:41 AM IST"
-    },
-    {
-      "id": 12345,
-      "title": "MCX Bullion Index: Gold & Silver Futures Relaunch Cuts Margins by 75%",
-      "link": "https://ipobulletin.com/2026/12/mcx-bullion-index-gold-silver.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-22 01:59:29 AM IST"
-    },
-    {
-      "id": 12320,
-      "title": "SEBI Real Estate Advisory: Unregulated Fractional Platforms vs SM-REITs",
-      "link": "https://ipobulletin.com/2026/12/sebi-real-estate-advisory-unregulated.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-21 01:00:05 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-22 01:58:30 PM IST",
+  "last_updated_at": "2026-12-22 02:58:45 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-22 01:58:30 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-22 02:58:45 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-22T20:28:46+05:30",
+      "outcome": "published",
+      "reason": "#11950, #12420",
+      "run_id": "51088693418",
+      "run_number": "2694",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 151,
+        "posts": [
+          11950,
+          12420
+        ]
+      }
+    },
     {
       "at": "2026-12-22T19:28:30+05:30",
       "outcome": "published",
@@ -1210,26 +1230,6 @@
           11188,
           11685,
           12113
-        ]
-      }
-    },
-    {
-      "at": "2026-12-19T17:29:24+05:30",
-      "outcome": "published",
-      "reason": "#11188, #12105",
-      "run_id": "50484362375",
-      "run_number": "2632",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 145,
-        "posts": [
-          11188,
-          12105
         ]
       }
     }

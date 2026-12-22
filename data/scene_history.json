@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-04T08:06:09",
-   "slug": "ronw-roe-ipo-prospectus-return",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "454b4a534962201c",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:1",
-   "setting": "in Chennai",
-   "shot": "eye-level candid shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-12-04T08:59:25",
    "slug": "heg-advanced-materials-gained-demerger",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BANDHAN FINANCIAL SERVICES \u00b7 LISTING"
+  },
+  {
+   "date": "2026-12-22T14:58:39",
+   "slug": "nasdaq-s-p-slip-us",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "17d6d6cb97930707",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:semiconductor",
+   "setting": "in Surat",
+   "shot": "eye-level candid shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a silicon wafer under clean-room lights with technicians in white suits",
+   "hint_source": "keyword",
+   "hint_sector": "semiconductor",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "NASDAQ, S&P 500 \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 12.663
+  "2026-12": 12.73
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 189
+  "2026-12": 190
  },
- "provider_seq": 713,
+ "provider_seq": 714,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0914
+  "2026-12": 0.0918
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 122,
+   "vision": 123,
    "profile": 71
   }
  }
