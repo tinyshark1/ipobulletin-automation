@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12356,
+      "title": "Oswal Cables IPO: Price Band ₹100–₹106 for ₹435 Cr Public Issue",
+      "link": "https://ipobulletin.com/2026/12/oswal-cables-ipo-price-band.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-22 03:58:52 AM IST"
+    },
+    {
       "id": 12351,
       "title": "HAL & Alivus Life in Focus: Kotak Neo Upgrades Targets on 19% EPS CAGR",
       "link": "https://ipobulletin.com/2026/12/hal-alivus-life-focus-kotak.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/ipo-oversubscription-explained-retail-allotment.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-21 07:04:59 AM IST"
-    },
-    {
-      "id": 9386,
-      "title": "[LIVING UPDATE] IPO Price Band Revision Explained: SEBI ICDR Rules, Extensions & Math",
-      "link": "https://ipobulletin.com/research-desk/price-band-revision-20261124",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-21 07:04:59 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-22 02:58:41 AM IST",
+  "last_updated_at": "2026-12-22 03:58:52 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-22 02:58:41 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-22 03:58:52 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-22T09:28:52+05:30",
+      "outcome": "published",
+      "reason": "#12356",
+      "run_id": "50967529077",
+      "run_number": "2682",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 138,
+        "posts": [
+          12356
+        ]
+      }
+    },
     {
       "at": "2026-12-22T08:28:41+05:30",
       "outcome": "published",
@@ -1213,22 +1232,6 @@
           11188,
           12051
         ]
-      }
-    },
-    {
-      "at": "2026-12-18T23:28:39+05:30",
-      "outcome": "no_candidate",
-      "reason": "quality gate: near-duplicate of recent post 'Svatantra Microfin IPO: ₹104–₹110 Band, Issue Size, Dates & DRHP Detai'",
-      "run_id": "50354892901",
-      "run_number": "2619",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 152
       }
     }
   ]

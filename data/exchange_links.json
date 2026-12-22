@@ -56,7 +56,8 @@
  "alpsdigitaldevices": {
   "dates": [
    "2026-12-15",
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-22"
   ],
   "name": "Alps Digital Devices Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ADD&series=SME&type=Past"
@@ -84,7 +85,7 @@
    "2026-12-21"
   ],
   "name": "APPL Containers Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=APPLCONTNR&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=APPLCONTNR&series=EQ&type=Past"
  },
  "armeeinfotech": {
   "dates": [
@@ -146,7 +147,7 @@
    "2026-12-21"
   ],
   "name": "Carlsberg India Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CARLINDIA&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CARLINDIA&series=EQ&type=Past"
  },
  "coreintegraconsultingservices": {
   "dates": [
@@ -169,7 +170,8 @@
  "dasrahealthcare": {
   "dates": [
    "2026-12-15",
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-22"
   ],
   "name": "Dasra Healthcare Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=DASRA&series=SME&type=Past"
@@ -269,7 +271,7 @@
    "2026-12-21"
   ],
   "name": "Harit Industries Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HARITIND&series=SME&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HARITIND&series=SME&type=Past"
  },
  "hdfireprotect": {
   "dates": [
@@ -295,7 +297,7 @@
    "2026-12-21"
   ],
   "name": "Hotel Polo Towers Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HOTELPOLO&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=HOTELPOLO&series=EQ&type=Past"
  },
  "incredholdings": {
   "dates": [
@@ -330,7 +332,7 @@
    "2026-12-24"
   ],
   "name": "Krishna Buildspace Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=KBUILD&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=KBUILD&series=EQ&type=Active"
  },
  "lalbabaengineering": {
   "dates": [
@@ -509,7 +511,7 @@
    "2026-12-24"
   ],
   "name": "Sagar Defence Engineering Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SDE&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SDE&series=EQ&type=Active"
  },
  "sahajanandmedicaltechnologies": {
   "dates": [
@@ -605,7 +607,7 @@
    "2026-12-24"
   ],
   "name": "Supreet Chemicals Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SUPREET&series=EQ&type=Upcoming"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=SUPREET&series=EQ&type=Active"
  },
  "svatantramicrofin": {
   "dates": [
@@ -666,7 +668,7 @@
    "2026-12-21"
   ],
   "name": "Ujin Pharma Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=UJINPHARMA&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=UJINPHARMA&series=EQ&type=Past"
  },
  "vaibhavvyapaar": {
   "dates": [
