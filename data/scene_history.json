@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-04T05:59:03",
-   "slug": "paras-defence-surges-airbus-drone",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "377fb393962f6f4f",
-   "story": "ipo_open",
-   "sector": "drones",
-   "scene_id": "product:drones",
-   "setting": "in Ahmedabad",
-   "shot": "medium shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "a quadcopter drone hovering over green farmland at sunrise",
-   "hint_source": "keyword",
-   "hint_sector": "drones",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "PARAS DEFENCE \u00b7 IPO"
-  },
-  {
    "date": "2026-12-04T08:06:09",
    "slug": "ronw-roe-ipo-prospectus-return",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "VEDANTA ALUMINIUM BUYBACK \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-22T12:59:41",
+   "slug": "bandhan-financial-services-ipo-gic-backed",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "961e1b732b1ece4f",
+   "story": "listing_day",
+   "sector": "banking",
+   "scene_id": "product:nbfc",
+   "setting": "in Jaipur",
+   "shot": "wide establishing shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "bank officers reviewing financial documents and loan applications at a polished wooden desk",
+   "hint_source": "profile",
+   "hint_sector": "nbfc",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BANDHAN FINANCIAL SERVICES \u00b7 LISTING"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 12.596
+  "2026-12": 12.663
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 188
+  "2026-12": 189
  },
- "provider_seq": 712,
+ "provider_seq": 713,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0904
+  "2026-12": 0.0914
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 121,
-   "profile": 70
+   "vision": 122,
+   "profile": 71
   }
  }
 }

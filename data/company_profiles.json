@@ -113,6 +113,12 @@
   "updated": "2026-11-12",
   "what_it_does": "financial analysts reviewing stock market charts and loan data on multiple office computer screens"
  },
+ "bandhan financial services": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2026-12-22",
+  "what_it_does": "bank officers reviewing financial documents and loan applications at a polished wooden desk"
+ },
  "bel gillette india": {
   "confidence": "medium",
   "sector": "defense_aerospace",
