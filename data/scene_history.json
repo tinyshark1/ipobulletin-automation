@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-04T08:59:25",
-   "slug": "heg-advanced-materials-gained-demerger",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "5c3a585938783e2c",
-   "story": "merger",
-   "sector": null,
-   "scene_id": "product:manufacturing",
-   "setting": "in Jaipur",
-   "shot": "wide establishing shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "technicians assembling graphite electrodes inside a manufacturing plant with industrial furnaces and heavy machinery",
-   "hint_source": "profile",
-   "hint_sector": "manufacturing",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "WHY HEG ADVANCED MATERIALS GAI \u00b7 MERGER"
-  },
-  {
    "date": "2026-12-04T11:05:31",
    "slug": "related-party-deals-ipo-filings-red",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "NASDAQ, S&P 500 \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-22T15:58:47",
+   "slug": "cyient-share-price-focus-145m",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "0b1b1b1b1b0b24b3",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:telecom",
+   "setting": "in Chennai",
+   "shot": "eye-level candid shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "a telecom tower with antennas against an evening sky",
+   "hint_source": "keyword",
+   "hint_sector": "telecom",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "CYIENT SHARE PRICE IN FOCUS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 12.73
+  "2026-12": 12.797
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 190
+  "2026-12": 191
  },
- "provider_seq": 714,
+ "provider_seq": 715,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0918
+  "2026-12": 0.0928
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 123,
-   "profile": 71
+   "vision": 124,
+   "profile": 72
   }
  }
 }
