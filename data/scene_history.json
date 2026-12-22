@@ -1,44 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-04T03:59:37",
-   "slug": "us-dollar-index-touches-21-month",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "bbcbcfcfcece8b85",
-   "story": "ipo_open",
-   "sector": "exchanges",
-   "scene_id": "product:foreign_exchange",
-   "setting": "in Lucknow",
-   "shot": "close-up detail shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "currency traders at computer terminals in a bustling forex trading room monitoring live exchange rates",
-   "hint_source": "profile",
-   "hint_sector": "foreign_exchange",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "US DOLLAR INDEX TOUCHES 21 \u00b7 IPO"
-  },
-  {
-   "date": "2026-12-04T04:02:28",
-   "slug": "understanding-ipo-gmp-kostak-pricing",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1f69230b1b3be646",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:0",
-   "setting": "in Kochi",
-   "shot": "high-angle overhead shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-12-04T04:59:25",
    "slug": "max-healthcare-share-price-bullish",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2811,63 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "HAL & ALIVUS LIFE IN FOCUS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-22T06:58:45",
+   "slug": "carlsberg-india-ipo-issue-booked",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "79332323773e8e66",
+   "story": "allotment",
+   "sector": null,
+   "scene_id": "product:alcobev",
+   "setting": "in Surat",
+   "shot": "medium shot",
+   "light": "window light with gentle shadows",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "brewery workers inspecting stainless steel fermentation tanks and bottling lines in a modern facility",
+   "hint_source": "profile",
+   "hint_sector": "alcobev",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "CARLSBERG INDIA \u00b7 IPO ALLOTMENT"
+  },
+  {
+   "date": "2026-12-22T06:59:55",
+   "slug": "kharesiya-brands-inside-funding-round",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "d67c597b73263434",
+   "story": "ipo_open",
+   "sector": "retail",
+   "scene_id": "story:ipo_open:0",
+   "setting": "in Mumbai",
+   "shot": "low-angle shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "KHARESIYA BRANDS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 12.395
+  "2026-12": 12.529
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 185
+  "2026-12": 187
  },
- "provider_seq": 709,
+ "provider_seq": 711,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.089
+  "2026-12": 0.09
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 119,
-   "profile": 69
+   "vision": 120,
+   "profile": 70
   }
  }
 }

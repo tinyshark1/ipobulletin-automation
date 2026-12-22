@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12373,
+      "title": "Kharesiya Brands: Inside the ₹20 Cr Funding Round, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/2026/12/kharesiya-brands-inside-funding-round.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-22 07:00:00 AM IST"
+    },
+    {
       "id": 12003,
       "title": "[LIVING UPDATE] Supreet Chemicals IPO: ₹400 Cr Issue, Price Band ₹134–₹142 & Valuation",
       "link": "https://ipocentral.in/supreet-chemicals-ipo-review/",
@@ -98,21 +105,35 @@
       "link": "https://ipobulletin.com/2026/12/nifty-defence-index-hits-record.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-21 07:59:24 AM IST"
-    },
-    {
-      "id": 11685,
-      "title": "[LIVING UPDATE] Patanjali Foods Shares Hit 52-Week Low: ₹965 Cr Buyback on Hold",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-among-5-stocks-that-hit-52-week-lows-and-slipped-up-to-22-in-a-month/slideshow/136756806.cms",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-21 07:59:24 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-22 05:57:51 AM IST",
+  "last_updated_at": "2026-12-22 07:00:00 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-22 05:57:51 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-22 07:00:00 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-22T12:30:00+05:30",
+      "outcome": "published",
+      "reason": "#12373",
+      "run_id": "50995100447",
+      "run_number": "2685",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [
+          12371
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 143,
+        "posts": [
+          12373
+        ]
+      }
+    },
     {
       "at": "2026-12-22T11:27:51+05:30",
       "outcome": "published",
@@ -1211,25 +1232,6 @@
         "candidates": 143,
         "posts": [
           11847
-        ]
-      }
-    },
-    {
-      "at": "2026-12-19T09:28:44+05:30",
-      "outcome": "published",
-      "reason": "#12062",
-      "run_id": "50440427551",
-      "run_number": "2623",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 146,
-        "posts": [
-          12062
         ]
       }
     }
