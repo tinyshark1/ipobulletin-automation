@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11862,
+      "title": "[LIVING UPDATE] Sagar Defence IPO: Price Band ₹93–₹98, ₹3,409 Cr Issue & Key Dates",
+      "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPaHVVeTVjYUdCZ2RhRDBiUjZpTmxnZWRsVThjS2RwZGpUVGJWcmZDd0RheDJHQWwwRkNWYmQ5SjdydTBSaTBpZUR6ejNCeWZqLUNjYzlnUWp0WXZRcEpyTy10OTNSeU44V1ZIQlNZUkwxQXNvNUE2VVlRa0FDOVBDZGlvT3p4Z2xsYmEwa3poeXZxVEJSQ0R5UjFzZzk5SmV0MUNvNndrbnQwSm9PdS04cS1wQXczUm9lYV9vYl9iLUFJeXBKWmFYYk5hX2FLclpBbHJrR0xheWYxNkNMYWpNcmU3MFpwbzU4cWxIdVNIZUNHR2xySXRWdFh4emJFeXFROUFkdXF1T1_SAYICQVVfeXFMTnVfbm9aS1h0UndWREp2eGNicWZqUUQ3M2JzeVBsLVlVSXRZU09yeGNnVUlhS1pqMFlDaFVVc21YTnVYWG9KV25wQkZCaVJIS0lvOFdvUHo5b24yd3BxU3p0N204aEtnemIyTUdYRXBRQWRRNWlQSHRjMzNjR2pnWGhMUkxtX3ptOGkwRDhvZk1TRjJKRzdHa3AxZUVOal92ZUlRYTFnUnBEYzhucE5lWHRJRU11Y0l5bGxnT2lWRkhVbllWajl5NXBnd0pmRkpxOHN5QnA1bzM1Vk1FOUtxX0podVZtai1ITGJ2ay1vTDdFekNoamV1ak9rZ1FfeGRqNEZB?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-23 04:57:37 AM IST"
+    },
+    {
       "id": 12465,
       "title": "Dollar Index Holds at 106.11: US Inflation Data & Market Impact Analysis",
       "link": "https://ipobulletin.com/2026/12/dollar-index-holds-us-inflation.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/bandhan-financial-services-ipo-gic-backed.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-22 12:59:49 PM IST"
-    },
-    {
-      "id": 12403,
-      "title": "Vedanta Aluminium Buyback: ₹3,400 Cr Tender at ₹425 & Record Date",
-      "link": "https://ipobulletin.com/2026/12/vedanta-aluminium-buyback-tender-record.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-22 11:58:58 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-23 04:00:18 AM IST",
+  "last_updated_at": "2026-12-23 04:57:37 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 04:00:18 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 04:57:37 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-23T10:27:37+05:30",
+      "outcome": "published",
+      "reason": "#11862",
+      "run_id": "51251479727",
+      "run_number": "2703",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 91,
+        "posts": [
+          11862
+        ]
+      }
+    },
     {
       "at": "2026-12-23T09:30:18+05:30",
       "outcome": "published",
@@ -1224,22 +1243,6 @@
       "run_number": "2640",
       "event": "workflow_dispatch",
       "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 138
-      }
-    },
-    {
-      "at": "2026-12-19T23:20:28+05:30",
-      "outcome": "no_candidate",
-      "reason": "no verified story and no fallback topic",
-      "run_id": "50519558467",
-      "run_number": "2639",
-      "event": "schedule",
-      "source": "schedule",
       "details": {
         "skipped": 0,
         "drafts": [],
