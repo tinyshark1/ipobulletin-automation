@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-05T13:00:00",
-   "slug": "wall-street-giants-surge-s",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "24248c4c25a44565",
-   "story": "stock_move",
-   "sector": "exchanges",
-   "scene_id": "product:financial_services",
-   "setting": "in Mumbai",
-   "shot": "low-angle shot",
-   "light": "overcast monsoon light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "financial analysts in a trading room reviewing stock market charts on computer screens",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "medium",
-   "logo": false,
-   "story_tag": "WHY WALL STREET GIANTS \u00b7 SHARES UP"
-  },
-  {
    "date": "2026-12-05T14:00:35",
    "slug": "bse-momentum-surge-equities-log",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "RUPEE \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2026-12-23T13:59:49",
+   "slug": "tcs-q3-results-interim-dividend",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "279dcd2d45e7752d",
+   "story": "results",
+   "sector": "it_software",
+   "scene_id": "product:it_services",
+   "setting": "in Hyderabad",
+   "shot": "low-angle shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "software engineers typing on laptops in a modern tech office reviewing code",
+   "hint_source": "profile",
+   "hint_sector": "it_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "TCS Q3 RESULTS & INTERIM DIVID \u00b7 Q3 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 13.333
+  "2026-12": 13.4
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 199
+  "2026-12": 200
  },
- "provider_seq": 723,
+ "provider_seq": 724,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0984
+  "2026-12": 0.0994
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 129,
-   "profile": 78
+   "vision": 130,
+   "profile": 79
   }
  }
 }
