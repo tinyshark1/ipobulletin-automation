@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12513,
+      "title": "Indian Rupee Drops to 92.84 Per Dollar: Key Drivers Behind the 1% Fall",
+      "link": "https://ipobulletin.com/2026/12/indian-rupee-drops-per-dollar.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-23 11:58:39 AM IST"
+    },
+    {
       "id": 12507,
       "title": "Akasa Air IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
       "link": "https://ipobulletin.com/2026/12/akasa-air-ipo-valuation-analysis.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/acko-ipo-fresh-issue-drhp.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-23 01:59:33 AM IST"
-    },
-    {
-      "id": 12440,
-      "title": "Waaree Energies Hits 52-Week Low: Why Solar Stocks Dropped 22% in a Month",
-      "link": "https://ipobulletin.com/2026/12/waaree-energies-hits-52-week-low.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-22 05:59:16 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-23 11:00:21 AM IST",
+  "last_updated_at": "2026-12-23 11:58:39 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 11:00:21 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 11:58:39 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-23T17:28:39+05:30",
+      "outcome": "published",
+      "reason": "#12513",
+      "run_id": "51326222191",
+      "run_number": "2710",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 149,
+        "posts": [
+          12513
+        ]
+      }
+    },
     {
       "at": "2026-12-23T16:30:21+05:30",
       "outcome": "published",
@@ -1233,25 +1252,6 @@
         "candidates": 90,
         "posts": [
           12182
-        ]
-      }
-    },
-    {
-      "at": "2026-12-20T12:29:31+05:30",
-      "outcome": "published",
-      "reason": "#12177",
-      "run_id": "50593718475",
-      "run_number": "2646",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 1,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 94,
-        "posts": [
-          12177
         ]
       }
     }
