@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-05T03:58:18",
-   "slug": "us-stocks-face-fed-policy",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "cf4e736dcdeb63f3",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:financial_services",
-   "setting": "in Ahmedabad",
-   "shot": "wide establishing shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "financial traders at computer screens on a stock exchange trading floor",
-   "hint_source": "profile",
-   "hint_sector": "financial_services",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "US STOCKS FACE FED POLICY TEST \u00b7 IPO"
-  },
-  {
    "date": "2026-12-05T05:58:48",
    "slug": "nifty-target-set-inside-goldman",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "NVIDIA SHARE PRICE IN FOCUS \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-23T04:00:12",
+   "slug": "dollar-index-holds-us-inflation",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "263e10545a3b16b2",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:foreign_exchange",
+   "setting": "in Delhi NCR",
+   "shot": "medium shot",
+   "light": "bright midday light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "financial traders at computer terminals in a currency exchange trading room",
+   "hint_source": "profile",
+   "hint_sector": "foreign_exchange",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "DOLLAR INDEX HOLDS AT 106.11 \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 12.998
+  "2026-12": 13.065
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 194
+  "2026-12": 195
  },
- "provider_seq": 718,
+ "provider_seq": 719,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0948
+  "2026-12": 0.0958
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 126,
-   "profile": 74
+   "vision": 127,
+   "profile": 75
   }
  }
 }
