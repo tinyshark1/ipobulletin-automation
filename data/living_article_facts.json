@@ -632,18 +632,19 @@
     "updated_at": "2026-12-22T16:27:44.621428+05:30"
   },
   "11188": {
-    "hash": "8c41d2cce6d026b1bbd13fd4de9d8c241b97162bdf71fe89fd8dad6c4a249820",
+    "hash": "2dc605b461f8c31a52c12885e57a9f00b887a1c44572aa95a2debfc0d52b1146",
     "facts": {
-      "milestone": "awaiting-listing",
+      "milestone": "listing-day",
       "total_sub": "7.48x",
       "qib_sub": "3.23x",
       "nii_sub": "16.18x",
       "retail_sub": "6.09x",
       "registrar": "Bigshare Services Private Limited",
+      "issue_price": "₹72",
       "price_band": "{'min': 68.0, 'max': 72.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
-      "reason": "Issue closed, awaiting allotment and listing"
+      "reason": "Listing debut today (23 Dec 2026)"
     },
-    "updated_at": "2026-12-22T23:28:00.634116+05:30"
+    "updated_at": "2026-12-23T14:27:56.381884+05:30"
   }
 }

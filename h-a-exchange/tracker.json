@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11188,
+      "title": "[LIVING UPDATE] Sillverton Industries IPO: ₹425 Cr Issue, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-23 08:58:00 AM IST"
+    },
+    {
       "id": 12487,
       "title": "Shriram Food Industry IPO: Dec 28 Launch, Issue Size, Dates & DRHP Details",
       "link": "https://ipobulletin.com/2026/12/shriram-food-industry-ipo-dec.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/cyient-share-price-focus-145m.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-22 03:58:54 PM IST"
-    },
-    {
-      "id": 11241,
-      "title": "[LIVING UPDATE] Hotel Polo Towers IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9nOTBoQ055QVRodDJ2cGdpczhJUWxFX3RYMFdpRUpQS0VTSXhTVklVUHFFWWhva0JHbmtBY0ZKanZVN2Y3SktwTWxISVZ3MHd0bllmV1lIclRjMzc2U1VOclpoN3lHWFNrN3hB?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-22 03:58:54 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-23 07:47:44 AM IST",
+  "last_updated_at": "2026-12-23 08:58:00 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 07:47:44 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 08:58:00 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-23T14:28:00+05:30",
+      "outcome": "published",
+      "reason": "#11188",
+      "run_id": "51291965300",
+      "run_number": "2707",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 153,
+        "posts": [
+          11188
+        ]
+      }
+    },
     {
       "at": "2026-12-23T13:17:45+05:30",
       "outcome": "published",
@@ -1230,27 +1249,6 @@
         "candidates": 109,
         "posts": [
           11670
-        ]
-      }
-    },
-    {
-      "at": "2026-12-20T09:34:56+05:30",
-      "outcome": "published",
-      "reason": "#11651, #11188, #12160",
-      "run_id": "50578162798",
-      "run_number": "2643",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 7,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 122,
-        "posts": [
-          11651,
-          11188,
-          12160
         ]
       }
     }
