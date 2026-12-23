@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12481,
+      "title": "Small-Cap Stock Eyes Bonus Issue: Shares Jump 2% Ahead of Dec 24 Board Meet",
+      "link": "https://ipobulletin.com/2026/12/small-cap-stock-eyes-bonus-issue.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-23 07:00:11 AM IST"
+    },
+    {
+      "id": 12003,
+      "title": "[LIVING UPDATE] Supreet Chemicals IPO: Day 2 Full Subscription, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/supreet-chemicals-ipo-review/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-23 07:00:11 AM IST"
+    },
+    {
       "id": 12010,
       "title": "[LIVING UPDATE] Eco Fuel Systems IPO: Fresh Issue Details, Issue Size, Dates & DRHP Details",
       "link": "https://ipocentral.in/eco-fuel-systems-ipo-review/",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/nasdaq-s-p-slip-us.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-22 02:58:45 PM IST"
-    },
-    {
-      "id": 11950,
-      "title": "[LIVING UPDATE] Harit Industries IPO: Bidding Window, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPajYyek1sb294ZEZKT1BIcHRMTTZfRVBOcVRvUWtsSDJvejdYUmlkN0JRWXNDM1FUOGZmcVIxVTAwTVNncy1EOE9UMXNkcHZDXzl4MDEzMVBBQnlVaDFhVjdTU2Jnd015VHREa2VtVWlOUVE0LWhlcWo4bnQ4Ri0waVo5Yw?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-22 02:58:45 PM IST"
-    },
-    {
-      "id": 12414,
-      "title": "Angel One Falls 5% on ₹1,400 Cr Stake Sale Plan: Valuation & Outlook",
-      "link": "https://ipobulletin.com/2026/12/angel-one-falls-stake-sale.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-22 01:58:30 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-23 05:57:30 AM IST",
+  "last_updated_at": "2026-12-23 07:00:11 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 05:57:30 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 07:00:11 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-23T12:30:11+05:30",
+      "outcome": "published",
+      "reason": "#12003, #12481",
+      "run_id": "51270795649",
+      "run_number": "2705",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 156,
+        "posts": [
+          12003,
+          12481
+        ]
+      }
+    },
     {
       "at": "2026-12-23T11:27:30+05:30",
       "outcome": "published",
@@ -1232,25 +1252,6 @@
         "posts": [
           9076,
           9240
-        ]
-      }
-    },
-    {
-      "at": "2026-12-20T07:30:01+05:30",
-      "outcome": "published",
-      "reason": "#12143",
-      "run_id": "50567608144",
-      "run_number": "2641",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 2,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 132,
-        "posts": [
-          12143
         ]
       }
     }
