@@ -575,18 +575,18 @@
     "updated_at": "2026-12-22T20:27:42.441120+05:30"
   },
   "12010": {
-    "hash": "584181647c9ef89e82799d0c040e44ceb2a7ba25ab6ad9ddcf2f97b684916c04",
+    "hash": "0a0677091bb5c6423a5d5e034ac047a21880aae2b62c439080cd414bdf10bfb1",
     "facts": {
-      "milestone": "subscription-update",
-      "total_sub": "0.41x",
+      "milestone": "closing-day",
+      "total_sub": "0.97x",
       "qib_sub": "0.00x",
       "nii_sub": "0.00x",
       "registrar": "Skyline Financial Services Private Limited",
       "price_band": "{'min': 102.0, 'max': 108.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
-      "reason": "Active issue open for subscription (21 Dec – 23 Dec 2026)"
+      "reason": "Issue closes today (23 Dec 2026) - final subscription numbers"
     },
-    "updated_at": "2026-12-22T13:25:55.227723+05:30"
+    "updated_at": "2026-12-23T11:27:26.861424+05:30"
   },
   "11862": {
     "hash": "a191c06823705936de103a38cb8b3fe67a70f0143fefaaa5b9454ca64fd24c9c",
