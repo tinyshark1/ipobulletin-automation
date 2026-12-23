@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-05T05:58:48",
-   "slug": "nifty-target-set-inside-goldman",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "260602038c4d4dde",
-   "story": "results",
-   "sector": "exchanges",
-   "scene_id": "story:results:1",
-   "setting": "in Indore",
-   "shot": "low-angle shot",
-   "light": "overcast monsoon light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "NIFTY \u00b7 RESULTS"
-  },
-  {
    "date": "2026-12-05T07:04:50",
    "slug": "ipo-waca-metrics-explained-tracking",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "DOLLAR INDEX HOLDS AT 106.11 \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-23T07:47:39",
+   "slug": "shriram-food-industry-ipo-dec",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "6a6a6cccccce4e4b",
+   "story": "ipo_open",
+   "sector": "agri",
+   "scene_id": "product:agri",
+   "setting": "in Lucknow",
+   "shot": "medium shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "mill workers inspecting polished white basmati rice grains on conveyor belts in a processing mill",
+   "hint_source": "profile",
+   "hint_sector": "agri",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "SHRIRAM FOOD INDUSTRY \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 13.065
+  "2026-12": 13.132
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 195
+  "2026-12": 196
  },
- "provider_seq": 719,
+ "provider_seq": 720,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0958
+  "2026-12": 0.0968
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 127,
-   "profile": 75
+   "vision": 128,
+   "profile": 76
   }
  }
 }

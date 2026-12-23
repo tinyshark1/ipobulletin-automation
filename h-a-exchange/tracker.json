@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12487,
+      "title": "Shriram Food Industry IPO: Dec 28 Launch, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/2026/12/shriram-food-industry-ipo-dec.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-23 07:47:44 AM IST"
+    },
+    {
       "id": 12481,
       "title": "Small-Cap Stock Eyes Bonus Issue: Shares Jump 2% Ahead of Dec 24 Board Meet",
       "link": "https://ipobulletin.com/2026/12/small-cap-stock-eyes-bonus-issue.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9nOTBoQ055QVRodDJ2cGdpczhJUWxFX3RYMFdpRUpQS0VTSXhTVklVUHFFWWhva0JHbmtBY0ZKanZVN2Y3SktwTWxISVZ3MHd0bllmV1lIclRjMzc2U1VOclpoN3lHWFNrN3hB?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-22 03:58:54 PM IST"
-    },
-    {
-      "id": 12420,
-      "title": "Nasdaq, S&P 500 Slip: US Chip Export Curbs on China Hit AI Tech Trade",
-      "link": "https://ipobulletin.com/2026/12/nasdaq-s-p-slip-us.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-22 02:58:45 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-23 07:00:11 AM IST",
+  "last_updated_at": "2026-12-23 07:47:44 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 07:00:11 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 07:47:44 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-23T13:17:45+05:30",
+      "outcome": "published",
+      "reason": "#12487",
+      "run_id": "51279137033",
+      "run_number": "2706",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 115,
+        "posts": [
+          12487
+        ]
+      }
+    },
     {
       "at": "2026-12-23T12:30:11+05:30",
       "outcome": "published",
@@ -1232,26 +1251,6 @@
           11651,
           11188,
           12160
-        ]
-      }
-    },
-    {
-      "at": "2026-12-20T08:34:47+05:30",
-      "outcome": "published",
-      "reason": "#9076, #9240",
-      "run_id": "50572930783",
-      "run_number": "2642",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 8,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 126,
-        "posts": [
-          9076,
-          9240
         ]
       }
     }

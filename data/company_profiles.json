@@ -947,6 +947,12 @@
   "updated": "2026-10-19",
   "what_it_does": "chocolatiers in aprons decorating chocolates on a conveyor belt in a factory"
  },
+ "shriram food industry": {
+  "confidence": "high",
+  "sector": "agriculture",
+  "updated": "2026-12-23",
+  "what_it_does": "mill workers inspecting polished white basmati rice grains on conveyor belts in a processing mill"
+ },
  "sillverton industries": {
   "confidence": "high",
   "sector": "paper_manufacturing",
