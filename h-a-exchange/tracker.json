@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 10990,
+      "title": "[LIVING UPDATE] Tax on Selling IPO Shares: STCG vs LTCG Slabs, Holding Rules & Net Tax Math",
+      "link": "https://ipobulletin.com/research-desk/tax-on-listing-gains-20261209",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-23 03:03:34 PM IST"
+    },
+    {
+      "id": 12532,
+      "title": "Wall Street Cues: Tech Sell-Off, Fed Rate Outlook &amp; Global Impact",
+      "link": "https://ipobulletin.com/2026/12/wall-street-cues-tech-sell-off.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-23 03:03:34 PM IST"
+    },
+    {
       "id": 12526,
       "title": "TCS Q3 Results & Interim Dividend: Earnings Date, Record Date & Tech Outlook",
       "link": "https://ipobulletin.com/2026/12/tcs-q3-results-interim-dividend.html",
@@ -91,28 +105,34 @@
       "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPaHVVeTVjYUdCZ2RhRDBiUjZpTmxnZWRsVThjS2RwZGpUVGJWcmZDd0RheDJHQWwwRkNWYmQ5SjdydTBSaTBpZUR6ejNCeWZqLUNjYzlnUWp0WXZRcEpyTy10OTNSeU44V1ZIQlNZUkwxQXNvNUE2VVlRa0FDOVBDZGlvT3p4Z2xsYmEwa3poeXZxVEJSQ0R5UjFzZzk5SmV0MUNvNndrbnQwSm9PdS04cS1wQXczUm9lYV9vYl9iLUFJeXBKWmFYYk5hX2FLclpBbHJrR0xheWYxNkNMYWpNcmU3MFpwbzU4cWxIdVNIZUNHR2xySXRWdFh4emJFeXFROUFkdXF1T1_SAYICQVVfeXFMTnVfbm9aS1h0UndWREp2eGNicWZqUUQ3M2JzeVBsLVlVSXRZU09yeGNnVUlhS1pqMFlDaFVVc21YTnVYWG9KV25wQkZCaVJIS0lvOFdvUHo5b24yd3BxU3p0N204aEtnemIyTUdYRXBRQWRRNWlQSHRjMzNjR2pnWGhMUkxtX3ptOGkwRDhvZk1TRjJKRzdHa3AxZUVOal92ZUlRYTFnUnBEYzhucE5lWHRJRU11Y0l5bGxnT2lWRkhVbllWajl5NXBnd0pmRkpxOHN5QnA1bzM1Vk1FOUtxX0podVZtai1ITGJ2ay1vTDdFekNoamV1ak9rZ1FfeGRqNEZB?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-23 04:57:37 AM IST"
-    },
-    {
-      "id": 12465,
-      "title": "Dollar Index Holds at 106.11: US Inflation Data & Market Impact Analysis",
-      "link": "https://ipobulletin.com/2026/12/dollar-index-holds-us-inflation.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-23 04:00:18 AM IST"
-    },
-    {
-      "id": 12003,
-      "title": "[LIVING UPDATE] Supreet Chemicals IPO: ₹400 Cr Issue Booked 76% on Day 1, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/supreet-chemicals-ipo-review/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-23 04:00:18 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-23 01:59:55 PM IST",
+  "last_updated_at": "2026-12-23 03:03:34 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 01:59:55 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 03:03:34 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-23T20:33:34+05:30",
+      "outcome": "published",
+      "reason": "#12532, #10990",
+      "run_id": "51362093985",
+      "run_number": "2713",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 8,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 150,
+        "posts": [
+          12532,
+          10990
+        ]
+      }
+    },
     {
       "at": "2026-12-23T19:29:55+05:30",
       "outcome": "published",
@@ -1231,26 +1251,6 @@
         "candidates": 81,
         "posts": [
           12200
-        ]
-      }
-    },
-    {
-      "at": "2026-12-20T15:28:59+05:30",
-      "outcome": "published",
-      "reason": "#11188, #12195",
-      "run_id": "50610308544",
-      "run_number": "2650",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 81,
-        "posts": [
-          11188,
-          12195
         ]
       }
     }

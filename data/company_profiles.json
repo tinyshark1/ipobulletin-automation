@@ -1199,6 +1199,12 @@
   "updated": "2026-11-16",
   "what_it_does": "factory workers assembling blue photovoltaic solar panels on automated manufacturing assembly lines"
  },
+ "wall street cues": {
+  "confidence": "medium",
+  "sector": "financial_services",
+  "updated": "2026-12-23",
+  "what_it_does": "financial traders at computer monitors reviewing stock market charts and indices on trading floors"
+ },
  "wall street perp futures": {
   "confidence": "high",
   "sector": "financial_services",

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-05T14:00:35",
-   "slug": "bse-momentum-surge-equities-log",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "cece296921343c00",
-   "story": "stock_move",
-   "sector": "exchanges",
-   "scene_id": "product:financial_markets",
-   "setting": "in Pune",
-   "shot": "eye-level candid shot",
-   "light": "bright midday light",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": "financial traders at computer workstations monitoring stock market charts and ticker data on multiple monitors",
-   "hint_source": "profile",
-   "hint_sector": "financial_markets",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "BSE 500 MOMENTUM \u00b7 SHARES UP"
-  },
-  {
    "date": "2026-12-05T16:59:30",
    "slug": "veritas-finance-ipo-price-band",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "TCS Q3 RESULTS & INTERIM DIVID \u00b7 Q3 RESULTS"
+  },
+  {
+   "date": "2026-12-23T14:59:34",
+   "slug": "wall-street-cues-tech-sell-off",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3f6e269d65691396",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:financial_services",
+   "setting": "in Coimbatore",
+   "shot": "medium shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "financial traders at computer monitors reviewing stock market charts and indices on trading floors",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "WALL STREET CUES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 13.4
+  "2026-12": 13.467
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 200
+  "2026-12": 201
  },
- "provider_seq": 724,
+ "provider_seq": 725,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0994
+  "2026-12": 0.1004
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 130,
-   "profile": 79
+   "vision": 131,
+   "profile": 80
   }
  }
 }
