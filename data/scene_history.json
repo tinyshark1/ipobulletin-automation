@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-04T12:06:08",
-   "slug": "restated-financials-ipos-what-adjusted",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "6f6f2d2f0f4f36b2",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:0",
-   "setting": "in Kolkata",
-   "shot": "wide establishing shot",
-   "light": "golden-hour sunlight",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-12-05T02:58:38",
    "slug": "phonepe-ipo-12-15-billion-listing",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WAAREE ENERGIES \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-23T01:58:37",
+   "slug": "transline-technologies-ipo-price-band",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "c4c49c9c9d093b64",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "sector:it_software:1",
+   "setting": "in Bengaluru",
+   "shot": "medium shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "TRANSLINE TECHNOLOGIES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 12.864
+  "2026-12": 12.931
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 192
+  "2026-12": 193
  },
- "provider_seq": 716,
+ "provider_seq": 717,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0932
+  "2026-12": 0.0938
  },
  "extra_calls": {
   "2026-10": {
@@ -2880,7 +2880,7 @@
   },
   "2026-12": {
    "vision": 125,
-   "profile": 72
+   "profile": 73
   }
  }
 }

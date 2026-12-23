@@ -68,7 +68,7 @@
    "2026-12-22"
   ],
   "name": "Anjali Labtech Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ANJALILAB&series=EQ&type=Active"
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ANJALILAB&series=EQ&type=Past"
  },
  "aonesteels": {
   "dates": [
@@ -148,6 +148,14 @@
   ],
   "name": "Carlsberg India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CARLINDIA&series=EQ&type=Past"
+ },
+ "conceptiatechnologies": {
+  "dates": [
+   "2026-12-28",
+   "2026-12-30"
+  ],
+  "name": "Conceptia Technologies Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=CONCEPTIA&series=SME&type=Upcoming"
  },
  "coreintegraconsultingservices": {
   "dates": [
@@ -415,15 +423,6 @@
   "name": "Monomark Engineering (India) Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=MONOMARK&series=EQ&type=Past"
  },
- "ndrinvittrust": {
-  "dates": [
-   "2026-12-18",
-   "2026-12-22",
-   "2024-02-14"
-  ],
-  "name": "NDR InvIT Trust",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NDRINVIT&series=IV&type=Active"
- },
  "nityasgemsandjewellery": {
   "dates": [
    "2026-09-30",
@@ -652,6 +651,14 @@
   ],
   "name": "Tonbo Imaging India Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TONBO&series=EQ&type=Past"
+ },
+ "translinetechnologies": {
+  "dates": [
+   "2026-12-28",
+   "2026-12-30"
+  ],
+  "name": "Transline Technologies Limited",
+  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=TRANSLINE&series=EQ&type=Upcoming"
  },
  "travelstacktech": {
   "dates": [
