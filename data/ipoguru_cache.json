@@ -1,9 +1,9 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-23T12:41:55.249365+05:30",
-    "last_call_timestamp": "2026-12-23T12:41:55.249365+05:30",
-    "calls_today": 2,
+    "updated_at": "2026-12-23T21:00:07.401345+05:30",
+    "last_call_timestamp": "2026-12-23T21:00:07.401345+05:30",
+    "calls_today": 3,
     "call_date_ist": "2026-12-23",
     "daily_limit": 8,
     "min_gap_seconds": 60,
@@ -13,7 +13,7 @@
     "ipos_stale_since": null,
     "last_good_counts": {
       "ipos": 6,
-      "gmp": 6
+      "gmp": 4
     },
     "calendar_date_ist": "2026-12-23",
     "calendar_updated_at": "2026-12-23T12:40:53.249365+05:30",
@@ -86,44 +86,6 @@
       "dates_tba": false,
       "price_band": "84",
       "issue_price": "84",
-      "gmp": {
-        "price": null,
-        "percentage": null,
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": null,
-        "updated_at": null,
-        "updated_at_label": null
-      }
-    },
-    {
-      "slug": "ecofuel-systems-india-sme-ipo",
-      "name": "Ecofuel Systems India",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "102-108",
-      "issue_price": "108",
-      "gmp": {
-        "price": null,
-        "percentage": null,
-        "kostak": null,
-        "subject_to_sauda": null,
-        "estimated_listing_price": null,
-        "updated_at": null,
-        "updated_at_label": null
-      }
-    },
-    {
-      "slug": "neptune-holidays-sme-ipo",
-      "name": "Neptune Holidays",
-      "type": "SME",
-      "status": "Open",
-      "stage": "live",
-      "dates_tba": false,
-      "price_band": "68-72",
-      "issue_price": "72",
       "gmp": {
         "price": null,
         "percentage": null,
