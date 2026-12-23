@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-05T09:59:46",
-   "slug": "coal-india-infosys-cpcl-dividend",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "81c9096745478eb3",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:coal_mining",
-   "setting": "in Pune",
-   "shot": "close-up detail shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "a large open-pit mine with haul trucks on terraced benches",
-   "hint_source": "keyword",
-   "hint_sector": "coal_mining",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "COAL INDIA, INFOSYS & CPCL \u00b7 IPO"
-  },
-  {
    "date": "2026-12-05T10:58:30",
    "slug": "penny-stock-surge-examining-move",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "CONCEPTIA TECHNOLOGIES \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-23T11:00:15",
+   "slug": "akasa-air-ipo-valuation-analysis",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "5692932d0eadadbb",
+   "story": "gmp",
+   "sector": null,
+   "scene_id": "product:aviation",
+   "setting": "in Bengaluru",
+   "shot": "wide establishing shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "commercial airline pilots operating jet aircraft cockpit instrument panels during flight",
+   "hint_source": "profile",
+   "hint_sector": "aviation",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "AKASA AIR \u00b7 GMP"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 13.199
+  "2026-12": 13.266
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 197
+  "2026-12": 198
  },
- "provider_seq": 721,
+ "provider_seq": 722,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0974
+  "2026-12": 0.0984
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 128,
-   "profile": 77
+   "vision": 129,
+   "profile": 78
   }
  }
 }

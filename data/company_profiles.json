@@ -47,6 +47,12 @@
   "updated": "2026-10-13",
   "what_it_does": "people in a busy market exchanging cash for digital credits on mobile phones, with small vendor stalls and customers holding smartphones"
  },
+ "akasa air": {
+  "confidence": "high",
+  "sector": "aviation",
+  "updated": "2026-12-23",
+  "what_it_does": "commercial airline pilots operating jet aircraft cockpit instrument panels during flight"
+ },
  "alcohol": {
   "confidence": "high",
   "sector": "beverages",
