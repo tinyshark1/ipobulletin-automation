@@ -749,6 +749,12 @@
   "updated": "2026-11-22",
   "what_it_does": "cleanroom technicians in bunny suits inspecting silicon wafer microchips under high magnification microscopes"
  },
+ "nvidia share price in focus": {
+  "confidence": "high",
+  "sector": "semiconductors",
+  "updated": "2026-12-23",
+  "what_it_does": "cleanroom technicians in sterile white suits inspecting silicon wafer microchips using high powered microscopes"
+ },
  "october": {
   "confidence": "high",
   "sector": "finance",

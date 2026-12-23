@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-05T02:58:38",
-   "slug": "phonepe-ipo-12-15-billion-listing",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "464e2a85c94bbb00",
-   "story": "listing_day",
-   "sector": "fintech_payments",
-   "scene_id": "product:fintech_payments",
-   "setting": "in Lucknow",
-   "shot": "low-angle shot",
-   "light": "overcast monsoon light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "smartphone users scanning qr codes at retail store checkout counters to complete digital payments",
-   "hint_source": "profile",
-   "hint_sector": "fintech_payments",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "PHONEPE \u00b7 LISTING"
-  },
-  {
    "date": "2026-12-05T03:58:18",
    "slug": "us-stocks-face-fed-policy",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "TRANSLINE TECHNOLOGIES \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-23T02:58:55",
+   "slug": "nvidia-share-price-focus-compliance",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "18c5ccd811514da4",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:semiconductor",
+   "setting": "in Coimbatore",
+   "shot": "close-up detail shot",
+   "light": "bright midday light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "cleanroom technicians in sterile white suits inspecting silicon wafer microchips using high powered microscopes",
+   "hint_source": "profile",
+   "hint_sector": "semiconductor",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "NVIDIA SHARE PRICE IN FOCUS \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 12.931
+  "2026-12": 12.998
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 193
+  "2026-12": 194
  },
- "provider_seq": 717,
+ "provider_seq": 718,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0938
+  "2026-12": 0.0948
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 125,
-   "profile": 73
+   "vision": 126,
+   "profile": 74
   }
  }
 }
