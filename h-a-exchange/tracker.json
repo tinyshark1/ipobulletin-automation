@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12500,
+      "title": "Why JBM Auto & Olectra Soared 19%: Delhi EV Bus Plan & Market Impact",
+      "link": "https://ipobulletin.com/2026/12/jbm-auto-olectra-soared-delhi.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-23 10:00:10 AM IST"
+    },
+    {
+      "id": 12003,
+      "title": "[LIVING UPDATE] Supreet Chemicals IPO: ₹400 Cr Issue Fully Booked on Day 2 as QIBs Lead Demand",
+      "link": "https://ipocentral.in/supreet-chemicals-ipo-review/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-23 10:00:10 AM IST"
+    },
+    {
       "id": 11188,
       "title": "[LIVING UPDATE] Sillverton Industries IPO: ₹425 Cr Issue, Issue Size, Dates & DRHP Details",
       "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
@@ -91,28 +105,36 @@
       "link": "https://ipobulletin.com/2026/12/iifl-finance-fell-tax-notice.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-22 04:58:51 PM IST"
-    },
-    {
-      "id": 11441,
-      "title": "[LIVING UPDATE] Ujin Pharma IPO: Issue Opens Dec 17, Offer Structure, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5wS3lFaEFHSm14ci1WTklGWG9kd1BONlAxTk0wdHNpeTlORTk4MDZZeFI2VXZsdEJtY28tQWF0OVhPcU11ZTVWel9qZVdja3kxbmc?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-22 04:58:51 PM IST"
-    },
-    {
-      "id": 12427,
-      "title": "Cyient Share Price in Focus: $145M Deal, JPMorgan Target & Market Setup",
-      "link": "https://ipobulletin.com/2026/12/cyient-share-price-focus-145m.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-22 03:58:54 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-23 08:58:00 AM IST",
+  "last_updated_at": "2026-12-23 10:00:10 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 08:58:00 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-23 10:00:10 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-23T15:30:10+05:30",
+      "outcome": "published",
+      "reason": "#12003, #12500",
+      "run_id": "51303380242",
+      "run_number": "2708",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [
+          12498
+        ],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 154,
+        "posts": [
+          12003,
+          12500
+        ]
+      }
+    },
     {
       "at": "2026-12-23T14:28:00+05:30",
       "outcome": "published",
@@ -1230,25 +1252,6 @@
         "posts": [
           11188,
           12171
-        ]
-      }
-    },
-    {
-      "at": "2026-12-20T10:27:40+05:30",
-      "outcome": "published",
-      "reason": "#11670",
-      "run_id": "50583301834",
-      "run_number": "2644",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 109,
-        "posts": [
-          11670
         ]
       }
     }

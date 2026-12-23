@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-05T07:04:50",
-   "slug": "ipo-waca-metrics-explained-tracking",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "7252587475d464cc",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:1",
-   "setting": "in Jaipur",
-   "shot": "wide establishing shot",
-   "light": "window light with gentle shadows",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-12-05T09:59:46",
    "slug": "coal-india-infosys-cpcl-dividend",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "SHRIRAM FOOD INDUSTRY \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-23T09:59:31",
+   "slug": "conceptia-technologies-ipo-nse-emerge",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "365a3f133323362e",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "story:ipo_open:1",
+   "setting": "in Mumbai",
+   "shot": "over-the-shoulder shot",
+   "light": "overcast monsoon light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "CONCEPTIA TECHNOLOGIES \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 13.132
+  "2026-12": 13.199
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 196
+  "2026-12": 197
  },
- "provider_seq": 720,
+ "provider_seq": 721,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.0968
+  "2026-12": 0.0974
  },
  "extra_calls": {
   "2026-10": {
@@ -2880,7 +2880,7 @@
   },
   "2026-12": {
    "vision": 128,
-   "profile": 76
+   "profile": 77
   }
  }
 }
