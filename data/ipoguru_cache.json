@@ -1,9 +1,9 @@
 {
   "_meta": {
     "version": "1.0",
-    "updated_at": "2026-12-24T12:52:45.673093+05:30",
-    "last_call_timestamp": "2026-12-24T12:52:45.673093+05:30",
-    "calls_today": 2,
+    "updated_at": "2026-12-24T20:54:54.466388+05:30",
+    "last_call_timestamp": "2026-12-24T20:54:54.466388+05:30",
+    "calls_today": 3,
     "call_date_ist": "2026-12-24",
     "daily_limit": 8,
     "min_gap_seconds": 60,
@@ -17,7 +17,7 @@
     },
     "calendar_date_ist": "2026-12-24",
     "calendar_updated_at": "2026-12-24T12:51:43.673093+05:30",
-    "gmp_stale_since": null
+    "gmp_stale_since": "2026-12-24T20:54:54.466388+05:30"
   },
   "gmp": [
     {
