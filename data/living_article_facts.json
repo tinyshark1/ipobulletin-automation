@@ -589,20 +589,20 @@
     "updated_at": "2026-12-23T11:27:26.861424+05:30"
   },
   "11862": {
-    "hash": "d5b462d27f3497d001be90179371a48e2f954df992d4e58c4e9b8d45e72a47f0",
+    "hash": "6dec1e1e53698e9df75ccf5d3c0a3318999964a154359642f9cc5768b16d30bd",
     "facts": {
-      "milestone": "closing-day",
-      "total_sub": "0.15x",
-      "qib_sub": "6.14x",
-      "nii_sub": "0.29x",
-      "retail_sub": "0.94x",
-      "employee_sub": "2.16x",
+      "milestone": "awaiting-listing",
+      "total_sub": "1.74x",
+      "qib_sub": "1.40x",
+      "nii_sub": "1.73x",
+      "retail_sub": "2.81x",
+      "employee_sub": "3.67x",
       "registrar": "MUFG Intime India Private Limited",
       "price_band": "{'min': 93.0, 'max': 98.0, 'currency': 'INR'}",
       "issue_size": "{'shares': 153905452, 'amount': None} Cr",
-      "reason": "Issue closes today (24 Dec 2026) - final subscription numbers"
+      "reason": "Issue closed, awaiting allotment and listing"
     },
-    "updated_at": "2026-12-24T10:27:46.981406+05:30"
+    "updated_at": "2026-12-25T10:27:41.983235+05:30"
   },
   "12003": {
     "hash": "605644c4d91e5b0a4ab25443fec78fdfa021e6d95912c019e4b5685f469edb07",
