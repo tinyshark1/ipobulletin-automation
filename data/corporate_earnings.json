@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-26T01:57:17.455511",
+  "last_updated": "2026-12-26T08:57:12.336567",
   "scorecard": [
     {
       "company": "Premier Energies",
@@ -71,12 +71,12 @@
       "company": "Coal India",
       "ticker": "COALINDIA",
       "board": "Nifty 50",
-      "period": "Q3 FY25",
+      "period": "Q2 FY27",
       "revenue": 38349.2,
-      "pat": 176.0,
-      "pat_growth": -23.0,
+      "pat": 809.0,
+      "pat_growth": 45.0,
       "margin": 34.8,
-      "driver": "Audited Q3 FY25 filings: net profit at ₹176.0 Cr with -23.0% YoY trajectory."
+      "driver": "Audited Q2 FY27 filings: net profit at ₹809.0 Cr with +45.0% YoY trajectory."
     },
     {
       "company": "Reliance Industries",
