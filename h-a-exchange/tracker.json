@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12487,
+      "title": "[LIVING UPDATE] Shriram Food Industry IPO: Dec 28 Launch, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxORHVZUF8tOU9QQXp1TFNwcGRLcVRaVkt5djYwYkcyaUlleGRpQ2hYTkoxVzF1Z3RSaEY5eVYtanNiMG9WZ0hqZUl1SFdkVWxFRGctME5iSDRNcVNpLVpZeXNxTmJaQ2x0Y2x2Yk9jNDVYcVN1WWJxaGJMRE9qMldjOWRR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-28 08:46:46 AM IST"
+    },
+    {
       "id": 12356,
       "title": "[LIVING UPDATE] Oswal Cables IPO: Price Band ₹100–₹106 for ₹435 Cr Public Issue",
       "link": "https://ipocentral.in/oswal-cables-ipo-price-allotment/",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/sillverton-industries-ipo-gmp-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-23 08:58:00 AM IST"
-    },
-    {
-      "id": 12487,
-      "title": "Shriram Food Industry IPO: Dec 28 Launch, Issue Size, Dates & DRHP Details",
-      "link": "https://ipobulletin.com/2026/12/shriram-food-industry-ipo-dec.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-23 07:47:44 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-28 05:58:05 AM IST",
+  "last_updated_at": "2026-12-28 08:46:46 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-28 05:58:05 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-28 08:46:46 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-28T14:16:47+05:30",
+      "outcome": "published",
+      "reason": "#12487",
+      "run_id": "52259465113",
+      "run_number": "2806",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 92,
+        "posts": [
+          12487
+        ]
+      }
+    },
     {
       "at": "2026-12-28T13:27:49+05:30",
       "outcome": "no_candidate",
@@ -1061,22 +1080,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 144
-      }
-    },
-    {
-      "at": "2026-12-25T11:27:45+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "51735556626",
-      "run_number": "2743",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 143
       }
     }
   ]
