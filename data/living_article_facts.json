@@ -658,5 +658,17 @@
       "reason": "Issue opens for bidding today (28 Dec 2026)"
     },
     "updated_at": "2026-12-28T10:27:37.734646+05:30"
+  },
+  "12356": {
+    "hash": "cde55de53f98563e398d848e0184192de13615bae0eb5d01be569f7fe2862d98",
+    "facts": {
+      "milestone": "opening-day",
+      "total_sub": "0.00x",
+      "registrar": "MUFG Intime India Private Limited",
+      "price_band": "{'min': 100.0, 'max': 106.0, 'currency': 'INR'}",
+      "issue_size": "{'shares': None, 'amount': None} Cr",
+      "reason": "Issue opens for bidding today (28 Dec 2026)"
+    },
+    "updated_at": "2026-12-28T11:28:01.824987+05:30"
   }
 }
