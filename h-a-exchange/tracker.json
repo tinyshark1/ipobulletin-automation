@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-28 08:57:41 AM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-28T19:29:28+05:30",
+      "outcome": "no_candidate",
+      "reason": "AI generation returned no article (x3)",
+      "run_id": "52309679958",
+      "run_number": "2812",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 3,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 103
+      }
+    },
+    {
       "at": "2026-12-28T18:27:39+05:30",
       "outcome": "no_candidate",
       "reason": "AI generation returned no article (x3); off-mission topic blocked: matches '\\b(?:european equities|stoxx\\s*600|ftse\\s*100|dax\\s*40|cac\\s*40)\\b'",
@@ -1059,22 +1075,6 @@
       "reason": "AI generation returned no article (x3)",
       "run_id": "51781224863",
       "run_number": "2750",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 142
-      }
-    },
-    {
-      "at": "2026-12-25T16:27:32+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "51773947608",
-      "run_number": "2749",
       "event": "workflow_dispatch",
       "source": "wp-observer",
       "details": {
