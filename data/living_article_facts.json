@@ -646,5 +646,17 @@
       "reason": "Listing debut today (23 Dec 2026)"
     },
     "updated_at": "2026-12-23T14:27:56.381884+05:30"
+  },
+  "12498": {
+    "hash": "c47c2477103f44eb0413a41e4df150118b0d7e83143f15028d6686b8dbb96f4c",
+    "facts": {
+      "milestone": "opening-day",
+      "total_sub": "0.00x",
+      "registrar": "Integrated Registry Management Services Private Limited",
+      "price_band": "{'min': 77.0, 'max': 81.0, 'currency': 'INR'}",
+      "issue_size": "{'shares': None, 'amount': None} Cr",
+      "reason": "Issue opens for bidding today (28 Dec 2026)"
+    },
+    "updated_at": "2026-12-28T10:27:37.734646+05:30"
   }
 }
