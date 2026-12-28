@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-27T23:27:19.313682+05:30",
-  "open_count": 0,
-  "upcoming_count": 4,
+  "last_updated": "2026-12-28T07:27:21.178726+05:30",
+  "open_count": 4,
+  "upcoming_count": 0,
   "pipeline_count": 44,
   "awaiting_listing_count": 5,
   "benchmark_quotes": {
@@ -10,6 +10,6 @@
     "OLAELEC.NS": 28.6
   },
   "gmp_rows": 0,
-  "subscription_rows": 3,
+  "subscription_rows": 0,
   "success": true
 }
