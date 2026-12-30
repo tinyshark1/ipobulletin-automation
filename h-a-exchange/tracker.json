@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12935,
+      "title": "FarEye Technologies IPO: SEBI DRHP Filing for 4.81 Cr Shares & Key Backers",
+      "link": "https://ipobulletin.com/2026/12/fareye-technologies-ipo-sebi-drhp.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-30 09:51:09 PM IST"
+    },
+    {
       "id": 11862,
       "title": "[LIVING UPDATE] Sagar Defence IPO: Price Band ₹93–₹98, ₹3,409 Cr Issue & Key Dates",
       "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPaHVVeTVjYUdCZ2RhRDBiUjZpTmxnZWRsVThjS2RwZGpUVGJWcmZDd0RheDJHQWwwRkNWYmQ5SjdydTBSaTBpZUR6ejNCeWZqLUNjYzlnUWp0WXZRcEpyTy10OTNSeU44V1ZIQlNZUkwxQXNvNUE2VVlRa0FDOVBDZGlvT3p4Z2xsYmEwa3poeXZxVEJSQ0R5UjFzZzk5SmV0MUNvNndrbnQwSm9PdS04cS1wQXczUm9lYV9vYl9iLUFJeXBKWmFYYk5hX2FLclpBbHJrR0xheWYxNkNMYWpNcmU3MFpwbzU4cWxIdVNIZUNHR2xySXRWdFh4emJFeXFROUFkdXF1T1_SAYICQVVfeXFMTnVfbm9aS1h0UndWREp2eGNicWZqUUQ3M2JzeVBsLVlVSXRZU09yeGNnVUlhS1pqMFlDaFVVc21YTnVYWG9KV25wQkZCaVJIS0lvOFdvUHo5b24yd3BxU3p0N204aEtnemIyTUdYRXBRQWRRNWlQSHRjMzNjR2pnWGhMUkxtX3ptOGkwRDhvZk1TRjJKRzdHa3AxZUVOal92ZUlRYTFnUnBEYzhucE5lWHRJRU11Y0l5bGxnT2lWRkhVbllWajl5NXBnd0pmRkpxOHN5QnA1bzM1Vk1FOUtxX0podVZtai1ITGJ2ay1vTDdFekNoamV1ak9rZ1FfeGRqNEZB?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/tcs-q3-results-interim-dividend.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-23 01:59:55 PM IST"
-    },
-    {
-      "id": 12519,
-      "title": "Why Bosch Shares Hit 52-Week High: 33% Monthly Rally & Nifty Outlook",
-      "link": "https://ipobulletin.com/2026/12/bosch-shares-hit-52-week-high.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-23 12:58:37 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-30 10:57:46 AM IST",
+  "last_updated_at": "2026-12-30 09:51:09 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-30 10:57:46 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-30 09:51:09 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-31T03:21:09+05:30",
+      "outcome": "published",
+      "reason": "#12935",
+      "run_id": "52846948013",
+      "run_number": "2859",
+      "event": "workflow_dispatch",
+      "source": "manual",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 79,
+        "posts": [
+          12935
+        ]
+      }
+    },
     {
       "at": "2026-12-30T23:27:51+05:30",
       "outcome": "no_candidate",
@@ -1082,22 +1101,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 80
-      }
-    },
-    {
-      "at": "2026-12-26T17:27:46+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "51944201004",
-      "run_number": "2770",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 87
       }
     }
   ]
