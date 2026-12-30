@@ -5,9 +5,11 @@ get_header();
 // N36-9 Item 8: Homepage curation rule: Hero and first row prefer category IPO News, IPO Guides, GMP, Allotment, SEBI.
 // Configurable via theme filter 'ipob_homepage_primary_categories'.
 $preferred_cats = apply_filters( 'ipob_homepage_primary_categories', array(
+	'ipo-news-analysis',
 	'ipo-news',
 	'ipo-guides',
 	'gmp',
+	'gmp-updates',
 	'allotment',
 	'sebi',
 	'ipo-analysis',
