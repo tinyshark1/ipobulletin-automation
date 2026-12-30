@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12498,
+      "title": "[LIVING UPDATE] Conceptia Technologies IPO: ₹21 Cr NSE Emerge Offer, Issue Size, Dates & DRHP Details",
+      "link": "https://ipocentral.in/conceptia-technologies-ipo-review/",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-30 04:57:39 AM IST"
+    },
+    {
       "id": 12448,
       "title": "[LIVING UPDATE] Transline Technologies IPO: Price Band at ₹252–₹265, ₹429 Cr OFS Opens Dec 28",
       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNMEt3VTl0Zm5JUWFzbEFZYnlraWM3MmRCNWlDTHU4andwTWZ1ZjNzRG5wbjFSUENQbHRGa1F6VTNXWXRQVUxCWFVBWHp6UVBpQmhrd0JQSGFDcjVKeHJmODlDSmFnMnEwbHJocFM2cmhxd0VHWVYyYVBDaEZKbWM2NFM2c1BFbE52VjJB?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/jbm-auto-olectra-soared-delhi.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-23 10:00:10 AM IST"
-    },
-    {
-      "id": 12003,
-      "title": "[LIVING UPDATE] Supreet Chemicals IPO: ₹400 Cr Issue Fully Booked on Day 2 as QIBs Lead Demand",
-      "link": "https://ipocentral.in/supreet-chemicals-ipo-review/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-23 10:00:10 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-28 08:57:41 AM IST",
+  "last_updated_at": "2026-12-30 04:57:39 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-28 08:57:41 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-30 04:57:39 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-30T10:27:39+05:30",
+      "outcome": "published",
+      "reason": "#12498",
+      "run_id": "52682783447",
+      "run_number": "2843",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 109,
+        "posts": [
+          12498
+        ]
+      }
+    },
     {
       "at": "2026-12-30T09:27:47+05:30",
       "outcome": "no_candidate",
@@ -1067,22 +1086,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 137
-      }
-    },
-    {
-      "at": "2026-12-25T20:27:38+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "51803167749",
-      "run_number": "2753",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 139
       }
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30T01:57:09.565286",
+  "last_updated": "2026-12-30T04:57:17.285954",
   "scorecard": [
     {
       "company": "Premier Energies",
@@ -16,12 +16,12 @@
       "company": "Bajaj Housing Finance",
       "ticker": "BAJAJHFL",
       "board": "Newly Listed",
-      "period": "Q1 FY25",
+      "period": "Q1 FY27",
       "revenue": 2208.7,
-      "pat": 5986.0,
-      "pat_growth": 27.4,
+      "pat": 3132.0,
+      "pat_growth": 12.3,
       "margin": 24.2,
-      "driver": "Audited Q1 FY25 filings: net profit at ₹5,986.0 Cr with +27.4% YoY trajectory."
+      "driver": "Audited Q1 FY27 filings: net profit at ₹3,132.0 Cr with +12.3% YoY trajectory."
     },
     {
       "company": "Hindustan Aeronautics",
@@ -104,12 +104,12 @@
       "company": "Cipla",
       "ticker": "CIPLA",
       "board": "Pharma",
-      "period": "Q2 FY27",
+      "period": "Q1 FY27",
       "revenue": 6694.0,
-      "pat": 878.0,
-      "pat_growth": -35.0,
+      "pat": 789.0,
+      "pat_growth": -39.0,
       "margin": 25.6,
-      "driver": "Audited Q2 FY27 filings: net profit at ₹878.0 Cr with -35.0% YoY trajectory."
+      "driver": "Audited Q1 FY27 filings: net profit at ₹789.0 Cr with -39.0% YoY trajectory."
     },
     {
       "company": "Unicommerce eSolutions",
