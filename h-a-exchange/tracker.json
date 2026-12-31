@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12487,
+      "title": "[LIVING UPDATE] Shriram Food Industry IPO: Dec 28 Launch, Issue Size, Dates & DRHP Details",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxORHVZUF8tOU9QQXp1TFNwcGRLcVRaVkt5djYwYkcyaUlleGRpQ2hYTkoxVzF1Z3RSaEY5eVYtanNiMG9WZ0hqZUl1SFdkVWxFRGctME5iSDRNcVNpLVpZeXNxTmJaQ2x0Y2x2Yk9jNDVYcVN1WWJxaGJMRE9qMldjOWRR?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-31 08:32:11 AM IST"
+    },
+    {
       "id": 12966,
       "title": "Indian Stock Market 2026 Wrap: STT Hikes, F&O Rules & Portfolio Impact",
       "link": "https://ipobulletin.com/2026/12/indian-stock-market-wrap-stt.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/oswal-cables-ipo-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-28 05:58:05 AM IST"
-    },
-    {
-      "id": 12498,
-      "title": "[LIVING UPDATE] Conceptia Technologies IPO: ₹21 Cr NSE Emerge Offer, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/conceptia-technologies-ipo-review/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-28 04:57:39 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-31 07:59:51 AM IST",
+  "last_updated_at": "2026-12-31 08:32:11 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-31 07:59:51 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-31 08:32:11 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-31T14:02:11+05:30",
+      "outcome": "published",
+      "reason": "#12487",
+      "run_id": "52931884137",
+      "run_number": "2868",
+      "event": "schedule",
+      "source": "schedule",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 70,
+        "posts": [
+          12487
+        ]
+      }
+    },
     {
       "at": "2026-12-31T13:29:51+05:30",
       "outcome": "published",
@@ -1104,22 +1123,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 62
-      }
-    },
-    {
-      "at": "2026-12-26T23:28:02+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "51986017490",
-      "run_number": "2777",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 72
       }
     }
   ]
