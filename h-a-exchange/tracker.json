@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 11751,
+      "title": "[LIVING UPDATE] Anchor Lock-In Rules: How 30-Day and 90-Day Tranches Shape Stock Volatility",
+      "link": "https://ipobulletin.com/research-desk/post-listing-lock-in-expiry-effects-20261216",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-31 03:01:48 PM IST"
+    },
+    {
+      "id": 13006,
+      "title": "NSE & BSE Market Drop: Top Losers, Sectoral Sell-Off & Volume Impact",
+      "link": "https://ipobulletin.com/2026/12/nse-bse-market-drop-top.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-31 03:01:48 PM IST"
+    },
+    {
       "id": 13000,
       "title": "Elon Musk on Grok AI Training: Tech Valuation & Market Impact",
       "link": "https://ipobulletin.com/2026/12/elon-musk-grok-ai-training.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2026/12/fareye-technologies-ipo-sebi-drhp.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-30 09:51:09 PM IST"
-    },
-    {
-      "id": 11862,
-      "title": "[LIVING UPDATE] Sagar Defence IPO: Price Band ₹93–₹98, ₹3,409 Cr Issue & Key Dates",
-      "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPaHVVeTVjYUdCZ2RhRDBiUjZpTmxnZWRsVThjS2RwZGpUVGJWcmZDd0RheDJHQWwwRkNWYmQ5SjdydTBSaTBpZUR6ejNCeWZqLUNjYzlnUWp0WXZRcEpyTy10OTNSeU44V1ZIQlNZUkwxQXNvNUE2VVlRa0FDOVBDZGlvT3p4Z2xsYmEwa3poeXZxVEJSQ0R5UjFzZzk5SmV0MUNvNndrbnQwSm9PdS04cS1wQXczUm9lYV9vYl9iLUFJeXBKWmFYYk5hX2FLclpBbHJrR0xheWYxNkNMYWpNcmU3MFpwbzU4cWxIdVNIZUNHR2xySXRWdFh4emJFeXFROUFkdXF1T1_SAYICQVVfeXFMTnVfbm9aS1h0UndWREp2eGNicWZqUUQ3M2JzeVBsLVlVSXRZU09yeGNnVUlhS1pqMFlDaFVVc21YTnVYWG9KV25wQkZCaVJIS0lvOFdvUHo5b24yd3BxU3p0N204aEtnemIyTUdYRXBRQWRRNWlQSHRjMzNjR2pnWGhMUkxtX3ptOGkwRDhvZk1TRjJKRzdHa3AxZUVOal92ZUlRYTFnUnBEYzhucE5lWHRJRU11Y0l5bGxnT2lWRkhVbllWajl5NXBnd0pmRkpxOHN5QnA1bzM1Vk1FOUtxX0podVZtai1ITGJ2ay1vTDdFekNoamV1ak9rZ1FfeGRqNEZB?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-30 10:57:46 AM IST"
-    },
-    {
-      "id": 12448,
-      "title": "[LIVING UPDATE] Transline Technologies IPO: Price Band at ₹252–₹265, ₹429 Cr OFS Opens Dec 28",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNMEt3VTl0Zm5JUWFzbEFZYnlraWM3MmRCNWlDTHU4andwTWZ1ZjNzRG5wbjFSUENQbHRGa1F6VTNXWXRQVUxCWFVBWHp6UVBpQmhrd0JQSGFDcjVKeHJmODlDSmFnMnEwbHJocFM2cmhxd0VHWVYyYVBDaEZKbWM2NFM2c1BFbE52VjJB?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-30 09:57:37 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-31 01:59:58 PM IST",
+  "last_updated_at": "2026-12-31 03:01:48 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-31 01:59:58 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-31 03:01:48 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-31T20:31:48+05:30",
+      "outcome": "published",
+      "reason": "#13006, #11751",
+      "run_id": "52986088521",
+      "run_number": "2875",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 115,
+        "posts": [
+          13006,
+          11751
+        ]
+      }
+    },
     {
       "at": "2026-12-31T19:29:59+05:30",
       "outcome": "published",
@@ -1119,22 +1139,6 @@
       "run_number": "2786",
       "event": "workflow_dispatch",
       "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 65
-      }
-    },
-    {
-      "at": "2026-12-27T13:13:31+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52076594430",
-      "run_number": "2785",
-      "event": "schedule",
-      "source": "schedule",
       "details": {
         "skipped": 3,
         "drafts": [],
