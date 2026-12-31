@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12448,
+      "title": "[LIVING UPDATE] Transline Technologies IPO: Price Band at ₹252–₹265, ₹429 Cr OFS Opens Dec 28",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNMEt3VTl0Zm5JUWFzbEFZYnlraWM3MmRCNWlDTHU4andwTWZ1ZjNzRG5wbjFSUENQbHRGa1F6VTNXWXRQVUxCWFVBWHp6UVBpQmhrd0JQSGFDcjVKeHJmODlDSmFnMnEwbHJocFM2cmhxd0VHWVYyYVBDaEZKbWM2NFM2c1BFbE52VjJB?oc=5",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-31 08:58:48 AM IST"
+    },
+    {
       "id": 12487,
       "title": "[LIVING UPDATE] Shriram Food Industry IPO: Dec 28 Launch, Issue Size, Dates & DRHP Details",
       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxORHVZUF8tOU9QQXp1TFNwcGRLcVRaVkt5djYwYkcyaUlleGRpQ2hYTkoxVzF1Z3RSaEY5eVYtanNiMG9WZ0hqZUl1SFdkVWxFRGctME5iSDRNcVNpLVpZeXNxTmJaQ2x0Y2x2Yk9jNDVYcVN1WWJxaGJMRE9qMldjOWRR?oc=5",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxORHVZUF8tOU9QQXp1TFNwcGRLcVRaVkt5djYwYkcyaUlleGRpQ2hYTkoxVzF1Z3RSaEY5eVYtanNiMG9WZ0hqZUl1SFdkVWxFRGctME5iSDRNcVNpLVpZeXNxTmJaQ2x0Y2x2Yk9jNDVYcVN1WWJxaGJMRE9qMldjOWRR?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-28 08:46:46 AM IST"
-    },
-    {
-      "id": 12356,
-      "title": "[LIVING UPDATE] Oswal Cables IPO: Price Band ₹100–₹106 for ₹435 Cr Public Issue",
-      "link": "https://ipocentral.in/oswal-cables-ipo-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-28 05:58:05 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-31 08:32:11 AM IST",
+  "last_updated_at": "2026-12-31 08:58:48 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-31 08:32:11 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-31 08:58:48 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-31T14:28:48+05:30",
+      "outcome": "published",
+      "reason": "#12448",
+      "run_id": "52935430916",
+      "run_number": "2869",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 107,
+        "posts": [
+          12448
+        ]
+      }
+    },
     {
       "at": "2026-12-31T14:02:11+05:30",
       "outcome": "published",
@@ -1099,22 +1118,6 @@
       "reason": "AI generation returned no article (x3)",
       "run_id": "52047361061",
       "run_number": "2780",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 62
-      }
-    },
-    {
-      "at": "2026-12-27T07:27:39+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52041053986",
-      "run_number": "2779",
       "event": "workflow_dispatch",
       "source": "wp-observer",
       "details": {
