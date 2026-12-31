@@ -649,18 +649,18 @@
     "updated_at": "2026-12-23T14:27:56.381884+05:30"
   },
   "12498": {
-    "hash": "3d3c139f4de69460ac568dfb789094391627ef8bde699bffb6343b2bc5dcb907",
+    "hash": "cf09c5a2548ef15c524aa1a8b368f81c45b35f4af78fbf473f01b8b973679320",
     "facts": {
-      "milestone": "closing-day",
-      "total_sub": "180.66x",
+      "milestone": "awaiting-listing",
+      "total_sub": "0.00x",
       "qib_sub": "0.00x",
       "nii_sub": "0.00x",
       "registrar": "Integrated Registry Management Services Private Limited",
       "price_band": "{'min': 77.0, 'max': 81.0, 'currency': 'INR'}",
       "issue_size": "{'shares': None, 'amount': None} Cr",
-      "reason": "Issue closes today (30 Dec 2026) - final subscription numbers"
+      "reason": "Issue closed, awaiting allotment and listing"
     },
-    "updated_at": "2026-12-30T10:27:36.677542+05:30"
+    "updated_at": "2026-12-31T10:28:49.648822+05:30"
   },
   "12356": {
     "hash": "eb2b8bf9f502cb153cb4da7c65f6d144c0fcf5672fecc6b884bc8d40c1ef586e",
