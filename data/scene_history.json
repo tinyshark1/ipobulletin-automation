@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-06T01:58:35",
-   "slug": "social-worth-technologies-ipo-sebi",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "73bba9d93973e100",
-   "story": "ipo_open",
-   "sector": "fintech_payments",
-   "scene_id": "story:ipo_open:3",
-   "setting": "in Pune",
-   "shot": "wide establishing shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SEBI \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-12-06T04:00:25",
    "slug": "oracle-stock-tumbles-3-year-low",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "LENSKART SHARE PRICE \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-31T06:59:44",
+   "slug": "yes-bank-share-price-drops",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1d753541872f2531",
+   "story": "results",
+   "sector": "banking",
+   "scene_id": "product:bank",
+   "setting": "in Kolkata",
+   "shot": "wide establishing shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a modern bank branch interior with counters",
+   "hint_source": "keyword",
+   "hint_sector": "bank",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "YES BANK SHARE PRICE \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 13.534
+  "2026-12": 13.601
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 202
+  "2026-12": 203
  },
- "provider_seq": 726,
+ "provider_seq": 727,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.1014
+  "2026-12": 0.1018
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 132,
+   "vision": 133,
    "profile": 81
   }
  }
