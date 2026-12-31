@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-06T04:58:41",
-   "slug": "8th-pay-commission-payout-what",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0a1a38b81c3c1919",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "story:ipo_open:0",
-   "setting": "in Bengaluru",
-   "shot": "eye-level candid shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "8TH PAY COMMISSION PAYOUT \u00b7 IPO"
-  },
-  {
    "date": "2026-12-06T07:00:24",
    "slug": "lalbaba-engineering-ipo-india-s",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "PALANTIR TOPS VALUATION \u00b7 SHARES"
+  },
+  {
+   "date": "2026-12-31T10:59:38",
+   "slug": "amd-vs-nvidia-ai-semiconductor",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "a3c38bb2b2b1e800",
+   "story": "results",
+   "sector": "semiconductor",
+   "scene_id": "product:semiconductor",
+   "setting": "in Pune",
+   "shot": "medium shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a silicon wafer under clean-room lights with technicians in white suits",
+   "hint_source": "keyword",
+   "hint_sector": "semiconductor",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "AMD VS NVIDIA \u00b7 RESULTS"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 13.802
+  "2026-12": 13.869
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 206
+  "2026-12": 207
  },
- "provider_seq": 728,
+ "provider_seq": 729,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.103
+  "2026-12": 0.1034
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 136,
+   "vision": 137,
    "profile": 81
   }
  }
