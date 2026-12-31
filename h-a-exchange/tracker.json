@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12989,
+      "title": "Nexa Defence IPO: Defence Manufacturing Model, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/2026/12/nexa-defence-ipo-defence-manufacturing.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-31 11:59:46 AM IST"
+    },
+    {
       "id": 12984,
       "title": "AMD vs Nvidia: AI Semiconductor Valuations & 2027 Tech Earnings Outlook",
       "link": "https://ipobulletin.com/2026/12/amd-vs-nvidia-ai-semiconductor.html",
@@ -98,21 +105,33 @@
       "link": "https://ipocentral.in/oswal-cables-ipo-price-allotment/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-30 05:57:48 AM IST"
-    },
-    {
-      "id": 12498,
-      "title": "[LIVING UPDATE] Conceptia Technologies IPO: ₹21 Cr NSE Emerge Offer, Issue Size, Dates & DRHP Details",
-      "link": "https://ipocentral.in/conceptia-technologies-ipo-review/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-30 04:57:39 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-31 10:59:42 AM IST",
+  "last_updated_at": "2026-12-31 11:59:46 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-31 10:59:42 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-31 11:59:46 AM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-31T17:29:46+05:30",
+      "outcome": "published",
+      "reason": "#12989",
+      "run_id": "52960361724",
+      "run_number": "2872",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 106,
+        "posts": [
+          12989
+        ]
+      }
+    },
     {
       "at": "2026-12-31T16:29:42+05:30",
       "outcome": "published",
@@ -1116,22 +1135,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 64
-      }
-    },
-    {
-      "at": "2026-12-27T10:27:42+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52059617788",
-      "run_number": "2782",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 68
       }
     }
   ]
