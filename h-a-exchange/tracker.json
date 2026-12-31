@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-31 03:01:48 PM IST",
   "run_outcomes": [
     {
+      "at": "2026-12-31T22:29:32+05:30",
+      "outcome": "no_candidate",
+      "reason": "'Axis Bank Limited' is listed on NSE on 16 Nov 1998; cannot publish it as an upcoming IPO / DRHP story (already listed)",
+      "run_id": "53003964556",
+      "run_number": "2878",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 1,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 114
+      }
+    },
+    {
       "at": "2026-12-31T22:11:48+05:30",
       "outcome": "no_candidate",
       "reason": "no verified story and no fallback topic",
@@ -1129,22 +1145,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 62
-      }
-    },
-    {
-      "at": "2026-12-27T15:27:39+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52091292455",
-      "run_number": "2788",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 61
       }
     }
   ]
