@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-06T07:06:56",
-   "slug": "ipo-litigation-disclosures-sebi-rules",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "140436365c8c1ebe",
-   "story": "guide",
-   "sector": "exchanges",
-   "scene_id": "story:guide:1",
-   "setting": "in Bengaluru",
-   "shot": "low-angle shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-12-06T08:58:34",
    "slug": "spicejet-share-price-q4-loss",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2026-12-31T13:59:52",
+   "slug": "elon-musk-grok-ai-training",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "f775d9d9d9efe6f0",
+   "story": "ipo_open",
+   "sector": "it_software",
+   "scene_id": "product:ai_tech",
+   "setting": "in Pune",
+   "shot": "eye-level candid shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic candid photojournalism",
+   "product_hint": "a glowing neural-network visual on a large screen in a dark office",
+   "hint_source": "keyword",
+   "hint_sector": "ai_tech",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ELON MUSK ON GROK AI TRAINING \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 13.936
+  "2026-12": 14.003
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 208
+  "2026-12": 209
  },
- "provider_seq": 730,
+ "provider_seq": 731,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.1034
+  "2026-12": 0.1038
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,7 +2879,7 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 137,
+   "vision": 138,
    "profile": 81
   }
  }
