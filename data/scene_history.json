@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-05T16:59:30",
-   "slug": "veritas-finance-ipo-price-band",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "9696ae098e9ace64",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:nbfc",
-   "setting": "in Delhi NCR",
-   "shot": "eye-level candid shot",
-   "light": "soft early-morning light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "loan officers discussing loan applications with small business owners at a desk",
-   "hint_source": "profile",
-   "hint_sector": "nbfc",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "VERITAS FINANCE \u00b7 IPO"
-  },
-  {
    "date": "2026-12-06T01:58:35",
    "slug": "social-worth-technologies-ipo-sebi",
    "model": "gemini-3.1-flash-image",
@@ -2849,25 +2830,44 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "WALL STREET CUES \u00b7 IPO"
+  },
+  {
+   "date": "2026-12-31T03:59:56",
+   "slug": "lenskart-share-price-rsi-trends",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "cbec6c4d4d4d9da5",
+   "story": "ipo_open",
+   "sector": "retail",
+   "scene_id": "product:retail",
+   "setting": "in Indore",
+   "shot": "wide establishing shot",
+   "light": "golden-hour sunlight",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "retail store assistants helping customers try on designer eyeglasses and sunglasses frames",
+   "hint_source": "profile",
+   "hint_sector": "retail",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "LENSKART SHARE PRICE \u00b7 IPO"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 13.467
+  "2026-12": 13.534
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 201
+  "2026-12": 202
  },
- "provider_seq": 725,
+ "provider_seq": 726,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
-  "2026-12": 0.1004
+  "2026-12": 0.1014
  },
  "extra_calls": {
   "2026-10": {
@@ -2879,8 +2879,8 @@
    "profile": 97
   },
   "2026-12": {
-   "vision": 131,
-   "profile": 80
+   "vision": 132,
+   "profile": 81
   }
  }
 }

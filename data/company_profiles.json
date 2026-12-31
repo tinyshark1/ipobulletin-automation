@@ -599,6 +599,12 @@
   "updated": "2026-12-06",
   "what_it_does": "industrial manufacturing plant floor with heavy machinery cutting seamless steel tubes"
  },
+ "lenskart share price": {
+  "confidence": "high",
+  "sector": "eyewear_retail",
+  "updated": "2026-12-31",
+  "what_it_does": "retail store assistants helping customers try on designer eyeglasses and sunglasses frames"
+ },
  "lenskart solutions block deal triggers 5": {
   "confidence": "high",
   "sector": "eyewear_retail",
