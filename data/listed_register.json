@@ -1,4 +1,4 @@
-{"updated":"2026-12-30","sources":{"nse_main":{"ok":true,"fetched":"2026-12-30","rows":2669},"nse_sme":{"ok":true,"fetched":"2026-12-30","rows":592},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
+{"updated":"2026-12-31","sources":{"nse_main":{"ok":true,"fetched":"2026-12-31","rows":2670},"nse_sme":{"ok":true,"fetched":"2026-12-31","rows":592},"bse_equity":{"ok":false,"error":"HTTPError","fetched":null,"rows":0},"bse_sme":{"ok":false,"error":"HTTPError","fetched":null,"rows":0}},"companies":[
 {"name":"20 Microns Limited","symbol":"20MICRONS","exchange":"NSE","board":"main","listed":"2008-10-06","source":"nse_main","first_seen":null},
 {"name":"21st Century Management Services Limited","symbol":"21STCENMGM","exchange":"NSE","board":"main","listed":"1995-05-03","source":"nse_main","first_seen":null},
 {"name":"360 ONE WAM LIMITED","symbol":"360ONE","exchange":"NSE","board":"main","listed":"2019-09-19","source":"nse_main","first_seen":null},
@@ -2413,6 +2413,7 @@
 {"name":"Tirupati Forge Limited","symbol":"TIRUPATIFL","exchange":"NSE","board":"main","listed":"2020-08-04","source":"nse_main","first_seen":null},
 {"name":"TITAGARH RAIL SYSTEMS LIMITED","symbol":"TITAGARH","exchange":"NSE","board":"main","listed":"2008-04-21","source":"nse_main","first_seen":null},
 {"name":"Titan Company Limited","symbol":"TITAN","exchange":"NSE","board":"main","listed":"2004-09-24","source":"nse_main","first_seen":null},
+{"name":"Titan Securities Limited","symbol":"TITANSEC","exchange":"NSE","board":"main","listed":"2027-01-01","source":"nse_main","first_seen":null},
 {"name":"Tamilnad Mercantile Bank Limited","symbol":"TMB","exchange":"NSE","board":"main","listed":"2022-09-15","source":"nse_main","first_seen":null},
 {"name":"TMC Transformers (India) Limited","symbol":"TMCINDIA","exchange":"NSE","board":"main","listed":"2026-12-11","source":"nse_main","first_seen":null},
 {"name":"Tata Motors Limited","symbol":"TMCV","exchange":"NSE","board":"main","listed":"2025-11-12","source":"nse_main","first_seen":null},
