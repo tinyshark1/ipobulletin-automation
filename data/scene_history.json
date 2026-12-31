@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-06T07:00:24",
-   "slug": "lalbaba-engineering-ipo-india-s",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "5b4e6c485a57570f",
-   "story": "listing_day",
-   "sector": "power_steel",
-   "scene_id": "product:steel",
-   "setting": "in Surat",
-   "shot": "low-angle shot",
-   "light": "cool fluorescent office light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "industrial manufacturing plant floor with heavy machinery cutting seamless steel tubes",
-   "hint_source": "profile",
-   "hint_sector": "steel",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "LALBABA ENGINEERING \u00b7 LISTING"
-  },
-  {
    "date": "2026-12-06T07:06:56",
    "slug": "ipo-litigation-disclosures-sebi-rules",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,40 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "AMD VS NVIDIA \u00b7 RESULTS"
+  },
+  {
+   "date": "2026-12-31T12:59:38",
+   "slug": "sebi-depository-etf-norms-8-year",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "27e7cd4d31515936",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "sector:exchanges:0",
+   "setting": "in Ahmedabad",
+   "shot": "medium shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 13.869
+  "2026-12": 13.936
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 207
+  "2026-12": 208
  },
- "provider_seq": 729,
+ "provider_seq": 730,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

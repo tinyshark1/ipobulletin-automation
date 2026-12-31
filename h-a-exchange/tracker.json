@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 12995,
+      "title": "SEBI Depository & ETF Norms: 8-Year MD Tenure Cap & Vault Rules Explained",
+      "link": "https://ipobulletin.com/2026/12/sebi-depository-etf-norms-8-year.html",
+      "environment": "cloud (github-actions)",
+      "time": "2026-12-31 12:59:44 PM IST"
+    },
+    {
       "id": 12989,
       "title": "Nexa Defence IPO: Defence Manufacturing Model, Issue Size, Dates & DRHP Details",
       "link": "https://ipobulletin.com/2026/12/nexa-defence-ipo-defence-manufacturing.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxORHVZUF8tOU9QQXp1TFNwcGRLcVRaVkt5djYwYkcyaUlleGRpQ2hYTkoxVzF1Z3RSaEY5eVYtanNiMG9WZ0hqZUl1SFdkVWxFRGctME5iSDRNcVNpLVpZeXNxTmJaQ2x0Y2x2Yk9jNDVYcVN1WWJxaGJMRE9qMldjOWRR?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-30 08:58:25 AM IST"
-    },
-    {
-      "id": 12356,
-      "title": "[LIVING UPDATE] Oswal Cables IPO: Price Band ₹100–₹106 for ₹435 Cr Public Issue",
-      "link": "https://ipocentral.in/oswal-cables-ipo-price-allotment/",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-30 05:57:48 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-31 11:59:46 AM IST",
+  "last_updated_at": "2026-12-31 12:59:44 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-31 11:59:46 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-31 12:59:44 PM IST",
   "run_outcomes": [
+    {
+      "at": "2026-12-31T18:29:44+05:30",
+      "outcome": "published",
+      "reason": "#12995",
+      "run_id": "52968729333",
+      "run_number": "2873",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 111,
+        "posts": [
+          12995
+        ]
+      }
+    },
     {
       "at": "2026-12-31T17:29:46+05:30",
       "outcome": "published",
@@ -1119,22 +1138,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 66
-      }
-    },
-    {
-      "at": "2026-12-27T11:27:38+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52065661338",
-      "run_number": "2783",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 64
       }
     }
   ]
