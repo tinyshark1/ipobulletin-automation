@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-06T08:58:34",
-   "slug": "spicejet-share-price-q4-loss",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "03070ca12369310e",
-   "story": "results",
-   "sector": null,
-   "scene_id": "product:aviation",
-   "setting": "in Ahmedabad",
-   "shot": "wide establishing shot",
-   "light": "soft early-morning light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "commercial airline mechanics inspecting commercial passenger aircraft parked on an airport tarmac",
-   "hint_source": "profile",
-   "hint_sector": "aviation",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "SPICEJET SHARE PRICE & Q4 LOSS \u00b7 Q4 RESULTS"
-  },
-  {
    "date": "2026-12-06T09:59:12",
    "slug": "bharti-airtel-share-price-axis",
    "model": "gemini-3.1-flash-image",
@@ -2849,21 +2830,42 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ELON MUSK ON GROK AI TRAINING \u00b7 IPO"
+  },
+  {
+   "date": "2027-01-01T02:00:08",
+   "slug": "india-ipo-market-domestic-inflows",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2aea4acf1edcc060",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:3",
+   "setting": "in Pune",
+   "shot": "close-up detail shot",
+   "light": "golden-hour sunlight",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
   "2026-09": 0.614,
   "2026-10": 15.001,
   "2026-11": 17.905,
-  "2026-12": 14.003
+  "2026-12": 14.003,
+  "2027-01": 0.067
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
-  "2026-12": 209
+  "2026-12": 209,
+  "2027-01": 1
  },
- "provider_seq": 731,
+ "provider_seq": 732,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

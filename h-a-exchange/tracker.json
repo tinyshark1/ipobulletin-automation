@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 13028,
+      "title": "India IPO Market: Domestic Inflows to Drive 2027 Fundraising Boom",
+      "link": "https://ipobulletin.com/2027/01/india-ipo-market-domestic-inflows.html",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-01 02:00:13 AM IST"
+    },
+    {
+      "id": 11163,
+      "title": "[LIVING UPDATE] GIFT Nifty Slips 97 Points: Dalal Street Faces Subdued Start to 2027",
+      "link": "https://www.business-standard.com/markets/news/stock-market-live-december-11-nse-bse-sensex-today-nifty50-gift-nifty-rupee-today-126121100095_1.html",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-01 02:00:13 AM IST"
+    },
+    {
       "id": 11751,
       "title": "[LIVING UPDATE] Anchor Lock-In Rules: How 30-Day and 90-Day Tranches Shape Stock Volatility",
       "link": "https://ipobulletin.com/research-desk/post-listing-lock-in-expiry-effects-20261216",
@@ -91,28 +105,34 @@
       "link": "https://ipocentral.in/conceptia-technologies-ipo-review/",
       "environment": "cloud (github-actions)",
       "time": "2026-12-31 04:58:52 AM IST"
-    },
-    {
-      "id": 12948,
-      "title": "Lenskart Share Price: RSI Trends Up Following NSE F&O Entry & Block Deals",
-      "link": "https://ipobulletin.com/2026/12/lenskart-share-price-rsi-trends.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-31 04:00:01 AM IST"
-    },
-    {
-      "id": 12935,
-      "title": "FarEye Technologies IPO: SEBI DRHP Filing for 4.81 Cr Shares & Key Backers",
-      "link": "https://ipobulletin.com/2026/12/fareye-technologies-ipo-sebi-drhp.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-30 09:51:09 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2026-12-31 03:01:48 PM IST",
+  "last_updated_at": "2027-01-01 02:00:13 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2026-12-31 03:01:48 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-01 02:00:13 AM IST",
   "run_outcomes": [
+    {
+      "at": "2027-01-01T07:30:13+05:30",
+      "outcome": "published",
+      "reason": "#11163, #13028",
+      "run_id": "53072525774",
+      "run_number": "2881",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 113,
+        "posts": [
+          11163,
+          13028
+        ]
+      }
+    },
     {
       "at": "2026-12-31T23:29:28+05:30",
       "outcome": "no_candidate",
@@ -1129,22 +1149,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 60
-      }
-    },
-    {
-      "at": "2026-12-27T17:27:46+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52104857247",
-      "run_number": "2790",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 61
       }
     }
   ]
