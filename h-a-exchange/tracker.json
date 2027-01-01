@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 13052,
+      "title": "US Markets 2027 Outlook: What 16.4% Profit Growth Means for Indian Portfolios",
+      "link": "https://ipobulletin.com/2027/01/us-markets-outlook-what-profit.html",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-01 05:59:38 AM IST"
+    },
+    {
       "id": 13047,
       "title": "Tax on Selling IPO Shares: Short-Term vs Long-Term Capital Gains Rules",
       "link": "https://ipobulletin.com/2027/01/tax-selling-ipo-shares-short-term.html",
@@ -98,21 +105,33 @@
       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNMEt3VTl0Zm5JUWFzbEFZYnlraWM3MmRCNWlDTHU4andwTWZ1ZjNzRG5wbjFSUENQbHRGa1F6VTNXWXRQVUxCWFVBWHp6UVBpQmhrd0JQSGFDcjVKeHJmODlDSmFnMnEwbHJocFM2cmhxd0VHWVYyYVBDaEZKbWM2NFM2c1BFbE52VjJB?oc=5",
       "environment": "cloud (github-actions)",
       "time": "2026-12-31 08:58:48 AM IST"
-    },
-    {
-      "id": 12487,
-      "title": "[LIVING UPDATE] Shriram Food Industry IPO: Dec 28 Launch, Issue Size, Dates & DRHP Details",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxORHVZUF8tOU9QQXp1TFNwcGRLcVRaVkt5djYwYkcyaUlleGRpQ2hYTkoxVzF1Z3RSaEY5eVYtanNiMG9WZ0hqZUl1SFdkVWxFRGctME5iSDRNcVNpLVpZeXNxTmJaQ2x0Y2x2Yk9jNDVYcVN1WWJxaGJMRE9qMldjOWRR?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-31 08:32:11 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2027-01-01 05:10:25 AM IST",
+  "last_updated_at": "2027-01-01 05:59:38 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-01 05:10:25 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-01 05:59:38 AM IST",
   "run_outcomes": [
+    {
+      "at": "2027-01-01T11:29:38+05:30",
+      "outcome": "published",
+      "reason": "#13052",
+      "run_id": "53097486500",
+      "run_number": "2885",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 118,
+        "posts": [
+          13052
+        ]
+      }
+    },
     {
       "at": "2027-01-01T10:40:25+05:30",
       "outcome": "published",
@@ -1137,22 +1156,6 @@
       "run_number": "2795",
       "event": "workflow_dispatch",
       "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 59
-      }
-    },
-    {
-      "at": "2026-12-27T21:06:51+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52131168986",
-      "run_number": "2794",
-      "event": "schedule",
-      "source": "schedule",
       "details": {
         "skipped": 3,
         "drafts": [],
