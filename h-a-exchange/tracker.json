@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 13057,
+      "title": "Why Anthropic Shares Are Falling: Post-$107B IPO Valuation & AI Risks",
+      "link": "https://ipobulletin.com/2027/01/anthropic-shares-falling-post-107b-ipo.html",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-01 06:59:25 AM IST"
+    },
+    {
       "id": 13052,
       "title": "US Markets 2027 Outlook: What 16.4% Profit Growth Means for Indian Portfolios",
       "link": "https://ipobulletin.com/2027/01/us-markets-outlook-what-profit.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/palantir-tops-bn-valuation-stock.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-31 10:00:19 AM IST"
-    },
-    {
-      "id": 12448,
-      "title": "[LIVING UPDATE] Transline Technologies IPO: Price Band at ₹252–₹265, ₹429 Cr OFS Opens Dec 28",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNMEt3VTl0Zm5JUWFzbEFZYnlraWM3MmRCNWlDTHU4andwTWZ1ZjNzRG5wbjFSUENQbHRGa1F6VTNXWXRQVUxCWFVBWHp6UVBpQmhrd0JQSGFDcjVKeHJmODlDSmFnMnEwbHJocFM2cmhxd0VHWVYyYVBDaEZKbWM2NFM2c1BFbE52VjJB?oc=5",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-31 08:58:48 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2027-01-01 05:59:38 AM IST",
+  "last_updated_at": "2027-01-01 06:59:25 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-01 05:59:38 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-01 06:59:25 AM IST",
   "run_outcomes": [
+    {
+      "at": "2027-01-01T12:29:25+05:30",
+      "outcome": "published",
+      "reason": "#13057",
+      "run_id": "53103732071",
+      "run_number": "2886",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 116,
+        "posts": [
+          13057
+        ]
+      }
+    },
     {
       "at": "2027-01-01T11:29:38+05:30",
       "outcome": "published",
@@ -1146,22 +1165,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 55
-      }
-    },
-    {
-      "at": "2026-12-27T21:27:44+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52133718839",
-      "run_number": "2795",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 59
       }
     }
   ]
