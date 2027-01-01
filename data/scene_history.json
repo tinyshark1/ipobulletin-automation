@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-07T05:58:28",
-   "slug": "razorpay-ipo-drhp-flags-cyber",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "6d6774ac8d87979f",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "story:ipo_open:1",
-   "setting": "in Delhi NCR",
-   "shot": "wide establishing shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic editorial news photograph, documentary style",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true,
-   "story_tag": "RBI \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-12-07T07:58:32",
    "slug": "fibe-parent-ipo-price-band",
    "model": "gemini-3.1-flash-image",
@@ -2849,6 +2830,25 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "WHY CUPID \u00b7 Q3 RESULTS"
+  },
+  {
+   "date": "2027-01-01T13:00:25",
+   "slug": "eternal-share-price-hits-52-week",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "16159387ce9e191f",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "story:ipo_open:2",
+   "setting": "in Jaipur",
+   "shot": "low-angle shot",
+   "light": "warm tungsten interior light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
@@ -2856,16 +2856,16 @@
   "2026-10": 15.001,
   "2026-11": 17.905,
   "2026-12": 14.003,
-  "2027-01": 0.469
+  "2027-01": 0.536
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
   "2026-12": 209,
-  "2027-01": 7
+  "2027-01": 8
  },
- "provider_seq": 738,
+ "provider_seq": 739,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
