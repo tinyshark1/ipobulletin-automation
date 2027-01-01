@@ -431,6 +431,12 @@
   "updated": "2026-11-27",
   "what_it_does": "industrial workers in a factory operating heavy machinery to manufacture large graphite electrodes"
  },
+ "hirect share price": {
+  "confidence": "medium",
+  "sector": "power_electronics",
+  "updated": "2027-01-01",
+  "what_it_does": "technicians assembling power semiconductor rectifiers and industrial power electronic components in a factory"
+ },
  "hitachi energy": {
   "confidence": "high",
   "sector": "power_equipment",

@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 13062,
+      "title": "Hirect Share Price Surges 18%: Volume Spike, 436% 5-Year Gain & Drivers",
+      "link": "https://ipobulletin.com/2027/01/hirect-share-price-surges-volume.html",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-01 07:59:57 AM IST"
+    },
+    {
       "id": 13057,
       "title": "Why Anthropic Shares Are Falling: Post-$107B IPO Valuation & AI Risks",
       "link": "https://ipobulletin.com/2027/01/anthropic-shares-falling-post-107b-ipo.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2026/12/amd-vs-nvidia-ai-semiconductor.html",
       "environment": "cloud (github-actions)",
       "time": "2026-12-31 10:59:42 AM IST"
-    },
-    {
-      "id": 12979,
-      "title": "Palantir Tops $500 Bn Valuation: Stock Doubles From Lows on Enterprise AI Run",
-      "link": "https://ipobulletin.com/2026/12/palantir-tops-bn-valuation-stock.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-31 10:00:19 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2027-01-01 06:59:25 AM IST",
+  "last_updated_at": "2027-01-01 07:59:57 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-01 06:59:25 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-01 07:59:57 AM IST",
   "run_outcomes": [
+    {
+      "at": "2027-01-01T13:29:57+05:30",
+      "outcome": "published",
+      "reason": "#13062",
+      "run_id": "53109933496",
+      "run_number": "2887",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 116,
+        "posts": [
+          13062
+        ]
+      }
+    },
     {
       "at": "2027-01-01T12:29:25+05:30",
       "outcome": "published",
@@ -1149,22 +1168,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 54
-      }
-    },
-    {
-      "at": "2026-12-27T22:27:42+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52141158342",
-      "run_number": "2796",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 55
       }
     }
   ]
