@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-06T11:58:49",
-   "slug": "eetha-box-office-day-collection",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1b1fee0c2c020f4b",
-   "story": "subscription",
-   "sector": null,
-   "scene_id": "product:entertainment",
-   "setting": "in Kolkata",
-   "shot": "close-up detail shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a cinema hall with plush red seats and a glowing screen",
-   "hint_source": "keyword",
-   "hint_sector": "entertainment",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "EETHA BOX OFFICE \u00b7 IPO SUBSCRIPTION"
-  },
-  {
    "date": "2026-12-06T13:04:21",
    "slug": "offer-sale-nse-bse-ofs",
    "model": "gemini-3.1-flash-image",
@@ -2849,6 +2830,25 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2027-01-01T05:10:17",
+   "slug": "tax-selling-ipo-shares-short-term",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "7a795d3c2cbcec7c",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:1",
+   "setting": "in Kochi",
+   "shot": "low-angle shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
@@ -2856,16 +2856,16 @@
   "2026-10": 15.001,
   "2026-11": 17.905,
   "2026-12": 14.003,
-  "2027-01": 0.134
+  "2027-01": 0.201
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
   "2026-12": 209,
-  "2027-01": 2
+  "2027-01": 3
  },
- "provider_seq": 733,
+ "provider_seq": 734,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
