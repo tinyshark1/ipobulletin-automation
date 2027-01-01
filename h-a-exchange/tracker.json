@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-01 01:00:31 PM IST",
   "run_outcomes": [
     {
+      "at": "2027-01-01T23:28:57+05:30",
+      "outcome": "no_candidate",
+      "reason": "no verified story and no fallback topic",
+      "run_id": "53176835580",
+      "run_number": "2899",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 117
+      }
+    },
+    {
       "at": "2027-01-01T23:10:58+05:30",
       "outcome": "no_candidate",
       "reason": "no verified story and no fallback topic",
@@ -1163,22 +1179,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 99
-      }
-    },
-    {
-      "at": "2026-12-28T16:27:45+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3); off-mission topic blocked: matches '\\b(?:european equities|stoxx\\s*600|ftse\\s*100|dax\\s*40|cac\\s*40)\\b'",
-      "run_id": "52280354179",
-      "run_number": "2809",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 95
       }
     }
   ]
