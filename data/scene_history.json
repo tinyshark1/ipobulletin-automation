@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-07T03:58:31",
-   "slug": "atomberg-technologies-ipo-fresh-issue",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "a64723272aaa9e8e",
-   "story": "ipo_open",
-   "sector": "consumer_durables",
-   "scene_id": "product:consumer_durables",
-   "setting": "in Hyderabad",
-   "shot": "close-up detail shot",
-   "light": "golden-hour sunlight",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "assembly line workers testing brushless direct current ceiling fans on a factory floor",
-   "hint_source": "profile",
-   "hint_sector": "consumer_durables",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "ATOMBERG TECHNOLOGIES \u00b7 IPO"
-  },
-  {
    "date": "2026-12-07T05:58:28",
    "slug": "razorpay-ipo-drhp-flags-cyber",
    "model": "gemini-3.1-flash-image",
@@ -2849,6 +2830,25 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "INDIAN EQUITIES 2027 \u00b7 IPO"
+  },
+  {
+   "date": "2027-01-01T11:59:44",
+   "slug": "cupid-shares-crashed-f-o",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "1357525b8bc7c7c5",
+   "story": "results",
+   "sector": "exchanges",
+   "scene_id": "product:consumer_wellness",
+   "setting": "in Coimbatore",
+   "shot": "over-the-shoulder shot",
+   "light": "golden-hour sunlight",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "factory workers operating automated manufacturing machinery producing consumer wellness products on an assembly line",
+   "hint_source": "profile",
+   "hint_sector": "consumer_wellness",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "WHY CUPID \u00b7 Q3 RESULTS"
   }
  ],
  "spend_usd": {
@@ -2856,21 +2856,21 @@
   "2026-10": 15.001,
   "2026-11": 17.905,
   "2026-12": 14.003,
-  "2027-01": 0.402
+  "2027-01": 0.469
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
   "2026-12": 209,
-  "2027-01": 6
+  "2027-01": 7
  },
- "provider_seq": 737,
+ "provider_seq": 738,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
   "2026-12": 0.1038,
-  "2027-01": 0.0026
+  "2027-01": 0.0036
  },
  "extra_calls": {
   "2026-10": {
@@ -2886,8 +2886,8 @@
    "profile": 81
   },
   "2027-01": {
-   "profile": 3,
-   "vision": 2
+   "profile": 4,
+   "vision": 3
   }
  }
 }

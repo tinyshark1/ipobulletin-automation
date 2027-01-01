@@ -1265,6 +1265,12 @@
   "updated": "2026-11-27",
   "what_it_does": "financial traders at modern desks analyzing stock market charts on multiple computer monitors"
  },
+ "why cupid": {
+  "confidence": "high",
+  "sector": "consumer_wellness",
+  "updated": "2027-01-01",
+  "what_it_does": "factory workers operating automated manufacturing machinery producing consumer wellness products on an assembly line"
+ },
  "why data patterns": {
   "confidence": "high",
   "sector": "defense_electronics",
