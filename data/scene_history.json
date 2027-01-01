@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-06T09:59:12",
-   "slug": "bharti-airtel-share-price-axis",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "2b5e6c1d0b4ad7e6",
-   "story": "results",
-   "sector": "telecom",
-   "scene_id": "product:telecom",
-   "setting": "in Kochi",
-   "shot": "high-angle overhead shot",
-   "light": "blue-hour dusk with city lights",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": "telecom network operations center with glowing fiber optic server racks and monitoring screens",
-   "hint_source": "profile",
-   "hint_sector": "telecom",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "BHARTI AIRTEL SHARE PRICE \u00b7 RESULTS"
-  },
-  {
    "date": "2026-12-06T11:58:49",
    "slug": "eetha-box-office-day-collection",
    "model": "gemini-3.1-flash-image",
@@ -2849,6 +2830,25 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2027-01-01T02:59:22",
+   "slug": "gift-nifty-signals-subdued-start",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "192127bbc74d0bb3",
+   "story": "market_wrap",
+   "sector": "exchanges",
+   "scene_id": "story:market_wrap:0",
+   "setting": "in Ahmedabad",
+   "shot": "over-the-shoulder shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "NIFTY \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
@@ -2856,16 +2856,16 @@
   "2026-10": 15.001,
   "2026-11": 17.905,
   "2026-12": 14.003,
-  "2027-01": 0.067
+  "2027-01": 0.134
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
   "2026-12": 209,
-  "2027-01": 1
+  "2027-01": 2
  },
- "provider_seq": 732,
+ "provider_seq": 733,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
