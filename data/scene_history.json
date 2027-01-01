@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-07T02:59:15",
-   "slug": "gold-prices-slip-oz-fomc",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4d9c9999c8dad8e3",
-   "story": "ipo_open",
-   "sector": "jewellery",
-   "scene_id": "sector:jewellery:0",
-   "setting": "in Chennai",
-   "shot": "medium shot",
-   "light": "bright midday light",
-   "style": "photorealistic candid photojournalism",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": true,
-   "story_tag": "GOLD \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-12-07T03:58:31",
    "slug": "atomberg-technologies-ipo-fresh-issue",
    "model": "gemini-3.1-flash-image",
@@ -2849,6 +2830,25 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "HIRECT SHARE PRICE \u00b7 IPO"
+  },
+  {
+   "date": "2027-01-01T08:59:36",
+   "slug": "indian-equities-brokerages-forecast-up",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2e6e61759d9c342f",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:financial_services",
+   "setting": "in Kochi",
+   "shot": "close-up detail shot",
+   "light": "overcast monsoon light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "financial analysts in a trading room reviewing market charts and stock index data on multiple computer monitors",
+   "hint_source": "profile",
+   "hint_sector": "financial_services",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "INDIAN EQUITIES 2027 \u00b7 IPO"
   }
  ],
  "spend_usd": {
@@ -2856,21 +2856,21 @@
   "2026-10": 15.001,
   "2026-11": 17.905,
   "2026-12": 14.003,
-  "2027-01": 0.335
+  "2027-01": 0.402
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
   "2026-12": 209,
-  "2027-01": 5
+  "2027-01": 6
  },
- "provider_seq": 736,
+ "provider_seq": 737,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
   "2026-12": 0.1038,
-  "2027-01": 0.0016
+  "2027-01": 0.0026
  },
  "extra_calls": {
   "2026-10": {
@@ -2886,8 +2886,8 @@
    "profile": 81
   },
   "2027-01": {
-   "profile": 2,
-   "vision": 1
+   "profile": 3,
+   "vision": 2
   }
  }
 }

@@ -515,6 +515,12 @@
   "updated": "2026-10-11",
   "what_it_does": "traders in a busy trading room watching multiple screens with stock charts and financial news feeds"
  },
+ "indian equities 2027": {
+  "confidence": "high",
+  "sector": "financial_services",
+  "updated": "2027-01-01",
+  "what_it_does": "financial analysts in a trading room reviewing market charts and stock index data on multiple computer monitors"
+ },
  "indian it": {
   "confidence": "medium",
   "sector": "consulting",
