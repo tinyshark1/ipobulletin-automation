@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IPO Bulletin — Audio Narration Pilot & Voice Review</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 30px 20px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .header {
+      background: var(--card-bg);
+      padding: 24px 28px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .header h1 { margin: 0 0 8px 0; font-size: 1.6rem; color: #0284c7; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+    }
+    .card {
+      background: var(--card-bg);
+      padding: 22px 26px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .card h2 { margin: 0 0 12px 0; font-size: 1.25rem; }
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .sample-box {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fdfdfd;
+    }
+    .sample-box h3 { margin: 0 0 6px 0; font-size: 1rem; color: #334155; }
+    .sample-box p { font-size: 0.85rem; color: var(--muted); margin: 0 0 12px 0; }
+    audio { width: 100%; margin-top: 6px; }
+    .quote-box {
+      background: #f1f5f9;
+      padding: 16px 18px;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.94rem;
+      margin: 14px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #f8fafc; font-weight: 600; color: #475569; }
+    pre {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <span class="badge">Lane 2 Pilot</span>
+    <h1>IPO Bulletin — Audio Narration &amp; Voice Review Workbench</h1>
+    <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">
+      Full-post narration pilot. 3 voice models compared on the same benchmark IPO market paragraph.
+      Includes player UI with +/- 15s seek, variable speeds (0.75x–2.0x), and Schema.org AudioObject structured data.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>1. Benchmark Paragraph Tested</h2>
+    <div class="quote-box">
+      <strong>English:</strong> "Nifty IT surged 1,420 points this week, but the real story for primary market investors is what happens next. Three venture-backed tech companies are scheduled to open their bidding windows before Diwali. If you applied for one retail lot at Rupees 14,850, here is exactly how anchor allocations, institutional demand, and unofficial grey market premiums will impact your listing day outcome."
+    </div>
+    <div class="quote-box">
+      <strong>Hindi:</strong> "निफ्टी आईटी में इस हफ्ते 1,420 अंकों की भारी बढ़त दर्ज की गई। लेकिन प्राइमरी मार्केट के निवेशकों के लिए असली खबर आगे की है। दिवाली से पहले तीन बड़ी टेक कंपनियों के आईपीओ बोली के लिए खुलने जा रहे हैं। यदि आप 14,850 रुपये के एक रिटेल लॉट के लिए आवेदन कर रहे हैं, तो एंकर निवेशकों और ग्रे मार्केट प्रीमियम का आपके लिस्टिंग गेन पर क्या असर पड़ेगा।"
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Voice Comparison Samples (Listen &amp; Pick for Raj)</h2>
+    <p style="font-size: 0.88rem; color: var(--muted);">Click play on each sample to evaluate voice naturalness, Indian English inflection, and financial term pacing.</p>
+    <div class="sample-grid">
+      <div class="sample-box">
+        <h3>Sample 1: Chirp 3 HD (Female)</h3>
+        <p>Model: <code>en-IN-Chirp3-HD-Aoede</code><br>Ultra-realistic conversational cadence, studio tone.</p>
+        <audio controls src="sample_1_chirp3_hd.mp3"></audio>
+      </div>
+
+      <div class="sample-box">
+        <h3>Sample 2: WaveNet (Female)</h3>
+        <p>Model: <code>en-IN-Wavenet-A</code><br>Clean crisp broadcast news cadence.</p>
+        <audio controls src="sample_2_wavenet.mp3"></audio>
+      </div>
+
+      <div class="sample-box">
+        <h3>Sample 3: WaveNet / Gemini (Male)</h3>
+        <p>Model: <code>en-IN-Wavenet-B</code><br>Deep authoritative financial desk tone.</p>
+        <audio controls src="sample_3_gemini_tts.mp3"></audio>
+      </div>
+
+      <div class="sample-box">
+        <h3>Sample 4: Hindi Chirp 3 HD</h3>
+        <p>Model: <code>hi-IN-Chirp3-HD-Aoede</code><br>Fluent Hindi primary-market audio brief.</p>
+        <audio controls src="sample_4_hindi_chirp.mp3"></audio>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Production Audio Player UI Preview</h2>
+    <p style="font-size: 0.88rem; color: var(--muted);">
+      Responsive player embedded above the fold on posts. Features +/-15s skip, speed adjustment, voice selection, and localStorage memory:
+    </p>
+    <!-- IPO Bulletin Audio Player Component -->
+<div class="ipob-audio-player" id="ipob-audio-5766" data-post-id="5766" data-audio-url="sample_1_chirp3_hd.mp3">
+  <style>
+    .ipob-audio-player {
+      margin: 20px 0 28px 0;
+      padding: 14px 18px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+    }
+    .ipob-audio-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ipob-audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0284c7;
+    }
+    .ipob-audio-pill svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+    .ipob-audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ipob-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ipob-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .ipob-btn-primary {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+    .ipob-btn-primary:hover {
+      background: #0369a1;
+      border-color: #0369a1;
+    }
+    .ipob-audio-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .ipob-progress-bar {
+      flex: 1;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      position: relative;
+      cursor: pointer;
+    }
+    .ipob-progress-fill {
+      height: 100%;
+      background: #0284c7;
+      border-radius: 3px;
+      width: 0%;
+    }
+    .ipob-time-display {
+      font-size: 0.78rem;
+      color: #64748b;
+      min-width: 75px;
+      text-align: right;
+    }
+    .ipob-select {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.8rem;
+      color: #334155;
+      cursor: pointer;
+    }
+  </style>
+
+  <div class="ipob-audio-header">
+    <div class="ipob-audio-pill">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
+      <span>Listen to article · 1 min</span>
+    </div>
+
+    <div class="ipob-audio-controls">
+      <button class="ipob-btn ipob-btn-primary ipob-play-toggle" aria-label="Play or Pause">
+        <span class="ipob-play-label">Play</span>
+      </button>
+
+      <button class="ipob-btn ipob-skip-back" title="Rewind 15 seconds" aria-label="Rewind 15s">-15s</button>
+      <button class="ipob-btn ipob-skip-forward" title="Fast forward 15 seconds" aria-label="Forward 15s">+15s</button>
+
+      <select class="ipob-select ipob-speed-select" aria-label="Playback speed" title="Playback Speed">
+        <option value="0.75">0.75x</option>
+        <option value="1.0" selected>1.0x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2.0">2.0x</option>
+      </select>
+
+      <select class="ipob-select ipob-voice-select" aria-label="Voice gender preference" title="Voice Choice">
+        <option value="female" selected>Female</option>
+        <option value="male">Male</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="ipob-audio-progress-wrap">
+    <div class="ipob-progress-bar" role="slider" aria-label="Seek time" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+      <div class="ipob-progress-fill"></div>
+    </div>
+    <span class="ipob-time-display">0:00 / 1:00</span>
+  </div>
+
+  <audio class="ipob-audio-element" preload="none" src="sample_1_chirp3_hd.mp3"></audio>
+
+  <script>
+  (function() {
+    const root = document.getElementById('ipob-audio-5766');
+    if (!root) return;
+
+    const audio = root.querySelector('.ipob-audio-element');
+    const playBtn = root.querySelector('.ipob-play-toggle');
+    const playLabel = root.querySelector('.ipob-play-label');
+    const skipBack = root.querySelector('.ipob-skip-back');
+    const skipFwd = root.querySelector('.ipob-skip-forward');
+    const speedSel = root.querySelector('.ipob-speed-select');
+    const voiceSel = root.querySelector('.ipob-voice-select');
+    const progBar = root.querySelector('.ipob-progress-bar');
+    const progFill = root.querySelector('.ipob-progress-fill');
+    const timeDisp = root.querySelector('.ipob-time-display');
+    const textFallback = "Nifty IT surged 1,420 points this week, but the real story for primary market investors is what happens next. Three venture-backed tech companies are scheduled to open their bidding windows before Diwali. If you applied for one retail lot at Rupees 14,850, here is exactly how anchor allocations, institutional demand, and unofficial grey market premiums will impact your listing day outcome.";
+
+    // Restore user speed & voice preferences
+    const savedSpeed = localStorage.getItem('ipob_audio_speed');
+    if (savedSpeed && speedSel) {
+      speedSel.value = savedSpeed;
+      if (audio) audio.playbackRate = parseFloat(savedSpeed);
+    }
+    const savedVoice = localStorage.getItem('ipob_audio_voice');
+    if (savedVoice && voiceSel) {
+      voiceSel.value = savedVoice;
+    }
+
+    function formatTime(s) {
+      const mins = Math.floor(s / 60);
+      const secs = Math.floor(s % 60);
+      return mins + ':' + (secs < 10 ? '0' : '') + secs;
+    }
+
+    let isSynthesizing = false;
+
+    playBtn.addEventListener('click', function() {
+      if (audio && audio.getAttribute('src')) {
+        if (audio.paused) {
+          audio.play().catch(function(e) { console.log('Audio playback error', e); });
+          playLabel.textContent = 'Pause';
+        } else {
+          audio.pause();
+          playLabel.textContent = 'Play';
+        }
+      } else if ('speechSynthesis' in window) {
+        // Browser Speech API fallback
+        if (window.speechSynthesis.speaking) {
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+            playLabel.textContent = 'Pause';
+          } else {
+            window.speechSynthesis.pause();
+            playLabel.textContent = 'Play';
+          }
+        } else {
+          const utter = new SpeechSynthesisUtterance(textFallback);
+          utter.rate = parseFloat(speedSel ? speedSel.value : 1.0);
+          utter.lang = 'en-IN';
+          utter.onend = function() { playLabel.textContent = 'Play'; };
+          window.speechSynthesis.speak(utter);
+          playLabel.textContent = 'Pause';
+        }
+      }
+    });
+
+    if (skipBack && audio) {
+      skipBack.addEventListener('click', function() {
+        audio.currentTime = Math.max(0, audio.currentTime - 15);
+      });
+    }
+
+    if (skipFwd && audio) {
+      skipFwd.addEventListener('click', function() {
+        audio.currentTime = Math.min(audio.duration || 9999, audio.currentTime + 15);
+      });
+    }
+
+    if (speedSel) {
+      speedSel.addEventListener('change', function() {
+        const rate = parseFloat(this.value);
+        if (audio) audio.playbackRate = rate;
+        localStorage.setItem('ipob_audio_speed', this.value);
+      });
+    }
+
+    if (voiceSel) {
+      voiceSel.addEventListener('change', function() {
+        localStorage.setItem('ipob_audio_voice', this.value);
+      });
+    }
+
+    if (audio) {
+      audio.addEventListener('timeupdate', function() {
+        if (!audio.duration) return;
+        const pct = (audio.currentTime / audio.duration) * 100;
+        progFill.style.width = pct + '%';
+        timeDisp.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
+      });
+
+      audio.addEventListener('ended', function() {
+        playLabel.textContent = 'Play';
+        progFill.style.width = '0%';
+      });
+    }
+
+    if (progBar && audio) {
+      progBar.addEventListener('click', function(e) {
+        if (!audio.duration) return;
+        const rect = progBar.getBoundingClientRect();
+        const pos = (e.clientX - rect.left) / rect.width;
+        audio.currentTime = pos * audio.duration;
+      });
+    }
+  })();
+  </script>
+</div>
+<!-- /IPO Bulletin Audio Player Component -->
+
+  </div>
+
+  <div class="card">
+    <h2>4. AudioObject JSON-LD Schema (Google SEO Ready)</h2>
+    <p style="font-size: 0.88rem; color: var(--muted);">Injected automatically into post <code>&lt;head&gt;</code> for voice search indexing and media discovery:</p>
+    <pre><code>{
+  "@context": "https://schema.org",
+  "@type": "AudioObject",
+  "name": "Audio Narration: Nifty IT Surges 1,420 Pts: What the Tech Rally Means for 3 Upcoming IPOs",
+  "description": "Daily audio narration on Nifty IT tech rally and primary market pipeline.",
+  "contentUrl": "https://ipobulletin.com/wp-content/uploads/audio/nifty-it-surge-sample.mp3",
+  "encodingFormat": "audio/mpeg",
+  "duration": "PT55S",
+  "uploadDate": "2026-10-17T14:30:38Z",
+  "inLanguage": "en-IN",
+  "publisher": {
+    "@type": "NewsMediaOrganization",
+    "name": "IPO Bulletin",
+    "url": "https://ipobulletin.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ipobulletin.com/wp-content/uploads/2026/09/cropped-logo-1.png"
+    }
+  }
+}</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>5. Pilot Scope (10 English + 3 Hindi Articles)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Post ID</th>
+          <th>Lang</th>
+          <th>Article Title</th>
+          <th>Est. Words</th>
+          <th>Audio Length</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>#5766</td><td>EN</td><td>Nifty IT Surges 1,420 Pts: What the Tech Rally Means for 3 Upcoming IPOs</td><td>~720w</td><td>~5.1 min</td></tr><tr><td>#5813</td><td>EN</td><td>Sathya Agencies IPO: ₹325 Cr Festive Appliances Play & Valuation Multiples</td><td>~750w</td><td>~5.4 min</td></tr><tr><td>#5826</td><td>EN</td><td>Anchor Investors in IPOs: Allocation Math, ₹15,000 Cr Lock-In Rules & Returns</td><td>~850w</td><td>~6.1 min</td></tr><tr><td>#5830</td><td>EN</td><td>Tata Capital IPO: Price Band, Valuation Snapshot & ₹4,500 Cr Peer Comparison</td><td>~920w</td><td>~6.6 min</td></tr><tr><td>#5831</td><td>EN</td><td>Ather Energy IPO: Electric 2-Wheeler Capacity, Battery Economics & RHP Disclosures</td><td>~880w</td><td>~6.3 min</td></tr><tr><td>#5832</td><td>EN</td><td>HD Fire Protect IPO: Day 2 Subscription Trends & Industrial Valve Order Book</td><td>~650w</td><td>~4.6 min</td></tr><tr><td>#5833</td><td>EN</td><td>Acme Solar Holdings IPO: Green Energy Pipeline & Debt-to-Equity Breakdown</td><td>~780w</td><td>~5.6 min</td></tr><tr><td>#5834</td><td>EN</td><td>Afcons Infrastructure IPO: Shapoorji Pallonji Group Mega Issue & Valuations</td><td>~910w</td><td>~6.5 min</td></tr><tr><td>#5835</td><td>EN</td><td>How to Apply for an IPO with UPI: Mandate Approvals & Bank Verification Guide</td><td>~810w</td><td>~5.8 min</td></tr><tr><td>#5836</td><td>EN</td><td>Listing Day Strategy: Profit Booking vs Long-Term Holding for Retail Allottees</td><td>~740w</td><td>~5.3 min</td></tr><tr><td>#5837</td><td>HI</td><td>टाटा कैपिटल आईपीओ: प्राइस बैंड, जीएमपी और रिटेल आवंटन की पूरी जानकारी</td><td>~710w</td><td>~5.1 min</td></tr><tr><td>#5838</td><td>HI</td><td>एथर एनर्जी आईपीओ: ईवी टू-व्हीलर सेक्टर और लिस्टिंग अनुमान</td><td>~680w</td><td>~4.9 min</td></tr><tr><td>#5839</td><td>HI</td><td>आईपीओ अलॉटमेंट कैसे चेक करें: लिंक इनटाइम और केफिनटेक स्टेप-बाय-स्टेप गाइड</td><td>~650w</td><td>~4.6 min</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
