@@ -1,6 +1,7 @@
 """Tests for Ahrefs AEO/SEO content quality upgrades (Phases 1-3)."""
 
 from content.article_generator import SYSTEM_INSTRUCTION, sanitize_html_for_dark_mode
+from content.date_grounding import ungrounded
 from run_pipeline import score_topic_bid_priority
 
 
@@ -35,3 +36,17 @@ def test_bid_priority_ranks_ipo_before_macro_wire():
     assert score_topic_bid_priority(gmp_item) == 0
     assert score_topic_bid_priority(eq_item) == 1
     assert score_topic_bid_priority(macro_item) == 2
+
+
+def test_dateline_does_not_trigger_false_date_grounding_hold():
+    html = (
+        '<p><strong>MUMBAI / NEW DELHI, JANUARY 2, 2027</strong> — '
+        'Startup IPO pipeline faces listing delays across domestic exchanges.</p>'
+    )
+    assert ungrounded(html, ["Startup IPO pipeline faces delays"]) == []
+
+    bad_html = (
+        '<p><strong>MUMBAI / NEW DELHI, JANUARY 2, 2027</strong> — '
+        'The issue opens on January 5, 2027 for retail bidding.</p>'
+    )
+    assert ungrounded(bad_html, ["Startup IPO pipeline"]) == ["5 Jan"]
