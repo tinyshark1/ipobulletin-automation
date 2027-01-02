@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 13150,
+      "title": "Black Box Stock in Focus: RSI Breakout & Order Wins",
+      "link": "https://ipobulletin.com/2027/01/black-box-stock-focus-rsi.html",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-02 04:00:04 AM IST"
+    },
+    {
       "id": 13136,
       "title": "SpiceJet: Q1 Results Delayed to Jan 30 on Funding Crisis",
       "link": "https://ipobulletin.com/2027/01/spicejet-q1-results-delayed-jan.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2027/01/india-ipo-market-domestic-inflows.html",
       "environment": "cloud (github-actions)",
       "time": "2027-01-01 02:00:13 AM IST"
-    },
-    {
-      "id": 11163,
-      "title": "[LIVING UPDATE] GIFT Nifty Slips 97 Points: Dalal Street Faces Subdued Start to 2027",
-      "link": "https://www.business-standard.com/markets/news/stock-market-live-december-11-nse-bse-sensex-today-nifty50-gift-nifty-rupee-today-126121100095_1.html",
-      "environment": "cloud (github-actions)",
-      "time": "2027-01-01 02:00:13 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2027-01-02 02:59:57 AM IST",
+  "last_updated_at": "2027-01-02 04:00:04 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 02:59:57 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 04:00:04 AM IST",
   "run_outcomes": [
+    {
+      "at": "2027-01-02T09:30:04+05:30",
+      "outcome": "published",
+      "reason": "#13150",
+      "run_id": "53245084758",
+      "run_number": "2906",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 112,
+        "posts": [
+          13150
+        ]
+      }
+    },
     {
       "at": "2027-01-02T09:10:36+05:30",
       "outcome": "published",
@@ -1178,22 +1197,6 @@
         "posts": [
           12498
         ]
-      }
-    },
-    {
-      "at": "2026-12-30T09:27:47+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52674957803",
-      "run_number": "2842",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 105
       }
     }
   ]
