@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-08T02:00:47",
-   "slug": "milestone-gears-ipo-issue-opens",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1a9ece4b832e361e",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:auto_parts",
-   "setting": "in Bengaluru",
-   "shot": "over-the-shoulder shot",
-   "light": "soft early-morning light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "precision-machined auto parts and on a factory workbench",
-   "hint_source": "keyword",
-   "hint_sector": "auto_parts",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "MILESTONE GEARS \u00b7 IPO"
-  },
-  {
    "date": "2026-12-08T03:58:47",
    "slug": "nifty-technical-breakout-stocks-cross",
    "model": "gemini-3.1-flash-image",
@@ -2849,6 +2830,25 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "NSE Q3 FY27 RESULTS \u00b7 Q3 RESULTS"
+  },
+  {
+   "date": "2027-01-02T12:02:26",
+   "slug": "ipo-price-band-revision-regulatory",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "67636b764fc77327",
+   "story": "guide",
+   "sector": null,
+   "scene_id": "story:guide:0",
+   "setting": "in Indore",
+   "shot": "low-angle shot",
+   "light": "cool fluorescent office light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
@@ -2856,16 +2856,16 @@
   "2026-10": 15.001,
   "2026-11": 17.905,
   "2026-12": 14.003,
-  "2027-01": 1.005
+  "2027-01": 1.072
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
   "2026-12": 209,
-  "2027-01": 15
+  "2027-01": 16
  },
- "provider_seq": 746,
+ "provider_seq": 747,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,

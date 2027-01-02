@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 13209,
+      "title": "IPO Price Band Revision: Regulatory Rules & Investor Signals",
+      "link": "https://ipobulletin.com/2027/01/ipo-price-band-revision-regulatory.html",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-02 12:02:31 PM IST"
+    },
+    {
+      "id": 11751,
+      "title": "[LIVING UPDATE] Anchor Lock-In Rules: What 30 & 90-Day Shifts Signal",
+      "link": "https://ipobulletin.com/research-desk/post-listing-lock-in-expiry-effects-20261216",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-02 12:02:31 PM IST"
+    },
+    {
       "id": 13197,
       "title": "NSE Q3 FY27 Results: Board Meeting Date & Dividend Focus",
       "link": "https://ipobulletin.com/2027/01/nse-q3-fy27-results-board.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2027/01/cupid-shares-crashed-f-o.html",
       "environment": "cloud (github-actions)",
       "time": "2027-01-01 11:59:49 AM IST"
-    },
-    {
-      "id": 13077,
-      "title": "Bajaj Auto in Focus: White Marubozu Pattern & Nifty 500 Momentum Scan",
-      "link": "https://ipobulletin.com/2027/01/bajaj-auto-focus-white-marubozu.html",
-      "environment": "cloud (github-actions)",
-      "time": "2027-01-01 09:59:38 AM IST"
-    },
-    {
-      "id": 13071,
-      "title": "Indian Equities 2027: Brokerages Forecast Up to 37% Upside in Sector Picks",
-      "link": "https://ipobulletin.com/2027/01/indian-equities-brokerages-forecast-up.html",
-      "environment": "cloud (github-actions)",
-      "time": "2027-01-01 08:59:41 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2027-01-02 10:59:52 AM IST",
+  "last_updated_at": "2027-01-02 12:02:31 PM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 10:59:52 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 12:02:31 PM IST",
   "run_outcomes": [
+    {
+      "at": "2027-01-02T17:32:31+05:30",
+      "outcome": "published",
+      "reason": "#11751, #13209",
+      "run_id": "53294032979",
+      "run_number": "2918",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 4,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 105,
+        "posts": [
+          11751,
+          13209
+        ]
+      }
+    },
     {
       "at": "2027-01-02T17:10:17+05:30",
       "outcome": "published",
@@ -1194,22 +1214,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 105
-      }
-    },
-    {
-      "at": "2026-12-30T19:27:30+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52764573660",
-      "run_number": "2853",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 106
       }
     }
   ]
