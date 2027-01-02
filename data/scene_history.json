@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-07T16:01:46",
-   "slug": "inside-ipo-grey-markets-kostak",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "4a4bca8809444442",
-   "story": "guide",
-   "sector": null,
-   "scene_id": "story:guide:0",
-   "setting": "in Jaipur",
-   "shot": "over-the-shoulder shot",
-   "light": "warm tungsten interior light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
-  },
-  {
    "date": "2026-12-07T17:00:37",
    "slug": "us-tech-sell-off-tesla-slides",
    "model": "gemini-3.1-flash-image",
@@ -2849,6 +2830,25 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "ZEPTO PRE \u00b7 IPO"
+  },
+  {
+   "date": "2027-01-02T08:39:59",
+   "slug": "binance-wallet-freezes-relay-bridge",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "656939332ceb9119",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "product:construction_epc",
+   "setting": "in Pune",
+   "shot": "over-the-shoulder shot",
+   "light": "overcast monsoon light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "a highway flyover under construction with cranes",
+   "hint_source": "keyword",
+   "hint_sector": "construction_epc",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "BINANCE WALLET \u00b7 IPO"
   }
  ],
  "spend_usd": {
@@ -2856,21 +2856,21 @@
   "2026-10": 15.001,
   "2026-11": 17.905,
   "2026-12": 14.003,
-  "2027-01": 0.871
+  "2027-01": 0.938
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
   "2026-12": 209,
-  "2027-01": 13
+  "2027-01": 14
  },
- "provider_seq": 744,
+ "provider_seq": 745,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
   "2026-12": 0.1038,
-  "2027-01": 0.006
+  "2027-01": 0.0064
  },
  "extra_calls": {
   "2026-10": {
@@ -2887,7 +2887,7 @@
   },
   "2027-01": {
    "profile": 6,
-   "vision": 6
+   "vision": 7
   }
  }
 }
