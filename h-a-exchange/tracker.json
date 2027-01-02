@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 04:00:04 AM IST",
   "run_outcomes": [
     {
+      "at": "2027-01-02T10:10:12+05:30",
+      "outcome": "no_candidate",
+      "reason": "quality gate: near-duplicate of recent post 'Nifty 500 Technical Breakout: 5 Stocks Cross 200-DMA With Over 1.5% Ga'; fact validation failed: Headline similarity too high vs wire source (Jaccard: 0.67, Consecutive match: 3 words). Must be differentiated.",
+      "run_id": "53249202977",
+      "run_number": "2907",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 85
+      }
+    },
+    {
       "at": "2027-01-02T09:30:04+05:30",
       "outcome": "published",
       "reason": "#13150",
@@ -1177,25 +1193,6 @@
         "candidates": 107,
         "posts": [
           12356
-        ]
-      }
-    },
-    {
-      "at": "2026-12-30T10:27:39+05:30",
-      "outcome": "published",
-      "reason": "#12498",
-      "run_id": "52682783447",
-      "run_number": "2843",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 109,
-        "posts": [
-          12498
         ]
       }
     }
