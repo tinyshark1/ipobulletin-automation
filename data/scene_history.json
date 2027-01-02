@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-07T13:00:12",
-   "slug": "defence-stocks-focus-elara-capital",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "0f5f4f4f64390f08",
-   "story": "ipo_open",
-   "sector": "defence",
-   "scene_id": "product:defence",
-   "setting": "in Kochi",
-   "shot": "wide establishing shot",
-   "light": "cool fluorescent office light",
-   "style": "cinematic realistic still, natural grain",
-   "product_hint": "a military transport aircraft on a runway beside an aerospace hangar",
-   "hint_source": "keyword",
-   "hint_sector": "defence",
-   "hint_confidence": "high",
-   "logo": true,
-   "story_tag": "DEFENCE \u00b7 IPO"
-  },
-  {
    "date": "2026-12-07T15:00:46",
    "slug": "propstack-knight-frank-deal-commercial",
    "model": "gemini-3.1-flash-image",
@@ -2849,6 +2830,25 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
+  },
+  {
+   "date": "2027-01-02T05:39:32",
+   "slug": "india-ipo-market-fundraising-outlook",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "5e5a5ebdb31392c0",
+   "story": "ipo_open",
+   "sector": null,
+   "scene_id": "story:ipo_open:3",
+   "setting": "in Kolkata",
+   "shot": "close-up detail shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
   }
  ],
  "spend_usd": {
@@ -2856,16 +2856,16 @@
   "2026-10": 15.001,
   "2026-11": 17.905,
   "2026-12": 14.003,
-  "2027-01": 0.737
+  "2027-01": 0.804
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
   "2026-12": 209,
-  "2027-01": 11
+  "2027-01": 12
  },
- "provider_seq": 742,
+ "provider_seq": 743,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
