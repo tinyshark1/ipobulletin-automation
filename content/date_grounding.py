@@ -51,15 +51,29 @@ def all_dates(texts: Iterable[str]) -> Set[Pair]:
     return out
 
 
+_BYLINE_CARD_RE = re.compile(
+    r'<div\s+class="ipob-editorial-byline-card"[\s\S]*?</div>\s*</div>\s*</div>',
+    re.I,
+)
+_DATELINE_RE = re.compile(
+    r"^\s*(?:MUMBAI(?:\s*/\s*NEW DELHI)?|NEW DELHI|BENGALURU|CHENNAI|KOLKATA)\s*,\s*"
+    rf"(?:{MON}\s+\d{{1,2}}(?:st|nd|rd|th)?|\d{{1,2}}(?:st|nd|rd|th)?\s+{MON})(?:\s*,?\s*\d{{4}})?\s*[—–-]+\s*",
+    re.I,
+)
+
+
 def _segments(content_html: str) -> List[str]:
     """Paragraphs, list items and table rows as lines; sentences within them."""
     h = re.sub(r"<(script|style)\b.*?</\1>", " ", content_html or "", flags=re.S | re.I)
+    h = _BYLINE_CARD_RE.sub(" ", h)
     h = re.sub(r"</t[dh]>", " | ", h, flags=re.I)
     h = re.sub(r"</(p|li|tr|h\d|div)>|<br\s*/?>", "\n", h, flags=re.I)
     text = _html.unescape(re.sub(r"<[^>]+>", " ", h))
     segs = []
     for line in text.split("\n"):
-        segs += [s for s in re.split(r"(?<=[.;])\s+", line) if s.strip()]
+        cleaned_line = _DATELINE_RE.sub("", line).strip()
+        if cleaned_line:
+            segs += [s for s in re.split(r"(?<=[.;])\s+", cleaned_line) if s.strip()]
     return segs
 
 
