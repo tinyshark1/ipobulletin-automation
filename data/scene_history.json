@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-07T08:58:44",
-   "slug": "cupid-share-price-hits-52-week",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "eaadaacece161713",
-   "story": "ipo_open",
-   "sector": null,
-   "scene_id": "product:healthcare",
-   "setting": "in Coimbatore",
-   "shot": "wide establishing shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "factory workers operating automated assembly lines producing packaged condoms and diagnostic kits",
-   "hint_source": "profile",
-   "hint_sector": "healthcare",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "CUPID \u00b7 IPO"
-  },
-  {
    "date": "2026-12-07T11:58:31",
    "slug": "sensex-jumps-points-it-buying",
    "model": "gemini-3.1-flash-image",
@@ -2849,6 +2830,25 @@
    "hint_confidence": "medium",
    "logo": false,
    "story_tag": "STARTUP \u00b7 IPO"
+  },
+  {
+   "date": "2027-01-02T02:59:50",
+   "slug": "spicejet-q1-results-delayed-jan",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3f37470632711942",
+   "story": "results",
+   "sector": "aviation",
+   "scene_id": "product:aviation",
+   "setting": "in Hyderabad",
+   "shot": "medium shot",
+   "light": "blue-hour dusk with city lights",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "commercial passenger aircraft on an airport tarmac with ground crew near baggage carts",
+   "hint_source": "profile",
+   "hint_sector": "aviation",
+   "hint_confidence": "high",
+   "logo": true,
+   "story_tag": "SPICEJET \u00b7 Q1 RESULTS"
   }
  ],
  "spend_usd": {
@@ -2856,21 +2856,21 @@
   "2026-10": 15.001,
   "2026-11": 17.905,
   "2026-12": 14.003,
-  "2027-01": 0.603
+  "2027-01": 0.67
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
   "2026-12": 209,
-  "2027-01": 9
+  "2027-01": 10
  },
- "provider_seq": 740,
+ "provider_seq": 741,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
   "2026-12": 0.1038,
-  "2027-01": 0.0046
+  "2027-01": 0.0056
  },
  "extra_calls": {
   "2026-10": {
@@ -2886,8 +2886,8 @@
    "profile": 81
   },
   "2027-01": {
-   "profile": 5,
-   "vision": 4
+   "profile": 6,
+   "vision": 5
   }
  }
 }

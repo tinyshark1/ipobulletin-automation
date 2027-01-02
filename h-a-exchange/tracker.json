@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 13136,
+      "title": "SpiceJet: Q1 Results Delayed to Jan 30 on Funding Crisis",
+      "link": "https://ipobulletin.com/2027/01/spicejet-q1-results-delayed-jan.html",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-02 02:59:57 AM IST"
+    },
+    {
       "id": 13124,
       "title": "India 10-Year Bond Yield Hits 7.34%: US Debt Selloff & $91 Crude Impact",
       "link": "https://ipobulletin.com/2027/01/india-10-year-bond-yield-hits.html",
@@ -98,21 +105,33 @@
       "link": "https://www.business-standard.com/markets/news/stock-market-live-december-11-nse-bse-sensex-today-nifty50-gift-nifty-rupee-today-126121100095_1.html",
       "environment": "cloud (github-actions)",
       "time": "2027-01-01 02:00:13 AM IST"
-    },
-    {
-      "id": 11751,
-      "title": "[LIVING UPDATE] Anchor Lock-In Rules: How 30-Day and 90-Day Tranches Shape Stock Volatility",
-      "link": "https://ipobulletin.com/research-desk/post-listing-lock-in-expiry-effects-20261216",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-31 03:01:48 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2027-01-02 01:40:15 AM IST",
+  "last_updated_at": "2027-01-02 02:59:57 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 01:40:15 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 02:59:57 AM IST",
   "run_outcomes": [
+    {
+      "at": "2027-01-02T08:29:57+05:30",
+      "outcome": "published",
+      "reason": "#13136",
+      "run_id": "53238894480",
+      "run_number": "2904",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 114,
+        "posts": [
+          13136
+        ]
+      }
+    },
     {
       "at": "2027-01-02T08:11:05+05:30",
       "outcome": "published",
@@ -1171,22 +1190,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 102
-      }
-    },
-    {
-      "at": "2026-12-30T07:27:29+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52658641633",
-      "run_number": "2840",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 103
       }
     }
   ]
