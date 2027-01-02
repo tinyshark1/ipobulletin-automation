@@ -160,15 +160,6 @@
   "name": "Encube Ethicals Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=ENCUBE&series=EQ&type=Past"
  },
- "eventions": {
-  "dates": [
-   "2026-09-30",
-   "2026-10-05",
-   "2026-10-08"
-  ],
-  "name": "Eventions Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=EVENTIONS&series=SME&type=Past"
- },
  "foodlinkfandbholdings": {
   "dates": [
    "2026-11-26",
@@ -339,15 +330,6 @@
   ],
   "name": "NDR InvIT Trust",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NDRINVIT&series=INVIT&type=Past"
- },
- "nityasgemsandjewellery": {
-  "dates": [
-   "2026-09-30",
-   "2026-10-05",
-   "2026-10-08"
-  ],
-  "name": "Nityas Gems and Jewellery Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=NITYAS&series=EQ&type=Past"
  },
  "oravelstays": {
   "dates": [
@@ -578,15 +560,6 @@
   ],
   "name": "Veritas Finance Limited",
   "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VERITASFIN&series=EQ&type=Past"
- },
- "vishalnirmiti": {
-  "dates": [
-   "2026-09-30",
-   "2026-10-05",
-   "2026-10-08"
-  ],
-  "name": "Vishal Nirmiti Limited",
-  "nse": "https://www.nseindia.com/market-data/issue-information?symbol=VNL&series=EQ&type=Past"
  },
  "watranarentals": {
   "dates": [

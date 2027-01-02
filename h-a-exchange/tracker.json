@@ -2,6 +2,20 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 13160,
+      "title": "IPO Lot Sizing: How SEBI Determines Minimum Bids",
+      "link": "https://ipobulletin.com/2027/01/ipo-lot-sizing-sebi-determines.html",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-02 05:03:37 AM IST"
+    },
+    {
+      "id": 11751,
+      "title": "[LIVING UPDATE] Anchor Lock-In Expiry: Stock Volatility & SEBI Norms",
+      "link": "https://ipobulletin.com/research-desk/post-listing-lock-in-expiry-effects-20261216",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-02 05:03:37 AM IST"
+    },
+    {
       "id": 13150,
       "title": "Black Box Stock in Focus: RSI Breakout & Order Wins",
       "link": "https://ipobulletin.com/2027/01/black-box-stock-focus-rsi.html",
@@ -91,28 +105,34 @@
       "link": "https://ipobulletin.com/2027/01/patanjali-foods-share-price-focus.html",
       "environment": "cloud (github-actions)",
       "time": "2027-01-01 04:00:12 AM IST"
-    },
-    {
-      "id": 13034,
-      "title": "GIFT Nifty Signals Subdued Start: Key Index Triggers & Market Levels",
-      "link": "https://ipobulletin.com/2027/01/gift-nifty-signals-subdued-start.html",
-      "environment": "cloud (github-actions)",
-      "time": "2027-01-01 02:59:27 AM IST"
-    },
-    {
-      "id": 13028,
-      "title": "India IPO Market: Domestic Inflows to Drive 2027 Fundraising Boom",
-      "link": "https://ipobulletin.com/2027/01/india-ipo-market-domestic-inflows.html",
-      "environment": "cloud (github-actions)",
-      "time": "2027-01-01 02:00:13 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2027-01-02 04:00:04 AM IST",
+  "last_updated_at": "2027-01-02 05:03:37 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 04:00:04 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 05:03:37 AM IST",
   "run_outcomes": [
+    {
+      "at": "2027-01-02T10:33:37+05:30",
+      "outcome": "published",
+      "reason": "#11751, #13160",
+      "run_id": "53251126508",
+      "run_number": "2908",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 2,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 75,
+        "posts": [
+          11751,
+          13160
+        ]
+      }
+    },
     {
       "at": "2027-01-02T10:10:12+05:30",
       "outcome": "no_candidate",
@@ -1175,25 +1195,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 107
-      }
-    },
-    {
-      "at": "2026-12-30T11:27:48+05:30",
-      "outcome": "published",
-      "reason": "#12356",
-      "run_id": "52690612149",
-      "run_number": "2844",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 107,
-        "posts": [
-          12356
-        ]
       }
     }
   ]

@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-07T11:58:31",
-   "slug": "sensex-jumps-points-it-buying",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b1b4b5bd3e3c9e40",
-   "story": "market_wrap",
-   "sector": "it_software",
-   "scene_id": "sector:it_software:1",
-   "setting": "in Kolkata",
-   "shot": "medium shot",
-   "light": "golden-hour sunlight",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": null,
-   "hint_source": "none",
-   "hint_sector": null,
-   "hint_confidence": "none",
-   "logo": false,
-   "story_tag": "SENSEX \u00b7 MARKET OUTLOOK"
-  },
-  {
    "date": "2026-12-07T13:00:12",
    "slug": "defence-stocks-focus-elara-capital",
    "model": "gemini-3.1-flash-image",
@@ -2849,6 +2830,25 @@
    "hint_confidence": "high",
    "logo": true,
    "story_tag": "SPICEJET \u00b7 Q1 RESULTS"
+  },
+  {
+   "date": "2027-01-02T05:03:30",
+   "slug": "ipo-lot-sizing-sebi-determines",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3a1a3a161f1ebad2",
+   "story": "guide",
+   "sector": "exchanges",
+   "scene_id": "story:guide:0",
+   "setting": "in Coimbatore",
+   "shot": "medium shot",
+   "light": "soft early-morning light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": null,
+   "hint_source": "none",
+   "hint_sector": null,
+   "hint_confidence": "none",
+   "logo": false,
+   "story_tag": "INVESTOR EDUCATION \u00b7 GUIDE"
   }
  ],
  "spend_usd": {
@@ -2856,16 +2856,16 @@
   "2026-10": 15.001,
   "2026-11": 17.905,
   "2026-12": 14.003,
-  "2027-01": 0.67
+  "2027-01": 0.737
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
   "2026-12": 209,
-  "2027-01": 10
+  "2027-01": 11
  },
- "provider_seq": 741,
+ "provider_seq": 742,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
