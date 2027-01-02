@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 12:02:31 PM IST",
   "run_outcomes": [
     {
+      "at": "2027-01-02T18:28:49+05:30",
+      "outcome": "no_candidate",
+      "reason": "no verified story and no fallback topic",
+      "run_id": "53300529084",
+      "run_number": "2920",
+      "event": "workflow_dispatch",
+      "source": "wp-observer",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": true,
+        "candidates": 99
+      }
+    },
+    {
       "at": "2027-01-02T18:10:39+05:30",
       "outcome": "published",
       "reason": "#11751",
@@ -1201,22 +1217,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 108
-      }
-    },
-    {
-      "at": "2026-12-30T21:27:42+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52785964020",
-      "run_number": "2855",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 107
       }
     }
   ]
