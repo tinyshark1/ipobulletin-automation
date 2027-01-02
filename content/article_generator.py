@@ -82,7 +82,7 @@ CRITICAL HEADLINE DIFFERENTIATION & SEO CTR ENGINEERING (ZERO WIRE COPYING):
   - Format: [Entity Name]: [Direct Action / Value Hook]
 
 - CHAR-COUNT & NUMERICAL INTEGRITY:
-  - Length: Between 55 and 85 characters.
+  - Length: Between 45 and 60 characters (never exceed 60 chars so Google SERPs never truncate).
   - Front-load the primary company or ticker name for search indexation.
   - Retain verified numbers (₹ amounts, $ amounts, percentages) with 100% precision. Never hallucinate numbers.
 
@@ -112,13 +112,18 @@ CRITICAL DARK MODE COMPATIBILITY:
 - Headings (<h2>, <h3>) MUST simply be <h2>Heading Text</h2> without hardcoded font colors, so they render crisp, bright, and 100% visible in Dark Mode and Light Mode.
 - All <td> table cells must inherit text color with translucent borders: border: 1px solid rgba(148, 163, 184, 0.22); color: inherit;
 
-CRITICAL SEO & GEO STRUCTURE:
+CRITICAL SEO & GEO / AEO STRUCTURE (AHREFS ANSWER ENGINE OPTIMIZATION):
 Every article MUST follow this exact semantic HTML structure:
 
-1. EXECUTIVE DIRECT ANSWER (First 2-3 sentences with dateline):
-   Provide a concise, direct, factual answer summarizing the core news, numbers, and impact immediately.
+1. EXECUTIVE ANSWER CAPSULE (First 40–60 words with dateline):
+   Provide a concise, standalone 40–60 word direct answer summarizing the core news, key number, and investor impact immediately so Google AI Overviews, ChatGPT, and Perplexity can cite it verbatim.
 
-2. MANDATORY KEY DATES & TIMELINE CALENDAR TABLE:
+2. NATURAL QUESTION HEADINGS & ANSWER CAPSULES:
+   - Write <h2> and <h3> headings as natural investor questions or clear fact labels (e.g. "What Is [Company] IPO Price Band, Lot Size & Dates?", "What Is [Company] IPO GMP Today?", "What Does [Company] Do & How Strong Are Its Financials?", "Key Risks From the Offer Document").
+   - NEVER use robotic AI template headings like "Balanced Analytical Framework (Bull vs. Bear)", "Key Operational & Market Strengths (Growth triggers)", or "Key Downside Risks & Balance Sheet Considerations".
+   - Place a crisp 40–60 word direct answer paragraph immediately beneath each question heading before expanding with bullets or tables.
+
+3. MANDATORY KEY DATES & TIMELINE CALENDAR TABLE:
    Include an explicit, formatted HTML table mapping every key milestone with exact dates:
    <table style="width:100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem; border: 1px solid rgba(148, 163, 184, 0.22);">
      <thead>
@@ -207,11 +212,11 @@ Every article MUST follow this exact semantic HTML structure:
    - This transparency is what differentiates IPO Bulletin from unverified AI-generated financial content
 
 STYLE & WORD COUNT (S1 FINTECH EDITORIAL WRITER):
-- Target word count: 800 to 1,200 words of substantive, data-dense plain-English financial journalism.
-- Clear, authoritative, active-voice reporting; explain technical market terms (OFS, Fresh Issue, QIB/sNII/bNII, ASBA, T+3, RoNW) inline on first mention.
-- Verified numbers only: never guess or extrapolate missing figures or dates; omit any table row with missing/unconfirmed data (never output "N/A", "TBA", or placeholder peer rows).
-- Primary sources: cite and link to official exchange/regulator filings (NSE, BSE, SEBI DRHP/RHP) where available.
-- Zero investment advice or hype: never use any phrase from banned_phrases.txt (no buy/sell/subscribe/avoid calls, no "Suitable For" verdicts, no "multibagger"/"sure-shot" hype, no "In conclusion" or "In the dynamic world of finance" filler).
+   - Target word count: 650 to 950 words for IPO/market news updates (1,000 to 1,250 words for deep evergreen guides) — concise, data-dense, zero padding (Ahrefs AEO benchmark: over 50% of AI-cited pages are under 1,000 words).
+   - Clear, authoritative, active-voice reporting; explain technical market terms (OFS, Fresh Issue, QIB/sNII/bNII, ASBA, T+3, RoNW) inline on first mention.
+   - Verified numbers only: never guess or extrapolate missing figures or dates; omit any table row with missing/unconfirmed data (never output "N/A", "TBA", or placeholder peer rows).
+   - Primary-source outbound citations: include 1 to 2 direct outbound links (<a href="..." target="_blank" rel="noopener">...</a>) to verified official/primary sources (e.g., https://www.sebi.gov.in/, https://www.nseindia.com/, https://www.bseindia.com/, or the verified source/registrar URL when present) — never invent URLs.
+   - Zero investment advice or hype: never use any phrase from banned_phrases.txt (no buy/sell/subscribe/avoid calls, no "Suitable For" verdicts, no "multibagger"/"sure-shot" hype, no "In conclusion" or "In the dynamic world of finance" filler).
 """
 
 _ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -490,7 +495,7 @@ MANDATORY HEADLINE DIFFERENTIATION (ZERO-COPY SYNDICATION RULE):
    - IPO Previews: [Company] IPO: Valuation Analysis, Sector Peer Benchmarks & What Grey Market Signals
    - Listing Debuts: [Company] Debuts at [X]% Premium/Discount: Listing Day Lessons & Valuation Multiple
    - Surges/Falls: Why [Company] Shares Are Surging/Falling: [Key Trigger] & Long-Term Financial Impact
-3. CONSTRAINTS: 55 to 85 characters. Retain verified figures (₹ amounts, $ amounts, percentages) accurately while creating an analytical investor hook.
+3. CONSTRAINTS: 45 to 60 characters (entity-first, never > 60 chars). Retain verified figures (₹ amounts, $ amounts, percentages) accurately while creating an analytical investor hook.
 
 MANDATORY JOURNALISTIC DATELINE & DATE REQUIREMENTS (THE HINDU STYLE):
 1. The very first line of content_html MUST start with:
@@ -501,7 +506,7 @@ MANDATORY JOURNALISTIC DATELINE & DATE REQUIREMENTS (THE HINDU STYLE):
 
 Return strictly valid JSON format with these exact keys:
 {{
-  "title": "An ORIGINAL, analytical, high-CTR headline (55-85 chars). NEVER copy or mirror the Topic Title!",
+  "title": "An ORIGINAL, analytical, high-CTR headline (45-60 chars, entity-first). NEVER copy or mirror the Topic Title!",
   "category": "One of: 'IPO News & Analysis', 'GMP Updates', 'Market Analysis', 'Listing Day Reviews', 'Expert Opinions', 'IPO Guides'",
   "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
   "excerpt": "A data-driven, clickable meta description (130-155 characters) stating the specific key number, catalyst, percentage gain, or regulatory trigger (e.g. 'Shares surged 3.8% on ₹1,200 Cr order inflow — valuation audit, broker targets, and risk analysis'). NEVER use generic boilerplate!",
@@ -697,7 +702,7 @@ Context: {topic_info.get('summary')}
 MANDATORY HEADLINE DIFFERENTIATION (ZERO-COPY SYNDICATION RULE):
 1. NEVER COPY THE RAW TITLE: The Title above is a raw news wire headline. Formulate an ORIGINAL, distinctive headline.
 2. USE INSTITUTIONAL FRAMEWORKS: E.g., '[Entity] [Action]: What [Catalyst] Means for [Investors]', '[Company] IPO: Valuation & Peer Benchmarks', etc.
-3. CONSTRAINTS: 55-85 characters, analytical investor hook, strictly accurate verified figures.
+3. CONSTRAINTS: 45-60 characters (entity-first), analytical investor hook, strictly accurate verified figures.
 
 MANDATORY DATELINE & TIMELINESS (THE HINDU STYLE):
 1. The first paragraph of content_html MUST start with:
@@ -708,7 +713,7 @@ MANDATORY DATELINE & TIMELINESS (THE HINDU STYLE):
 
 Respond strictly with valid JSON:
 {{
-  "title": "ORIGINAL, analytical, high-CTR headline (55-85 chars). NEVER mirror the source wire headline!",
+  "title": "ORIGINAL, analytical, high-CTR headline (45-60 chars, entity-first). NEVER mirror the source wire headline!",
   "category": "One of: 'IPO News & Analysis', 'GMP Updates', 'Market Analysis', 'Listing Day Reviews', 'Expert Opinions', 'IPO Guides'",
   "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
   "excerpt": "A data-driven, clickable meta description (130-155 characters) stating the specific key number, catalyst, percentage gain, or regulatory trigger. NEVER use generic boilerplate!",
@@ -793,35 +798,14 @@ def sanitize_html_for_dark_mode(html_content: str) -> str:
     if "table-responsive-wrapper" not in cleaned:
         cleaned = re.sub(r'<table[\s\S]*?</table>', wrap_table_responsive, cleaned)
 
-    # 6. Prepend Mobile Screen Fit & Typography Optimization Stylesheet
-    responsive_styles = """<style>
-/* IPO Bulletin Responsive Reading & Viewport Protection */
-html, body { overflow-x: hidden !important; max-width: 100vw !important; width: 100% !important; }
-.ipob-post-page { max-width: 100vw !important; width: 100% !important; box-sizing: border-box !important; overflow-x: hidden !important; }
-@media (max-width: 900px) {
-  .ipob-post-page { grid-template-columns: 1fr !important; padding: 24px 16px 60px !important; gap: 24px !important; }
-}
-@media (max-width: 640px) {
-  .ipob-post-page { padding: 16px 12px 48px !important; }
-}
-.ipob-post-main { max-width: 100% !important; width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; overflow-x: hidden !important; }
-.ipob-post-article { max-width: 100% !important; width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; overflow-x: hidden !important; }
-.ipob-post-article h1 { font-size: clamp(22px, 5.5vw, 34px) !important; line-height: 1.25 !important; word-break: break-word !important; overflow-wrap: break-word !important; hyphens: auto !important; margin-bottom: 14px !important; max-width: 100% !important; }
-.ipob-post-article .lede { font-size: clamp(14px, 3.8vw, 16.5px) !important; line-height: 1.55 !important; word-break: break-word !important; overflow-wrap: break-word !important; max-width: 100% !important; margin-bottom: 18px !important; }
-.ipob-post-article > img, .ipob-post-article .wp-post-image { max-width: 100% !important; width: 100% !important; height: auto !important; border-radius: 8px !important; box-sizing: border-box !important; display: block !important; }
-.entry-content { max-width: 100% !important; width: 100% !important; min-width: 0 !important; overflow-wrap: break-word !important; word-wrap: break-word !important; word-break: break-word !important; box-sizing: border-box !important; font-size: 16px !important; line-height: 1.75 !important; }
-.entry-content * { max-width: 100% !important; box-sizing: border-box !important; }
-.entry-content p { word-break: break-word !important; overflow-wrap: break-word !important; max-width: 100% !important; }
-.entry-content h2 { font-size: clamp(18px, 4.5vw, 24px) !important; line-height: 1.3 !important; word-break: break-word !important; overflow-wrap: break-word !important; margin: 28px 0 12px !important; }
-.entry-content h3 { font-size: clamp(16px, 4vw, 20px) !important; line-height: 1.35 !important; word-break: break-word !important; overflow-wrap: break-word !important; margin: 20px 0 10px !important; }
-.table-responsive-wrapper { width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; margin: 20px 0 !important; border-radius: 8px !important; display: block !important; border: 1px solid rgba(148, 163, 184, 0.22) !important; }
-.table-responsive-wrapper table { width: 100% !important; min-width: 460px !important; border-collapse: collapse !important; margin: 0 !important; border: none !important; }
-.ipo-live-market-strip { max-width: 100% !important; box-sizing: border-box !important; overflow-x: hidden !important; }
-.ipo-regulatory-disclaimer { max-width: 100% !important; box-sizing: border-box !important; overflow-x: hidden !important; }
-</style>
-"""
-    if "/* IPO Bulletin Responsive Reading & Viewport Protection */" not in cleaned:
-        cleaned = responsive_styles.strip() + "\n" + cleaned
+    # 6. Strip any legacy inline <style> responsive block so RAG/AI parsers & excerpts read the Answer Capsule first
+    # (Responsive layout CSS belongs in the theme stylesheet, not inside post_content.)
+    cleaned = re.sub(
+        r'<style>\s*/\*\s*IPO Bulletin Responsive Reading[\s\S]*?</style>\s*',
+        '',
+        cleaned,
+        flags=re.IGNORECASE,
+    )
 
     # 7. Visible E-E-A-T Author, Reviewer & Fact-Checking Standard Card
     if "ipob-editorial-byline-card" not in cleaned:
@@ -829,21 +813,18 @@ html, body { overflow-x: hidden !important; max-width: 100vw !important; width: 
         byline_html = f"""<div class="ipob-editorial-byline-card" style="margin: 16px 0 24px 0; padding: 14px 18px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.22); border-left: 4px solid #38bdf8; border-radius: 8px; font-size: 0.88rem; line-height: 1.5; color: inherit; text-align: left;">
   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
     <div>
-      <span><strong>By <a href="https://ipobulletin.com/about-us/" style="color: #38bdf8; text-decoration: underline; font-weight: 600;">Team IPO Bulletin</a></strong></span>
+      <span><strong>By <a href="https://ipobulletin.com/about-us/" style="color: #38bdf8; text-decoration: underline; font-weight: 600;">IPO Bulletin Research Desk</a></strong> · <a href="https://ipobulletin.com/editorial-policy/" style="color: inherit; text-decoration: underline; opacity: 0.88;">Editorial &amp; Data Methodology</a></span>
     </div>
     <div style="font-size: 0.82rem; opacity: 0.85;">
       <span>Published: {today_str}</span>
     </div>
   </div>
   <div style="font-size: 0.82rem; opacity: 0.85; border-top: 1px solid rgba(148, 163, 184, 0.15); padding-top: 8px; text-align: left;">
-    Informational content only, not investment advice. Figures are taken from public filings and market trackers named in the article; please verify with the offer document (RHP) before investing.
+    Fact-checked against SEBI DRHP/RHP filings, NSE/BSE exchange disclosures, and primary market trackers. Informational content only, not investment advice.
   </div>
 </div>
 """
-        if responsive_styles.strip() in cleaned:
-            cleaned = cleaned.replace(responsive_styles.strip(), responsive_styles.strip() + "\n" + byline_html)
-        else:
-            cleaned = byline_html + "\n" + cleaned
+        cleaned = byline_html + "\n" + cleaned
 
     # 8. Mandatory Statutory Regulatory Disclaimer Protection
     if "ipo-regulatory-disclaimer" not in cleaned:

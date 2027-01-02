@@ -103,6 +103,34 @@ def _news_time(item) -> float:
         return 0.0
 
 
+_IPO_BID_KEYWORDS = (
+    "ipo", "gmp", "grey market", "allotment", "subscription", "drhp", "rhp",
+    "price band", "listing gain", "listing price", "sme ipo", "mainboard",
+    "anchor book", "lot size", "sebi nod", "sebi approval",
+)
+_INDIAN_EQUITY_KEYWORDS = (
+    "nse", "bse", "sebi", "q1", "q2", "q3", "q4", "results", "dividend",
+    "ofs", "offer for sale", "quarterly", "share price", "rupee",
+)
+
+
+def score_topic_bid_priority(item: dict) -> int:
+    """Scores candidates by Ahrefs BID formula (Business potential, Intent, Difficulty):
+    0 = Core IPO / GMP / Allotment / DRHP / Guide (highest winnable intent for ipobulletin.com)
+    1 = Indian listed equity filings / earnings / corporate actions
+    2 = General market / global macro wire news (lowest priority)
+    """
+    cat = (item.get("category") or "").lower()
+    text = f"{item.get('title', '')} {item.get('summary', '')}".lower()
+    if any(k in cat for k in ("ipo", "gmp", "allotment", "listing")):
+        return 0
+    if any(k in text for k in _IPO_BID_KEYWORDS):
+        return 0
+    if any(k in text for k in _INDIAN_EQUITY_KEYWORDS):
+        return 1
+    return 2
+
+
 def evergreen_items(n: int) -> list:
     """Recovery mode, last resort: topics from research/evergreen_bank.py (7-day repeat window, title check)."""
     try:
@@ -274,11 +302,14 @@ def _run():
     total_found = len(hermes_items) + len(trending_items) + len(google_items) + len(rss_items) + len(social_items)
     print(f"[OK] Found {len(hermes_items)} Hermes directives, {len(trending_items)} Google Trends topics, {len(google_items)} Buzzing News topics, {len(rss_items)} RSS stories, and {len(social_items)} social pulse items ({total_found} total)")
 
-    # Prioritize Hermes editorial directives FIRST!
-    all_items = hermes_items + trending_items + google_items + rss_items + social_items
+    # Prioritize Hermes directives first, then sort news by Ahrefs BID priority (IPO/GMP/Allotment first,
+    # Indian equity filings second, general macro/global wire last) and recency within each tier.
+    news = sorted(
+        trending_items + google_items + rss_items + social_items,
+        key=lambda it: (score_topic_bid_priority(it), -_news_time(it)),
+    )
+    all_items = hermes_items + news
     if recovery:
-        # Freshest news first (stale stories are dropped below), then NSE's upcoming issues.
-        news = sorted(trending_items + google_items + rss_items + social_items, key=_news_time, reverse=True)
         all_items = hermes_items + news + nse_upcoming_items()
     verify_target = max(3, MAX_POSTS_PER_RUN) if recovery else MAX_POSTS_PER_RUN
     run_outcome.note("candidates", len(all_items))
