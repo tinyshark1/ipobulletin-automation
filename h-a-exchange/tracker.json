@@ -114,6 +114,22 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 01:40:15 AM IST",
   "run_outcomes": [
     {
+      "at": "2027-01-02T07:49:50+05:30",
+      "outcome": "not_due",
+      "reason": "not due: slot 2027-01-02T07 already has post #13124",
+      "run_id": "53234907031",
+      "run_number": "2902",
+      "event": "workflow_dispatch",
+      "source": "manual",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 0
+      }
+    },
+    {
       "at": "2027-01-02T07:10:15+05:30",
       "outcome": "published",
       "reason": "#13124",
@@ -1166,22 +1182,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 103
-      }
-    },
-    {
-      "at": "2026-12-28T18:27:39+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3); off-mission topic blocked: matches '\\b(?:european equities|stoxx\\s*600|ftse\\s*100|dax\\s*40|cac\\s*40)\\b'",
-      "run_id": "52299554291",
-      "run_number": "2811",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 96
       }
     }
   ]
