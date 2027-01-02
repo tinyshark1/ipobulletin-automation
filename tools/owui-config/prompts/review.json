@@ -1,0 +1,14 @@
+{
+  "id": "dbe86d68-739c-4d2d-8bef-7f345d307a6c",
+  "command": "review",
+  "user_id": "cc3a0cb3-b542-484f-afc8-379ee800e1ad",
+  "name": "Review this code",
+  "content": "Review this code strictly. Use the Code Reviewer skill: correctness first, then security, then failure modes. One bullet per finding with the corrected line.\n\n```\n{{CONTENT}}\n```",
+  "data": "{}",
+  "meta": "{}",
+  "is_active": 1,
+  "version_id": "29e67805-cd43-46a9-95e7-7acd55ddc25b",
+  "tags": "[]",
+  "created_at": 1794767931,
+  "updated_at": 1794767931
+}

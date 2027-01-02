@@ -1,0 +1,14 @@
+{
+  "id": "7b0fbb42-37fd-4c55-a3a5-bfd5d49ce89b",
+  "command": "ipo",
+  "user_id": "cc3a0cb3-b542-484f-afc8-379ee800e1ad",
+  "name": "IPO quick verdict",
+  "content": "Analyse this IPO and give a subscribe/avoid verdict with reasoning under 250 words. Use the IPO News Analyst skill. Include issue size, price band, GMP, subscription and the main risk.\n\nDetails:\n{{CONTENT}}",
+  "data": "{}",
+  "meta": "{}",
+  "is_active": 1,
+  "version_id": "95c1d4b9-a468-40db-b2e1-9a705f923bd8",
+  "tags": "[]",
+  "created_at": 1794767931,
+  "updated_at": 1794767931
+}

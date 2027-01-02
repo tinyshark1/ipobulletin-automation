@@ -117,3 +117,16 @@ Verifiable by fetching a live IPO page and a sitemap after deploy:
 Append an addendum to this file with the PR number, or add a row to `STATUS.md`.
 If any measurement above contradicts what you find in the code, say so — the audit was
 taken from the live site, and the source may already differ.
+
+
+---
+
+## Addendum — 2026-11-16 (Antigravity)
+
+**Status:** SHIPPED in PR #243 (`79c8382e`)
+
+1. **P0-1 (IPO Template Schema)**: Replaced `CollectionPage` with `Article` schema on `/ipo/<slug>/` hub pages. Emits real `datePublished`, `dateModified`, `Person` author (`Rajesh Verma`), `og:type=article`, `article:published_time`, `article:modified_time`, and `<meta name="author" content="Rajesh Verma">`.
+2. **P0-2 (Author Identity)**: Implemented `author.php` rendering `/author/<slug>/` as a Person hub with `Person` + `ProfilePage` schema, distinct from the About Us page. Covers legacy `admin` and `ipo-bulletin` slugs; emits `og:type=profile`.
+3. **P1-3 (Sitemap lastmod)**: Added `aioseo_sitemap_term` filter injecting real modification dates from the latest published post in `ipob_ipo` and `ipob_stock` terms (zero `1970-01-01` epoch dates). Raises priority to `0.9` for open/upcoming IPOs.
+4. **P1-4 (FinancialProduct)**: Exposed primary-market facts (`lowPrice`, `highPrice`, `Lot Size`, `Opening Date`, `Closing Date`, `Listing Date`) as a `FinancialProduct` schema node on IPO pages when API data is present.
+5. **Version & Tests**: Bumped `ipob-hubs` to v1.4.0, regenerated `dist/ipob-hubs-1.4.0.zip`. Added `tests/test_n32_ipo_schema.py` (25/25 passed, regression suite green).
