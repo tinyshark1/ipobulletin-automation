@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 13176,
+      "title": "Zepto Pre-IPO Placement: ₹444 Cr Raise Trims Issue Size, Issue Size, Dates & DRHP Details",
+      "link": "https://ipobulletin.com/2027/01/zepto-pre-ipo-placement-raise-trims.html",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-02 07:40:02 AM IST"
+    },
+    {
       "id": 13171,
       "title": "DMart Q3 Results: Earnings Set for Jan 9 as Stock Sinks 41%",
       "link": "https://ipobulletin.com/2027/01/dmart-q3-results-earnings-set.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2027/01/us-markets-outlook-what-profit.html",
       "environment": "cloud (github-actions)",
       "time": "2027-01-01 05:59:38 AM IST"
-    },
-    {
-      "id": 13047,
-      "title": "Tax on Selling IPO Shares: Short-Term vs Long-Term Capital Gains Rules",
-      "link": "https://ipobulletin.com/2027/01/tax-selling-ipo-shares-short-term.html",
-      "environment": "cloud (github-actions)",
-      "time": "2027-01-01 05:10:25 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2027-01-02 06:39:44 AM IST",
+  "last_updated_at": "2027-01-02 07:40:02 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 06:39:44 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 07:40:02 AM IST",
   "run_outcomes": [
+    {
+      "at": "2027-01-02T13:10:02+05:30",
+      "outcome": "published",
+      "reason": "#13176",
+      "run_id": "53267215249",
+      "run_number": "2911",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 80,
+        "posts": [
+          13176
+        ]
+      }
+    },
     {
       "at": "2027-01-02T12:09:44+05:30",
       "outcome": "published",
@@ -1185,22 +1204,6 @@
         "posts": [
           12487
         ]
-      }
-    },
-    {
-      "at": "2026-12-30T13:59:45+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52711956107",
-      "run_number": "2847",
-      "event": "schedule",
-      "source": "schedule",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 108
       }
     }
   ]

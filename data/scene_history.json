@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-07T15:00:46",
-   "slug": "propstack-knight-frank-deal-commercial",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "98cdb2b8ae0a0800",
-   "story": "ipo_open",
-   "sector": "real_estate",
-   "scene_id": "product:real_estate",
-   "setting": "in Ahmedabad",
-   "shot": "eye-level candid shot",
-   "light": "cool fluorescent office light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a hand holding new house keys in front of a modern residential apartment building",
-   "hint_source": "keyword",
-   "hint_sector": "real_estate",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "PROPSTACK & KNIGHT FRANK DEAL \u00b7 IPO"
-  },
-  {
    "date": "2026-12-07T16:01:46",
    "slug": "inside-ipo-grey-markets-kostak",
    "model": "gemini-3.1-flash-image",
@@ -2849,6 +2830,25 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2027-01-02T07:39:57",
+   "slug": "zepto-pre-ipo-placement-raise-trims",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "2725115333713133",
+   "story": "ipo_open",
+   "sector": "quick_commerce",
+   "scene_id": "product:quick_commerce",
+   "setting": "in Chennai",
+   "shot": "eye-level candid shot",
+   "light": "cool fluorescent office light",
+   "style": "cinematic realistic still, natural grain",
+   "product_hint": "a delivery rider on a scooter leaving a brightly lit dark store with grocery bags",
+   "hint_source": "keyword",
+   "hint_sector": "quick_commerce",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "ZEPTO PRE \u00b7 IPO"
   }
  ],
  "spend_usd": {
@@ -2856,21 +2856,21 @@
   "2026-10": 15.001,
   "2026-11": 17.905,
   "2026-12": 14.003,
-  "2027-01": 0.804
+  "2027-01": 0.871
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
   "2026-12": 209,
-  "2027-01": 12
+  "2027-01": 13
  },
- "provider_seq": 743,
+ "provider_seq": 744,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
   "2026-12": 0.1038,
-  "2027-01": 0.0056
+  "2027-01": 0.006
  },
  "extra_calls": {
   "2026-10": {
@@ -2887,7 +2887,7 @@
   },
   "2027-01": {
    "profile": 6,
-   "vision": 5
+   "vision": 6
   }
  }
 }
