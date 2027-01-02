@@ -30,14 +30,17 @@ import media.scene_image_engine as SIE
 def test_config_models_registry_structure():
     assert hasattr(config, "MODELS"), "config.py must export MODELS dictionary"
     models = config.MODELS
-    required_keys = {"writer", "editor", "fact_check", "classification", "image", "tts"}
+    required_keys = {"writer", "editor", "fact_check", "classification", "image", "image_premium", "flagship", "tts"}
     for k in required_keys:
         assert k in models, f"MODELS missing required key: {k}"
 
     assert models["writer"] == "gemini-3.8-flash"
     assert models["editor"] == "gemini-3.8-flash"
-    assert models["fact_check"] == "gemini-3.5-flash-lite"
+    assert models["fact_check"] == "gemini-3.8-flash"
     assert models["classification"] == "gemini-3.5-flash-lite"
+    assert models["image"] == "gemini-nano-banana-2.1"
+    assert models["image_premium"] == "gemini-3-pro-image"
+    assert models["flagship"] == "gemini-4-argon"
 
 
 def test_model_fallback_chain_strictly_3x():

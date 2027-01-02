@@ -34,9 +34,11 @@ ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 MODELS = {
     "writer": os.getenv("MODEL_WRITER", "gemini-3.8-flash"),
     "editor": os.getenv("MODEL_EDITOR", "gemini-3.8-flash"),
-    "fact_check": os.getenv("MODEL_FACT_CHECK", "gemini-3.5-flash-lite"),
+    "fact_check": os.getenv("MODEL_FACT_CHECK", "gemini-3.8-flash"),
     "classification": os.getenv("MODEL_CLASSIFICATION", "gemini-3.5-flash-lite"),
-    "image": os.getenv("MODEL_IMAGE", "gemini-2.5-flash-image"),
+    "image": os.getenv("MODEL_IMAGE", "gemini-nano-banana-2.1"),
+    "image_premium": os.getenv("MODEL_IMAGE_PREMIUM", "gemini-3-pro-image"),
+    "flagship": os.getenv("MODEL_FLAGSHIP", "gemini-4-argon"),
     "tts": os.getenv("MODEL_TTS", "en-IN-Journey-D"),
 }
 
