@@ -755,6 +755,12 @@
   "updated": "2026-11-04",
   "what_it_does": "financial traders in a stock exchange trading floor monitoring live stock charts on multiple computer screens"
  },
+ "nse q3 fy27 results": {
+  "confidence": "high",
+  "sector": "financial_exchange",
+  "updated": "2027-01-02",
+  "what_it_does": "financial traders monitoring live stock market indices on multiple computer monitors in a trading floor"
+ },
  "nse share price hits record": {
   "confidence": "high",
   "sector": "financial_exchange",

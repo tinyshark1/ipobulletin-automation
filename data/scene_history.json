@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-07T17:00:37",
-   "slug": "us-tech-sell-off-tesla-slides",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "1b5755470f4d3d0c",
-   "story": "ipo_open",
-   "sector": "it_software",
-   "scene_id": "product:space_aerospace",
-   "setting": "in Hyderabad",
-   "shot": "wide establishing shot",
-   "light": "overcast monsoon light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "a reusable rocket lifting off from a coastal launch pad at dawn, bright exhaust plume",
-   "hint_source": "keyword",
-   "hint_sector": "space_aerospace",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "US TECH SELL \u00b7 IPO"
-  },
-  {
    "date": "2026-12-08T02:00:47",
    "slug": "milestone-gears-ipo-issue-opens",
    "model": "gemini-3.1-flash-image",
@@ -2849,6 +2830,25 @@
    "hint_confidence": "high",
    "logo": false,
    "story_tag": "BINANCE WALLET \u00b7 IPO"
+  },
+  {
+   "date": "2027-01-02T10:59:46",
+   "slug": "nse-q3-fy27-results-board",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "52464ed6444c4c31",
+   "story": "results",
+   "sector": "exchanges",
+   "scene_id": "product:financial_exchange",
+   "setting": "in Indore",
+   "shot": "high-angle overhead shot",
+   "light": "soft early-morning light",
+   "style": "high-end magazine editorial photograph",
+   "product_hint": "financial traders monitoring live stock market indices on multiple computer monitors in a trading floor",
+   "hint_source": "profile",
+   "hint_sector": "financial_exchange",
+   "hint_confidence": "high",
+   "logo": false,
+   "story_tag": "NSE Q3 FY27 RESULTS \u00b7 Q3 RESULTS"
   }
  ],
  "spend_usd": {
@@ -2856,21 +2856,21 @@
   "2026-10": 15.001,
   "2026-11": 17.905,
   "2026-12": 14.003,
-  "2027-01": 0.938
+  "2027-01": 1.005
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
   "2026-12": 209,
-  "2027-01": 14
+  "2027-01": 15
  },
- "provider_seq": 745,
+ "provider_seq": 746,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
   "2026-12": 0.1038,
-  "2027-01": 0.0064
+  "2027-01": 0.0074
  },
  "extra_calls": {
   "2026-10": {
@@ -2886,8 +2886,8 @@
    "profile": 81
   },
   "2027-01": {
-   "profile": 6,
-   "vision": 7
+   "profile": 7,
+   "vision": 8
   }
  }
 }
