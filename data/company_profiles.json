@@ -1025,6 +1025,12 @@
   "updated": "2026-10-15",
   "what_it_does": "software developers coding at workstations in an open-plan office"
  },
+ "startup": {
+  "confidence": "medium",
+  "sector": "quick_commerce",
+  "updated": "2027-01-02",
+  "what_it_does": "delivery riders with insulated backpacks loading grocery bags outside a bustling dark store fulfillment center"
+ },
  "sterlite technologies": {
   "confidence": "high",
   "sector": "telecom",

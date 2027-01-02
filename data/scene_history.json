@@ -1,25 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-07T07:58:32",
-   "slug": "fibe-parent-ipo-price-band",
-   "model": "gemini-3.1-flash-image",
-   "dhash": "b7745c1cdcfcfcdc",
-   "story": "ipo_open",
-   "sector": "fintech_payments",
-   "scene_id": "product:fintech_payments",
-   "setting": "in Mumbai",
-   "shot": "eye-level candid shot",
-   "light": "bright midday light",
-   "style": "high-end magazine editorial photograph",
-   "product_hint": "financial analysts reviewing loan approval dashboards on computers in a modern digital lending office",
-   "hint_source": "profile",
-   "hint_sector": "fintech_payments",
-   "hint_confidence": "high",
-   "logo": false,
-   "story_tag": "FIBE PARENT \u00b7 IPO"
-  },
-  {
    "date": "2026-12-07T08:58:44",
    "slug": "cupid-share-price-hits-52-week",
    "model": "gemini-3.1-flash-image",
@@ -2849,6 +2830,25 @@
    "hint_confidence": "none",
    "logo": false,
    "story_tag": "MARKETS \u00b7 MARKET OUTLOOK"
+  },
+  {
+   "date": "2027-01-02T02:40:20",
+   "slug": "startup-ipo-pipeline-pre-ipo-rounds",
+   "model": "gemini-3.1-flash-image",
+   "dhash": "3a7632d64c747233",
+   "story": "ipo_open",
+   "sector": "exchanges",
+   "scene_id": "product:quick_commerce",
+   "setting": "in Kochi",
+   "shot": "medium shot",
+   "light": "soft early-morning light",
+   "style": "photorealistic editorial news photograph, documentary style",
+   "product_hint": "delivery riders with insulated backpacks loading grocery bags outside a bustling dark store fulfillment center",
+   "hint_source": "profile",
+   "hint_sector": "quick_commerce",
+   "hint_confidence": "medium",
+   "logo": false,
+   "story_tag": "STARTUP \u00b7 IPO"
   }
  ],
  "spend_usd": {
@@ -2856,21 +2856,21 @@
   "2026-10": 15.001,
   "2026-11": 17.905,
   "2026-12": 14.003,
-  "2027-01": 0.536
+  "2027-01": 0.603
  },
  "calls": {
   "2026-09": 10,
   "2026-10": 259,
   "2026-11": 271,
   "2026-12": 209,
-  "2027-01": 8
+  "2027-01": 9
  },
- "provider_seq": 739,
+ "provider_seq": 740,
  "spend": {
   "2026-10": 0.0964,
   "2026-11": 0.1238,
   "2026-12": 0.1038,
-  "2027-01": 0.0036
+  "2027-01": 0.0046
  },
  "extra_calls": {
   "2026-10": {
@@ -2886,8 +2886,8 @@
    "profile": 81
   },
   "2027-01": {
-   "profile": 4,
-   "vision": 3
+   "profile": 5,
+   "vision": 4
   }
  }
 }

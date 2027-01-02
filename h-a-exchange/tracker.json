@@ -114,6 +114,27 @@
   "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 01:40:15 AM IST",
   "run_outcomes": [
     {
+      "at": "2027-01-02T08:11:05+05:30",
+      "outcome": "published",
+      "reason": "#11751",
+      "run_id": "53236897345",
+      "run_number": "2903",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 1,
+        "drafts": [
+          13130
+        ],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 84,
+        "posts": [
+          11751
+        ]
+      }
+    },
+    {
       "at": "2027-01-02T07:49:50+05:30",
       "outcome": "not_due",
       "reason": "not due: slot 2027-01-02T07 already has post #13124",
@@ -1158,22 +1179,6 @@
       "reason": "AI generation returned no article (x3)",
       "run_id": "52658641633",
       "run_number": "2840",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 103
-      }
-    },
-    {
-      "at": "2026-12-28T19:29:28+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52309679958",
-      "run_number": "2812",
       "event": "workflow_dispatch",
       "source": "wp-observer",
       "details": {
