@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 13188,
+      "title": "BSE 500 Gainers: Emami Leads 5-Day Rally with 13.2% Surge",
+      "link": "https://ipobulletin.com/2027/01/bse-gainers-emami-leads-5-day.html",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-02 09:39:39 AM IST"
+    },
+    {
       "id": 13182,
       "title": "Binance Wallet: Freezes Relay Bridge Routes After Breach",
       "link": "https://ipobulletin.com/2027/01/binance-wallet-freezes-relay-bridge.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2027/01/hirect-share-price-surges-volume.html",
       "environment": "cloud (github-actions)",
       "time": "2027-01-01 07:59:57 AM IST"
-    },
-    {
-      "id": 13057,
-      "title": "Why Anthropic Shares Are Falling: Post-$107B IPO Valuation & AI Risks",
-      "link": "https://ipobulletin.com/2027/01/anthropic-shares-falling-post-107b-ipo.html",
-      "environment": "cloud (github-actions)",
-      "time": "2027-01-01 06:59:25 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2027-01-02 08:40:05 AM IST",
+  "last_updated_at": "2027-01-02 09:39:39 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 08:40:05 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 09:39:39 AM IST",
   "run_outcomes": [
+    {
+      "at": "2027-01-02T15:09:39+05:30",
+      "outcome": "published",
+      "reason": "#13188",
+      "run_id": "53279459931",
+      "run_number": "2914",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 80,
+        "posts": [
+          13188
+        ]
+      }
+    },
     {
       "at": "2027-01-02T14:10:05+05:30",
       "outcome": "published",
@@ -1184,25 +1203,6 @@
         "candidates": 105,
         "posts": [
           11862
-        ]
-      }
-    },
-    {
-      "at": "2026-12-30T15:27:37+05:30",
-      "outcome": "published",
-      "reason": "#12448",
-      "run_id": "52725803837",
-      "run_number": "2849",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 0,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 106,
-        "posts": [
-          12448
         ]
       }
     }
