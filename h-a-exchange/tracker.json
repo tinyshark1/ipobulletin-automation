@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 13124,
+      "title": "India 10-Year Bond Yield Hits 7.34%: US Debt Selloff & $91 Crude Impact",
+      "link": "https://ipobulletin.com/2027/01/india-10-year-bond-yield-hits.html",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-02 01:40:15 AM IST"
+    },
+    {
       "id": 13095,
       "title": "Eternal Share Price Hits 52-Week Low After 11% Drop: BSE 200 Market Analysis",
       "link": "https://ipobulletin.com/2027/01/eternal-share-price-hits-52-week.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/research-desk/post-listing-lock-in-expiry-effects-20261216",
       "environment": "cloud (github-actions)",
       "time": "2026-12-31 03:01:48 PM IST"
-    },
-    {
-      "id": 13006,
-      "title": "NSE & BSE Market Drop: Top Losers, Sectoral Sell-Off & Volume Impact",
-      "link": "https://ipobulletin.com/2026/12/nse-bse-market-drop-top.html",
-      "environment": "cloud (github-actions)",
-      "time": "2026-12-31 03:01:48 PM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2027-01-01 01:00:31 PM IST",
+  "last_updated_at": "2027-01-02 01:40:15 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-01 01:00:31 PM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 01:40:15 AM IST",
   "run_outcomes": [
+    {
+      "at": "2027-01-02T07:10:15+05:30",
+      "outcome": "published",
+      "reason": "#13124",
+      "run_id": "53230568370",
+      "run_number": "2900",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 85,
+        "posts": [
+          13124
+        ]
+      }
+    },
     {
       "at": "2027-01-01T23:28:57+05:30",
       "outcome": "no_candidate",
@@ -1163,22 +1182,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 96
-      }
-    },
-    {
-      "at": "2026-12-28T17:27:48+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3); off-mission topic blocked: matches '\\b(?:european equities|stoxx\\s*600|ftse\\s*100|dax\\s*40|cac\\s*40)\\b'",
-      "run_id": "52289841183",
-      "run_number": "2810",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 4,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 99
       }
     }
   ]
