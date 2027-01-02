@@ -2,6 +2,13 @@
   "_note": "Written automatically by the pipeline (content/cloud_local_sync.py, collab_bus.py, content/hermes_connector.py). Do not hand-edit; open items live in handoff.json.",
   "recent_publishes": [
     {
+      "id": 13171,
+      "title": "DMart Q3 Results: Earnings Set for Jan 9 as Stock Sinks 41%",
+      "link": "https://ipobulletin.com/2027/01/dmart-q3-results-earnings-set.html",
+      "environment": "cloud (github-actions)",
+      "time": "2027-01-02 06:39:44 AM IST"
+    },
+    {
       "id": 13165,
       "title": "India IPO Market: 2027 Fundraising Outlook & Pipeline",
       "link": "https://ipobulletin.com/2027/01/india-ipo-market-fundraising-outlook.html",
@@ -98,21 +105,33 @@
       "link": "https://ipobulletin.com/2027/01/tax-selling-ipo-shares-short-term.html",
       "environment": "cloud (github-actions)",
       "time": "2027-01-01 05:10:25 AM IST"
-    },
-    {
-      "id": 11751,
-      "title": "[LIVING UPDATE] SEBI Anchor Lock-In Rules: How 30-Day and 90-Day Expiries Drive Volatility",
-      "link": "https://ipobulletin.com/research-desk/post-listing-lock-in-expiry-effects-20261216",
-      "environment": "cloud (github-actions)",
-      "time": "2027-01-01 05:10:25 AM IST"
     }
   ],
   "last_updated_by": "antigravity",
-  "last_updated_at": "2027-01-02 05:39:37 AM IST",
+  "last_updated_at": "2027-01-02 06:39:44 AM IST",
   "last_environment": "cloud (github-actions)",
   "last_action": "Purged 2024 listed companies from fallback registry, added check_not_already_listed guard in publish_rules.py, drafted 18 erroneous posts, tightened fact signals regex, and documented full Sep 30-Oct 07 timeline in REPLIES_from_antigravity.md.",
-  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 05:39:37 AM IST",
+  "last_ag_session": "Ran pipeline on cloud (github-actions) at 2027-01-02 06:39:44 AM IST",
   "run_outcomes": [
+    {
+      "at": "2027-01-02T12:09:44+05:30",
+      "outcome": "published",
+      "reason": "#13171",
+      "run_id": "53261192072",
+      "run_number": "2910",
+      "event": "workflow_dispatch",
+      "source": "hermes-gapfill",
+      "details": {
+        "skipped": 0,
+        "drafts": [],
+        "api_errors": 0,
+        "recovery": false,
+        "candidates": 80,
+        "posts": [
+          13171
+        ]
+      }
+    },
     {
       "at": "2027-01-02T11:09:37+05:30",
       "outcome": "published",
@@ -1182,22 +1201,6 @@
         "api_errors": 0,
         "recovery": true,
         "candidates": 108
-      }
-    },
-    {
-      "at": "2026-12-30T13:27:44+05:30",
-      "outcome": "no_candidate",
-      "reason": "AI generation returned no article (x3)",
-      "run_id": "52707197740",
-      "run_number": "2846",
-      "event": "workflow_dispatch",
-      "source": "wp-observer",
-      "details": {
-        "skipped": 3,
-        "drafts": [],
-        "api_errors": 0,
-        "recovery": true,
-        "candidates": 107
       }
     }
   ]
